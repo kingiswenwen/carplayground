@@ -41,7 +41,7 @@ export function useTownNavigation(onNavigate: () => void, beforeLeave: RefObject
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href^="#/"]') : null;
       clickedLink = link?.getAttribute('href') ?? undefined;
-      if (link?.hasAttribute('data-town-back') && entry.townFromRoute === link.hash.slice(1) && positions.size > 0) {
+      if (link?.hasAttribute('data-town-back') && entry.townFromRoute === (link.dataset.townBackVia ?? link.hash.slice(1)) && positions.size > 0) {
         event.preventDefault();
         history.back();
       }

@@ -39,18 +39,17 @@
 .town-art-recovery{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px;background:#efe9d9;font-size:13px;padding:15px;text-align:center}
 .town-art-recovery button{width:44px;height:44px;flex:none;border-radius:50%;background:#fff9e9}
 .town-art-recovery :is(svg,.town-icon){width:20px;height:20px}
-.town-map{position:relative;isolation:isolate;border-radius:38px;overflow:hidden;background:#f4e8cc;border:1px solid #eadfc4;box-shadow:var(--town-shadow)}
+.town-map{position:relative;max-width:max(700px,calc((100svh - 215px)*1.5));margin-inline:auto;isolation:isolate;border-radius:38px;overflow:hidden;background:#f4e8cc;border:1px solid #eadfc4;box-shadow:var(--town-shadow)}
 .town-map-art{aspect-ratio:1.5;width:100%;background:#f4e8cc}
 .town-destinations{position:absolute;inset:0}
 .town-destination{position:absolute;left:var(--place-x);top:var(--place-y);transform:translate(-50%,-100%);background:transparent;width:36%;height:23%;display:flex;justify-content:center;align-items:flex-end;border-radius:32px}
 .town-destination:focus-visible{outline-offset:-3px!important;background:#fff6}
-.town-place-sign{display:flex;align-items:center;gap:10px;background:#fffbed;min-height:62px;border:1px solid #e0d8bc;border-radius:22px;padding:7px 14px;box-shadow:0 5px 14px #364b3525;transition:transform .18s}
+.town-place-sign{display:flex;align-items:center;gap:10px;background:#fffbed;min-height:62px;border:1px solid #e0d8bc;border-radius:22px;padding:7px 14px;box-shadow:0 5px 14px #364b3525}
 .town-place-sign>.play-symbol{width:38px;height:38px;flex:none}
 .town-place-sign>span{display:flex;flex-direction:column;gap:1px}
 .town-place-sign strong{font-weight:800;font-size:17px;line-height:1.5}
 .town-place-sign small{font-size:12px;color:#5d7058}
 .town-place-sign>:is(svg,.town-icon){width:18px;height:18px;margin-left:5px}
-.town-destination:hover .town-place-sign{transform:translateY(-5px)}
 .town-mobile-building{display:none}
 .town-section-heading{display:flex;align-items:center;gap:14px;margin:34px 0 18px}
 .town-section-heading h2{font-size:24px;font-weight:800;letter-spacing:.03em}
@@ -205,21 +204,20 @@
  .town-heading>.town-heading-art{flex-basis:34%;height:108px;border-radius:17px}
  .town-work-heading>.town-heading-art{height:86px}
  .town-car-invitation{min-height:44px;padding:3px 12px 3px 5px;border-radius:16px;font-size:12px;gap:8px;margin:0}.town-car-invitation img{width:68px;height:35px}
- .town-map{border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible}
- .town-map-art{display:none}.town-destinations{position:static;display:grid;grid-template-columns:1fr;gap:20px}
- .town-destination{position:relative;left:auto;top:auto;transform:none;width:100%;height:auto;display:block;border-radius:26px;overflow:hidden;background:#eee5ce;border:1px solid #e0d5ba;box-shadow:var(--town-shadow)}
- .town-mobile-building{display:block;width:100%;height:auto;aspect-ratio:1.8}
- .town-place-sign{box-shadow:none;border:0;border-radius:0;background:#fffbed;min-height:68px;padding:10px 17px;gap:13px;transition:none}
- .town-place-sign>.play-symbol{width:42px;height:42px}.town-place-sign strong{font-size:19px}.town-place-sign small{font-size:12px}
- .town-place-sign>:is(svg,.town-icon){margin-left:auto;width:20px;height:20px}
- .town-destination:hover .town-place-sign{transform:none}
+ .town-map{max-width:none;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible}
+ .town-map-art{display:none}.town-destinations{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .town-destination{position:relative;left:auto;top:auto;transform:none;width:100%;height:auto;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;border-radius:18px;overflow:hidden;background:#eee5ce;border:1px solid #e0d5ba;box-shadow:var(--town-shadow)}
+ .town-mobile-building{display:block;width:100%;height:auto;aspect-ratio:1.86}
+ .town-place-sign{flex:1;box-shadow:none;border:0;border-radius:0;background:#fffbed;min-height:52px;padding:6px 9px;gap:7px}
+ .town-place-sign>.play-symbol{width:28px;height:28px}.town-place-sign strong{font-size:15px}.town-place-sign small{font-size:11px}
+ .town-place-sign>:is(svg,.town-icon){display:none}
  .town-section-heading{margin:28px 0 16px}.town-section-heading h2{font-size:22px}
  .town-story-shelf{grid-template-columns:1fr;gap:16px}.town-story-book{grid-template-columns:110px 1fr 30px;min-height:116px;border-radius:22px;align-items:center}
  .town-story-book>.town-art{grid-column:auto;aspect-ratio:auto;height:100%;width:110px}
  .town-story-book>span:not(.town-art){padding:15px 8px 15px 16px}.town-story-book strong{font-size:17px}.town-story-book small{font-size:11px;line-height:1.6}
  .town-story-book>:is(svg,.town-icon){margin-right:13px}.town-home-note{font-size:12px;line-height:1.8;align-items:flex-start;margin-top:28px}
  .town-home-note>.play-symbol{flex:none}
- .town-place-banner{height:170px;border-radius:24px;margin-bottom:20px}
+ .town-place-banner{height:110px;border-radius:20px;margin-bottom:16px}
  .town-shell .picture-activities{gap:16px}.town-shell .picture-activities .picture-activity{border-radius:22px}
  .town-activity-caption{padding:12px 13px 15px;gap:4px;min-height:91px}.town-activity-caption strong{font-size:15px}.town-activity-caption small{font-size:11px}.town-activity-caption>:is(svg,.town-icon){display:none}
  .town-neighbours{gap:7px;margin-top:28px}.town-neighbours a{font-size:12px;padding:3px 5px}.town-neighbours .play-symbol{width:29px;height:29px}
@@ -242,12 +240,17 @@
  .town-shell .parent-card{padding:22px 18px;border-radius:22px}.town-shell .parent-card p{font-size:13px}.town-shell .parent-card h2{font-size:20px}
  .town-shell .parent-grid{gap:18px}.town-shell .record-numbers{gap:22px}
 }
+@media(min-width:520px) and (max-width:700px){
+ .town-destinations{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 @media(max-width:360px){
  .town-shell .site-header.child-dock{padding-inline:8px}.town-shell .picture-home>.play-symbol{width:34px;height:34px}
  .town-shell .child-dock .main-nav{left:43%;gap:2px}.town-shell .child-dock .main-nav a{width:52px!important;padding-inline:1px}
  .town-shell .header-tools{gap:2px}.town-shell main{padding-inline:12px}
  .town-shell .touch-title{display:none}.town-shell .touch-toolbar{gap:4px}.town-shell .touch-tools{gap:4px}
  .town-heading h1{font-size:25px}.town-activity-caption strong{font-size:14px}
+ .town-world .town-heading{margin-bottom:14px}
+ .town-destinations{gap:10px}.town-place-sign>.play-symbol{display:none}
 }
 @media(min-width:701px){.town-place.place-wash .picture-activities{grid-template-columns:repeat(2,minmax(0,1fr));max-width:850px;margin-inline:auto}}
 @media(max-height:500px) and (min-width:601px){
@@ -256,7 +259,6 @@
  .town-shell .touch-toolbar{margin-bottom:6px}.town-shell .touch-bottom{margin-top:6px}
  .town-shell .town-action-cue>span,.town-shell .town-record-state{display:none}
 }
-@media(prefers-reduced-motion:reduce){.town-place-sign{transition:none}.town-destination:hover .town-place-sign{transform:none}}
 .town-story-rain{position:absolute;inset:0;background:repeating-linear-gradient(112deg,transparent 0 38px,#bddbe58c 39px 41px,transparent 42px 83px);pointer-events:none}
 .town-weather-transition{position:absolute;left:50%;top:8%;transform:translateX(-50%);padding:8px 16px;border-radius:15px;background:#fff5d6;color:#4c6044;font-size:14px;white-space:nowrap}
 .town-shell .site-header.child-dock{min-height:0}

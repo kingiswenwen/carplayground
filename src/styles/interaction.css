@@ -35,7 +35,16 @@
   .town-shell :is(.button, .town-primary-link, .town-car-invitation, .town-story-book, .picture-activity):not(:disabled):active {
     transform: translateY(1px);
   }
-  .town-place-sign,
+  .town-destination {
+    --place-hover: 0px;
+  }
+  .town-destination .town-place-sign {
+    transform: translateY(var(--place-hover));
+    transition: transform var(--motion-fast) var(--motion-ease);
+  }
+  .town-destination:active .town-place-sign {
+    transform: translateY(1px);
+  }
   .town-shell summary > .town-disclosure {
     transition: transform var(--motion-standard) var(--motion-ease);
   }
@@ -48,10 +57,11 @@
     from { opacity: .65; transform: translateY(4px); }
   }
 }
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (min-width: 701px) {
+  .town-destination:hover { --place-hover: -3px; }
+}
 @media (hover: none) {
-  .town-shell .town-destination:hover .town-place-sign,
   .town-shell .picture-activity:hover { transform: none; }
-  .town-shell .town-destination:active .town-place-sign { translate: 0 1px; }
 }
 
 .town-shell .page-recovery {

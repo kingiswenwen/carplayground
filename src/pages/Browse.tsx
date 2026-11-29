@@ -1,5 +1,6 @@
 import {TownHeading,TownImage} from '../components/Town';
-import {activityHref,teachingActions} from '../domain/town';
+import {activityHref} from '../domain/town';
+import {ActivityLinks} from '../components/ActivityLinks';
 import {CatalogueSelect} from '../components/CatalogueSelect';
 import {TownSearch} from '../components/TownSearch';
 import {activeCar,rememberCar} from '../domain/active-car';
@@ -7,7 +8,6 @@ import {useEffect,useLayoutEffect,useRef,useState,type CSSProperties} from 'reac
 import {VehicleViews} from '../components/VehicleViews';
 import {ArrowLeft,ArrowRight,Box,Camera,ChevronDown,Heart,Volume2,Pause,Download,RotateCcw} from '../components/TownIcons';
 import {CarImage} from '../components/CarImage';
-import {PlayPicture} from '../components/PlayPicture';
 import {PlaySymbol} from '../components/PlaySymbol';
 import {vehicleModel,vehicleModels} from '../domain/vehicle-models';
 import {assetUrl,content,getCar,selectableCarIds,type Car} from '../domain/content';
@@ -19,10 +19,6 @@ import vehicleProfiles from '../../content/vehicle-profiles.json';
 const vehicleBayUrl=new URL(assetUrl('town-vehicle-bay'),document.baseURI);
 const vehicleBayStyle={'--town-bay-art':`url("${vehicleBayUrl.href}")`} as CSSProperties;
 
-export function ActivityLinks({ids,carId,domain,scene}:{ids?:string[];carId?:string;domain?:string;scene?:string}){
- const chosen=carId||activeCar();const list=content.activities.filter(a=>(!ids||ids.includes(a.id))&&(!domain||a.domain===domain)&&(!scene||a.scene===scene)).sort((a,b)=>ids?ids.indexOf(a.id)-ids.indexOf(b.id):0);
- return <div className="activity-links picture-activities">{list.map(item=><a href={activityHref(item.id,chosen)} className={`activity-link picture-activity play-${item.id}`} key={item.id} aria-label={item.title}><PlayPicture id={item.id}/><span className="town-activity-caption"><strong>{item.title}</strong><small>{teachingActions[item.id]}</small><ArrowRight aria-hidden="true"/></span></a>)}</div>;
-}
 function CarNameButton({car}:{car:Car}){
  const [phase,setPhase]=useState<'idle'|'loading'|'playing'|'error'>('idle');
  const request=useRef(0),playing=useRef(false);
@@ -179,10 +175,10 @@ export function Showroom({favorites,favoritePending,favoriteErrors,toggleFavorit
  {content.cars.some(c=>!vehicleModel(c.id))&&<button className="garage-reference-switch" aria-pressed={references} onClick={()=>updateCatalogue({...defaultCatalogue,references:!references})}>{references?'回到立体车库':`查看 ${content.cars.length-vehicleModels.length} 款参考车图（模型待补）`}</button>}</section>
  <ActivityLinks carId={car.id} ids={['H03','M01','T04']}/></div>;
 }
-export function Detail({carId,favorite,favoriteBusy=false,favoriteError,toggleFavorite,favoritesUnavailable,reloadFavorites}:{carId:string} & FavoriteProps){
+export function Detail({carId,backToGarage=false,favorite,favoriteBusy=false,favoriteError,toggleFavorite,favoritesUnavailable,reloadFavorites}:{carId:string;backToGarage?:boolean} & FavoriteProps){
  const car=getCar(carId)!;useEffect(()=>{void safely(()=>db.recent.put({carId,at:new Date().toISOString()}),undefined,`recent:${carId}`);},[carId]);
  return <div className="picture-detail">
- <a className="vehicle-back vehicle-text-control" href="#/cars"><ArrowLeft aria-hidden="true"/>回到选车</a>
+ <a className="vehicle-back vehicle-text-control" data-town-back href={backToGarage?'#/garage':'#/cars'}><ArrowLeft aria-hidden="true"/>{backToGarage?'回车库':'回到选车'}</a>
  <TownHeading title={car.name}/>
  <VehicleProfile car={car} id="vehicle-profile"/>
  <div className="car-roundabout">
