@@ -33,7 +33,10 @@ test('任意选中的车可以直接收藏，在车库打开并取消 @smoke',as
  await saved.click();
  await page.getByRole('button',{name:'取消收藏',exact:true}).click();
  await expect(page.getByRole('button',{name:'收藏这辆车',exact:true})).toHaveAttribute('aria-pressed','false');
- await page.getByRole('link',{name:'回到选车',exact:true}).click();
+ await page.getByRole('link',{name:'回车库',exact:true}).click();
+ await expect(page).toHaveURL(/#\/garage$/);
+ await expect(saved).toHaveCount(0);
+ await page.getByRole('link',{name:'看车',exact:true}).click();
  await expect(page.locator('.vehicle-views')).toHaveAttribute('data-car','CAR160');
  await expect(page.getByRole('button',{name:'收藏这辆车',exact:true})).toHaveAttribute('aria-pressed','false');
 });

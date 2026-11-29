@@ -1,5 +1,45 @@
 import {test, expect, type Route} from '@playwright/test';
 
+test('故事进度读取失败时仍可看，原记录等到读取恢复才更新', async ({page}) => {
+  await page.addInitScript(() => {
+    const get = IDBObjectStore.prototype.get;
+    IDBObjectStore.prototype.get = function (...args: Parameters<typeof get>) {
+      if (this.name === 'storyProgress' && localStorage.getItem('test-fail-story-read')) {
+        throw new DOMException('Temporary read failure', 'NotReadableError');
+      }
+      return get.apply(this, args);
+    };
+  });
+  const storedFrame = () => page.evaluate(() => new Promise<number>((resolve, reject) => {
+    const request = indexedDB.open('carplayground-local-v1');
+    request.onerror = () => reject(request.error);
+    request.onsuccess = () => {
+      const database = request.result;
+      const transaction = database.transaction('storyProgress', 'readonly');
+      transaction.oncomplete = () => database.close();
+      const query = transaction.objectStore('storyProgress').getAll();
+      query.onerror = () => reject(query.error);
+      query.onsuccess = () => resolve(query.result.find(row => row.storyId === 'ST01')?.frame);
+    };
+  }));
+  await page.goto('/#/stories/ST01?step=2');
+  const story = page.locator('.picture-story');
+  await expect(story).toHaveAttribute('data-save', 'saved');
+  expect(await storedFrame()).toBe(2);
+  await page.evaluate(() => localStorage.setItem('test-fail-story-read', 'yes'));
+  await page.reload();
+  await expect(page.getByRole('status')).toContainText('故事进度暂时没读到');
+  expect(await storedFrame()).toBe(2);
+  await page.getByRole('button', {name: '跳过玩法，继续故事', exact: true}).click();
+  await expect(story).toHaveAttribute('data-frame', '1');
+  expect(await storedFrame()).toBe(2);
+  await page.evaluate(() => localStorage.removeItem('test-fail-story-read'));
+  await page.getByRole('button', {name: '重新读取进度', exact: true}).click();
+  await expect(story).toHaveAttribute('data-save', 'saved');
+  await expect(story).toHaveAttribute('data-frame', '1');
+  expect(await storedFrame()).toBe(1);
+});
+
 test('故事保存失败不会声称已经保存，可重试并在刷新后恢复 @smoke', async ({page}) => {
   await page.addInitScript(() => {
     Reflect.set(window, '__failStoryWrite', true);

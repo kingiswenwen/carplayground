@@ -30,6 +30,7 @@ type TouchPlayProps = {
   carId:string;
   settings:Settings;
   backHref?:string;
+  backVia?:string;
   backLabel?:string;
   continueHref?:string;
   registerBeforeLeave?:(handler:BeforeLeave,dismiss?:()=>void)=>()=>void;
@@ -52,7 +53,7 @@ class WorldRecovery extends Component<{children:ReactNode;fallback:()=>void},{fa
   render(){return this.state.failed?null:this.props.children;}
 }
 
-export function TouchPlay({id,carId,settings,backHref='#/explore',backLabel='回到乐园',continueHref,registerBeforeLeave}:TouchPlayProps){
+export function TouchPlay({id,carId,settings,backHref='#/explore',backVia,backLabel='回到乐园',continueHref,registerBeforeLeave}:TouchPlayProps){
   const activity=getActivity(id)!;
   const [threeFailed,setThreeFailed]=useState(false),[worldReady,setWorldReady]=useState(false);
   const [flat,setFlat]=useState(()=>{
@@ -335,7 +336,7 @@ export function TouchPlay({id,carId,settings,backHref='#/explore',backLabel='回
   return <div className={`touch-play town-play place-${activityPlace(id).id}`} data-activity={id} data-content-level={session.contentLevel} data-completed={state.completed}>
     <div className="town-play-heading"><span>{activityPlace(id).name}</span><h1>{activity.title}</h1></div>
     <div className="touch-toolbar">
-      <a className="touch-icon" data-town-back href={backHref} aria-label={backLabel}><ArrowLeft/></a>
+      <a className="touch-icon" data-town-back data-town-back-via={backVia} href={backHref} aria-label={backLabel}><ArrowLeft/></a>
       <a className="touch-title" href={`#/cars/${carId}`} aria-label="旋转看看这辆车"><CarThumbnail className="touch-car-preview" imageId={vehiclePreview(carId)||getCar(carId)!.game!.side}/></a>
       <div className="touch-tools">
         {threeAvailable&&<button className="touch-icon" aria-label={three?'使用平面简化玩法':'打开立体玩法'} aria-pressed={three} onClick={switchView}>{displayThree?<Box/>:<Layers/>}<span className="play-view-label" aria-hidden="true">{displayThree?'3D':'2D'}</span></button>}
