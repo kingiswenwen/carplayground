@@ -289,3 +289,20 @@
 .town-map-art .town-art-recovery button{pointer-events:auto}
 .stamp-button:has(.studio-pattern){display:inline-flex;align-items:center;gap:5px}
 .studio-pattern{width:25px;height:25px;object-fit:contain}
+
+.town-shell .dispatch-invitation {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 20px;
+  padding: 12px 16px;
+  border: 1px solid var(--town-line);
+  border-radius: 20px;
+  background: var(--town-control, #e4ead4);
+  color: var(--town-ink);
+  box-shadow: var(--town-shadow);
+}
+.dispatch-invitation > .play-symbol { width: 48px; height: 48px; }
+.dispatch-invitation > :last-child { margin-inline-start: auto; }
+.dispatch-invitation strong { display: block; font-size: 19px; }
+.dispatch-invitation small { display: block; color: var(--town-muted); font-size: 13px; }
