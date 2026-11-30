@@ -511,7 +511,7 @@ export function TouchPlay({id,carId,settings,backHref='#/explore',backVia,backLa
     {state.completed&&!continueHref&&<div className="next-invitation" role="region" aria-label="小车接下来想去哪里">
       {session.completion&&<button className="completion-replay" aria-label="重听这次发现" onClick={()=>audio.announce(session.completion!.text,session.completion!.sounds,session.completion!.preferClips)}><PlaySymbol name={session.completion.symbol}/><Volume2/><span className="sr-only">{session.completion.text}</span></button>}
       <span className="invitation-trail" aria-hidden="true"/>
-      <a href={next.href} className="next-destination" aria-label={next.label}><PlayPicture id={next.picture}/><ArrowRight aria-hidden="true"/></a>
+      <a href={next.href} className="next-destination" aria-label={next.label}><PlayPicture id={next.picture}/><span className="next-destination-title">{next.title}</span><ArrowRight aria-hidden="true"/></a>
     </div>}
     <span className="sr-only" role="status" aria-live="polite">{session.message}</span>
     {(session.recordStatus==='error'||creationStatus==='error')&&<div className="pictorial-error" role="status"><span>{creationStatus==='error'?'作品暂时没保存。':'这次记录暂时没保存。'}</span><button className="picture-button" aria-label="重试保存" onClick={()=>{if(session.recordStatus==='error')void session.retrySave();if(creationStatus==='error')writeCreation();}}><RotateCcw/></button></div>}

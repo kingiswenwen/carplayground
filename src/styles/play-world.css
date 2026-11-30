@@ -28,7 +28,7 @@
 .invitation-flag{width:56px;height:56px}
 .invitation-trail{height:0;flex:1;max-width:95px;border-top:5px dotted #b6c9ae}
 .next-destination{display:flex;align-items:center;width:155px;height:88px;border:2px solid #c8d9b7;border-radius:25px;background:#eff1d9;overflow:hidden;box-shadow:0 4px 12px #3656530c;color:#45685a}
-.next-destination .play-picture{width:110px;min-height:0;height:83px}
+.next-destination .play-picture{width:48px;min-height:0;height:83px;flex:none}.next-destination-title{flex:1;padding-inline:6px;font-size:13px;font-weight:800;line-height:1.45;color:var(--town-ink)}
 .next-destination>:is(svg,.town-icon){width:26px;height:26px;flex:none}
 .child-shell .touch-play[data-completed=true]{width:min(100%,calc((100svh - 350px)*1.47))}
 .touch-bottom{margin:15px 8px 8px}

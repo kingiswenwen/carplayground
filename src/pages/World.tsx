@@ -4,6 +4,7 @@ import {ActivityLinks} from '../components/ActivityLinks';
 import {PlaySymbol} from '../components/PlaySymbol';
 import {TownCarInvitation, TownHeading, TownImage, TownStories} from '../components/Town';
 import {activeCar} from '../domain/active-car';
+import {dispatchRoute} from '../domain/dispatch-route';
 import {getTownPlace, townPlaces} from '../domain/town';
 
 const compactTown = window.matchMedia('(max-width: 700px)');
@@ -18,6 +19,9 @@ export function World({sceneId}:{sceneId?:string}) {
   if(place)return <div className={`picture-world town-place place-${place.id}`} data-town-place={place.id}>
     <TownHeading title={place.name} description={place.invitation} back="#/explore"/>
     <div className="town-place-banner"><TownImage name={place.id} priority/><PlaySymbol name={place.symbol}/></div>
+    {place.id==='parking'&&<a className="dispatch-invitation" href={`#${dispatchRoute}`}>
+      <PlaySymbol name="flag"/><span><strong>小镇调度</strong><small>选车、试跑，帮大家停好</small></span><ArrowRight aria-hidden="true"/>
+    </a>}
     <ActivityLinks ids={place.activities} carId={activeCar()}/>
     {place.id==='studio'&&<TownStories/>}
     <nav className="town-neighbours" aria-label="去别的地方">{townPlaces.filter(p=>p.id!==place.id).map(p=><a key={p.id} href={`#/explore/${p.id}`} aria-label={`去${p.name}`}><PlaySymbol name={p.symbol}/><span>{p.name}</span></a>)}</nav>
