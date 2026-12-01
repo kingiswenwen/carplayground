@@ -1,6 +1,7 @@
 import Dexie, { type Table } from 'dexie';
 import type { ActivityId } from '../domain/content';
-import type {ContentLevel} from '../domain/play-level';
+// Historical stage values remain valid when reading or restoring old records.
+type ContentLevel = 'starter' | 'discover';
 export type Settings={id:'default';sound:boolean;difficulty:'gentle'|'explore';contentLevel?:ContentLevel;simple:boolean};
 export type SessionRecord={id:string;activityId:ActivityId;activityVersion:number;contentReleaseId:string;carIds:string[];difficulty:string;contentLevel?:ContentLevel;locale:'zh-CN';audioEnabled:boolean;startedAt:string;endedAt?:string;state:'playing'|'completed'|'participated'|'exited';hints:number;durationMs:number;summary?:string};
 export type Mark={x:number;y:number;color:string;shape:'star'|'leaf'|'sun'|'circle'|'stripe'|'zigzag';art?:'paper-sticker'|'showroom-prop'};

@@ -1,65 +1,69 @@
-// Run against a local preview after changes to the illustrated gameplay.
+// Capture the current playable boards against a local build.
 import fs from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import sharp from 'sharp';
 import {chromium} from '@playwright/test';
-const baseURL=process.env.PLAYWRIGHT_BASE_URL||'http://localhost:5173';
-const content=JSON.parse(await fs.readFile('content/r3.json','utf8'));
-const viewport={width:1280,height:1000};
-const browser=await chromium.launch({executablePath:process.env.CARPLAYGROUND_COVER_CHROMIUM});
-const page=await browser.newPage({viewport,reducedMotion:'reduce'});
-const canvas=page.locator('canvas.touch-canvas[data-scene-art="illustrated"]');
-const read=async()=>JSON.parse(await canvas.getAttribute('data-state'));
-const records=[];
-const covers=[];
-try{
- for(const activity of content.activities){
-  await page.goto('about:blank');
-  await page.goto(`${baseURL}/#/play/${activity.id}?car=CAR01&view=2d`);
-  await canvas.waitFor();
-  await page.waitForFunction(()=>JSON.parse(document.querySelector('.touch-canvas')?.dataset.state||'{}').ready);
-  const size=await canvas.evaluate(element=>({width:element.width,height:element.height}));
-  const point=async({x,y})=>{
-   const box=await canvas.boundingBox();
-   return {x:box.x+x/size.width*box.width,y:box.y+y/size.height*box.height};
-  };
-  const gestures=[];
-  const drag=async(id,destination)=>{
-   const state=await read(),item=state.items.find(item=>item.id===id);
-   const target=typeof destination==='string'?state.targets.find(target=>target.id===destination):destination;
-   const from=await point(item),to=await point(target);
-   await page.mouse.move(from.x,from.y);await page.mouse.down();await page.mouse.move(to.x,to.y,{steps:12});await page.mouse.up();
-   gestures.push({id,from:{x:item.x,y:item.y},to:{x:target.x,y:target.y},action:'real pointer drag'});
-  };
-  if(activity.id==='M01')await drag('car-0','bay-0');
-  if(activity.id==='T02')await drag('long','bridge');
-  if(activity.id==='T04'){
-   await drag('body','body');await drag('wheel-0','wheel-0');
+
+const baseURL = process.env.PLAYWRIGHT_BASE_URL || 'http://localhost:5173';
+const content = JSON.parse(await fs.readFile('content/r3.json', 'utf8'));
+const viewport = {width: 1280, height: 1000};
+const browser = await chromium.launch({executablePath: process.env.CARPLAYGROUND_COVER_CHROMIUM});
+const page = await browser.newPage({viewport, colorScheme: 'light', reducedMotion: 'reduce'});
+const records = [];
+const covers = [];
+
+try {
+  for (const activity of content.activities) {
+    await page.goto(`${baseURL}/#/play/${activity.id}?car=CAR01`);
+    const workshop = page.locator(`.town-workshop[data-mission="${activity.id}"]`);
+    const board = workshop.locator('.workshop-board');
+    await board.waitFor();
+    const title = await workshop.getByRole('heading', {level: 1}).innerText();
+    const prompt = await workshop.locator('.workshop-header p').innerText();
+    await board.locator('img').evaluateAll(images =>
+      Promise.all(images.map(image => image.decode().catch(() => {}))));
+    const gestures = [];
+    if (['P01', 'S01', 'S02'].includes(activity.id)) {
+      await workshop.getByRole('button', {name: activity.id === 'S02' ? '打开车灯试一试' : '放开小车', exact: true}).click();
+      gestures.push({action: 'real pointer tap', control: 'experiment'});
+    }
+    if (activity.id === 'T02') {
+      await workshop.getByRole('button', {name: '四格桥板', exact: true}).click();
+      await workshop.getByRole('button', {name: '加中撑', exact: true}).click();
+      gestures.push({action: 'real pointer tap', control: 'bridge supports'});
+    }
+    if (activity.id === 'A02') {
+      await board.getByRole('button', {name: '上方画纸', exact: true}).click();
+      gestures.push({action: 'real pointer tap', control: 'draw tracks'});
+    }
+    await page.evaluate(() => document.fonts.ready);
+    const pixels = await board.screenshot({animations: 'disabled'});
+    const file = `media/town/activity-${activity.id}.webp`;
+    const output = await sharp(pixels).resize(720, 490, {fit: 'contain', background: '#d5dfb6'}).webp({quality: 86}).toBuffer();
+    covers.push({file, output});
+    const sha256 = createHash('sha256').update(output).digest('hex');
+    const asset = {
+      id: `town-activity-${activity.id}`, kind: 'image', path: file, sha256, status: 'approved', width: 720, height: 490,
+      source: 'Origin: the playable town workshop board; scripts/capture-town-covers.mjs; content/town-cover-renders.json',
+    };
+    const prior = content.assets.findIndex(item => item.id === asset.id);
+    if (prior >= 0) content.assets[prior] = asset;
+    else content.assets.push(asset);
+    Object.assign(activity, {
+      title, subtitle: prompt, instruction: prompt, goal: prompt,
+      hint: '先看看小车、目的地和刚才停下的地方。一处一处改，再试一遍。',
+      extension: '重玩时换一个题面，对比车辆、路线或摆放变化带来的结果。',
+    });
+    records.push({
+      activityId: activity.id, path: file, sha256, carId: 'CAR01', presentation: 'flat', captureProfile: 'workshop v2',
+      gestures, goal: activity.goal, mode: activity.mode, source: 'Original town workshop rules and vehicle artwork',
+      viewport, captureScript: 'scripts/capture-town-covers.mjs',
+    });
+    console.log(activity.id, title);
   }
-  if(activity.id==='C03'){
-   await drag('my-car',{x:300,y:380});await drag('stamp-0',{x:770,y:360});
-   await drag('stamp-1',{x:730,y:130});await drag('stamp-2',{x:220,y:140});
-  }
-  if(activity.id==='A01'){
-   await drag('stamp-0',{x:800,y:330});await drag('stamp-1',{x:220,y:235});await drag('stamp-2',{x:760,y:240});
-  }
-  if(activity.id==='A02'){
-   const ink=await point((await read()).items.find(item=>item.id==='ink-1'));
-   await page.mouse.click(ink.x,ink.y);gestures.push({id:'ink-1',action:'real pointer tap'});
-   await drag('my-car',{x:220,y:440});await drag('my-car',{x:760,y:300});await drag('my-car',{x:350,y:510});
-  }
-  await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
-  const pixels=await canvas.screenshot();
-  const file=`media/town/activity-${activity.id}.webp`;
-  const output=await sharp(pixels).resize(720,490,{fit:'cover'}).webp({quality:86}).toBuffer();
-  covers.push({file,output});
-  const sha256=createHash('sha256').update(output).digest('hex');
-  const asset={id:`town-activity-${activity.id}`,kind:'image',path:file,sha256,status:'approved',width:720,height:490,source:'Origin: actual illustrated TouchBoard render; scripts/capture-town-covers.mjs; content/town-cover-renders.json'};
-  const prior=content.assets.findIndex(a=>a.id===asset.id);if(prior>=0)content.assets[prior]=asset;else content.assets.push(asset);
-  records.push({activityId:activity.id,path:file,sha256,carId:'CAR01',presentation:'flat',captureProfile:'illustrated gameplay',gestures,goal:activity.goal,mode:activity.mode,source:'TouchBoard shared rule engine with authored backgrounds, object layers and original teaching colours',viewport,captureScript:'scripts/capture-town-covers.mjs'});
-  console.log(`${activity.id}: illustrated`);
- }
- await Promise.all(covers.map(({file,output})=>fs.writeFile(`public/${file}`,output)));
- await fs.writeFile('content/r3.json',JSON.stringify(content,null,2)+'\n');
- await fs.writeFile('content/town-cover-renders.json',JSON.stringify(records,null,2)+'\n');
-}finally{await browser.close();}
+  await Promise.all(covers.map(({file, output}) => fs.writeFile(`public/${file}`, output)));
+  await fs.writeFile('content/r3.json', JSON.stringify(content, null, 2) + '\n');
+  await fs.writeFile('content/town-cover-renders.json', JSON.stringify(records, null, 2) + '\n');
+} finally {
+  await browser.close();
+}

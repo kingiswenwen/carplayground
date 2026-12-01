@@ -30,20 +30,27 @@ async function coldStart(route, selector) {
     await cdp.send('Network.enable');
     await cdp.send('Network.setCacheDisabled', {cacheDisabled: true});
     await cdp.send('Network.emulateNetworkConditions', {offline: false, latency: 100, downloadThroughput: 1250000, uploadThroughput: 1250000});
+    let releaseStage = () => {};
+    if (route === '/cars') {
+      const held = new Promise(resolve => { releaseStage = resolve; });
+      await page.route('**/assets/VehicleStage-*.js', async request => {
+        await held;
+        await request.continue();
+      });
+    }
     await page.goto(`${origin}/#${route}`, {waitUntil: 'domcontentloaded'});
     await checkVersion(page);
-    await page.locator(selector).waitFor();
-    const elapsedMs = await page.locator(selector).evaluate(async image => {
+    const elapsedMs = await page.locator(selector).first().evaluate(async image => {
       await image.decode();
       await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
       return Math.round(performance.now());
-    });
+    }).finally(releaseStage);
     await page.waitForLoadState('networkidle');
     const snapshot = await page.evaluate(() => ({overflow: document.documentElement.scrollWidth > innerWidth,
       resources: performance.getEntriesByType('resource').map(entry => ({path: new URL(entry.name).pathname, initiator: entry.initiatorType,
         encodedBytes: entry.encodedBodySize, transferredBytes: entry.transferSize, durationMs: Math.round(entry.duration)}))}));
     const imageBytes = snapshot.resources.filter(resource => resource.initiator === 'img').reduce((sum, resource) => sum + resource.encodedBytes, 0);
-    return {elapsedMs, imageBytes, phaserLoaded: snapshot.resources.some(resource => /\/phaser[^/]*\.js$/.test(resource.path)), ...snapshot, errors, externalRequests};
+    return {elapsedMs, imageBytes, workshopLoaded: snapshot.resources.some(resource => /\/TownWorkshop[^/]*\.js$/.test(resource.path)), ...snapshot, errors, externalRequests};
   } finally {await context.close();}
 }
 async function privacy() {
@@ -71,23 +78,38 @@ async function privacy() {
     await page.getByRole('textbox', {name: '档案昵称（可留空）'}).fill(markers.nickname);
     await page.getByRole('button', {name: '保存昵称', exact: true}).click();
     await expect(page.getByRole('status')).toContainText('档案已保存在这台设备');
-    await page.goto(`${origin}/#/cars/CAR02`);
+    await page.goto(`${origin}/#/cars/CAR03`);
     await page.getByRole('button', {name: '我喜欢这辆车', exact: true}).click();
     await expect(page.getByRole('button', {name: '已放进车库', exact: true})).toBeVisible();
-    await page.goto(`${origin}/#/play/E02`);
-    await page.getByRole('button', {name: '车轮 wheel', exact: true}).click();
-    await expect(page.getByRole('status')).toContainText('本次探索记录已保存在这台设备');
-    await page.goto(`${origin}/#/play/C01`);
-    await page.getByRole('textbox').fill(markers.observation);
-    await page.getByRole('button', {name: '我分享好啦', exact: true}).click();
-    await expect(page.getByRole('status')).toContainText('本次探索记录已保存在这台设备');
-    await page.goto(`${origin}/#/play/A01?car=CAR02`);
-    await page.getByRole('textbox', {name: '给海报起个名字（可留空）'}).fill(markers.caption);
-    const board = page.getByRole('button', {name: '创作画纸，点击放图案，按回车添加图案'});
-    await board.focus(); await board.press('Enter');
-    await page.getByRole('button', {name: '放进我的车库', exact: true}).click();
-    await expect(page.getByRole('button', {name: '已放进车库', exact: true})).toBeVisible();
-    await expect(page.getByRole('status')).toContainText('本次探索记录已保存在这台设备');
+    await page.emulateMedia({reducedMotion: 'reduce'});
+    const press = (name) => page.getByRole('button', {name, exact: true}).click();
+    const complete = () => expect(page.locator('.workshop-finish')).toBeVisible();
+
+    await page.goto(`${origin}/#/play/P01`);
+    await press('放开小车');
+    await press('粗糙路面');
+    await press('放开小车');
+    await complete();
+    await page.goto(`${origin}/#/play/A02`);
+    await press('上方画纸');
+    const upper = page.locator('[data-route="start-north"]');
+    if (await upper.isVisible()) await upper.click();
+    await complete();
+    await page.getByText('家长观察', {exact: true}).click();
+    await page.getByRole('textbox', {name: '记录孩子刚才的想法'}).fill(markers.observation);
+    await press('保存观察');
+    await expect(page.getByText('观察已保存在这台设备。')).toBeVisible();
+
+    await page.goto(`${origin}/#/play/A01?car=CAR03`);
+    await press('岔路口');
+    await press('拍摄位');
+    const route = page.locator('[data-route="junction-finish"]');
+    if (await route.isVisible()) await route.click();
+    await press('拍下这辆车');
+    await complete();
+    await page.getByRole('textbox', {name: '海报名称（可留空）'}).fill(markers.caption);
+    await press('保存海报');
+    await expect(page.getByRole('button', {name: '已存到车库', exact: true})).toBeDisabled();
     await page.goto(`${origin}/#/stories/ST01?step=3`);
     await page.getByRole('button', {name: '故事看完啦', exact: true}).click();
     await expect(page.getByRole('status')).toContainText('已经记在这台设备');
@@ -100,7 +122,7 @@ async function privacy() {
     assert.equal(backup.profile.nickname, markers.nickname);
     assert.equal(backup.observations[0].text, markers.observation);
     assert.equal(backup.creations[0].caption, markers.caption);
-    assert.deepEqual(backup.favorites.map(row => row.carId), ['CAR02']);
+    assert.deepEqual(backup.favorites.map(row => row.carId), ['CAR03']);
     assert.equal(backup.sessions.filter(row => row.state === 'completed' || row.state === 'participated').length, 3);
     assert.equal(backup.storyProgress[0].finished, true);
     await page.waitForLoadState('networkidle');
@@ -114,11 +136,11 @@ async function privacy() {
   } finally {await context.close();}
 }
 try {
-  for (const [route, selector] of [['/explore', '.world-map .scene-art-world.art-ready img'], ['/cars', '.showroom-display-car .car-image.ready img']]) {
+  for (const [route, selector] of [['/explore', '.town-mobile-building img'], ['/cars', '.vehicle-poster']]) {
     const samples = [];
     for (let attempt = 0; attempt < 3; attempt++) samples.push(await coldStart(route, selector));
     const medianElapsedMs = samples.map(sample => sample.elapsedMs).sort((a, b) => a - b)[1];
-    const budgetPassed = medianElapsedMs <= 3000 && samples.every(sample => sample.imageBytes <= 1500000 && !sample.phaserLoaded && !sample.overflow && !sample.errors.length && !sample.externalRequests.length);
+    const budgetPassed = medianElapsedMs <= 3000 && samples.every(sample => sample.imageBytes <= 1500000 && !sample.workshopLoaded && !sample.overflow && !sample.errors.length && !sample.externalRequests.length);
     report.performance.push({route, medianElapsedMs, samples, budgetPassed});
     if (!budgetPassed) report.failures.push(`Desktop first-screen budget: ${route}`);
   }

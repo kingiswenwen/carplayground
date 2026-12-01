@@ -14,7 +14,7 @@ import {assetUrl,content,getCar,selectableCarIds,type Car} from '../domain/conte
 import {brandOrigin,filterCatalogue} from '../domain/catalog';
 import {audio} from '../services/audio';
 import {db,safely,type Creation} from '../services/storage';
-import {ArtworkView} from './Studio';
+import {ArtworkView} from '../components/ArtworkView';
 import vehicleProfiles from '../../content/vehicle-profiles.json';
 const vehicleBayUrl=new URL(assetUrl('town-vehicle-bay'),document.baseURI);
 const vehicleBayStyle={'--town-bay-art':`url("${vehicleBayUrl.href}")`} as CSSProperties;

@@ -1,5 +1,5 @@
 {
-  "id": "r37-vehicle-guide-0.20.0",
+  "id": "r38-town-workshop-0.20.0",
   "schemaVersion": 2,
   "appVersion": "0.20.0",
   "car": {
@@ -38,19 +38,16 @@
   "activities": [
     {
       "id": "E01",
-      "title": "发现颜色",
-      "version": 10,
+      "title": "开车进展厅",
+      "version": 11,
       "domain": "英语",
       "scene": "showroom",
       "mode": "closed",
-      "subtitle": "英语 · 观察颜色，理解 red / blue / white",
-      "instruction": "看展台灯，选一辆同色的小车送上台。",
-      "hint": "点听登场提示，或看灯光的颜色。小车登台后，下一辆会在另一个位置亮灯。",
-      "goal": "观察颜色，理解 red / blue / white",
-      "extension": "把今天见过的颜色找给家人看。",
-      "instructionAudio": "color-red",
-      "hintAudio": "color-hint",
-      "completeAudio": "color-success",
+      "subtitle": "三辆车的旗子颜色不同。开到对应的展门。",
+      "instruction": "三辆车的旗子颜色不同。开到对应的展门。",
+      "hint": "先看看小车、目的地和刚才停下的地方。一处一处改，再试一遍。",
+      "goal": "三辆车的旗子颜色不同。开到对应的展门。",
+      "extension": "重玩时换一个题面，对比车辆、路线或摆放变化带来的结果。",
       "carIds": [
         "CAR01",
         "CAR03",
@@ -124,19 +121,16 @@
     },
     {
       "id": "E02",
-      "title": "汽车的身体",
-      "version": 10,
+      "title": "傍晚接朋友",
+      "version": 11,
       "domain": "英语",
       "scene": "showroom",
       "mode": "closed",
-      "subtitle": "英语 · 把真实部件和英语声音对应",
-      "instruction": "用手转车轮，试试打开车门、点亮车灯。",
-      "hint": "拖动车轮可以继续转，门和灯都可以再点一次关上。",
-      "goal": "点实物部件，观察车轮、车门和车灯的作用",
-      "extension": "给玩具车的车轮、车门和车灯取名字。",
-      "instructionAudio": "parts-task",
-      "hintAudio": "parts-hint",
-      "completeAudio": "wheel",
+      "subtitle": "朋友要搭车回家。开门请他上车，关门再开过暗路。",
+      "instruction": "朋友要搭车回家。开门请他上车，关门再开过暗路。",
+      "hint": "先看看小车、目的地和刚才停下的地方。一处一处改，再试一遍。",
+      "goal": "朋友要搭车回家。开门请他上车，关门再开过暗路。",
+      "extension": "重玩时换一个题面，对比车辆、路线或摆放变化带来的结果。",
       "carIds": [
         "CAR01",
         "CAR03",
@@ -210,19 +204,16 @@
     },
     {
       "id": "E03",
-      "title": "出发和停止",
-      "version": 11,
+      "title": "帮两辆车过路口",
+      "version": 12,
       "domain": "英语",
       "scene": "parking",
       "mode": "closed",
-      "subtitle": "英语 · 理解 go 和 stop 的动作",
-      "instruction": "把小车推到停止线前，等行人过完。绿灯亮了，再推车过路口。",
-      "hint": "红灯时先等一等，看看行人有没有走完。",
-      "goal": "观察红绿灯与出发、停止的对应",
-      "extension": "和家人玩一轮出发、停止的动作游戏。",
-      "instructionAudio": "activity-E03",
-      "hintAudio": "hint-E03",
-      "completeAudio": "phrase-stop",
+      "subtitle": "先让行人走，再让两侧小车通过路口。",
+      "instruction": "先让行人走，再让两侧小车通过路口。",
+      "hint": "先看看小车、目的地和刚才停下的地方。一处一处改，再试一遍。",
+      "goal": "先让行人走，再让两侧小车通过路口。",
+      "extension": "重玩时换一个题面，对比车辆、路线或摆放变化带来的结果。",
       "carIds": [
         "CAR01",
         "CAR03",
@@ -296,19 +287,16 @@
     },
     {
       "id": "M01",
-      "title": "小车回家",
-      "version": 10,
+      "title": "两辆车都要回家",
+      "version": 11,
       "domain": "数学",
       "scene": "parking",
       "mode": "closed",
-      "subtitle": "数学 · 一辆车对应一个位置",
-      "instruction": "找没有挡板的空位。把小车开进去，一辆车停一个位置。",
-      "hint": "挡板前要停下，看看另一格有没有空位。",
-      "goal": "一辆车对应一个位置",
-      "extension": "用两辆玩具车和两张纸再玩一次。",
-      "instructionAudio": "parking-task",
-      "hintAudio": "parking-hint",
-      "completeAudio": "parking-success",
+      "subtitle": "两辆车要去相反方向。先找一处地方让行。",
+      "instruction": "两辆车要去相反方向。先找一处地方让行。",
+      "hint": "先看看小车、目的地和刚才停下的地方。一处一处改，再试一遍。",
+      "goal": "两辆车要去相反方向。先找一处地方让行。",
+      "extension": "重玩时换一个题面，对比车辆、路线或摆放变化带来的结果。",
       "carIds": [
         "CAR01",
         "CAR03",
@@ -382,19 +370,16 @@
     },
     {
       "id": "M02",
-      "title": "还缺几个车位",
-      "version": 10,
+      "title": "给广场画车位",
+      "version": 11,
       "domain": "数学",
       "scene": "parking",
       "mode": "closed",
-      "subtitle": "数学 · 观察数量与分合",
-      "instruction": "看看排队的小车够不够停。拖一块车位板到空地，再让等待的小车开进去。",
-      "hint": "先数空位和等候的小车。浅棕色空地可以铺车位。",
-      "goal": "观察数量与分合",
-      "extension": "拿积木当车位，试试添一个、少一个。",
-      "instructionAudio": "activity-M02",
-      "hintAudio": "hint-M02",
-      "completeAudio": "parking-success",
+      "subtitle": "画出能停三辆车的车位，同时留出转弯口。",
+      "instruction": "画出能停三辆车的车位，同时留出转弯口。",
+      "hint": "先看看小车、目的地和刚才停下的地方。一处一处改，再试一遍。",
+      "goal": "画出能停三辆车的车位，同时留出转弯口。",
+      "extension": "重玩时换一个题面，对比车辆、路线或摆放变化带来的结果。",
       "carIds": [
         "CAR01",
         "CAR03",
@@ -468,19 +453,16 @@
     },
     {
       "id": "M03",
-      "title": "车位够不够",
-      "version": 10,
+      "title": "给末班长车留出路",
+      "version": 11,
       "domain": "数学",
       "scene": "parking",
       "mode": "closed",
-      "subtitle": "数学 · 比较数量，区分足够、不够和有余",
-      "instruction": "先停小车，给晚来的长车留一格长车位。",
-      "hint": "长车装不进短格。长格如果停了小车，可以先挪小车。",
-      "goal": "三辆车配四个车位，观察停好后仍有空位",
-      "extension": "把杯子和家人数配一配，看看够不够。",
-      "instructionAudio": "activity-M03",
-      "hintAudio": "hint-M03",
-      "completeAudio": "parking-success",
+      "subtitle": "长车在等。给它留位，之后还要开到出口。",
+      "instruction": "长车在等。给它留位，之后还要开到出口。",
+      "hint": "先看看小车、目的地和刚才停下的地方。一处一处改，再试一遍。",
+      "goal": "长车在等。给它留位，之后还要开到出口。",
+      "extension": "重玩时换一个题面，对比车辆、路线或摆放变化带来的结果。",
       "carIds": [
         "CAR01",
         "CAR03",
@@ -554,19 +536,16 @@
     },
     {
       "id": "M04",
-      "title": "红蓝车队",
-      "version": 10,
+      "title": "排一列巡游车队",
+      "version": 11,
       "domain": "数学",
       "scene": "parking",
       "mode": "closed",
-      "subtitle": "数学 · 发现并延续重复规律",
-      "instruction": "看颜色怎样重复，接上队尾两辆车。下一队会换一种顺序。",
-      "hint": "看看前面哪几个颜色反复出现，再接到队尾。",
-      "goal": "发现并延续重复规律",
-      "extension": "用两种颜色的积木排出自己的队伍。",
-      "instructionAudio": "activity-M04",
-      "hintAudio": "hint-M04",
-      "completeAudio": "red",
+      "subtitle": "让红旗、蓝旗、红旗依次经过观察窗。车过了之后可从环道回来。",
+      "instruction": "让红旗、蓝旗、红旗依次经过观察窗。车过了之后可从环道回来。",
+      "hint": "先看看小车、目的地和刚才停下的地方。一处一处改，再试一遍。",
+      "goal": "让红旗、蓝旗、红旗依次经过观察窗。车过了之后可从环道回来。",
+      "extension": "重玩时换一个题面，对比车辆、路线或摆放变化带来的结果。",
       "carIds": [
         "CAR01",
         "CAR03",
@@ -640,19 +619,16 @@
     },
     {
       "id": "C01",
-      "title": "我喜欢这辆车",
-      "version": 10,
+      "title": "布置我的试驾展",
+      "version": 11,
       "domain": "中文表达",
       "scene": "showroom",
       "mode": "open",
-      "subtitle": "中文表达 · 用自己的话描述观察与喜好",
-      "instruction": "为爱车摆一盏灯、一个站牌或喜欢的背景，再从观众席看。",
-      "hint": "道具可以移动，也可以选中后移除。准备好就把展位保存到车库。",
-      "goal": "自由布景与可选亲子描述；只记录参与，不自动评判表达",
-      "extension": "家长可以回应：你注意到了什么细节？",
-      "instructionAudio": "activity-C01",
-      "hintAudio": "hint-C01",
-      "completeAudio": "phrase-look",
+      "subtitle": "把展台移出转角，再开爱车绕到展台旁。也可以自己添轮印。",
+      "instruction": "把展台移出转角，再开爱车绕到展台旁。也可以自己添轮印。",
+      "hint": "先看看小车、目的地和刚才停下的地方。一处一处改，再试一遍。",
+      "goal": "把展台移出转角，再开爱车绕到展台旁。也可以自己添轮印。",
+      "extension": "重玩时换一个题面，对比车辆、路线或摆放变化带来的结果。",
       "carIds": [
         "CAR01",
         "CAR03",
@@ -726,19 +702,16 @@
     },
     {
       "id": "C02",
-      "title": "先做什么",
-      "version": 10,
+      "title": "导演一段送货短片",
+      "version": 11,
       "domain": "中文表达",
       "scene": "travel",
       "mode": "closed",
-      "subtitle": "中文表达 · 理解顺序并尝试讲述过程",
-      "instruction": "把三件物品排进顺序，再让小车照着演一遍。",
-      "hint": "关车门和扣安全带可以交换顺序；两件事都做完才能出发。",
-      "goal": "理解顺序并尝试讲述过程",
-      "extension": "讲讲今天出门前，你先做了什么。",
-      "instructionAudio": "activity-C02",
-      "hintAudio": "hint-C02",
-      "completeAudio": "sequence-go",
+      "subtitle": "按装货、出发、到站、卸货的先后演一遍。",
+      "instruction": "按装货、出发、到站、卸货的先后演一遍。",
+      "hint": "先看看小车、目的地和刚才停下的地方。一处一处改，再试一遍。",
+      "goal": "按装货、出发、到站、卸货的先后演一遍。",
+      "extension": "重玩时换一个题面，对比车辆、路线或摆放变化带来的结果。",
       "carIds": [
         "CAR01",
         "CAR03",
@@ -812,19 +785,16 @@
     },
     {
       "id": "C03",
-      "title": "接着讲下去",
-      "version": 10,
+      "title": "让爱车续演下一幕",
+      "version": 11,
       "domain": "中文表达",
       "scene": "travel",
       "mode": "open",
-      "subtitle": "中文表达 · 展开想象并连贯表达",
-      "instruction": "移动小车、贴上物件或打开门，再把故事接到第二幕。",
-      "hint": "第一幕的动作会带来不同物件。点播放，把自己做过的动作演一遍。",
-      "goal": "自由编排场景与可选讲述；不自动判断连贯表达",
-      "extension": "轮流接一句，把小故事讲给家人听。",
-      "instructionAudio": "activity-C03",
-      "hintAudio": "hint-C03",
-      "completeAudio": "hint-C03",
+      "subtitle": "装上故事的道具，开去公园或工坊。道具会留在开到下一幕的车上。",
+      "instruction": "装上故事的道具，开去公园或工坊。道具会留在开到下一幕的车上。",
+      "hint": "先看看小车、目的地和刚才停下的地方。一处一处改，再试一遍。",
+      "goal": "装上故事的道具，开去公园或工坊。道具会留在开到下一幕的车上。",
+      "extension": "重玩时换一个题面，对比车辆、路线或摆放变化带来的结果。",
       "carIds": [
         "CAR01",
         "CAR03",
@@ -898,19 +868,16 @@
     },
     {
       "id": "S01",
-      "title": "什么会滚",
-      "version": 10,
+      "title": "给同一辆小车换底座",
+      "version": 11,
       "domain": "科学",
       "scene": "workshop",
       "mode": "open",
-      "subtitle": "科学 · 先预测，再观察和比较",
-      "instruction": "先猜球和方块谁会走得更远，再一起放开。换个坡面比一比。",
-      "hint": "看两个停点，不用猜对也可以继续观察。",
-      "goal": "先预测，再观察和比较",
-      "extension": "找一个球和一个盒子，在安全平面试一试。",
-      "instructionAudio": "activity-S01",
-      "hintAudio": "hint-S01",
-      "completeAudio": "hint-S01",
+      "subtitle": "同样推力，先试车轮底座，再试平滑底座。看小车停在哪里。",
+      "instruction": "同样推力，先试车轮底座，再试平滑底座。看小车停在哪里。",
+      "hint": "先看看小车、目的地和刚才停下的地方。一处一处改，再试一遍。",
+      "goal": "同样推力，先试车轮底座，再试平滑底座。看小车停在哪里。",
+      "extension": "重玩时换一个题面，对比车辆、路线或摆放变化带来的结果。",
       "carIds": [
         "CAR01",
         "CAR03",
@@ -984,19 +951,16 @@
     },
     {
       "id": "S02",
-      "title": "车灯和影子",
-      "version": 10,
+      "title": "用车灯照出这条路",
+      "version": 11,
       "domain": "科学",
       "scene": "workshop",
       "mode": "open",
-      "subtitle": "科学 · 改变光源位置，观察影子方向",
-      "instruction": "把灯移到一侧并松手留住影子，再换另一侧比较。",
-      "hint": "淡一点的影子是上一次留下的，深色的是现在的。",
-      "goal": "改变光源位置，观察影子方向",
-      "extension": "和大人在墙上玩手影，别用强光照眼睛。",
-      "instructionAudio": "activity-S02",
-      "hintAudio": "hint-S02",
-      "completeAudio": "light",
+      "subtitle": "灯照着同一只路牌。试着换个停车距离，看看影子到了哪里。",
+      "instruction": "灯照着同一只路牌。试着换个停车距离，看看影子到了哪里。",
+      "hint": "先看看小车、目的地和刚才停下的地方。一处一处改，再试一遍。",
+      "goal": "灯照着同一只路牌。试着换个停车距离，看看影子到了哪里。",
+      "extension": "重玩时换一个题面，对比车辆、路线或摆放变化带来的结果。",
       "carIds": [
         "CAR01",
         "CAR03",
@@ -1070,19 +1034,16 @@
     },
     {
       "id": "S03",
-      "title": "雨天出发",
-      "version": 10,
+      "title": "把干燥的礼物送到",
+      "version": 11,
       "domain": "科学",
       "scene": "travel",
       "mode": "closed",
-      "subtitle": "科学 · 观察天气并选择合适物品",
-      "instruction": "外面下雨了，带什么能帮你挡雨？",
-      "hint": "把物品放到纸卡上方，点云朵，看看纸卡会不会湿。",
-      "goal": "用相同的雨滴试两种准备方式，观察纸卡的干湿",
-      "extension": "看看窗外的天气，说说地面和天空。",
-      "instructionAudio": "activity-S03",
-      "hintAudio": "hint-S03",
-      "completeAudio": "rain",
+      "subtitle": "礼物怕雨，可以把盖子合上，也可以走遮雨路。",
+      "instruction": "礼物怕雨，可以把盖子合上，也可以走遮雨路。",
+      "hint": "先看看小车、目的地和刚才停下的地方。一处一处改，再试一遍。",
+      "goal": "礼物怕雨，可以把盖子合上，也可以走遮雨路。",
+      "extension": "重玩时换一个题面，对比车辆、路线或摆放变化带来的结果。",
       "carIds": [
         "CAR01",
         "CAR03",
@@ -1156,19 +1117,16 @@
     },
     {
       "id": "T01",
-      "title": "零件帮什么忙",
-      "version": 10,
+      "title": "小车哪里不对劲",
+      "version": 11,
       "domain": "动手思考",
       "scene": "workshop",
       "mode": "closed",
-      "subtitle": "动手思考 · 把部件与功能建立联系",
-      "instruction": "小车要滚起来，乘客要上车，出口还会变暗。看看各需要哪个部件。",
-      "hint": "轮子帮忙滚动，车门让乘客进出，车灯在暗处照亮道路。",
-      "goal": "触摸真实部件，观察轮转、灯亮和车门位置",
-      "extension": "观察玩具车，试着说说每个部件帮什么忙。",
-      "instructionAudio": "activity-T01",
-      "hintAudio": "hint-T01",
-      "completeAudio": "zh-wheel",
+      "subtitle": "先试一段路。听听和看看哪里需要检查，然后回头修一处。",
+      "instruction": "先试一段路。听听和看看哪里需要检查，然后回头修一处。",
+      "hint": "先看看小车、目的地和刚才停下的地方。一处一处改，再试一遍。",
+      "goal": "先试一段路。听听和看看哪里需要检查，然后回头修一处。",
+      "extension": "重玩时换一个题面，对比车辆、路线或摆放变化带来的结果。",
       "carIds": [
         "CAR01",
         "CAR03",
@@ -1242,19 +1200,16 @@
     },
     {
       "id": "T02",
-      "title": "给小车搭桥",
-      "version": 10,
+      "title": "让运货车过桥",
+      "version": 11,
       "domain": "动手思考",
       "scene": "workshop",
       "mode": "closed",
-      "subtitle": "动手思考 · 比较长度、尝试并调整方案",
-      "instruction": "让桥板搭在两边的石头上，再推小车试试。过河后，前面还有更宽的一段。",
-      "hint": "桥板要搭住两块桥石。到了更宽的河段，可以打开岸边木料棚。",
-      "goal": "比较长度、尝试并调整方案",
-      "extension": "和大人用积木搭桥，只让玩具车通过。",
-      "instructionAudio": "activity-T02",
-      "hintAudio": "hint-T02",
-      "completeAudio": "phrase-go",
+      "subtitle": "让运货车过河。桥板要够长，还得托住车上的货。",
+      "instruction": "让运货车过河。桥板要够长，还得托住车上的货。",
+      "hint": "先看看小车、目的地和刚才停下的地方。一处一处改，再试一遍。",
+      "goal": "让运货车过河。桥板要够长，还得托住车上的货。",
+      "extension": "重玩时换一个题面，对比车辆、路线或摆放变化带来的结果。",
       "carIds": [
         "CAR01",
         "CAR03",
@@ -1328,19 +1283,16 @@
     },
     {
       "id": "T03",
-      "title": "把路连起来",
-      "version": 10,
+      "title": "铺一条车能开过去的路",
+      "version": 11,
       "domain": "动手思考",
       "scene": "parking",
       "mode": "closed",
-      "subtitle": "动手思考 · 规划路径并检查连接",
-      "instruction": "转动路块，再让小车试路。遇到断口，转一转接起来。",
-      "hint": "两个开口要对上。遇到封路可以从旁边绕。",
-      "goal": "固定形状路块旋转连接，由直路到转弯再到完整路线",
-      "extension": "用纸条在桌上连一条路。",
-      "instructionAudio": "activity-T03",
-      "hintAudio": "hint-T03",
-      "completeAudio": "phrase-go",
+      "subtitle": "转好路块，分别试跑上路和下路。",
+      "instruction": "转好路块，分别试跑上路和下路。",
+      "hint": "先看看小车、目的地和刚才停下的地方。一处一处改，再试一遍。",
+      "goal": "转好路块，分别试跑上路和下路。",
+      "extension": "重玩时换一个题面，对比车辆、路线或摆放变化带来的结果。",
       "carIds": [
         "CAR01",
         "CAR03",
@@ -1414,19 +1366,16 @@
     },
     {
       "id": "H01",
-      "title": "去看看",
-      "version": 10,
+      "title": "把包裹送到公园",
+      "version": 11,
       "domain": "社会与人文",
       "scene": "travel",
       "mode": "open",
-      "subtitle": "社会与人文 · 认识场所和不同的公共体验",
-      "instruction": "带小车到一个地方，看看里面有什么。",
-      "hint": "开车到一个地方，动手看一件东西，再回地图去下一站。",
-      "goal": "选择目的地，到达后操作实物，观察由此出现的发现",
-      "extension": "下一次出门，观察一个你感兴趣的地方。",
-      "instructionAudio": "activity-H01",
-      "hintAudio": "hint-H01",
-      "completeAudio": "phrase-look",
+      "subtitle": "两件包裹要送去公园。挑辆车，看看走哪条路。",
+      "instruction": "两件包裹要送去公园。挑辆车，看看走哪条路。",
+      "hint": "先看看小车、目的地和刚才停下的地方。一处一处改，再试一遍。",
+      "goal": "两件包裹要送去公园。挑辆车，看看走哪条路。",
+      "extension": "重玩时换一个题面，对比车辆、路线或摆放变化带来的结果。",
       "carIds": [
         "CAR01",
         "CAR03",
@@ -1500,19 +1449,16 @@
     },
     {
       "id": "H02",
-      "title": "谁能帮忙",
-      "version": 10,
+      "title": "叫伙伴车一起修路",
+      "version": 11,
       "domain": "社会与人文",
       "scene": "workshop",
       "mode": "closed",
-      "subtitle": "社会与人文 · 认识职业与合作",
-      "instruction": "看伙伴旁边的轮胎、泥点和箱子。把合适的工具交给他们，看怎么用。",
-      "hint": "扳手检查轮胎，海绵能擦泥点，推车能载箱子。",
-      "goal": "为维修、清洁和搬运伙伴匹配合适工具，观察帮助用途",
-      "extension": "和家人说说，今天是谁帮助了我们。",
-      "instructionAudio": "activity-H02",
-      "hintAudio": "hint-H02",
-      "completeAudio": "help-please",
+      "subtitle": "送去一块维修板，把停着的爱车接回家。",
+      "instruction": "送去一块维修板，把停着的爱车接回家。",
+      "hint": "先看看小车、目的地和刚才停下的地方。一处一处改，再试一遍。",
+      "goal": "送去一块维修板，把停着的爱车接回家。",
+      "extension": "重玩时换一个题面，对比车辆、路线或摆放变化带来的结果。",
       "carIds": [
         "CAR01",
         "CAR03",
@@ -1586,19 +1532,16 @@
     },
     {
       "id": "H03",
-      "title": "泡泡洗车屋",
-      "version": 10,
+      "title": "开车做一次养护",
+      "version": 11,
       "domain": "社会与人文",
       "scene": "parking",
       "mode": "closed",
-      "subtitle": "社会与人文 · 理解轮流、等待和公平使用",
-      "instruction": "先冲掉浮尘。第二辆车有深色泥点，要用海绵，再冲掉泡沫。",
-      "hint": "喷水清浮尘和泡沫，用海绵擦深色泥点。",
-      "goal": "依次为两辆车清洗，前一辆洗好后交换",
-      "extension": "和家人轮流用一个玩具，试着说轮到你啦。",
-      "instructionAudio": "activity-H03",
-      "hintAudio": "hint-H03",
-      "completeAudio": "water",
+      "subtitle": "两辆车的泥点不一样。把它们开到工位，处理后试试能不能走。",
+      "instruction": "两辆车的泥点不一样。把它们开到工位，处理后试试能不能走。",
+      "hint": "先看看小车、目的地和刚才停下的地方。一处一处改，再试一遍。",
+      "goal": "两辆车的泥点不一样。把它们开到工位，处理后试试能不能走。",
+      "extension": "重玩时换一个题面，对比车辆、路线或摆放变化带来的结果。",
       "carIds": [
         "CAR01",
         "CAR03",
@@ -1672,19 +1615,16 @@
     },
     {
       "id": "A01",
-      "title": "车展海报",
-      "version": 10,
+      "title": "给试驾的小车拍海报",
+      "version": 11,
       "domain": "艺术创作",
       "scene": "showroom",
       "mode": "open",
-      "subtitle": "艺术创作 · 自由构图、配色与表达",
-      "instruction": "选颜色，拖贴纸到纸上。可以换颜色、移动或撤回，满意了再保存海报。",
-      "hint": "可以换画纸、点颜色，再放叶子、太阳或星星。",
-      "goal": "自由构图和配色，保存参与作品，不评判创作水平",
-      "extension": "向家人介绍你设计的海报。",
-      "instructionAudio": "activity-A01",
-      "hintAudio": "hint-A01",
-      "completeAudio": "hint-A01",
+      "subtitle": "从你选的方向开上拍摄位，再按相机拍海报。",
+      "instruction": "从你选的方向开上拍摄位，再按相机拍海报。",
+      "hint": "先看看小车、目的地和刚才停下的地方。一处一处改，再试一遍。",
+      "goal": "从你选的方向开上拍摄位，再按相机拍海报。",
+      "extension": "重玩时换一个题面，对比车辆、路线或摆放变化带来的结果。",
       "carIds": [
         "CAR01",
         "CAR03",
@@ -1758,19 +1698,16 @@
     },
     {
       "id": "A02",
-      "title": "轮印花纹",
-      "version": 10,
+      "title": "开车画一张轮印图",
+      "version": 11,
       "domain": "艺术创作",
       "scene": "showroom",
       "mode": "open",
-      "subtitle": "艺术创作 · 探索图案、重复与视觉表达",
-      "instruction": "选轮纹和颜色，推小车在画纸上留下一串轮印。",
-      "hint": "换条路线或换轮纹再推一次，看看交叠的位置。可以撤回上一趟。",
-      "goal": "推车留下轮印，观察重复和颜色，保存参与作品",
-      "extension": "用可清洗材料和玩具车，在大人陪伴下印一印。",
-      "instructionAudio": "activity-A02",
-      "hintAudio": "hint-A02",
-      "completeAudio": "hint-A02",
+      "subtitle": "给爱车换个轮胎样式，开过画纸。每一段都会留下轮印。",
+      "instruction": "给爱车换个轮胎样式，开过画纸。每一段都会留下轮印。",
+      "hint": "先看看小车、目的地和刚才停下的地方。一处一处改，再试一遍。",
+      "goal": "给爱车换个轮胎样式，开过画纸。每一段都会留下轮印。",
+      "extension": "重玩时换一个题面，对比车辆、路线或摆放变化带来的结果。",
       "carIds": [
         "CAR01",
         "CAR03",
@@ -1844,19 +1781,16 @@
     },
     {
       "id": "L01",
-      "title": "出发准备",
-      "version": 10,
+      "title": "装好一家人的出游车",
+      "version": 11,
       "domain": "生活习惯",
       "scene": "travel",
       "mode": "closed",
-      "subtitle": "生活习惯 · 根据情境做准备并关注乘车安全",
-      "instruction": "晴天去公园。把水放进包，给座位扣好安全带，再开车出门。",
-      "hint": "可以先扣安全带，也可以先装水。车停在门口时，看看还缺什么。",
-      "goal": "晴天出游带水并扣好模拟安全带，实际操作车辆通过出口",
-      "extension": "出门前和家人一起检查自己的小背包。",
-      "instructionAudio": "activity-L01",
-      "hintAudio": "hint-L01",
-      "completeAudio": "sequence-go",
+      "subtitle": "接上乘客，装好水、扣安全带，再去公园。",
+      "instruction": "接上乘客，装好水、扣安全带，再去公园。",
+      "hint": "先看看小车、目的地和刚才停下的地方。一处一处改，再试一遍。",
+      "goal": "接上乘客，装好水、扣安全带，再去公园。",
+      "extension": "重玩时换一个题面，对比车辆、路线或摆放变化带来的结果。",
       "carIds": [
         "CAR01",
         "CAR03",
@@ -1930,19 +1864,16 @@
     },
     {
       "id": "L02",
-      "title": "请你帮帮我",
-      "version": 10,
+      "title": "小镇救援出动",
+      "version": 11,
       "domain": "生活习惯",
       "scene": "parking",
       "mode": "open",
-      "subtitle": "生活习惯 · 识别感受，尝试表达需要与求助",
-      "instruction": "推推小车看看。遇到挡板，可以招手、喊伙伴或递出求助卡。",
-      "hint": "伙伴过来挪开挡板后，再推小车通过。",
-      "goal": "在小车遇到困难的场景中尝试向同伴求助，记录参与不评判表达",
-      "extension": "告诉家人你希望得到怎样的帮助。",
-      "instructionAudio": "activity-L02",
-      "hintAudio": "hint-L02",
-      "completeAudio": "help-please",
+      "subtitle": "爱车的轮子卡住了。试试在轮下铺垫，或叫伙伴车帮忙。",
+      "instruction": "爱车的轮子卡住了。试试在轮下铺垫，或叫伙伴车帮忙。",
+      "hint": "先看看小车、目的地和刚才停下的地方。一处一处改，再试一遍。",
+      "goal": "爱车的轮子卡住了。试试在轮下铺垫，或叫伙伴车帮忙。",
+      "extension": "重玩时换一个题面，对比车辆、路线或摆放变化带来的结果。",
       "carIds": [
         "CAR01",
         "CAR03",
@@ -2016,19 +1947,16 @@
     },
     {
       "id": "L03",
-      "title": "整理车库",
-      "version": 10,
+      "title": "给明早出门的车归位",
+      "version": 11,
       "domain": "生活习惯",
       "scene": "parking",
       "mode": "closed",
-      "subtitle": "生活习惯 · 按同一特征分类并整理物品",
-      "instruction": "先按颜色停车，再换挂牌，按车身长短整理。",
-      "hint": "看车库挂牌：颜色找同色，横尺比较长短。",
-      "goal": "按可见车身颜色配对整理",
-      "extension": "选一种方法，把玩具车整理回家。",
-      "instructionAudio": "activity-L03",
-      "hintAudio": "hint-L03",
-      "completeAudio": "parking-success",
+      "subtitle": "红旗车停进红棚，蓝旗车停进蓝棚。再让明早出门的红旗车开到门口。",
+      "instruction": "红旗车停进红棚，蓝旗车停进蓝棚。再让明早出门的红旗车开到门口。",
+      "hint": "先看看小车、目的地和刚才停下的地方。一处一处改，再试一遍。",
+      "goal": "红旗车停进红棚，蓝旗车停进蓝棚。再让明早出门的红旗车开到门口。",
+      "extension": "重玩时换一个题面，对比车辆、路线或摆放变化带来的结果。",
       "carIds": [
         "CAR01",
         "CAR03",
@@ -2102,19 +2030,16 @@
     },
     {
       "id": "P01",
-      "version": 9,
-      "title": "推一推跑车",
-      "subtitle": "推力、路面与慢慢停下",
+      "version": 10,
+      "title": "看看小车停在哪里",
+      "subtitle": "同一辆小车分别开上两种路面，看看停在哪里。",
       "domain": "科学",
       "scene": "parking",
       "mode": "open",
-      "instruction": "推一辆车，两辆车会接受同样的推动。",
-      "hint": "看看两辆车的停点，再交换路面，用同样的力试一次。",
-      "goal": "在同一起点和推力下交换光滑与粗糙路面，比较两次滑行停点；只记录探索",
-      "extension": "在平地上轻推玩具车，比较毛巾和光滑地面；别在道路上实验。",
-      "instructionAudio": "physics-invite-surface",
-      "hintAudio": "hint-P01",
-      "completeAudio": "physics-why-surface",
+      "instruction": "同一辆小车分别开上两种路面，看看停在哪里。",
+      "hint": "先看看小车、目的地和刚才停下的地方。一处一处改，再试一遍。",
+      "goal": "同一辆小车分别开上两种路面，看看停在哪里。",
+      "extension": "重玩时换一个题面，对比车辆、路线或摆放变化带来的结果。",
       "carIds": [
         "CAR01",
         "CAR03",
@@ -2188,19 +2113,16 @@
     },
     {
       "id": "T04",
-      "version": 9,
-      "title": "装好自己的跑车",
-      "subtitle": "车身与车轮拼装",
+      "version": 10,
+      "title": "造辆能过试车场的车",
+      "subtitle": "车要穿过窄门，再越过一个小凸起。试试底盘和轮子。",
       "domain": "动手思考",
       "scene": "workshop",
       "mode": "closed",
-      "instruction": "把车身和两个轮子装好，再推车试走。可以取下轮子换位置。",
-      "hint": "小车要靠两只轮子平稳滚过去。少一只轮子可以先试，再装好。",
-      "goal": "观察生成跑车的车身和两个车轮，拖装或点放完成",
-      "extension": "拿一张打印的车图，和家人一起分成几块大拼图，再拼回去。",
-      "instructionAudio": "assembly-body",
-      "hintAudio": "hint-T04",
-      "completeAudio": "phrase-go",
+      "instruction": "车要穿过窄门，再越过一个小凸起。试试底盘和轮子。",
+      "hint": "先看看小车、目的地和刚才停下的地方。一处一处改，再试一遍。",
+      "goal": "车要穿过窄门，再越过一个小凸起。试试底盘和轮子。",
+      "extension": "重玩时换一个题面，对比车辆、路线或摆放变化带来的结果。",
       "carIds": [
         "CAR01",
         "CAR03",
@@ -2416,174 +2338,6 @@
     },
     "try-again": {
       "text": "再观察一下，也可以点需要帮忙。",
-      "locale": "zh-CN"
-    },
-    "activity-E03": {
-      "text": "绿灯出发，红灯停一停。",
-      "locale": "zh-CN"
-    },
-    "hint-E03": {
-      "text": "先看看信号灯，再选择出发或停止。",
-      "locale": "zh-CN"
-    },
-    "activity-M02": {
-      "text": "小车都有位置吗？还需要几个？",
-      "locale": "zh-CN"
-    },
-    "hint-M02": {
-      "text": "先把有位置的小车配好，再数数剩下的。",
-      "locale": "zh-CN"
-    },
-    "activity-M03": {
-      "text": "看看这些车位，是多了、少了，还是刚刚好？",
-      "locale": "zh-CN"
-    },
-    "hint-M03": {
-      "text": "一辆车和一个车位配在一起看看。",
-      "locale": "zh-CN"
-    },
-    "activity-M04": {
-      "text": "红、蓝、红、蓝，下一辆是谁？",
-      "locale": "zh-CN"
-    },
-    "hint-M04": {
-      "text": "跟着前面的颜色，一辆一辆读一读。",
-      "locale": "zh-CN"
-    },
-    "activity-C01": {
-      "text": "这辆车哪里最吸引你？说给家人听。",
-      "locale": "zh-CN"
-    },
-    "hint-C01": {
-      "text": "可以说颜色、形状，也可以说你想和它去哪里。",
-      "locale": "zh-CN"
-    },
-    "activity-C02": {
-      "text": "去公园前，先做什么，再做什么？",
-      "locale": "zh-CN"
-    },
-    "hint-C02": {
-      "text": "先准备好物品，再请大人确认安全带，最后出发。",
-      "locale": "zh-CN"
-    },
-    "activity-C03": {
-      "text": "小车来到一棵大树旁，接下来会发生什么？",
-      "locale": "zh-CN"
-    },
-    "hint-C03": {
-      "text": "可以想想遇见了谁、发现了什么、心情怎么样。",
-      "locale": "zh-CN"
-    },
-    "activity-S01": {
-      "text": "先猜一猜：小球和方块，谁更容易滚起来？",
-      "locale": "zh-CN"
-    },
-    "hint-S01": {
-      "text": "看看它们的表面，再试一次观察结果。",
-      "locale": "zh-CN"
-    },
-    "activity-S02": {
-      "text": "移动小灯，看看影子跑到哪里。",
-      "locale": "zh-CN"
-    },
-    "hint-S02": {
-      "text": "把灯移到左边，再移到右边，比较影子。",
-      "locale": "zh-CN"
-    },
-    "activity-S03": {
-      "text": "外面下雨了，带什么能帮你挡雨？",
-      "locale": "zh-CN"
-    },
-    "hint-S03": {
-      "text": "看看能遮住雨滴、保护身体的物品。",
-      "locale": "zh-CN"
-    },
-    "activity-T01": {
-      "text": "哪个部件能帮助小车滚动？",
-      "locale": "zh-CN"
-    },
-    "hint-T01": {
-      "text": "看看车轮、车门和车灯各在做什么。",
-      "locale": "zh-CN"
-    },
-    "activity-T02": {
-      "text": "选一块桥板，让小车安全到对岸。",
-      "locale": "zh-CN"
-    },
-    "hint-T02": {
-      "text": "桥板要能搭在两边，先比较它和河的宽度。",
-      "locale": "zh-CN"
-    },
-    "activity-T03": {
-      "text": "转转道路，让小车从出发点到公园。",
-      "locale": "zh-CN"
-    },
-    "hint-T03": {
-      "text": "每一段路的开口都要对上，别让路断开。",
-      "locale": "zh-CN"
-    },
-    "activity-H01": {
-      "text": "选一个地方，带小车去看看。",
-      "locale": "zh-CN"
-    },
-    "hint-H01": {
-      "text": "公园、图书馆、博物馆，各有什么发现？",
-      "locale": "zh-CN"
-    },
-    "activity-H02": {
-      "text": "小车的轮胎需要检查，可以请谁帮忙？",
-      "locale": "zh-CN"
-    },
-    "hint-H02": {
-      "text": "看看每个人的工具和工作。",
-      "locale": "zh-CN"
-    },
-    "activity-H03": {
-      "text": "洗车的位置只有一个，大家轮流来。",
-      "locale": "zh-CN"
-    },
-    "hint-H03": {
-      "text": "一辆车进去，另一辆先等一等，洗好再交换。",
-      "locale": "zh-CN"
-    },
-    "activity-A01": {
-      "text": "给喜欢的小车做一张海报吧。",
-      "locale": "zh-CN"
-    },
-    "hint-A01": {
-      "text": "选背景、放贴纸，再把作品放进车库。",
-      "locale": "zh-CN"
-    },
-    "activity-A02": {
-      "text": "选一个轮印，在画纸上留下你的花纹。",
-      "locale": "zh-CN"
-    },
-    "hint-A02": {
-      "text": "换换颜色，也可以试着重复同一种图案。",
-      "locale": "zh-CN"
-    },
-    "activity-L01": {
-      "text": "要出门去公园啦，一起来准备。",
-      "locale": "zh-CN"
-    },
-    "hint-L01": {
-      "text": "看看天气，带好物品，再请大人检查安全带。",
-      "locale": "zh-CN"
-    },
-    "activity-L02": {
-      "text": "遇到一点困难，怎么把需要告诉别人？",
-      "locale": "zh-CN"
-    },
-    "hint-L02": {
-      "text": "可以说请帮帮我，也可以说我想休息一下。",
-      "locale": "zh-CN"
-    },
-    "activity-L03": {
-      "text": "白色的小车回白色车库，蓝色的小车回蓝色车库。",
-      "locale": "zh-CN"
-    },
-    "hint-L03": {
-      "text": "先点一辆小车，再点同颜色的车库。",
       "locale": "zh-CN"
     },
     "name-CAR01": {
@@ -2832,22 +2586,6 @@
     },
     "place-museum": {
       "text": "博物馆里有不同年代的物品。仔细看，遇到好奇的地方可以问大人。",
-      "locale": "zh-CN"
-    },
-    "activity-P01": {
-      "text": "让小车跑起来，看看它怎样慢慢停下。",
-      "locale": "zh-CN"
-    },
-    "hint-P01": {
-      "text": "先轻轻推一次，再试试大一点的推力。也可以换路面，比较两辆同样的小车。",
-      "locale": "zh-CN"
-    },
-    "activity-T04": {
-      "text": "把真实汽车的小零件，送回它们的轮廓吧。",
-      "locale": "zh-CN"
-    },
-    "hint-T04": {
-      "text": "可以先装最大的车身，再看看两个车轮。点零件，再点相同的轮廓，就能装上。",
       "locale": "zh-CN"
     },
     "physics-invite-push": {
@@ -3169,216 +2907,6 @@
   },
   "assets": [
     {
-      "id": "trip-scene-backdrop",
-      "path": "media/play-scenes/trip/backdrop.webp",
-      "source": "GPT Image master scene edited in place to remove the interactive objects.",
-      "kind": "image",
-      "status": "approved",
-      "width": 1122,
-      "height": 1402,
-      "sha256": "12419fb7399372af235f11d8c92ae8ce7d445aac8be095fa2bd8b0108c812c14"
-    },
-    {
-      "id": "trip-scene-bottle",
-      "path": "media/play-scenes/trip/bottle.webp",
-      "source": "Transparent interactive layer extracted from the matching GPT Image master scene.",
-      "kind": "image",
-      "status": "approved",
-      "width": 112,
-      "height": 202,
-      "sha256": "5ef959b3794f479375b06a1f9be97358c429bcb2d7926494c65962f1ef23db27"
-    },
-    {
-      "id": "trip-scene-hat",
-      "path": "media/play-scenes/trip/hat.webp",
-      "source": "Transparent interactive layer extracted from the matching GPT Image master scene.",
-      "kind": "image",
-      "status": "approved",
-      "width": 309,
-      "height": 189,
-      "sha256": "75b23f3bb7ebbfbce3e5695762114eb135d29211871394d89b6ff2cddb652a1e"
-    },
-    {
-      "id": "trip-scene-belt",
-      "path": "media/play-scenes/trip/belt.webp",
-      "source": "Transparent interactive layer extracted from the matching GPT Image master scene.",
-      "kind": "image",
-      "status": "approved",
-      "width": 264,
-      "height": 191,
-      "sha256": "f93cfcd62492e5a35819f28a8e185eb77472a220048dff1d35dec51a8d313f5f"
-    },
-    {
-      "id": "trip-scene-gate",
-      "path": "media/play-scenes/trip/gate.webp",
-      "source": "Transparent interactive layer extracted from the matching GPT Image master scene.",
-      "kind": "image",
-      "status": "approved",
-      "width": 385,
-      "height": 42,
-      "sha256": "aae632f8a3a7a2ca3b548057a9134f3cdfc58c99461452f269b07032ba272c7d"
-    },
-    {
-      "id": "visit-scene-backdrop",
-      "path": "media/play-scenes/visit/backdrop.webp",
-      "source": "GPT Image master scene edited in place to remove the interactive objects.",
-      "kind": "image",
-      "status": "approved",
-      "width": 1122,
-      "height": 1402,
-      "sha256": "2dd08e780ac839d578b051ed974e2621cd6936b61116fd83dd980538ce14f2d5"
-    },
-    {
-      "id": "visit-scene-park",
-      "path": "media/play-scenes/visit/park.webp",
-      "source": "Transparent interactive layer extracted from the matching GPT Image master scene.",
-      "kind": "image",
-      "status": "approved",
-      "width": 332,
-      "height": 333,
-      "sha256": "d75afcceb653841318a374db802b24ef7352eaa09f7c864819c8e76de774d436"
-    },
-    {
-      "id": "visit-scene-library",
-      "path": "media/play-scenes/visit/library.webp",
-      "source": "Transparent interactive layer extracted from the matching GPT Image master scene.",
-      "kind": "image",
-      "status": "approved",
-      "width": 339,
-      "height": 333,
-      "sha256": "d89bfb7c572aaad5e440d8e999ce26bef010aa9309f84c62f488ad1fc3d847bf"
-    },
-    {
-      "id": "visit-scene-museum",
-      "path": "media/play-scenes/visit/museum.webp",
-      "source": "Transparent interactive layer extracted from the matching GPT Image master scene.",
-      "kind": "image",
-      "status": "approved",
-      "width": 332,
-      "height": 343,
-      "sha256": "f1a274595b237a823e9eb45b2a7587840c97c62f8f093fe72395aed042c3f94c"
-    },
-    {
-      "id": "visit-scene-book",
-      "path": "media/play-scenes/visit/book.webp",
-      "source": "Transparent interactive layer extracted from the matching GPT Image master scene.",
-      "kind": "image",
-      "status": "approved",
-      "width": 78,
-      "height": 57,
-      "sha256": "2623ad32ad30cdf05252d5d078a5dbfb4faa9ec9e910f409056f91a01fd0fc07"
-    },
-    {
-      "id": "sequence-scene-backdrop",
-      "path": "media/play-scenes/sequence/backdrop.webp",
-      "source": "GPT Image master scene edited in place to remove the interactive objects.",
-      "kind": "image",
-      "status": "approved",
-      "width": 1122,
-      "height": 1402,
-      "sha256": "952733d67b9fac4bade8c107285c4a1cc703b09602c420088716a8cbf5f4faf2"
-    },
-    {
-      "id": "sequence-scene-door",
-      "path": "media/play-scenes/sequence/door.webp",
-      "source": "Transparent interactive layer extracted from the matching GPT Image master scene.",
-      "kind": "image",
-      "status": "approved",
-      "width": 300,
-      "height": 288,
-      "sha256": "959a671436554d2828f63003370f20e945409e48b900572ddd929f24d4adc832"
-    },
-    {
-      "id": "sequence-scene-belt",
-      "path": "media/play-scenes/sequence/belt.webp",
-      "source": "Transparent interactive layer extracted from the matching GPT Image master scene.",
-      "kind": "image",
-      "status": "approved",
-      "width": 369,
-      "height": 226,
-      "sha256": "b284da65132414af7b18e9a91c0ffe6555006ba0dc67e0d3544a0e0bb153de97"
-    },
-    {
-      "id": "sequence-scene-flag",
-      "path": "media/play-scenes/sequence/flag.webp",
-      "source": "Transparent interactive layer extracted from the matching GPT Image master scene.",
-      "kind": "image",
-      "status": "approved",
-      "width": 300,
-      "height": 273,
-      "sha256": "7ead51994a22f0e3b002428615eb982aeecfb973d128f3161bc29c9879385a11"
-    },
-    {
-      "id": "story-scene-backdrop",
-      "path": "media/play-scenes/story/backdrop.webp",
-      "source": "GPT Image master scene edited in place to remove the interactive objects.",
-      "kind": "image",
-      "status": "approved",
-      "width": 1122,
-      "height": 1402,
-      "sha256": "366acd1356a9ba85524a2c3e72efebad1c91960d27fffd13817b5d99bea2b9c5"
-    },
-    {
-      "id": "story-scene-door",
-      "path": "media/play-scenes/story/door.webp",
-      "source": "Transparent interactive layer extracted from the matching GPT Image master scene.",
-      "kind": "image",
-      "status": "approved",
-      "width": 235,
-      "height": 330,
-      "sha256": "228eb8b082b8cba3400760d7a30bbb4616202120698317649f8977efa1256647"
-    },
-    {
-      "id": "story-scene-tree",
-      "path": "media/play-scenes/story/tree.webp",
-      "source": "Transparent interactive layer extracted from the matching GPT Image master scene.",
-      "kind": "image",
-      "status": "approved",
-      "width": 273,
-      "height": 296,
-      "sha256": "560865b338e2f1c5cc87461341076e457a7e254b0909e0926b7ed5a84674d489"
-    },
-    {
-      "id": "story-scene-friend",
-      "path": "media/play-scenes/story/friend.webp",
-      "source": "Transparent interactive layer extracted from the matching GPT Image master scene.",
-      "kind": "image",
-      "status": "approved",
-      "width": 265,
-      "height": 306,
-      "sha256": "dd7edaa4f5fd036feb2399deda6e9a4992a85e52783cd1d2972a964727150acc"
-    },
-    {
-      "id": "story-scene-star",
-      "path": "media/play-scenes/story/star.webp",
-      "source": "Transparent interactive layer extracted from the matching GPT Image master scene.",
-      "kind": "image",
-      "status": "approved",
-      "width": 259,
-      "height": 231,
-      "sha256": "f4c971ce08ce4ecdf4e5ddba0c7bbb00d58412aa984c92522f3547b8125b5126"
-    },
-    {
-      "id": "story-scene-garden",
-      "path": "media/play-scenes/story/garden.webp",
-      "source": "GPT Image second story scene, aligned with the first act and prepared with the prop rack empty.",
-      "kind": "image",
-      "status": "approved",
-      "width": 1122,
-      "height": 1402,
-      "sha256": "9fa846768299bfc30ba81d0b951c96257309f0adaeafc9d061b4b51c6cc87ad1"
-    },
-    {
-      "id": "salon-scene-backdrop",
-      "path": "media/play-scenes/salon/backdrop.webp",
-      "source": "GPT Image master scene edited in place to remove the interactive objects.",
-      "kind": "image",
-      "status": "approved",
-      "width": 1122,
-      "height": 1402,
-      "sha256": "45aeb379ab2b23a700a8d84f6673f96ef535c760542398d08e648b7ce781ccd8"
-    },
-    {
       "id": "salon-scene-lamp",
       "path": "media/play-scenes/salon/lamp.webp",
       "source": "Transparent interactive layer extracted from the matching GPT Image master scene.",
@@ -3409,496 +2937,6 @@
       "sha256": "78358c1c8784d3a5253f68116a859308cba1a275d42a44eb3aba527837133293"
     },
     {
-      "id": "road-scene-backdrop",
-      "path": "media/play-scenes/road/backdrop.webp",
-      "source": "GPT Image master scene edited in place to remove the interactive objects.",
-      "kind": "image",
-      "status": "approved",
-      "width": 1122,
-      "height": 1402,
-      "sha256": "64bb07502aa3f3100a406604cb223919b0f17384ac8fca17e9125fd6a1022f1a"
-    },
-    {
-      "id": "road-scene-straight",
-      "path": "media/play-scenes/road/straight.webp",
-      "source": "Transparent interactive layer extracted from the matching GPT Image master scene.",
-      "kind": "image",
-      "status": "approved",
-      "width": 256,
-      "height": 245,
-      "sha256": "5039be7bcd519050841f11d92383a21f7fc27aa5731c11723f33ed010f83b9b6"
-    },
-    {
-      "id": "road-scene-bend",
-      "path": "media/play-scenes/road/bend.webp",
-      "source": "Transparent interactive layer extracted from the matching GPT Image master scene.",
-      "kind": "image",
-      "status": "approved",
-      "width": 259,
-      "height": 245,
-      "sha256": "01fc097f07d7235907267f132b8bcd8cf43af76b2604bc855af1131de34bc59c"
-    },
-    {
-      "id": "crew-scene-backdrop",
-      "path": "media/play-scenes/crew/backdrop.webp",
-      "source": "GPT Image master scene edited in place to remove the interactive objects.",
-      "kind": "image",
-      "status": "approved",
-      "width": 1122,
-      "height": 1402,
-      "sha256": "cca3dde9d3897abf8103bc6f510383b3fe77de87ce736cb376323ea6b36286ea"
-    },
-    {
-      "id": "crew-scene-partner",
-      "path": "media/play-scenes/crew/partner.webp",
-      "source": "Transparent interactive layer extracted from the matching GPT Image master scene.",
-      "kind": "image",
-      "status": "approved",
-      "width": 136,
-      "height": 315,
-      "sha256": "09ff6f836b64f492e47fce8771399cfa3047232379e0cc94c8236e8f4e81111b"
-    },
-    {
-      "id": "crew-scene-barrier",
-      "path": "media/play-scenes/crew/barrier.webp",
-      "source": "Transparent interactive layer extracted from the matching GPT Image master scene.",
-      "kind": "image",
-      "status": "approved",
-      "width": 51,
-      "height": 318,
-      "sha256": "1fafb627b8927264aef824febce53d238130c3e152c716b354290003701de7e0"
-    },
-    {
-      "id": "crew-scene-cart",
-      "path": "media/play-scenes/crew/cart.webp",
-      "source": "Transparent interactive layer extracted from the matching GPT Image master scene.",
-      "kind": "image",
-      "status": "approved",
-      "width": 205,
-      "height": 226,
-      "sha256": "f2db2ef21c0762da31ec0c3e00f07a833d7a4081d1b3e3f333f910340941f3fa"
-    },
-    {
-      "id": "crew-scene-wrench",
-      "path": "media/play-scenes/crew/wrench.webp",
-      "source": "Transparent interactive layer extracted from the matching GPT Image master scene.",
-      "kind": "image",
-      "status": "approved",
-      "width": 227,
-      "height": 89,
-      "sha256": "1f9a7e1195ab49750306f7d212949a27a2b360e520cb78f76ac1d9fc86ee512c"
-    },
-    {
-      "id": "crew-scene-sponge",
-      "path": "media/play-scenes/crew/sponge.webp",
-      "source": "Transparent interactive layer extracted from the matching GPT Image master scene.",
-      "kind": "image",
-      "status": "approved",
-      "width": 175,
-      "height": 106,
-      "sha256": "2b421cd3e4befc8f3493a8b506c14125e4b02192419a38e1eedf2824ba61784d"
-    },
-    {
-      "id": "rain-scene-backdrop",
-      "path": "media/play-scenes/rain/backdrop.webp",
-      "source": "GPT Image master scene edited in place to remove the interactive objects.",
-      "kind": "image",
-      "status": "approved",
-      "width": 1122,
-      "height": 1402,
-      "sha256": "8e7ae15adbff54947d3d760c8493fe6892d9edcd62336aa43b53943a561a4c13"
-    },
-    {
-      "id": "rain-scene-cloud",
-      "path": "media/play-scenes/rain/cloud.webp",
-      "source": "Transparent interactive layer extracted from the matching GPT Image master scene.",
-      "kind": "image",
-      "status": "approved",
-      "width": 304,
-      "height": 173,
-      "sha256": "bd19af63acf556ee2fec3c4c4e3602f2b69a2ebde9ac88c3056b206c06daf2e5"
-    },
-    {
-      "id": "rain-scene-umbrella",
-      "path": "media/play-scenes/rain/umbrella.webp",
-      "source": "Transparent interactive layer extracted from the matching GPT Image master scene.",
-      "kind": "image",
-      "status": "approved",
-      "width": 275,
-      "height": 284,
-      "sha256": "903343e12e07eda9182a64fa310b9fdcc6355a69d680444efcfaa949b464295a"
-    },
-    {
-      "id": "rain-scene-coat",
-      "path": "media/play-scenes/rain/coat.webp",
-      "source": "Transparent interactive layer extracted from the matching GPT Image master scene.",
-      "kind": "image",
-      "status": "approved",
-      "width": 297,
-      "height": 368,
-      "sha256": "6b8e0d3219f48229b146fa6ef03a8a5ccc51da313f1947e284d040c0cbebc21b"
-    },
-    {
-      "id": "rain-scene-cap",
-      "path": "media/play-scenes/rain/cap.webp",
-      "source": "Transparent interactive layer extracted from the matching GPT Image master scene.",
-      "kind": "image",
-      "status": "approved",
-      "width": 250,
-      "height": 224,
-      "sha256": "9d5cec3e8b407fde543dc7449f6bcc207634f094d7784199d3da83a4382824d2"
-    },
-    {
-      "id": "rain-scene-bottle",
-      "path": "media/play-scenes/rain/bottle.webp",
-      "source": "Transparent interactive layer extracted from the matching GPT Image master scene.",
-      "kind": "image",
-      "status": "approved",
-      "width": 119,
-      "height": 326,
-      "sha256": "b3db9d3baa5f8dd5b909d4b68ae1ce157da582cbe934b20ea1c8b61c2df2aded"
-    },
-    {
-      "id": "parking-scene-backdrop",
-      "path": "media/play-scenes/parking/backdrop.webp",
-      "source": "GPT Image master scene edited in place to remove the interactive objects.",
-      "kind": "image",
-      "status": "approved",
-      "width": 1122,
-      "height": 1402,
-      "sha256": "5d1c9c8b43a483fd7d602a8da18f158b548129dc9538269a147b5450cba26aa5"
-    },
-    {
-      "id": "parking-scene-bay",
-      "path": "media/play-scenes/parking/bay.webp",
-      "source": "Transparent interactive layer extracted from the matching GPT Image master scene.",
-      "kind": "image",
-      "status": "approved",
-      "width": 326,
-      "height": 186,
-      "sha256": "c86632d18bb50e6861bbf31efa4c7bfba4b82b20d0526fabf94f966d112fc6c4"
-    },
-    {
-      "id": "parking-scene-barrier",
-      "path": "media/play-scenes/parking/barrier.webp",
-      "source": "Transparent interactive layer extracted from the matching GPT Image master scene.",
-      "kind": "image",
-      "status": "approved",
-      "width": 313,
-      "height": 127,
-      "sha256": "a2c9233b71aac3b766edf52e47b66f03b97c562ecf8a144e67822ee1ab7304ba"
-    },
-    {
-      "id": "parking-scene-spare",
-      "path": "media/play-scenes/parking/spare.webp",
-      "source": "Transparent interactive layer extracted from the matching GPT Image master scene.",
-      "kind": "image",
-      "status": "approved",
-      "width": 224,
-      "height": 122,
-      "sha256": "9d05410be22ddba7a10d8504d76ef3991b5071c82d92af50d4eaeadc5100d9f7"
-    },
-    {
-      "id": "parade-scene-backdrop",
-      "path": "media/play-scenes/parade/backdrop.webp",
-      "source": "GPT Image master scene edited in place to remove the interactive objects.",
-      "kind": "image",
-      "status": "approved",
-      "width": 1122,
-      "height": 1402,
-      "sha256": "6a5491e6d790844b446550b1880ec5dead2e81db7f8d472bde070a0f082a665b"
-    },
-    {
-      "id": "parade-scene-gate",
-      "path": "media/play-scenes/parade/gate.webp",
-      "source": "Transparent interactive layer extracted from the matching GPT Image master scene.",
-      "kind": "image",
-      "status": "approved",
-      "width": 168,
-      "height": 284,
-      "sha256": "a1c77409d82e06c5116547730dd37e5e4bcef88b1e2ae6f0560e613d1ad5ad3d"
-    },
-    {
-      "id": "assembly-scene-backdrop",
-      "path": "media/play-scenes/assembly/backdrop.webp",
-      "source": "GPT Image master scene edited in place to remove the interactive objects.",
-      "kind": "image",
-      "status": "approved",
-      "width": 1122,
-      "height": 1402,
-      "sha256": "3cc0a38b8790da8dcc8a9c7218f97467caa7e0d8c45cdb0071f9bf544fea3530"
-    },
-    {
-      "id": "assembly-scene-flag",
-      "path": "media/play-scenes/assembly/flag.webp",
-      "source": "Transparent interactive layer extracted from the matching GPT Image master scene.",
-      "kind": "image",
-      "status": "approved",
-      "width": 95,
-      "height": 135,
-      "sha256": "88651e50c46153b8f600f87d989a08bc522d862b89a5c96408da715cdc9bf181"
-    },
-    {
-      "id": "parts-scene-backdrop",
-      "path": "media/play-scenes/parts/backdrop.webp",
-      "source": "GPT Image master scene edited in place to remove the interactive objects.",
-      "kind": "image",
-      "status": "approved",
-      "width": 1122,
-      "height": 1402,
-      "sha256": "f613c6eb120f0f3d02fb8946376e205dfd2b47bed049e610969c96af35a22793"
-    },
-    {
-      "id": "parts-scene-passenger",
-      "path": "media/play-scenes/parts/passenger.webp",
-      "source": "Transparent interactive layer extracted from the matching GPT Image master scene.",
-      "kind": "image",
-      "status": "approved",
-      "width": 174,
-      "height": 295,
-      "sha256": "a93cef27045f1f3e952bd4072add017906862f3a7557addca357822ae413b7a1"
-    },
-    {
-      "id": "parts-scene-flag",
-      "path": "media/play-scenes/parts/flag.webp",
-      "source": "Transparent interactive layer extracted from the matching GPT Image master scene.",
-      "kind": "image",
-      "status": "approved",
-      "width": 147,
-      "height": 173,
-      "sha256": "31279174ce9c1bf378068ddfd3be31ae94221efb4aacb9f43ef0dd4d87ac9abd"
-    },
-    {
-      "id": "rolling-scene-backdrop",
-      "path": "media/play-scenes/rolling/backdrop.webp",
-      "source": "GPT Image master scene edited in place to remove the interactive objects.",
-      "kind": "image",
-      "status": "approved",
-      "width": 1122,
-      "height": 1402,
-      "sha256": "c34cf3995556066ae298c8a6dedf385cfac5cddf7e3ee040dede4695041f448a"
-    },
-    {
-      "id": "rolling-scene-ball",
-      "path": "media/play-scenes/rolling/ball.webp",
-      "source": "Transparent interactive layer extracted from the matching GPT Image master scene.",
-      "kind": "image",
-      "status": "approved",
-      "width": 148,
-      "height": 152,
-      "sha256": "6d6ae1fa14505143fbd39f3d5c62137f8f5050e62ada90c1adbede17c64baaa9"
-    },
-    {
-      "id": "rolling-scene-cube",
-      "path": "media/play-scenes/rolling/cube.webp",
-      "source": "Transparent interactive layer extracted from the matching GPT Image master scene.",
-      "kind": "image",
-      "status": "approved",
-      "width": 135,
-      "height": 159,
-      "sha256": "93ea2fc72b0059684f181c4d77471600822b8af8aa645319b40dd3a9d62297e5"
-    },
-    {
-      "id": "rolling-scene-gate",
-      "path": "media/play-scenes/rolling/gate.webp",
-      "source": "Transparent interactive layer extracted from the matching GPT Image master scene.",
-      "kind": "image",
-      "status": "approved",
-      "width": 60,
-      "height": 248,
-      "sha256": "11ebbdd7746bfa43f12f0ffd84a68b4323c218395a6ae7165e085ea13f3d6ef5"
-    },
-    {
-      "id": "tracks-scene-backdrop",
-      "path": "media/play-scenes/tracks/backdrop.webp",
-      "source": "GPT Image master scene edited in place to remove the interactive objects.",
-      "kind": "image",
-      "status": "approved",
-      "width": 1122,
-      "height": 1402,
-      "sha256": "df98fccbd96e046d556b965f62859416276286a930828f1dc1b11cbc9091ec7c"
-    },
-    {
-      "id": "tracks-scene-stripe",
-      "path": "media/play-scenes/tracks/stripe.webp",
-      "source": "Transparent interactive layer extracted from the matching GPT Image master scene.",
-      "kind": "image",
-      "status": "approved",
-      "width": 238,
-      "height": 247,
-      "sha256": "da718eca1a1ca3d14d24b2c1e7dab2af9858956f9ae1aa71191de94c38941423"
-    },
-    {
-      "id": "tracks-scene-zigzag",
-      "path": "media/play-scenes/tracks/zigzag.webp",
-      "source": "Transparent interactive layer extracted from the matching GPT Image master scene.",
-      "kind": "image",
-      "status": "approved",
-      "width": 242,
-      "height": 248,
-      "sha256": "2425967ff1717cc45fd8ddb7f73e9de99b2bfc1a821266b16b02d8c75bcde456"
-    },
-    {
-      "id": "tracks-scene-circle",
-      "path": "media/play-scenes/tracks/circle.webp",
-      "source": "Transparent interactive layer extracted from the matching GPT Image master scene.",
-      "kind": "image",
-      "status": "approved",
-      "width": 241,
-      "height": 245,
-      "sha256": "f201694fc00ad49f7d9c02bc68639ceba0a0bdd8e456d1f89b83e2263f66e5e5"
-    },
-    {
-      "id": "wash-scene-backdrop",
-      "path": "media/play-scenes/wash/backdrop.webp",
-      "source": "GPT Image master scene edited in place to remove the interactive objects.",
-      "kind": "image",
-      "status": "approved",
-      "width": 1122,
-      "height": 1402,
-      "sha256": "77524c19ee04ca55434300d59a2fdf9aba2bd2632aa39db2b7b90cea3cffe71d"
-    },
-    {
-      "id": "wash-scene-shower",
-      "path": "media/play-scenes/wash/shower.webp",
-      "source": "Transparent interactive layer extracted from the matching GPT Image master scene.",
-      "kind": "image",
-      "status": "approved",
-      "width": 231,
-      "height": 237,
-      "sha256": "b91a6f8e63cc2435765b02fbe4f26fb0c19a0bd589abedfca7e5108166143d09"
-    },
-    {
-      "id": "wash-scene-sponge",
-      "path": "media/play-scenes/wash/sponge.webp",
-      "source": "Transparent interactive layer extracted from the matching GPT Image master scene.",
-      "kind": "image",
-      "status": "approved",
-      "width": 207,
-      "height": 152,
-      "sha256": "c9c34d494fcc4e7468db2b4a097aa5a59b8f83598e11893c336ebbcfa6b3da9c"
-    },
-    {
-      "id": "showroom-scene-backdrop",
-      "path": "media/play-scenes/showroom/backdrop.webp",
-      "source": "GPT Image master scene edited in place to remove the interactive objects.",
-      "kind": "image",
-      "status": "approved",
-      "width": 1122,
-      "height": 1402,
-      "sha256": "0dd4cc91b2106868dee51e90dfde83a007552752793313b04109a69ea8576323"
-    },
-    {
-      "id": "showroom-scene-stage",
-      "path": "media/play-scenes/showroom/stage.webp",
-      "source": "Transparent interactive layer extracted from the matching GPT Image master scene.",
-      "kind": "image",
-      "status": "approved",
-      "width": 632,
-      "height": 335,
-      "sha256": "6145b49283032ecc912306ce4da493b25f4fead8182608bf84fd79b9c272ee0a"
-    },
-    {
-      "id": "showroom-scene-spotlight",
-      "path": "media/play-scenes/showroom/spotlight.webp",
-      "source": "Transparent interactive layer extracted from the matching GPT Image master scene.",
-      "kind": "image",
-      "status": "approved",
-      "width": 190,
-      "height": 235,
-      "sha256": "efe2045e032cc6b4fd02057fb89e652091df806b759657f814c1933246ef2547"
-    },
-    {
-      "id": "motion-scene-backdrop",
-      "path": "media/play-scenes/motion/backdrop.webp",
-      "source": "GPT Image master scene edited in place to remove the interactive objects.",
-      "kind": "image",
-      "status": "approved",
-      "width": 1122,
-      "height": 1402,
-      "sha256": "f95af520ccbed462aaf3033c5c16f5bd3740b5c9aeacf5c0e01c447ffec0137e"
-    },
-    {
-      "id": "motion-scene-smooth",
-      "path": "media/play-scenes/motion/smooth.webp",
-      "source": "Transparent interactive layer extracted from the matching GPT Image master scene.",
-      "kind": "image",
-      "status": "approved",
-      "width": 1033,
-      "height": 210,
-      "sha256": "b93f35cd2a3304ef0365b09c1eae202cd9729b3e782f4bee20cee719a553b55e"
-    },
-    {
-      "id": "motion-scene-rough",
-      "path": "media/play-scenes/motion/rough.webp",
-      "source": "Transparent interactive layer extracted from the matching GPT Image master scene.",
-      "kind": "image",
-      "status": "approved",
-      "width": 1033,
-      "height": 212,
-      "sha256": "91980d0a678d1d87cd7e558de269e7a046c51636e4c0cebf661b28373ec6eb39"
-    },
-    {
-      "id": "shadow-scene-backdrop",
-      "path": "media/play-scenes/shadow/backdrop.webp",
-      "source": "GPT Image master scene edited in place to remove the interactive objects.",
-      "kind": "image",
-      "status": "approved",
-      "width": 1122,
-      "height": 1402,
-      "sha256": "fde13515db596d0bbcb27c42346e33a2117b63a960dc1929bde107b6d54b7739"
-    },
-    {
-      "id": "shadow-scene-lamp",
-      "path": "media/play-scenes/shadow/lamp.webp",
-      "source": "Transparent interactive layer extracted from the matching GPT Image master scene.",
-      "kind": "image",
-      "status": "approved",
-      "width": 172,
-      "height": 248,
-      "sha256": "e99541ca8824081a6a564e9aa90b23c5a72a935b579f9e622af0ad8d566f8a3e"
-    },
-    {
-      "id": "crossing-scene-backdrop",
-      "path": "media/play-scenes/crossing/backdrop.webp",
-      "source": "GPT Image master scene edited in place to remove the interactive objects.",
-      "kind": "image",
-      "status": "approved",
-      "width": 1122,
-      "height": 1402,
-      "sha256": "1d53c358ded125ce6660aa56a701b7831144510e1b6e1b6d663a5a9d39c7eb7d"
-    },
-    {
-      "id": "crossing-scene-signal",
-      "path": "media/play-scenes/crossing/signal.webp",
-      "source": "Transparent interactive layer extracted from the matching GPT Image master scene.",
-      "kind": "image",
-      "status": "approved",
-      "width": 167,
-      "height": 330,
-      "sha256": "0e613f8be6020c218d9fdc42202d49e5a63e04ccabd0eb4d9a4d98886d8e5b75"
-    },
-    {
-      "id": "crossing-scene-pedestrian",
-      "path": "media/play-scenes/crossing/pedestrian.webp",
-      "source": "Transparent interactive layer extracted from the matching GPT Image master scene.",
-      "kind": "image",
-      "status": "approved",
-      "width": 136,
-      "height": 201,
-      "sha256": "c115d660139a5deb5abc5af04d17401885549d1ac83f83b5445bf329c3060abb"
-    },
-    {
-      "id": "poster-scene-backdrop",
-      "path": "media/play-scenes/poster/backdrop.webp",
-      "source": "GPT Image master scene edited in place to remove the interactive objects.",
-      "kind": "image",
-      "status": "approved",
-      "width": 1122,
-      "height": 1402,
-      "sha256": "d7a3105f7978eabd7207d71c36a09fe00ca9cdf71a9f8068616926560c8d57cd"
-    },
-    {
       "id": "poster-scene-leaf",
       "path": "media/play-scenes/poster/leaf.webp",
       "source": "Transparent interactive layer extracted from the matching GPT Image master scene.",
@@ -3927,36 +2965,6 @@
       "width": 233,
       "height": 218,
       "sha256": "8046f84bd2309cc24faf2a793f4077936f3009eff1f409abc55be779de4f7757"
-    },
-    {
-      "id": "bridge-scene-river",
-      "path": "media/play-scenes/bridge/river.webp",
-      "source": "Original GPT Image river scene. Empty mat and open material shelf edited in the same composition.",
-      "kind": "image",
-      "status": "approved",
-      "width": 1122,
-      "height": 1402,
-      "sha256": "d59a00c002ee44426a2f5c1ce23b9a546e03879815ec4877697467c19b9a5e9d"
-    },
-    {
-      "id": "bridge-scene-plank",
-      "path": "media/play-scenes/bridge/plank.webp",
-      "source": "Transparent plank cropped from the complete GPT Image river composition.",
-      "kind": "image",
-      "status": "approved",
-      "width": 284,
-      "height": 91,
-      "sha256": "018310dd4c05608bba50f9bf3ed8c88629659a06d75b58577de2c2c6cfb52ec7"
-    },
-    {
-      "id": "bridge-scene-shutter",
-      "path": "media/play-scenes/bridge/shutter.webp",
-      "source": "Transparent material shelf shutter cropped from the complete GPT Image river composition.",
-      "kind": "image",
-      "status": "approved",
-      "width": 445,
-      "height": 229,
-      "sha256": "b42a313cd27e56b5bfadacd81338ca7683409bbcdc9cf6c218fa712b3fd2e469"
     },
     {
       "id": "scene-world",
@@ -4340,384 +3348,6 @@
       "status": "approved",
       "sha256": "1b1813af796b89813e8f858a69012477ce8cbd1a0005c6fd2c24e0bf8e223448",
       "duration": 3.26725,
-      "source": "Edge TTS Xiaoxiao/Jenny -12%; endpoint/level processing in content/audio-processing.json when present; local review only, distribution rights unverified."
-    },
-    {
-      "id": "activity-E03",
-      "path": "media/activity-E03.mp3",
-      "kind": "audio",
-      "status": "approved",
-      "sha256": "a94211b4204239408e3e036cc0f7e06483b0edf22c16ba7da8c4d49735260a3c",
-      "duration": 2.753292,
-      "source": "Edge TTS Xiaoxiao/Jenny -12%; endpoint/level processing in content/audio-processing.json when present; local review only, distribution rights unverified."
-    },
-    {
-      "id": "hint-E03",
-      "path": "media/hint-E03.mp3",
-      "kind": "audio",
-      "status": "approved",
-      "sha256": "4c9433280c3b9c8dee6a96a8acb4e947c05b6d211579693c7a46a1573d8e678b",
-      "duration": 3.920125,
-      "source": "Edge TTS Xiaoxiao/Jenny -12%; endpoint/level processing in content/audio-processing.json when present; local review only, distribution rights unverified."
-    },
-    {
-      "id": "activity-M02",
-      "path": "media/activity-M02.mp3",
-      "kind": "audio",
-      "status": "approved",
-      "sha256": "3ab00e7b9de63ea240db9f5e674068c72a157e76a2ac8684a708d47cf9f71295",
-      "duration": 3.703958,
-      "source": "Edge TTS Xiaoxiao/Jenny -12%; endpoint/level processing in content/audio-processing.json when present; local review only, distribution rights unverified."
-    },
-    {
-      "id": "hint-M02",
-      "path": "media/hint-M02.mp3",
-      "kind": "audio",
-      "status": "approved",
-      "sha256": "0c0a2bdb719ae18d7f2061e6005d58676f82bc5f521d8c2f8fd1907169748e9b",
-      "duration": 4.140292,
-      "source": "Edge TTS Xiaoxiao/Jenny -12%; endpoint/level processing in content/audio-processing.json when present; local review only, distribution rights unverified."
-    },
-    {
-      "id": "activity-M03",
-      "path": "media/activity-M03.mp3",
-      "kind": "audio",
-      "status": "approved",
-      "sha256": "23e3a251e2a9cd5cfe3c1bf9c6d7b35b251929f0d51cc15cbcef1ded4e14b7e2",
-      "duration": 4.780042,
-      "source": "Edge TTS Xiaoxiao/Jenny -12%; endpoint/level processing in content/audio-processing.json when present; local review only, distribution rights unverified."
-    },
-    {
-      "id": "hint-M03",
-      "path": "media/hint-M03.mp3",
-      "kind": "audio",
-      "status": "approved",
-      "sha256": "78bbb56dcecf94e8ceee2cf475eca16b6e36a7b4904a7213f48e03759684167d",
-      "duration": 3.397042,
-      "source": "Edge TTS Xiaoxiao/Jenny -12%; endpoint/level processing in content/audio-processing.json when present; local review only, distribution rights unverified."
-    },
-    {
-      "id": "activity-M04",
-      "path": "media/activity-M04.mp3",
-      "kind": "audio",
-      "status": "approved",
-      "sha256": "9a5f829ccaca645ef7801891a3853009d6ce0e7fdb1263555810f0291304386a",
-      "duration": 3.926417,
-      "source": "Edge TTS Xiaoxiao/Jenny -12%; endpoint/level processing in content/audio-processing.json when present; local review only, distribution rights unverified."
-    },
-    {
-      "id": "hint-M04",
-      "path": "media/hint-M04.mp3",
-      "kind": "audio",
-      "status": "approved",
-      "sha256": "81929ed6225bbbbb871adfcf68972bf9f7d3acad37ee37e439fa50369ff5b9d3",
-      "duration": 3.487875,
-      "source": "Edge TTS Xiaoxiao/Jenny -12%; endpoint/level processing in content/audio-processing.json when present; local review only, distribution rights unverified."
-    },
-    {
-      "id": "activity-C01",
-      "path": "media/activity-C01.mp3",
-      "kind": "audio",
-      "status": "approved",
-      "sha256": "5c127f8203de28d77ee3cd88c681faf28e1d3327113c70470034ad9b619f03be",
-      "duration": 4.36375,
-      "source": "Edge TTS Xiaoxiao/Jenny -12%; endpoint/level processing in content/audio-processing.json when present; local review only, distribution rights unverified."
-    },
-    {
-      "id": "hint-C01",
-      "path": "media/hint-C01.mp3",
-      "kind": "audio",
-      "status": "approved",
-      "sha256": "916fd5db5f9522ac674dcd4dd243448b1177c9115b038687c794ecbc9e31d4c0",
-      "duration": 4.913625,
-      "source": "Edge TTS Xiaoxiao/Jenny -12%; endpoint/level processing in content/audio-processing.json when present; local review only, distribution rights unverified."
-    },
-    {
-      "id": "activity-C02",
-      "path": "media/activity-C02.mp3",
-      "kind": "audio",
-      "status": "approved",
-      "sha256": "6550d4cff9b781e680d6e6f60464cba9836a2b802a814934e89443b841e2ac47",
-      "duration": 3.631958,
-      "source": "Edge TTS Xiaoxiao/Jenny -12%; endpoint/level processing in content/audio-processing.json when present; local review only, distribution rights unverified."
-    },
-    {
-      "id": "hint-C02",
-      "path": "media/hint-C02.mp3",
-      "kind": "audio",
-      "status": "approved",
-      "sha256": "6b487bafeda293f65099010b4705a161af78ea89b64e6bff6ec90b1af6852d2d",
-      "duration": 5.24325,
-      "source": "Edge TTS Xiaoxiao/Jenny -12%; endpoint/level processing in content/audio-processing.json when present; local review only, distribution rights unverified."
-    },
-    {
-      "id": "activity-C03",
-      "path": "media/activity-C03.mp3",
-      "kind": "audio",
-      "status": "approved",
-      "sha256": "f2f37cb53cefe9c257d326e8af3e250fcf8e5435a1dc290ca9546fdb5a6fd676",
-      "duration": 4.445958,
-      "source": "Edge TTS Xiaoxiao/Jenny -12%; endpoint/level processing in content/audio-processing.json when present; local review only, distribution rights unverified."
-    },
-    {
-      "id": "hint-C03",
-      "path": "media/hint-C03.mp3",
-      "kind": "audio",
-      "status": "approved",
-      "sha256": "e707ab5c0f2f3d68b38b1815996a3d6313bc60a1916bc32e2b2172948c124ba7",
-      "duration": 4.812042,
-      "source": "Edge TTS Xiaoxiao/Jenny -12%; endpoint/level processing in content/audio-processing.json when present; local review only, distribution rights unverified."
-    },
-    {
-      "id": "activity-S01",
-      "path": "media/activity-S01.mp3",
-      "kind": "audio",
-      "status": "approved",
-      "sha256": "b8aa53777963d0f86dfb061a7da52ae044f7a4e49154c83212c6546324a9a0a9",
-      "duration": 4.463083,
-      "source": "Edge TTS Xiaoxiao/Jenny -12%; endpoint/level processing in content/audio-processing.json when present; local review only, distribution rights unverified."
-    },
-    {
-      "id": "hint-S01",
-      "path": "media/hint-S01.mp3",
-      "kind": "audio",
-      "status": "approved",
-      "sha256": "3507d9a03eac792a6a9c85ff5a1983c1f9ba5fe7e641dcfa55b9142bd1b1fcbe",
-      "duration": 3.782083,
-      "source": "Edge TTS Xiaoxiao/Jenny -12%; endpoint/level processing in content/audio-processing.json when present; local review only, distribution rights unverified."
-    },
-    {
-      "id": "activity-S02",
-      "path": "media/activity-S02.mp3",
-      "kind": "audio",
-      "status": "approved",
-      "sha256": "e169546930020f1ea6afcc54d7de6a4265a4943eaa6d4109149769afebe0d267",
-      "duration": 3.275875,
-      "source": "Edge TTS Xiaoxiao/Jenny -12%; endpoint/level processing in content/audio-processing.json when present; local review only, distribution rights unverified."
-    },
-    {
-      "id": "hint-S02",
-      "path": "media/hint-S02.mp3",
-      "kind": "audio",
-      "status": "approved",
-      "sha256": "5c9772efdbe9ecade513dae9065bed2911b3aa1fab29b9a1dd363b63dcc28794",
-      "duration": 4.202167,
-      "source": "Edge TTS Xiaoxiao/Jenny -12%; endpoint/level processing in content/audio-processing.json when present; local review only, distribution rights unverified."
-    },
-    {
-      "id": "activity-S03",
-      "path": "media/activity-S03.mp3",
-      "kind": "audio",
-      "status": "approved",
-      "sha256": "a43813171bb8c84166508cb34e395790a6d3131196bc7fcfb3983f3acd639767",
-      "duration": 3.582917,
-      "source": "Edge TTS Xiaoxiao/Jenny -12%; endpoint/level processing in content/audio-processing.json when present; local review only, distribution rights unverified."
-    },
-    {
-      "id": "hint-S03",
-      "path": "media/hint-S03.mp3",
-      "kind": "audio",
-      "status": "approved",
-      "sha256": "b95a3bd2ff6b60be1cff6ffbceb161d9e9c649dab1ce9f1afaf862ece1a5f18d",
-      "duration": 3.563125,
-      "source": "Edge TTS Xiaoxiao/Jenny -12%; endpoint/level processing in content/audio-processing.json when present; local review only, distribution rights unverified."
-    },
-    {
-      "id": "activity-T01",
-      "path": "media/activity-T01.mp3",
-      "kind": "audio",
-      "status": "approved",
-      "sha256": "d6459011ce3324a5f391d7fb8b59660360dcfc427fa4eea2a27905cf4975f2f3",
-      "duration": 2.77975,
-      "source": "Edge TTS Xiaoxiao/Jenny -12%; endpoint/level processing in content/audio-processing.json when present; local review only, distribution rights unverified."
-    },
-    {
-      "id": "hint-T01",
-      "path": "media/hint-T01.mp3",
-      "kind": "audio",
-      "status": "approved",
-      "sha256": "a50369c6bc2b966e7958419e3feaaaf067fc624a990b9c2bfacd90cde500306f",
-      "duration": 3.962583,
-      "source": "Edge TTS Xiaoxiao/Jenny -12%; endpoint/level processing in content/audio-processing.json when present; local review only, distribution rights unverified."
-    },
-    {
-      "id": "activity-T02",
-      "path": "media/activity-T02.mp3",
-      "kind": "audio",
-      "status": "approved",
-      "sha256": "07b8768504b20fd5385a3b48b15ee356c651db05adc0ac8e377b1c3b22876e54",
-      "duration": 3.65875,
-      "source": "Edge TTS Xiaoxiao/Jenny -12%; endpoint/level processing in content/audio-processing.json when present; local review only, distribution rights unverified."
-    },
-    {
-      "id": "hint-T02",
-      "path": "media/hint-T02.mp3",
-      "kind": "audio",
-      "status": "approved",
-      "sha256": "95fda7dc9fb5def0a3447e09c9f6545583ecb2eddfabb033568f18ece7c448b3",
-      "duration": 4.379292,
-      "source": "Edge TTS Xiaoxiao/Jenny -12%; endpoint/level processing in content/audio-processing.json when present; local review only, distribution rights unverified."
-    },
-    {
-      "id": "activity-T03",
-      "path": "media/activity-T03.mp3",
-      "kind": "audio",
-      "status": "approved",
-      "sha256": "325f8af24eb5347cef17afb6e5419e61f936128fc411c153fcfb74180d1936ea",
-      "duration": 3.975833,
-      "source": "Edge TTS Xiaoxiao/Jenny -12%; endpoint/level processing in content/audio-processing.json when present; local review only, distribution rights unverified."
-    },
-    {
-      "id": "hint-T03",
-      "path": "media/hint-T03.mp3",
-      "kind": "audio",
-      "status": "approved",
-      "sha256": "ba85f740669e90257334951720f93454854508d42109da23fffca690ceb5e795",
-      "duration": 4.004083,
-      "source": "Edge TTS Xiaoxiao/Jenny -12%; endpoint/level processing in content/audio-processing.json when present; local review only, distribution rights unverified."
-    },
-    {
-      "id": "activity-H01",
-      "path": "media/activity-H01.mp3",
-      "kind": "audio",
-      "status": "approved",
-      "sha256": "5b49c09dd4864e1b13208061c1c60f9f3f7c684095c1ccd68b84e7dd6eebac99",
-      "duration": 3.08175,
-      "source": "Edge TTS Xiaoxiao/Jenny -12%; endpoint/level processing in content/audio-processing.json when present; local review only, distribution rights unverified."
-    },
-    {
-      "id": "hint-H01",
-      "path": "media/hint-H01.mp3",
-      "kind": "audio",
-      "status": "approved",
-      "sha256": "7db1be660c064bba657e96445ca2c1794fe730e40dfd2a0e184fc17f7c5fd038",
-      "duration": 4.312875,
-      "source": "Edge TTS Xiaoxiao/Jenny -12%; endpoint/level processing in content/audio-processing.json when present; local review only, distribution rights unverified."
-    },
-    {
-      "id": "activity-H02",
-      "path": "media/activity-H02.mp3",
-      "kind": "audio",
-      "status": "approved",
-      "sha256": "ead263185b1acea8c95f897b54fe3f73b7cc300747055f28958cf3784a9379ec",
-      "duration": 3.791708,
-      "source": "Edge TTS Xiaoxiao/Jenny -12%; endpoint/level processing in content/audio-processing.json when present; local review only, distribution rights unverified."
-    },
-    {
-      "id": "hint-H02",
-      "path": "media/hint-H02.mp3",
-      "kind": "audio",
-      "status": "approved",
-      "sha256": "0589f760058005ef6f172085f4283efb7961c4240e7d8ad9b108de77013e8ed5",
-      "duration": 2.533375,
-      "source": "Edge TTS Xiaoxiao/Jenny -12%; endpoint/level processing in content/audio-processing.json when present; local review only, distribution rights unverified."
-    },
-    {
-      "id": "activity-H03",
-      "path": "media/activity-H03.mp3",
-      "kind": "audio",
-      "status": "approved",
-      "sha256": "7f4ed5e7f6325bcdba0188be393500451dbd0e18d43fb25cc7d8ddf25796c5f6",
-      "duration": 3.689167,
-      "source": "Edge TTS Xiaoxiao/Jenny -12%; endpoint/level processing in content/audio-processing.json when present; local review only, distribution rights unverified."
-    },
-    {
-      "id": "hint-H03",
-      "path": "media/hint-H03.mp3",
-      "kind": "audio",
-      "status": "approved",
-      "sha256": "d676c32630fc6ff338dae31704feb26832102ef9e32f6434478e50fb56ea5d0b",
-      "duration": 4.617708,
-      "source": "Edge TTS Xiaoxiao/Jenny -12%; endpoint/level processing in content/audio-processing.json when present; local review only, distribution rights unverified."
-    },
-    {
-      "id": "activity-A01",
-      "path": "media/activity-A01.mp3",
-      "kind": "audio",
-      "status": "approved",
-      "sha256": "b8f5ec3a6132eff20ac6d706940d3505fe3e980a8503a66e72a7b3a7bab29435",
-      "duration": 2.989708,
-      "source": "Edge TTS Xiaoxiao/Jenny -12%; endpoint/level processing in content/audio-processing.json when present; local review only, distribution rights unverified."
-    },
-    {
-      "id": "hint-A01",
-      "path": "media/hint-A01.mp3",
-      "kind": "audio",
-      "status": "approved",
-      "sha256": "12490739d773c11b9c987f1b29db08b7df101ee2253d1faaf12036b7ec1474b3",
-      "duration": 4.455625,
-      "source": "Edge TTS Xiaoxiao/Jenny -12%; endpoint/level processing in content/audio-processing.json when present; local review only, distribution rights unverified."
-    },
-    {
-      "id": "activity-A02",
-      "path": "media/activity-A02.mp3",
-      "kind": "audio",
-      "status": "approved",
-      "sha256": "64c2bb975c1a578e43b3872ea115fd30448d3ef213cffbfad9a5d7e982899883",
-      "duration": 4.172333,
-      "source": "Edge TTS Xiaoxiao/Jenny -12%; endpoint/level processing in content/audio-processing.json when present; local review only, distribution rights unverified."
-    },
-    {
-      "id": "hint-A02",
-      "path": "media/hint-A02.mp3",
-      "kind": "audio",
-      "status": "approved",
-      "sha256": "b74a22a504d17aaa99921ba9ad567cf47d2050e380fcc06d2abc38ca8c9f5822",
-      "duration": 4.11725,
-      "source": "Edge TTS Xiaoxiao/Jenny -12%; endpoint/level processing in content/audio-processing.json when present; local review only, distribution rights unverified."
-    },
-    {
-      "id": "activity-L01",
-      "path": "media/activity-L01.mp3",
-      "kind": "audio",
-      "status": "approved",
-      "sha256": "604ca9743a3b140e7a4736cd91b22af16fcf72595dc99a1dee1f34cb9527578d",
-      "duration": 3.187,
-      "source": "Edge TTS Xiaoxiao/Jenny -12%; endpoint/level processing in content/audio-processing.json when present; local review only, distribution rights unverified."
-    },
-    {
-      "id": "hint-L01",
-      "path": "media/hint-L01.mp3",
-      "kind": "audio",
-      "status": "approved",
-      "sha256": "b784088a7fad9d6a008974a2ce8e48eb4fa841def1ebaba723a1ffa4722b5241",
-      "duration": 4.779292,
-      "source": "Edge TTS Xiaoxiao/Jenny -12%; endpoint/level processing in content/audio-processing.json when present; local review only, distribution rights unverified."
-    },
-    {
-      "id": "activity-L02",
-      "path": "media/activity-L02.mp3",
-      "kind": "audio",
-      "status": "approved",
-      "sha256": "85e830bde4c414d447ea4f2357766ac7279f1d66a5a7c79779f3893bd93f2870",
-      "duration": 3.535958,
-      "source": "Edge TTS Xiaoxiao/Jenny -12%; endpoint/level processing in content/audio-processing.json when present; local review only, distribution rights unverified."
-    },
-    {
-      "id": "hint-L02",
-      "path": "media/hint-L02.mp3",
-      "kind": "audio",
-      "status": "approved",
-      "sha256": "09e882082063a0285b44c37220ce4d8c12e9499c0adb2aa5a5dd3a0849e364ca",
-      "duration": 4.433375,
-      "source": "Edge TTS Xiaoxiao/Jenny -12%; endpoint/level processing in content/audio-processing.json when present; local review only, distribution rights unverified."
-    },
-    {
-      "id": "activity-L03",
-      "path": "media/activity-L03.mp3",
-      "kind": "audio",
-      "status": "approved",
-      "sha256": "8a317d5622664b094f4ce3831c0197753978548296ad16c5c95d7e56582f08d0",
-      "duration": 5.547583,
-      "source": "Edge TTS Xiaoxiao/Jenny -12%; endpoint/level processing in content/audio-processing.json when present; local review only, distribution rights unverified."
-    },
-    {
-      "id": "hint-L03",
-      "path": "media/hint-L03.mp3",
-      "kind": "audio",
-      "status": "approved",
-      "sha256": "6de7ed39bcd2402c4abef6d88772442692950c7b25631c18be5e79ebd7873eb6",
-      "duration": 3.99575,
       "source": "Edge TTS Xiaoxiao/Jenny -12%; endpoint/level processing in content/audio-processing.json when present; local review only, distribution rights unverified."
     },
     {
@@ -5276,42 +3906,6 @@
       "status": "approved",
       "sha256": "37a394896fcb0e3d108c9c05bcc11b2fcf13dff405bee292dfdde24c37d724c1",
       "duration": 7.317375,
-      "source": "Edge TTS Xiaoxiao/Jenny -12%; endpoint/level processing in content/audio-processing.json when present; local review only, distribution rights unverified."
-    },
-    {
-      "id": "activity-P01",
-      "path": "media/activity-P01.mp3",
-      "kind": "audio",
-      "status": "approved",
-      "sha256": "6b2475cbf6bb4c48a3563101e179c59237988b0a2dd93be6c525648836409c8a",
-      "duration": 3.823083,
-      "source": "Edge TTS Xiaoxiao/Jenny -12%; endpoint/level processing in content/audio-processing.json when present; local review only, distribution rights unverified."
-    },
-    {
-      "id": "hint-P01",
-      "path": "media/hint-P01.mp3",
-      "kind": "audio",
-      "status": "approved",
-      "sha256": "4681b1ef6232e52e8e785877720a916efd9c8f18d81028a0e3c4e1a91fb1b998",
-      "duration": 8.089958,
-      "source": "Edge TTS Xiaoxiao/Jenny -12%; endpoint/level processing in content/audio-processing.json when present; local review only, distribution rights unverified."
-    },
-    {
-      "id": "activity-T04",
-      "path": "media/activity-T04.mp3",
-      "kind": "audio",
-      "status": "approved",
-      "sha256": "cd51296634e1bca055fbfa3aa0e0721ac69e233ee7f22c80b99da1d3f89f8776",
-      "duration": 4.198625,
-      "source": "Edge TTS Xiaoxiao/Jenny -12%; endpoint/level processing in content/audio-processing.json when present; local review only, distribution rights unverified."
-    },
-    {
-      "id": "hint-T04",
-      "path": "media/hint-T04.mp3",
-      "kind": "audio",
-      "status": "approved",
-      "sha256": "6fb6b70948d38882142855eb70e87eddb11b31332bf6f4d7a0a2aa2f23121f72",
-      "duration": 8.499875,
       "source": "Edge TTS Xiaoxiao/Jenny -12%; endpoint/level processing in content/audio-processing.json when present; local review only, distribution rights unverified."
     },
     {
@@ -11426,261 +10020,261 @@
       "id": "town-activity-E01",
       "kind": "image",
       "path": "media/town/activity-E01.webp",
-      "sha256": "d1e7c1edeed670cb54f778e35bf09d83087066f3eb5a14503878bbf62f7d1349",
+      "sha256": "9806ee24b8e51227bb017eda8120c8241d0fd5be75e08759b9b5223c79a3b92e",
       "status": "approved",
       "width": 720,
       "height": 490,
-      "source": "Origin: actual illustrated TouchBoard render; scripts/capture-town-covers.mjs; content/town-cover-renders.json"
+      "source": "Origin: the playable town workshop board; scripts/capture-town-covers.mjs; content/town-cover-renders.json"
     },
     {
       "id": "town-activity-E02",
       "kind": "image",
       "path": "media/town/activity-E02.webp",
-      "sha256": "2fdfe86127a4df78f86e36725996038c49f3dbc5c6e5a63ae481401e7ff6ae22",
+      "sha256": "7ef866a1adddb7bc24943049c8174c9d27d27de8c928a518fc946c75354636b1",
       "status": "approved",
       "width": 720,
       "height": 490,
-      "source": "Origin: actual illustrated TouchBoard render; scripts/capture-town-covers.mjs; content/town-cover-renders.json"
+      "source": "Origin: the playable town workshop board; scripts/capture-town-covers.mjs; content/town-cover-renders.json"
     },
     {
       "id": "town-activity-E03",
       "kind": "image",
       "path": "media/town/activity-E03.webp",
-      "sha256": "0f3a5b062d00ab9829178759c3f0801398e54608df944220d7aca0726103d254",
+      "sha256": "38913d4ea3ef849dfddf32da7fb6d00d632cbd3f1c21e2d799f7efcc18acf90a",
       "status": "approved",
       "width": 720,
       "height": 490,
-      "source": "Origin: actual illustrated TouchBoard render; scripts/capture-town-covers.mjs; content/town-cover-renders.json"
+      "source": "Origin: the playable town workshop board; scripts/capture-town-covers.mjs; content/town-cover-renders.json"
     },
     {
       "id": "town-activity-M01",
       "kind": "image",
       "path": "media/town/activity-M01.webp",
-      "sha256": "4356680f78c988c8f4a6509ab4eced00f858ab0da04ec1f440f12832994b216d",
+      "sha256": "e071d91a599bfc2ead39750fb7c83522ef5cc8ba7ce4a7f07a423cba2061a012",
       "status": "approved",
       "width": 720,
       "height": 490,
-      "source": "Origin: actual illustrated TouchBoard render; scripts/capture-town-covers.mjs; content/town-cover-renders.json"
+      "source": "Origin: the playable town workshop board; scripts/capture-town-covers.mjs; content/town-cover-renders.json"
     },
     {
       "id": "town-activity-M02",
       "kind": "image",
       "path": "media/town/activity-M02.webp",
-      "sha256": "60420dd040cc8f2a05cc8b0c39dc147302fc7335686b708f4734bfb252c11013",
+      "sha256": "e4b4271c8940f8936c3e80c61f5ac0b5c261f4e393078237434b43aed267ebe9",
       "status": "approved",
       "width": 720,
       "height": 490,
-      "source": "Origin: actual illustrated TouchBoard render; scripts/capture-town-covers.mjs; content/town-cover-renders.json"
+      "source": "Origin: the playable town workshop board; scripts/capture-town-covers.mjs; content/town-cover-renders.json"
     },
     {
       "id": "town-activity-M03",
       "kind": "image",
       "path": "media/town/activity-M03.webp",
-      "sha256": "db4e0dd18e33f80c9c15bac5bc9b3e2ea60dee428e10cb842e0be8ad8abc2a57",
+      "sha256": "fc11c7841650d630a63b4dab87f0496e2f57e2cd2aed930db302d9db85d5161b",
       "status": "approved",
       "width": 720,
       "height": 490,
-      "source": "Origin: actual illustrated TouchBoard render; scripts/capture-town-covers.mjs; content/town-cover-renders.json"
+      "source": "Origin: the playable town workshop board; scripts/capture-town-covers.mjs; content/town-cover-renders.json"
     },
     {
       "id": "town-activity-M04",
       "kind": "image",
       "path": "media/town/activity-M04.webp",
-      "sha256": "38d00cf0e9a94570d5a01f835a07398b51ee6dc35aa2b96c8bd0a059de85c032",
+      "sha256": "06fc443711785ec33fc2dbd268ebdd454dc94a845737796b58779f972a2edfff",
       "status": "approved",
       "width": 720,
       "height": 490,
-      "source": "Origin: actual illustrated TouchBoard render; scripts/capture-town-covers.mjs; content/town-cover-renders.json"
+      "source": "Origin: the playable town workshop board; scripts/capture-town-covers.mjs; content/town-cover-renders.json"
     },
     {
       "id": "town-activity-C01",
       "kind": "image",
       "path": "media/town/activity-C01.webp",
-      "sha256": "1db857a53fb8b8f5e27716039c74702466d0bcc2459fc0e4271274de22d80753",
+      "sha256": "30c579a0f6e5c4ee8682e4d6f138a2773e7b5583f85f310bf945020dccc2668e",
       "status": "approved",
       "width": 720,
       "height": 490,
-      "source": "Origin: actual illustrated TouchBoard render; scripts/capture-town-covers.mjs; content/town-cover-renders.json"
+      "source": "Origin: the playable town workshop board; scripts/capture-town-covers.mjs; content/town-cover-renders.json"
     },
     {
       "id": "town-activity-C02",
       "kind": "image",
       "path": "media/town/activity-C02.webp",
-      "sha256": "b7fa6debdbf267f5c15e171322630a2036e0a2f8a0e5bd3f9b35dcc296a5a227",
+      "sha256": "6c23e3773d474de6e1e11555d6be8fdc5323b0e708f52eec49fb10644a487a42",
       "status": "approved",
       "width": 720,
       "height": 490,
-      "source": "Origin: actual illustrated TouchBoard render; scripts/capture-town-covers.mjs; content/town-cover-renders.json"
+      "source": "Origin: the playable town workshop board; scripts/capture-town-covers.mjs; content/town-cover-renders.json"
     },
     {
       "id": "town-activity-C03",
       "kind": "image",
       "path": "media/town/activity-C03.webp",
-      "sha256": "168024c5d4f0385e0ec0ec41887ec91bfdd8ae3cd0ced4eed61d0497e2bf53d2",
+      "sha256": "ee63e92da60e07a74f1a610336378b3a8586608df15d53633d2d6c3aad22b0b2",
       "status": "approved",
       "width": 720,
       "height": 490,
-      "source": "Origin: actual illustrated TouchBoard render; scripts/capture-town-covers.mjs; content/town-cover-renders.json"
+      "source": "Origin: the playable town workshop board; scripts/capture-town-covers.mjs; content/town-cover-renders.json"
     },
     {
       "id": "town-activity-S01",
       "kind": "image",
       "path": "media/town/activity-S01.webp",
-      "sha256": "fe956cbd14c12418cbe22edf7582ba0a357c750b6cd509843075ba05817d2a42",
+      "sha256": "9975a32db80adbd87dd1eb22b017bce73b07ac73cd63c66a6b40a92b288b6d32",
       "status": "approved",
       "width": 720,
       "height": 490,
-      "source": "Origin: actual illustrated TouchBoard render; scripts/capture-town-covers.mjs; content/town-cover-renders.json"
+      "source": "Origin: the playable town workshop board; scripts/capture-town-covers.mjs; content/town-cover-renders.json"
     },
     {
       "id": "town-activity-S02",
       "kind": "image",
       "path": "media/town/activity-S02.webp",
-      "sha256": "e94ab871f0c395e6593f41188058ccd2b792dc6207545928fc5c34218a22ad70",
+      "sha256": "46c50f61711f2adb0ab05a96ed1f6da6b361cb337b4eabcc69b750aeb4e6d77b",
       "status": "approved",
       "width": 720,
       "height": 490,
-      "source": "Origin: actual illustrated TouchBoard render; scripts/capture-town-covers.mjs; content/town-cover-renders.json"
+      "source": "Origin: the playable town workshop board; scripts/capture-town-covers.mjs; content/town-cover-renders.json"
     },
     {
       "id": "town-activity-S03",
       "kind": "image",
       "path": "media/town/activity-S03.webp",
-      "sha256": "8ceb2f1da6130efd50a95e1d0f14d5fa6fa949ab36051c53e517228e2e62502d",
+      "sha256": "7268d5c113bc19e180fe8b49a7a3c792c93a7dc0110ee7af13497ba3f193ed8a",
       "status": "approved",
       "width": 720,
       "height": 490,
-      "source": "Origin: actual illustrated TouchBoard render; scripts/capture-town-covers.mjs; content/town-cover-renders.json"
+      "source": "Origin: the playable town workshop board; scripts/capture-town-covers.mjs; content/town-cover-renders.json"
     },
     {
       "id": "town-activity-T01",
       "kind": "image",
       "path": "media/town/activity-T01.webp",
-      "sha256": "9f07e317aa559f08ef3c5f7331df8c245e892b4add7d90cd7b97175aa9345ca0",
+      "sha256": "346b7f931656000c53caf705358174e36493e0a18a2ede58b704cd1de19b272e",
       "status": "approved",
       "width": 720,
       "height": 490,
-      "source": "Origin: actual illustrated TouchBoard render; scripts/capture-town-covers.mjs; content/town-cover-renders.json"
+      "source": "Origin: the playable town workshop board; scripts/capture-town-covers.mjs; content/town-cover-renders.json"
     },
     {
       "id": "town-activity-T02",
       "kind": "image",
       "path": "media/town/activity-T02.webp",
-      "sha256": "7c379675f22f16c8f8583c437dd6f4ca109c89691bddc8c736687126d4875b26",
+      "sha256": "d20361838326a4e89b5c1f88c09611b3b7229c1114931e49b7d1685bc9b9b49f",
       "status": "approved",
       "width": 720,
       "height": 490,
-      "source": "Origin: actual illustrated TouchBoard render; scripts/capture-town-covers.mjs; content/town-cover-renders.json"
+      "source": "Origin: the playable town workshop board; scripts/capture-town-covers.mjs; content/town-cover-renders.json"
     },
     {
       "id": "town-activity-T03",
       "kind": "image",
       "path": "media/town/activity-T03.webp",
-      "sha256": "54dba98295f64f08a9e8014de175bc4857c7a2f11bd7586c35ee50d44c88602c",
+      "sha256": "9b6b57c1869dd1100c3bcc90f10e5a6528ec9ac8e39b3407b08eed90b50deac0",
       "status": "approved",
       "width": 720,
       "height": 490,
-      "source": "Origin: actual illustrated TouchBoard render; scripts/capture-town-covers.mjs; content/town-cover-renders.json"
+      "source": "Origin: the playable town workshop board; scripts/capture-town-covers.mjs; content/town-cover-renders.json"
     },
     {
       "id": "town-activity-H01",
       "kind": "image",
       "path": "media/town/activity-H01.webp",
-      "sha256": "f09e879b04a38450005e36decd8267b1f51b2f94bc677776907fca372832010c",
+      "sha256": "0e9474e99aca7c6d319337632e9f5dcc58cbfa9ccb058067930fdb4c2fcdd7a0",
       "status": "approved",
       "width": 720,
       "height": 490,
-      "source": "Origin: actual illustrated TouchBoard render; scripts/capture-town-covers.mjs; content/town-cover-renders.json"
+      "source": "Origin: the playable town workshop board; scripts/capture-town-covers.mjs; content/town-cover-renders.json"
     },
     {
       "id": "town-activity-H02",
       "kind": "image",
       "path": "media/town/activity-H02.webp",
-      "sha256": "ca4dd61a0ee7d0a53169fef20c5beb3c46b7dced6c7819fd48104cf082d81bfd",
+      "sha256": "ec33e5bbc26b644f7e967043e93faf46e90ca490112c83db8785f2f5e82c864f",
       "status": "approved",
       "width": 720,
       "height": 490,
-      "source": "Origin: actual illustrated TouchBoard render; scripts/capture-town-covers.mjs; content/town-cover-renders.json"
+      "source": "Origin: the playable town workshop board; scripts/capture-town-covers.mjs; content/town-cover-renders.json"
     },
     {
       "id": "town-activity-H03",
       "kind": "image",
       "path": "media/town/activity-H03.webp",
-      "sha256": "276d1c6cf1eb00c742371b153e9de689743c0460b573a5c6cef19da722968725",
+      "sha256": "47f32a46bff28466c6d83d84855dab7b3e4c2d00e531ad935ce2f7d365512f79",
       "status": "approved",
       "width": 720,
       "height": 490,
-      "source": "Origin: actual illustrated TouchBoard render; scripts/capture-town-covers.mjs; content/town-cover-renders.json"
+      "source": "Origin: the playable town workshop board; scripts/capture-town-covers.mjs; content/town-cover-renders.json"
     },
     {
       "id": "town-activity-A01",
       "kind": "image",
       "path": "media/town/activity-A01.webp",
-      "sha256": "47a7c7b820c17f6e4752e1bdb40149ec38dcc234a28b8a9f67bba40da5bee317",
+      "sha256": "e579543580b7a94f6f90080c6d31409d004a9c1b2defc2d82faed05d914bf757",
       "status": "approved",
       "width": 720,
       "height": 490,
-      "source": "Origin: actual illustrated TouchBoard render; scripts/capture-town-covers.mjs; content/town-cover-renders.json"
+      "source": "Origin: the playable town workshop board; scripts/capture-town-covers.mjs; content/town-cover-renders.json"
     },
     {
       "id": "town-activity-A02",
       "kind": "image",
       "path": "media/town/activity-A02.webp",
-      "sha256": "72aead762e5a41a43190b93787c9b31d4ba77ee40132ba5100078ad27f7be792",
+      "sha256": "78ce4b0ace48814615863deec4225d091b7545f0f22377ba3a8e75abed0f8c87",
       "status": "approved",
       "width": 720,
       "height": 490,
-      "source": "Origin: actual illustrated TouchBoard render; scripts/capture-town-covers.mjs; content/town-cover-renders.json"
+      "source": "Origin: the playable town workshop board; scripts/capture-town-covers.mjs; content/town-cover-renders.json"
     },
     {
       "id": "town-activity-L01",
       "kind": "image",
       "path": "media/town/activity-L01.webp",
-      "sha256": "a1bfad4faf46786326021c5ae207e2398fd433caae37681fd6f472c2bd30c084",
+      "sha256": "e8009932c04b43afc89a3c5899ae675acd32fac1cbffa0570a25cd138c7f570d",
       "status": "approved",
       "width": 720,
       "height": 490,
-      "source": "Origin: actual illustrated TouchBoard render; scripts/capture-town-covers.mjs; content/town-cover-renders.json"
+      "source": "Origin: the playable town workshop board; scripts/capture-town-covers.mjs; content/town-cover-renders.json"
     },
     {
       "id": "town-activity-L02",
       "kind": "image",
       "path": "media/town/activity-L02.webp",
-      "sha256": "6a3e12065bfd183df03a6f1a2aa6c386d2edae5dc4916649dbba5c6c147c20a3",
+      "sha256": "7cd9141e34fafdf504eb31f05e2567021e4a4a1e5eded41a56456cfbb77924dd",
       "status": "approved",
       "width": 720,
       "height": 490,
-      "source": "Origin: actual illustrated TouchBoard render; scripts/capture-town-covers.mjs; content/town-cover-renders.json"
+      "source": "Origin: the playable town workshop board; scripts/capture-town-covers.mjs; content/town-cover-renders.json"
     },
     {
       "id": "town-activity-L03",
       "kind": "image",
       "path": "media/town/activity-L03.webp",
-      "sha256": "ea2f24be0322b98d2c40fd6e73df50affaa9ccb44f5ee3f30b12986c3eae36e5",
+      "sha256": "8a5da3bd808e4d954198f42537d8312b76b1e31bbedd0bb7916081603cd17fd6",
       "status": "approved",
       "width": 720,
       "height": 490,
-      "source": "Origin: actual illustrated TouchBoard render; scripts/capture-town-covers.mjs; content/town-cover-renders.json"
+      "source": "Origin: the playable town workshop board; scripts/capture-town-covers.mjs; content/town-cover-renders.json"
     },
     {
       "id": "town-activity-P01",
       "kind": "image",
       "path": "media/town/activity-P01.webp",
-      "sha256": "86a84f7e26248326839e2805dd1be45a3d4b1ba572a945a68ffc3e80ae5970cf",
+      "sha256": "fa4b29a1f1910046d63e80ea94f6177f77f329b9b93e70e098b7655cc735370c",
       "status": "approved",
       "width": 720,
       "height": 490,
-      "source": "Origin: actual illustrated TouchBoard render; scripts/capture-town-covers.mjs; content/town-cover-renders.json"
+      "source": "Origin: the playable town workshop board; scripts/capture-town-covers.mjs; content/town-cover-renders.json"
     },
     {
       "id": "town-activity-T04",
       "kind": "image",
       "path": "media/town/activity-T04.webp",
-      "sha256": "e6693de653ed8308b14e8af4543bc734124588a69c12d737c8a092a82ac83f4e",
+      "sha256": "2be7759833ad79aa6d477e8eef2e7cdb29992dee951ff5205cf7107d1b644cc0",
       "status": "approved",
       "width": 720,
       "height": 490,
-      "source": "Origin: actual illustrated TouchBoard render; scripts/capture-town-covers.mjs; content/town-cover-renders.json"
+      "source": "Origin: the playable town workshop board; scripts/capture-town-covers.mjs; content/town-cover-renders.json"
     },
     {
       "id": "play-icon-car",

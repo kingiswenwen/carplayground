@@ -1,3 +1,4 @@
+import {clearWorkshopProgress} from '../game/v2/workshop-storage';
 import {download} from './download';
 export {download} from './download';
 import {z}from'zod';
@@ -88,7 +89,7 @@ export async function replaceBackup(input:Backup,beforeReplace?:(current:Backup)
   await db.observations.bulkPut(next.observations);
   return current;
  }));
- clearPendingStoryProgress();storageStatus.reset();return previous;
+ clearPendingStoryProgress();clearWorkshopProgress();storageStatus.reset();return previous;
 }
-export async function clearLocalData(){await resetPendingResultsAfter(()=>db.transaction('rw',[...tables(),db.recovery],async()=>{for(const table of [...tables(),db.recovery])await table.clear();}));clearPendingStoryProgress();storageStatus.reset();}
+export async function clearLocalData(){await resetPendingResultsAfter(()=>db.transaction('rw',[...tables(),db.recovery],async()=>{for(const table of [...tables(),db.recovery])await table.clear();}));clearPendingStoryProgress();clearWorkshopProgress();storageStatus.reset();}
 export function domainSummary(sessions:{activityId:string}[]){return content.activities.reduce((map,a)=>{map[a.domain]=(map[a.domain]||0)+sessions.filter(s=>s.activityId===a.id).length;return map;},{}as Record<string,number>);}

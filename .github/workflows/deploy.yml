@@ -136,7 +136,7 @@ jobs:
           PLAYWRIGHT_BASE_URL: http://127.0.0.1:5194
           RELEASE_ID: ${{ steps.package.outputs.release_id }}
         run: |
-          bash scripts/ci-browser-suite.sh PLAYWRIGHT_FIREFOX_SOFTWARE_WEBGL=1 LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s '-screen 0 1920x1200x24' npx playwright test tests/e2e/difficulty.spec.ts tests/e2e/content-level.spec.ts tests/e2e/wash-state.spec.ts tests/e2e/tracks-continuity.spec.ts --project=firefox --workers=1 --max-failures=1 --output=test-results/firefox-strict
+          bash scripts/ci-browser-suite.sh PLAYWRIGHT_FIREFOX_SOFTWARE_WEBGL=1 LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s '-screen 0 1920x1200x24' npx playwright test tests/e2e/town-workshop-v2.spec.ts --project=firefox --workers=1 --max-failures=1 --output=test-results/firefox-strict
       - name: Chromium persistence
         shell: bash
         env:
@@ -164,7 +164,7 @@ jobs:
           PLAYWRIGHT_BASE_URL: http://127.0.0.1:5194
           RELEASE_ID: ${{ steps.package.outputs.release_id }}
         run: |
-          bash scripts/ci-browser-suite.sh npx playwright test tests/e2e/responsive-ui.spec.ts tests/e2e/direct-touch.spec.ts tests/e2e/play-guidance.spec.ts --project=firefox --workers=2 --grep '三段故事和控件适配|车型分页和家长说明|推车松手|两路同推|洗车依次' --output=test-results/firefox-headless-2d
+          bash scripts/ci-browser-suite.sh npx playwright test tests/e2e/responsive-ui.spec.ts tests/e2e/workshop-continuity.spec.ts --project=firefox --workers=2 --grep '三段故事和控件适配|儿童从故事完成试玩|转动设备保留停靠' --output=test-results/firefox-headless-2d
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: ${{ steps.package.outputs.artifact_name }}

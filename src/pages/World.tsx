@@ -20,7 +20,7 @@ export function World({sceneId}:{sceneId?:string}) {
     <TownHeading title={place.name} description={place.invitation} back="#/explore"/>
     <div className="town-place-banner"><TownImage name={place.id} priority/><PlaySymbol name={place.symbol}/></div>
     {place.id==='parking'&&<a className="dispatch-invitation" href={`#${dispatchRoute}`}>
-      <PlaySymbol name="flag"/><span><strong>小镇调度</strong><small>选车、试跑，帮大家停好</small></span><ArrowRight aria-hidden="true"/>
+      <PlaySymbol name="flag"/><span><strong>小镇调度</strong><small>沿单行路试跑，给后来的车让路</small></span><ArrowRight aria-hidden="true"/>
     </a>}
     <ActivityLinks ids={place.activities} carId={activeCar()}/>
     {place.id==='studio'&&<TownStories/>}

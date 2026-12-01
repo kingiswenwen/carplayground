@@ -72,23 +72,15 @@ COS 与 CDN 的临时网络故障、408/429/500/502/503/504 最多尝试 4 次�
 
 素材来源与署名保留在 `content/photo-sources.json`、`content/photo-view-sources.json` 等清单中。素材的许可范围需分别核对；声音听审与分发依据仍待确认。
 
-玩法规则位于 `src/game/TouchBoard.ts`，部件命中、固定形状道路旋转与分阶段路线位于 `src/domain/play-guidance.ts`。动作失败提供局部回弹和重复示范；拖动和点选放置共用接受规则。开放活动的记录为 `participated`，不能当作自动评估儿童表达或概念掌握的结果。
-
-`src/domain/play-difficulty.ts` 是两引擎共享的操作辅助参数：默认 `gentle` 保留原放置/擦洗辅助，`explore` 只适当收紧额外放置容错和擦洗范围；两档部件热点保持原尺寸，不靠缩热点加难，也不改变颜色、顺序、数量、桥长的正确规则。家长选择持久化，活动以入场时冻结的会话难度初始化规则；切屏、切换平面/立体和模型失败回退不另起难度。重玩产生新会话，使用届时的本机设置。明确网格部件的识别、物件拾取的最小触控尺寸和键盘辅助不因难度失效。这不是26套不同内容关卡。专项回归为 `tests/play-difficulty.test.ts` 和 `tests/e2e/difficulty.spec.ts`。
-
-`src/domain/play-level.ts` 单独定义内容梯度：`starter` 为 E01 红蓝两色、E02/T01 车轮目标及 M01 一车停车；`discover` 为原来的三色、三部件、两车。只覆盖这四项活动，不宣称全26项都有独立内容梯度。旧设置或旧备份没有 `contentLevel` 时按 `discover` 处理；会话冻结该字段并保存实际阶段，图示、键盘、任务说明和完成反馈都随目标变化。
-
-洗车的固定污点 ID、已清集合与本车投影归规则层 `src/domain/wash-state.ts` 管理；切屏或切引擎只重建表现，不重抽污点，也不能通过切换刷进度。下一辆车生成新集合。轮印绘制以内容修订号刷新，达到保留上限后新点仍能替换旧点并重绘。
+玩法规则和 29 项任务登记在 `src/game/v2/`。车辆尺寸、货舱、车位、道路和沿途条件都由同一规则层判断，拖动、点选和键盘共用棋盘状态。开放活动记录为 `participated`。家长可调整拖车落点容错，历史内容阶段字段继续支持读取与导入。现行玩法方案见 [新版设计](docs/TOWN_GAMEPLAY_V2.md)。
 
 备份导出、导入、下载及替换前快照使用同一 UTF-8 64 MiB／跨表100000条总记录安全上限，保留字段与重复编号校验；不再用500幅作品或单表10000条限制正常累积。超限在下载或替换前明确拒绝，保留本机和旧恢复点，不静默丢弃记录；不要清空当前设备，应先联系维护者协助分批备份。外来集合长度在逐行校验前预检，避免小文件巨量无效行放大内存。旧格式1备份继续兼容。
 
-旧测试截图已统一使用 Playwright 当前测试输出路径，请为每批传独立 `--output`，不写回旧历史目录。新增内容阶段、洗车/轮印连续性在 CI 中增加 Firefox 代表性回归。
+旧测试截图已统一使用 Playwright 当前测试输出路径，请为每批传独立 `--output`，不写回旧历史目录。CI 在 Chromium 和 Firefox 上运行新版玩法题面与连续性回归。
 
 选车与详情查看器的换色选择独立记录在 `content/viewer-paints.json`，保留来源模型、贴图与哈希；语义材质按车身映射，单张图集按颜色与轮位遮罩换色，支持标准光照与无光照材质。还原按钮关闭着色并恢复原材质参数。查看器支持换色不代表玩法模型能准确识别目标色，不能因此修改 `vehicle-models.json` 的 `paintMaterials` 资格。`tests/e2e/showroom-updates.spec.ts` 在Chromium逐车比较68款模型的红蓝实际像素，而非只断言按钮状态；`VIEWER_PAINT_IDS` 可在本地复核指定车型，CI默认检查全量。
 
 选车缩略图和加载占位统一使用 `vehiclePreview` 选择对应独立模型的已登记前左渲染图，不把插画当作模型预览。切换同步隐藏/清除旧画布，加载图片按车型重新挂载，实际绘制后才显示画布。品牌与发源地的 `CatalogueSelect` 使用可搜索的自定义面板，支持方向键、Escape、Tab和视口内定位。
-
-不能独立换漆的车型，在 E01/M04/L03 主动使用颜色准确的平面车图；其他活动仍可使用其独立 GLB。`tests/e2e/color-models.spec.ts` 检查实际颜色像素和触摸完成，不以内部字段代替视觉正确性；其截图使用 `testInfo.outputPath`，可用 Playwright `--output` 为每批保存独立证据。
 
 车型查看器识别为软件GPU时，保留同一真实网格和登记贴图，按设备像素比绘制，最高 1 倍且画布长边不超过 900 像素。软件渲染使用静态贴地阴影，硬件渲染保留环境反射和实时阴影。控件的 `change` 必须标记重绘，因为事件内的 `update()` 可能先消费变化，不能仅凭下一帧 `update()` 的返回值决定是否画出输入结果。组件使用 layout cleanup 在DOM移除前销毁控件，确保文档级监听器从原事件根解除。查看器切车同步清空旧画面，但同步WebGL构造失败需在父组件切车布局重置后通知图片回退，避免失败状态被重置为无画面的模型模式；CI在长矩阵前先检查此降级与重试路径。Chromium专用CDP回归覆盖玩法20轮、查看器10轮的监听器稳定，不等于GPU内存或真机验收。
 
@@ -108,12 +100,10 @@ COS 与 CDN 的临时网络故障、408/429/500/502/503/504 最多尝试 4 次�
 
 ## 汽车小镇界面与素材
 
-全站地点映射位于`src/domain/town.ts`，保留原活动ID、四场景存储字段和备份结构。新增界面使用`src/styles/town.css`，规则和操作状态继续由TouchBoard共用，换视图不重建教学进度。设计约束见`DESIGN.md`，逐项教学保留依据见`docs/TOWN_ACTIVITY_INVENTORY.json`。
+全站地点映射位于`src/domain/town.ts`，保留原活动ID、四场景存储字段和备份结构。地点界面使用 `src/styles/town.css`，玩法使用 `src/styles/workshop-v2.css`，同一标签页切换方向及刷新均保留棋盘草稿。旧活动与记录映射见 `docs/TOWN_ACTIVITY_INVENTORY.json`。
 
-开发服务器启动后，`node scripts/capture-town-covers.mjs`从实际玩法生成26张动作封面；C03、A01、A02通过真实指针操作呈现场景、海报和轮印。`node scripts/capture-town-preview.mjs`导出九页×三尺寸的页面审阅图，包含滚动加载的车型图片。封面脚本同步更新内容清单哈希，运行后需要检查画面、来源记录并执行内容校验。
+开发服务器启动后，`node scripts/capture-town-covers.mjs`从实际玩法生成26张动作封面；代表玩法截图来自实际试跑和试验。`node scripts/capture-town-preview.mjs`导出九页×三尺寸的页面审阅图，包含滚动加载的车型图片。封面脚本同步更新内容清单哈希，运行后需要检查画面、来源记录并执行内容校验。
 
 字体属于登记媒体，通过FontFace和`assetUrl`使用版本/CDN媒体前缀；不要在CSS中硬编码未版本化的字体根路径。发布包支持登记的WOFF，仍校验完整文件SHA-256、MIME和不可变缓存。
 
-导航、控件和玩法道具共用 89 个图标，通过 `assetUrl` 使用不可变媒体路径。`node scripts/prepare-play-icons.mjs <图集索引.json>` 按索引里的网格和名称裁切透明图集，同步更新文件哈希、来源和内置预览。DOM 和 Canvas 遇到图标加载失败时显示同款的内置 WebP 小图。3D 物件通过 `symbolName` 共用语义，保留喷头、水瓶、手推车和包裹的各自图案。
-
-`src/three/play-props.ts`只提供表现网格，归一化不能改变TouchBoard的尺寸、颜色、数量或接受规则。未知GPU走保守路径；软件长边约720像素的预算保留手机1倍逻辑像素上限，普通已识别GPU可使用有限环境图。`PLAY_COVER_BALANCED=1 node scripts/capture-town-covers.mjs`可在无头软件GL中覆盖平衡着色路径；生成记录明确区分路径覆盖和真实硬件验收。
+导航、控件和玩法道具共用 89 个图标，通过 `assetUrl` 使用不可变媒体路径。`node scripts/prepare-play-icons.mjs <图集索引.json>` 按索引里的网格和名称裁切透明图集，同步更新文件哈希、来源和内置预览。DOM 和 Canvas 遇到图标加载失败时显示同款的内置 WebP 小图。

@@ -1,5 +1,5 @@
 import {paintMark} from '../visual/paint-mark';
-import {getMarkIllustration} from '../visual/scene-artwork';
+import {getMarkIllustration} from '../visual/saved-artwork';
 import{vehicleModel}from'../domain/vehicle-models';
 import{assetUrl,getDisplayCar,content}from'../domain/content';import type{Creation}from'./storage';import{download}from'./download';import sources from'../../content/photo-sources.json';
 export async function exportArtwork(creation:Creation){

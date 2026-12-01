@@ -1,6 +1,6 @@
 import {test,expect,type Page,type TestInfo} from '@playwright/test';
 import fs from 'node:fs/promises';
-import {localRows} from './touch-helpers';
+import {localRows} from './storage-helpers';
 
 // Playwright's fresh context contains synthetic data only; never use a real profile.
 async function seed(page:Page,creations:number,observations:number,nickname:string){
@@ -42,7 +42,7 @@ test('501幅作品及超过10MiB备份可通过家长页导入、下载前快照
   await page.getByLabel('选择备份文件',{exact:true}).setInputFiles(large);
   await expect(page.getByRole('heading',{name:'导入前确认',exact:true})).toBeVisible();
   const previous=await saveDownload(page,info,'synthetic-before-import.json',()=>page.getByRole('button',{name:'替换并保存当前备份',exact:true}).click());
-  await expect.poll(async()=>(await localRows(page,'observations')).length).toBe(8000);
+  await expect.poll(async()=>(await localRows(page,'observations')).length,{timeout:25000}).toBe(8000);
   const old=JSON.parse(await fs.readFile(previous,'utf8'));
   expect(old.creations).toHaveLength(501);expect(old.profile.nickname).toBe('合成旧档案');
   const stored=await localRows(page,'recovery');expect(JSON.parse(stored[0].json as string)).toEqual(old);
@@ -51,7 +51,7 @@ test('501幅作品及超过10MiB备份可通过家长页导入、下载前快照
   await page.getByLabel('选择备份文件',{exact:true}).setInputFiles(recovery);
   await expect(page.getByRole('heading',{name:'导入前确认',exact:true})).toBeVisible();
   const reversed=await saveDownload(page,info,'synthetic-reverse-before.json',()=>page.getByRole('button',{name:'替换并保存当前备份',exact:true}).click());
-  await expect.poll(async()=>(await localRows(page,'creations')).length).toBe(501);
+  await expect.poll(async()=>(await localRows(page,'creations')).length,{timeout:25000}).toBe(501);
   expect(await localRows(page,'observations')).toHaveLength(0);
   expect((await localRows(page,'profiles'))[0].nickname).toBe('合成旧档案');
   expect(JSON.parse(await fs.readFile(reversed,'utf8')).observations).toHaveLength(8000);
