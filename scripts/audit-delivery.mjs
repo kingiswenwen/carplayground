@@ -79,8 +79,8 @@ async function privacy() {
     await page.getByRole('button', {name: '保存昵称', exact: true}).click();
     await expect(page.getByRole('region', {name: '本机档案与观察'}).getByRole('status')).toContainText('档案已保存在这台设备');
     await page.goto(`${origin}/#/cars/CAR03`);
-    await page.getByRole('button', {name: '我喜欢这辆车', exact: true}).click();
-    await expect(page.getByRole('button', {name: '已放进车库', exact: true})).toBeVisible();
+    await page.getByRole('button', {name: '收藏这辆车', exact: true}).click();
+    await expect(page.getByRole('button', {name: '取消收藏', exact: true})).toBeVisible();
     await page.emulateMedia({reducedMotion: 'reduce'});
     const press = (name) => page.getByRole('button', {name, exact: true}).click();
     const complete = () => expect(page.locator('.workshop-finish')).toBeVisible();
