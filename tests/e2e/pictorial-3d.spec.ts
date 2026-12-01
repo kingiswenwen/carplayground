@@ -14,15 +14,15 @@ test('儿童页面保留图像入口与直接操作，短标签不替代物体 @
  test.setTimeout(90000);await page.setViewportSize({width:390,height:844});
  for(const route of ['/explore','/cars','/cars/CAR01','/garage','/stories/ST01','/play/H03']){
   await page.goto('/#'+route);
-  await expect(page.locator('.picture-world,.picture-showroom,.picture-detail,.picture-garage,.picture-story,.touch-play').first()).toBeVisible();
+  await expect(page.locator('.picture-world,.picture-showroom,.picture-detail,.picture-garage,.picture-story,.town-workshop').first()).toBeVisible();
   await expect(page.locator('h1')).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  }
  await page.goto('/#/explore');await page.getByRole('link',{name:'泡泡洗车屋',exact:true}).click();
  await expect(page.locator('[data-town-place=wash]')).toBeVisible();
- await page.getByRole('link',{name:'泡泡洗车屋',exact:true}).click();
- await expect(page.locator('canvas.touch-canvas')).toHaveAttribute('data-state',/"ready":true/);
- await page.getByRole('link',{name:'回到乐园',exact:true}).click();await expect(page.locator('.picture-activities')).toBeVisible();
+ await page.getByRole('link',{name:'开车做一次养护',exact:true}).click();
+ await expect(page.locator('.town-workshop')).toHaveAttribute('data-mission','H03');
+ await page.getByRole('link',{name:'回到小镇',exact:true}).click();await expect(page.locator('.picture-activities')).toBeVisible();
 });
 test('直接拖动立体车可看到前后左右，键盘和重新选车也能继续 @smoke',async({page})=>{
  test.setTimeout(120000);

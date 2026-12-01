@@ -18,8 +18,8 @@ test('取消车型的旧详情链接不显示车辆，旧玩法链接回退到�
   await expect(page.locator('.vehicle-views')).toHaveCount(0);
  }
  await page.goto('/#/play/E02?car=CAR166&view=2d');
- await expect(page.getByRole('link',{name:'旋转看看这辆车',exact:true})).toHaveAttribute('href','#/cars/CAR01');
- await expect(page.locator('.touch-canvas')).toHaveAttribute('data-presentation','flat');
+ await expect(page.locator('.town-workshop')).toHaveAttribute('data-mission','E02');
+ await expect(page.locator('.workshop-vehicle img').first()).toHaveAttribute('src', /car01/i);
 });
 
 test('旧收藏被过滤，旧海报保留文字图案并可导出，不重新显示下架车或替换为其他车',async({page})=>{

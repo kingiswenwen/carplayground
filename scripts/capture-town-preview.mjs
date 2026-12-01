@@ -12,10 +12,7 @@ try{
    await page.goto('about:blank');
    await page.goto(`http://localhost:5173/#${route}`);
    await page.locator('h1').first().waitFor();
-   if(route.includes('/play/')){
-    await page.waitForFunction(()=>JSON.parse(document.querySelector('.touch-canvas')?.getAttribute('data-state')||'{}').ready);
-    await page.waitForFunction(()=>document.querySelector('.touch-canvas')?.getAttribute('data-presentation')==='flat'||document.querySelector('.touch-world-canvas')?.getAttribute('data-ready')==='true');
-   }
+   if(route.includes('/play/'))await page.locator('.workshop-board').waitFor();
    if(route==='/cars')await page.waitForFunction(()=>document.querySelector('.vehicle-stage')?.getAttribute('data-ready')==='true'||document.querySelector('.vehicle-angle')?.getAttribute('data-ready')==='true');
    // IntersectionObserver also mounts images. Scroll each catalogue/artwork
    // placeholder into view before promoting the mounted img elements to eager.

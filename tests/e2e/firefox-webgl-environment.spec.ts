@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import sharp from 'sharp';
 
-// A runner-environment gate, not a replacement for the 19 strict feature tests.
+// A runner-environment gate for the Three showroom.
 // No getContext overrides, fake renderer, or preference-only success criterion.
 // Run with PLAYWRIGHT_FIREFOX_SOFTWARE_WEBGL=1 LIBGL_ALWAYS_SOFTWARE=1 under Xvfb.
 test('Firefox software WebGL2 draws real pixels and a real Three scene @smoke', async ({ page, browserName, browser }, testInfo) => {
@@ -41,19 +41,17 @@ test('Firefox software WebGL2 draws real pixels and a real Three scene @smoke', 
     }
     expect(webgl.renderer, 'This opt-in gate must actually exercise software GL').toMatch(/llvmpipe|softpipe|swrast|software/i);
 
-    await page.goto('/#/play/E02?car=CAR01&view=3d');
-    const world = page.locator('canvas.touch-world-canvas');
+    await page.goto('/#/cars/CAR01');
+    const world = page.locator('canvas.vehicle-webgl');
     await expect(world).toHaveAttribute('data-ready', 'true', { timeout: 20000 });
     const scene = await world.evaluate(canvas => {
       const gl = (canvas as HTMLCanvasElement).getContext('webgl2');
-      const state = JSON.parse(canvas.getAttribute('data-state') || '{}');
-      return { context: !!gl, lost: gl?.isContextLost(), triangles: state.triangles,
-        actors: state.actors?.map((actor: { mesh: boolean; sourceCar: string }) => ({ mesh: actor.mesh, sourceCar: actor.sourceCar })) };
+      return { context: !!gl, lost: gl?.isContextLost(), car: canvas.getAttribute('data-car'), source: canvas.getAttribute('data-source') };
     });
     expect(scene.context).toBe(true);
     expect(scene.lost).toBe(false);
-    expect(scene.triangles).toBeGreaterThan(100);
-    expect(scene.actors.some((actor: { mesh: boolean; sourceCar: string }) => actor.mesh && actor.sourceCar === 'CAR01')).toBe(true);
+    expect(scene.car).toBe('CAR01');
+    expect(scene.source).toBe('reviewed-gltf');
 
     // Read the browser-composited canvas, not data-ready alone. WebGL defaults
     // to preserveDrawingBuffer=false, so a later readPixels could see a cleared

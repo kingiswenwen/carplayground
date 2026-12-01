@@ -1,6 +1,6 @@
 import {activeCar} from '../domain/active-car';
 import {getActivity, type ActivityId} from '../domain/content';
-import {activityHref, teachingActions} from '../domain/town';
+import {activityHref} from '../domain/town';
 import {PlayPicture} from './PlayPicture';
 import {ArrowRight} from './TownIcons';
 
@@ -12,7 +12,7 @@ export function ActivityLinks({ids, carId = activeCar()}: {ids: readonly Activit
         <PlayPicture id={activity.id}/>
         <span className="town-activity-caption">
           <strong>{activity.title}</strong>
-          <small>{teachingActions[activity.id]}</small>
+          <small>{activity.subtitle}</small>
           <ArrowRight aria-hidden="true"/>
         </span>
       </a>

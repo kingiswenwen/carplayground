@@ -1,0 +1,2192 @@
+{
+  "entries": [
+    {
+      "path": "releases/app-0.20.0-858c414d78d0-46410579133-1/index.html",
+      "sha256": "6f7ce026ea8965468bb1b59be79fc34ed027ba6f6bbb1dd943e1157d950f1e00"
+    },
+    {
+      "path": "releases/app-0.20.0-ec5fad2fe49b-46249642948-1/index.html",
+      "sha256": "2bdb17440ba489dcfb1fab00092d8ced956b6d10dd288018ea8ff49ed80f9181"
+    },
+    {
+      "path": "releases/app-0.20.0-7a345120a966-46089301541-1/index.html",
+      "sha256": "8761317551d276fd9fd19d05e830a62692e9cab9e50c4048be874b7bde5d3947"
+    },
+    {
+      "path": "releases/app-0.20.0-8b2ca1dbd425-46039800068-1/index.html",
+      "sha256": "c2c6d3a4318344e36cbed6c12cf25ab7bccf168c9333e0b6e530dc3521aa8837"
+    },
+    {
+      "path": "releases/app-0.20.0-18112ec64115-45951994987-1/index.html",
+      "sha256": "5e77a29e075e8efad04a7cda268b602f36fa371e7aae711cf87422734d72c139"
+    },
+    {
+      "path": "releases/app-0.20.0-4fe371faf69c-45651369999-1/index.html",
+      "sha256": "83d0dd540caff7fea7e6bd1330e1bba53ef31d3ce9248941c3cc84ca8527dadd"
+    },
+    {
+      "path": "releases/app-0.20.0-5014e7b6418b-45635549444-1/index.html",
+      "sha256": "384fef06fb068f34c5d45cc0bffd383e227c3390fbbba06236807a5abc081218"
+    },
+    {
+      "path": "releases/app-0.19.1-b83a10fd14f8-45131225835-1/index.html",
+      "sha256": "e51eb267fbb42f6a0baf5906a99b3baa826f4b2c5fcc9f27288e7df82edbb77a"
+    },
+    {
+      "path": "releases/app-0.19.0-6ed8d1301dd1-45024871924-1/index.html",
+      "sha256": "b9ca123fdf8a7918c1abe3d7a49dd8ab7041e4bf20e22ebaf9954e903f6ca79a"
+    },
+    {
+      "path": "releases/app-0.18.0-c7e50b1d7684-44700559654-1/index.html",
+      "sha256": "07f80a734c3bc0680847ae1dc6f000f687c1fb421e4079e693607bf6190751fd"
+    },
+    {
+      "path": "releases/app-0.18.0-830be31d2ae2-44259504608-1/index.html",
+      "sha256": "6edfe70c25fb0135c9c20a2907228fcdf5d21e98c72889e1a8c25356dfac00ae"
+    },
+    {
+      "path": "releases/app-0.16.1-518eb364f630-42486973881-1/index.html",
+      "sha256": "9d56e2b90de452dd467100f54623fe05058077d0a48776d6fb9e3133586cefdc"
+    },
+    {
+      "path": "releases/app-0.16.0-aa5bca554935-42196660451-1/index.html",
+      "sha256": "55df67d144947eddb08df3fd10f74660b96f42e5eeb42a8431c6981e43da128b"
+    },
+    {
+      "path": "releases/app-0.15.2-55cfca23b47f-41772132304-1/index.html",
+      "sha256": "08364206079bf9da778e2abf9b2ba837fbcde6304ee12509c89275a48d84a3b0"
+    },
+    {
+      "path": "releases/app-0.15.0-967dbf259b49-41266630290-1/index.html",
+      "sha256": "4d988f5a182ea51fa0bea524c85cc28b9e61d40e972356582136cd95cdd98d1d"
+    },
+    {
+      "path": "releases/app-0.14.0-473706b4c3e0-41235842444-1/index.html",
+      "sha256": "21bf3b7924ef444c9510ac5e428e0e19aaba94b7ac4b14f05dabd7eac7731c36"
+    },
+    {
+      "path": "releases/app-0.14.0-3bee3bdd7541-41229887201-2/index.html",
+      "sha256": "a9f8de2269090b744fa5da13dff198f0241e9a94454eb27a27175fdb639502d7"
+    },
+    {
+      "path": "releases/app-0.13.3-810e10520518-40814896068-1/index.html",
+      "sha256": "b26fa35adbc4bdde7a315033be50ed5cf24d63e92d9082286f1399b87c71be1b"
+    },
+    {
+      "path": "releases/app-0.13.3-b3c8b8278c60-40695206739-1/index.html",
+      "sha256": "57c3bc04393aa25c1c719305d9a2639f0fbc86f85d22f2339d393245c4873d20"
+    },
+    {
+      "path": "releases/app-0.13.2-7b2ba2cc6d76-40604177317-1/index.html",
+      "sha256": "b0501cc6c18180f33185c2bc062664e23abeb3bd6700d2eff94ed5c7786f182b"
+    },
+    {
+      "path": "releases/app-0.10.2-ad878cd5b4bc-40196526516-1/index.html",
+      "sha256": "c1fd655c916e4e838b0cc804898a9dc7d7254d8b2bb62849b226d7e430e856a4"
+    },
+    {
+      "path": "releases/app-0.9.1-c1a5820e15d7-40148612794-1/index.html",
+      "sha256": "214bbc6def0a1036a85840b8b29283e61fb93f30631098da686e3f679520fff6"
+    },
+    {
+      "path": "releases/app-0.9.0-97b91e7d981a-40141368092-1/index.html",
+      "sha256": "178dad4062dcc5a0d5e003d7b08f9f38f30c66709e6d216c7ded9fd0c58c0b27"
+    },
+    {
+      "path": "releases/app-0.9.0-f210393f25ab-40139794380-1/index.html",
+      "sha256": "2fd7c0bafe373b2c03b730e521052665b4956b7b98526f9cede1ce22ddd9585d"
+    },
+    {
+      "path": "releases/app-0.5.1-f0e40f544d20-39846188022-1/index.html",
+      "sha256": "863a3b04aadeb59d01c106f521e06b30f1b8a4fc92f297e72e6fec1013891404"
+    },
+    {
+      "path": "releases/app-0.5.1-6de56a77eea0-39778114042-2/index.html",
+      "sha256": "351a6d31daef05b7c993e0236fce6c125a1fef773825033bc5ee479ba5223e43"
+    },
+    {
+      "path": "releases/app-0.5.0-bed45fd491f2-39758955412-1/index.html",
+      "sha256": "ecaf3104dcfff0742ee5c7a6b31e904f4a360a4e8a5f02aceee4cff1105be107"
+    },
+    {
+      "path": "releases/app-0.4.6-b4128d48d670-39734111519-2/index.html",
+      "sha256": "30f6f71fc70d0d9eae8f84a64043b06a787cc490cb096f0386ee5b40924b4667"
+    },
+    {
+      "path": "releases/app-0.4.6-bf0416d9203f-39719429964-1/index.html",
+      "sha256": "3112d80aae37c574a1a92f28b038d0c3cc7f8abb01b478d205d6a3c9b07f2815"
+    }
+  ],
+  "exclusiveChunks": [
+    {
+      "path": "releases/app-0.20.0-858c414d78d0-46410579133-1/assets/ParkingDispatch-Byh-GKuJ.css",
+      "sha256": "469d78958e2cb1cfe0b141b4419daca0e71730760834086019091429e9e6768b"
+    },
+    {
+      "path": "releases/app-0.20.0-858c414d78d0-46410579133-1/assets/ParkingDispatch-D679QAyU.js",
+      "sha256": "1d09dee763c439a27ae23ce36e78df8e2dd7bce5f8eb8205e681ddc206b5d2a3"
+    },
+    {
+      "path": "releases/app-0.20.0-858c414d78d0-46410579133-1/assets/TouchPlay-HG-epJBY.js",
+      "sha256": "8a8690e94dc623b36cb56b9d6e61f551f60c8d4e4d36baa8897a0d1e7da00faa"
+    },
+    {
+      "path": "releases/app-0.20.0-ec5fad2fe49b-46249642948-1/assets/TouchPlay-CVjyCREe.js",
+      "sha256": "afc37a7202e5b83c64f905293f4a762edaaf435d3efaa536d28130b42ba523f6"
+    },
+    {
+      "path": "releases/app-0.20.0-7a345120a966-46089301541-1/assets/TouchPlay-DGusVfCt.js",
+      "sha256": "9ffa79af00b09d4b644679431a546cde7725d572a83b7dfe521fd4faeeca3622"
+    },
+    {
+      "path": "releases/app-0.20.0-8b2ca1dbd425-46039800068-1/assets/TouchPlay-C316aK_k.js",
+      "sha256": "806454afc54b04fd4debf16ee902ee6540d7ca310f87a637763784983e5e3725"
+    },
+    {
+      "path": "releases/app-0.20.0-18112ec64115-45951994987-1/assets/TouchPlay-BFPVQgca.js",
+      "sha256": "f7d94d77baa3575e41d169d4e421b48df277b0b159c69532996aec752a3d279e"
+    },
+    {
+      "path": "releases/app-0.20.0-4fe371faf69c-45651369999-1/assets/TouchPlay-DKPNmcHH.js",
+      "sha256": "4bc827de3871d62f1ea6644b6c6c0b82518aa996c5d9fe6b486b19a5deaf1c60"
+    },
+    {
+      "path": "releases/app-0.20.0-5014e7b6418b-45635549444-1/assets/TouchPlay-BOtqXidR.js",
+      "sha256": "62dd004bfaea55c090029fa18d3a18e37cedef95594a259923cb79faa702b37b"
+    },
+    {
+      "path": "releases/app-0.19.1-b83a10fd14f8-45131225835-1/assets/TouchPlay-DklZSLxL.js",
+      "sha256": "4e802be8ac634e6d826ac1732d1e3005911e95f90924b5fd287b4b2dbc11c94d"
+    },
+    {
+      "path": "releases/app-0.19.0-6ed8d1301dd1-45024871924-1/assets/TouchPlay-CEdFdX16.js",
+      "sha256": "175efaa03b7711b1c6af5ff9882a28d6664679c3430dd4f1330f8fe5d28a5ee6"
+    },
+    {
+      "path": "releases/app-0.18.0-c7e50b1d7684-44700559654-1/assets/TouchPlay-DHPo4SU0.js",
+      "sha256": "f64caa35747041e6ec63a58d5c8fb43c482c80e8e5044d3aeaa44ec84d1966d0"
+    },
+    {
+      "path": "releases/app-0.18.0-830be31d2ae2-44259504608-1/assets/TouchPlay-C4KHTjPs.js",
+      "sha256": "0c217cef9d6561d540f7585a20da8396a984970ccb14bbfea35eba94a25d5867"
+    },
+    {
+      "path": "releases/app-0.16.1-518eb364f630-42486973881-1/assets/TouchPlay-bcWHJbLL.js",
+      "sha256": "8af0f2021030ae22d290f9e527a81d9e0985baf4be0e2454f1a2f553991381df"
+    },
+    {
+      "path": "releases/app-0.16.0-aa5bca554935-42196660451-1/assets/TouchPlay-WvfeT0Z_.js",
+      "sha256": "1408c33ca8756ce4d723aba6afb4a61aba3eb8c1806faf31f768a9abd48e55c6"
+    },
+    {
+      "path": "releases/app-0.15.2-55cfca23b47f-41772132304-1/assets/TouchPlay-BEhUW725.js",
+      "sha256": "e2ecfcaf8ee2c0b937ad3902b5947e0b5c5b732428986906f07ff3674b74f379"
+    },
+    {
+      "path": "releases/app-0.15.0-967dbf259b49-41266630290-1/assets/TouchPlay-Bew_oH2h.js",
+      "sha256": "d5dbd1233ae35c20caaf754c361e5a1c33d46b87e9f913ef574f12545670d5f4"
+    },
+    {
+      "path": "releases/app-0.14.0-473706b4c3e0-41235842444-1/assets/TouchPlay-BWrFQq1f.js",
+      "sha256": "788296f086f71c460fdee9c013648c8a97671a0ed316d6dd45e293750e10f06e"
+    },
+    {
+      "path": "releases/app-0.14.0-3bee3bdd7541-41229887201-2/assets/TouchPlay-jttOGp5J.js",
+      "sha256": "d6980ebccd18fb7e22192a3930347c1161355499991fff6d0aef0a7ce23812c6"
+    },
+    {
+      "path": "releases/app-0.13.3-810e10520518-40814896068-1/assets/TouchPlay-BgqWXq_F.js",
+      "sha256": "9205ec7b595b6f5014a5d26c74e34ad4b2c1b288b917a6a1d1d64569f290aada"
+    },
+    {
+      "path": "releases/app-0.13.3-b3c8b8278c60-40695206739-1/assets/TouchPlay-DIo0jv7z.js",
+      "sha256": "623052191bb7041796663fef5377c042358653d8ed5e6c179cf131a1e031285c"
+    },
+    {
+      "path": "releases/app-0.13.2-7b2ba2cc6d76-40604177317-1/assets/TouchPlay-C3be9snk.js",
+      "sha256": "b8f3ee08f3819bb6fd5776ed0b975a138d8a17b2294be9ca2808be6c59c506b6"
+    },
+    {
+      "path": "releases/app-0.10.2-ad878cd5b4bc-40196526516-1/assets/TouchPlay-DYd3tE0a.js",
+      "sha256": "b89dd0e31cd4d56a68dd773b179f94ee782026879660578b2a9bf489fb2c21ba"
+    },
+    {
+      "path": "releases/app-0.9.1-c1a5820e15d7-40148612794-1/assets/TouchPlay-zA0GSPXS.js",
+      "sha256": "2f6e92809a8b92439b6179374b8644622ec669cd3018beb5a346a49dfb0c3434"
+    },
+    {
+      "path": "releases/app-0.9.0-97b91e7d981a-40141368092-1/assets/TouchPlay-DQebe8ZT.js",
+      "sha256": "4e2f6dc1517aeafd5172e4431d7596cbe95eb0bb80b99378f7e3757a9328deb5"
+    },
+    {
+      "path": "releases/app-0.9.0-f210393f25ab-40139794380-1/assets/TouchPlay-DTRgBET7.js",
+      "sha256": "da65c6c329cdadb7cbd78008c51554de25f5a8ea24ee2b53adced0a2cec7f0d1"
+    },
+    {
+      "path": "releases/app-0.5.1-f0e40f544d20-39846188022-1/assets/Activity-BHY3B5I2.js",
+      "sha256": "639ec670c7b491df84a73022eff852acfaa9a483fbf8abd3625d3b5e8fafc363"
+    },
+    {
+      "path": "releases/app-0.5.1-f0e40f544d20-39846188022-1/assets/DiscoveryActivities-t_yrVIGn.js",
+      "sha256": "bbb47cbd19c2f303dcd79c598f4f8d7dd35e57e9cd87488ccc8d057538e852c1"
+    },
+    {
+      "path": "releases/app-0.5.1-f0e40f544d20-39846188022-1/assets/Studio-D4TX2gl1.css",
+      "sha256": "cb82d3f39f802f0d211e726fb7a9552a22ef7b5c5adadea4dc2c03c623e88d55"
+    },
+    {
+      "path": "releases/app-0.5.1-6de56a77eea0-39778114042-2/assets/Activity-BX0p9hcJ.js",
+      "sha256": "98f8a9bfbb7d0721012d82823b732cc7c743a956d9c32f6274021855fd61196a"
+    },
+    {
+      "path": "releases/app-0.5.1-6de56a77eea0-39778114042-2/assets/DiscoveryActivities-n0PtPp0X.js",
+      "sha256": "4c80e2ec222f3f4b5712c1cc93d70563b0e1b39031b8c5a2523094a1014c13df"
+    },
+    {
+      "path": "releases/app-0.5.1-6de56a77eea0-39778114042-2/assets/Studio-D4TX2gl1.css",
+      "sha256": "cb82d3f39f802f0d211e726fb7a9552a22ef7b5c5adadea4dc2c03c623e88d55"
+    },
+    {
+      "path": "releases/app-0.5.0-bed45fd491f2-39758955412-1/assets/Activity-E4EY2Vp-.js",
+      "sha256": "843cc0bcddbca0513e2c80a9318ac9d834a736314b084853f191a8acbff38875"
+    },
+    {
+      "path": "releases/app-0.5.0-bed45fd491f2-39758955412-1/assets/DiscoveryActivities-Cq8raRWO.js",
+      "sha256": "8c520fa578f4ca059eb3fd2f8a3c4898069023bcc6d573cd2cf6c299fed88b4a"
+    },
+    {
+      "path": "releases/app-0.5.0-bed45fd491f2-39758955412-1/assets/Studio-D4TX2gl1.css",
+      "sha256": "cb82d3f39f802f0d211e726fb7a9552a22ef7b5c5adadea4dc2c03c623e88d55"
+    },
+    {
+      "path": "releases/app-0.4.6-b4128d48d670-39734111519-2/assets/Activity-jeLbCn2c.js",
+      "sha256": "7f61e7b5b5b532264983ae12e28e6016535438a0c401838f824f0d7b100c9ff6"
+    },
+    {
+      "path": "releases/app-0.4.6-b4128d48d670-39734111519-2/assets/DiscoveryActivities-BHCHjv1i.js",
+      "sha256": "3bc74bcf94ea0776bbdbbb69927abf389e09c4d9f4f6d576345c3143674c624a"
+    },
+    {
+      "path": "releases/app-0.4.6-b4128d48d670-39734111519-2/assets/Studio-D4TX2gl1.css",
+      "sha256": "cb82d3f39f802f0d211e726fb7a9552a22ef7b5c5adadea4dc2c03c623e88d55"
+    },
+    {
+      "path": "releases/app-0.4.6-bf0416d9203f-39719429964-1/assets/Activity-DBvok7Cu.js",
+      "sha256": "13f0832612d70dfb06919ab81b54cf72266349f1339c889dd2f5ca32afdd82fc"
+    },
+    {
+      "path": "releases/app-0.4.6-bf0416d9203f-39719429964-1/assets/DiscoveryActivities-QyEWm-LF.js",
+      "sha256": "acf8eb7361608643b4b007adfc4d611ead19c27fec9282dcd26c84d48dacf862"
+    },
+    {
+      "path": "releases/app-0.4.6-bf0416d9203f-39719429964-1/assets/Studio-D4TX2gl1.css",
+      "sha256": "cb82d3f39f802f0d211e726fb7a9552a22ef7b5c5adadea4dc2c03c623e88d55"
+    }
+  ],
+  "exclusiveMedia": [
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/trip/backdrop.webp",
+      "sha256": "12419fb7399372af235f11d8c92ae8ce7d445aac8be095fa2bd8b0108c812c14"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/trip/bottle.webp",
+      "sha256": "5ef959b3794f479375b06a1f9be97358c429bcb2d7926494c65962f1ef23db27"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/trip/hat.webp",
+      "sha256": "75b23f3bb7ebbfbce3e5695762114eb135d29211871394d89b6ff2cddb652a1e"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/trip/belt.webp",
+      "sha256": "f93cfcd62492e5a35819f28a8e185eb77472a220048dff1d35dec51a8d313f5f"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/trip/gate.webp",
+      "sha256": "aae632f8a3a7a2ca3b548057a9134f3cdfc58c99461452f269b07032ba272c7d"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/visit/backdrop.webp",
+      "sha256": "2dd08e780ac839d578b051ed974e2621cd6936b61116fd83dd980538ce14f2d5"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/visit/park.webp",
+      "sha256": "d75afcceb653841318a374db802b24ef7352eaa09f7c864819c8e76de774d436"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/visit/library.webp",
+      "sha256": "d89bfb7c572aaad5e440d8e999ce26bef010aa9309f84c62f488ad1fc3d847bf"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/visit/museum.webp",
+      "sha256": "f1a274595b237a823e9eb45b2a7587840c97c62f8f093fe72395aed042c3f94c"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/visit/book.webp",
+      "sha256": "2623ad32ad30cdf05252d5d078a5dbfb4faa9ec9e910f409056f91a01fd0fc07"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/sequence/backdrop.webp",
+      "sha256": "952733d67b9fac4bade8c107285c4a1cc703b09602c420088716a8cbf5f4faf2"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/sequence/door.webp",
+      "sha256": "959a671436554d2828f63003370f20e945409e48b900572ddd929f24d4adc832"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/sequence/belt.webp",
+      "sha256": "b284da65132414af7b18e9a91c0ffe6555006ba0dc67e0d3544a0e0bb153de97"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/sequence/flag.webp",
+      "sha256": "7ead51994a22f0e3b002428615eb982aeecfb973d128f3161bc29c9879385a11"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/story/backdrop.webp",
+      "sha256": "366acd1356a9ba85524a2c3e72efebad1c91960d27fffd13817b5d99bea2b9c5"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/story/door.webp",
+      "sha256": "228eb8b082b8cba3400760d7a30bbb4616202120698317649f8977efa1256647"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/story/tree.webp",
+      "sha256": "560865b338e2f1c5cc87461341076e457a7e254b0909e0926b7ed5a84674d489"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/story/friend.webp",
+      "sha256": "dd7edaa4f5fd036feb2399deda6e9a4992a85e52783cd1d2972a964727150acc"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/story/star.webp",
+      "sha256": "f4c971ce08ce4ecdf4e5ddba0c7bbb00d58412aa984c92522f3547b8125b5126"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/story/garden.webp",
+      "sha256": "9fa846768299bfc30ba81d0b951c96257309f0adaeafc9d061b4b51c6cc87ad1"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/salon/backdrop.webp",
+      "sha256": "45aeb379ab2b23a700a8d84f6673f96ef535c760542398d08e648b7ce781ccd8"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/road/backdrop.webp",
+      "sha256": "64bb07502aa3f3100a406604cb223919b0f17384ac8fca17e9125fd6a1022f1a"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/road/straight.webp",
+      "sha256": "5039be7bcd519050841f11d92383a21f7fc27aa5731c11723f33ed010f83b9b6"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/road/bend.webp",
+      "sha256": "01fc097f07d7235907267f132b8bcd8cf43af76b2604bc855af1131de34bc59c"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/crew/backdrop.webp",
+      "sha256": "cca3dde9d3897abf8103bc6f510383b3fe77de87ce736cb376323ea6b36286ea"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/crew/partner.webp",
+      "sha256": "09ff6f836b64f492e47fce8771399cfa3047232379e0cc94c8236e8f4e81111b"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/crew/barrier.webp",
+      "sha256": "1fafb627b8927264aef824febce53d238130c3e152c716b354290003701de7e0"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/crew/cart.webp",
+      "sha256": "f2db2ef21c0762da31ec0c3e00f07a833d7a4081d1b3e3f333f910340941f3fa"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/crew/wrench.webp",
+      "sha256": "1f9a7e1195ab49750306f7d212949a27a2b360e520cb78f76ac1d9fc86ee512c"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/crew/sponge.webp",
+      "sha256": "2b421cd3e4befc8f3493a8b506c14125e4b02192419a38e1eedf2824ba61784d"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/rain/backdrop.webp",
+      "sha256": "8e7ae15adbff54947d3d760c8493fe6892d9edcd62336aa43b53943a561a4c13"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/rain/cloud.webp",
+      "sha256": "bd19af63acf556ee2fec3c4c4e3602f2b69a2ebde9ac88c3056b206c06daf2e5"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/rain/umbrella.webp",
+      "sha256": "903343e12e07eda9182a64fa310b9fdcc6355a69d680444efcfaa949b464295a"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/rain/coat.webp",
+      "sha256": "6b8e0d3219f48229b146fa6ef03a8a5ccc51da313f1947e284d040c0cbebc21b"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/rain/cap.webp",
+      "sha256": "9d5cec3e8b407fde543dc7449f6bcc207634f094d7784199d3da83a4382824d2"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/rain/bottle.webp",
+      "sha256": "b3db9d3baa5f8dd5b909d4b68ae1ce157da582cbe934b20ea1c8b61c2df2aded"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/parking/backdrop.webp",
+      "sha256": "5d1c9c8b43a483fd7d602a8da18f158b548129dc9538269a147b5450cba26aa5"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/parking/bay.webp",
+      "sha256": "c86632d18bb50e6861bbf31efa4c7bfba4b82b20d0526fabf94f966d112fc6c4"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/parking/barrier.webp",
+      "sha256": "a2c9233b71aac3b766edf52e47b66f03b97c562ecf8a144e67822ee1ab7304ba"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/parking/spare.webp",
+      "sha256": "9d05410be22ddba7a10d8504d76ef3991b5071c82d92af50d4eaeadc5100d9f7"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/parade/backdrop.webp",
+      "sha256": "6a5491e6d790844b446550b1880ec5dead2e81db7f8d472bde070a0f082a665b"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/parade/gate.webp",
+      "sha256": "a1c77409d82e06c5116547730dd37e5e4bcef88b1e2ae6f0560e613d1ad5ad3d"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/assembly/backdrop.webp",
+      "sha256": "3cc0a38b8790da8dcc8a9c7218f97467caa7e0d8c45cdb0071f9bf544fea3530"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/assembly/flag.webp",
+      "sha256": "88651e50c46153b8f600f87d989a08bc522d862b89a5c96408da715cdc9bf181"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/parts/backdrop.webp",
+      "sha256": "f613c6eb120f0f3d02fb8946376e205dfd2b47bed049e610969c96af35a22793"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/parts/passenger.webp",
+      "sha256": "a93cef27045f1f3e952bd4072add017906862f3a7557addca357822ae413b7a1"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/parts/flag.webp",
+      "sha256": "31279174ce9c1bf378068ddfd3be31ae94221efb4aacb9f43ef0dd4d87ac9abd"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/rolling/backdrop.webp",
+      "sha256": "c34cf3995556066ae298c8a6dedf385cfac5cddf7e3ee040dede4695041f448a"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/rolling/ball.webp",
+      "sha256": "6d6ae1fa14505143fbd39f3d5c62137f8f5050e62ada90c1adbede17c64baaa9"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/rolling/cube.webp",
+      "sha256": "93ea2fc72b0059684f181c4d77471600822b8af8aa645319b40dd3a9d62297e5"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/rolling/gate.webp",
+      "sha256": "11ebbdd7746bfa43f12f0ffd84a68b4323c218395a6ae7165e085ea13f3d6ef5"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/tracks/backdrop.webp",
+      "sha256": "df98fccbd96e046d556b965f62859416276286a930828f1dc1b11cbc9091ec7c"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/tracks/stripe.webp",
+      "sha256": "da718eca1a1ca3d14d24b2c1e7dab2af9858956f9ae1aa71191de94c38941423"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/tracks/zigzag.webp",
+      "sha256": "2425967ff1717cc45fd8ddb7f73e9de99b2bfc1a821266b16b02d8c75bcde456"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/tracks/circle.webp",
+      "sha256": "f201694fc00ad49f7d9c02bc68639ceba0a0bdd8e456d1f89b83e2263f66e5e5"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/wash/backdrop.webp",
+      "sha256": "77524c19ee04ca55434300d59a2fdf9aba2bd2632aa39db2b7b90cea3cffe71d"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/wash/shower.webp",
+      "sha256": "b91a6f8e63cc2435765b02fbe4f26fb0c19a0bd589abedfca7e5108166143d09"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/wash/sponge.webp",
+      "sha256": "c9c34d494fcc4e7468db2b4a097aa5a59b8f83598e11893c336ebbcfa6b3da9c"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/showroom/backdrop.webp",
+      "sha256": "0dd4cc91b2106868dee51e90dfde83a007552752793313b04109a69ea8576323"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/showroom/stage.webp",
+      "sha256": "6145b49283032ecc912306ce4da493b25f4fead8182608bf84fd79b9c272ee0a"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/showroom/spotlight.webp",
+      "sha256": "efe2045e032cc6b4fd02057fb89e652091df806b759657f814c1933246ef2547"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/motion/backdrop.webp",
+      "sha256": "f95af520ccbed462aaf3033c5c16f5bd3740b5c9aeacf5c0e01c447ffec0137e"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/motion/smooth.webp",
+      "sha256": "b93f35cd2a3304ef0365b09c1eae202cd9729b3e782f4bee20cee719a553b55e"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/motion/rough.webp",
+      "sha256": "91980d0a678d1d87cd7e558de269e7a046c51636e4c0cebf661b28373ec6eb39"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/shadow/backdrop.webp",
+      "sha256": "fde13515db596d0bbcb27c42346e33a2117b63a960dc1929bde107b6d54b7739"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/shadow/lamp.webp",
+      "sha256": "e99541ca8824081a6a564e9aa90b23c5a72a935b579f9e622af0ad8d566f8a3e"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/crossing/backdrop.webp",
+      "sha256": "1d53c358ded125ce6660aa56a701b7831144510e1b6e1b6d663a5a9d39c7eb7d"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/crossing/signal.webp",
+      "sha256": "0e613f8be6020c218d9fdc42202d49e5a63e04ccabd0eb4d9a4d98886d8e5b75"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/crossing/pedestrian.webp",
+      "sha256": "c115d660139a5deb5abc5af04d17401885549d1ac83f83b5445bf329c3060abb"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/poster/backdrop.webp",
+      "sha256": "d7a3105f7978eabd7207d71c36a09fe00ca9cdf71a9f8068616926560c8d57cd"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/bridge/river.webp",
+      "sha256": "d59a00c002ee44426a2f5c1ce23b9a546e03879815ec4877697467c19b9a5e9d"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/bridge/plank.webp",
+      "sha256": "018310dd4c05608bba50f9bf3ed8c88629659a06d75b58577de2c2c6cfb52ec7"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/play-scenes/bridge/shutter.webp",
+      "sha256": "b42a313cd27e56b5bfadacd81338ca7683409bbcdc9cf6c218fa712b3fd2e469"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/activity-E03.mp3",
+      "sha256": "a94211b4204239408e3e036cc0f7e06483b0edf22c16ba7da8c4d49735260a3c"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/hint-E03.mp3",
+      "sha256": "4c9433280c3b9c8dee6a96a8acb4e947c05b6d211579693c7a46a1573d8e678b"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/activity-M02.mp3",
+      "sha256": "3ab00e7b9de63ea240db9f5e674068c72a157e76a2ac8684a708d47cf9f71295"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/hint-M02.mp3",
+      "sha256": "0c0a2bdb719ae18d7f2061e6005d58676f82bc5f521d8c2f8fd1907169748e9b"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/activity-M03.mp3",
+      "sha256": "23e3a251e2a9cd5cfe3c1bf9c6d7b35b251929f0d51cc15cbcef1ded4e14b7e2"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/hint-M03.mp3",
+      "sha256": "78bbb56dcecf94e8ceee2cf475eca16b6e36a7b4904a7213f48e03759684167d"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/activity-M04.mp3",
+      "sha256": "9a5f829ccaca645ef7801891a3853009d6ce0e7fdb1263555810f0291304386a"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/hint-M04.mp3",
+      "sha256": "81929ed6225bbbbb871adfcf68972bf9f7d3acad37ee37e439fa50369ff5b9d3"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/activity-C01.mp3",
+      "sha256": "5c127f8203de28d77ee3cd88c681faf28e1d3327113c70470034ad9b619f03be"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/hint-C01.mp3",
+      "sha256": "916fd5db5f9522ac674dcd4dd243448b1177c9115b038687c794ecbc9e31d4c0"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/activity-C02.mp3",
+      "sha256": "6550d4cff9b781e680d6e6f60464cba9836a2b802a814934e89443b841e2ac47"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/hint-C02.mp3",
+      "sha256": "6b487bafeda293f65099010b4705a161af78ea89b64e6bff6ec90b1af6852d2d"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/activity-C03.mp3",
+      "sha256": "f2f37cb53cefe9c257d326e8af3e250fcf8e5435a1dc290ca9546fdb5a6fd676"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/hint-C03.mp3",
+      "sha256": "e707ab5c0f2f3d68b38b1815996a3d6313bc60a1916bc32e2b2172948c124ba7"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/activity-S01.mp3",
+      "sha256": "b8aa53777963d0f86dfb061a7da52ae044f7a4e49154c83212c6546324a9a0a9"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/hint-S01.mp3",
+      "sha256": "3507d9a03eac792a6a9c85ff5a1983c1f9ba5fe7e641dcfa55b9142bd1b1fcbe"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/activity-S02.mp3",
+      "sha256": "e169546930020f1ea6afcc54d7de6a4265a4943eaa6d4109149769afebe0d267"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/hint-S02.mp3",
+      "sha256": "5c9772efdbe9ecade513dae9065bed2911b3aa1fab29b9a1dd363b63dcc28794"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/activity-S03.mp3",
+      "sha256": "a43813171bb8c84166508cb34e395790a6d3131196bc7fcfb3983f3acd639767"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/hint-S03.mp3",
+      "sha256": "b95a3bd2ff6b60be1cff6ffbceb161d9e9c649dab1ce9f1afaf862ece1a5f18d"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/activity-T01.mp3",
+      "sha256": "d6459011ce3324a5f391d7fb8b59660360dcfc427fa4eea2a27905cf4975f2f3"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/hint-T01.mp3",
+      "sha256": "a50369c6bc2b966e7958419e3feaaaf067fc624a990b9c2bfacd90cde500306f"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/activity-T02.mp3",
+      "sha256": "07b8768504b20fd5385a3b48b15ee356c651db05adc0ac8e377b1c3b22876e54"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/hint-T02.mp3",
+      "sha256": "95fda7dc9fb5def0a3447e09c9f6545583ecb2eddfabb033568f18ece7c448b3"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/activity-T03.mp3",
+      "sha256": "325f8af24eb5347cef17afb6e5419e61f936128fc411c153fcfb74180d1936ea"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/hint-T03.mp3",
+      "sha256": "ba85f740669e90257334951720f93454854508d42109da23fffca690ceb5e795"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/activity-H01.mp3",
+      "sha256": "5b49c09dd4864e1b13208061c1c60f9f3f7c684095c1ccd68b84e7dd6eebac99"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/hint-H01.mp3",
+      "sha256": "7db1be660c064bba657e96445ca2c1794fe730e40dfd2a0e184fc17f7c5fd038"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/activity-H02.mp3",
+      "sha256": "ead263185b1acea8c95f897b54fe3f73b7cc300747055f28958cf3784a9379ec"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/hint-H02.mp3",
+      "sha256": "0589f760058005ef6f172085f4283efb7961c4240e7d8ad9b108de77013e8ed5"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/activity-H03.mp3",
+      "sha256": "7f4ed5e7f6325bcdba0188be393500451dbd0e18d43fb25cc7d8ddf25796c5f6"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/hint-H03.mp3",
+      "sha256": "d676c32630fc6ff338dae31704feb26832102ef9e32f6434478e50fb56ea5d0b"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/activity-A01.mp3",
+      "sha256": "b8f5ec3a6132eff20ac6d706940d3505fe3e980a8503a66e72a7b3a7bab29435"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/hint-A01.mp3",
+      "sha256": "12490739d773c11b9c987f1b29db08b7df101ee2253d1faaf12036b7ec1474b3"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/activity-A02.mp3",
+      "sha256": "64c2bb975c1a578e43b3872ea115fd30448d3ef213cffbfad9a5d7e982899883"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/hint-A02.mp3",
+      "sha256": "b74a22a504d17aaa99921ba9ad567cf47d2050e380fcc06d2abc38ca8c9f5822"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/activity-L01.mp3",
+      "sha256": "604ca9743a3b140e7a4736cd91b22af16fcf72595dc99a1dee1f34cb9527578d"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/hint-L01.mp3",
+      "sha256": "b784088a7fad9d6a008974a2ce8e48eb4fa841def1ebaba723a1ffa4722b5241"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/activity-L02.mp3",
+      "sha256": "85e830bde4c414d447ea4f2357766ac7279f1d66a5a7c79779f3893bd93f2870"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/hint-L02.mp3",
+      "sha256": "09e882082063a0285b44c37220ce4d8c12e9499c0adb2aa5a5dd3a0849e364ca"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/activity-L03.mp3",
+      "sha256": "8a317d5622664b094f4ce3831c0197753978548296ad16c5c95d7e56582f08d0"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/hint-L03.mp3",
+      "sha256": "6de7ed39bcd2402c4abef6d88772442692950c7b25631c18be5e79ebd7873eb6"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/activity-P01.mp3",
+      "sha256": "6b2475cbf6bb4c48a3563101e179c59237988b0a2dd93be6c525648836409c8a"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/hint-P01.mp3",
+      "sha256": "4681b1ef6232e52e8e785877720a916efd9c8f18d81028a0e3c4e1a91fb1b998"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/activity-T04.mp3",
+      "sha256": "cd51296634e1bca055fbfa3aa0e0721ac69e233ee7f22c80b99da1d3f89f8776"
+    },
+    {
+      "path": "media/r32-town-detail-art-0.18.0/hint-T04.mp3",
+      "sha256": "6fb6b70948d38882142855eb70e87eddb11b31332bf6f4d7a0a2aa2f23121f72"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/trip/backdrop.webp",
+      "sha256": "12419fb7399372af235f11d8c92ae8ce7d445aac8be095fa2bd8b0108c812c14"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/trip/bottle.webp",
+      "sha256": "5ef959b3794f479375b06a1f9be97358c429bcb2d7926494c65962f1ef23db27"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/trip/hat.webp",
+      "sha256": "75b23f3bb7ebbfbce3e5695762114eb135d29211871394d89b6ff2cddb652a1e"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/trip/belt.webp",
+      "sha256": "f93cfcd62492e5a35819f28a8e185eb77472a220048dff1d35dec51a8d313f5f"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/trip/gate.webp",
+      "sha256": "aae632f8a3a7a2ca3b548057a9134f3cdfc58c99461452f269b07032ba272c7d"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/visit/backdrop.webp",
+      "sha256": "2dd08e780ac839d578b051ed974e2621cd6936b61116fd83dd980538ce14f2d5"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/visit/park.webp",
+      "sha256": "d75afcceb653841318a374db802b24ef7352eaa09f7c864819c8e76de774d436"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/visit/library.webp",
+      "sha256": "d89bfb7c572aaad5e440d8e999ce26bef010aa9309f84c62f488ad1fc3d847bf"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/visit/museum.webp",
+      "sha256": "f1a274595b237a823e9eb45b2a7587840c97c62f8f093fe72395aed042c3f94c"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/visit/book.webp",
+      "sha256": "2623ad32ad30cdf05252d5d078a5dbfb4faa9ec9e910f409056f91a01fd0fc07"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/sequence/backdrop.webp",
+      "sha256": "952733d67b9fac4bade8c107285c4a1cc703b09602c420088716a8cbf5f4faf2"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/sequence/door.webp",
+      "sha256": "959a671436554d2828f63003370f20e945409e48b900572ddd929f24d4adc832"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/sequence/belt.webp",
+      "sha256": "b284da65132414af7b18e9a91c0ffe6555006ba0dc67e0d3544a0e0bb153de97"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/sequence/flag.webp",
+      "sha256": "7ead51994a22f0e3b002428615eb982aeecfb973d128f3161bc29c9879385a11"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/story/backdrop.webp",
+      "sha256": "366acd1356a9ba85524a2c3e72efebad1c91960d27fffd13817b5d99bea2b9c5"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/story/door.webp",
+      "sha256": "228eb8b082b8cba3400760d7a30bbb4616202120698317649f8977efa1256647"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/story/tree.webp",
+      "sha256": "560865b338e2f1c5cc87461341076e457a7e254b0909e0926b7ed5a84674d489"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/story/friend.webp",
+      "sha256": "dd7edaa4f5fd036feb2399deda6e9a4992a85e52783cd1d2972a964727150acc"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/story/star.webp",
+      "sha256": "f4c971ce08ce4ecdf4e5ddba0c7bbb00d58412aa984c92522f3547b8125b5126"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/story/garden.webp",
+      "sha256": "9fa846768299bfc30ba81d0b951c96257309f0adaeafc9d061b4b51c6cc87ad1"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/salon/backdrop.webp",
+      "sha256": "45aeb379ab2b23a700a8d84f6673f96ef535c760542398d08e648b7ce781ccd8"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/road/backdrop.webp",
+      "sha256": "64bb07502aa3f3100a406604cb223919b0f17384ac8fca17e9125fd6a1022f1a"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/road/straight.webp",
+      "sha256": "5039be7bcd519050841f11d92383a21f7fc27aa5731c11723f33ed010f83b9b6"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/road/bend.webp",
+      "sha256": "01fc097f07d7235907267f132b8bcd8cf43af76b2604bc855af1131de34bc59c"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/crew/backdrop.webp",
+      "sha256": "cca3dde9d3897abf8103bc6f510383b3fe77de87ce736cb376323ea6b36286ea"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/crew/partner.webp",
+      "sha256": "09ff6f836b64f492e47fce8771399cfa3047232379e0cc94c8236e8f4e81111b"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/crew/barrier.webp",
+      "sha256": "1fafb627b8927264aef824febce53d238130c3e152c716b354290003701de7e0"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/crew/cart.webp",
+      "sha256": "f2db2ef21c0762da31ec0c3e00f07a833d7a4081d1b3e3f333f910340941f3fa"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/crew/wrench.webp",
+      "sha256": "1f9a7e1195ab49750306f7d212949a27a2b360e520cb78f76ac1d9fc86ee512c"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/crew/sponge.webp",
+      "sha256": "2b421cd3e4befc8f3493a8b506c14125e4b02192419a38e1eedf2824ba61784d"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/rain/backdrop.webp",
+      "sha256": "8e7ae15adbff54947d3d760c8493fe6892d9edcd62336aa43b53943a561a4c13"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/rain/cloud.webp",
+      "sha256": "bd19af63acf556ee2fec3c4c4e3602f2b69a2ebde9ac88c3056b206c06daf2e5"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/rain/umbrella.webp",
+      "sha256": "903343e12e07eda9182a64fa310b9fdcc6355a69d680444efcfaa949b464295a"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/rain/coat.webp",
+      "sha256": "6b8e0d3219f48229b146fa6ef03a8a5ccc51da313f1947e284d040c0cbebc21b"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/rain/cap.webp",
+      "sha256": "9d5cec3e8b407fde543dc7449f6bcc207634f094d7784199d3da83a4382824d2"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/rain/bottle.webp",
+      "sha256": "b3db9d3baa5f8dd5b909d4b68ae1ce157da582cbe934b20ea1c8b61c2df2aded"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/parking/backdrop.webp",
+      "sha256": "5d1c9c8b43a483fd7d602a8da18f158b548129dc9538269a147b5450cba26aa5"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/parking/bay.webp",
+      "sha256": "c86632d18bb50e6861bbf31efa4c7bfba4b82b20d0526fabf94f966d112fc6c4"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/parking/barrier.webp",
+      "sha256": "a2c9233b71aac3b766edf52e47b66f03b97c562ecf8a144e67822ee1ab7304ba"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/parking/spare.webp",
+      "sha256": "9d05410be22ddba7a10d8504d76ef3991b5071c82d92af50d4eaeadc5100d9f7"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/parade/backdrop.webp",
+      "sha256": "6a5491e6d790844b446550b1880ec5dead2e81db7f8d472bde070a0f082a665b"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/parade/gate.webp",
+      "sha256": "a1c77409d82e06c5116547730dd37e5e4bcef88b1e2ae6f0560e613d1ad5ad3d"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/assembly/backdrop.webp",
+      "sha256": "3cc0a38b8790da8dcc8a9c7218f97467caa7e0d8c45cdb0071f9bf544fea3530"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/assembly/flag.webp",
+      "sha256": "88651e50c46153b8f600f87d989a08bc522d862b89a5c96408da715cdc9bf181"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/parts/backdrop.webp",
+      "sha256": "f613c6eb120f0f3d02fb8946376e205dfd2b47bed049e610969c96af35a22793"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/parts/passenger.webp",
+      "sha256": "a93cef27045f1f3e952bd4072add017906862f3a7557addca357822ae413b7a1"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/parts/flag.webp",
+      "sha256": "31279174ce9c1bf378068ddfd3be31ae94221efb4aacb9f43ef0dd4d87ac9abd"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/rolling/backdrop.webp",
+      "sha256": "c34cf3995556066ae298c8a6dedf385cfac5cddf7e3ee040dede4695041f448a"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/rolling/ball.webp",
+      "sha256": "6d6ae1fa14505143fbd39f3d5c62137f8f5050e62ada90c1adbede17c64baaa9"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/rolling/cube.webp",
+      "sha256": "93ea2fc72b0059684f181c4d77471600822b8af8aa645319b40dd3a9d62297e5"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/rolling/gate.webp",
+      "sha256": "11ebbdd7746bfa43f12f0ffd84a68b4323c218395a6ae7165e085ea13f3d6ef5"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/tracks/backdrop.webp",
+      "sha256": "df98fccbd96e046d556b965f62859416276286a930828f1dc1b11cbc9091ec7c"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/tracks/stripe.webp",
+      "sha256": "da718eca1a1ca3d14d24b2c1e7dab2af9858956f9ae1aa71191de94c38941423"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/tracks/zigzag.webp",
+      "sha256": "2425967ff1717cc45fd8ddb7f73e9de99b2bfc1a821266b16b02d8c75bcde456"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/tracks/circle.webp",
+      "sha256": "f201694fc00ad49f7d9c02bc68639ceba0a0bdd8e456d1f89b83e2263f66e5e5"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/wash/backdrop.webp",
+      "sha256": "77524c19ee04ca55434300d59a2fdf9aba2bd2632aa39db2b7b90cea3cffe71d"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/wash/shower.webp",
+      "sha256": "b91a6f8e63cc2435765b02fbe4f26fb0c19a0bd589abedfca7e5108166143d09"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/wash/sponge.webp",
+      "sha256": "c9c34d494fcc4e7468db2b4a097aa5a59b8f83598e11893c336ebbcfa6b3da9c"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/showroom/backdrop.webp",
+      "sha256": "0dd4cc91b2106868dee51e90dfde83a007552752793313b04109a69ea8576323"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/showroom/stage.webp",
+      "sha256": "6145b49283032ecc912306ce4da493b25f4fead8182608bf84fd79b9c272ee0a"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/showroom/spotlight.webp",
+      "sha256": "efe2045e032cc6b4fd02057fb89e652091df806b759657f814c1933246ef2547"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/motion/backdrop.webp",
+      "sha256": "f95af520ccbed462aaf3033c5c16f5bd3740b5c9aeacf5c0e01c447ffec0137e"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/motion/smooth.webp",
+      "sha256": "b93f35cd2a3304ef0365b09c1eae202cd9729b3e782f4bee20cee719a553b55e"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/motion/rough.webp",
+      "sha256": "91980d0a678d1d87cd7e558de269e7a046c51636e4c0cebf661b28373ec6eb39"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/shadow/backdrop.webp",
+      "sha256": "fde13515db596d0bbcb27c42346e33a2117b63a960dc1929bde107b6d54b7739"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/shadow/lamp.webp",
+      "sha256": "e99541ca8824081a6a564e9aa90b23c5a72a935b579f9e622af0ad8d566f8a3e"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/crossing/backdrop.webp",
+      "sha256": "1d53c358ded125ce6660aa56a701b7831144510e1b6e1b6d663a5a9d39c7eb7d"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/crossing/signal.webp",
+      "sha256": "0e613f8be6020c218d9fdc42202d49e5a63e04ccabd0eb4d9a4d98886d8e5b75"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/crossing/pedestrian.webp",
+      "sha256": "c115d660139a5deb5abc5af04d17401885549d1ac83f83b5445bf329c3060abb"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/poster/backdrop.webp",
+      "sha256": "d7a3105f7978eabd7207d71c36a09fe00ca9cdf71a9f8068616926560c8d57cd"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/bridge/river.webp",
+      "sha256": "d59a00c002ee44426a2f5c1ce23b9a546e03879815ec4877697467c19b9a5e9d"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/bridge/plank.webp",
+      "sha256": "018310dd4c05608bba50f9bf3ed8c88629659a06d75b58577de2c2c6cfb52ec7"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/play-scenes/bridge/shutter.webp",
+      "sha256": "b42a313cd27e56b5bfadacd81338ca7683409bbcdc9cf6c218fa712b3fd2e469"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/activity-E03.mp3",
+      "sha256": "a94211b4204239408e3e036cc0f7e06483b0edf22c16ba7da8c4d49735260a3c"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/hint-E03.mp3",
+      "sha256": "4c9433280c3b9c8dee6a96a8acb4e947c05b6d211579693c7a46a1573d8e678b"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/activity-M02.mp3",
+      "sha256": "3ab00e7b9de63ea240db9f5e674068c72a157e76a2ac8684a708d47cf9f71295"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/hint-M02.mp3",
+      "sha256": "0c0a2bdb719ae18d7f2061e6005d58676f82bc5f521d8c2f8fd1907169748e9b"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/activity-M03.mp3",
+      "sha256": "23e3a251e2a9cd5cfe3c1bf9c6d7b35b251929f0d51cc15cbcef1ded4e14b7e2"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/hint-M03.mp3",
+      "sha256": "78bbb56dcecf94e8ceee2cf475eca16b6e36a7b4904a7213f48e03759684167d"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/activity-M04.mp3",
+      "sha256": "9a5f829ccaca645ef7801891a3853009d6ce0e7fdb1263555810f0291304386a"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/hint-M04.mp3",
+      "sha256": "81929ed6225bbbbb871adfcf68972bf9f7d3acad37ee37e439fa50369ff5b9d3"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/activity-C01.mp3",
+      "sha256": "5c127f8203de28d77ee3cd88c681faf28e1d3327113c70470034ad9b619f03be"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/hint-C01.mp3",
+      "sha256": "916fd5db5f9522ac674dcd4dd243448b1177c9115b038687c794ecbc9e31d4c0"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/activity-C02.mp3",
+      "sha256": "6550d4cff9b781e680d6e6f60464cba9836a2b802a814934e89443b841e2ac47"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/hint-C02.mp3",
+      "sha256": "6b487bafeda293f65099010b4705a161af78ea89b64e6bff6ec90b1af6852d2d"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/activity-C03.mp3",
+      "sha256": "f2f37cb53cefe9c257d326e8af3e250fcf8e5435a1dc290ca9546fdb5a6fd676"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/hint-C03.mp3",
+      "sha256": "e707ab5c0f2f3d68b38b1815996a3d6313bc60a1916bc32e2b2172948c124ba7"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/activity-S01.mp3",
+      "sha256": "b8aa53777963d0f86dfb061a7da52ae044f7a4e49154c83212c6546324a9a0a9"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/hint-S01.mp3",
+      "sha256": "3507d9a03eac792a6a9c85ff5a1983c1f9ba5fe7e641dcfa55b9142bd1b1fcbe"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/activity-S02.mp3",
+      "sha256": "e169546930020f1ea6afcc54d7de6a4265a4943eaa6d4109149769afebe0d267"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/hint-S02.mp3",
+      "sha256": "5c9772efdbe9ecade513dae9065bed2911b3aa1fab29b9a1dd363b63dcc28794"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/activity-S03.mp3",
+      "sha256": "a43813171bb8c84166508cb34e395790a6d3131196bc7fcfb3983f3acd639767"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/hint-S03.mp3",
+      "sha256": "b95a3bd2ff6b60be1cff6ffbceb161d9e9c649dab1ce9f1afaf862ece1a5f18d"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/activity-T01.mp3",
+      "sha256": "d6459011ce3324a5f391d7fb8b59660360dcfc427fa4eea2a27905cf4975f2f3"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/hint-T01.mp3",
+      "sha256": "a50369c6bc2b966e7958419e3feaaaf067fc624a990b9c2bfacd90cde500306f"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/activity-T02.mp3",
+      "sha256": "07b8768504b20fd5385a3b48b15ee356c651db05adc0ac8e377b1c3b22876e54"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/hint-T02.mp3",
+      "sha256": "95fda7dc9fb5def0a3447e09c9f6545583ecb2eddfabb033568f18ece7c448b3"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/activity-T03.mp3",
+      "sha256": "325f8af24eb5347cef17afb6e5419e61f936128fc411c153fcfb74180d1936ea"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/hint-T03.mp3",
+      "sha256": "ba85f740669e90257334951720f93454854508d42109da23fffca690ceb5e795"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/activity-H01.mp3",
+      "sha256": "5b49c09dd4864e1b13208061c1c60f9f3f7c684095c1ccd68b84e7dd6eebac99"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/hint-H01.mp3",
+      "sha256": "7db1be660c064bba657e96445ca2c1794fe730e40dfd2a0e184fc17f7c5fd038"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/activity-H02.mp3",
+      "sha256": "ead263185b1acea8c95f897b54fe3f73b7cc300747055f28958cf3784a9379ec"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/hint-H02.mp3",
+      "sha256": "0589f760058005ef6f172085f4283efb7961c4240e7d8ad9b108de77013e8ed5"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/activity-H03.mp3",
+      "sha256": "7f4ed5e7f6325bcdba0188be393500451dbd0e18d43fb25cc7d8ddf25796c5f6"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/hint-H03.mp3",
+      "sha256": "d676c32630fc6ff338dae31704feb26832102ef9e32f6434478e50fb56ea5d0b"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/activity-A01.mp3",
+      "sha256": "b8f5ec3a6132eff20ac6d706940d3505fe3e980a8503a66e72a7b3a7bab29435"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/hint-A01.mp3",
+      "sha256": "12490739d773c11b9c987f1b29db08b7df101ee2253d1faaf12036b7ec1474b3"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/activity-A02.mp3",
+      "sha256": "64c2bb975c1a578e43b3872ea115fd30448d3ef213cffbfad9a5d7e982899883"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/hint-A02.mp3",
+      "sha256": "b74a22a504d17aaa99921ba9ad567cf47d2050e380fcc06d2abc38ca8c9f5822"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/activity-L01.mp3",
+      "sha256": "604ca9743a3b140e7a4736cd91b22af16fcf72595dc99a1dee1f34cb9527578d"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/hint-L01.mp3",
+      "sha256": "b784088a7fad9d6a008974a2ce8e48eb4fa841def1ebaba723a1ffa4722b5241"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/activity-L02.mp3",
+      "sha256": "85e830bde4c414d447ea4f2357766ac7279f1d66a5a7c79779f3893bd93f2870"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/hint-L02.mp3",
+      "sha256": "09e882082063a0285b44c37220ce4d8c12e9499c0adb2aa5a5dd3a0849e364ca"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/activity-L03.mp3",
+      "sha256": "8a317d5622664b094f4ce3831c0197753978548296ad16c5c95d7e56582f08d0"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/hint-L03.mp3",
+      "sha256": "6de7ed39bcd2402c4abef6d88772442692950c7b25631c18be5e79ebd7873eb6"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/activity-P01.mp3",
+      "sha256": "6b2475cbf6bb4c48a3563101e179c59237988b0a2dd93be6c525648836409c8a"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/hint-P01.mp3",
+      "sha256": "4681b1ef6232e52e8e785877720a916efd9c8f18d81028a0e3c4e1a91fb1b998"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/activity-T04.mp3",
+      "sha256": "cd51296634e1bca055fbfa3aa0e0721ac69e233ee7f22c80b99da1d3f89f8776"
+    },
+    {
+      "path": "media/r35-curated-cars-0.19.0/hint-T04.mp3",
+      "sha256": "6fb6b70948d38882142855eb70e87eddb11b31332bf6f4d7a0a2aa2f23121f72"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/trip/backdrop.webp",
+      "sha256": "12419fb7399372af235f11d8c92ae8ce7d445aac8be095fa2bd8b0108c812c14"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/trip/bottle.webp",
+      "sha256": "5ef959b3794f479375b06a1f9be97358c429bcb2d7926494c65962f1ef23db27"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/trip/hat.webp",
+      "sha256": "75b23f3bb7ebbfbce3e5695762114eb135d29211871394d89b6ff2cddb652a1e"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/trip/belt.webp",
+      "sha256": "f93cfcd62492e5a35819f28a8e185eb77472a220048dff1d35dec51a8d313f5f"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/trip/gate.webp",
+      "sha256": "aae632f8a3a7a2ca3b548057a9134f3cdfc58c99461452f269b07032ba272c7d"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/visit/backdrop.webp",
+      "sha256": "2dd08e780ac839d578b051ed974e2621cd6936b61116fd83dd980538ce14f2d5"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/visit/park.webp",
+      "sha256": "d75afcceb653841318a374db802b24ef7352eaa09f7c864819c8e76de774d436"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/visit/library.webp",
+      "sha256": "d89bfb7c572aaad5e440d8e999ce26bef010aa9309f84c62f488ad1fc3d847bf"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/visit/museum.webp",
+      "sha256": "f1a274595b237a823e9eb45b2a7587840c97c62f8f093fe72395aed042c3f94c"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/visit/book.webp",
+      "sha256": "2623ad32ad30cdf05252d5d078a5dbfb4faa9ec9e910f409056f91a01fd0fc07"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/sequence/backdrop.webp",
+      "sha256": "952733d67b9fac4bade8c107285c4a1cc703b09602c420088716a8cbf5f4faf2"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/sequence/door.webp",
+      "sha256": "959a671436554d2828f63003370f20e945409e48b900572ddd929f24d4adc832"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/sequence/belt.webp",
+      "sha256": "b284da65132414af7b18e9a91c0ffe6555006ba0dc67e0d3544a0e0bb153de97"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/sequence/flag.webp",
+      "sha256": "7ead51994a22f0e3b002428615eb982aeecfb973d128f3161bc29c9879385a11"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/story/backdrop.webp",
+      "sha256": "366acd1356a9ba85524a2c3e72efebad1c91960d27fffd13817b5d99bea2b9c5"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/story/door.webp",
+      "sha256": "228eb8b082b8cba3400760d7a30bbb4616202120698317649f8977efa1256647"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/story/tree.webp",
+      "sha256": "560865b338e2f1c5cc87461341076e457a7e254b0909e0926b7ed5a84674d489"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/story/friend.webp",
+      "sha256": "dd7edaa4f5fd036feb2399deda6e9a4992a85e52783cd1d2972a964727150acc"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/story/star.webp",
+      "sha256": "f4c971ce08ce4ecdf4e5ddba0c7bbb00d58412aa984c92522f3547b8125b5126"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/story/garden.webp",
+      "sha256": "9fa846768299bfc30ba81d0b951c96257309f0adaeafc9d061b4b51c6cc87ad1"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/salon/backdrop.webp",
+      "sha256": "45aeb379ab2b23a700a8d84f6673f96ef535c760542398d08e648b7ce781ccd8"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/road/backdrop.webp",
+      "sha256": "64bb07502aa3f3100a406604cb223919b0f17384ac8fca17e9125fd6a1022f1a"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/road/straight.webp",
+      "sha256": "5039be7bcd519050841f11d92383a21f7fc27aa5731c11723f33ed010f83b9b6"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/road/bend.webp",
+      "sha256": "01fc097f07d7235907267f132b8bcd8cf43af76b2604bc855af1131de34bc59c"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/crew/backdrop.webp",
+      "sha256": "cca3dde9d3897abf8103bc6f510383b3fe77de87ce736cb376323ea6b36286ea"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/crew/partner.webp",
+      "sha256": "09ff6f836b64f492e47fce8771399cfa3047232379e0cc94c8236e8f4e81111b"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/crew/barrier.webp",
+      "sha256": "1fafb627b8927264aef824febce53d238130c3e152c716b354290003701de7e0"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/crew/cart.webp",
+      "sha256": "f2db2ef21c0762da31ec0c3e00f07a833d7a4081d1b3e3f333f910340941f3fa"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/crew/wrench.webp",
+      "sha256": "1f9a7e1195ab49750306f7d212949a27a2b360e520cb78f76ac1d9fc86ee512c"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/crew/sponge.webp",
+      "sha256": "2b421cd3e4befc8f3493a8b506c14125e4b02192419a38e1eedf2824ba61784d"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/rain/backdrop.webp",
+      "sha256": "8e7ae15adbff54947d3d760c8493fe6892d9edcd62336aa43b53943a561a4c13"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/rain/cloud.webp",
+      "sha256": "bd19af63acf556ee2fec3c4c4e3602f2b69a2ebde9ac88c3056b206c06daf2e5"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/rain/umbrella.webp",
+      "sha256": "903343e12e07eda9182a64fa310b9fdcc6355a69d680444efcfaa949b464295a"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/rain/coat.webp",
+      "sha256": "6b8e0d3219f48229b146fa6ef03a8a5ccc51da313f1947e284d040c0cbebc21b"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/rain/cap.webp",
+      "sha256": "9d5cec3e8b407fde543dc7449f6bcc207634f094d7784199d3da83a4382824d2"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/rain/bottle.webp",
+      "sha256": "b3db9d3baa5f8dd5b909d4b68ae1ce157da582cbe934b20ea1c8b61c2df2aded"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/parking/backdrop.webp",
+      "sha256": "5d1c9c8b43a483fd7d602a8da18f158b548129dc9538269a147b5450cba26aa5"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/parking/bay.webp",
+      "sha256": "c86632d18bb50e6861bbf31efa4c7bfba4b82b20d0526fabf94f966d112fc6c4"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/parking/barrier.webp",
+      "sha256": "a2c9233b71aac3b766edf52e47b66f03b97c562ecf8a144e67822ee1ab7304ba"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/parking/spare.webp",
+      "sha256": "9d05410be22ddba7a10d8504d76ef3991b5071c82d92af50d4eaeadc5100d9f7"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/parade/backdrop.webp",
+      "sha256": "6a5491e6d790844b446550b1880ec5dead2e81db7f8d472bde070a0f082a665b"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/parade/gate.webp",
+      "sha256": "a1c77409d82e06c5116547730dd37e5e4bcef88b1e2ae6f0560e613d1ad5ad3d"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/assembly/backdrop.webp",
+      "sha256": "3cc0a38b8790da8dcc8a9c7218f97467caa7e0d8c45cdb0071f9bf544fea3530"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/assembly/flag.webp",
+      "sha256": "88651e50c46153b8f600f87d989a08bc522d862b89a5c96408da715cdc9bf181"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/parts/backdrop.webp",
+      "sha256": "f613c6eb120f0f3d02fb8946376e205dfd2b47bed049e610969c96af35a22793"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/parts/passenger.webp",
+      "sha256": "a93cef27045f1f3e952bd4072add017906862f3a7557addca357822ae413b7a1"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/parts/flag.webp",
+      "sha256": "31279174ce9c1bf378068ddfd3be31ae94221efb4aacb9f43ef0dd4d87ac9abd"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/rolling/backdrop.webp",
+      "sha256": "c34cf3995556066ae298c8a6dedf385cfac5cddf7e3ee040dede4695041f448a"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/rolling/ball.webp",
+      "sha256": "6d6ae1fa14505143fbd39f3d5c62137f8f5050e62ada90c1adbede17c64baaa9"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/rolling/cube.webp",
+      "sha256": "93ea2fc72b0059684f181c4d77471600822b8af8aa645319b40dd3a9d62297e5"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/rolling/gate.webp",
+      "sha256": "11ebbdd7746bfa43f12f0ffd84a68b4323c218395a6ae7165e085ea13f3d6ef5"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/tracks/backdrop.webp",
+      "sha256": "df98fccbd96e046d556b965f62859416276286a930828f1dc1b11cbc9091ec7c"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/tracks/stripe.webp",
+      "sha256": "da718eca1a1ca3d14d24b2c1e7dab2af9858956f9ae1aa71191de94c38941423"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/tracks/zigzag.webp",
+      "sha256": "2425967ff1717cc45fd8ddb7f73e9de99b2bfc1a821266b16b02d8c75bcde456"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/tracks/circle.webp",
+      "sha256": "f201694fc00ad49f7d9c02bc68639ceba0a0bdd8e456d1f89b83e2263f66e5e5"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/wash/backdrop.webp",
+      "sha256": "77524c19ee04ca55434300d59a2fdf9aba2bd2632aa39db2b7b90cea3cffe71d"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/wash/shower.webp",
+      "sha256": "b91a6f8e63cc2435765b02fbe4f26fb0c19a0bd589abedfca7e5108166143d09"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/wash/sponge.webp",
+      "sha256": "c9c34d494fcc4e7468db2b4a097aa5a59b8f83598e11893c336ebbcfa6b3da9c"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/showroom/backdrop.webp",
+      "sha256": "0dd4cc91b2106868dee51e90dfde83a007552752793313b04109a69ea8576323"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/showroom/stage.webp",
+      "sha256": "6145b49283032ecc912306ce4da493b25f4fead8182608bf84fd79b9c272ee0a"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/showroom/spotlight.webp",
+      "sha256": "efe2045e032cc6b4fd02057fb89e652091df806b759657f814c1933246ef2547"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/motion/backdrop.webp",
+      "sha256": "f95af520ccbed462aaf3033c5c16f5bd3740b5c9aeacf5c0e01c447ffec0137e"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/motion/smooth.webp",
+      "sha256": "b93f35cd2a3304ef0365b09c1eae202cd9729b3e782f4bee20cee719a553b55e"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/motion/rough.webp",
+      "sha256": "91980d0a678d1d87cd7e558de269e7a046c51636e4c0cebf661b28373ec6eb39"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/shadow/backdrop.webp",
+      "sha256": "fde13515db596d0bbcb27c42346e33a2117b63a960dc1929bde107b6d54b7739"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/shadow/lamp.webp",
+      "sha256": "e99541ca8824081a6a564e9aa90b23c5a72a935b579f9e622af0ad8d566f8a3e"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/crossing/backdrop.webp",
+      "sha256": "1d53c358ded125ce6660aa56a701b7831144510e1b6e1b6d663a5a9d39c7eb7d"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/crossing/signal.webp",
+      "sha256": "0e613f8be6020c218d9fdc42202d49e5a63e04ccabd0eb4d9a4d98886d8e5b75"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/crossing/pedestrian.webp",
+      "sha256": "c115d660139a5deb5abc5af04d17401885549d1ac83f83b5445bf329c3060abb"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/poster/backdrop.webp",
+      "sha256": "d7a3105f7978eabd7207d71c36a09fe00ca9cdf71a9f8068616926560c8d57cd"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/bridge/river.webp",
+      "sha256": "d59a00c002ee44426a2f5c1ce23b9a546e03879815ec4877697467c19b9a5e9d"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/bridge/plank.webp",
+      "sha256": "018310dd4c05608bba50f9bf3ed8c88629659a06d75b58577de2c2c6cfb52ec7"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/play-scenes/bridge/shutter.webp",
+      "sha256": "b42a313cd27e56b5bfadacd81338ca7683409bbcdc9cf6c218fa712b3fd2e469"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/activity-E03.mp3",
+      "sha256": "a94211b4204239408e3e036cc0f7e06483b0edf22c16ba7da8c4d49735260a3c"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/hint-E03.mp3",
+      "sha256": "4c9433280c3b9c8dee6a96a8acb4e947c05b6d211579693c7a46a1573d8e678b"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/activity-M02.mp3",
+      "sha256": "3ab00e7b9de63ea240db9f5e674068c72a157e76a2ac8684a708d47cf9f71295"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/hint-M02.mp3",
+      "sha256": "0c0a2bdb719ae18d7f2061e6005d58676f82bc5f521d8c2f8fd1907169748e9b"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/activity-M03.mp3",
+      "sha256": "23e3a251e2a9cd5cfe3c1bf9c6d7b35b251929f0d51cc15cbcef1ded4e14b7e2"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/hint-M03.mp3",
+      "sha256": "78bbb56dcecf94e8ceee2cf475eca16b6e36a7b4904a7213f48e03759684167d"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/activity-M04.mp3",
+      "sha256": "9a5f829ccaca645ef7801891a3853009d6ce0e7fdb1263555810f0291304386a"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/hint-M04.mp3",
+      "sha256": "81929ed6225bbbbb871adfcf68972bf9f7d3acad37ee37e439fa50369ff5b9d3"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/activity-C01.mp3",
+      "sha256": "5c127f8203de28d77ee3cd88c681faf28e1d3327113c70470034ad9b619f03be"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/hint-C01.mp3",
+      "sha256": "916fd5db5f9522ac674dcd4dd243448b1177c9115b038687c794ecbc9e31d4c0"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/activity-C02.mp3",
+      "sha256": "6550d4cff9b781e680d6e6f60464cba9836a2b802a814934e89443b841e2ac47"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/hint-C02.mp3",
+      "sha256": "6b487bafeda293f65099010b4705a161af78ea89b64e6bff6ec90b1af6852d2d"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/activity-C03.mp3",
+      "sha256": "f2f37cb53cefe9c257d326e8af3e250fcf8e5435a1dc290ca9546fdb5a6fd676"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/hint-C03.mp3",
+      "sha256": "e707ab5c0f2f3d68b38b1815996a3d6313bc60a1916bc32e2b2172948c124ba7"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/activity-S01.mp3",
+      "sha256": "b8aa53777963d0f86dfb061a7da52ae044f7a4e49154c83212c6546324a9a0a9"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/hint-S01.mp3",
+      "sha256": "3507d9a03eac792a6a9c85ff5a1983c1f9ba5fe7e641dcfa55b9142bd1b1fcbe"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/activity-S02.mp3",
+      "sha256": "e169546930020f1ea6afcc54d7de6a4265a4943eaa6d4109149769afebe0d267"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/hint-S02.mp3",
+      "sha256": "5c9772efdbe9ecade513dae9065bed2911b3aa1fab29b9a1dd363b63dcc28794"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/activity-S03.mp3",
+      "sha256": "a43813171bb8c84166508cb34e395790a6d3131196bc7fcfb3983f3acd639767"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/hint-S03.mp3",
+      "sha256": "b95a3bd2ff6b60be1cff6ffbceb161d9e9c649dab1ce9f1afaf862ece1a5f18d"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/activity-T01.mp3",
+      "sha256": "d6459011ce3324a5f391d7fb8b59660360dcfc427fa4eea2a27905cf4975f2f3"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/hint-T01.mp3",
+      "sha256": "a50369c6bc2b966e7958419e3feaaaf067fc624a990b9c2bfacd90cde500306f"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/activity-T02.mp3",
+      "sha256": "07b8768504b20fd5385a3b48b15ee356c651db05adc0ac8e377b1c3b22876e54"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/hint-T02.mp3",
+      "sha256": "95fda7dc9fb5def0a3447e09c9f6545583ecb2eddfabb033568f18ece7c448b3"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/activity-T03.mp3",
+      "sha256": "325f8af24eb5347cef17afb6e5419e61f936128fc411c153fcfb74180d1936ea"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/hint-T03.mp3",
+      "sha256": "ba85f740669e90257334951720f93454854508d42109da23fffca690ceb5e795"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/activity-H01.mp3",
+      "sha256": "5b49c09dd4864e1b13208061c1c60f9f3f7c684095c1ccd68b84e7dd6eebac99"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/hint-H01.mp3",
+      "sha256": "7db1be660c064bba657e96445ca2c1794fe730e40dfd2a0e184fc17f7c5fd038"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/activity-H02.mp3",
+      "sha256": "ead263185b1acea8c95f897b54fe3f73b7cc300747055f28958cf3784a9379ec"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/hint-H02.mp3",
+      "sha256": "0589f760058005ef6f172085f4283efb7961c4240e7d8ad9b108de77013e8ed5"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/activity-H03.mp3",
+      "sha256": "7f4ed5e7f6325bcdba0188be393500451dbd0e18d43fb25cc7d8ddf25796c5f6"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/hint-H03.mp3",
+      "sha256": "d676c32630fc6ff338dae31704feb26832102ef9e32f6434478e50fb56ea5d0b"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/activity-A01.mp3",
+      "sha256": "b8f5ec3a6132eff20ac6d706940d3505fe3e980a8503a66e72a7b3a7bab29435"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/hint-A01.mp3",
+      "sha256": "12490739d773c11b9c987f1b29db08b7df101ee2253d1faaf12036b7ec1474b3"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/activity-A02.mp3",
+      "sha256": "64c2bb975c1a578e43b3872ea115fd30448d3ef213cffbfad9a5d7e982899883"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/hint-A02.mp3",
+      "sha256": "b74a22a504d17aaa99921ba9ad567cf47d2050e380fcc06d2abc38ca8c9f5822"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/activity-L01.mp3",
+      "sha256": "604ca9743a3b140e7a4736cd91b22af16fcf72595dc99a1dee1f34cb9527578d"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/hint-L01.mp3",
+      "sha256": "b784088a7fad9d6a008974a2ce8e48eb4fa841def1ebaba723a1ffa4722b5241"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/activity-L02.mp3",
+      "sha256": "85e830bde4c414d447ea4f2357766ac7279f1d66a5a7c79779f3893bd93f2870"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/hint-L02.mp3",
+      "sha256": "09e882082063a0285b44c37220ce4d8c12e9499c0adb2aa5a5dd3a0849e364ca"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/activity-L03.mp3",
+      "sha256": "8a317d5622664b094f4ce3831c0197753978548296ad16c5c95d7e56582f08d0"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/hint-L03.mp3",
+      "sha256": "6de7ed39bcd2402c4abef6d88772442692950c7b25631c18be5e79ebd7873eb6"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/activity-P01.mp3",
+      "sha256": "6b2475cbf6bb4c48a3563101e179c59237988b0a2dd93be6c525648836409c8a"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/hint-P01.mp3",
+      "sha256": "4681b1ef6232e52e8e785877720a916efd9c8f18d81028a0e3c4e1a91fb1b998"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/activity-T04.mp3",
+      "sha256": "cd51296634e1bca055fbfa3aa0e0721ac69e233ee7f22c80b99da1d3f89f8776"
+    },
+    {
+      "path": "media/r36-showroom-0.19.1/hint-T04.mp3",
+      "sha256": "6fb6b70948d38882142855eb70e87eddb11b31332bf6f4d7a0a2aa2f23121f72"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/trip/backdrop.webp",
+      "sha256": "12419fb7399372af235f11d8c92ae8ce7d445aac8be095fa2bd8b0108c812c14"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/trip/bottle.webp",
+      "sha256": "5ef959b3794f479375b06a1f9be97358c429bcb2d7926494c65962f1ef23db27"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/trip/hat.webp",
+      "sha256": "75b23f3bb7ebbfbce3e5695762114eb135d29211871394d89b6ff2cddb652a1e"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/trip/belt.webp",
+      "sha256": "f93cfcd62492e5a35819f28a8e185eb77472a220048dff1d35dec51a8d313f5f"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/trip/gate.webp",
+      "sha256": "aae632f8a3a7a2ca3b548057a9134f3cdfc58c99461452f269b07032ba272c7d"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/visit/backdrop.webp",
+      "sha256": "2dd08e780ac839d578b051ed974e2621cd6936b61116fd83dd980538ce14f2d5"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/visit/park.webp",
+      "sha256": "d75afcceb653841318a374db802b24ef7352eaa09f7c864819c8e76de774d436"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/visit/library.webp",
+      "sha256": "d89bfb7c572aaad5e440d8e999ce26bef010aa9309f84c62f488ad1fc3d847bf"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/visit/museum.webp",
+      "sha256": "f1a274595b237a823e9eb45b2a7587840c97c62f8f093fe72395aed042c3f94c"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/visit/book.webp",
+      "sha256": "2623ad32ad30cdf05252d5d078a5dbfb4faa9ec9e910f409056f91a01fd0fc07"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/sequence/backdrop.webp",
+      "sha256": "952733d67b9fac4bade8c107285c4a1cc703b09602c420088716a8cbf5f4faf2"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/sequence/door.webp",
+      "sha256": "959a671436554d2828f63003370f20e945409e48b900572ddd929f24d4adc832"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/sequence/belt.webp",
+      "sha256": "b284da65132414af7b18e9a91c0ffe6555006ba0dc67e0d3544a0e0bb153de97"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/sequence/flag.webp",
+      "sha256": "7ead51994a22f0e3b002428615eb982aeecfb973d128f3161bc29c9879385a11"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/story/backdrop.webp",
+      "sha256": "366acd1356a9ba85524a2c3e72efebad1c91960d27fffd13817b5d99bea2b9c5"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/story/door.webp",
+      "sha256": "228eb8b082b8cba3400760d7a30bbb4616202120698317649f8977efa1256647"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/story/tree.webp",
+      "sha256": "560865b338e2f1c5cc87461341076e457a7e254b0909e0926b7ed5a84674d489"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/story/friend.webp",
+      "sha256": "dd7edaa4f5fd036feb2399deda6e9a4992a85e52783cd1d2972a964727150acc"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/story/star.webp",
+      "sha256": "f4c971ce08ce4ecdf4e5ddba0c7bbb00d58412aa984c92522f3547b8125b5126"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/story/garden.webp",
+      "sha256": "9fa846768299bfc30ba81d0b951c96257309f0adaeafc9d061b4b51c6cc87ad1"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/salon/backdrop.webp",
+      "sha256": "45aeb379ab2b23a700a8d84f6673f96ef535c760542398d08e648b7ce781ccd8"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/road/backdrop.webp",
+      "sha256": "64bb07502aa3f3100a406604cb223919b0f17384ac8fca17e9125fd6a1022f1a"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/road/straight.webp",
+      "sha256": "5039be7bcd519050841f11d92383a21f7fc27aa5731c11723f33ed010f83b9b6"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/road/bend.webp",
+      "sha256": "01fc097f07d7235907267f132b8bcd8cf43af76b2604bc855af1131de34bc59c"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/crew/backdrop.webp",
+      "sha256": "cca3dde9d3897abf8103bc6f510383b3fe77de87ce736cb376323ea6b36286ea"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/crew/partner.webp",
+      "sha256": "09ff6f836b64f492e47fce8771399cfa3047232379e0cc94c8236e8f4e81111b"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/crew/barrier.webp",
+      "sha256": "1fafb627b8927264aef824febce53d238130c3e152c716b354290003701de7e0"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/crew/cart.webp",
+      "sha256": "f2db2ef21c0762da31ec0c3e00f07a833d7a4081d1b3e3f333f910340941f3fa"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/crew/wrench.webp",
+      "sha256": "1f9a7e1195ab49750306f7d212949a27a2b360e520cb78f76ac1d9fc86ee512c"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/crew/sponge.webp",
+      "sha256": "2b421cd3e4befc8f3493a8b506c14125e4b02192419a38e1eedf2824ba61784d"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/rain/backdrop.webp",
+      "sha256": "8e7ae15adbff54947d3d760c8493fe6892d9edcd62336aa43b53943a561a4c13"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/rain/cloud.webp",
+      "sha256": "bd19af63acf556ee2fec3c4c4e3602f2b69a2ebde9ac88c3056b206c06daf2e5"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/rain/umbrella.webp",
+      "sha256": "903343e12e07eda9182a64fa310b9fdcc6355a69d680444efcfaa949b464295a"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/rain/coat.webp",
+      "sha256": "6b8e0d3219f48229b146fa6ef03a8a5ccc51da313f1947e284d040c0cbebc21b"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/rain/cap.webp",
+      "sha256": "9d5cec3e8b407fde543dc7449f6bcc207634f094d7784199d3da83a4382824d2"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/rain/bottle.webp",
+      "sha256": "b3db9d3baa5f8dd5b909d4b68ae1ce157da582cbe934b20ea1c8b61c2df2aded"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/parking/backdrop.webp",
+      "sha256": "5d1c9c8b43a483fd7d602a8da18f158b548129dc9538269a147b5450cba26aa5"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/parking/bay.webp",
+      "sha256": "c86632d18bb50e6861bbf31efa4c7bfba4b82b20d0526fabf94f966d112fc6c4"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/parking/barrier.webp",
+      "sha256": "a2c9233b71aac3b766edf52e47b66f03b97c562ecf8a144e67822ee1ab7304ba"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/parking/spare.webp",
+      "sha256": "9d05410be22ddba7a10d8504d76ef3991b5071c82d92af50d4eaeadc5100d9f7"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/parade/backdrop.webp",
+      "sha256": "6a5491e6d790844b446550b1880ec5dead2e81db7f8d472bde070a0f082a665b"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/parade/gate.webp",
+      "sha256": "a1c77409d82e06c5116547730dd37e5e4bcef88b1e2ae6f0560e613d1ad5ad3d"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/assembly/backdrop.webp",
+      "sha256": "3cc0a38b8790da8dcc8a9c7218f97467caa7e0d8c45cdb0071f9bf544fea3530"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/assembly/flag.webp",
+      "sha256": "88651e50c46153b8f600f87d989a08bc522d862b89a5c96408da715cdc9bf181"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/parts/backdrop.webp",
+      "sha256": "f613c6eb120f0f3d02fb8946376e205dfd2b47bed049e610969c96af35a22793"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/parts/passenger.webp",
+      "sha256": "a93cef27045f1f3e952bd4072add017906862f3a7557addca357822ae413b7a1"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/parts/flag.webp",
+      "sha256": "31279174ce9c1bf378068ddfd3be31ae94221efb4aacb9f43ef0dd4d87ac9abd"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/rolling/backdrop.webp",
+      "sha256": "c34cf3995556066ae298c8a6dedf385cfac5cddf7e3ee040dede4695041f448a"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/rolling/ball.webp",
+      "sha256": "6d6ae1fa14505143fbd39f3d5c62137f8f5050e62ada90c1adbede17c64baaa9"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/rolling/cube.webp",
+      "sha256": "93ea2fc72b0059684f181c4d77471600822b8af8aa645319b40dd3a9d62297e5"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/rolling/gate.webp",
+      "sha256": "11ebbdd7746bfa43f12f0ffd84a68b4323c218395a6ae7165e085ea13f3d6ef5"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/tracks/backdrop.webp",
+      "sha256": "df98fccbd96e046d556b965f62859416276286a930828f1dc1b11cbc9091ec7c"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/tracks/stripe.webp",
+      "sha256": "da718eca1a1ca3d14d24b2c1e7dab2af9858956f9ae1aa71191de94c38941423"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/tracks/zigzag.webp",
+      "sha256": "2425967ff1717cc45fd8ddb7f73e9de99b2bfc1a821266b16b02d8c75bcde456"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/tracks/circle.webp",
+      "sha256": "f201694fc00ad49f7d9c02bc68639ceba0a0bdd8e456d1f89b83e2263f66e5e5"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/wash/backdrop.webp",
+      "sha256": "77524c19ee04ca55434300d59a2fdf9aba2bd2632aa39db2b7b90cea3cffe71d"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/wash/shower.webp",
+      "sha256": "b91a6f8e63cc2435765b02fbe4f26fb0c19a0bd589abedfca7e5108166143d09"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/wash/sponge.webp",
+      "sha256": "c9c34d494fcc4e7468db2b4a097aa5a59b8f83598e11893c336ebbcfa6b3da9c"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/showroom/backdrop.webp",
+      "sha256": "0dd4cc91b2106868dee51e90dfde83a007552752793313b04109a69ea8576323"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/showroom/stage.webp",
+      "sha256": "6145b49283032ecc912306ce4da493b25f4fead8182608bf84fd79b9c272ee0a"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/showroom/spotlight.webp",
+      "sha256": "efe2045e032cc6b4fd02057fb89e652091df806b759657f814c1933246ef2547"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/motion/backdrop.webp",
+      "sha256": "f95af520ccbed462aaf3033c5c16f5bd3740b5c9aeacf5c0e01c447ffec0137e"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/motion/smooth.webp",
+      "sha256": "b93f35cd2a3304ef0365b09c1eae202cd9729b3e782f4bee20cee719a553b55e"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/motion/rough.webp",
+      "sha256": "91980d0a678d1d87cd7e558de269e7a046c51636e4c0cebf661b28373ec6eb39"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/shadow/backdrop.webp",
+      "sha256": "fde13515db596d0bbcb27c42346e33a2117b63a960dc1929bde107b6d54b7739"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/shadow/lamp.webp",
+      "sha256": "e99541ca8824081a6a564e9aa90b23c5a72a935b579f9e622af0ad8d566f8a3e"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/crossing/backdrop.webp",
+      "sha256": "1d53c358ded125ce6660aa56a701b7831144510e1b6e1b6d663a5a9d39c7eb7d"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/crossing/signal.webp",
+      "sha256": "0e613f8be6020c218d9fdc42202d49e5a63e04ccabd0eb4d9a4d98886d8e5b75"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/crossing/pedestrian.webp",
+      "sha256": "c115d660139a5deb5abc5af04d17401885549d1ac83f83b5445bf329c3060abb"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/poster/backdrop.webp",
+      "sha256": "d7a3105f7978eabd7207d71c36a09fe00ca9cdf71a9f8068616926560c8d57cd"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/bridge/river.webp",
+      "sha256": "d59a00c002ee44426a2f5c1ce23b9a546e03879815ec4877697467c19b9a5e9d"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/bridge/plank.webp",
+      "sha256": "018310dd4c05608bba50f9bf3ed8c88629659a06d75b58577de2c2c6cfb52ec7"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/play-scenes/bridge/shutter.webp",
+      "sha256": "b42a313cd27e56b5bfadacd81338ca7683409bbcdc9cf6c218fa712b3fd2e469"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/activity-E03.mp3",
+      "sha256": "a94211b4204239408e3e036cc0f7e06483b0edf22c16ba7da8c4d49735260a3c"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/hint-E03.mp3",
+      "sha256": "4c9433280c3b9c8dee6a96a8acb4e947c05b6d211579693c7a46a1573d8e678b"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/activity-M02.mp3",
+      "sha256": "3ab00e7b9de63ea240db9f5e674068c72a157e76a2ac8684a708d47cf9f71295"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/hint-M02.mp3",
+      "sha256": "0c0a2bdb719ae18d7f2061e6005d58676f82bc5f521d8c2f8fd1907169748e9b"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/activity-M03.mp3",
+      "sha256": "23e3a251e2a9cd5cfe3c1bf9c6d7b35b251929f0d51cc15cbcef1ded4e14b7e2"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/hint-M03.mp3",
+      "sha256": "78bbb56dcecf94e8ceee2cf475eca16b6e36a7b4904a7213f48e03759684167d"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/activity-M04.mp3",
+      "sha256": "9a5f829ccaca645ef7801891a3853009d6ce0e7fdb1263555810f0291304386a"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/hint-M04.mp3",
+      "sha256": "81929ed6225bbbbb871adfcf68972bf9f7d3acad37ee37e439fa50369ff5b9d3"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/activity-C01.mp3",
+      "sha256": "5c127f8203de28d77ee3cd88c681faf28e1d3327113c70470034ad9b619f03be"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/hint-C01.mp3",
+      "sha256": "916fd5db5f9522ac674dcd4dd243448b1177c9115b038687c794ecbc9e31d4c0"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/activity-C02.mp3",
+      "sha256": "6550d4cff9b781e680d6e6f60464cba9836a2b802a814934e89443b841e2ac47"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/hint-C02.mp3",
+      "sha256": "6b487bafeda293f65099010b4705a161af78ea89b64e6bff6ec90b1af6852d2d"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/activity-C03.mp3",
+      "sha256": "f2f37cb53cefe9c257d326e8af3e250fcf8e5435a1dc290ca9546fdb5a6fd676"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/hint-C03.mp3",
+      "sha256": "e707ab5c0f2f3d68b38b1815996a3d6313bc60a1916bc32e2b2172948c124ba7"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/activity-S01.mp3",
+      "sha256": "b8aa53777963d0f86dfb061a7da52ae044f7a4e49154c83212c6546324a9a0a9"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/hint-S01.mp3",
+      "sha256": "3507d9a03eac792a6a9c85ff5a1983c1f9ba5fe7e641dcfa55b9142bd1b1fcbe"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/activity-S02.mp3",
+      "sha256": "e169546930020f1ea6afcc54d7de6a4265a4943eaa6d4109149769afebe0d267"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/hint-S02.mp3",
+      "sha256": "5c9772efdbe9ecade513dae9065bed2911b3aa1fab29b9a1dd363b63dcc28794"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/activity-S03.mp3",
+      "sha256": "a43813171bb8c84166508cb34e395790a6d3131196bc7fcfb3983f3acd639767"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/hint-S03.mp3",
+      "sha256": "b95a3bd2ff6b60be1cff6ffbceb161d9e9c649dab1ce9f1afaf862ece1a5f18d"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/activity-T01.mp3",
+      "sha256": "d6459011ce3324a5f391d7fb8b59660360dcfc427fa4eea2a27905cf4975f2f3"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/hint-T01.mp3",
+      "sha256": "a50369c6bc2b966e7958419e3feaaaf067fc624a990b9c2bfacd90cde500306f"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/activity-T02.mp3",
+      "sha256": "07b8768504b20fd5385a3b48b15ee356c651db05adc0ac8e377b1c3b22876e54"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/hint-T02.mp3",
+      "sha256": "95fda7dc9fb5def0a3447e09c9f6545583ecb2eddfabb033568f18ece7c448b3"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/activity-T03.mp3",
+      "sha256": "325f8af24eb5347cef17afb6e5419e61f936128fc411c153fcfb74180d1936ea"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/hint-T03.mp3",
+      "sha256": "ba85f740669e90257334951720f93454854508d42109da23fffca690ceb5e795"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/activity-H01.mp3",
+      "sha256": "5b49c09dd4864e1b13208061c1c60f9f3f7c684095c1ccd68b84e7dd6eebac99"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/hint-H01.mp3",
+      "sha256": "7db1be660c064bba657e96445ca2c1794fe730e40dfd2a0e184fc17f7c5fd038"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/activity-H02.mp3",
+      "sha256": "ead263185b1acea8c95f897b54fe3f73b7cc300747055f28958cf3784a9379ec"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/hint-H02.mp3",
+      "sha256": "0589f760058005ef6f172085f4283efb7961c4240e7d8ad9b108de77013e8ed5"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/activity-H03.mp3",
+      "sha256": "7f4ed5e7f6325bcdba0188be393500451dbd0e18d43fb25cc7d8ddf25796c5f6"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/hint-H03.mp3",
+      "sha256": "d676c32630fc6ff338dae31704feb26832102ef9e32f6434478e50fb56ea5d0b"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/activity-A01.mp3",
+      "sha256": "b8f5ec3a6132eff20ac6d706940d3505fe3e980a8503a66e72a7b3a7bab29435"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/hint-A01.mp3",
+      "sha256": "12490739d773c11b9c987f1b29db08b7df101ee2253d1faaf12036b7ec1474b3"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/activity-A02.mp3",
+      "sha256": "64c2bb975c1a578e43b3872ea115fd30448d3ef213cffbfad9a5d7e982899883"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/hint-A02.mp3",
+      "sha256": "b74a22a504d17aaa99921ba9ad567cf47d2050e380fcc06d2abc38ca8c9f5822"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/activity-L01.mp3",
+      "sha256": "604ca9743a3b140e7a4736cd91b22af16fcf72595dc99a1dee1f34cb9527578d"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/hint-L01.mp3",
+      "sha256": "b784088a7fad9d6a008974a2ce8e48eb4fa841def1ebaba723a1ffa4722b5241"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/activity-L02.mp3",
+      "sha256": "85e830bde4c414d447ea4f2357766ac7279f1d66a5a7c79779f3893bd93f2870"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/hint-L02.mp3",
+      "sha256": "09e882082063a0285b44c37220ce4d8c12e9499c0adb2aa5a5dd3a0849e364ca"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/activity-L03.mp3",
+      "sha256": "8a317d5622664b094f4ce3831c0197753978548296ad16c5c95d7e56582f08d0"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/hint-L03.mp3",
+      "sha256": "6de7ed39bcd2402c4abef6d88772442692950c7b25631c18be5e79ebd7873eb6"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/activity-P01.mp3",
+      "sha256": "6b2475cbf6bb4c48a3563101e179c59237988b0a2dd93be6c525648836409c8a"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/hint-P01.mp3",
+      "sha256": "4681b1ef6232e52e8e785877720a916efd9c8f18d81028a0e3c4e1a91fb1b998"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/activity-T04.mp3",
+      "sha256": "cd51296634e1bca055fbfa3aa0e0721ac69e233ee7f22c80b99da1d3f89f8776"
+    },
+    {
+      "path": "media/r37-vehicle-guide-0.20.0/hint-T04.mp3",
+      "sha256": "6fb6b70948d38882142855eb70e87eddb11b31332bf6f4d7a0a2aa2f23121f72"
+    }
+  ]
+}

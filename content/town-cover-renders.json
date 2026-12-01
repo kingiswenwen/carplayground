@@ -2,14 +2,14 @@
   {
     "activityId": "E01",
     "path": "media/town/activity-E01.webp",
-    "sha256": "d1e7c1edeed670cb54f778e35bf09d83087066f3eb5a14503878bbf62f7d1349",
+    "sha256": "9806ee24b8e51227bb017eda8120c8241d0fd5be75e08759b9b5223c79a3b92e",
     "carId": "CAR01",
     "presentation": "flat",
-    "captureProfile": "illustrated gameplay",
+    "captureProfile": "workshop v2",
     "gestures": [],
-    "goal": "观察颜色，理解 red / blue / white",
+    "goal": "三辆车的旗子颜色不同。开到对应的展门。",
     "mode": "closed",
-    "source": "TouchBoard shared rule engine with authored backgrounds, object layers and original teaching colours",
+    "source": "Original town workshop rules and vehicle artwork",
     "viewport": {
       "width": 1280,
       "height": 1000
@@ -19,14 +19,14 @@
   {
     "activityId": "E02",
     "path": "media/town/activity-E02.webp",
-    "sha256": "2fdfe86127a4df78f86e36725996038c49f3dbc5c6e5a63ae481401e7ff6ae22",
+    "sha256": "7ef866a1adddb7bc24943049c8174c9d27d27de8c928a518fc946c75354636b1",
     "carId": "CAR01",
     "presentation": "flat",
-    "captureProfile": "illustrated gameplay",
+    "captureProfile": "workshop v2",
     "gestures": [],
-    "goal": "点实物部件，观察车轮、车门和车灯的作用",
+    "goal": "朋友要搭车回家。开门请他上车，关门再开过暗路。",
     "mode": "closed",
-    "source": "TouchBoard shared rule engine with authored backgrounds, object layers and original teaching colours",
+    "source": "Original town workshop rules and vehicle artwork",
     "viewport": {
       "width": 1280,
       "height": 1000
@@ -36,14 +36,14 @@
   {
     "activityId": "E03",
     "path": "media/town/activity-E03.webp",
-    "sha256": "0f3a5b062d00ab9829178759c3f0801398e54608df944220d7aca0726103d254",
+    "sha256": "38913d4ea3ef849dfddf32da7fb6d00d632cbd3f1c21e2d799f7efcc18acf90a",
     "carId": "CAR01",
     "presentation": "flat",
-    "captureProfile": "illustrated gameplay",
+    "captureProfile": "workshop v2",
     "gestures": [],
-    "goal": "观察红绿灯与出发、停止的对应",
+    "goal": "先让行人走，再让两侧小车通过路口。",
     "mode": "closed",
-    "source": "TouchBoard shared rule engine with authored backgrounds, object layers and original teaching colours",
+    "source": "Original town workshop rules and vehicle artwork",
     "viewport": {
       "width": 1280,
       "height": 1000
@@ -53,27 +53,14 @@
   {
     "activityId": "M01",
     "path": "media/town/activity-M01.webp",
-    "sha256": "4356680f78c988c8f4a6509ab4eced00f858ab0da04ec1f440f12832994b216d",
+    "sha256": "e071d91a599bfc2ead39750fb7c83522ef5cc8ba7ce4a7f07a423cba2061a012",
     "carId": "CAR01",
     "presentation": "flat",
-    "captureProfile": "illustrated gameplay",
-    "gestures": [
-      {
-        "id": "car-0",
-        "from": {
-          "x": 280,
-          "y": 149.6
-        },
-        "to": {
-          "x": 280,
-          "y": 442
-        },
-        "action": "real pointer drag"
-      }
-    ],
-    "goal": "一辆车对应一个位置",
+    "captureProfile": "workshop v2",
+    "gestures": [],
+    "goal": "两辆车要去相反方向。先找一处地方让行。",
     "mode": "closed",
-    "source": "TouchBoard shared rule engine with authored backgrounds, object layers and original teaching colours",
+    "source": "Original town workshop rules and vehicle artwork",
     "viewport": {
       "width": 1280,
       "height": 1000
@@ -83,14 +70,14 @@
   {
     "activityId": "M02",
     "path": "media/town/activity-M02.webp",
-    "sha256": "60420dd040cc8f2a05cc8b0c39dc147302fc7335686b708f4734bfb252c11013",
+    "sha256": "e4b4271c8940f8936c3e80c61f5ac0b5c261f4e393078237434b43aed267ebe9",
     "carId": "CAR01",
     "presentation": "flat",
-    "captureProfile": "illustrated gameplay",
+    "captureProfile": "workshop v2",
     "gestures": [],
-    "goal": "观察数量与分合",
+    "goal": "画出能停三辆车的车位，同时留出转弯口。",
     "mode": "closed",
-    "source": "TouchBoard shared rule engine with authored backgrounds, object layers and original teaching colours",
+    "source": "Original town workshop rules and vehicle artwork",
     "viewport": {
       "width": 1280,
       "height": 1000
@@ -100,14 +87,14 @@
   {
     "activityId": "M03",
     "path": "media/town/activity-M03.webp",
-    "sha256": "db4e0dd18e33f80c9c15bac5bc9b3e2ea60dee428e10cb842e0be8ad8abc2a57",
+    "sha256": "fc11c7841650d630a63b4dab87f0496e2f57e2cd2aed930db302d9db85d5161b",
     "carId": "CAR01",
     "presentation": "flat",
-    "captureProfile": "illustrated gameplay",
+    "captureProfile": "workshop v2",
     "gestures": [],
-    "goal": "三辆车配四个车位，观察停好后仍有空位",
+    "goal": "长车在等。给它留位，之后还要开到出口。",
     "mode": "closed",
-    "source": "TouchBoard shared rule engine with authored backgrounds, object layers and original teaching colours",
+    "source": "Original town workshop rules and vehicle artwork",
     "viewport": {
       "width": 1280,
       "height": 1000
@@ -117,14 +104,14 @@
   {
     "activityId": "M04",
     "path": "media/town/activity-M04.webp",
-    "sha256": "38d00cf0e9a94570d5a01f835a07398b51ee6dc35aa2b96c8bd0a059de85c032",
+    "sha256": "06fc443711785ec33fc2dbd268ebdd454dc94a845737796b58779f972a2edfff",
     "carId": "CAR01",
     "presentation": "flat",
-    "captureProfile": "illustrated gameplay",
+    "captureProfile": "workshop v2",
     "gestures": [],
-    "goal": "发现并延续重复规律",
+    "goal": "让红旗、蓝旗、红旗依次经过观察窗。车过了之后可从环道回来。",
     "mode": "closed",
-    "source": "TouchBoard shared rule engine with authored backgrounds, object layers and original teaching colours",
+    "source": "Original town workshop rules and vehicle artwork",
     "viewport": {
       "width": 1280,
       "height": 1000
@@ -134,14 +121,14 @@
   {
     "activityId": "C01",
     "path": "media/town/activity-C01.webp",
-    "sha256": "1db857a53fb8b8f5e27716039c74702466d0bcc2459fc0e4271274de22d80753",
+    "sha256": "30c579a0f6e5c4ee8682e4d6f138a2773e7b5583f85f310bf945020dccc2668e",
     "carId": "CAR01",
     "presentation": "flat",
-    "captureProfile": "illustrated gameplay",
+    "captureProfile": "workshop v2",
     "gestures": [],
-    "goal": "自由布景与可选亲子描述；只记录参与，不自动评判表达",
+    "goal": "把展台移出转角，再开爱车绕到展台旁。也可以自己添轮印。",
     "mode": "open",
-    "source": "TouchBoard shared rule engine with authored backgrounds, object layers and original teaching colours",
+    "source": "Original town workshop rules and vehicle artwork",
     "viewport": {
       "width": 1280,
       "height": 1000
@@ -151,14 +138,14 @@
   {
     "activityId": "C02",
     "path": "media/town/activity-C02.webp",
-    "sha256": "b7fa6debdbf267f5c15e171322630a2036e0a2f8a0e5bd3f9b35dcc296a5a227",
+    "sha256": "6c23e3773d474de6e1e11555d6be8fdc5323b0e708f52eec49fb10644a487a42",
     "carId": "CAR01",
     "presentation": "flat",
-    "captureProfile": "illustrated gameplay",
+    "captureProfile": "workshop v2",
     "gestures": [],
-    "goal": "理解顺序并尝试讲述过程",
+    "goal": "按装货、出发、到站、卸货的先后演一遍。",
     "mode": "closed",
-    "source": "TouchBoard shared rule engine with authored backgrounds, object layers and original teaching colours",
+    "source": "Original town workshop rules and vehicle artwork",
     "viewport": {
       "width": 1280,
       "height": 1000
@@ -168,63 +155,14 @@
   {
     "activityId": "C03",
     "path": "media/town/activity-C03.webp",
-    "sha256": "168024c5d4f0385e0ec0ec41887ec91bfdd8ae3cd0ced4eed61d0497e2bf53d2",
+    "sha256": "ee63e92da60e07a74f1a610336378b3a8586608df15d53633d2d6c3aad22b0b2",
     "carId": "CAR01",
     "presentation": "flat",
-    "captureProfile": "illustrated gameplay",
-    "gestures": [
-      {
-        "id": "my-car",
-        "from": {
-          "x": 246,
-          "y": 387.59999999999997
-        },
-        "to": {
-          "x": 300,
-          "y": 380
-        },
-        "action": "real pointer drag"
-      },
-      {
-        "id": "stamp-0",
-        "from": {
-          "x": 181,
-          "y": 571.1999999999999
-        },
-        "to": {
-          "x": 770,
-          "y": 360
-        },
-        "action": "real pointer drag"
-      },
-      {
-        "id": "stamp-1",
-        "from": {
-          "x": 501,
-          "y": 571.1999999999999
-        },
-        "to": {
-          "x": 730,
-          "y": 130
-        },
-        "action": "real pointer drag"
-      },
-      {
-        "id": "stamp-2",
-        "from": {
-          "x": 821,
-          "y": 571.1999999999999
-        },
-        "to": {
-          "x": 220,
-          "y": 140
-        },
-        "action": "real pointer drag"
-      }
-    ],
-    "goal": "自由编排场景与可选讲述；不自动判断连贯表达",
+    "captureProfile": "workshop v2",
+    "gestures": [],
+    "goal": "装上故事的道具，开去公园或工坊。道具会留在开到下一幕的车上。",
     "mode": "open",
-    "source": "TouchBoard shared rule engine with authored backgrounds, object layers and original teaching colours",
+    "source": "Original town workshop rules and vehicle artwork",
     "viewport": {
       "width": 1280,
       "height": 1000
@@ -234,14 +172,19 @@
   {
     "activityId": "S01",
     "path": "media/town/activity-S01.webp",
-    "sha256": "fe956cbd14c12418cbe22edf7582ba0a357c750b6cd509843075ba05817d2a42",
+    "sha256": "9975a32db80adbd87dd1eb22b017bce73b07ac73cd63c66a6b40a92b288b6d32",
     "carId": "CAR01",
     "presentation": "flat",
-    "captureProfile": "illustrated gameplay",
-    "gestures": [],
-    "goal": "先预测，再观察和比较",
+    "captureProfile": "workshop v2",
+    "gestures": [
+      {
+        "action": "real pointer tap",
+        "control": "experiment"
+      }
+    ],
+    "goal": "同样推力，先试车轮底座，再试平滑底座。看小车停在哪里。",
     "mode": "open",
-    "source": "TouchBoard shared rule engine with authored backgrounds, object layers and original teaching colours",
+    "source": "Original town workshop rules and vehicle artwork",
     "viewport": {
       "width": 1280,
       "height": 1000
@@ -251,14 +194,19 @@
   {
     "activityId": "S02",
     "path": "media/town/activity-S02.webp",
-    "sha256": "e94ab871f0c395e6593f41188058ccd2b792dc6207545928fc5c34218a22ad70",
+    "sha256": "46c50f61711f2adb0ab05a96ed1f6da6b361cb337b4eabcc69b750aeb4e6d77b",
     "carId": "CAR01",
     "presentation": "flat",
-    "captureProfile": "illustrated gameplay",
-    "gestures": [],
-    "goal": "改变光源位置，观察影子方向",
+    "captureProfile": "workshop v2",
+    "gestures": [
+      {
+        "action": "real pointer tap",
+        "control": "experiment"
+      }
+    ],
+    "goal": "灯照着同一只路牌。试着换个停车距离，看看影子到了哪里。",
     "mode": "open",
-    "source": "TouchBoard shared rule engine with authored backgrounds, object layers and original teaching colours",
+    "source": "Original town workshop rules and vehicle artwork",
     "viewport": {
       "width": 1280,
       "height": 1000
@@ -268,14 +216,14 @@
   {
     "activityId": "S03",
     "path": "media/town/activity-S03.webp",
-    "sha256": "8ceb2f1da6130efd50a95e1d0f14d5fa6fa949ab36051c53e517228e2e62502d",
+    "sha256": "7268d5c113bc19e180fe8b49a7a3c792c93a7dc0110ee7af13497ba3f193ed8a",
     "carId": "CAR01",
     "presentation": "flat",
-    "captureProfile": "illustrated gameplay",
+    "captureProfile": "workshop v2",
     "gestures": [],
-    "goal": "用相同的雨滴试两种准备方式，观察纸卡的干湿",
+    "goal": "礼物怕雨，可以把盖子合上，也可以走遮雨路。",
     "mode": "closed",
-    "source": "TouchBoard shared rule engine with authored backgrounds, object layers and original teaching colours",
+    "source": "Original town workshop rules and vehicle artwork",
     "viewport": {
       "width": 1280,
       "height": 1000
@@ -285,14 +233,14 @@
   {
     "activityId": "T01",
     "path": "media/town/activity-T01.webp",
-    "sha256": "9f07e317aa559f08ef3c5f7331df8c245e892b4add7d90cd7b97175aa9345ca0",
+    "sha256": "346b7f931656000c53caf705358174e36493e0a18a2ede58b704cd1de19b272e",
     "carId": "CAR01",
     "presentation": "flat",
-    "captureProfile": "illustrated gameplay",
+    "captureProfile": "workshop v2",
     "gestures": [],
-    "goal": "触摸真实部件，观察轮转、灯亮和车门位置",
+    "goal": "先试一段路。听听和看看哪里需要检查，然后回头修一处。",
     "mode": "closed",
-    "source": "TouchBoard shared rule engine with authored backgrounds, object layers and original teaching colours",
+    "source": "Original town workshop rules and vehicle artwork",
     "viewport": {
       "width": 1280,
       "height": 1000
@@ -302,27 +250,19 @@
   {
     "activityId": "T02",
     "path": "media/town/activity-T02.webp",
-    "sha256": "7c379675f22f16c8f8583c437dd6f4ca109c89691bddc8c736687126d4875b26",
+    "sha256": "d20361838326a4e89b5c1f88c09611b3b7229c1114931e49b7d1685bc9b9b49f",
     "carId": "CAR01",
     "presentation": "flat",
-    "captureProfile": "illustrated gameplay",
+    "captureProfile": "workshop v2",
     "gestures": [
       {
-        "id": "long",
-        "from": {
-          "x": 789.2086401378663,
-          "y": 528.9446494464945
-        },
-        "to": {
-          "x": 500,
-          "y": 299.2
-        },
-        "action": "real pointer drag"
+        "action": "real pointer tap",
+        "control": "bridge supports"
       }
     ],
-    "goal": "比较长度、尝试并调整方案",
+    "goal": "让运货车过河。桥板要够长，还得托住车上的货。",
     "mode": "closed",
-    "source": "TouchBoard shared rule engine with authored backgrounds, object layers and original teaching colours",
+    "source": "Original town workshop rules and vehicle artwork",
     "viewport": {
       "width": 1280,
       "height": 1000
@@ -332,14 +272,14 @@
   {
     "activityId": "T03",
     "path": "media/town/activity-T03.webp",
-    "sha256": "54dba98295f64f08a9e8014de175bc4857c7a2f11bd7586c35ee50d44c88602c",
+    "sha256": "9b6b57c1869dd1100c3bcc90f10e5a6528ec9ac8e39b3407b08eed90b50deac0",
     "carId": "CAR01",
     "presentation": "flat",
-    "captureProfile": "illustrated gameplay",
+    "captureProfile": "workshop v2",
     "gestures": [],
-    "goal": "固定形状路块旋转连接，由直路到转弯再到完整路线",
+    "goal": "转好路块，分别试跑上路和下路。",
     "mode": "closed",
-    "source": "TouchBoard shared rule engine with authored backgrounds, object layers and original teaching colours",
+    "source": "Original town workshop rules and vehicle artwork",
     "viewport": {
       "width": 1280,
       "height": 1000
@@ -349,14 +289,14 @@
   {
     "activityId": "H01",
     "path": "media/town/activity-H01.webp",
-    "sha256": "f09e879b04a38450005e36decd8267b1f51b2f94bc677776907fca372832010c",
+    "sha256": "0e9474e99aca7c6d319337632e9f5dcc58cbfa9ccb058067930fdb4c2fcdd7a0",
     "carId": "CAR01",
     "presentation": "flat",
-    "captureProfile": "illustrated gameplay",
+    "captureProfile": "workshop v2",
     "gestures": [],
-    "goal": "选择目的地，到达后操作实物，观察由此出现的发现",
+    "goal": "两件包裹要送去公园。挑辆车，看看走哪条路。",
     "mode": "open",
-    "source": "TouchBoard shared rule engine with authored backgrounds, object layers and original teaching colours",
+    "source": "Original town workshop rules and vehicle artwork",
     "viewport": {
       "width": 1280,
       "height": 1000
@@ -366,14 +306,14 @@
   {
     "activityId": "H02",
     "path": "media/town/activity-H02.webp",
-    "sha256": "ca4dd61a0ee7d0a53169fef20c5beb3c46b7dced6c7819fd48104cf082d81bfd",
+    "sha256": "ec33e5bbc26b644f7e967043e93faf46e90ca490112c83db8785f2f5e82c864f",
     "carId": "CAR01",
     "presentation": "flat",
-    "captureProfile": "illustrated gameplay",
+    "captureProfile": "workshop v2",
     "gestures": [],
-    "goal": "为维修、清洁和搬运伙伴匹配合适工具，观察帮助用途",
+    "goal": "送去一块维修板，把停着的爱车接回家。",
     "mode": "closed",
-    "source": "TouchBoard shared rule engine with authored backgrounds, object layers and original teaching colours",
+    "source": "Original town workshop rules and vehicle artwork",
     "viewport": {
       "width": 1280,
       "height": 1000
@@ -383,14 +323,14 @@
   {
     "activityId": "H03",
     "path": "media/town/activity-H03.webp",
-    "sha256": "276d1c6cf1eb00c742371b153e9de689743c0460b573a5c6cef19da722968725",
+    "sha256": "47f32a46bff28466c6d83d84855dab7b3e4c2d00e531ad935ce2f7d365512f79",
     "carId": "CAR01",
     "presentation": "flat",
-    "captureProfile": "illustrated gameplay",
+    "captureProfile": "workshop v2",
     "gestures": [],
-    "goal": "依次为两辆车清洗，前一辆洗好后交换",
+    "goal": "两辆车的泥点不一样。把它们开到工位，处理后试试能不能走。",
     "mode": "closed",
-    "source": "TouchBoard shared rule engine with authored backgrounds, object layers and original teaching colours",
+    "source": "Original town workshop rules and vehicle artwork",
     "viewport": {
       "width": 1280,
       "height": 1000
@@ -400,51 +340,14 @@
   {
     "activityId": "A01",
     "path": "media/town/activity-A01.webp",
-    "sha256": "47a7c7b820c17f6e4752e1bdb40149ec38dcc234a28b8a9f67bba40da5bee317",
+    "sha256": "e579543580b7a94f6f90080c6d31409d004a9c1b2defc2d82faed05d914bf757",
     "carId": "CAR01",
     "presentation": "flat",
-    "captureProfile": "illustrated gameplay",
-    "gestures": [
-      {
-        "id": "stamp-0",
-        "from": {
-          "x": 200,
-          "y": 578
-        },
-        "to": {
-          "x": 800,
-          "y": 330
-        },
-        "action": "real pointer drag"
-      },
-      {
-        "id": "stamp-1",
-        "from": {
-          "x": 500,
-          "y": 578
-        },
-        "to": {
-          "x": 220,
-          "y": 235
-        },
-        "action": "real pointer drag"
-      },
-      {
-        "id": "stamp-2",
-        "from": {
-          "x": 800,
-          "y": 578
-        },
-        "to": {
-          "x": 760,
-          "y": 240
-        },
-        "action": "real pointer drag"
-      }
-    ],
-    "goal": "自由构图和配色，保存参与作品，不评判创作水平",
+    "captureProfile": "workshop v2",
+    "gestures": [],
+    "goal": "从你选的方向开上拍摄位，再按相机拍海报。",
     "mode": "open",
-    "source": "TouchBoard shared rule engine with authored backgrounds, object layers and original teaching colours",
+    "source": "Original town workshop rules and vehicle artwork",
     "viewport": {
       "width": 1280,
       "height": 1000
@@ -454,55 +357,19 @@
   {
     "activityId": "A02",
     "path": "media/town/activity-A02.webp",
-    "sha256": "72aead762e5a41a43190b93787c9b31d4ba77ee40132ba5100078ad27f7be792",
+    "sha256": "78ce4b0ace48814615863deec4225d091b7545f0f22377ba3a8e75abed0f8c87",
     "carId": "CAR01",
     "presentation": "flat",
-    "captureProfile": "illustrated gameplay",
+    "captureProfile": "workshop v2",
     "gestures": [
       {
-        "id": "ink-1",
-        "action": "real pointer tap"
-      },
-      {
-        "id": "my-car",
-        "from": {
-          "x": 240,
-          "y": 367.20000000000005
-        },
-        "to": {
-          "x": 220,
-          "y": 440
-        },
-        "action": "real pointer drag"
-      },
-      {
-        "id": "my-car",
-        "from": {
-          "x": 220.00000114896463,
-          "y": 439.9999897268422
-        },
-        "to": {
-          "x": 760,
-          "y": 300
-        },
-        "action": "real pointer drag"
-      },
-      {
-        "id": "my-car",
-        "from": {
-          "x": 760.0000011489647,
-          "y": 299.9999897268422
-        },
-        "to": {
-          "x": 350,
-          "y": 510
-        },
-        "action": "real pointer drag"
+        "action": "real pointer tap",
+        "control": "draw tracks"
       }
     ],
-    "goal": "推车留下轮印，观察重复和颜色，保存参与作品",
+    "goal": "给爱车换个轮胎样式，开过画纸。每一段都会留下轮印。",
     "mode": "open",
-    "source": "TouchBoard shared rule engine with authored backgrounds, object layers and original teaching colours",
+    "source": "Original town workshop rules and vehicle artwork",
     "viewport": {
       "width": 1280,
       "height": 1000
@@ -512,14 +379,14 @@
   {
     "activityId": "L01",
     "path": "media/town/activity-L01.webp",
-    "sha256": "a1bfad4faf46786326021c5ae207e2398fd433caae37681fd6f472c2bd30c084",
+    "sha256": "e8009932c04b43afc89a3c5899ae675acd32fac1cbffa0570a25cd138c7f570d",
     "carId": "CAR01",
     "presentation": "flat",
-    "captureProfile": "illustrated gameplay",
+    "captureProfile": "workshop v2",
     "gestures": [],
-    "goal": "晴天出游带水并扣好模拟安全带，实际操作车辆通过出口",
+    "goal": "接上乘客，装好水、扣安全带，再去公园。",
     "mode": "closed",
-    "source": "TouchBoard shared rule engine with authored backgrounds, object layers and original teaching colours",
+    "source": "Original town workshop rules and vehicle artwork",
     "viewport": {
       "width": 1280,
       "height": 1000
@@ -529,14 +396,14 @@
   {
     "activityId": "L02",
     "path": "media/town/activity-L02.webp",
-    "sha256": "6a3e12065bfd183df03a6f1a2aa6c386d2edae5dc4916649dbba5c6c147c20a3",
+    "sha256": "7cd9141e34fafdf504eb31f05e2567021e4a4a1e5eded41a56456cfbb77924dd",
     "carId": "CAR01",
     "presentation": "flat",
-    "captureProfile": "illustrated gameplay",
+    "captureProfile": "workshop v2",
     "gestures": [],
-    "goal": "在小车遇到困难的场景中尝试向同伴求助，记录参与不评判表达",
+    "goal": "爱车的轮子卡住了。试试在轮下铺垫，或叫伙伴车帮忙。",
     "mode": "open",
-    "source": "TouchBoard shared rule engine with authored backgrounds, object layers and original teaching colours",
+    "source": "Original town workshop rules and vehicle artwork",
     "viewport": {
       "width": 1280,
       "height": 1000
@@ -546,14 +413,14 @@
   {
     "activityId": "L03",
     "path": "media/town/activity-L03.webp",
-    "sha256": "ea2f24be0322b98d2c40fd6e73df50affaa9ccb44f5ee3f30b12986c3eae36e5",
+    "sha256": "8a5da3bd808e4d954198f42537d8312b76b1e31bbedd0bb7916081603cd17fd6",
     "carId": "CAR01",
     "presentation": "flat",
-    "captureProfile": "illustrated gameplay",
+    "captureProfile": "workshop v2",
     "gestures": [],
-    "goal": "按可见车身颜色配对整理",
+    "goal": "红旗车停进红棚，蓝旗车停进蓝棚。再让明早出门的红旗车开到门口。",
     "mode": "closed",
-    "source": "TouchBoard shared rule engine with authored backgrounds, object layers and original teaching colours",
+    "source": "Original town workshop rules and vehicle artwork",
     "viewport": {
       "width": 1280,
       "height": 1000
@@ -563,14 +430,19 @@
   {
     "activityId": "P01",
     "path": "media/town/activity-P01.webp",
-    "sha256": "86a84f7e26248326839e2805dd1be45a3d4b1ba572a945a68ffc3e80ae5970cf",
+    "sha256": "fa4b29a1f1910046d63e80ea94f6177f77f329b9b93e70e098b7655cc735370c",
     "carId": "CAR01",
     "presentation": "flat",
-    "captureProfile": "illustrated gameplay",
-    "gestures": [],
-    "goal": "在同一起点和推力下交换光滑与粗糙路面，比较两次滑行停点；只记录探索",
+    "captureProfile": "workshop v2",
+    "gestures": [
+      {
+        "action": "real pointer tap",
+        "control": "experiment"
+      }
+    ],
+    "goal": "同一辆小车分别开上两种路面，看看停在哪里。",
     "mode": "open",
-    "source": "TouchBoard shared rule engine with authored backgrounds, object layers and original teaching colours",
+    "source": "Original town workshop rules and vehicle artwork",
     "viewport": {
       "width": 1280,
       "height": 1000
@@ -580,39 +452,14 @@
   {
     "activityId": "T04",
     "path": "media/town/activity-T04.webp",
-    "sha256": "e6693de653ed8308b14e8af4543bc734124588a69c12d737c8a092a82ac83f4e",
+    "sha256": "2be7759833ad79aa6d477e8eef2e7cdb29992dee951ff5205cf7107d1b644cc0",
     "carId": "CAR01",
     "presentation": "flat",
-    "captureProfile": "illustrated gameplay",
-    "gestures": [
-      {
-        "id": "body",
-        "from": {
-          "x": 500,
-          "y": 475.99999999999994
-        },
-        "to": {
-          "x": 500,
-          "y": 272
-        },
-        "action": "real pointer drag"
-      },
-      {
-        "id": "wheel-0",
-        "from": {
-          "x": 310,
-          "y": 564.4
-        },
-        "to": {
-          "x": 216.5,
-          "y": 316.54999999999995
-        },
-        "action": "real pointer drag"
-      }
-    ],
-    "goal": "观察生成跑车的车身和两个车轮，拖装或点放完成",
+    "captureProfile": "workshop v2",
+    "gestures": [],
+    "goal": "车要穿过窄门，再越过一个小凸起。试试底盘和轮子。",
     "mode": "closed",
-    "source": "TouchBoard shared rule engine with authored backgrounds, object layers and original teaching colours",
+    "source": "Original town workshop rules and vehicle artwork",
     "viewport": {
       "width": 1280,
       "height": 1000

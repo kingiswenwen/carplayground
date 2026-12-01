@@ -1,6 +1,7 @@
 import {describe,it,expect} from 'vitest';
 import {content,activityIds,domains} from '../src/domain/content';
-import {townPlaces,activityPlace,getTownPlace,activityHref,teachingActions} from '../src/domain/town';
+import {townPlaces,activityPlace,getTownPlace,activityHref} from '../src/domain/town';
+import {getMission} from '../src/game/v2/missions';
 import inventory from '../docs/TOWN_ACTIVITY_INVENTORY.json';
 
 describe('汽车小镇的教学保留约束',()=>{
@@ -13,9 +14,8 @@ describe('汽车小镇的教学保留约束',()=>{
   expect(content.activities.filter(a=>a.mode==='open')).toHaveLength(9);
   for(const row of inventory.activities){
    const current=content.activities.find(a=>a.id===row.id)!;
-   expect(current.goal,row.id).toBe(row.goal);expect(current.mode,row.id).toBe(row.mode);
+   expect(current.subtitle,row.id).toBe(getMission(row.id)!.scenarios[0].prompt);expect(current.mode,row.id).toBe(row.mode);
    expect(activityPlace(row.id).name,row.id).toBe(row.area);
-   expect(teachingActions[current.id]).toBeTruthy();
   }
  });
  it('保留全部3条故事12幕的活动关联，包括雨后晴天准备的L01',()=>{

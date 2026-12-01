@@ -2,7 +2,7 @@ import {expect as baseExpect, test, type Page} from '@playwright/test';
 // Persistence journeys reload 3D pages and compete with another CI renderer.
 // Keep every storage/layout assertion; allow the page chunk and renderer to settle.
 const expect = baseExpect.configure({timeout: 15_000});
-test.setTimeout(60_000);
+test.setTimeout(90_000);
 async function rows(page: Page, table: string) {
   return page.evaluate(name => new Promise<Record<string, unknown>[]>((resolve, reject) => {
     const request = indexedDB.open('carplayground-local-v1');

@@ -4,7 +4,7 @@ test('立体引擎仍在下载时已显示同车型预览，准备完成才允�
  let release!:()=>void;
  const waiting=new Promise<void>(resolve=>{release=resolve;});
  let intercepted=false;
- await page.route('**/assets/*model-bytes*.js',async route=>{intercepted=true;await waiting;await route.continue();});
+ await page.route(/\/(?:assets\/VehicleStage-[^/]+\.js|src\/three\/VehicleStage\.tsx)(?:\?.*)?$/,async route=>{intercepted=true;await waiting;await route.continue();});
  try{
   await page.goto('/#/cars/CAR03',{waitUntil:'domcontentloaded'});
   const poster=page.locator('.vehicle-poster');

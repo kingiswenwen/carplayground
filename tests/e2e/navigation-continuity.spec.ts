@@ -24,7 +24,7 @@ test('从洗车返回看车时保留筛选', async ({page}) => {
   const search = page.getByRole('searchbox', { name: '查找车型或品牌' });
   await search.fill('保时捷');
   await page.getByRole('link', { name: '带它去洗车' }).click();
-  await expect(page.locator('.touch-play')).toHaveAttribute('data-activity', 'H03');
+  await expect(page.locator('.town-workshop')).toHaveAttribute('data-mission', 'H03');
   await page.getByRole('link', { name: '回到选车' }).click();
   await expect(search).toHaveValue('保时捷');
 });
@@ -35,7 +35,7 @@ test('故事返回到原来的活动入口，等异步故事完成后恢复焦�
   const invitation = page.getByRole('link', { name: /一起玩/ });
   await invitation.focus();
   await invitation.press('Enter');
-  await expect(page.locator('.touch-play')).toBeVisible();
+  await expect(page.locator('.town-workshop')).toBeVisible();
   await expect(page.getByRole('link', {name: '回到故事', exact: true})).toHaveCount(1);
   await page.goBack();
   await expect(invitation).toBeFocused();
@@ -47,7 +47,7 @@ test('从故事画室进入玩法，沿途返回仍停在原来的书上', async
   await book.click();
   const invitation = page.getByRole('link', {name: /一起玩/});
   await invitation.click();
-  await expect(page.locator('.touch-play')).toBeVisible();
+  await expect(page.locator('.town-workshop')).toBeVisible();
   await page.getByRole('link', {name: '回到故事', exact: true}).click();
   await expect(invitation).toBeFocused();
   await page.getByRole('link', {name: '回到故事画室', exact: true}).click();
@@ -61,7 +61,7 @@ test('玩法刷新后回到出发时的故事幕，保留故事画室入口', as
   await page.getByRole('button', {name: '跳过玩法，继续故事', exact: true}).click();
   await expect(page.locator('.picture-story')).toHaveAttribute('data-frame', '2');
   await page.getByRole('link', {name: /一起玩/}).click();
-  await expect(page.locator('.touch-play')).toBeVisible();
+  await expect(page.locator('.town-workshop')).toBeVisible();
   await page.reload();
   await page.getByRole('link', {name: '回到故事', exact: true}).click();
   await expect(page.locator('.picture-story')).toHaveAttribute('data-frame', '2');
