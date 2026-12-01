@@ -77,7 +77,7 @@ async function privacy() {
     await page.goto(`${origin}/#/parent`); await checkVersion(page);
     await page.getByRole('textbox', {name: '档案昵称（可留空）'}).fill(markers.nickname);
     await page.getByRole('button', {name: '保存昵称', exact: true}).click();
-    await expect(page.getByRole('status')).toContainText('档案已保存在这台设备');
+    await expect(page.getByRole('region', {name: '本机档案与观察'}).getByRole('status')).toContainText('档案已保存在这台设备');
     await page.goto(`${origin}/#/cars/CAR03`);
     await page.getByRole('button', {name: '我喜欢这辆车', exact: true}).click();
     await expect(page.getByRole('button', {name: '已放进车库', exact: true})).toBeVisible();
@@ -102,6 +102,8 @@ async function privacy() {
 
     await page.goto(`${origin}/#/play/A01?car=CAR03`);
     await press('岔路口');
+    const turn = page.locator('[data-route="entry-junction"]');
+    if (await turn.isVisible()) await turn.click();
     await press('拍摄位');
     const route = page.locator('[data-route="junction-finish"]');
     if (await route.isVisible()) await route.click();

@@ -79,7 +79,8 @@ function Workshop({
   const complete = isMet(scenario.goal, snapshot, scenario);
   const session = useLearningSession(activity, settings, carId, complete);
   const places = new Map(scenario.stops.map(stop => [stop.id, stop]));
-  const cargoHere = (scenario.cargo ?? []).filter(item => snapshot.cargo[item.id].at === 'stop' && snapshot.cargo[item.id].id === place);
+  const cargoHere = (scenario.cargo ?? []).filter(item => snapshot.cargo[item.id].at === 'stop' &&
+    snapshot.cargo[item.id].id === place && !(complete && item.goal === place));
   const onBoard = (scenario.cargo ?? []).filter(item => snapshot.cargo[item.id].at === 'car' && snapshot.cargo[item.id].id === car.id);
   const seatsTaken = onBoard.filter(item => item.passenger).length;
   const storageLabels = [
