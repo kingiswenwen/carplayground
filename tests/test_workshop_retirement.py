@@ -49,8 +49,9 @@ class RetirementTest(unittest.TestCase):
         self.cloud = FakeCloud()
         self.plan = {'entries': [item(INDEX, b'old index')], 'exclusiveChunks': [item(ENGINE, b'old engine')]}
 
-    def run_plan(self, purge=None):
-        return retire.retire(self.cloud, self.plan, LIVE, CONTENT, self.cloud.remove, purge or self.cloud.purge)
+    def run_plan(self, purge=None, before_remove=lambda: None):
+        return retire.retire(self.cloud, self.plan, LIVE, CONTENT, self.cloud.remove,
+                             purge or self.cloud.purge, before_remove=before_remove)
 
     def test_object_bytes_and_current_release_checked_before_delete(self):
         self.cloud.origin[ENGINE] = b'different bytes'
@@ -82,3 +83,13 @@ class RetirementTest(unittest.TestCase):
         with self.assertRaises(PermissionError):
             self.run_plan(denied)
         self.assertEqual(self.cloud.removed, [])
+
+    def test_superseded_release_stops_before_cache_changes(self):
+        def superseded():
+            raise ValueError('Newer main')
+
+        purged = []
+        with self.assertRaisesRegex(ValueError, 'Newer main'):
+            self.run_plan(purged.extend, before_remove=superseded)
+        self.assertEqual(self.cloud.removed, [])
+        self.assertEqual(purged, [])

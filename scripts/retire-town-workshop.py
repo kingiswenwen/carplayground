@@ -76,7 +76,7 @@ def purge(cloud, paths):
         client.PurgeUrlsCache(request)
 
 
-def retire(cloud, plan, release, content, remove, purge_paths, *, workers=12):
+def retire(cloud, plan, release, content, remove, purge_paths, *, before_remove, workers=12):
     rows = reviewed_objects(plan, release, content)
     verify_live(cloud, release, content)
 
@@ -89,7 +89,7 @@ def retire(cloud, plan, release, content, remove, purge_paths, *, workers=12):
     with ThreadPoolExecutor(max_workers=workers) as pool:
         existing = list(pool.map(preflight, rows))
 
-    approved_main()
+    before_remove()
     verify_live(cloud, release, content)
     # Check CDN permission on one exact old URL before changing any object.
     purge_paths([rows[0]['path']])
@@ -148,7 +148,7 @@ def main():
     logging.disable(logging.CRITICAL)
     receipt = retire(cloud, plan, args.live_release, args.content,
                      lambda path: cloud.cos.delete_object(Bucket=cloud.bucket, Key=path),
-                     lambda paths: purge(cloud, paths))
+                     lambda paths: purge(cloud, paths), before_remove=approved_main)
     print(json.dumps(receipt))
 
 
