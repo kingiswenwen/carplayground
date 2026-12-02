@@ -115,6 +115,34 @@
     {
       "path": "releases/app-0.4.6-bf0416d9203f-39719429964-1/index.html",
       "sha256": "3112d80aae37c574a1a92f28b038d0c3cc7f8abb01b478d205d6a3c9b07f2815"
+    },
+    {
+      "path": "releases/app-0.20.0-6794d241fcf3-45608495053-1/index.html",
+      "sha256": "13580cbcc8458f9bdd01a6c4b34152be83d4dc834b4b5eeea6760960db253401"
+    },
+    {
+      "path": "releases/app-0.18.0-c63c599907a6-44305137771-1/index.html",
+      "sha256": "db8191c94e27a4b2cd20682599b0c32c03356a3ff607ec028974dcac594e6d35"
+    },
+    {
+      "path": "releases/app-0.17.0-93e91952e77a-42832292501-1/index.html",
+      "sha256": "e15c914a204f419256d4a9449a0c7df75a931de67f6e422146e9571634300d89"
+    },
+    {
+      "path": "releases/app-0.15.3-77dbbc0784ec-41789893198-1/index.html",
+      "sha256": "8c2c8e20529f85a45b40fd34acfb35c55381f9403a20fc6c4f0b3372a6e3d88d"
+    },
+    {
+      "path": "releases/app-0.14.0-0f434a273f04-41204988528-1/index.html",
+      "sha256": "d7c720d7075de2bd1605b798d23ffe9d8548c8115fa64b893870189c8754cb82"
+    },
+    {
+      "path": "releases/app-0.9.1-6d9660e4cb75-40147465524-1/index.html",
+      "sha256": "4aca60a3d842035f99ffdb34bb915dfd82d3da90b7cf7234675fbf4afd012fca"
+    },
+    {
+      "path": "releases/app-0.5.1-6de56a77eea0-39778114042-1/index.html",
+      "sha256": "07c236c3edb60c1c73154d00c049dbe21170b79beea927c54cd043094778c24b"
     }
   ],
   "exclusiveChunks": [
@@ -281,6 +309,210 @@
     {
       "path": "releases/app-0.4.6-bf0416d9203f-39719429964-1/assets/Studio-D4TX2gl1.css",
       "sha256": "cb82d3f39f802f0d211e726fb7a9552a22ef7b5c5adadea4dc2c03c623e88d55"
+    },
+    {
+      "path": "releases/app-0.13.2-7b2ba2cc6d76-40604177317-1/assets/TouchWorld3D-B5q3L8mH.js",
+      "sha256": "59cff2fef249d7f4c7bd74b623b0cf724a142c8b730ef31e26fc144b34a65a4f"
+    },
+    {
+      "path": "releases/app-0.13.3-810e10520518-40814896068-1/assets/TouchWorld3D-CfZ5RenZ.js",
+      "sha256": "7c09f3a81035b88d00fe5aa7251cc9b4d3ce233f204e1c11d090bedfc336764f"
+    },
+    {
+      "path": "releases/app-0.13.3-b3c8b8278c60-40695206739-1/assets/TouchWorld3D-CJ1ZUWyP.js",
+      "sha256": "f129c6f2aebfce39137b97e4ca2c065dd3a0faf8ccc24a09b0c18a75cfb8588f"
+    },
+    {
+      "path": "releases/app-0.14.0-0f434a273f04-41204988528-1/assets/TouchPlay-BgsrCV_f.js",
+      "sha256": "45af443d7dad882b4bc1796217362675541542cf2fd0da590a5e9ccee67c1287"
+    },
+    {
+      "path": "releases/app-0.14.0-0f434a273f04-41204988528-1/assets/TouchWorld3D-mKGKX-ta.js",
+      "sha256": "967c28abe6ab810ac10ff63b6cdfdde3891e38e48d73da8d7ed913f12fc8afeb"
+    },
+    {
+      "path": "releases/app-0.14.0-3bee3bdd7541-41229887201-2/assets/TouchWorld3D-DsVDEGOU.js",
+      "sha256": "661f027ca0d191981cb4c60a50214786c1a9d123db117b7d19ec3c4fcdcd6db8"
+    },
+    {
+      "path": "releases/app-0.14.0-473706b4c3e0-41235842444-1/assets/TouchWorld3D-DQKnxl18.js",
+      "sha256": "8eb2f5b286b7021795ef80db8aa8b6a8e0b19c0e8b1ca7fa474f480e0ec6b9bb"
+    },
+    {
+      "path": "releases/app-0.15.0-967dbf259b49-41266630290-1/assets/TouchWorld3D-tnu0zS6n.js",
+      "sha256": "0ccfeb40b4f9bd4f171895903fbd9a11f71d6b4e0df6ff09b6bad4e2220363a5"
+    },
+    {
+      "path": "releases/app-0.15.2-55cfca23b47f-41772132304-1/assets/TouchWorld3D-FbXqQu_A.js",
+      "sha256": "6ca8131289d6424de8d8a18675d27bb9ab80619d818d9740a304c6988eaa0eb3"
+    },
+    {
+      "path": "releases/app-0.15.3-77dbbc0784ec-41789893198-1/assets/TouchPlay-D3fyPTVM.js",
+      "sha256": "6ef165c299418bfa5e7dbd56b6a03eef7a9e39461d017ef698847132f5655984"
+    },
+    {
+      "path": "releases/app-0.15.3-77dbbc0784ec-41789893198-1/assets/TouchWorld3D-Bhp-ehPV.js",
+      "sha256": "afad8b90cbdbba2610a1d6667a46d4c2c2fc1094eb4d2837d94f672ce56bd87c"
+    },
+    {
+      "path": "releases/app-0.16.0-aa5bca554935-42196660451-1/assets/TouchWorld3D-BTfT7NiK.js",
+      "sha256": "a1a28fc7024e9a3c3297046a88cf77f32d10fa6811e1a49d8fe3c97c95fcdf3d"
+    },
+    {
+      "path": "releases/app-0.16.1-518eb364f630-42486973881-1/assets/TouchWorld3D-DUwoxbIo.js",
+      "sha256": "aa3d9d7cfb9e846aa04076f022973b17dbc18cc9982cd5f1f97946a32244dccf"
+    },
+    {
+      "path": "releases/app-0.17.0-93e91952e77a-42832292501-1/assets/TouchPlay-CtBwVLYF.js",
+      "sha256": "f895949d380e436bdc20a35704081a47897529bc7e18892c8e4c6e7169083613"
+    },
+    {
+      "path": "releases/app-0.17.0-93e91952e77a-42832292501-1/assets/TouchWorld3D-1XeO38CM.js",
+      "sha256": "1713622fc81051604321db81809bd12cdfe5fb59c0172bc75b289186b1283e3c"
+    },
+    {
+      "path": "releases/app-0.18.0-830be31d2ae2-44259504608-1/assets/TouchWorld3D-Co3k6Eke.js",
+      "sha256": "6545b497e4cda4f819a9dad5bdb5fcacf3e3d541b02af417dbc2e74fe23c9a34"
+    },
+    {
+      "path": "releases/app-0.18.0-c63c599907a6-44305137771-1/assets/TouchPlay-BLmWmFTq.js",
+      "sha256": "7fe66fe0a8de524749be3fee54ab39904d0a243da7c13ac48fb20df2701810d7"
+    },
+    {
+      "path": "releases/app-0.18.0-c63c599907a6-44305137771-1/assets/TouchWorld3D-OW2A2nsF.js",
+      "sha256": "ff88498cc2657c8c55c6af142e34763e973a28e8e2d52af9d25036743e541cc1"
+    },
+    {
+      "path": "releases/app-0.18.0-c7e50b1d7684-44700559654-1/assets/TouchWorld3D-DLYX2iAx.js",
+      "sha256": "e22f29892796678c0b663fdf9a2728c700f1ce541917d80f07a21970bd90f4a6"
+    },
+    {
+      "path": "releases/app-0.19.0-6ed8d1301dd1-45024871924-1/assets/TouchWorld3D-CAwFVHYo.js",
+      "sha256": "ba0899a221798ead25dfcf917de6b61009c1f137e479374c3452ee0e6677a08c"
+    },
+    {
+      "path": "releases/app-0.19.1-b83a10fd14f8-45131225835-1/assets/TouchWorld3D-7lu2B0PR.js",
+      "sha256": "2b618c3a6d701c4c590db8e6f70bb9663412bb999d12532e8b5f3a824cdabac6"
+    },
+    {
+      "path": "releases/app-0.20.0-18112ec64115-45951994987-1/assets/TouchWorld3D-tQmKzHJv.js",
+      "sha256": "78f045a9a720af7f46edfb2bdc36dabb1b46042b3e67862fca98b3ef3fc9001c"
+    },
+    {
+      "path": "releases/app-0.20.0-4fe371faf69c-45651369999-1/assets/TouchWorld3D-D9RCp530.js",
+      "sha256": "f49c977e46b805ea81e7c460fc68533ec0743ae68b1af31679d27cd643def6e3"
+    },
+    {
+      "path": "releases/app-0.20.0-5014e7b6418b-45635549444-1/assets/TouchWorld3D-DGD4kAsP.js",
+      "sha256": "c5da74e0322c9868586f9c413b9c1f54bf298ca437e5c27bb04a08718379d7eb"
+    },
+    {
+      "path": "releases/app-0.20.0-6794d241fcf3-45608495053-1/assets/TouchPlay-sRul81Og.js",
+      "sha256": "b8fbfbfeee6c73a2fa209cf3ce5651616150261206eba44bb88b1b759eda21e9"
+    },
+    {
+      "path": "releases/app-0.20.0-6794d241fcf3-45608495053-1/assets/TouchWorld3D-BAc9Z1Sj.js",
+      "sha256": "7df8ab122e2aa4371f96381e0d59e98ffe2ab90b92e62f2e662ae7a62a33a871"
+    },
+    {
+      "path": "releases/app-0.20.0-7a345120a966-46089301541-1/assets/TouchWorld3D-Ca6xNpDf.js",
+      "sha256": "953b72e8c4249acad35ea7b1e7eb2f509c4706afe5fedcc83f41237697de5478"
+    },
+    {
+      "path": "releases/app-0.20.0-858c414d78d0-46410579133-1/assets/TouchWorld3D-rLnuHm4j.js",
+      "sha256": "aef19caf95dff425a478722edc1bb7fbef9b4f3632771490bfca0337c7b51abf"
+    },
+    {
+      "path": "releases/app-0.20.0-8b2ca1dbd425-46039800068-1/assets/TouchWorld3D-cuUPo1DF.js",
+      "sha256": "f98d93c80bcfe4d1bceea21181be64f4f96d932a7051381c7ca40dac74232857"
+    },
+    {
+      "path": "releases/app-0.20.0-ec5fad2fe49b-46249642948-1/assets/TouchWorld3D-D5g_Ote9.js",
+      "sha256": "e4a4ff2df68da1d401ecd535411e9a2b23d6bac2e6651342d566e76c2cadedac"
+    },
+    {
+      "path": "releases/app-0.4.6-b4128d48d670-39734111519-2/assets/ParkingCanvas-Bt3OB-ZA.js",
+      "sha256": "99fec8734e452dc1b990ad9db95aa3c58931ac7208c65424c526ef83e68d6faf"
+    },
+    {
+      "path": "releases/app-0.4.6-b4128d48d670-39734111519-2/assets/Studio-B6A4lyvp.js",
+      "sha256": "bfa016e6a6cff00c5dd3198f4cc55a823c36b584fd5cff00fac9ffe74bc3a6f0"
+    },
+    {
+      "path": "releases/app-0.4.6-b4128d48d670-39734111519-2/assets/phaser.esm-BrtvUFQE.js",
+      "sha256": "9f4b674d8fd8318a04180b7e48b209c61039f726319be858742103040418fd28"
+    },
+    {
+      "path": "releases/app-0.4.6-bf0416d9203f-39719429964-1/assets/ParkingCanvas-QEIX6bbE.js",
+      "sha256": "a7314b10059867ad62ac35f455ae2e3a09e759c214b8c7d4dd3f9206463916c4"
+    },
+    {
+      "path": "releases/app-0.4.6-bf0416d9203f-39719429964-1/assets/Studio-_1iZtxQ_.js",
+      "sha256": "c8dcc04aefaf915bf4ccb7fd4d1a360c01f250583823d4510fc2ac5c32c81683"
+    },
+    {
+      "path": "releases/app-0.4.6-bf0416d9203f-39719429964-1/assets/phaser.esm-BrtvUFQE.js",
+      "sha256": "9f4b674d8fd8318a04180b7e48b209c61039f726319be858742103040418fd28"
+    },
+    {
+      "path": "releases/app-0.5.0-bed45fd491f2-39758955412-1/assets/ParkingCanvas-C_4gIqbp.js",
+      "sha256": "4b1bca6cd013c021ff10017e4b07bbbb2adba7ddf106901017464eede46cee34"
+    },
+    {
+      "path": "releases/app-0.5.0-bed45fd491f2-39758955412-1/assets/Studio-Cx7mUyik.js",
+      "sha256": "9dbbb82b3956ed5b1f45f9f154ed6cf04f685c3eb17bef0bec47952c48335fb3"
+    },
+    {
+      "path": "releases/app-0.5.0-bed45fd491f2-39758955412-1/assets/phaser.esm-BrtvUFQE.js",
+      "sha256": "9f4b674d8fd8318a04180b7e48b209c61039f726319be858742103040418fd28"
+    },
+    {
+      "path": "releases/app-0.5.1-6de56a77eea0-39778114042-1/assets/Activity-B6v8Tdr4.js",
+      "sha256": "7df3e34ac787206a8be10af0850b9c308ee823a8a7be9684128265c07532d09d"
+    },
+    {
+      "path": "releases/app-0.5.1-6de56a77eea0-39778114042-1/assets/DiscoveryActivities-B3DqdZH1.js",
+      "sha256": "6969b948e0e881ac6916945d74cd96732e61e46d0bd5dcf1c15df8674a97cc2f"
+    },
+    {
+      "path": "releases/app-0.5.1-6de56a77eea0-39778114042-1/assets/ParkingCanvas-DuJWXX7D.js",
+      "sha256": "0f10e8e5a628583d6f794a35effb4735dbfafd4a9895a97a7fc402798f207805"
+    },
+    {
+      "path": "releases/app-0.5.1-6de56a77eea0-39778114042-1/assets/Studio-Cw-nR4di.js",
+      "sha256": "810fe7fbb4470cf6ceffd6787bbf1e30181f476e52f0b0b74abec09ebeeed84c"
+    },
+    {
+      "path": "releases/app-0.5.1-6de56a77eea0-39778114042-1/assets/Studio-D4TX2gl1.css",
+      "sha256": "cb82d3f39f802f0d211e726fb7a9552a22ef7b5c5adadea4dc2c03c623e88d55"
+    },
+    {
+      "path": "releases/app-0.5.1-6de56a77eea0-39778114042-2/assets/ParkingCanvas-BL-JyxT8.js",
+      "sha256": "626aa52521422cd3511a11bc8ac1fb7490679a2c854fd3709bf75d5e33d976f9"
+    },
+    {
+      "path": "releases/app-0.5.1-6de56a77eea0-39778114042-2/assets/Studio-DbSiVheD.js",
+      "sha256": "4cff6eccf29ea7b594343ff9b8677bd49421406462dfde9ec05e2129d26dbdfa"
+    },
+    {
+      "path": "releases/app-0.5.1-6de56a77eea0-39778114042-2/assets/phaser.esm-BrtvUFQE.js",
+      "sha256": "9f4b674d8fd8318a04180b7e48b209c61039f726319be858742103040418fd28"
+    },
+    {
+      "path": "releases/app-0.5.1-f0e40f544d20-39846188022-1/assets/ParkingCanvas-6ks8HWVn.js",
+      "sha256": "cacc53b8c006e5dc4822cacfd5fc78de1e01e627d3816696f90c2b9599cbe586"
+    },
+    {
+      "path": "releases/app-0.5.1-f0e40f544d20-39846188022-1/assets/Studio-Bqm-1EJd.js",
+      "sha256": "329336ef4aec6e08d694c96ceeb51c052080332f56364b96d6f011db3f020d8d"
+    },
+    {
+      "path": "releases/app-0.5.1-f0e40f544d20-39846188022-1/assets/phaser.esm-BrtvUFQE.js",
+      "sha256": "9f4b674d8fd8318a04180b7e48b209c61039f726319be858742103040418fd28"
+    },
+    {
+      "path": "releases/app-0.9.1-6d9660e4cb75-40147465524-1/assets/TouchPlay-MZ9Ac4dU.js",
+      "sha256": "bf09074c47743e65dabe3518684b530041e69d043b9599e6856bb01f22d1b2a8"
     }
   ],
   "exclusiveMedia": [
@@ -2186,6 +2418,2950 @@
     },
     {
       "path": "media/r37-vehicle-guide-0.20.0/hint-T04.mp3",
+      "sha256": "6fb6b70948d38882142855eb70e87eddb11b31332bf6f4d7a0a2aa2f23121f72"
+    },
+    {
+      "path": "media/r10-play-help-0.10.2/activity-A01.mp3",
+      "sha256": "b8f5ec3a6132eff20ac6d706940d3505fe3e980a8503a66e72a7b3a7bab29435"
+    },
+    {
+      "path": "media/r10-play-help-0.10.2/activity-A02.mp3",
+      "sha256": "64c2bb975c1a578e43b3872ea115fd30448d3ef213cffbfad9a5d7e982899883"
+    },
+    {
+      "path": "media/r10-play-help-0.10.2/activity-C01.mp3",
+      "sha256": "5c127f8203de28d77ee3cd88c681faf28e1d3327113c70470034ad9b619f03be"
+    },
+    {
+      "path": "media/r10-play-help-0.10.2/activity-C02.mp3",
+      "sha256": "6550d4cff9b781e680d6e6f60464cba9836a2b802a814934e89443b841e2ac47"
+    },
+    {
+      "path": "media/r10-play-help-0.10.2/activity-C03.mp3",
+      "sha256": "f2f37cb53cefe9c257d326e8af3e250fcf8e5435a1dc290ca9546fdb5a6fd676"
+    },
+    {
+      "path": "media/r10-play-help-0.10.2/activity-E03.mp3",
+      "sha256": "a94211b4204239408e3e036cc0f7e06483b0edf22c16ba7da8c4d49735260a3c"
+    },
+    {
+      "path": "media/r10-play-help-0.10.2/activity-H01.mp3",
+      "sha256": "5b49c09dd4864e1b13208061c1c60f9f3f7c684095c1ccd68b84e7dd6eebac99"
+    },
+    {
+      "path": "media/r10-play-help-0.10.2/activity-H02.mp3",
+      "sha256": "ead263185b1acea8c95f897b54fe3f73b7cc300747055f28958cf3784a9379ec"
+    },
+    {
+      "path": "media/r10-play-help-0.10.2/activity-H03.mp3",
+      "sha256": "7f4ed5e7f6325bcdba0188be393500451dbd0e18d43fb25cc7d8ddf25796c5f6"
+    },
+    {
+      "path": "media/r10-play-help-0.10.2/activity-L01.mp3",
+      "sha256": "604ca9743a3b140e7a4736cd91b22af16fcf72595dc99a1dee1f34cb9527578d"
+    },
+    {
+      "path": "media/r10-play-help-0.10.2/activity-L02.mp3",
+      "sha256": "85e830bde4c414d447ea4f2357766ac7279f1d66a5a7c79779f3893bd93f2870"
+    },
+    {
+      "path": "media/r10-play-help-0.10.2/activity-L03.mp3",
+      "sha256": "8a317d5622664b094f4ce3831c0197753978548296ad16c5c95d7e56582f08d0"
+    },
+    {
+      "path": "media/r10-play-help-0.10.2/activity-M02.mp3",
+      "sha256": "3ab00e7b9de63ea240db9f5e674068c72a157e76a2ac8684a708d47cf9f71295"
+    },
+    {
+      "path": "media/r10-play-help-0.10.2/activity-M03.mp3",
+      "sha256": "23e3a251e2a9cd5cfe3c1bf9c6d7b35b251929f0d51cc15cbcef1ded4e14b7e2"
+    },
+    {
+      "path": "media/r10-play-help-0.10.2/activity-M04.mp3",
+      "sha256": "9a5f829ccaca645ef7801891a3853009d6ce0e7fdb1263555810f0291304386a"
+    },
+    {
+      "path": "media/r10-play-help-0.10.2/activity-P01.mp3",
+      "sha256": "6b2475cbf6bb4c48a3563101e179c59237988b0a2dd93be6c525648836409c8a"
+    },
+    {
+      "path": "media/r10-play-help-0.10.2/activity-S01.mp3",
+      "sha256": "b8aa53777963d0f86dfb061a7da52ae044f7a4e49154c83212c6546324a9a0a9"
+    },
+    {
+      "path": "media/r10-play-help-0.10.2/activity-S02.mp3",
+      "sha256": "e169546930020f1ea6afcc54d7de6a4265a4943eaa6d4109149769afebe0d267"
+    },
+    {
+      "path": "media/r10-play-help-0.10.2/activity-S03.mp3",
+      "sha256": "a43813171bb8c84166508cb34e395790a6d3131196bc7fcfb3983f3acd639767"
+    },
+    {
+      "path": "media/r10-play-help-0.10.2/activity-T01.mp3",
+      "sha256": "d6459011ce3324a5f391d7fb8b59660360dcfc427fa4eea2a27905cf4975f2f3"
+    },
+    {
+      "path": "media/r10-play-help-0.10.2/activity-T02.mp3",
+      "sha256": "07b8768504b20fd5385a3b48b15ee356c651db05adc0ac8e377b1c3b22876e54"
+    },
+    {
+      "path": "media/r10-play-help-0.10.2/activity-T03.mp3",
+      "sha256": "325f8af24eb5347cef17afb6e5419e61f936128fc411c153fcfb74180d1936ea"
+    },
+    {
+      "path": "media/r10-play-help-0.10.2/activity-T04.mp3",
+      "sha256": "cd51296634e1bca055fbfa3aa0e0721ac69e233ee7f22c80b99da1d3f89f8776"
+    },
+    {
+      "path": "media/r10-play-help-0.10.2/hint-A01.mp3",
+      "sha256": "12490739d773c11b9c987f1b29db08b7df101ee2253d1faaf12036b7ec1474b3"
+    },
+    {
+      "path": "media/r10-play-help-0.10.2/hint-A02.mp3",
+      "sha256": "b74a22a504d17aaa99921ba9ad567cf47d2050e380fcc06d2abc38ca8c9f5822"
+    },
+    {
+      "path": "media/r10-play-help-0.10.2/hint-C01.mp3",
+      "sha256": "916fd5db5f9522ac674dcd4dd243448b1177c9115b038687c794ecbc9e31d4c0"
+    },
+    {
+      "path": "media/r10-play-help-0.10.2/hint-C02.mp3",
+      "sha256": "6b487bafeda293f65099010b4705a161af78ea89b64e6bff6ec90b1af6852d2d"
+    },
+    {
+      "path": "media/r10-play-help-0.10.2/hint-C03.mp3",
+      "sha256": "e707ab5c0f2f3d68b38b1815996a3d6313bc60a1916bc32e2b2172948c124ba7"
+    },
+    {
+      "path": "media/r10-play-help-0.10.2/hint-E03.mp3",
+      "sha256": "4c9433280c3b9c8dee6a96a8acb4e947c05b6d211579693c7a46a1573d8e678b"
+    },
+    {
+      "path": "media/r10-play-help-0.10.2/hint-H01.mp3",
+      "sha256": "7db1be660c064bba657e96445ca2c1794fe730e40dfd2a0e184fc17f7c5fd038"
+    },
+    {
+      "path": "media/r10-play-help-0.10.2/hint-H02.mp3",
+      "sha256": "0589f760058005ef6f172085f4283efb7961c4240e7d8ad9b108de77013e8ed5"
+    },
+    {
+      "path": "media/r10-play-help-0.10.2/hint-H03.mp3",
+      "sha256": "d676c32630fc6ff338dae31704feb26832102ef9e32f6434478e50fb56ea5d0b"
+    },
+    {
+      "path": "media/r10-play-help-0.10.2/hint-L01.mp3",
+      "sha256": "b784088a7fad9d6a008974a2ce8e48eb4fa841def1ebaba723a1ffa4722b5241"
+    },
+    {
+      "path": "media/r10-play-help-0.10.2/hint-L02.mp3",
+      "sha256": "09e882082063a0285b44c37220ce4d8c12e9499c0adb2aa5a5dd3a0849e364ca"
+    },
+    {
+      "path": "media/r10-play-help-0.10.2/hint-L03.mp3",
+      "sha256": "6de7ed39bcd2402c4abef6d88772442692950c7b25631c18be5e79ebd7873eb6"
+    },
+    {
+      "path": "media/r10-play-help-0.10.2/hint-M02.mp3",
+      "sha256": "0c0a2bdb719ae18d7f2061e6005d58676f82bc5f521d8c2f8fd1907169748e9b"
+    },
+    {
+      "path": "media/r10-play-help-0.10.2/hint-M03.mp3",
+      "sha256": "78bbb56dcecf94e8ceee2cf475eca16b6e36a7b4904a7213f48e03759684167d"
+    },
+    {
+      "path": "media/r10-play-help-0.10.2/hint-M04.mp3",
+      "sha256": "81929ed6225bbbbb871adfcf68972bf9f7d3acad37ee37e439fa50369ff5b9d3"
+    },
+    {
+      "path": "media/r10-play-help-0.10.2/hint-P01.mp3",
+      "sha256": "4681b1ef6232e52e8e785877720a916efd9c8f18d81028a0e3c4e1a91fb1b998"
+    },
+    {
+      "path": "media/r10-play-help-0.10.2/hint-S01.mp3",
+      "sha256": "3507d9a03eac792a6a9c85ff5a1983c1f9ba5fe7e641dcfa55b9142bd1b1fcbe"
+    },
+    {
+      "path": "media/r10-play-help-0.10.2/hint-S02.mp3",
+      "sha256": "5c9772efdbe9ecade513dae9065bed2911b3aa1fab29b9a1dd363b63dcc28794"
+    },
+    {
+      "path": "media/r10-play-help-0.10.2/hint-S03.mp3",
+      "sha256": "b95a3bd2ff6b60be1cff6ffbceb161d9e9c649dab1ce9f1afaf862ece1a5f18d"
+    },
+    {
+      "path": "media/r10-play-help-0.10.2/hint-T01.mp3",
+      "sha256": "a50369c6bc2b966e7958419e3feaaaf067fc624a990b9c2bfacd90cde500306f"
+    },
+    {
+      "path": "media/r10-play-help-0.10.2/hint-T02.mp3",
+      "sha256": "95fda7dc9fb5def0a3447e09c9f6545583ecb2eddfabb033568f18ece7c448b3"
+    },
+    {
+      "path": "media/r10-play-help-0.10.2/hint-T03.mp3",
+      "sha256": "ba85f740669e90257334951720f93454854508d42109da23fffca690ceb5e795"
+    },
+    {
+      "path": "media/r10-play-help-0.10.2/hint-T04.mp3",
+      "sha256": "6fb6b70948d38882142855eb70e87eddb11b31332bf6f4d7a0a2aa2f23121f72"
+    },
+    {
+      "path": "media/r17-bounded-delivery-0.13.2/activity-A01.mp3",
+      "sha256": "b8f5ec3a6132eff20ac6d706940d3505fe3e980a8503a66e72a7b3a7bab29435"
+    },
+    {
+      "path": "media/r17-bounded-delivery-0.13.2/activity-A02.mp3",
+      "sha256": "64c2bb975c1a578e43b3872ea115fd30448d3ef213cffbfad9a5d7e982899883"
+    },
+    {
+      "path": "media/r17-bounded-delivery-0.13.2/activity-C01.mp3",
+      "sha256": "5c127f8203de28d77ee3cd88c681faf28e1d3327113c70470034ad9b619f03be"
+    },
+    {
+      "path": "media/r17-bounded-delivery-0.13.2/activity-C02.mp3",
+      "sha256": "6550d4cff9b781e680d6e6f60464cba9836a2b802a814934e89443b841e2ac47"
+    },
+    {
+      "path": "media/r17-bounded-delivery-0.13.2/activity-C03.mp3",
+      "sha256": "f2f37cb53cefe9c257d326e8af3e250fcf8e5435a1dc290ca9546fdb5a6fd676"
+    },
+    {
+      "path": "media/r17-bounded-delivery-0.13.2/activity-E03.mp3",
+      "sha256": "a94211b4204239408e3e036cc0f7e06483b0edf22c16ba7da8c4d49735260a3c"
+    },
+    {
+      "path": "media/r17-bounded-delivery-0.13.2/activity-H01.mp3",
+      "sha256": "5b49c09dd4864e1b13208061c1c60f9f3f7c684095c1ccd68b84e7dd6eebac99"
+    },
+    {
+      "path": "media/r17-bounded-delivery-0.13.2/activity-H02.mp3",
+      "sha256": "ead263185b1acea8c95f897b54fe3f73b7cc300747055f28958cf3784a9379ec"
+    },
+    {
+      "path": "media/r17-bounded-delivery-0.13.2/activity-H03.mp3",
+      "sha256": "7f4ed5e7f6325bcdba0188be393500451dbd0e18d43fb25cc7d8ddf25796c5f6"
+    },
+    {
+      "path": "media/r17-bounded-delivery-0.13.2/activity-L01.mp3",
+      "sha256": "604ca9743a3b140e7a4736cd91b22af16fcf72595dc99a1dee1f34cb9527578d"
+    },
+    {
+      "path": "media/r17-bounded-delivery-0.13.2/activity-L02.mp3",
+      "sha256": "85e830bde4c414d447ea4f2357766ac7279f1d66a5a7c79779f3893bd93f2870"
+    },
+    {
+      "path": "media/r17-bounded-delivery-0.13.2/activity-L03.mp3",
+      "sha256": "8a317d5622664b094f4ce3831c0197753978548296ad16c5c95d7e56582f08d0"
+    },
+    {
+      "path": "media/r17-bounded-delivery-0.13.2/activity-M02.mp3",
+      "sha256": "3ab00e7b9de63ea240db9f5e674068c72a157e76a2ac8684a708d47cf9f71295"
+    },
+    {
+      "path": "media/r17-bounded-delivery-0.13.2/activity-M03.mp3",
+      "sha256": "23e3a251e2a9cd5cfe3c1bf9c6d7b35b251929f0d51cc15cbcef1ded4e14b7e2"
+    },
+    {
+      "path": "media/r17-bounded-delivery-0.13.2/activity-M04.mp3",
+      "sha256": "9a5f829ccaca645ef7801891a3853009d6ce0e7fdb1263555810f0291304386a"
+    },
+    {
+      "path": "media/r17-bounded-delivery-0.13.2/activity-P01.mp3",
+      "sha256": "6b2475cbf6bb4c48a3563101e179c59237988b0a2dd93be6c525648836409c8a"
+    },
+    {
+      "path": "media/r17-bounded-delivery-0.13.2/activity-S01.mp3",
+      "sha256": "b8aa53777963d0f86dfb061a7da52ae044f7a4e49154c83212c6546324a9a0a9"
+    },
+    {
+      "path": "media/r17-bounded-delivery-0.13.2/activity-S02.mp3",
+      "sha256": "e169546930020f1ea6afcc54d7de6a4265a4943eaa6d4109149769afebe0d267"
+    },
+    {
+      "path": "media/r17-bounded-delivery-0.13.2/activity-S03.mp3",
+      "sha256": "a43813171bb8c84166508cb34e395790a6d3131196bc7fcfb3983f3acd639767"
+    },
+    {
+      "path": "media/r17-bounded-delivery-0.13.2/activity-T01.mp3",
+      "sha256": "d6459011ce3324a5f391d7fb8b59660360dcfc427fa4eea2a27905cf4975f2f3"
+    },
+    {
+      "path": "media/r17-bounded-delivery-0.13.2/activity-T02.mp3",
+      "sha256": "07b8768504b20fd5385a3b48b15ee356c651db05adc0ac8e377b1c3b22876e54"
+    },
+    {
+      "path": "media/r17-bounded-delivery-0.13.2/activity-T03.mp3",
+      "sha256": "325f8af24eb5347cef17afb6e5419e61f936128fc411c153fcfb74180d1936ea"
+    },
+    {
+      "path": "media/r17-bounded-delivery-0.13.2/activity-T04.mp3",
+      "sha256": "cd51296634e1bca055fbfa3aa0e0721ac69e233ee7f22c80b99da1d3f89f8776"
+    },
+    {
+      "path": "media/r17-bounded-delivery-0.13.2/hint-A01.mp3",
+      "sha256": "12490739d773c11b9c987f1b29db08b7df101ee2253d1faaf12036b7ec1474b3"
+    },
+    {
+      "path": "media/r17-bounded-delivery-0.13.2/hint-A02.mp3",
+      "sha256": "b74a22a504d17aaa99921ba9ad567cf47d2050e380fcc06d2abc38ca8c9f5822"
+    },
+    {
+      "path": "media/r17-bounded-delivery-0.13.2/hint-C01.mp3",
+      "sha256": "916fd5db5f9522ac674dcd4dd243448b1177c9115b038687c794ecbc9e31d4c0"
+    },
+    {
+      "path": "media/r17-bounded-delivery-0.13.2/hint-C02.mp3",
+      "sha256": "6b487bafeda293f65099010b4705a161af78ea89b64e6bff6ec90b1af6852d2d"
+    },
+    {
+      "path": "media/r17-bounded-delivery-0.13.2/hint-C03.mp3",
+      "sha256": "e707ab5c0f2f3d68b38b1815996a3d6313bc60a1916bc32e2b2172948c124ba7"
+    },
+    {
+      "path": "media/r17-bounded-delivery-0.13.2/hint-E03.mp3",
+      "sha256": "4c9433280c3b9c8dee6a96a8acb4e947c05b6d211579693c7a46a1573d8e678b"
+    },
+    {
+      "path": "media/r17-bounded-delivery-0.13.2/hint-H01.mp3",
+      "sha256": "7db1be660c064bba657e96445ca2c1794fe730e40dfd2a0e184fc17f7c5fd038"
+    },
+    {
+      "path": "media/r17-bounded-delivery-0.13.2/hint-H02.mp3",
+      "sha256": "0589f760058005ef6f172085f4283efb7961c4240e7d8ad9b108de77013e8ed5"
+    },
+    {
+      "path": "media/r17-bounded-delivery-0.13.2/hint-H03.mp3",
+      "sha256": "d676c32630fc6ff338dae31704feb26832102ef9e32f6434478e50fb56ea5d0b"
+    },
+    {
+      "path": "media/r17-bounded-delivery-0.13.2/hint-L01.mp3",
+      "sha256": "b784088a7fad9d6a008974a2ce8e48eb4fa841def1ebaba723a1ffa4722b5241"
+    },
+    {
+      "path": "media/r17-bounded-delivery-0.13.2/hint-L02.mp3",
+      "sha256": "09e882082063a0285b44c37220ce4d8c12e9499c0adb2aa5a5dd3a0849e364ca"
+    },
+    {
+      "path": "media/r17-bounded-delivery-0.13.2/hint-L03.mp3",
+      "sha256": "6de7ed39bcd2402c4abef6d88772442692950c7b25631c18be5e79ebd7873eb6"
+    },
+    {
+      "path": "media/r17-bounded-delivery-0.13.2/hint-M02.mp3",
+      "sha256": "0c0a2bdb719ae18d7f2061e6005d58676f82bc5f521d8c2f8fd1907169748e9b"
+    },
+    {
+      "path": "media/r17-bounded-delivery-0.13.2/hint-M03.mp3",
+      "sha256": "78bbb56dcecf94e8ceee2cf475eca16b6e36a7b4904a7213f48e03759684167d"
+    },
+    {
+      "path": "media/r17-bounded-delivery-0.13.2/hint-M04.mp3",
+      "sha256": "81929ed6225bbbbb871adfcf68972bf9f7d3acad37ee37e439fa50369ff5b9d3"
+    },
+    {
+      "path": "media/r17-bounded-delivery-0.13.2/hint-P01.mp3",
+      "sha256": "4681b1ef6232e52e8e785877720a916efd9c8f18d81028a0e3c4e1a91fb1b998"
+    },
+    {
+      "path": "media/r17-bounded-delivery-0.13.2/hint-S01.mp3",
+      "sha256": "3507d9a03eac792a6a9c85ff5a1983c1f9ba5fe7e641dcfa55b9142bd1b1fcbe"
+    },
+    {
+      "path": "media/r17-bounded-delivery-0.13.2/hint-S02.mp3",
+      "sha256": "5c9772efdbe9ecade513dae9065bed2911b3aa1fab29b9a1dd363b63dcc28794"
+    },
+    {
+      "path": "media/r17-bounded-delivery-0.13.2/hint-S03.mp3",
+      "sha256": "b95a3bd2ff6b60be1cff6ffbceb161d9e9c649dab1ce9f1afaf862ece1a5f18d"
+    },
+    {
+      "path": "media/r17-bounded-delivery-0.13.2/hint-T01.mp3",
+      "sha256": "a50369c6bc2b966e7958419e3feaaaf067fc624a990b9c2bfacd90cde500306f"
+    },
+    {
+      "path": "media/r17-bounded-delivery-0.13.2/hint-T02.mp3",
+      "sha256": "95fda7dc9fb5def0a3447e09c9f6545583ecb2eddfabb033568f18ece7c448b3"
+    },
+    {
+      "path": "media/r17-bounded-delivery-0.13.2/hint-T03.mp3",
+      "sha256": "ba85f740669e90257334951720f93454854508d42109da23fffca690ceb5e795"
+    },
+    {
+      "path": "media/r17-bounded-delivery-0.13.2/hint-T04.mp3",
+      "sha256": "6fb6b70948d38882142855eb70e87eddb11b31332bf6f4d7a0a2aa2f23121f72"
+    },
+    {
+      "path": "media/r18-responsive-stability-0.13.3/activity-A01.mp3",
+      "sha256": "b8f5ec3a6132eff20ac6d706940d3505fe3e980a8503a66e72a7b3a7bab29435"
+    },
+    {
+      "path": "media/r18-responsive-stability-0.13.3/activity-A02.mp3",
+      "sha256": "64c2bb975c1a578e43b3872ea115fd30448d3ef213cffbfad9a5d7e982899883"
+    },
+    {
+      "path": "media/r18-responsive-stability-0.13.3/activity-C01.mp3",
+      "sha256": "5c127f8203de28d77ee3cd88c681faf28e1d3327113c70470034ad9b619f03be"
+    },
+    {
+      "path": "media/r18-responsive-stability-0.13.3/activity-C02.mp3",
+      "sha256": "6550d4cff9b781e680d6e6f60464cba9836a2b802a814934e89443b841e2ac47"
+    },
+    {
+      "path": "media/r18-responsive-stability-0.13.3/activity-C03.mp3",
+      "sha256": "f2f37cb53cefe9c257d326e8af3e250fcf8e5435a1dc290ca9546fdb5a6fd676"
+    },
+    {
+      "path": "media/r18-responsive-stability-0.13.3/activity-E03.mp3",
+      "sha256": "a94211b4204239408e3e036cc0f7e06483b0edf22c16ba7da8c4d49735260a3c"
+    },
+    {
+      "path": "media/r18-responsive-stability-0.13.3/activity-H01.mp3",
+      "sha256": "5b49c09dd4864e1b13208061c1c60f9f3f7c684095c1ccd68b84e7dd6eebac99"
+    },
+    {
+      "path": "media/r18-responsive-stability-0.13.3/activity-H02.mp3",
+      "sha256": "ead263185b1acea8c95f897b54fe3f73b7cc300747055f28958cf3784a9379ec"
+    },
+    {
+      "path": "media/r18-responsive-stability-0.13.3/activity-H03.mp3",
+      "sha256": "7f4ed5e7f6325bcdba0188be393500451dbd0e18d43fb25cc7d8ddf25796c5f6"
+    },
+    {
+      "path": "media/r18-responsive-stability-0.13.3/activity-L01.mp3",
+      "sha256": "604ca9743a3b140e7a4736cd91b22af16fcf72595dc99a1dee1f34cb9527578d"
+    },
+    {
+      "path": "media/r18-responsive-stability-0.13.3/activity-L02.mp3",
+      "sha256": "85e830bde4c414d447ea4f2357766ac7279f1d66a5a7c79779f3893bd93f2870"
+    },
+    {
+      "path": "media/r18-responsive-stability-0.13.3/activity-L03.mp3",
+      "sha256": "8a317d5622664b094f4ce3831c0197753978548296ad16c5c95d7e56582f08d0"
+    },
+    {
+      "path": "media/r18-responsive-stability-0.13.3/activity-M02.mp3",
+      "sha256": "3ab00e7b9de63ea240db9f5e674068c72a157e76a2ac8684a708d47cf9f71295"
+    },
+    {
+      "path": "media/r18-responsive-stability-0.13.3/activity-M03.mp3",
+      "sha256": "23e3a251e2a9cd5cfe3c1bf9c6d7b35b251929f0d51cc15cbcef1ded4e14b7e2"
+    },
+    {
+      "path": "media/r18-responsive-stability-0.13.3/activity-M04.mp3",
+      "sha256": "9a5f829ccaca645ef7801891a3853009d6ce0e7fdb1263555810f0291304386a"
+    },
+    {
+      "path": "media/r18-responsive-stability-0.13.3/activity-P01.mp3",
+      "sha256": "6b2475cbf6bb4c48a3563101e179c59237988b0a2dd93be6c525648836409c8a"
+    },
+    {
+      "path": "media/r18-responsive-stability-0.13.3/activity-S01.mp3",
+      "sha256": "b8aa53777963d0f86dfb061a7da52ae044f7a4e49154c83212c6546324a9a0a9"
+    },
+    {
+      "path": "media/r18-responsive-stability-0.13.3/activity-S02.mp3",
+      "sha256": "e169546930020f1ea6afcc54d7de6a4265a4943eaa6d4109149769afebe0d267"
+    },
+    {
+      "path": "media/r18-responsive-stability-0.13.3/activity-S03.mp3",
+      "sha256": "a43813171bb8c84166508cb34e395790a6d3131196bc7fcfb3983f3acd639767"
+    },
+    {
+      "path": "media/r18-responsive-stability-0.13.3/activity-T01.mp3",
+      "sha256": "d6459011ce3324a5f391d7fb8b59660360dcfc427fa4eea2a27905cf4975f2f3"
+    },
+    {
+      "path": "media/r18-responsive-stability-0.13.3/activity-T02.mp3",
+      "sha256": "07b8768504b20fd5385a3b48b15ee356c651db05adc0ac8e377b1c3b22876e54"
+    },
+    {
+      "path": "media/r18-responsive-stability-0.13.3/activity-T03.mp3",
+      "sha256": "325f8af24eb5347cef17afb6e5419e61f936128fc411c153fcfb74180d1936ea"
+    },
+    {
+      "path": "media/r18-responsive-stability-0.13.3/activity-T04.mp3",
+      "sha256": "cd51296634e1bca055fbfa3aa0e0721ac69e233ee7f22c80b99da1d3f89f8776"
+    },
+    {
+      "path": "media/r18-responsive-stability-0.13.3/hint-A01.mp3",
+      "sha256": "12490739d773c11b9c987f1b29db08b7df101ee2253d1faaf12036b7ec1474b3"
+    },
+    {
+      "path": "media/r18-responsive-stability-0.13.3/hint-A02.mp3",
+      "sha256": "b74a22a504d17aaa99921ba9ad567cf47d2050e380fcc06d2abc38ca8c9f5822"
+    },
+    {
+      "path": "media/r18-responsive-stability-0.13.3/hint-C01.mp3",
+      "sha256": "916fd5db5f9522ac674dcd4dd243448b1177c9115b038687c794ecbc9e31d4c0"
+    },
+    {
+      "path": "media/r18-responsive-stability-0.13.3/hint-C02.mp3",
+      "sha256": "6b487bafeda293f65099010b4705a161af78ea89b64e6bff6ec90b1af6852d2d"
+    },
+    {
+      "path": "media/r18-responsive-stability-0.13.3/hint-C03.mp3",
+      "sha256": "e707ab5c0f2f3d68b38b1815996a3d6313bc60a1916bc32e2b2172948c124ba7"
+    },
+    {
+      "path": "media/r18-responsive-stability-0.13.3/hint-E03.mp3",
+      "sha256": "4c9433280c3b9c8dee6a96a8acb4e947c05b6d211579693c7a46a1573d8e678b"
+    },
+    {
+      "path": "media/r18-responsive-stability-0.13.3/hint-H01.mp3",
+      "sha256": "7db1be660c064bba657e96445ca2c1794fe730e40dfd2a0e184fc17f7c5fd038"
+    },
+    {
+      "path": "media/r18-responsive-stability-0.13.3/hint-H02.mp3",
+      "sha256": "0589f760058005ef6f172085f4283efb7961c4240e7d8ad9b108de77013e8ed5"
+    },
+    {
+      "path": "media/r18-responsive-stability-0.13.3/hint-H03.mp3",
+      "sha256": "d676c32630fc6ff338dae31704feb26832102ef9e32f6434478e50fb56ea5d0b"
+    },
+    {
+      "path": "media/r18-responsive-stability-0.13.3/hint-L01.mp3",
+      "sha256": "b784088a7fad9d6a008974a2ce8e48eb4fa841def1ebaba723a1ffa4722b5241"
+    },
+    {
+      "path": "media/r18-responsive-stability-0.13.3/hint-L02.mp3",
+      "sha256": "09e882082063a0285b44c37220ce4d8c12e9499c0adb2aa5a5dd3a0849e364ca"
+    },
+    {
+      "path": "media/r18-responsive-stability-0.13.3/hint-L03.mp3",
+      "sha256": "6de7ed39bcd2402c4abef6d88772442692950c7b25631c18be5e79ebd7873eb6"
+    },
+    {
+      "path": "media/r18-responsive-stability-0.13.3/hint-M02.mp3",
+      "sha256": "0c0a2bdb719ae18d7f2061e6005d58676f82bc5f521d8c2f8fd1907169748e9b"
+    },
+    {
+      "path": "media/r18-responsive-stability-0.13.3/hint-M03.mp3",
+      "sha256": "78bbb56dcecf94e8ceee2cf475eca16b6e36a7b4904a7213f48e03759684167d"
+    },
+    {
+      "path": "media/r18-responsive-stability-0.13.3/hint-M04.mp3",
+      "sha256": "81929ed6225bbbbb871adfcf68972bf9f7d3acad37ee37e439fa50369ff5b9d3"
+    },
+    {
+      "path": "media/r18-responsive-stability-0.13.3/hint-P01.mp3",
+      "sha256": "4681b1ef6232e52e8e785877720a916efd9c8f18d81028a0e3c4e1a91fb1b998"
+    },
+    {
+      "path": "media/r18-responsive-stability-0.13.3/hint-S01.mp3",
+      "sha256": "3507d9a03eac792a6a9c85ff5a1983c1f9ba5fe7e641dcfa55b9142bd1b1fcbe"
+    },
+    {
+      "path": "media/r18-responsive-stability-0.13.3/hint-S02.mp3",
+      "sha256": "5c9772efdbe9ecade513dae9065bed2911b3aa1fab29b9a1dd363b63dcc28794"
+    },
+    {
+      "path": "media/r18-responsive-stability-0.13.3/hint-S03.mp3",
+      "sha256": "b95a3bd2ff6b60be1cff6ffbceb161d9e9c649dab1ce9f1afaf862ece1a5f18d"
+    },
+    {
+      "path": "media/r18-responsive-stability-0.13.3/hint-T01.mp3",
+      "sha256": "a50369c6bc2b966e7958419e3feaaaf067fc624a990b9c2bfacd90cde500306f"
+    },
+    {
+      "path": "media/r18-responsive-stability-0.13.3/hint-T02.mp3",
+      "sha256": "95fda7dc9fb5def0a3447e09c9f6545583ecb2eddfabb033568f18ece7c448b3"
+    },
+    {
+      "path": "media/r18-responsive-stability-0.13.3/hint-T03.mp3",
+      "sha256": "ba85f740669e90257334951720f93454854508d42109da23fffca690ceb5e795"
+    },
+    {
+      "path": "media/r18-responsive-stability-0.13.3/hint-T04.mp3",
+      "sha256": "6fb6b70948d38882142855eb70e87eddb11b31332bf6f4d7a0a2aa2f23121f72"
+    },
+    {
+      "path": "media/r19-world-catalog-0.14.0/activity-A01.mp3",
+      "sha256": "b8f5ec3a6132eff20ac6d706940d3505fe3e980a8503a66e72a7b3a7bab29435"
+    },
+    {
+      "path": "media/r19-world-catalog-0.14.0/activity-A02.mp3",
+      "sha256": "64c2bb975c1a578e43b3872ea115fd30448d3ef213cffbfad9a5d7e982899883"
+    },
+    {
+      "path": "media/r19-world-catalog-0.14.0/activity-C01.mp3",
+      "sha256": "5c127f8203de28d77ee3cd88c681faf28e1d3327113c70470034ad9b619f03be"
+    },
+    {
+      "path": "media/r19-world-catalog-0.14.0/activity-C02.mp3",
+      "sha256": "6550d4cff9b781e680d6e6f60464cba9836a2b802a814934e89443b841e2ac47"
+    },
+    {
+      "path": "media/r19-world-catalog-0.14.0/activity-C03.mp3",
+      "sha256": "f2f37cb53cefe9c257d326e8af3e250fcf8e5435a1dc290ca9546fdb5a6fd676"
+    },
+    {
+      "path": "media/r19-world-catalog-0.14.0/activity-E03.mp3",
+      "sha256": "a94211b4204239408e3e036cc0f7e06483b0edf22c16ba7da8c4d49735260a3c"
+    },
+    {
+      "path": "media/r19-world-catalog-0.14.0/activity-H01.mp3",
+      "sha256": "5b49c09dd4864e1b13208061c1c60f9f3f7c684095c1ccd68b84e7dd6eebac99"
+    },
+    {
+      "path": "media/r19-world-catalog-0.14.0/activity-H02.mp3",
+      "sha256": "ead263185b1acea8c95f897b54fe3f73b7cc300747055f28958cf3784a9379ec"
+    },
+    {
+      "path": "media/r19-world-catalog-0.14.0/activity-H03.mp3",
+      "sha256": "7f4ed5e7f6325bcdba0188be393500451dbd0e18d43fb25cc7d8ddf25796c5f6"
+    },
+    {
+      "path": "media/r19-world-catalog-0.14.0/activity-L01.mp3",
+      "sha256": "604ca9743a3b140e7a4736cd91b22af16fcf72595dc99a1dee1f34cb9527578d"
+    },
+    {
+      "path": "media/r19-world-catalog-0.14.0/activity-L02.mp3",
+      "sha256": "85e830bde4c414d447ea4f2357766ac7279f1d66a5a7c79779f3893bd93f2870"
+    },
+    {
+      "path": "media/r19-world-catalog-0.14.0/activity-L03.mp3",
+      "sha256": "8a317d5622664b094f4ce3831c0197753978548296ad16c5c95d7e56582f08d0"
+    },
+    {
+      "path": "media/r19-world-catalog-0.14.0/activity-M02.mp3",
+      "sha256": "3ab00e7b9de63ea240db9f5e674068c72a157e76a2ac8684a708d47cf9f71295"
+    },
+    {
+      "path": "media/r19-world-catalog-0.14.0/activity-M03.mp3",
+      "sha256": "23e3a251e2a9cd5cfe3c1bf9c6d7b35b251929f0d51cc15cbcef1ded4e14b7e2"
+    },
+    {
+      "path": "media/r19-world-catalog-0.14.0/activity-M04.mp3",
+      "sha256": "9a5f829ccaca645ef7801891a3853009d6ce0e7fdb1263555810f0291304386a"
+    },
+    {
+      "path": "media/r19-world-catalog-0.14.0/activity-P01.mp3",
+      "sha256": "6b2475cbf6bb4c48a3563101e179c59237988b0a2dd93be6c525648836409c8a"
+    },
+    {
+      "path": "media/r19-world-catalog-0.14.0/activity-S01.mp3",
+      "sha256": "b8aa53777963d0f86dfb061a7da52ae044f7a4e49154c83212c6546324a9a0a9"
+    },
+    {
+      "path": "media/r19-world-catalog-0.14.0/activity-S02.mp3",
+      "sha256": "e169546930020f1ea6afcc54d7de6a4265a4943eaa6d4109149769afebe0d267"
+    },
+    {
+      "path": "media/r19-world-catalog-0.14.0/activity-S03.mp3",
+      "sha256": "a43813171bb8c84166508cb34e395790a6d3131196bc7fcfb3983f3acd639767"
+    },
+    {
+      "path": "media/r19-world-catalog-0.14.0/activity-T01.mp3",
+      "sha256": "d6459011ce3324a5f391d7fb8b59660360dcfc427fa4eea2a27905cf4975f2f3"
+    },
+    {
+      "path": "media/r19-world-catalog-0.14.0/activity-T02.mp3",
+      "sha256": "07b8768504b20fd5385a3b48b15ee356c651db05adc0ac8e377b1c3b22876e54"
+    },
+    {
+      "path": "media/r19-world-catalog-0.14.0/activity-T03.mp3",
+      "sha256": "325f8af24eb5347cef17afb6e5419e61f936128fc411c153fcfb74180d1936ea"
+    },
+    {
+      "path": "media/r19-world-catalog-0.14.0/activity-T04.mp3",
+      "sha256": "cd51296634e1bca055fbfa3aa0e0721ac69e233ee7f22c80b99da1d3f89f8776"
+    },
+    {
+      "path": "media/r19-world-catalog-0.14.0/hint-A01.mp3",
+      "sha256": "12490739d773c11b9c987f1b29db08b7df101ee2253d1faaf12036b7ec1474b3"
+    },
+    {
+      "path": "media/r19-world-catalog-0.14.0/hint-A02.mp3",
+      "sha256": "b74a22a504d17aaa99921ba9ad567cf47d2050e380fcc06d2abc38ca8c9f5822"
+    },
+    {
+      "path": "media/r19-world-catalog-0.14.0/hint-C01.mp3",
+      "sha256": "916fd5db5f9522ac674dcd4dd243448b1177c9115b038687c794ecbc9e31d4c0"
+    },
+    {
+      "path": "media/r19-world-catalog-0.14.0/hint-C02.mp3",
+      "sha256": "6b487bafeda293f65099010b4705a161af78ea89b64e6bff6ec90b1af6852d2d"
+    },
+    {
+      "path": "media/r19-world-catalog-0.14.0/hint-C03.mp3",
+      "sha256": "e707ab5c0f2f3d68b38b1815996a3d6313bc60a1916bc32e2b2172948c124ba7"
+    },
+    {
+      "path": "media/r19-world-catalog-0.14.0/hint-E03.mp3",
+      "sha256": "4c9433280c3b9c8dee6a96a8acb4e947c05b6d211579693c7a46a1573d8e678b"
+    },
+    {
+      "path": "media/r19-world-catalog-0.14.0/hint-H01.mp3",
+      "sha256": "7db1be660c064bba657e96445ca2c1794fe730e40dfd2a0e184fc17f7c5fd038"
+    },
+    {
+      "path": "media/r19-world-catalog-0.14.0/hint-H02.mp3",
+      "sha256": "0589f760058005ef6f172085f4283efb7961c4240e7d8ad9b108de77013e8ed5"
+    },
+    {
+      "path": "media/r19-world-catalog-0.14.0/hint-H03.mp3",
+      "sha256": "d676c32630fc6ff338dae31704feb26832102ef9e32f6434478e50fb56ea5d0b"
+    },
+    {
+      "path": "media/r19-world-catalog-0.14.0/hint-L01.mp3",
+      "sha256": "b784088a7fad9d6a008974a2ce8e48eb4fa841def1ebaba723a1ffa4722b5241"
+    },
+    {
+      "path": "media/r19-world-catalog-0.14.0/hint-L02.mp3",
+      "sha256": "09e882082063a0285b44c37220ce4d8c12e9499c0adb2aa5a5dd3a0849e364ca"
+    },
+    {
+      "path": "media/r19-world-catalog-0.14.0/hint-L03.mp3",
+      "sha256": "6de7ed39bcd2402c4abef6d88772442692950c7b25631c18be5e79ebd7873eb6"
+    },
+    {
+      "path": "media/r19-world-catalog-0.14.0/hint-M02.mp3",
+      "sha256": "0c0a2bdb719ae18d7f2061e6005d58676f82bc5f521d8c2f8fd1907169748e9b"
+    },
+    {
+      "path": "media/r19-world-catalog-0.14.0/hint-M03.mp3",
+      "sha256": "78bbb56dcecf94e8ceee2cf475eca16b6e36a7b4904a7213f48e03759684167d"
+    },
+    {
+      "path": "media/r19-world-catalog-0.14.0/hint-M04.mp3",
+      "sha256": "81929ed6225bbbbb871adfcf68972bf9f7d3acad37ee37e439fa50369ff5b9d3"
+    },
+    {
+      "path": "media/r19-world-catalog-0.14.0/hint-P01.mp3",
+      "sha256": "4681b1ef6232e52e8e785877720a916efd9c8f18d81028a0e3c4e1a91fb1b998"
+    },
+    {
+      "path": "media/r19-world-catalog-0.14.0/hint-S01.mp3",
+      "sha256": "3507d9a03eac792a6a9c85ff5a1983c1f9ba5fe7e641dcfa55b9142bd1b1fcbe"
+    },
+    {
+      "path": "media/r19-world-catalog-0.14.0/hint-S02.mp3",
+      "sha256": "5c9772efdbe9ecade513dae9065bed2911b3aa1fab29b9a1dd363b63dcc28794"
+    },
+    {
+      "path": "media/r19-world-catalog-0.14.0/hint-S03.mp3",
+      "sha256": "b95a3bd2ff6b60be1cff6ffbceb161d9e9c649dab1ce9f1afaf862ece1a5f18d"
+    },
+    {
+      "path": "media/r19-world-catalog-0.14.0/hint-T01.mp3",
+      "sha256": "a50369c6bc2b966e7958419e3feaaaf067fc624a990b9c2bfacd90cde500306f"
+    },
+    {
+      "path": "media/r19-world-catalog-0.14.0/hint-T02.mp3",
+      "sha256": "95fda7dc9fb5def0a3447e09c9f6545583ecb2eddfabb033568f18ece7c448b3"
+    },
+    {
+      "path": "media/r19-world-catalog-0.14.0/hint-T03.mp3",
+      "sha256": "ba85f740669e90257334951720f93454854508d42109da23fffca690ceb5e795"
+    },
+    {
+      "path": "media/r19-world-catalog-0.14.0/hint-T04.mp3",
+      "sha256": "6fb6b70948d38882142855eb70e87eddb11b31332bf6f4d7a0a2aa2f23121f72"
+    },
+    {
+      "path": "media/r20-model-completion-0.15.0/activity-A01.mp3",
+      "sha256": "b8f5ec3a6132eff20ac6d706940d3505fe3e980a8503a66e72a7b3a7bab29435"
+    },
+    {
+      "path": "media/r20-model-completion-0.15.0/activity-A02.mp3",
+      "sha256": "64c2bb975c1a578e43b3872ea115fd30448d3ef213cffbfad9a5d7e982899883"
+    },
+    {
+      "path": "media/r20-model-completion-0.15.0/activity-C01.mp3",
+      "sha256": "5c127f8203de28d77ee3cd88c681faf28e1d3327113c70470034ad9b619f03be"
+    },
+    {
+      "path": "media/r20-model-completion-0.15.0/activity-C02.mp3",
+      "sha256": "6550d4cff9b781e680d6e6f60464cba9836a2b802a814934e89443b841e2ac47"
+    },
+    {
+      "path": "media/r20-model-completion-0.15.0/activity-C03.mp3",
+      "sha256": "f2f37cb53cefe9c257d326e8af3e250fcf8e5435a1dc290ca9546fdb5a6fd676"
+    },
+    {
+      "path": "media/r20-model-completion-0.15.0/activity-E03.mp3",
+      "sha256": "a94211b4204239408e3e036cc0f7e06483b0edf22c16ba7da8c4d49735260a3c"
+    },
+    {
+      "path": "media/r20-model-completion-0.15.0/activity-H01.mp3",
+      "sha256": "5b49c09dd4864e1b13208061c1c60f9f3f7c684095c1ccd68b84e7dd6eebac99"
+    },
+    {
+      "path": "media/r20-model-completion-0.15.0/activity-H02.mp3",
+      "sha256": "ead263185b1acea8c95f897b54fe3f73b7cc300747055f28958cf3784a9379ec"
+    },
+    {
+      "path": "media/r20-model-completion-0.15.0/activity-H03.mp3",
+      "sha256": "7f4ed5e7f6325bcdba0188be393500451dbd0e18d43fb25cc7d8ddf25796c5f6"
+    },
+    {
+      "path": "media/r20-model-completion-0.15.0/activity-L01.mp3",
+      "sha256": "604ca9743a3b140e7a4736cd91b22af16fcf72595dc99a1dee1f34cb9527578d"
+    },
+    {
+      "path": "media/r20-model-completion-0.15.0/activity-L02.mp3",
+      "sha256": "85e830bde4c414d447ea4f2357766ac7279f1d66a5a7c79779f3893bd93f2870"
+    },
+    {
+      "path": "media/r20-model-completion-0.15.0/activity-L03.mp3",
+      "sha256": "8a317d5622664b094f4ce3831c0197753978548296ad16c5c95d7e56582f08d0"
+    },
+    {
+      "path": "media/r20-model-completion-0.15.0/activity-M02.mp3",
+      "sha256": "3ab00e7b9de63ea240db9f5e674068c72a157e76a2ac8684a708d47cf9f71295"
+    },
+    {
+      "path": "media/r20-model-completion-0.15.0/activity-M03.mp3",
+      "sha256": "23e3a251e2a9cd5cfe3c1bf9c6d7b35b251929f0d51cc15cbcef1ded4e14b7e2"
+    },
+    {
+      "path": "media/r20-model-completion-0.15.0/activity-M04.mp3",
+      "sha256": "9a5f829ccaca645ef7801891a3853009d6ce0e7fdb1263555810f0291304386a"
+    },
+    {
+      "path": "media/r20-model-completion-0.15.0/activity-P01.mp3",
+      "sha256": "6b2475cbf6bb4c48a3563101e179c59237988b0a2dd93be6c525648836409c8a"
+    },
+    {
+      "path": "media/r20-model-completion-0.15.0/activity-S01.mp3",
+      "sha256": "b8aa53777963d0f86dfb061a7da52ae044f7a4e49154c83212c6546324a9a0a9"
+    },
+    {
+      "path": "media/r20-model-completion-0.15.0/activity-S02.mp3",
+      "sha256": "e169546930020f1ea6afcc54d7de6a4265a4943eaa6d4109149769afebe0d267"
+    },
+    {
+      "path": "media/r20-model-completion-0.15.0/activity-S03.mp3",
+      "sha256": "a43813171bb8c84166508cb34e395790a6d3131196bc7fcfb3983f3acd639767"
+    },
+    {
+      "path": "media/r20-model-completion-0.15.0/activity-T01.mp3",
+      "sha256": "d6459011ce3324a5f391d7fb8b59660360dcfc427fa4eea2a27905cf4975f2f3"
+    },
+    {
+      "path": "media/r20-model-completion-0.15.0/activity-T02.mp3",
+      "sha256": "07b8768504b20fd5385a3b48b15ee356c651db05adc0ac8e377b1c3b22876e54"
+    },
+    {
+      "path": "media/r20-model-completion-0.15.0/activity-T03.mp3",
+      "sha256": "325f8af24eb5347cef17afb6e5419e61f936128fc411c153fcfb74180d1936ea"
+    },
+    {
+      "path": "media/r20-model-completion-0.15.0/activity-T04.mp3",
+      "sha256": "cd51296634e1bca055fbfa3aa0e0721ac69e233ee7f22c80b99da1d3f89f8776"
+    },
+    {
+      "path": "media/r20-model-completion-0.15.0/hint-A01.mp3",
+      "sha256": "12490739d773c11b9c987f1b29db08b7df101ee2253d1faaf12036b7ec1474b3"
+    },
+    {
+      "path": "media/r20-model-completion-0.15.0/hint-A02.mp3",
+      "sha256": "b74a22a504d17aaa99921ba9ad567cf47d2050e380fcc06d2abc38ca8c9f5822"
+    },
+    {
+      "path": "media/r20-model-completion-0.15.0/hint-C01.mp3",
+      "sha256": "916fd5db5f9522ac674dcd4dd243448b1177c9115b038687c794ecbc9e31d4c0"
+    },
+    {
+      "path": "media/r20-model-completion-0.15.0/hint-C02.mp3",
+      "sha256": "6b487bafeda293f65099010b4705a161af78ea89b64e6bff6ec90b1af6852d2d"
+    },
+    {
+      "path": "media/r20-model-completion-0.15.0/hint-C03.mp3",
+      "sha256": "e707ab5c0f2f3d68b38b1815996a3d6313bc60a1916bc32e2b2172948c124ba7"
+    },
+    {
+      "path": "media/r20-model-completion-0.15.0/hint-E03.mp3",
+      "sha256": "4c9433280c3b9c8dee6a96a8acb4e947c05b6d211579693c7a46a1573d8e678b"
+    },
+    {
+      "path": "media/r20-model-completion-0.15.0/hint-H01.mp3",
+      "sha256": "7db1be660c064bba657e96445ca2c1794fe730e40dfd2a0e184fc17f7c5fd038"
+    },
+    {
+      "path": "media/r20-model-completion-0.15.0/hint-H02.mp3",
+      "sha256": "0589f760058005ef6f172085f4283efb7961c4240e7d8ad9b108de77013e8ed5"
+    },
+    {
+      "path": "media/r20-model-completion-0.15.0/hint-H03.mp3",
+      "sha256": "d676c32630fc6ff338dae31704feb26832102ef9e32f6434478e50fb56ea5d0b"
+    },
+    {
+      "path": "media/r20-model-completion-0.15.0/hint-L01.mp3",
+      "sha256": "b784088a7fad9d6a008974a2ce8e48eb4fa841def1ebaba723a1ffa4722b5241"
+    },
+    {
+      "path": "media/r20-model-completion-0.15.0/hint-L02.mp3",
+      "sha256": "09e882082063a0285b44c37220ce4d8c12e9499c0adb2aa5a5dd3a0849e364ca"
+    },
+    {
+      "path": "media/r20-model-completion-0.15.0/hint-L03.mp3",
+      "sha256": "6de7ed39bcd2402c4abef6d88772442692950c7b25631c18be5e79ebd7873eb6"
+    },
+    {
+      "path": "media/r20-model-completion-0.15.0/hint-M02.mp3",
+      "sha256": "0c0a2bdb719ae18d7f2061e6005d58676f82bc5f521d8c2f8fd1907169748e9b"
+    },
+    {
+      "path": "media/r20-model-completion-0.15.0/hint-M03.mp3",
+      "sha256": "78bbb56dcecf94e8ceee2cf475eca16b6e36a7b4904a7213f48e03759684167d"
+    },
+    {
+      "path": "media/r20-model-completion-0.15.0/hint-M04.mp3",
+      "sha256": "81929ed6225bbbbb871adfcf68972bf9f7d3acad37ee37e439fa50369ff5b9d3"
+    },
+    {
+      "path": "media/r20-model-completion-0.15.0/hint-P01.mp3",
+      "sha256": "4681b1ef6232e52e8e785877720a916efd9c8f18d81028a0e3c4e1a91fb1b998"
+    },
+    {
+      "path": "media/r20-model-completion-0.15.0/hint-S01.mp3",
+      "sha256": "3507d9a03eac792a6a9c85ff5a1983c1f9ba5fe7e641dcfa55b9142bd1b1fcbe"
+    },
+    {
+      "path": "media/r20-model-completion-0.15.0/hint-S02.mp3",
+      "sha256": "5c9772efdbe9ecade513dae9065bed2911b3aa1fab29b9a1dd363b63dcc28794"
+    },
+    {
+      "path": "media/r20-model-completion-0.15.0/hint-S03.mp3",
+      "sha256": "b95a3bd2ff6b60be1cff6ffbceb161d9e9c649dab1ce9f1afaf862ece1a5f18d"
+    },
+    {
+      "path": "media/r20-model-completion-0.15.0/hint-T01.mp3",
+      "sha256": "a50369c6bc2b966e7958419e3feaaaf067fc624a990b9c2bfacd90cde500306f"
+    },
+    {
+      "path": "media/r20-model-completion-0.15.0/hint-T02.mp3",
+      "sha256": "95fda7dc9fb5def0a3447e09c9f6545583ecb2eddfabb033568f18ece7c448b3"
+    },
+    {
+      "path": "media/r20-model-completion-0.15.0/hint-T03.mp3",
+      "sha256": "ba85f740669e90257334951720f93454854508d42109da23fffca690ceb5e795"
+    },
+    {
+      "path": "media/r20-model-completion-0.15.0/hint-T04.mp3",
+      "sha256": "6fb6b70948d38882142855eb70e87eddb11b31332bf6f4d7a0a2aa2f23121f72"
+    },
+    {
+      "path": "media/r22-retained-models-0.15.2/activity-A01.mp3",
+      "sha256": "b8f5ec3a6132eff20ac6d706940d3505fe3e980a8503a66e72a7b3a7bab29435"
+    },
+    {
+      "path": "media/r22-retained-models-0.15.2/activity-A02.mp3",
+      "sha256": "64c2bb975c1a578e43b3872ea115fd30448d3ef213cffbfad9a5d7e982899883"
+    },
+    {
+      "path": "media/r22-retained-models-0.15.2/activity-C01.mp3",
+      "sha256": "5c127f8203de28d77ee3cd88c681faf28e1d3327113c70470034ad9b619f03be"
+    },
+    {
+      "path": "media/r22-retained-models-0.15.2/activity-C02.mp3",
+      "sha256": "6550d4cff9b781e680d6e6f60464cba9836a2b802a814934e89443b841e2ac47"
+    },
+    {
+      "path": "media/r22-retained-models-0.15.2/activity-C03.mp3",
+      "sha256": "f2f37cb53cefe9c257d326e8af3e250fcf8e5435a1dc290ca9546fdb5a6fd676"
+    },
+    {
+      "path": "media/r22-retained-models-0.15.2/activity-E03.mp3",
+      "sha256": "a94211b4204239408e3e036cc0f7e06483b0edf22c16ba7da8c4d49735260a3c"
+    },
+    {
+      "path": "media/r22-retained-models-0.15.2/activity-H01.mp3",
+      "sha256": "5b49c09dd4864e1b13208061c1c60f9f3f7c684095c1ccd68b84e7dd6eebac99"
+    },
+    {
+      "path": "media/r22-retained-models-0.15.2/activity-H02.mp3",
+      "sha256": "ead263185b1acea8c95f897b54fe3f73b7cc300747055f28958cf3784a9379ec"
+    },
+    {
+      "path": "media/r22-retained-models-0.15.2/activity-H03.mp3",
+      "sha256": "7f4ed5e7f6325bcdba0188be393500451dbd0e18d43fb25cc7d8ddf25796c5f6"
+    },
+    {
+      "path": "media/r22-retained-models-0.15.2/activity-L01.mp3",
+      "sha256": "604ca9743a3b140e7a4736cd91b22af16fcf72595dc99a1dee1f34cb9527578d"
+    },
+    {
+      "path": "media/r22-retained-models-0.15.2/activity-L02.mp3",
+      "sha256": "85e830bde4c414d447ea4f2357766ac7279f1d66a5a7c79779f3893bd93f2870"
+    },
+    {
+      "path": "media/r22-retained-models-0.15.2/activity-L03.mp3",
+      "sha256": "8a317d5622664b094f4ce3831c0197753978548296ad16c5c95d7e56582f08d0"
+    },
+    {
+      "path": "media/r22-retained-models-0.15.2/activity-M02.mp3",
+      "sha256": "3ab00e7b9de63ea240db9f5e674068c72a157e76a2ac8684a708d47cf9f71295"
+    },
+    {
+      "path": "media/r22-retained-models-0.15.2/activity-M03.mp3",
+      "sha256": "23e3a251e2a9cd5cfe3c1bf9c6d7b35b251929f0d51cc15cbcef1ded4e14b7e2"
+    },
+    {
+      "path": "media/r22-retained-models-0.15.2/activity-M04.mp3",
+      "sha256": "9a5f829ccaca645ef7801891a3853009d6ce0e7fdb1263555810f0291304386a"
+    },
+    {
+      "path": "media/r22-retained-models-0.15.2/activity-P01.mp3",
+      "sha256": "6b2475cbf6bb4c48a3563101e179c59237988b0a2dd93be6c525648836409c8a"
+    },
+    {
+      "path": "media/r22-retained-models-0.15.2/activity-S01.mp3",
+      "sha256": "b8aa53777963d0f86dfb061a7da52ae044f7a4e49154c83212c6546324a9a0a9"
+    },
+    {
+      "path": "media/r22-retained-models-0.15.2/activity-S02.mp3",
+      "sha256": "e169546930020f1ea6afcc54d7de6a4265a4943eaa6d4109149769afebe0d267"
+    },
+    {
+      "path": "media/r22-retained-models-0.15.2/activity-S03.mp3",
+      "sha256": "a43813171bb8c84166508cb34e395790a6d3131196bc7fcfb3983f3acd639767"
+    },
+    {
+      "path": "media/r22-retained-models-0.15.2/activity-T01.mp3",
+      "sha256": "d6459011ce3324a5f391d7fb8b59660360dcfc427fa4eea2a27905cf4975f2f3"
+    },
+    {
+      "path": "media/r22-retained-models-0.15.2/activity-T02.mp3",
+      "sha256": "07b8768504b20fd5385a3b48b15ee356c651db05adc0ac8e377b1c3b22876e54"
+    },
+    {
+      "path": "media/r22-retained-models-0.15.2/activity-T03.mp3",
+      "sha256": "325f8af24eb5347cef17afb6e5419e61f936128fc411c153fcfb74180d1936ea"
+    },
+    {
+      "path": "media/r22-retained-models-0.15.2/activity-T04.mp3",
+      "sha256": "cd51296634e1bca055fbfa3aa0e0721ac69e233ee7f22c80b99da1d3f89f8776"
+    },
+    {
+      "path": "media/r22-retained-models-0.15.2/hint-A01.mp3",
+      "sha256": "12490739d773c11b9c987f1b29db08b7df101ee2253d1faaf12036b7ec1474b3"
+    },
+    {
+      "path": "media/r22-retained-models-0.15.2/hint-A02.mp3",
+      "sha256": "b74a22a504d17aaa99921ba9ad567cf47d2050e380fcc06d2abc38ca8c9f5822"
+    },
+    {
+      "path": "media/r22-retained-models-0.15.2/hint-C01.mp3",
+      "sha256": "916fd5db5f9522ac674dcd4dd243448b1177c9115b038687c794ecbc9e31d4c0"
+    },
+    {
+      "path": "media/r22-retained-models-0.15.2/hint-C02.mp3",
+      "sha256": "6b487bafeda293f65099010b4705a161af78ea89b64e6bff6ec90b1af6852d2d"
+    },
+    {
+      "path": "media/r22-retained-models-0.15.2/hint-C03.mp3",
+      "sha256": "e707ab5c0f2f3d68b38b1815996a3d6313bc60a1916bc32e2b2172948c124ba7"
+    },
+    {
+      "path": "media/r22-retained-models-0.15.2/hint-E03.mp3",
+      "sha256": "4c9433280c3b9c8dee6a96a8acb4e947c05b6d211579693c7a46a1573d8e678b"
+    },
+    {
+      "path": "media/r22-retained-models-0.15.2/hint-H01.mp3",
+      "sha256": "7db1be660c064bba657e96445ca2c1794fe730e40dfd2a0e184fc17f7c5fd038"
+    },
+    {
+      "path": "media/r22-retained-models-0.15.2/hint-H02.mp3",
+      "sha256": "0589f760058005ef6f172085f4283efb7961c4240e7d8ad9b108de77013e8ed5"
+    },
+    {
+      "path": "media/r22-retained-models-0.15.2/hint-H03.mp3",
+      "sha256": "d676c32630fc6ff338dae31704feb26832102ef9e32f6434478e50fb56ea5d0b"
+    },
+    {
+      "path": "media/r22-retained-models-0.15.2/hint-L01.mp3",
+      "sha256": "b784088a7fad9d6a008974a2ce8e48eb4fa841def1ebaba723a1ffa4722b5241"
+    },
+    {
+      "path": "media/r22-retained-models-0.15.2/hint-L02.mp3",
+      "sha256": "09e882082063a0285b44c37220ce4d8c12e9499c0adb2aa5a5dd3a0849e364ca"
+    },
+    {
+      "path": "media/r22-retained-models-0.15.2/hint-L03.mp3",
+      "sha256": "6de7ed39bcd2402c4abef6d88772442692950c7b25631c18be5e79ebd7873eb6"
+    },
+    {
+      "path": "media/r22-retained-models-0.15.2/hint-M02.mp3",
+      "sha256": "0c0a2bdb719ae18d7f2061e6005d58676f82bc5f521d8c2f8fd1907169748e9b"
+    },
+    {
+      "path": "media/r22-retained-models-0.15.2/hint-M03.mp3",
+      "sha256": "78bbb56dcecf94e8ceee2cf475eca16b6e36a7b4904a7213f48e03759684167d"
+    },
+    {
+      "path": "media/r22-retained-models-0.15.2/hint-M04.mp3",
+      "sha256": "81929ed6225bbbbb871adfcf68972bf9f7d3acad37ee37e439fa50369ff5b9d3"
+    },
+    {
+      "path": "media/r22-retained-models-0.15.2/hint-P01.mp3",
+      "sha256": "4681b1ef6232e52e8e785877720a916efd9c8f18d81028a0e3c4e1a91fb1b998"
+    },
+    {
+      "path": "media/r22-retained-models-0.15.2/hint-S01.mp3",
+      "sha256": "3507d9a03eac792a6a9c85ff5a1983c1f9ba5fe7e641dcfa55b9142bd1b1fcbe"
+    },
+    {
+      "path": "media/r22-retained-models-0.15.2/hint-S02.mp3",
+      "sha256": "5c9772efdbe9ecade513dae9065bed2911b3aa1fab29b9a1dd363b63dcc28794"
+    },
+    {
+      "path": "media/r22-retained-models-0.15.2/hint-S03.mp3",
+      "sha256": "b95a3bd2ff6b60be1cff6ffbceb161d9e9c649dab1ce9f1afaf862ece1a5f18d"
+    },
+    {
+      "path": "media/r22-retained-models-0.15.2/hint-T01.mp3",
+      "sha256": "a50369c6bc2b966e7958419e3feaaaf067fc624a990b9c2bfacd90cde500306f"
+    },
+    {
+      "path": "media/r22-retained-models-0.15.2/hint-T02.mp3",
+      "sha256": "95fda7dc9fb5def0a3447e09c9f6545583ecb2eddfabb033568f18ece7c448b3"
+    },
+    {
+      "path": "media/r22-retained-models-0.15.2/hint-T03.mp3",
+      "sha256": "ba85f740669e90257334951720f93454854508d42109da23fffca690ceb5e795"
+    },
+    {
+      "path": "media/r22-retained-models-0.15.2/hint-T04.mp3",
+      "sha256": "6fb6b70948d38882142855eb70e87eddb11b31332bf6f4d7a0a2aa2f23121f72"
+    },
+    {
+      "path": "media/r23-first-load-0.15.3/activity-A01.mp3",
+      "sha256": "b8f5ec3a6132eff20ac6d706940d3505fe3e980a8503a66e72a7b3a7bab29435"
+    },
+    {
+      "path": "media/r23-first-load-0.15.3/activity-A02.mp3",
+      "sha256": "64c2bb975c1a578e43b3872ea115fd30448d3ef213cffbfad9a5d7e982899883"
+    },
+    {
+      "path": "media/r23-first-load-0.15.3/activity-C01.mp3",
+      "sha256": "5c127f8203de28d77ee3cd88c681faf28e1d3327113c70470034ad9b619f03be"
+    },
+    {
+      "path": "media/r23-first-load-0.15.3/activity-C02.mp3",
+      "sha256": "6550d4cff9b781e680d6e6f60464cba9836a2b802a814934e89443b841e2ac47"
+    },
+    {
+      "path": "media/r23-first-load-0.15.3/activity-C03.mp3",
+      "sha256": "f2f37cb53cefe9c257d326e8af3e250fcf8e5435a1dc290ca9546fdb5a6fd676"
+    },
+    {
+      "path": "media/r23-first-load-0.15.3/activity-E03.mp3",
+      "sha256": "a94211b4204239408e3e036cc0f7e06483b0edf22c16ba7da8c4d49735260a3c"
+    },
+    {
+      "path": "media/r23-first-load-0.15.3/activity-H01.mp3",
+      "sha256": "5b49c09dd4864e1b13208061c1c60f9f3f7c684095c1ccd68b84e7dd6eebac99"
+    },
+    {
+      "path": "media/r23-first-load-0.15.3/activity-H02.mp3",
+      "sha256": "ead263185b1acea8c95f897b54fe3f73b7cc300747055f28958cf3784a9379ec"
+    },
+    {
+      "path": "media/r23-first-load-0.15.3/activity-H03.mp3",
+      "sha256": "7f4ed5e7f6325bcdba0188be393500451dbd0e18d43fb25cc7d8ddf25796c5f6"
+    },
+    {
+      "path": "media/r23-first-load-0.15.3/activity-L01.mp3",
+      "sha256": "604ca9743a3b140e7a4736cd91b22af16fcf72595dc99a1dee1f34cb9527578d"
+    },
+    {
+      "path": "media/r23-first-load-0.15.3/activity-L02.mp3",
+      "sha256": "85e830bde4c414d447ea4f2357766ac7279f1d66a5a7c79779f3893bd93f2870"
+    },
+    {
+      "path": "media/r23-first-load-0.15.3/activity-L03.mp3",
+      "sha256": "8a317d5622664b094f4ce3831c0197753978548296ad16c5c95d7e56582f08d0"
+    },
+    {
+      "path": "media/r23-first-load-0.15.3/activity-M02.mp3",
+      "sha256": "3ab00e7b9de63ea240db9f5e674068c72a157e76a2ac8684a708d47cf9f71295"
+    },
+    {
+      "path": "media/r23-first-load-0.15.3/activity-M03.mp3",
+      "sha256": "23e3a251e2a9cd5cfe3c1bf9c6d7b35b251929f0d51cc15cbcef1ded4e14b7e2"
+    },
+    {
+      "path": "media/r23-first-load-0.15.3/activity-M04.mp3",
+      "sha256": "9a5f829ccaca645ef7801891a3853009d6ce0e7fdb1263555810f0291304386a"
+    },
+    {
+      "path": "media/r23-first-load-0.15.3/activity-P01.mp3",
+      "sha256": "6b2475cbf6bb4c48a3563101e179c59237988b0a2dd93be6c525648836409c8a"
+    },
+    {
+      "path": "media/r23-first-load-0.15.3/activity-S01.mp3",
+      "sha256": "b8aa53777963d0f86dfb061a7da52ae044f7a4e49154c83212c6546324a9a0a9"
+    },
+    {
+      "path": "media/r23-first-load-0.15.3/activity-S02.mp3",
+      "sha256": "e169546930020f1ea6afcc54d7de6a4265a4943eaa6d4109149769afebe0d267"
+    },
+    {
+      "path": "media/r23-first-load-0.15.3/activity-S03.mp3",
+      "sha256": "a43813171bb8c84166508cb34e395790a6d3131196bc7fcfb3983f3acd639767"
+    },
+    {
+      "path": "media/r23-first-load-0.15.3/activity-T01.mp3",
+      "sha256": "d6459011ce3324a5f391d7fb8b59660360dcfc427fa4eea2a27905cf4975f2f3"
+    },
+    {
+      "path": "media/r23-first-load-0.15.3/activity-T02.mp3",
+      "sha256": "07b8768504b20fd5385a3b48b15ee356c651db05adc0ac8e377b1c3b22876e54"
+    },
+    {
+      "path": "media/r23-first-load-0.15.3/activity-T03.mp3",
+      "sha256": "325f8af24eb5347cef17afb6e5419e61f936128fc411c153fcfb74180d1936ea"
+    },
+    {
+      "path": "media/r23-first-load-0.15.3/activity-T04.mp3",
+      "sha256": "cd51296634e1bca055fbfa3aa0e0721ac69e233ee7f22c80b99da1d3f89f8776"
+    },
+    {
+      "path": "media/r23-first-load-0.15.3/hint-A01.mp3",
+      "sha256": "12490739d773c11b9c987f1b29db08b7df101ee2253d1faaf12036b7ec1474b3"
+    },
+    {
+      "path": "media/r23-first-load-0.15.3/hint-A02.mp3",
+      "sha256": "b74a22a504d17aaa99921ba9ad567cf47d2050e380fcc06d2abc38ca8c9f5822"
+    },
+    {
+      "path": "media/r23-first-load-0.15.3/hint-C01.mp3",
+      "sha256": "916fd5db5f9522ac674dcd4dd243448b1177c9115b038687c794ecbc9e31d4c0"
+    },
+    {
+      "path": "media/r23-first-load-0.15.3/hint-C02.mp3",
+      "sha256": "6b487bafeda293f65099010b4705a161af78ea89b64e6bff6ec90b1af6852d2d"
+    },
+    {
+      "path": "media/r23-first-load-0.15.3/hint-C03.mp3",
+      "sha256": "e707ab5c0f2f3d68b38b1815996a3d6313bc60a1916bc32e2b2172948c124ba7"
+    },
+    {
+      "path": "media/r23-first-load-0.15.3/hint-E03.mp3",
+      "sha256": "4c9433280c3b9c8dee6a96a8acb4e947c05b6d211579693c7a46a1573d8e678b"
+    },
+    {
+      "path": "media/r23-first-load-0.15.3/hint-H01.mp3",
+      "sha256": "7db1be660c064bba657e96445ca2c1794fe730e40dfd2a0e184fc17f7c5fd038"
+    },
+    {
+      "path": "media/r23-first-load-0.15.3/hint-H02.mp3",
+      "sha256": "0589f760058005ef6f172085f4283efb7961c4240e7d8ad9b108de77013e8ed5"
+    },
+    {
+      "path": "media/r23-first-load-0.15.3/hint-H03.mp3",
+      "sha256": "d676c32630fc6ff338dae31704feb26832102ef9e32f6434478e50fb56ea5d0b"
+    },
+    {
+      "path": "media/r23-first-load-0.15.3/hint-L01.mp3",
+      "sha256": "b784088a7fad9d6a008974a2ce8e48eb4fa841def1ebaba723a1ffa4722b5241"
+    },
+    {
+      "path": "media/r23-first-load-0.15.3/hint-L02.mp3",
+      "sha256": "09e882082063a0285b44c37220ce4d8c12e9499c0adb2aa5a5dd3a0849e364ca"
+    },
+    {
+      "path": "media/r23-first-load-0.15.3/hint-L03.mp3",
+      "sha256": "6de7ed39bcd2402c4abef6d88772442692950c7b25631c18be5e79ebd7873eb6"
+    },
+    {
+      "path": "media/r23-first-load-0.15.3/hint-M02.mp3",
+      "sha256": "0c0a2bdb719ae18d7f2061e6005d58676f82bc5f521d8c2f8fd1907169748e9b"
+    },
+    {
+      "path": "media/r23-first-load-0.15.3/hint-M03.mp3",
+      "sha256": "78bbb56dcecf94e8ceee2cf475eca16b6e36a7b4904a7213f48e03759684167d"
+    },
+    {
+      "path": "media/r23-first-load-0.15.3/hint-M04.mp3",
+      "sha256": "81929ed6225bbbbb871adfcf68972bf9f7d3acad37ee37e439fa50369ff5b9d3"
+    },
+    {
+      "path": "media/r23-first-load-0.15.3/hint-P01.mp3",
+      "sha256": "4681b1ef6232e52e8e785877720a916efd9c8f18d81028a0e3c4e1a91fb1b998"
+    },
+    {
+      "path": "media/r23-first-load-0.15.3/hint-S01.mp3",
+      "sha256": "3507d9a03eac792a6a9c85ff5a1983c1f9ba5fe7e641dcfa55b9142bd1b1fcbe"
+    },
+    {
+      "path": "media/r23-first-load-0.15.3/hint-S02.mp3",
+      "sha256": "5c9772efdbe9ecade513dae9065bed2911b3aa1fab29b9a1dd363b63dcc28794"
+    },
+    {
+      "path": "media/r23-first-load-0.15.3/hint-S03.mp3",
+      "sha256": "b95a3bd2ff6b60be1cff6ffbceb161d9e9c649dab1ce9f1afaf862ece1a5f18d"
+    },
+    {
+      "path": "media/r23-first-load-0.15.3/hint-T01.mp3",
+      "sha256": "a50369c6bc2b966e7958419e3feaaaf067fc624a990b9c2bfacd90cde500306f"
+    },
+    {
+      "path": "media/r23-first-load-0.15.3/hint-T02.mp3",
+      "sha256": "95fda7dc9fb5def0a3447e09c9f6545583ecb2eddfabb033568f18ece7c448b3"
+    },
+    {
+      "path": "media/r23-first-load-0.15.3/hint-T03.mp3",
+      "sha256": "ba85f740669e90257334951720f93454854508d42109da23fffca690ceb5e795"
+    },
+    {
+      "path": "media/r23-first-load-0.15.3/hint-T04.mp3",
+      "sha256": "6fb6b70948d38882142855eb70e87eddb11b31332bf6f4d7a0a2aa2f23121f72"
+    },
+    {
+      "path": "media/r26-continuity-levels-0.16.0/activity-A01.mp3",
+      "sha256": "b8f5ec3a6132eff20ac6d706940d3505fe3e980a8503a66e72a7b3a7bab29435"
+    },
+    {
+      "path": "media/r26-continuity-levels-0.16.0/activity-A02.mp3",
+      "sha256": "64c2bb975c1a578e43b3872ea115fd30448d3ef213cffbfad9a5d7e982899883"
+    },
+    {
+      "path": "media/r26-continuity-levels-0.16.0/activity-C01.mp3",
+      "sha256": "5c127f8203de28d77ee3cd88c681faf28e1d3327113c70470034ad9b619f03be"
+    },
+    {
+      "path": "media/r26-continuity-levels-0.16.0/activity-C02.mp3",
+      "sha256": "6550d4cff9b781e680d6e6f60464cba9836a2b802a814934e89443b841e2ac47"
+    },
+    {
+      "path": "media/r26-continuity-levels-0.16.0/activity-C03.mp3",
+      "sha256": "f2f37cb53cefe9c257d326e8af3e250fcf8e5435a1dc290ca9546fdb5a6fd676"
+    },
+    {
+      "path": "media/r26-continuity-levels-0.16.0/activity-E03.mp3",
+      "sha256": "a94211b4204239408e3e036cc0f7e06483b0edf22c16ba7da8c4d49735260a3c"
+    },
+    {
+      "path": "media/r26-continuity-levels-0.16.0/activity-H01.mp3",
+      "sha256": "5b49c09dd4864e1b13208061c1c60f9f3f7c684095c1ccd68b84e7dd6eebac99"
+    },
+    {
+      "path": "media/r26-continuity-levels-0.16.0/activity-H02.mp3",
+      "sha256": "ead263185b1acea8c95f897b54fe3f73b7cc300747055f28958cf3784a9379ec"
+    },
+    {
+      "path": "media/r26-continuity-levels-0.16.0/activity-H03.mp3",
+      "sha256": "7f4ed5e7f6325bcdba0188be393500451dbd0e18d43fb25cc7d8ddf25796c5f6"
+    },
+    {
+      "path": "media/r26-continuity-levels-0.16.0/activity-L01.mp3",
+      "sha256": "604ca9743a3b140e7a4736cd91b22af16fcf72595dc99a1dee1f34cb9527578d"
+    },
+    {
+      "path": "media/r26-continuity-levels-0.16.0/activity-L02.mp3",
+      "sha256": "85e830bde4c414d447ea4f2357766ac7279f1d66a5a7c79779f3893bd93f2870"
+    },
+    {
+      "path": "media/r26-continuity-levels-0.16.0/activity-L03.mp3",
+      "sha256": "8a317d5622664b094f4ce3831c0197753978548296ad16c5c95d7e56582f08d0"
+    },
+    {
+      "path": "media/r26-continuity-levels-0.16.0/activity-M02.mp3",
+      "sha256": "3ab00e7b9de63ea240db9f5e674068c72a157e76a2ac8684a708d47cf9f71295"
+    },
+    {
+      "path": "media/r26-continuity-levels-0.16.0/activity-M03.mp3",
+      "sha256": "23e3a251e2a9cd5cfe3c1bf9c6d7b35b251929f0d51cc15cbcef1ded4e14b7e2"
+    },
+    {
+      "path": "media/r26-continuity-levels-0.16.0/activity-M04.mp3",
+      "sha256": "9a5f829ccaca645ef7801891a3853009d6ce0e7fdb1263555810f0291304386a"
+    },
+    {
+      "path": "media/r26-continuity-levels-0.16.0/activity-P01.mp3",
+      "sha256": "6b2475cbf6bb4c48a3563101e179c59237988b0a2dd93be6c525648836409c8a"
+    },
+    {
+      "path": "media/r26-continuity-levels-0.16.0/activity-S01.mp3",
+      "sha256": "b8aa53777963d0f86dfb061a7da52ae044f7a4e49154c83212c6546324a9a0a9"
+    },
+    {
+      "path": "media/r26-continuity-levels-0.16.0/activity-S02.mp3",
+      "sha256": "e169546930020f1ea6afcc54d7de6a4265a4943eaa6d4109149769afebe0d267"
+    },
+    {
+      "path": "media/r26-continuity-levels-0.16.0/activity-S03.mp3",
+      "sha256": "a43813171bb8c84166508cb34e395790a6d3131196bc7fcfb3983f3acd639767"
+    },
+    {
+      "path": "media/r26-continuity-levels-0.16.0/activity-T01.mp3",
+      "sha256": "d6459011ce3324a5f391d7fb8b59660360dcfc427fa4eea2a27905cf4975f2f3"
+    },
+    {
+      "path": "media/r26-continuity-levels-0.16.0/activity-T02.mp3",
+      "sha256": "07b8768504b20fd5385a3b48b15ee356c651db05adc0ac8e377b1c3b22876e54"
+    },
+    {
+      "path": "media/r26-continuity-levels-0.16.0/activity-T03.mp3",
+      "sha256": "325f8af24eb5347cef17afb6e5419e61f936128fc411c153fcfb74180d1936ea"
+    },
+    {
+      "path": "media/r26-continuity-levels-0.16.0/activity-T04.mp3",
+      "sha256": "cd51296634e1bca055fbfa3aa0e0721ac69e233ee7f22c80b99da1d3f89f8776"
+    },
+    {
+      "path": "media/r26-continuity-levels-0.16.0/hint-A01.mp3",
+      "sha256": "12490739d773c11b9c987f1b29db08b7df101ee2253d1faaf12036b7ec1474b3"
+    },
+    {
+      "path": "media/r26-continuity-levels-0.16.0/hint-A02.mp3",
+      "sha256": "b74a22a504d17aaa99921ba9ad567cf47d2050e380fcc06d2abc38ca8c9f5822"
+    },
+    {
+      "path": "media/r26-continuity-levels-0.16.0/hint-C01.mp3",
+      "sha256": "916fd5db5f9522ac674dcd4dd243448b1177c9115b038687c794ecbc9e31d4c0"
+    },
+    {
+      "path": "media/r26-continuity-levels-0.16.0/hint-C02.mp3",
+      "sha256": "6b487bafeda293f65099010b4705a161af78ea89b64e6bff6ec90b1af6852d2d"
+    },
+    {
+      "path": "media/r26-continuity-levels-0.16.0/hint-C03.mp3",
+      "sha256": "e707ab5c0f2f3d68b38b1815996a3d6313bc60a1916bc32e2b2172948c124ba7"
+    },
+    {
+      "path": "media/r26-continuity-levels-0.16.0/hint-E03.mp3",
+      "sha256": "4c9433280c3b9c8dee6a96a8acb4e947c05b6d211579693c7a46a1573d8e678b"
+    },
+    {
+      "path": "media/r26-continuity-levels-0.16.0/hint-H01.mp3",
+      "sha256": "7db1be660c064bba657e96445ca2c1794fe730e40dfd2a0e184fc17f7c5fd038"
+    },
+    {
+      "path": "media/r26-continuity-levels-0.16.0/hint-H02.mp3",
+      "sha256": "0589f760058005ef6f172085f4283efb7961c4240e7d8ad9b108de77013e8ed5"
+    },
+    {
+      "path": "media/r26-continuity-levels-0.16.0/hint-H03.mp3",
+      "sha256": "d676c32630fc6ff338dae31704feb26832102ef9e32f6434478e50fb56ea5d0b"
+    },
+    {
+      "path": "media/r26-continuity-levels-0.16.0/hint-L01.mp3",
+      "sha256": "b784088a7fad9d6a008974a2ce8e48eb4fa841def1ebaba723a1ffa4722b5241"
+    },
+    {
+      "path": "media/r26-continuity-levels-0.16.0/hint-L02.mp3",
+      "sha256": "09e882082063a0285b44c37220ce4d8c12e9499c0adb2aa5a5dd3a0849e364ca"
+    },
+    {
+      "path": "media/r26-continuity-levels-0.16.0/hint-L03.mp3",
+      "sha256": "6de7ed39bcd2402c4abef6d88772442692950c7b25631c18be5e79ebd7873eb6"
+    },
+    {
+      "path": "media/r26-continuity-levels-0.16.0/hint-M02.mp3",
+      "sha256": "0c0a2bdb719ae18d7f2061e6005d58676f82bc5f521d8c2f8fd1907169748e9b"
+    },
+    {
+      "path": "media/r26-continuity-levels-0.16.0/hint-M03.mp3",
+      "sha256": "78bbb56dcecf94e8ceee2cf475eca16b6e36a7b4904a7213f48e03759684167d"
+    },
+    {
+      "path": "media/r26-continuity-levels-0.16.0/hint-M04.mp3",
+      "sha256": "81929ed6225bbbbb871adfcf68972bf9f7d3acad37ee37e439fa50369ff5b9d3"
+    },
+    {
+      "path": "media/r26-continuity-levels-0.16.0/hint-P01.mp3",
+      "sha256": "4681b1ef6232e52e8e785877720a916efd9c8f18d81028a0e3c4e1a91fb1b998"
+    },
+    {
+      "path": "media/r26-continuity-levels-0.16.0/hint-S01.mp3",
+      "sha256": "3507d9a03eac792a6a9c85ff5a1983c1f9ba5fe7e641dcfa55b9142bd1b1fcbe"
+    },
+    {
+      "path": "media/r26-continuity-levels-0.16.0/hint-S02.mp3",
+      "sha256": "5c9772efdbe9ecade513dae9065bed2911b3aa1fab29b9a1dd363b63dcc28794"
+    },
+    {
+      "path": "media/r26-continuity-levels-0.16.0/hint-S03.mp3",
+      "sha256": "b95a3bd2ff6b60be1cff6ffbceb161d9e9c649dab1ce9f1afaf862ece1a5f18d"
+    },
+    {
+      "path": "media/r26-continuity-levels-0.16.0/hint-T01.mp3",
+      "sha256": "a50369c6bc2b966e7958419e3feaaaf067fc624a990b9c2bfacd90cde500306f"
+    },
+    {
+      "path": "media/r26-continuity-levels-0.16.0/hint-T02.mp3",
+      "sha256": "95fda7dc9fb5def0a3447e09c9f6545583ecb2eddfabb033568f18ece7c448b3"
+    },
+    {
+      "path": "media/r26-continuity-levels-0.16.0/hint-T03.mp3",
+      "sha256": "ba85f740669e90257334951720f93454854508d42109da23fffca690ceb5e795"
+    },
+    {
+      "path": "media/r26-continuity-levels-0.16.0/hint-T04.mp3",
+      "sha256": "6fb6b70948d38882142855eb70e87eddb11b31332bf6f4d7a0a2aa2f23121f72"
+    },
+    {
+      "path": "media/r27-showroom-0.16.1/activity-A01.mp3",
+      "sha256": "b8f5ec3a6132eff20ac6d706940d3505fe3e980a8503a66e72a7b3a7bab29435"
+    },
+    {
+      "path": "media/r27-showroom-0.16.1/activity-A02.mp3",
+      "sha256": "64c2bb975c1a578e43b3872ea115fd30448d3ef213cffbfad9a5d7e982899883"
+    },
+    {
+      "path": "media/r27-showroom-0.16.1/activity-C01.mp3",
+      "sha256": "5c127f8203de28d77ee3cd88c681faf28e1d3327113c70470034ad9b619f03be"
+    },
+    {
+      "path": "media/r27-showroom-0.16.1/activity-C02.mp3",
+      "sha256": "6550d4cff9b781e680d6e6f60464cba9836a2b802a814934e89443b841e2ac47"
+    },
+    {
+      "path": "media/r27-showroom-0.16.1/activity-C03.mp3",
+      "sha256": "f2f37cb53cefe9c257d326e8af3e250fcf8e5435a1dc290ca9546fdb5a6fd676"
+    },
+    {
+      "path": "media/r27-showroom-0.16.1/activity-E03.mp3",
+      "sha256": "a94211b4204239408e3e036cc0f7e06483b0edf22c16ba7da8c4d49735260a3c"
+    },
+    {
+      "path": "media/r27-showroom-0.16.1/activity-H01.mp3",
+      "sha256": "5b49c09dd4864e1b13208061c1c60f9f3f7c684095c1ccd68b84e7dd6eebac99"
+    },
+    {
+      "path": "media/r27-showroom-0.16.1/activity-H02.mp3",
+      "sha256": "ead263185b1acea8c95f897b54fe3f73b7cc300747055f28958cf3784a9379ec"
+    },
+    {
+      "path": "media/r27-showroom-0.16.1/activity-H03.mp3",
+      "sha256": "7f4ed5e7f6325bcdba0188be393500451dbd0e18d43fb25cc7d8ddf25796c5f6"
+    },
+    {
+      "path": "media/r27-showroom-0.16.1/activity-L01.mp3",
+      "sha256": "604ca9743a3b140e7a4736cd91b22af16fcf72595dc99a1dee1f34cb9527578d"
+    },
+    {
+      "path": "media/r27-showroom-0.16.1/activity-L02.mp3",
+      "sha256": "85e830bde4c414d447ea4f2357766ac7279f1d66a5a7c79779f3893bd93f2870"
+    },
+    {
+      "path": "media/r27-showroom-0.16.1/activity-L03.mp3",
+      "sha256": "8a317d5622664b094f4ce3831c0197753978548296ad16c5c95d7e56582f08d0"
+    },
+    {
+      "path": "media/r27-showroom-0.16.1/activity-M02.mp3",
+      "sha256": "3ab00e7b9de63ea240db9f5e674068c72a157e76a2ac8684a708d47cf9f71295"
+    },
+    {
+      "path": "media/r27-showroom-0.16.1/activity-M03.mp3",
+      "sha256": "23e3a251e2a9cd5cfe3c1bf9c6d7b35b251929f0d51cc15cbcef1ded4e14b7e2"
+    },
+    {
+      "path": "media/r27-showroom-0.16.1/activity-M04.mp3",
+      "sha256": "9a5f829ccaca645ef7801891a3853009d6ce0e7fdb1263555810f0291304386a"
+    },
+    {
+      "path": "media/r27-showroom-0.16.1/activity-P01.mp3",
+      "sha256": "6b2475cbf6bb4c48a3563101e179c59237988b0a2dd93be6c525648836409c8a"
+    },
+    {
+      "path": "media/r27-showroom-0.16.1/activity-S01.mp3",
+      "sha256": "b8aa53777963d0f86dfb061a7da52ae044f7a4e49154c83212c6546324a9a0a9"
+    },
+    {
+      "path": "media/r27-showroom-0.16.1/activity-S02.mp3",
+      "sha256": "e169546930020f1ea6afcc54d7de6a4265a4943eaa6d4109149769afebe0d267"
+    },
+    {
+      "path": "media/r27-showroom-0.16.1/activity-S03.mp3",
+      "sha256": "a43813171bb8c84166508cb34e395790a6d3131196bc7fcfb3983f3acd639767"
+    },
+    {
+      "path": "media/r27-showroom-0.16.1/activity-T01.mp3",
+      "sha256": "d6459011ce3324a5f391d7fb8b59660360dcfc427fa4eea2a27905cf4975f2f3"
+    },
+    {
+      "path": "media/r27-showroom-0.16.1/activity-T02.mp3",
+      "sha256": "07b8768504b20fd5385a3b48b15ee356c651db05adc0ac8e377b1c3b22876e54"
+    },
+    {
+      "path": "media/r27-showroom-0.16.1/activity-T03.mp3",
+      "sha256": "325f8af24eb5347cef17afb6e5419e61f936128fc411c153fcfb74180d1936ea"
+    },
+    {
+      "path": "media/r27-showroom-0.16.1/activity-T04.mp3",
+      "sha256": "cd51296634e1bca055fbfa3aa0e0721ac69e233ee7f22c80b99da1d3f89f8776"
+    },
+    {
+      "path": "media/r27-showroom-0.16.1/hint-A01.mp3",
+      "sha256": "12490739d773c11b9c987f1b29db08b7df101ee2253d1faaf12036b7ec1474b3"
+    },
+    {
+      "path": "media/r27-showroom-0.16.1/hint-A02.mp3",
+      "sha256": "b74a22a504d17aaa99921ba9ad567cf47d2050e380fcc06d2abc38ca8c9f5822"
+    },
+    {
+      "path": "media/r27-showroom-0.16.1/hint-C01.mp3",
+      "sha256": "916fd5db5f9522ac674dcd4dd243448b1177c9115b038687c794ecbc9e31d4c0"
+    },
+    {
+      "path": "media/r27-showroom-0.16.1/hint-C02.mp3",
+      "sha256": "6b487bafeda293f65099010b4705a161af78ea89b64e6bff6ec90b1af6852d2d"
+    },
+    {
+      "path": "media/r27-showroom-0.16.1/hint-C03.mp3",
+      "sha256": "e707ab5c0f2f3d68b38b1815996a3d6313bc60a1916bc32e2b2172948c124ba7"
+    },
+    {
+      "path": "media/r27-showroom-0.16.1/hint-E03.mp3",
+      "sha256": "4c9433280c3b9c8dee6a96a8acb4e947c05b6d211579693c7a46a1573d8e678b"
+    },
+    {
+      "path": "media/r27-showroom-0.16.1/hint-H01.mp3",
+      "sha256": "7db1be660c064bba657e96445ca2c1794fe730e40dfd2a0e184fc17f7c5fd038"
+    },
+    {
+      "path": "media/r27-showroom-0.16.1/hint-H02.mp3",
+      "sha256": "0589f760058005ef6f172085f4283efb7961c4240e7d8ad9b108de77013e8ed5"
+    },
+    {
+      "path": "media/r27-showroom-0.16.1/hint-H03.mp3",
+      "sha256": "d676c32630fc6ff338dae31704feb26832102ef9e32f6434478e50fb56ea5d0b"
+    },
+    {
+      "path": "media/r27-showroom-0.16.1/hint-L01.mp3",
+      "sha256": "b784088a7fad9d6a008974a2ce8e48eb4fa841def1ebaba723a1ffa4722b5241"
+    },
+    {
+      "path": "media/r27-showroom-0.16.1/hint-L02.mp3",
+      "sha256": "09e882082063a0285b44c37220ce4d8c12e9499c0adb2aa5a5dd3a0849e364ca"
+    },
+    {
+      "path": "media/r27-showroom-0.16.1/hint-L03.mp3",
+      "sha256": "6de7ed39bcd2402c4abef6d88772442692950c7b25631c18be5e79ebd7873eb6"
+    },
+    {
+      "path": "media/r27-showroom-0.16.1/hint-M02.mp3",
+      "sha256": "0c0a2bdb719ae18d7f2061e6005d58676f82bc5f521d8c2f8fd1907169748e9b"
+    },
+    {
+      "path": "media/r27-showroom-0.16.1/hint-M03.mp3",
+      "sha256": "78bbb56dcecf94e8ceee2cf475eca16b6e36a7b4904a7213f48e03759684167d"
+    },
+    {
+      "path": "media/r27-showroom-0.16.1/hint-M04.mp3",
+      "sha256": "81929ed6225bbbbb871adfcf68972bf9f7d3acad37ee37e439fa50369ff5b9d3"
+    },
+    {
+      "path": "media/r27-showroom-0.16.1/hint-P01.mp3",
+      "sha256": "4681b1ef6232e52e8e785877720a916efd9c8f18d81028a0e3c4e1a91fb1b998"
+    },
+    {
+      "path": "media/r27-showroom-0.16.1/hint-S01.mp3",
+      "sha256": "3507d9a03eac792a6a9c85ff5a1983c1f9ba5fe7e641dcfa55b9142bd1b1fcbe"
+    },
+    {
+      "path": "media/r27-showroom-0.16.1/hint-S02.mp3",
+      "sha256": "5c9772efdbe9ecade513dae9065bed2911b3aa1fab29b9a1dd363b63dcc28794"
+    },
+    {
+      "path": "media/r27-showroom-0.16.1/hint-S03.mp3",
+      "sha256": "b95a3bd2ff6b60be1cff6ffbceb161d9e9c649dab1ce9f1afaf862ece1a5f18d"
+    },
+    {
+      "path": "media/r27-showroom-0.16.1/hint-T01.mp3",
+      "sha256": "a50369c6bc2b966e7958419e3feaaaf067fc624a990b9c2bfacd90cde500306f"
+    },
+    {
+      "path": "media/r27-showroom-0.16.1/hint-T02.mp3",
+      "sha256": "95fda7dc9fb5def0a3447e09c9f6545583ecb2eddfabb033568f18ece7c448b3"
+    },
+    {
+      "path": "media/r27-showroom-0.16.1/hint-T03.mp3",
+      "sha256": "ba85f740669e90257334951720f93454854508d42109da23fffca690ceb5e795"
+    },
+    {
+      "path": "media/r27-showroom-0.16.1/hint-T04.mp3",
+      "sha256": "6fb6b70948d38882142855eb70e87eddb11b31332bf6f4d7a0a2aa2f23121f72"
+    },
+    {
+      "path": "media/r28-town-0.17.0/activity-A01.mp3",
+      "sha256": "b8f5ec3a6132eff20ac6d706940d3505fe3e980a8503a66e72a7b3a7bab29435"
+    },
+    {
+      "path": "media/r28-town-0.17.0/activity-A02.mp3",
+      "sha256": "64c2bb975c1a578e43b3872ea115fd30448d3ef213cffbfad9a5d7e982899883"
+    },
+    {
+      "path": "media/r28-town-0.17.0/activity-C01.mp3",
+      "sha256": "5c127f8203de28d77ee3cd88c681faf28e1d3327113c70470034ad9b619f03be"
+    },
+    {
+      "path": "media/r28-town-0.17.0/activity-C02.mp3",
+      "sha256": "6550d4cff9b781e680d6e6f60464cba9836a2b802a814934e89443b841e2ac47"
+    },
+    {
+      "path": "media/r28-town-0.17.0/activity-C03.mp3",
+      "sha256": "f2f37cb53cefe9c257d326e8af3e250fcf8e5435a1dc290ca9546fdb5a6fd676"
+    },
+    {
+      "path": "media/r28-town-0.17.0/activity-E03.mp3",
+      "sha256": "a94211b4204239408e3e036cc0f7e06483b0edf22c16ba7da8c4d49735260a3c"
+    },
+    {
+      "path": "media/r28-town-0.17.0/activity-H01.mp3",
+      "sha256": "5b49c09dd4864e1b13208061c1c60f9f3f7c684095c1ccd68b84e7dd6eebac99"
+    },
+    {
+      "path": "media/r28-town-0.17.0/activity-H02.mp3",
+      "sha256": "ead263185b1acea8c95f897b54fe3f73b7cc300747055f28958cf3784a9379ec"
+    },
+    {
+      "path": "media/r28-town-0.17.0/activity-H03.mp3",
+      "sha256": "7f4ed5e7f6325bcdba0188be393500451dbd0e18d43fb25cc7d8ddf25796c5f6"
+    },
+    {
+      "path": "media/r28-town-0.17.0/activity-L01.mp3",
+      "sha256": "604ca9743a3b140e7a4736cd91b22af16fcf72595dc99a1dee1f34cb9527578d"
+    },
+    {
+      "path": "media/r28-town-0.17.0/activity-L02.mp3",
+      "sha256": "85e830bde4c414d447ea4f2357766ac7279f1d66a5a7c79779f3893bd93f2870"
+    },
+    {
+      "path": "media/r28-town-0.17.0/activity-L03.mp3",
+      "sha256": "8a317d5622664b094f4ce3831c0197753978548296ad16c5c95d7e56582f08d0"
+    },
+    {
+      "path": "media/r28-town-0.17.0/activity-M02.mp3",
+      "sha256": "3ab00e7b9de63ea240db9f5e674068c72a157e76a2ac8684a708d47cf9f71295"
+    },
+    {
+      "path": "media/r28-town-0.17.0/activity-M03.mp3",
+      "sha256": "23e3a251e2a9cd5cfe3c1bf9c6d7b35b251929f0d51cc15cbcef1ded4e14b7e2"
+    },
+    {
+      "path": "media/r28-town-0.17.0/activity-M04.mp3",
+      "sha256": "9a5f829ccaca645ef7801891a3853009d6ce0e7fdb1263555810f0291304386a"
+    },
+    {
+      "path": "media/r28-town-0.17.0/activity-P01.mp3",
+      "sha256": "6b2475cbf6bb4c48a3563101e179c59237988b0a2dd93be6c525648836409c8a"
+    },
+    {
+      "path": "media/r28-town-0.17.0/activity-S01.mp3",
+      "sha256": "b8aa53777963d0f86dfb061a7da52ae044f7a4e49154c83212c6546324a9a0a9"
+    },
+    {
+      "path": "media/r28-town-0.17.0/activity-S02.mp3",
+      "sha256": "e169546930020f1ea6afcc54d7de6a4265a4943eaa6d4109149769afebe0d267"
+    },
+    {
+      "path": "media/r28-town-0.17.0/activity-S03.mp3",
+      "sha256": "a43813171bb8c84166508cb34e395790a6d3131196bc7fcfb3983f3acd639767"
+    },
+    {
+      "path": "media/r28-town-0.17.0/activity-T01.mp3",
+      "sha256": "d6459011ce3324a5f391d7fb8b59660360dcfc427fa4eea2a27905cf4975f2f3"
+    },
+    {
+      "path": "media/r28-town-0.17.0/activity-T02.mp3",
+      "sha256": "07b8768504b20fd5385a3b48b15ee356c651db05adc0ac8e377b1c3b22876e54"
+    },
+    {
+      "path": "media/r28-town-0.17.0/activity-T03.mp3",
+      "sha256": "325f8af24eb5347cef17afb6e5419e61f936128fc411c153fcfb74180d1936ea"
+    },
+    {
+      "path": "media/r28-town-0.17.0/activity-T04.mp3",
+      "sha256": "cd51296634e1bca055fbfa3aa0e0721ac69e233ee7f22c80b99da1d3f89f8776"
+    },
+    {
+      "path": "media/r28-town-0.17.0/hint-A01.mp3",
+      "sha256": "12490739d773c11b9c987f1b29db08b7df101ee2253d1faaf12036b7ec1474b3"
+    },
+    {
+      "path": "media/r28-town-0.17.0/hint-A02.mp3",
+      "sha256": "b74a22a504d17aaa99921ba9ad567cf47d2050e380fcc06d2abc38ca8c9f5822"
+    },
+    {
+      "path": "media/r28-town-0.17.0/hint-C01.mp3",
+      "sha256": "916fd5db5f9522ac674dcd4dd243448b1177c9115b038687c794ecbc9e31d4c0"
+    },
+    {
+      "path": "media/r28-town-0.17.0/hint-C02.mp3",
+      "sha256": "6b487bafeda293f65099010b4705a161af78ea89b64e6bff6ec90b1af6852d2d"
+    },
+    {
+      "path": "media/r28-town-0.17.0/hint-C03.mp3",
+      "sha256": "e707ab5c0f2f3d68b38b1815996a3d6313bc60a1916bc32e2b2172948c124ba7"
+    },
+    {
+      "path": "media/r28-town-0.17.0/hint-E03.mp3",
+      "sha256": "4c9433280c3b9c8dee6a96a8acb4e947c05b6d211579693c7a46a1573d8e678b"
+    },
+    {
+      "path": "media/r28-town-0.17.0/hint-H01.mp3",
+      "sha256": "7db1be660c064bba657e96445ca2c1794fe730e40dfd2a0e184fc17f7c5fd038"
+    },
+    {
+      "path": "media/r28-town-0.17.0/hint-H02.mp3",
+      "sha256": "0589f760058005ef6f172085f4283efb7961c4240e7d8ad9b108de77013e8ed5"
+    },
+    {
+      "path": "media/r28-town-0.17.0/hint-H03.mp3",
+      "sha256": "d676c32630fc6ff338dae31704feb26832102ef9e32f6434478e50fb56ea5d0b"
+    },
+    {
+      "path": "media/r28-town-0.17.0/hint-L01.mp3",
+      "sha256": "b784088a7fad9d6a008974a2ce8e48eb4fa841def1ebaba723a1ffa4722b5241"
+    },
+    {
+      "path": "media/r28-town-0.17.0/hint-L02.mp3",
+      "sha256": "09e882082063a0285b44c37220ce4d8c12e9499c0adb2aa5a5dd3a0849e364ca"
+    },
+    {
+      "path": "media/r28-town-0.17.0/hint-L03.mp3",
+      "sha256": "6de7ed39bcd2402c4abef6d88772442692950c7b25631c18be5e79ebd7873eb6"
+    },
+    {
+      "path": "media/r28-town-0.17.0/hint-M02.mp3",
+      "sha256": "0c0a2bdb719ae18d7f2061e6005d58676f82bc5f521d8c2f8fd1907169748e9b"
+    },
+    {
+      "path": "media/r28-town-0.17.0/hint-M03.mp3",
+      "sha256": "78bbb56dcecf94e8ceee2cf475eca16b6e36a7b4904a7213f48e03759684167d"
+    },
+    {
+      "path": "media/r28-town-0.17.0/hint-M04.mp3",
+      "sha256": "81929ed6225bbbbb871adfcf68972bf9f7d3acad37ee37e439fa50369ff5b9d3"
+    },
+    {
+      "path": "media/r28-town-0.17.0/hint-P01.mp3",
+      "sha256": "4681b1ef6232e52e8e785877720a916efd9c8f18d81028a0e3c4e1a91fb1b998"
+    },
+    {
+      "path": "media/r28-town-0.17.0/hint-S01.mp3",
+      "sha256": "3507d9a03eac792a6a9c85ff5a1983c1f9ba5fe7e641dcfa55b9142bd1b1fcbe"
+    },
+    {
+      "path": "media/r28-town-0.17.0/hint-S02.mp3",
+      "sha256": "5c9772efdbe9ecade513dae9065bed2911b3aa1fab29b9a1dd363b63dcc28794"
+    },
+    {
+      "path": "media/r28-town-0.17.0/hint-S03.mp3",
+      "sha256": "b95a3bd2ff6b60be1cff6ffbceb161d9e9c649dab1ce9f1afaf862ece1a5f18d"
+    },
+    {
+      "path": "media/r28-town-0.17.0/hint-T01.mp3",
+      "sha256": "a50369c6bc2b966e7958419e3feaaaf067fc624a990b9c2bfacd90cde500306f"
+    },
+    {
+      "path": "media/r28-town-0.17.0/hint-T02.mp3",
+      "sha256": "95fda7dc9fb5def0a3447e09c9f6545583ecb2eddfabb033568f18ece7c448b3"
+    },
+    {
+      "path": "media/r28-town-0.17.0/hint-T03.mp3",
+      "sha256": "ba85f740669e90257334951720f93454854508d42109da23fffca690ceb5e795"
+    },
+    {
+      "path": "media/r28-town-0.17.0/hint-T04.mp3",
+      "sha256": "6fb6b70948d38882142855eb70e87eddb11b31332bf6f4d7a0a2aa2f23121f72"
+    },
+    {
+      "path": "media/r29-playcraft-0.18.0/activity-A01.mp3",
+      "sha256": "b8f5ec3a6132eff20ac6d706940d3505fe3e980a8503a66e72a7b3a7bab29435"
+    },
+    {
+      "path": "media/r29-playcraft-0.18.0/activity-A02.mp3",
+      "sha256": "64c2bb975c1a578e43b3872ea115fd30448d3ef213cffbfad9a5d7e982899883"
+    },
+    {
+      "path": "media/r29-playcraft-0.18.0/activity-C01.mp3",
+      "sha256": "5c127f8203de28d77ee3cd88c681faf28e1d3327113c70470034ad9b619f03be"
+    },
+    {
+      "path": "media/r29-playcraft-0.18.0/activity-C02.mp3",
+      "sha256": "6550d4cff9b781e680d6e6f60464cba9836a2b802a814934e89443b841e2ac47"
+    },
+    {
+      "path": "media/r29-playcraft-0.18.0/activity-C03.mp3",
+      "sha256": "f2f37cb53cefe9c257d326e8af3e250fcf8e5435a1dc290ca9546fdb5a6fd676"
+    },
+    {
+      "path": "media/r29-playcraft-0.18.0/activity-E03.mp3",
+      "sha256": "a94211b4204239408e3e036cc0f7e06483b0edf22c16ba7da8c4d49735260a3c"
+    },
+    {
+      "path": "media/r29-playcraft-0.18.0/activity-H01.mp3",
+      "sha256": "5b49c09dd4864e1b13208061c1c60f9f3f7c684095c1ccd68b84e7dd6eebac99"
+    },
+    {
+      "path": "media/r29-playcraft-0.18.0/activity-H02.mp3",
+      "sha256": "ead263185b1acea8c95f897b54fe3f73b7cc300747055f28958cf3784a9379ec"
+    },
+    {
+      "path": "media/r29-playcraft-0.18.0/activity-H03.mp3",
+      "sha256": "7f4ed5e7f6325bcdba0188be393500451dbd0e18d43fb25cc7d8ddf25796c5f6"
+    },
+    {
+      "path": "media/r29-playcraft-0.18.0/activity-L01.mp3",
+      "sha256": "604ca9743a3b140e7a4736cd91b22af16fcf72595dc99a1dee1f34cb9527578d"
+    },
+    {
+      "path": "media/r29-playcraft-0.18.0/activity-L02.mp3",
+      "sha256": "85e830bde4c414d447ea4f2357766ac7279f1d66a5a7c79779f3893bd93f2870"
+    },
+    {
+      "path": "media/r29-playcraft-0.18.0/activity-L03.mp3",
+      "sha256": "8a317d5622664b094f4ce3831c0197753978548296ad16c5c95d7e56582f08d0"
+    },
+    {
+      "path": "media/r29-playcraft-0.18.0/activity-M02.mp3",
+      "sha256": "3ab00e7b9de63ea240db9f5e674068c72a157e76a2ac8684a708d47cf9f71295"
+    },
+    {
+      "path": "media/r29-playcraft-0.18.0/activity-M03.mp3",
+      "sha256": "23e3a251e2a9cd5cfe3c1bf9c6d7b35b251929f0d51cc15cbcef1ded4e14b7e2"
+    },
+    {
+      "path": "media/r29-playcraft-0.18.0/activity-M04.mp3",
+      "sha256": "9a5f829ccaca645ef7801891a3853009d6ce0e7fdb1263555810f0291304386a"
+    },
+    {
+      "path": "media/r29-playcraft-0.18.0/activity-P01.mp3",
+      "sha256": "6b2475cbf6bb4c48a3563101e179c59237988b0a2dd93be6c525648836409c8a"
+    },
+    {
+      "path": "media/r29-playcraft-0.18.0/activity-S01.mp3",
+      "sha256": "b8aa53777963d0f86dfb061a7da52ae044f7a4e49154c83212c6546324a9a0a9"
+    },
+    {
+      "path": "media/r29-playcraft-0.18.0/activity-S02.mp3",
+      "sha256": "e169546930020f1ea6afcc54d7de6a4265a4943eaa6d4109149769afebe0d267"
+    },
+    {
+      "path": "media/r29-playcraft-0.18.0/activity-S03.mp3",
+      "sha256": "a43813171bb8c84166508cb34e395790a6d3131196bc7fcfb3983f3acd639767"
+    },
+    {
+      "path": "media/r29-playcraft-0.18.0/activity-T01.mp3",
+      "sha256": "d6459011ce3324a5f391d7fb8b59660360dcfc427fa4eea2a27905cf4975f2f3"
+    },
+    {
+      "path": "media/r29-playcraft-0.18.0/activity-T02.mp3",
+      "sha256": "07b8768504b20fd5385a3b48b15ee356c651db05adc0ac8e377b1c3b22876e54"
+    },
+    {
+      "path": "media/r29-playcraft-0.18.0/activity-T03.mp3",
+      "sha256": "325f8af24eb5347cef17afb6e5419e61f936128fc411c153fcfb74180d1936ea"
+    },
+    {
+      "path": "media/r29-playcraft-0.18.0/activity-T04.mp3",
+      "sha256": "cd51296634e1bca055fbfa3aa0e0721ac69e233ee7f22c80b99da1d3f89f8776"
+    },
+    {
+      "path": "media/r29-playcraft-0.18.0/hint-A01.mp3",
+      "sha256": "12490739d773c11b9c987f1b29db08b7df101ee2253d1faaf12036b7ec1474b3"
+    },
+    {
+      "path": "media/r29-playcraft-0.18.0/hint-A02.mp3",
+      "sha256": "b74a22a504d17aaa99921ba9ad567cf47d2050e380fcc06d2abc38ca8c9f5822"
+    },
+    {
+      "path": "media/r29-playcraft-0.18.0/hint-C01.mp3",
+      "sha256": "916fd5db5f9522ac674dcd4dd243448b1177c9115b038687c794ecbc9e31d4c0"
+    },
+    {
+      "path": "media/r29-playcraft-0.18.0/hint-C02.mp3",
+      "sha256": "6b487bafeda293f65099010b4705a161af78ea89b64e6bff6ec90b1af6852d2d"
+    },
+    {
+      "path": "media/r29-playcraft-0.18.0/hint-C03.mp3",
+      "sha256": "e707ab5c0f2f3d68b38b1815996a3d6313bc60a1916bc32e2b2172948c124ba7"
+    },
+    {
+      "path": "media/r29-playcraft-0.18.0/hint-E03.mp3",
+      "sha256": "4c9433280c3b9c8dee6a96a8acb4e947c05b6d211579693c7a46a1573d8e678b"
+    },
+    {
+      "path": "media/r29-playcraft-0.18.0/hint-H01.mp3",
+      "sha256": "7db1be660c064bba657e96445ca2c1794fe730e40dfd2a0e184fc17f7c5fd038"
+    },
+    {
+      "path": "media/r29-playcraft-0.18.0/hint-H02.mp3",
+      "sha256": "0589f760058005ef6f172085f4283efb7961c4240e7d8ad9b108de77013e8ed5"
+    },
+    {
+      "path": "media/r29-playcraft-0.18.0/hint-H03.mp3",
+      "sha256": "d676c32630fc6ff338dae31704feb26832102ef9e32f6434478e50fb56ea5d0b"
+    },
+    {
+      "path": "media/r29-playcraft-0.18.0/hint-L01.mp3",
+      "sha256": "b784088a7fad9d6a008974a2ce8e48eb4fa841def1ebaba723a1ffa4722b5241"
+    },
+    {
+      "path": "media/r29-playcraft-0.18.0/hint-L02.mp3",
+      "sha256": "09e882082063a0285b44c37220ce4d8c12e9499c0adb2aa5a5dd3a0849e364ca"
+    },
+    {
+      "path": "media/r29-playcraft-0.18.0/hint-L03.mp3",
+      "sha256": "6de7ed39bcd2402c4abef6d88772442692950c7b25631c18be5e79ebd7873eb6"
+    },
+    {
+      "path": "media/r29-playcraft-0.18.0/hint-M02.mp3",
+      "sha256": "0c0a2bdb719ae18d7f2061e6005d58676f82bc5f521d8c2f8fd1907169748e9b"
+    },
+    {
+      "path": "media/r29-playcraft-0.18.0/hint-M03.mp3",
+      "sha256": "78bbb56dcecf94e8ceee2cf475eca16b6e36a7b4904a7213f48e03759684167d"
+    },
+    {
+      "path": "media/r29-playcraft-0.18.0/hint-M04.mp3",
+      "sha256": "81929ed6225bbbbb871adfcf68972bf9f7d3acad37ee37e439fa50369ff5b9d3"
+    },
+    {
+      "path": "media/r29-playcraft-0.18.0/hint-P01.mp3",
+      "sha256": "4681b1ef6232e52e8e785877720a916efd9c8f18d81028a0e3c4e1a91fb1b998"
+    },
+    {
+      "path": "media/r29-playcraft-0.18.0/hint-S01.mp3",
+      "sha256": "3507d9a03eac792a6a9c85ff5a1983c1f9ba5fe7e641dcfa55b9142bd1b1fcbe"
+    },
+    {
+      "path": "media/r29-playcraft-0.18.0/hint-S02.mp3",
+      "sha256": "5c9772efdbe9ecade513dae9065bed2911b3aa1fab29b9a1dd363b63dcc28794"
+    },
+    {
+      "path": "media/r29-playcraft-0.18.0/hint-S03.mp3",
+      "sha256": "b95a3bd2ff6b60be1cff6ffbceb161d9e9c649dab1ce9f1afaf862ece1a5f18d"
+    },
+    {
+      "path": "media/r29-playcraft-0.18.0/hint-T01.mp3",
+      "sha256": "a50369c6bc2b966e7958419e3feaaaf067fc624a990b9c2bfacd90cde500306f"
+    },
+    {
+      "path": "media/r29-playcraft-0.18.0/hint-T02.mp3",
+      "sha256": "95fda7dc9fb5def0a3447e09c9f6545583ecb2eddfabb033568f18ece7c448b3"
+    },
+    {
+      "path": "media/r29-playcraft-0.18.0/hint-T03.mp3",
+      "sha256": "ba85f740669e90257334951720f93454854508d42109da23fffca690ceb5e795"
+    },
+    {
+      "path": "media/r29-playcraft-0.18.0/hint-T04.mp3",
+      "sha256": "6fb6b70948d38882142855eb70e87eddb11b31332bf6f4d7a0a2aa2f23121f72"
+    },
+    {
+      "path": "media/r4-multiview-20261021.2/activity-A01.mp3",
+      "sha256": "b8f5ec3a6132eff20ac6d706940d3505fe3e980a8503a66e72a7b3a7bab29435"
+    },
+    {
+      "path": "media/r4-multiview-20261021.2/activity-A02.mp3",
+      "sha256": "64c2bb975c1a578e43b3872ea115fd30448d3ef213cffbfad9a5d7e982899883"
+    },
+    {
+      "path": "media/r4-multiview-20261021.2/activity-C01.mp3",
+      "sha256": "5c127f8203de28d77ee3cd88c681faf28e1d3327113c70470034ad9b619f03be"
+    },
+    {
+      "path": "media/r4-multiview-20261021.2/activity-C02.mp3",
+      "sha256": "6550d4cff9b781e680d6e6f60464cba9836a2b802a814934e89443b841e2ac47"
+    },
+    {
+      "path": "media/r4-multiview-20261021.2/activity-C03.mp3",
+      "sha256": "f2f37cb53cefe9c257d326e8af3e250fcf8e5435a1dc290ca9546fdb5a6fd676"
+    },
+    {
+      "path": "media/r4-multiview-20261021.2/activity-E03.mp3",
+      "sha256": "a94211b4204239408e3e036cc0f7e06483b0edf22c16ba7da8c4d49735260a3c"
+    },
+    {
+      "path": "media/r4-multiview-20261021.2/activity-H01.mp3",
+      "sha256": "5b49c09dd4864e1b13208061c1c60f9f3f7c684095c1ccd68b84e7dd6eebac99"
+    },
+    {
+      "path": "media/r4-multiview-20261021.2/activity-H02.mp3",
+      "sha256": "ead263185b1acea8c95f897b54fe3f73b7cc300747055f28958cf3784a9379ec"
+    },
+    {
+      "path": "media/r4-multiview-20261021.2/activity-H03.mp3",
+      "sha256": "7f4ed5e7f6325bcdba0188be393500451dbd0e18d43fb25cc7d8ddf25796c5f6"
+    },
+    {
+      "path": "media/r4-multiview-20261021.2/activity-L01.mp3",
+      "sha256": "604ca9743a3b140e7a4736cd91b22af16fcf72595dc99a1dee1f34cb9527578d"
+    },
+    {
+      "path": "media/r4-multiview-20261021.2/activity-L02.mp3",
+      "sha256": "85e830bde4c414d447ea4f2357766ac7279f1d66a5a7c79779f3893bd93f2870"
+    },
+    {
+      "path": "media/r4-multiview-20261021.2/activity-L03.mp3",
+      "sha256": "8a317d5622664b094f4ce3831c0197753978548296ad16c5c95d7e56582f08d0"
+    },
+    {
+      "path": "media/r4-multiview-20261021.2/activity-M02.mp3",
+      "sha256": "3ab00e7b9de63ea240db9f5e674068c72a157e76a2ac8684a708d47cf9f71295"
+    },
+    {
+      "path": "media/r4-multiview-20261021.2/activity-M03.mp3",
+      "sha256": "23e3a251e2a9cd5cfe3c1bf9c6d7b35b251929f0d51cc15cbcef1ded4e14b7e2"
+    },
+    {
+      "path": "media/r4-multiview-20261021.2/activity-M04.mp3",
+      "sha256": "9a5f829ccaca645ef7801891a3853009d6ce0e7fdb1263555810f0291304386a"
+    },
+    {
+      "path": "media/r4-multiview-20261021.2/activity-P01.mp3",
+      "sha256": "6b2475cbf6bb4c48a3563101e179c59237988b0a2dd93be6c525648836409c8a"
+    },
+    {
+      "path": "media/r4-multiview-20261021.2/activity-S01.mp3",
+      "sha256": "b8aa53777963d0f86dfb061a7da52ae044f7a4e49154c83212c6546324a9a0a9"
+    },
+    {
+      "path": "media/r4-multiview-20261021.2/activity-S02.mp3",
+      "sha256": "e169546930020f1ea6afcc54d7de6a4265a4943eaa6d4109149769afebe0d267"
+    },
+    {
+      "path": "media/r4-multiview-20261021.2/activity-S03.mp3",
+      "sha256": "a43813171bb8c84166508cb34e395790a6d3131196bc7fcfb3983f3acd639767"
+    },
+    {
+      "path": "media/r4-multiview-20261021.2/activity-T01.mp3",
+      "sha256": "d6459011ce3324a5f391d7fb8b59660360dcfc427fa4eea2a27905cf4975f2f3"
+    },
+    {
+      "path": "media/r4-multiview-20261021.2/activity-T02.mp3",
+      "sha256": "07b8768504b20fd5385a3b48b15ee356c651db05adc0ac8e377b1c3b22876e54"
+    },
+    {
+      "path": "media/r4-multiview-20261021.2/activity-T03.mp3",
+      "sha256": "325f8af24eb5347cef17afb6e5419e61f936128fc411c153fcfb74180d1936ea"
+    },
+    {
+      "path": "media/r4-multiview-20261021.2/activity-T04.mp3",
+      "sha256": "cd51296634e1bca055fbfa3aa0e0721ac69e233ee7f22c80b99da1d3f89f8776"
+    },
+    {
+      "path": "media/r4-multiview-20261021.2/hint-A01.mp3",
+      "sha256": "12490739d773c11b9c987f1b29db08b7df101ee2253d1faaf12036b7ec1474b3"
+    },
+    {
+      "path": "media/r4-multiview-20261021.2/hint-A02.mp3",
+      "sha256": "b74a22a504d17aaa99921ba9ad567cf47d2050e380fcc06d2abc38ca8c9f5822"
+    },
+    {
+      "path": "media/r4-multiview-20261021.2/hint-C01.mp3",
+      "sha256": "916fd5db5f9522ac674dcd4dd243448b1177c9115b038687c794ecbc9e31d4c0"
+    },
+    {
+      "path": "media/r4-multiview-20261021.2/hint-C02.mp3",
+      "sha256": "6b487bafeda293f65099010b4705a161af78ea89b64e6bff6ec90b1af6852d2d"
+    },
+    {
+      "path": "media/r4-multiview-20261021.2/hint-C03.mp3",
+      "sha256": "e707ab5c0f2f3d68b38b1815996a3d6313bc60a1916bc32e2b2172948c124ba7"
+    },
+    {
+      "path": "media/r4-multiview-20261021.2/hint-E03.mp3",
+      "sha256": "4c9433280c3b9c8dee6a96a8acb4e947c05b6d211579693c7a46a1573d8e678b"
+    },
+    {
+      "path": "media/r4-multiview-20261021.2/hint-H01.mp3",
+      "sha256": "7db1be660c064bba657e96445ca2c1794fe730e40dfd2a0e184fc17f7c5fd038"
+    },
+    {
+      "path": "media/r4-multiview-20261021.2/hint-H02.mp3",
+      "sha256": "0589f760058005ef6f172085f4283efb7961c4240e7d8ad9b108de77013e8ed5"
+    },
+    {
+      "path": "media/r4-multiview-20261021.2/hint-H03.mp3",
+      "sha256": "d676c32630fc6ff338dae31704feb26832102ef9e32f6434478e50fb56ea5d0b"
+    },
+    {
+      "path": "media/r4-multiview-20261021.2/hint-L01.mp3",
+      "sha256": "b784088a7fad9d6a008974a2ce8e48eb4fa841def1ebaba723a1ffa4722b5241"
+    },
+    {
+      "path": "media/r4-multiview-20261021.2/hint-L02.mp3",
+      "sha256": "09e882082063a0285b44c37220ce4d8c12e9499c0adb2aa5a5dd3a0849e364ca"
+    },
+    {
+      "path": "media/r4-multiview-20261021.2/hint-L03.mp3",
+      "sha256": "6de7ed39bcd2402c4abef6d88772442692950c7b25631c18be5e79ebd7873eb6"
+    },
+    {
+      "path": "media/r4-multiview-20261021.2/hint-M02.mp3",
+      "sha256": "0c0a2bdb719ae18d7f2061e6005d58676f82bc5f521d8c2f8fd1907169748e9b"
+    },
+    {
+      "path": "media/r4-multiview-20261021.2/hint-M03.mp3",
+      "sha256": "78bbb56dcecf94e8ceee2cf475eca16b6e36a7b4904a7213f48e03759684167d"
+    },
+    {
+      "path": "media/r4-multiview-20261021.2/hint-M04.mp3",
+      "sha256": "81929ed6225bbbbb871adfcf68972bf9f7d3acad37ee37e439fa50369ff5b9d3"
+    },
+    {
+      "path": "media/r4-multiview-20261021.2/hint-P01.mp3",
+      "sha256": "4681b1ef6232e52e8e785877720a916efd9c8f18d81028a0e3c4e1a91fb1b998"
+    },
+    {
+      "path": "media/r4-multiview-20261021.2/hint-S01.mp3",
+      "sha256": "3507d9a03eac792a6a9c85ff5a1983c1f9ba5fe7e641dcfa55b9142bd1b1fcbe"
+    },
+    {
+      "path": "media/r4-multiview-20261021.2/hint-S02.mp3",
+      "sha256": "5c9772efdbe9ecade513dae9065bed2911b3aa1fab29b9a1dd363b63dcc28794"
+    },
+    {
+      "path": "media/r4-multiview-20261021.2/hint-S03.mp3",
+      "sha256": "b95a3bd2ff6b60be1cff6ffbceb161d9e9c649dab1ce9f1afaf862ece1a5f18d"
+    },
+    {
+      "path": "media/r4-multiview-20261021.2/hint-T01.mp3",
+      "sha256": "a50369c6bc2b966e7958419e3feaaaf067fc624a990b9c2bfacd90cde500306f"
+    },
+    {
+      "path": "media/r4-multiview-20261021.2/hint-T02.mp3",
+      "sha256": "95fda7dc9fb5def0a3447e09c9f6545583ecb2eddfabb033568f18ece7c448b3"
+    },
+    {
+      "path": "media/r4-multiview-20261021.2/hint-T03.mp3",
+      "sha256": "ba85f740669e90257334951720f93454854508d42109da23fffca690ceb5e795"
+    },
+    {
+      "path": "media/r4-multiview-20261021.2/hint-T04.mp3",
+      "sha256": "6fb6b70948d38882142855eb70e87eddb11b31332bf6f4d7a0a2aa2f23121f72"
+    },
+    {
+      "path": "media/r5-showcase-20261022.1/activity-A01.mp3",
+      "sha256": "b8f5ec3a6132eff20ac6d706940d3505fe3e980a8503a66e72a7b3a7bab29435"
+    },
+    {
+      "path": "media/r5-showcase-20261022.1/activity-A02.mp3",
+      "sha256": "64c2bb975c1a578e43b3872ea115fd30448d3ef213cffbfad9a5d7e982899883"
+    },
+    {
+      "path": "media/r5-showcase-20261022.1/activity-C01.mp3",
+      "sha256": "5c127f8203de28d77ee3cd88c681faf28e1d3327113c70470034ad9b619f03be"
+    },
+    {
+      "path": "media/r5-showcase-20261022.1/activity-C02.mp3",
+      "sha256": "6550d4cff9b781e680d6e6f60464cba9836a2b802a814934e89443b841e2ac47"
+    },
+    {
+      "path": "media/r5-showcase-20261022.1/activity-C03.mp3",
+      "sha256": "f2f37cb53cefe9c257d326e8af3e250fcf8e5435a1dc290ca9546fdb5a6fd676"
+    },
+    {
+      "path": "media/r5-showcase-20261022.1/activity-E03.mp3",
+      "sha256": "a94211b4204239408e3e036cc0f7e06483b0edf22c16ba7da8c4d49735260a3c"
+    },
+    {
+      "path": "media/r5-showcase-20261022.1/activity-H01.mp3",
+      "sha256": "5b49c09dd4864e1b13208061c1c60f9f3f7c684095c1ccd68b84e7dd6eebac99"
+    },
+    {
+      "path": "media/r5-showcase-20261022.1/activity-H02.mp3",
+      "sha256": "ead263185b1acea8c95f897b54fe3f73b7cc300747055f28958cf3784a9379ec"
+    },
+    {
+      "path": "media/r5-showcase-20261022.1/activity-H03.mp3",
+      "sha256": "7f4ed5e7f6325bcdba0188be393500451dbd0e18d43fb25cc7d8ddf25796c5f6"
+    },
+    {
+      "path": "media/r5-showcase-20261022.1/activity-L01.mp3",
+      "sha256": "604ca9743a3b140e7a4736cd91b22af16fcf72595dc99a1dee1f34cb9527578d"
+    },
+    {
+      "path": "media/r5-showcase-20261022.1/activity-L02.mp3",
+      "sha256": "85e830bde4c414d447ea4f2357766ac7279f1d66a5a7c79779f3893bd93f2870"
+    },
+    {
+      "path": "media/r5-showcase-20261022.1/activity-L03.mp3",
+      "sha256": "8a317d5622664b094f4ce3831c0197753978548296ad16c5c95d7e56582f08d0"
+    },
+    {
+      "path": "media/r5-showcase-20261022.1/activity-M02.mp3",
+      "sha256": "3ab00e7b9de63ea240db9f5e674068c72a157e76a2ac8684a708d47cf9f71295"
+    },
+    {
+      "path": "media/r5-showcase-20261022.1/activity-M03.mp3",
+      "sha256": "23e3a251e2a9cd5cfe3c1bf9c6d7b35b251929f0d51cc15cbcef1ded4e14b7e2"
+    },
+    {
+      "path": "media/r5-showcase-20261022.1/activity-M04.mp3",
+      "sha256": "9a5f829ccaca645ef7801891a3853009d6ce0e7fdb1263555810f0291304386a"
+    },
+    {
+      "path": "media/r5-showcase-20261022.1/activity-P01.mp3",
+      "sha256": "6b2475cbf6bb4c48a3563101e179c59237988b0a2dd93be6c525648836409c8a"
+    },
+    {
+      "path": "media/r5-showcase-20261022.1/activity-S01.mp3",
+      "sha256": "b8aa53777963d0f86dfb061a7da52ae044f7a4e49154c83212c6546324a9a0a9"
+    },
+    {
+      "path": "media/r5-showcase-20261022.1/activity-S02.mp3",
+      "sha256": "e169546930020f1ea6afcc54d7de6a4265a4943eaa6d4109149769afebe0d267"
+    },
+    {
+      "path": "media/r5-showcase-20261022.1/activity-S03.mp3",
+      "sha256": "a43813171bb8c84166508cb34e395790a6d3131196bc7fcfb3983f3acd639767"
+    },
+    {
+      "path": "media/r5-showcase-20261022.1/activity-T01.mp3",
+      "sha256": "d6459011ce3324a5f391d7fb8b59660360dcfc427fa4eea2a27905cf4975f2f3"
+    },
+    {
+      "path": "media/r5-showcase-20261022.1/activity-T02.mp3",
+      "sha256": "07b8768504b20fd5385a3b48b15ee356c651db05adc0ac8e377b1c3b22876e54"
+    },
+    {
+      "path": "media/r5-showcase-20261022.1/activity-T03.mp3",
+      "sha256": "325f8af24eb5347cef17afb6e5419e61f936128fc411c153fcfb74180d1936ea"
+    },
+    {
+      "path": "media/r5-showcase-20261022.1/activity-T04.mp3",
+      "sha256": "cd51296634e1bca055fbfa3aa0e0721ac69e233ee7f22c80b99da1d3f89f8776"
+    },
+    {
+      "path": "media/r5-showcase-20261022.1/hint-A01.mp3",
+      "sha256": "12490739d773c11b9c987f1b29db08b7df101ee2253d1faaf12036b7ec1474b3"
+    },
+    {
+      "path": "media/r5-showcase-20261022.1/hint-A02.mp3",
+      "sha256": "b74a22a504d17aaa99921ba9ad567cf47d2050e380fcc06d2abc38ca8c9f5822"
+    },
+    {
+      "path": "media/r5-showcase-20261022.1/hint-C01.mp3",
+      "sha256": "916fd5db5f9522ac674dcd4dd243448b1177c9115b038687c794ecbc9e31d4c0"
+    },
+    {
+      "path": "media/r5-showcase-20261022.1/hint-C02.mp3",
+      "sha256": "6b487bafeda293f65099010b4705a161af78ea89b64e6bff6ec90b1af6852d2d"
+    },
+    {
+      "path": "media/r5-showcase-20261022.1/hint-C03.mp3",
+      "sha256": "e707ab5c0f2f3d68b38b1815996a3d6313bc60a1916bc32e2b2172948c124ba7"
+    },
+    {
+      "path": "media/r5-showcase-20261022.1/hint-E03.mp3",
+      "sha256": "4c9433280c3b9c8dee6a96a8acb4e947c05b6d211579693c7a46a1573d8e678b"
+    },
+    {
+      "path": "media/r5-showcase-20261022.1/hint-H01.mp3",
+      "sha256": "7db1be660c064bba657e96445ca2c1794fe730e40dfd2a0e184fc17f7c5fd038"
+    },
+    {
+      "path": "media/r5-showcase-20261022.1/hint-H02.mp3",
+      "sha256": "0589f760058005ef6f172085f4283efb7961c4240e7d8ad9b108de77013e8ed5"
+    },
+    {
+      "path": "media/r5-showcase-20261022.1/hint-H03.mp3",
+      "sha256": "d676c32630fc6ff338dae31704feb26832102ef9e32f6434478e50fb56ea5d0b"
+    },
+    {
+      "path": "media/r5-showcase-20261022.1/hint-L01.mp3",
+      "sha256": "b784088a7fad9d6a008974a2ce8e48eb4fa841def1ebaba723a1ffa4722b5241"
+    },
+    {
+      "path": "media/r5-showcase-20261022.1/hint-L02.mp3",
+      "sha256": "09e882082063a0285b44c37220ce4d8c12e9499c0adb2aa5a5dd3a0849e364ca"
+    },
+    {
+      "path": "media/r5-showcase-20261022.1/hint-L03.mp3",
+      "sha256": "6de7ed39bcd2402c4abef6d88772442692950c7b25631c18be5e79ebd7873eb6"
+    },
+    {
+      "path": "media/r5-showcase-20261022.1/hint-M02.mp3",
+      "sha256": "0c0a2bdb719ae18d7f2061e6005d58676f82bc5f521d8c2f8fd1907169748e9b"
+    },
+    {
+      "path": "media/r5-showcase-20261022.1/hint-M03.mp3",
+      "sha256": "78bbb56dcecf94e8ceee2cf475eca16b6e36a7b4904a7213f48e03759684167d"
+    },
+    {
+      "path": "media/r5-showcase-20261022.1/hint-M04.mp3",
+      "sha256": "81929ed6225bbbbb871adfcf68972bf9f7d3acad37ee37e439fa50369ff5b9d3"
+    },
+    {
+      "path": "media/r5-showcase-20261022.1/hint-P01.mp3",
+      "sha256": "4681b1ef6232e52e8e785877720a916efd9c8f18d81028a0e3c4e1a91fb1b998"
+    },
+    {
+      "path": "media/r5-showcase-20261022.1/hint-S01.mp3",
+      "sha256": "3507d9a03eac792a6a9c85ff5a1983c1f9ba5fe7e641dcfa55b9142bd1b1fcbe"
+    },
+    {
+      "path": "media/r5-showcase-20261022.1/hint-S02.mp3",
+      "sha256": "5c9772efdbe9ecade513dae9065bed2911b3aa1fab29b9a1dd363b63dcc28794"
+    },
+    {
+      "path": "media/r5-showcase-20261022.1/hint-S03.mp3",
+      "sha256": "b95a3bd2ff6b60be1cff6ffbceb161d9e9c649dab1ce9f1afaf862ece1a5f18d"
+    },
+    {
+      "path": "media/r5-showcase-20261022.1/hint-T01.mp3",
+      "sha256": "a50369c6bc2b966e7958419e3feaaaf067fc624a990b9c2bfacd90cde500306f"
+    },
+    {
+      "path": "media/r5-showcase-20261022.1/hint-T02.mp3",
+      "sha256": "95fda7dc9fb5def0a3447e09c9f6545583ecb2eddfabb033568f18ece7c448b3"
+    },
+    {
+      "path": "media/r5-showcase-20261022.1/hint-T03.mp3",
+      "sha256": "ba85f740669e90257334951720f93454854508d42109da23fffca690ceb5e795"
+    },
+    {
+      "path": "media/r5-showcase-20261022.1/hint-T04.mp3",
+      "sha256": "6fb6b70948d38882142855eb70e87eddb11b31332bf6f4d7a0a2aa2f23121f72"
+    },
+    {
+      "path": "media/r5-showcase-20261022.2/activity-A01.mp3",
+      "sha256": "b8f5ec3a6132eff20ac6d706940d3505fe3e980a8503a66e72a7b3a7bab29435"
+    },
+    {
+      "path": "media/r5-showcase-20261022.2/activity-A02.mp3",
+      "sha256": "64c2bb975c1a578e43b3872ea115fd30448d3ef213cffbfad9a5d7e982899883"
+    },
+    {
+      "path": "media/r5-showcase-20261022.2/activity-C01.mp3",
+      "sha256": "5c127f8203de28d77ee3cd88c681faf28e1d3327113c70470034ad9b619f03be"
+    },
+    {
+      "path": "media/r5-showcase-20261022.2/activity-C02.mp3",
+      "sha256": "6550d4cff9b781e680d6e6f60464cba9836a2b802a814934e89443b841e2ac47"
+    },
+    {
+      "path": "media/r5-showcase-20261022.2/activity-C03.mp3",
+      "sha256": "f2f37cb53cefe9c257d326e8af3e250fcf8e5435a1dc290ca9546fdb5a6fd676"
+    },
+    {
+      "path": "media/r5-showcase-20261022.2/activity-E03.mp3",
+      "sha256": "a94211b4204239408e3e036cc0f7e06483b0edf22c16ba7da8c4d49735260a3c"
+    },
+    {
+      "path": "media/r5-showcase-20261022.2/activity-H01.mp3",
+      "sha256": "5b49c09dd4864e1b13208061c1c60f9f3f7c684095c1ccd68b84e7dd6eebac99"
+    },
+    {
+      "path": "media/r5-showcase-20261022.2/activity-H02.mp3",
+      "sha256": "ead263185b1acea8c95f897b54fe3f73b7cc300747055f28958cf3784a9379ec"
+    },
+    {
+      "path": "media/r5-showcase-20261022.2/activity-H03.mp3",
+      "sha256": "7f4ed5e7f6325bcdba0188be393500451dbd0e18d43fb25cc7d8ddf25796c5f6"
+    },
+    {
+      "path": "media/r5-showcase-20261022.2/activity-L01.mp3",
+      "sha256": "604ca9743a3b140e7a4736cd91b22af16fcf72595dc99a1dee1f34cb9527578d"
+    },
+    {
+      "path": "media/r5-showcase-20261022.2/activity-L02.mp3",
+      "sha256": "85e830bde4c414d447ea4f2357766ac7279f1d66a5a7c79779f3893bd93f2870"
+    },
+    {
+      "path": "media/r5-showcase-20261022.2/activity-L03.mp3",
+      "sha256": "8a317d5622664b094f4ce3831c0197753978548296ad16c5c95d7e56582f08d0"
+    },
+    {
+      "path": "media/r5-showcase-20261022.2/activity-M02.mp3",
+      "sha256": "3ab00e7b9de63ea240db9f5e674068c72a157e76a2ac8684a708d47cf9f71295"
+    },
+    {
+      "path": "media/r5-showcase-20261022.2/activity-M03.mp3",
+      "sha256": "23e3a251e2a9cd5cfe3c1bf9c6d7b35b251929f0d51cc15cbcef1ded4e14b7e2"
+    },
+    {
+      "path": "media/r5-showcase-20261022.2/activity-M04.mp3",
+      "sha256": "9a5f829ccaca645ef7801891a3853009d6ce0e7fdb1263555810f0291304386a"
+    },
+    {
+      "path": "media/r5-showcase-20261022.2/activity-P01.mp3",
+      "sha256": "6b2475cbf6bb4c48a3563101e179c59237988b0a2dd93be6c525648836409c8a"
+    },
+    {
+      "path": "media/r5-showcase-20261022.2/activity-S01.mp3",
+      "sha256": "b8aa53777963d0f86dfb061a7da52ae044f7a4e49154c83212c6546324a9a0a9"
+    },
+    {
+      "path": "media/r5-showcase-20261022.2/activity-S02.mp3",
+      "sha256": "e169546930020f1ea6afcc54d7de6a4265a4943eaa6d4109149769afebe0d267"
+    },
+    {
+      "path": "media/r5-showcase-20261022.2/activity-S03.mp3",
+      "sha256": "a43813171bb8c84166508cb34e395790a6d3131196bc7fcfb3983f3acd639767"
+    },
+    {
+      "path": "media/r5-showcase-20261022.2/activity-T01.mp3",
+      "sha256": "d6459011ce3324a5f391d7fb8b59660360dcfc427fa4eea2a27905cf4975f2f3"
+    },
+    {
+      "path": "media/r5-showcase-20261022.2/activity-T02.mp3",
+      "sha256": "07b8768504b20fd5385a3b48b15ee356c651db05adc0ac8e377b1c3b22876e54"
+    },
+    {
+      "path": "media/r5-showcase-20261022.2/activity-T03.mp3",
+      "sha256": "325f8af24eb5347cef17afb6e5419e61f936128fc411c153fcfb74180d1936ea"
+    },
+    {
+      "path": "media/r5-showcase-20261022.2/activity-T04.mp3",
+      "sha256": "cd51296634e1bca055fbfa3aa0e0721ac69e233ee7f22c80b99da1d3f89f8776"
+    },
+    {
+      "path": "media/r5-showcase-20261022.2/hint-A01.mp3",
+      "sha256": "12490739d773c11b9c987f1b29db08b7df101ee2253d1faaf12036b7ec1474b3"
+    },
+    {
+      "path": "media/r5-showcase-20261022.2/hint-A02.mp3",
+      "sha256": "b74a22a504d17aaa99921ba9ad567cf47d2050e380fcc06d2abc38ca8c9f5822"
+    },
+    {
+      "path": "media/r5-showcase-20261022.2/hint-C01.mp3",
+      "sha256": "916fd5db5f9522ac674dcd4dd243448b1177c9115b038687c794ecbc9e31d4c0"
+    },
+    {
+      "path": "media/r5-showcase-20261022.2/hint-C02.mp3",
+      "sha256": "6b487bafeda293f65099010b4705a161af78ea89b64e6bff6ec90b1af6852d2d"
+    },
+    {
+      "path": "media/r5-showcase-20261022.2/hint-C03.mp3",
+      "sha256": "e707ab5c0f2f3d68b38b1815996a3d6313bc60a1916bc32e2b2172948c124ba7"
+    },
+    {
+      "path": "media/r5-showcase-20261022.2/hint-E03.mp3",
+      "sha256": "4c9433280c3b9c8dee6a96a8acb4e947c05b6d211579693c7a46a1573d8e678b"
+    },
+    {
+      "path": "media/r5-showcase-20261022.2/hint-H01.mp3",
+      "sha256": "7db1be660c064bba657e96445ca2c1794fe730e40dfd2a0e184fc17f7c5fd038"
+    },
+    {
+      "path": "media/r5-showcase-20261022.2/hint-H02.mp3",
+      "sha256": "0589f760058005ef6f172085f4283efb7961c4240e7d8ad9b108de77013e8ed5"
+    },
+    {
+      "path": "media/r5-showcase-20261022.2/hint-H03.mp3",
+      "sha256": "d676c32630fc6ff338dae31704feb26832102ef9e32f6434478e50fb56ea5d0b"
+    },
+    {
+      "path": "media/r5-showcase-20261022.2/hint-L01.mp3",
+      "sha256": "b784088a7fad9d6a008974a2ce8e48eb4fa841def1ebaba723a1ffa4722b5241"
+    },
+    {
+      "path": "media/r5-showcase-20261022.2/hint-L02.mp3",
+      "sha256": "09e882082063a0285b44c37220ce4d8c12e9499c0adb2aa5a5dd3a0849e364ca"
+    },
+    {
+      "path": "media/r5-showcase-20261022.2/hint-L03.mp3",
+      "sha256": "6de7ed39bcd2402c4abef6d88772442692950c7b25631c18be5e79ebd7873eb6"
+    },
+    {
+      "path": "media/r5-showcase-20261022.2/hint-M02.mp3",
+      "sha256": "0c0a2bdb719ae18d7f2061e6005d58676f82bc5f521d8c2f8fd1907169748e9b"
+    },
+    {
+      "path": "media/r5-showcase-20261022.2/hint-M03.mp3",
+      "sha256": "78bbb56dcecf94e8ceee2cf475eca16b6e36a7b4904a7213f48e03759684167d"
+    },
+    {
+      "path": "media/r5-showcase-20261022.2/hint-M04.mp3",
+      "sha256": "81929ed6225bbbbb871adfcf68972bf9f7d3acad37ee37e439fa50369ff5b9d3"
+    },
+    {
+      "path": "media/r5-showcase-20261022.2/hint-P01.mp3",
+      "sha256": "4681b1ef6232e52e8e785877720a916efd9c8f18d81028a0e3c4e1a91fb1b998"
+    },
+    {
+      "path": "media/r5-showcase-20261022.2/hint-S01.mp3",
+      "sha256": "3507d9a03eac792a6a9c85ff5a1983c1f9ba5fe7e641dcfa55b9142bd1b1fcbe"
+    },
+    {
+      "path": "media/r5-showcase-20261022.2/hint-S02.mp3",
+      "sha256": "5c9772efdbe9ecade513dae9065bed2911b3aa1fab29b9a1dd363b63dcc28794"
+    },
+    {
+      "path": "media/r5-showcase-20261022.2/hint-S03.mp3",
+      "sha256": "b95a3bd2ff6b60be1cff6ffbceb161d9e9c649dab1ce9f1afaf862ece1a5f18d"
+    },
+    {
+      "path": "media/r5-showcase-20261022.2/hint-T01.mp3",
+      "sha256": "a50369c6bc2b966e7958419e3feaaaf067fc624a990b9c2bfacd90cde500306f"
+    },
+    {
+      "path": "media/r5-showcase-20261022.2/hint-T02.mp3",
+      "sha256": "95fda7dc9fb5def0a3447e09c9f6545583ecb2eddfabb033568f18ece7c448b3"
+    },
+    {
+      "path": "media/r5-showcase-20261022.2/hint-T03.mp3",
+      "sha256": "ba85f740669e90257334951720f93454854508d42109da23fffca690ceb5e795"
+    },
+    {
+      "path": "media/r5-showcase-20261022.2/hint-T04.mp3",
+      "sha256": "6fb6b70948d38882142855eb70e87eddb11b31332bf6f4d7a0a2aa2f23121f72"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.0/activity-A01.mp3",
+      "sha256": "b8f5ec3a6132eff20ac6d706940d3505fe3e980a8503a66e72a7b3a7bab29435"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.0/activity-A02.mp3",
+      "sha256": "64c2bb975c1a578e43b3872ea115fd30448d3ef213cffbfad9a5d7e982899883"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.0/activity-C01.mp3",
+      "sha256": "5c127f8203de28d77ee3cd88c681faf28e1d3327113c70470034ad9b619f03be"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.0/activity-C02.mp3",
+      "sha256": "6550d4cff9b781e680d6e6f60464cba9836a2b802a814934e89443b841e2ac47"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.0/activity-C03.mp3",
+      "sha256": "f2f37cb53cefe9c257d326e8af3e250fcf8e5435a1dc290ca9546fdb5a6fd676"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.0/activity-E03.mp3",
+      "sha256": "a94211b4204239408e3e036cc0f7e06483b0edf22c16ba7da8c4d49735260a3c"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.0/activity-H01.mp3",
+      "sha256": "5b49c09dd4864e1b13208061c1c60f9f3f7c684095c1ccd68b84e7dd6eebac99"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.0/activity-H02.mp3",
+      "sha256": "ead263185b1acea8c95f897b54fe3f73b7cc300747055f28958cf3784a9379ec"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.0/activity-H03.mp3",
+      "sha256": "7f4ed5e7f6325bcdba0188be393500451dbd0e18d43fb25cc7d8ddf25796c5f6"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.0/activity-L01.mp3",
+      "sha256": "604ca9743a3b140e7a4736cd91b22af16fcf72595dc99a1dee1f34cb9527578d"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.0/activity-L02.mp3",
+      "sha256": "85e830bde4c414d447ea4f2357766ac7279f1d66a5a7c79779f3893bd93f2870"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.0/activity-L03.mp3",
+      "sha256": "8a317d5622664b094f4ce3831c0197753978548296ad16c5c95d7e56582f08d0"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.0/activity-M02.mp3",
+      "sha256": "3ab00e7b9de63ea240db9f5e674068c72a157e76a2ac8684a708d47cf9f71295"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.0/activity-M03.mp3",
+      "sha256": "23e3a251e2a9cd5cfe3c1bf9c6d7b35b251929f0d51cc15cbcef1ded4e14b7e2"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.0/activity-M04.mp3",
+      "sha256": "9a5f829ccaca645ef7801891a3853009d6ce0e7fdb1263555810f0291304386a"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.0/activity-P01.mp3",
+      "sha256": "6b2475cbf6bb4c48a3563101e179c59237988b0a2dd93be6c525648836409c8a"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.0/activity-S01.mp3",
+      "sha256": "b8aa53777963d0f86dfb061a7da52ae044f7a4e49154c83212c6546324a9a0a9"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.0/activity-S02.mp3",
+      "sha256": "e169546930020f1ea6afcc54d7de6a4265a4943eaa6d4109149769afebe0d267"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.0/activity-S03.mp3",
+      "sha256": "a43813171bb8c84166508cb34e395790a6d3131196bc7fcfb3983f3acd639767"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.0/activity-T01.mp3",
+      "sha256": "d6459011ce3324a5f391d7fb8b59660360dcfc427fa4eea2a27905cf4975f2f3"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.0/activity-T02.mp3",
+      "sha256": "07b8768504b20fd5385a3b48b15ee356c651db05adc0ac8e377b1c3b22876e54"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.0/activity-T03.mp3",
+      "sha256": "325f8af24eb5347cef17afb6e5419e61f936128fc411c153fcfb74180d1936ea"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.0/activity-T04.mp3",
+      "sha256": "cd51296634e1bca055fbfa3aa0e0721ac69e233ee7f22c80b99da1d3f89f8776"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.0/hint-A01.mp3",
+      "sha256": "12490739d773c11b9c987f1b29db08b7df101ee2253d1faaf12036b7ec1474b3"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.0/hint-A02.mp3",
+      "sha256": "b74a22a504d17aaa99921ba9ad567cf47d2050e380fcc06d2abc38ca8c9f5822"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.0/hint-C01.mp3",
+      "sha256": "916fd5db5f9522ac674dcd4dd243448b1177c9115b038687c794ecbc9e31d4c0"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.0/hint-C02.mp3",
+      "sha256": "6b487bafeda293f65099010b4705a161af78ea89b64e6bff6ec90b1af6852d2d"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.0/hint-C03.mp3",
+      "sha256": "e707ab5c0f2f3d68b38b1815996a3d6313bc60a1916bc32e2b2172948c124ba7"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.0/hint-E03.mp3",
+      "sha256": "4c9433280c3b9c8dee6a96a8acb4e947c05b6d211579693c7a46a1573d8e678b"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.0/hint-H01.mp3",
+      "sha256": "7db1be660c064bba657e96445ca2c1794fe730e40dfd2a0e184fc17f7c5fd038"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.0/hint-H02.mp3",
+      "sha256": "0589f760058005ef6f172085f4283efb7961c4240e7d8ad9b108de77013e8ed5"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.0/hint-H03.mp3",
+      "sha256": "d676c32630fc6ff338dae31704feb26832102ef9e32f6434478e50fb56ea5d0b"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.0/hint-L01.mp3",
+      "sha256": "b784088a7fad9d6a008974a2ce8e48eb4fa841def1ebaba723a1ffa4722b5241"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.0/hint-L02.mp3",
+      "sha256": "09e882082063a0285b44c37220ce4d8c12e9499c0adb2aa5a5dd3a0849e364ca"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.0/hint-L03.mp3",
+      "sha256": "6de7ed39bcd2402c4abef6d88772442692950c7b25631c18be5e79ebd7873eb6"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.0/hint-M02.mp3",
+      "sha256": "0c0a2bdb719ae18d7f2061e6005d58676f82bc5f521d8c2f8fd1907169748e9b"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.0/hint-M03.mp3",
+      "sha256": "78bbb56dcecf94e8ceee2cf475eca16b6e36a7b4904a7213f48e03759684167d"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.0/hint-M04.mp3",
+      "sha256": "81929ed6225bbbbb871adfcf68972bf9f7d3acad37ee37e439fa50369ff5b9d3"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.0/hint-P01.mp3",
+      "sha256": "4681b1ef6232e52e8e785877720a916efd9c8f18d81028a0e3c4e1a91fb1b998"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.0/hint-S01.mp3",
+      "sha256": "3507d9a03eac792a6a9c85ff5a1983c1f9ba5fe7e641dcfa55b9142bd1b1fcbe"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.0/hint-S02.mp3",
+      "sha256": "5c9772efdbe9ecade513dae9065bed2911b3aa1fab29b9a1dd363b63dcc28794"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.0/hint-S03.mp3",
+      "sha256": "b95a3bd2ff6b60be1cff6ffbceb161d9e9c649dab1ce9f1afaf862ece1a5f18d"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.0/hint-T01.mp3",
+      "sha256": "a50369c6bc2b966e7958419e3feaaaf067fc624a990b9c2bfacd90cde500306f"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.0/hint-T02.mp3",
+      "sha256": "95fda7dc9fb5def0a3447e09c9f6545583ecb2eddfabb033568f18ece7c448b3"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.0/hint-T03.mp3",
+      "sha256": "ba85f740669e90257334951720f93454854508d42109da23fffca690ceb5e795"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.0/hint-T04.mp3",
+      "sha256": "6fb6b70948d38882142855eb70e87eddb11b31332bf6f4d7a0a2aa2f23121f72"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.1/activity-A01.mp3",
+      "sha256": "b8f5ec3a6132eff20ac6d706940d3505fe3e980a8503a66e72a7b3a7bab29435"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.1/activity-A02.mp3",
+      "sha256": "64c2bb975c1a578e43b3872ea115fd30448d3ef213cffbfad9a5d7e982899883"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.1/activity-C01.mp3",
+      "sha256": "5c127f8203de28d77ee3cd88c681faf28e1d3327113c70470034ad9b619f03be"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.1/activity-C02.mp3",
+      "sha256": "6550d4cff9b781e680d6e6f60464cba9836a2b802a814934e89443b841e2ac47"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.1/activity-C03.mp3",
+      "sha256": "f2f37cb53cefe9c257d326e8af3e250fcf8e5435a1dc290ca9546fdb5a6fd676"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.1/activity-E03.mp3",
+      "sha256": "a94211b4204239408e3e036cc0f7e06483b0edf22c16ba7da8c4d49735260a3c"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.1/activity-H01.mp3",
+      "sha256": "5b49c09dd4864e1b13208061c1c60f9f3f7c684095c1ccd68b84e7dd6eebac99"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.1/activity-H02.mp3",
+      "sha256": "ead263185b1acea8c95f897b54fe3f73b7cc300747055f28958cf3784a9379ec"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.1/activity-H03.mp3",
+      "sha256": "7f4ed5e7f6325bcdba0188be393500451dbd0e18d43fb25cc7d8ddf25796c5f6"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.1/activity-L01.mp3",
+      "sha256": "604ca9743a3b140e7a4736cd91b22af16fcf72595dc99a1dee1f34cb9527578d"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.1/activity-L02.mp3",
+      "sha256": "85e830bde4c414d447ea4f2357766ac7279f1d66a5a7c79779f3893bd93f2870"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.1/activity-L03.mp3",
+      "sha256": "8a317d5622664b094f4ce3831c0197753978548296ad16c5c95d7e56582f08d0"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.1/activity-M02.mp3",
+      "sha256": "3ab00e7b9de63ea240db9f5e674068c72a157e76a2ac8684a708d47cf9f71295"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.1/activity-M03.mp3",
+      "sha256": "23e3a251e2a9cd5cfe3c1bf9c6d7b35b251929f0d51cc15cbcef1ded4e14b7e2"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.1/activity-M04.mp3",
+      "sha256": "9a5f829ccaca645ef7801891a3853009d6ce0e7fdb1263555810f0291304386a"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.1/activity-P01.mp3",
+      "sha256": "6b2475cbf6bb4c48a3563101e179c59237988b0a2dd93be6c525648836409c8a"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.1/activity-S01.mp3",
+      "sha256": "b8aa53777963d0f86dfb061a7da52ae044f7a4e49154c83212c6546324a9a0a9"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.1/activity-S02.mp3",
+      "sha256": "e169546930020f1ea6afcc54d7de6a4265a4943eaa6d4109149769afebe0d267"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.1/activity-S03.mp3",
+      "sha256": "a43813171bb8c84166508cb34e395790a6d3131196bc7fcfb3983f3acd639767"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.1/activity-T01.mp3",
+      "sha256": "d6459011ce3324a5f391d7fb8b59660360dcfc427fa4eea2a27905cf4975f2f3"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.1/activity-T02.mp3",
+      "sha256": "07b8768504b20fd5385a3b48b15ee356c651db05adc0ac8e377b1c3b22876e54"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.1/activity-T03.mp3",
+      "sha256": "325f8af24eb5347cef17afb6e5419e61f936128fc411c153fcfb74180d1936ea"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.1/activity-T04.mp3",
+      "sha256": "cd51296634e1bca055fbfa3aa0e0721ac69e233ee7f22c80b99da1d3f89f8776"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.1/hint-A01.mp3",
+      "sha256": "12490739d773c11b9c987f1b29db08b7df101ee2253d1faaf12036b7ec1474b3"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.1/hint-A02.mp3",
+      "sha256": "b74a22a504d17aaa99921ba9ad567cf47d2050e380fcc06d2abc38ca8c9f5822"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.1/hint-C01.mp3",
+      "sha256": "916fd5db5f9522ac674dcd4dd243448b1177c9115b038687c794ecbc9e31d4c0"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.1/hint-C02.mp3",
+      "sha256": "6b487bafeda293f65099010b4705a161af78ea89b64e6bff6ec90b1af6852d2d"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.1/hint-C03.mp3",
+      "sha256": "e707ab5c0f2f3d68b38b1815996a3d6313bc60a1916bc32e2b2172948c124ba7"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.1/hint-E03.mp3",
+      "sha256": "4c9433280c3b9c8dee6a96a8acb4e947c05b6d211579693c7a46a1573d8e678b"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.1/hint-H01.mp3",
+      "sha256": "7db1be660c064bba657e96445ca2c1794fe730e40dfd2a0e184fc17f7c5fd038"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.1/hint-H02.mp3",
+      "sha256": "0589f760058005ef6f172085f4283efb7961c4240e7d8ad9b108de77013e8ed5"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.1/hint-H03.mp3",
+      "sha256": "d676c32630fc6ff338dae31704feb26832102ef9e32f6434478e50fb56ea5d0b"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.1/hint-L01.mp3",
+      "sha256": "b784088a7fad9d6a008974a2ce8e48eb4fa841def1ebaba723a1ffa4722b5241"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.1/hint-L02.mp3",
+      "sha256": "09e882082063a0285b44c37220ce4d8c12e9499c0adb2aa5a5dd3a0849e364ca"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.1/hint-L03.mp3",
+      "sha256": "6de7ed39bcd2402c4abef6d88772442692950c7b25631c18be5e79ebd7873eb6"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.1/hint-M02.mp3",
+      "sha256": "0c0a2bdb719ae18d7f2061e6005d58676f82bc5f521d8c2f8fd1907169748e9b"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.1/hint-M03.mp3",
+      "sha256": "78bbb56dcecf94e8ceee2cf475eca16b6e36a7b4904a7213f48e03759684167d"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.1/hint-M04.mp3",
+      "sha256": "81929ed6225bbbbb871adfcf68972bf9f7d3acad37ee37e439fa50369ff5b9d3"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.1/hint-P01.mp3",
+      "sha256": "4681b1ef6232e52e8e785877720a916efd9c8f18d81028a0e3c4e1a91fb1b998"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.1/hint-S01.mp3",
+      "sha256": "3507d9a03eac792a6a9c85ff5a1983c1f9ba5fe7e641dcfa55b9142bd1b1fcbe"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.1/hint-S02.mp3",
+      "sha256": "5c9772efdbe9ecade513dae9065bed2911b3aa1fab29b9a1dd363b63dcc28794"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.1/hint-S03.mp3",
+      "sha256": "b95a3bd2ff6b60be1cff6ffbceb161d9e9c649dab1ce9f1afaf862ece1a5f18d"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.1/hint-T01.mp3",
+      "sha256": "a50369c6bc2b966e7958419e3feaaaf067fc624a990b9c2bfacd90cde500306f"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.1/hint-T02.mp3",
+      "sha256": "95fda7dc9fb5def0a3447e09c9f6545583ecb2eddfabb033568f18ece7c448b3"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.1/hint-T03.mp3",
+      "sha256": "ba85f740669e90257334951720f93454854508d42109da23fffca690ceb5e795"
+    },
+    {
+      "path": "media/r9-toy-journey-0.9.1/hint-T04.mp3",
       "sha256": "6fb6b70948d38882142855eb70e87eddb11b31332bf6f4d7a0a2aa2f23121f72"
     }
   ]
