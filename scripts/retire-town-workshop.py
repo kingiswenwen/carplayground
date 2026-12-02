@@ -24,6 +24,16 @@ MEDIA = re.compile(r'media/(r[\w.-]+)/(?:(?:activity|hint)-[A-Z][0-9]{2}\.mp3|pl
 PRESERVED = {'poster/leaf.webp', 'poster/sun.webp', 'poster/star.webp', 'salon/lamp.webp', 'salon/flag.webp', 'salon/tree.webp'}
 
 
+def cloud_step(stage, operation, *args, object_key=None):
+    try:
+        return operation(*args)
+    except Exception as error:
+        error.retirement_stage = stage
+        if object_key is not None:
+            error.retirement_object = object_key
+        raise
+
+
 def reviewed_objects(plan, release, content):
     version_ids, rows, unique = set(), [], set()
     for field, pattern in [('entries', ENTRY), ('exclusiveChunks', CHUNK), ('exclusiveMedia', MEDIA)]:
@@ -47,8 +57,8 @@ def reviewed_objects(plan, release, content):
 
 
 def verify_live(cloud, release, content):
-    root = cloud.cdn_get('index.html')
-    current = cloud.origin_get('index.html')
+    root = cloud_step('read live CDN entry', cloud.cdn_get, 'index.html', object_key='index.html')
+    current = cloud_step('read live COS entry', cloud.origin_get, 'index.html', object_key='index.html')
     if not current or root['data'] != current['data']:
         raise ValueError('Origin and CDN entries differ')
     html = root['data'].decode('utf-8')
@@ -81,9 +91,10 @@ def retire(cloud, plan, release, content, remove, purge_paths, *, before_remove,
     verify_live(cloud, release, content)
 
     def preflight(row):
-        previous = cloud.origin_get(row['path'])
+        path = row['path']
+        previous = cloud_step('read reviewed COS object', cloud.origin_get, path, object_key=path)
         if previous and deployment.digest(previous['data']) != row['sha256']:
-            raise ValueError('Origin differs from reviewed bytes: ' + row['path'])
+            raise ValueError('Origin differs from reviewed bytes: ' + path)
         return previous is not None
 
     with ThreadPoolExecutor(max_workers=workers) as pool:
@@ -92,22 +103,27 @@ def retire(cloud, plan, release, content, remove, purge_paths, *, before_remove,
     before_remove()
     verify_live(cloud, release, content)
     # Check CDN permission on one exact old URL before changing any object.
-    purge_paths([rows[0]['path']])
+    first = rows[0]['path']
+    cloud_step('probe CDN URL refresh', purge_paths, [first], object_key=first)
     active = [row['path'] for row, found in zip(rows, existing) if found]
+
+    def remove_old(path):
+        cloud_step('delete reviewed COS object', remove, path, object_key=path)
+
     if active:
         # Attempt one verified old key first. A scoped role may have read access
         # without DeleteObject, and the root entry must stay intact either way.
-        remove(active[0])
+        remove_old(active[0])
         with ThreadPoolExecutor(max_workers=workers) as pool:
-            list(pool.map(remove, active[1:]))
+            list(pool.map(remove_old, active[1:]))
     paths = [row['path'] for row in rows]
-    purge_paths(paths)
+    cloud_step('refresh retired CDN URLs', purge_paths, paths)
 
     def retired(path):
-        if cloud.origin_get(path) is not None:
+        if cloud_step('verify retired COS object', cloud.origin_get, path, object_key=path) is not None:
             return False
         try:
-            cloud.cdn_get(path)
+            cloud_step('verify retired CDN URL', cloud.cdn_get, path, object_key=path)
         except deployment.DeliveryHTTPError as error:
             return error.status == 404
         return False
@@ -160,6 +176,10 @@ if __name__ == '__main__':
             print(error, file=sys.stderr)
         else:
             details = deployment.transport_details(error)
+            for attribute, field in [('retirement_stage', 'stage'), ('retirement_object', 'objectKey')]:
+                value = getattr(error, attribute, None)
+                if value is not None:
+                    details[field] = value
             get_code = getattr(error, 'get_code', None)
             if callable(get_code) and re.fullmatch(r'[A-Za-z0-9_.-]{1,128}', str(get_code())):
                 details['code'] = get_code()
