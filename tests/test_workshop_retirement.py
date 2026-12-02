@@ -80,8 +80,35 @@ class RetirementTest(unittest.TestCase):
         def denied(_):
             raise PermissionError('no cache permission')
 
-        with self.assertRaises(PermissionError):
+        with self.assertRaises(PermissionError) as failure:
             self.run_plan(denied)
+        self.assertEqual(failure.exception.retirement_stage, 'probe CDN URL refresh')
+        self.assertEqual(failure.exception.retirement_object, INDEX)
+        self.assertEqual(self.cloud.removed, [])
+
+    def test_log_distinguishes_cos_read_denial_from_delete_denial(self):
+        read = self.cloud.origin_get
+
+        def deny_old_read(path):
+            if path == INDEX:
+                raise PermissionError('read denied')
+            return read(path)
+
+        self.cloud.origin_get = deny_old_read
+        with self.assertRaises(PermissionError) as failure:
+            self.run_plan()
+        self.assertEqual(failure.exception.retirement_stage, 'read reviewed COS object')
+        self.assertEqual(failure.exception.retirement_object, INDEX)
+
+        def deny_delete(_path):
+            raise PermissionError('delete denied')
+
+        self.cloud.origin_get = read
+        self.cloud.remove = deny_delete
+        with self.assertRaises(PermissionError) as failure:
+            self.run_plan()
+        self.assertEqual(failure.exception.retirement_stage, 'delete reviewed COS object')
+        self.assertEqual(failure.exception.retirement_object, INDEX)
         self.assertEqual(self.cloud.removed, [])
 
     def test_superseded_release_stops_before_cache_changes(self):
