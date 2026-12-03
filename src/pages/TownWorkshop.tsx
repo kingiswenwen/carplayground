@@ -1,12 +1,16 @@
 import {useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent} from 'react';
 import {CarThumbnail} from '../components/CarImage';
 import {PlaySymbol} from '../components/PlaySymbol';
-import {ArrowLeft, ArrowRight, Check, Play, RotateCcw, Save, Volume2} from '../components/TownIcons';
+import {StoryArtwork} from '../components/StoryScene';
+import {ArrowLeft, ArrowRight, Check, Pause, Play, RotateCcw, Save, Volume2} from '../components/TownIcons';
 import {getActivity, getCar} from '../domain/content';
 import {newSessionId} from '../domain/session-id';
 import {nextInvitation} from '../domain/play-journey';
+import {storyPlayStages} from '../domain/story-books';
+import {storyPlayLine, workshopLine} from '../domain/voice-lines';
 import {useLearningSession} from '../hooks/useLearningSession';
-import {audio} from '../services/audio';
+import {useWorkshopNarration} from '../hooks/useWorkshopNarration';
+import {rememberStoryPlay} from '../services/pending-story-progress';
 import {db, safely, type Mark, type Settings} from '../services/storage';
 import {getMission} from '../game/v2/missions';
 import {RoadDrawing} from '../game/v2/RoadDrawing';
@@ -16,7 +20,9 @@ import {
   type Command, type InkPoint, type Outcome, type Path, type Scenario, type Stop,
 } from '../game/v2/rules';
 import {readWorkshop, retireDispatchDraft, saveWorkshop, type SavedBoard} from '../game/v2/workshop-storage';
+import {storyPlayStage, storyWorkshopScenario, type StoryPlay} from '../game/v2/story-workshop';
 import '../styles/workshop-v2.css';
+import '../styles/story-books.css';
 
 type Props = {
   id: string;
@@ -26,6 +32,7 @@ type Props = {
   backLabel?: string;
   backVia?: string;
   continueHref?: string;
+  storyPlay?: StoryPlay;
 };
 
 const transformAt = (stop: Pick<Stop, 'x' | 'y'>) => `translate(${stop.x}%, ${stop.y}%)`;
@@ -57,22 +64,23 @@ function routeTitle(scenario: Scenario, path: Path) {
   return firstRoad?.title ?? `经过${scenario.stops.find(stop => stop.id === path.stops[1])?.title ?? '这条路'}`;
 }
 
-export function TownWorkshop({id, carId, settings, backHref, backLabel = '回到小镇', backVia, continueHref}: Props) {
+export function TownWorkshop({id, carId, settings, backHref, backLabel = '回到小镇', backVia, continueHref, storyPlay}: Props) {
   const mission = getMission(id)!;
   const activity = getActivity(mission.activityId)!;
   const [attempt, setAttempt] = useState(0);
-  return <Workshop key={attempt} {...{mission, activity, carId, settings, backHref, backLabel, backVia, continueHref}}
+  return <Workshop key={attempt} {...{mission, activity, carId, settings, backHref, backLabel, backVia, continueHref, storyPlay}}
     afterRestart={() => setAttempt(value => value + 1)}/>;
 }
 
 function Workshop({
-  mission, activity, carId, settings, backHref, backLabel, backVia, continueHref, afterRestart,
+  mission, activity, carId, settings, backHref, backLabel, backVia, continueHref, storyPlay, afterRestart,
 }: Omit<Props, 'id'> & {
   mission: NonNullable<ReturnType<typeof getMission>>;
   activity: NonNullable<ReturnType<typeof getActivity>>;
   afterRestart: () => void;
 }) {
-  const [board, setBoard] = useState<SavedBoard>(() => readWorkshop(mission.id, carId, mission.scenarios) ??
+  const draftKey = storyPlay ? `${mission.id}:story:${storyPlay.book.id}:${storyPlay.choice.id}` : mission.id;
+  const [board, setBoard] = useState<SavedBoard>(() => readWorkshop(draftKey, carId, mission.scenarios) ??
     {variant: 0, snapshot: startScenario(mission.scenarios[0]), undo: []});
   const [selected, setSelected] = useState<string>();
   const [offered, setOffered] = useState<Path[]>([]);
@@ -85,7 +93,6 @@ function Workshop({
   const caption = board.artwork?.caption ?? '';
   const [observation, setObservation] = useState('');
   const [observationStatus, setObservationStatus] = useState<'idle' | 'saving' | 'saved' | 'failed'>('idle');
-  const [canListen, setCanListen] = useState(false);
   const mounted = useRef(true);
   const animation = useRef<Animation | null>(null);
   const finished = useRef<Animation | null>(null);
@@ -96,14 +103,23 @@ function Workshop({
   const suppressClick = useRef(false);
   const [workId] = useState(() => board.artwork?.id ?? newSessionId());
   const savingWork = useRef(false);
-  const scenario = mission.scenarios[board.variant];
+  const scenario = storyWorkshopScenario(mission.scenarios[board.variant], storyPlay);
   const {snapshot} = board;
   const paperFull = scenario.freeDraw && snapshot.runs.length >= maximumWorkshopRuns;
   const latestBoard = useRef(board);
   const car = scenario.vehicles.find(actor => actor.id === selected) ?? scenario.vehicles[0];
   const place = snapshot.cars[car.id];
   const complete = isMet(scenario.goal, snapshot, scenario);
+  const [wasComplete] = useState(complete);
   const session = useLearningSession(activity, settings, carId, complete);
+  const plotStage = storyPlay && storyPlayStage(storyPlay, snapshot, complete);
+  const narrationId = storyPlay && plotStage
+    ? storyPlayLine(storyPlay.book, storyPlay.choice, plotStage)
+    : workshopLine(mission.id, scenario.id, complete ? 'success' : 'prompt');
+  const narration = useWorkshopNarration(narrationId, settings.sound && (!!storyPlay || (complete && !wasComplete)));
+  const listenLabel = narration.listening ? '停止朗读' : storyPlay ? '听这一段' : complete ? '听结果' : '听玩法';
+  const listenButton = <button type="button" className="picture-button workshop-listen" aria-label={listenLabel}
+    aria-pressed={narration.listening} onClick={narration.toggle}>{narration.listening ? <Pause/> : <Volume2/>}</button>;
   const places = new Map(scenario.stops.map(stop => [stop.id, stop]));
   const cargoHere = (scenario.cargo ?? []).filter(item => snapshot.cargo[item.id].at === 'stop' &&
     snapshot.cargo[item.id].id === place && !(complete && item.goal === place));
@@ -133,14 +149,6 @@ function Workshop({
     };
   }, []);
   useEffect(() => {
-    const speech = window.speechSynthesis;
-    const checkVoice = () => setCanListen(speech.getVoices().some(voice => voice.localService && /^zh[-_]/i.test(voice.lang)));
-    if (!speech) return;
-    checkVoice();
-    speech.addEventListener('voiceschanged', checkVoice);
-    return () => speech.removeEventListener('voiceschanged', checkVoice);
-  }, []);
-  useEffect(() => {
     const alignVisibility = () => {
       if (!document.hidden && session.paused) session.resume();
       if (document.hidden && animation.current) {
@@ -162,7 +170,11 @@ function Workshop({
 
   function store(next: SavedBoard) {
     latestBoard.current = next;
-    saveWorkshop(mission.id, carId, next);
+    saveWorkshop(draftKey, carId, next);
+    if (storyPlay) {
+      const nextComplete = isMet(scenario.goal, next.snapshot, scenario);
+      if (nextComplete !== complete) rememberStoryPlay(storyPlay.book.id, storyPlay.choice.id, nextComplete);
+    }
     setBoard(next);
   }
 
@@ -197,7 +209,7 @@ function Workshop({
       store({...board, snapshot: outcome.state, undo: [...board.undo.slice(-23), snapshot],
         artwork: board.artwork && {...board.artwork, saved: false}});
       setSaveStatus('idle');
-      if (!complete && isMet(scenario.goal, outcome.state, scenario)) session.finish(`${mission.name}。${scenario.success}`, scenario.success);
+      if (!complete && isMet(scenario.goal, outcome.state, scenario)) session.finish(`${mission.name}。${scenario.success}`);
     };
     if (!actor || !actor.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) {
       commit();
@@ -386,7 +398,8 @@ function Workshop({
   }
 
   function restart(variant: number) {
-    saveWorkshop(mission.id, carId, {variant, snapshot: startScenario(mission.scenarios[variant]), undo: []});
+    saveWorkshop(draftKey, carId, {variant, snapshot: startScenario(mission.scenarios[variant]), undo: []});
+    if (storyPlay) rememberStoryPlay(storyPlay.book.id, storyPlay.choice.id, false);
     afterRestart();
   }
 
@@ -459,18 +472,26 @@ function Workshop({
     onKeyDown={event => { if (event.key === 'Escape') { if (moving) stopRun(); else { setOffered([]); setPreview(undefined); } } }}>
     <header className="workshop-header">
       <a className="picture-button" href={backHref} data-town-back data-town-back-via={backVia} aria-label={backLabel}><ArrowLeft/></a>
-      <div><h1 id="workshop-title">{mission.name}</h1><p>{scenario.prompt}</p></div>
-      {canListen && <button type="button" className="picture-button workshop-listen" aria-label="听玩法"
-        onClick={() => audio.announce(scenario.prompt, [])}><Volume2/></button>}
+      <div><h1 id="workshop-title">{storyPlay ? storyPlay.book.title : mission.name}</h1><p>{storyPlay ? storyPlay.choice.playLabel : scenario.prompt}</p></div>
+      {!storyPlay && listenButton}
     </header>
+    {storyPlay && plotStage && <aside className="workshop-story-scene" aria-label="故事旁白" data-story-stage={plotStage}>
+      <StoryArtwork name={storyPlay.choice.result.art}/>
+      <div className="workshop-story-copy">
+        <p aria-live={settings.sound ? 'off' : 'polite'}>{storyPlay.choice.play[plotStage]}</p>
+        {storyPlayStages.map(stage => <span key={stage} aria-hidden="true">{storyPlay.choice.play[stage]}</span>)}
+      </div>
+      {listenButton}
+    </aside>}
     <div className="workshop-stage" data-routing={!moving && offered.length > 0}>
     <div ref={boardElement} className="workshop-board" data-science={!!scenario.experiment} data-track={scenario.testTrack} data-paper={scenario.freeDraw}
+      data-night={storyPlay && scenario.experiment?.lamp ? true : undefined}
       aria-label={scenario.testTrack ? '试车场' : '小车棋盘'} role="group" aria-busy={moving}>
       {scenario.testTrack ? <TrackObstacles track={scenario.testTrack} blocked={feedback?.blocked} at={place} previous={lastTrackStop}/>
         : !scenario.experiment && <RoadDrawing {...{scenario, state: snapshot, preview}} alternatives={offered}
           blocked={feedback?.blocked} trails={mission.family === 'creation'}/>}
       {scenario.freeDraw && <canvas className="workshop-roads" ref={wetInk} aria-hidden="true"/>}
-      {!scenario.testTrack && <span className="workshop-foliage" aria-hidden="true"><PlaySymbol name={mission.family === 'creation' ? 'palette' : 'tree'}/></span>}
+      {!scenario.testTrack && !(storyPlay && scenario.experiment?.lamp) && <span className="workshop-foliage" aria-hidden="true"><PlaySymbol name={mission.family === 'creation' ? 'palette' : 'tree'}/></span>}
       {scenario.experiment ? <div className="workshop-trials">
         {(snapshot.trials.length ? snapshot.trials.slice(-2) : [{distance: 0, surface: '', push: '', condition: undefined}]).map((trial, index) => {
           const label = (control: string, value: string) => scenario.controls?.find(item => item.id === control)?.options.find(option => option.id === value)?.title;
@@ -584,7 +605,8 @@ function Workshop({
       </div>}
       <div className="workshop-actions">
         <button className="button" type="button" onClick={() => requestRestart(board.variant)}><RotateCcw/>再玩这题</button>
-        {continueHref ? <a className="button primary" href={continueHref}>继续故事<ArrowRight/></a>
+        {continueHref ? <a className="button primary" href={continueHref}
+          onClick={() => {if (storyPlay) rememberStoryPlay(storyPlay.book.id, storyPlay.choice.id, true);}}>继续故事<ArrowRight/></a>
           : <button className={scenario.freeDraw ? 'button' : 'button primary'} type="button"
             onClick={() => requestRestart(board.variant === 0 ? 1 : 0)}>换个题面<ArrowRight/></button>}
         {!continueHref && nextTitle && <a className="button" href={nextHref}>{nextTitle}<ArrowRight/></a>}

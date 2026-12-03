@@ -72,7 +72,11 @@ export async function verifyPackage(packageDirectory) {
       const prefix=`releases/${id}/assets/story-books/`;
       return filename.startsWith(prefix) && /^(?:[a-z-]+-[\w-]{8}\.webp|reader-ST0[123]-[\w-]+-[\w-]{8}\.mp3)$/.test(filename.slice(prefix.length));
     });
-    if(!allowed&&!modelPart&&!storyMedia)throw Error(`发布包包含非网页交付文件：${filename}`);
+    const voiceMedia=appIds.some(id=>{
+      const prefix=`releases/${id}/assets/voices/`;
+      return filename.startsWith(prefix) && /^(?:guide-[A-Z]\d{2}-[\w-]+-(?:prompt|success)|scene-ST0[123]-[a-z]+-(?:intro|progress|success|ending)|name-CAR\d+|word-seat)-[\w-]{8}\.mp3$/.test(filename.slice(prefix.length));
+    });
+    if(!allowed&&!modelPart&&!storyMedia&&!voiceMedia)throw Error(`发布包包含非网页交付文件：${filename}`);
   }
   for(const file of manifest.files) {
     const bytes=await fs.readFile(path.join(site,file.path));

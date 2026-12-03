@@ -44,3 +44,36 @@ test('家长试听可以停止，退出入口回到原按钮，试听保持原�
  await page.reload();
  await expect(soundSetting).not.toBeChecked();
 });
+
+test('独立游戏使用固定录音，静音时能主动听完并继续操作', async ({page}) => {
+  await page.goto('/#/play/H01?car=CAR01');
+  const guide = page.getByRole('button', {name: '听玩法', exact: true});
+  await expect(guide).toBeVisible();
+  const recording = page.waitForRequest(request => /guide-H01-base-prompt(?:-[\w-]+)?\.mp3$/.test(new URL(request.url()).pathname));
+  await guide.click();
+  await recording;
+  await expect.poll(() => playing(page)).toBe(1);
+  await page.getByRole('button', {name: '停止朗读', exact: true}).click();
+  await expect.poll(() => playing(page)).toBe(0);
+  await expect(page.getByRole('button', {name: '开启声音', exact: true})).toBeVisible();
+});
+
+test('故事棋盘可以边听边操作，旁白等当前一句播完再更新', async ({page}) => {
+  await page.emulateMedia({reducedMotion: 'reduce'});
+  await page.goto('/#/stories/ST03?step=1');
+  const sound = page.getByRole('button', {name: '开启声音', exact: true});
+  await sound.click();
+  await page.getByRole('button', {name: '用车灯照弯道', exact: true}).click();
+  const intro = page.waitForRequest(request => /scene-ST03-beam-intro(?:-[\w-]+)?\.mp3$/.test(new URL(request.url()).pathname));
+  await page.getByRole('link', {name: /一起玩/}).click();
+  await intro;
+  await expect.poll(() => playing(page)).toBe(1);
+  const previous = await soundId(page);
+  await page.getByRole('button', {name: '打开车灯试一试', exact: true}).click();
+  await expect(page.getByRole('complementary', {name: '故事旁白'})).toHaveAttribute('data-story-stage', 'progress');
+  expect(await soundId(page)).toBe(previous);
+  await expect.poll(() => soundId(page), {timeout: 14_000}).not.toBe(previous);
+  await expect.poll(() => playing(page)).toBe(1);
+  await page.getByRole('button', {name: '停止朗读', exact: true}).click();
+  await expect.poll(() => playing(page)).toBe(0);
+});

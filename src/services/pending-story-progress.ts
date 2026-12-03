@@ -3,12 +3,32 @@ import {getStoryBook, getStoryChoice} from '../domain/story-books';
 import type {StoryProgress} from './storage';
 
 const prefix = 'carplayground-story-pending:';
+const playedPrefix = 'carplayground-story-played:';
 const revisionKey = 'carplayground-story-reset';
 const drafts = new Map<string, {progress: StoryProgress; revision: string}>();
+const played = new Map<string, string>();
 
 function revision() {
   try {return localStorage.getItem(revisionKey) ?? '';}
   catch {return '';}
+}
+
+export function rememberStoryPlay(storyId: string, choiceId: string, complete: boolean) {
+  const key = `${playedPrefix}${storyId}:${choiceId}`;
+  const value = `${revision()}:${complete}`;
+  played.set(key, value);
+  try {sessionStorage.setItem(key, value);}
+  catch { /* The active tab can still finish the story without storage. */ }
+}
+
+export function storyPlayCompletion(storyId: string, choiceId: string) {
+  const key = `${playedPrefix}${storyId}:${choiceId}`;
+  const stamp = revision();
+  let value = played.get(key);
+  try {value ??= sessionStorage.getItem(key) ?? undefined;}
+  catch {}
+  if (value === `${stamp}:true`) return true;
+  if (value === `${stamp}:false`) return false;
 }
 
 export function pendingStoryProgress(storyId: string, version: number, frames: number) {
@@ -23,6 +43,7 @@ export function pendingStoryProgress(storyId: string, version: number, frames: n
       || typeof progress.finished !== 'boolean' || !Number.isFinite(Date.parse(progress.updatedAt))) return;
   const story = getStoryBook(storyId);
   if (progress.choice !== undefined && (!story || !getStoryChoice(story, progress.choice))) return;
+  if (progress.completedChoice !== undefined && progress.completedChoice !== progress.choice) return;
   return progress;
 }
 
@@ -46,12 +67,13 @@ export function releaseStoryProgress(progress: StoryProgress) {
 // A successful parent replacement invalidates cached turns in other open tabs too.
 export function clearPendingStoryProgress() {
   drafts.clear();
+  played.clear();
   try {localStorage.setItem(revisionKey, newSessionId());}
   catch {}
   try {
     for (let index = sessionStorage.length - 1; index >= 0; index--) {
       const key = sessionStorage.key(index);
-      if (key?.startsWith(prefix)) sessionStorage.removeItem(key);
+      if (key?.startsWith(prefix) || key?.startsWith(playedPrefix)) sessionStorage.removeItem(key);
     }
   } catch {}
 }

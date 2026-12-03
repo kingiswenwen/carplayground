@@ -5,8 +5,9 @@ import sharp from 'sharp';
 import releaseData from '../content/r3.json';
 import profiles from '../content/vehicle-profiles.json';
 import nameAudio from '../content/vehicle-name-audio.json';
-import storyRecordings from '../content/story-book-recordings.json';
+import voiceRecordings from '../content/voice-recordings.json';
 import {storyBooks} from '../src/domain/story-books';
+import {voiceInputs} from './voice-inputs';
 import {releaseSchema} from '../src/domain/content-schema';
 const content=releaseSchema.parse(releaseData);
 import {assertIllustrationSubject} from './illustration-alpha';
@@ -22,6 +23,10 @@ for(const car of content.cars){
   nameHashes.add(clip.sha256);
   if(car.audio.startsWith('vehicle-name-')&&!Object.hasOwn(nameAudio.clips,car.audio))throw Error('车名语音缺少离线生成记录 '+car.id);
 }
+if (nameAudio.voice.model !== voiceRecordings.model || nameAudio.voice.revision !== voiceRecordings.revision ||
+    nameAudio.voice.voice !== 'zf_001' || nameAudio.voice.voiceSha256 !== voiceRecordings.voices.zf_001.sha256) {
+  throw Error('车型录音与绘本的声音版本不一致');
+}
 for(const [id,record] of Object.entries(nameAudio.clips)){
   const car=content.cars.find(car=>car.id===record.carId&&car.audio===id);
   const asset=content.assets.find(asset=>asset.id===id);
@@ -32,35 +37,34 @@ console.log(`${profiles.length} 款车型的科普来源和专属全名语音通
 const storyAssets = path.resolve('src/assets/story-books');
 const currentStories = new Set(storyBooks.map(story => story.id));
 const storyActivities = new Set<string>(content.activities.map(activity => activity.id));
-const recordingIndex = new Map(Object.entries(storyRecordings.clips));
 if (storyBooks.length !== content.stories.length || currentStories.size !== storyBooks.length ||
   content.stories.some(story => !currentStories.has(story.id))) throw Error('绘本编号与现有记录不一致');
 for (const book of storyBooks) {
   const choices = book.choices.map(option => option.id);
   if (book.frames.length !== 4 || choices.length !== 2 || new Set(choices).size !== choices.length ||
     !storyActivities.has(book.activity) || book.choices.some(option => !storyActivities.has(option.activity)) ||
+    !book.choices.some(option => option.activity === book.activity) ||
     new Set(book.choices.map(option => option.activity)).size !== 2) throw Error('绘本幕数或选择不完整 ' + book.id);
-  const scenes = [...book.frames.map((frame, index) => [String(index), frame] as const),
-    ...book.choices.map(option => [option.id, option.result] as const)];
-  for (const art of new Set([book.cover, ...scenes.map(([, frame]) => frame.art)])) {
+  const artwork = new Set([book.cover, ...book.frames.map(frame => frame.art), ...book.choices.map(choice => choice.result.art)]);
+  for (const art of artwork) {
     if (!/^[a-z-]+$/.test(art)) throw Error('绘本插画路径无效 ' + art);
     const artFile = await sharp(path.join(storyAssets, art + '.webp')).metadata();
     if (artFile.format !== 'webp' || artFile.width < 360 || artFile.height < 360) throw Error('绘本插画无效 ' + art);
   }
-  for (const [part, frame] of scenes) {
-    if (!/^[\w-]+$/.test(part)) throw Error('绘本朗读编号无效 ' + part);
-    const id = `reader-${book.id}-${part}`;
-    const entry = recordingIndex.get(id);
-    const bytes = await fs.readFile(path.join(storyAssets, id + '.mp3'));
-    if (!entry || entry.textSha256 !== createHash('sha256').update(frame.text).digest('hex') ||
-      entry.sha256 !== createHash('sha256').update(bytes).digest('hex') || bytes.length < 1024) {
-      throw Error('绘本正文和朗读版本不一致 ' + id);
-    }
-    recordingIndex.delete(id);
-  }
 }
-if (recordingIndex.size) throw Error('绘本存在未引用的朗读记录');
-console.log(`${storyBooks.length} 本绘本的插画、选择、活动与朗读通过核对。`);
+const recordingIndex = new Map(Object.entries(voiceRecordings.clips));
+for (const {id, folder, text, voice} of voiceInputs) {
+  if (!/^[\w-]+$/.test(id) || !text.trim()) throw Error('声音文案或编号无效 ' + id);
+  const entry = recordingIndex.get(id);
+  const bytes = await fs.readFile(path.join('src/assets', folder, id + '.mp3'));
+  if (!entry || entry.voice !== voice || entry.textSha256 !== createHash('sha256').update(text).digest('hex') ||
+      entry.sha256 !== createHash('sha256').update(bytes).digest('hex') || bytes.length < 1024) {
+    throw Error('录音的声音或文案版本不一致 ' + id);
+  }
+  recordingIndex.delete(id);
+}
+if (recordingIndex.size) throw Error('存在未引用的录音记录');
+console.log(`${storyBooks.length} 本绘本与 ${voiceInputs.length} 段新录音通过核对。`);
 
 const publicRoot = path.resolve('public');
 for (const asset of content.assets) {

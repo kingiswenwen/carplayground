@@ -7,7 +7,7 @@ export type SessionRecord={id:string;activityId:ActivityId;activityVersion:numbe
 export type Mark={x:number;y:number;color:string;shape:'star'|'leaf'|'sun'|'circle'|'stripe'|'zigzag';art?:'paper-sticker'|'showroom-prop'};
 export type Creation={id:string;kind:'poster'|'tracks';carId:string;background:string;caption:string;marks:Mark[];createdAt:string;version:1};
 export type Observation={id:string;activityId:ActivityId;text:string;createdAt:string};
-export type StoryProgress={storyId:string;version:number;frame:number;finished:boolean;updatedAt:string;choice?:string};
+export type StoryProgress={storyId:string;version:number;frame:number;finished:boolean;updatedAt:string;choice?:string;completedChoice?:string};
 export type Profile={id:'default';nickname:string};
 class PlaygroundDB extends Dexie{
  settings!:Table<Settings,string>;favorites!:Table<{carId:string;at:string},string>;sessions!:Table<SessionRecord,string>;recent!:Table<{carId:string;at:string},string>;

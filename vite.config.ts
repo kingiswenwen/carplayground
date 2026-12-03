@@ -17,9 +17,12 @@ export default defineConfig({
     target: 'es2020', modulePreload: false,
     rollupOptions: {
       output: {
-        assetFileNames: asset => asset.originalFileNames.some(filename => /^src\/assets\/story-books\/[\w-]+\.(?:webp|mp3)$/.test(filename))
-          ? 'assets/story-books/[name]-[hash][extname]'
-          : 'assets/[name]-[hash][extname]',
+        assetFileNames: asset => {
+          const packaged = asset.originalFileNames.map(filename =>
+            /^src\/assets\/(story-books|voices)\/[\w-]+\.(?:webp|mp3)$/.exec(filename)?.[1],
+          ).find(Boolean);
+          return `assets/${packaged ? `${packaged}/` : ''}[name]-[hash][extname]`;
+        },
       },
     },
   },

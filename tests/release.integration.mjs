@@ -113,6 +113,7 @@ test('前进与回滚改变入口版本，保留旧版本脚本和全部媒体',
       const script=(await entry.text()).match(/src="([^"]+\.js)"/)[1];
       const response=await fetch(new URL(script,url));assert.equal(response.status,200);assert.match(response.headers.get('content-type'),/javascript/);
       const storyAssets = manifest.files.filter(file => file.path.startsWith(`releases/${id}/assets/story-books/`));
+      const voiceAssets = manifest.files.filter(file => file.path.startsWith(`releases/${id}/assets/voices/`));
       assert.equal(storyAssets.filter(file => file.path.endsWith('.webp')).length, 17);
       assert.equal(storyAssets.filter(file => file.path.endsWith('.mp3')).length, 18);
       for (const [extension, mime] of [['.webp', 'image/webp'], ['.mp3', 'audio/mpeg']]) {
@@ -120,6 +121,14 @@ test('前进与回滚改变入口版本，保留旧版本脚本和全部媒体',
         const delivery = await fetch(url + file.path);
         assert.equal(delivery.status, 200);
         assert.equal(delivery.headers.get('content-type'), mime);
+        assert.equal(sha256(Buffer.from(await delivery.arrayBuffer())), file.sha256);
+      }
+      for (const clip of ['/scene-ST01-ribbon-progress-', '/guide-T03-base-prompt-', '/name-CAR01-']) {
+        const file = voiceAssets.find(entry => entry.path.includes(clip));
+        assert.ok(file, clip);
+        const delivery = await fetch(url + file.path);
+        assert.equal(delivery.status, 200);
+        assert.equal(delivery.headers.get('content-type'), 'audio/mpeg');
         assert.equal(sha256(Buffer.from(await delivery.arrayBuffer())), file.sha256);
       }
     }

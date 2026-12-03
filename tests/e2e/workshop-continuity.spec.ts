@@ -1,6 +1,7 @@
 import {expect, test, type Page} from '@playwright/test';
 import {localRows} from './storage-helpers';
 import {solveMission} from './workshop-helpers';
+import {getStoryBook, getStoryChoice} from '../../src/domain/story-books';
 import type {Mark} from '../../src/services/storage';
 
 async function failWrites(page: Page, store: string) {
@@ -80,13 +81,17 @@ test('儿童从故事完成试玩回到下一幕，刷新后继续故事 @smoke'
   await page.getByRole('button', {name: '跟着红飘带', exact: true}).click();
   await page.getByRole('link', {name: /一起玩/}).click();
   const id = await page.locator('.town-workshop').getAttribute('data-mission');
-  await solveMission(page, id!);
+  const book = getStoryBook('ST01')!;
+  const choice = getStoryChoice(book, 'ribbon')!;
+  await solveMission(page, id!, {book, choice});
   const next = page.getByRole('link', {name: '继续故事', exact: true});
   await expect(next).toHaveAttribute('href', /step=3&origin=studio/);
   await next.click();
   await expect(page.locator('.picture-story')).toHaveAttribute('data-frame', '3');
+  await expect(page.locator('.storybook-narrative')).toHaveText(choice.ending);
   await page.reload();
   await expect(page.locator('.picture-story')).toHaveAttribute('data-frame', '3');
+  await expect(page.locator('.storybook-narrative')).toHaveText(choice.ending);
   await expect(page.getByRole('link', {name: '回到故事画室', exact: true})).toBeVisible();
 });
 

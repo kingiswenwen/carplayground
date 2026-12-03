@@ -1,8 +1,13 @@
-import books from '../../content/story-books.json';
+import books from '../../content/story-books.json' with {type: 'json'};
 import type {ActivityId} from './content-ids';
 
 export type StoryFrame = {title: string; text: string; art: string};
-type StoryChoice = {id: string; label: string; symbol: string; activity: ActivityId; playLabel: string; result: StoryFrame};
+export const storyPlayStages = ['intro', 'progress', 'success'] as const;
+export type StoryPlayStage = typeof storyPlayStages[number];
+export type StoryChoice = {
+  id: string; label: string; symbol: string; activity: ActivityId; playLabel: string; result: StoryFrame;
+  play: Record<StoryPlayStage, string>; ending: string;
+};
 export type StoryBook = {
   id: string;
   title: string;
