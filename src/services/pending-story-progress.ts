@@ -1,4 +1,5 @@
 import {newSessionId} from '../domain/session-id';
+import {getStoryBook, getStoryChoice} from '../domain/story-books';
 import type {StoryProgress} from './storage';
 
 const prefix = 'carplayground-story-pending:';
@@ -20,6 +21,8 @@ export function pendingStoryProgress(storyId: string, version: number, frames: n
   if (draft?.revision !== revision() || progress?.storyId !== storyId || progress.version !== version
       || !Number.isInteger(progress.frame) || progress.frame < 0 || progress.frame >= frames
       || typeof progress.finished !== 'boolean' || !Number.isFinite(Date.parse(progress.updatedAt))) return;
+  const story = getStoryBook(storyId);
+  if (progress.choice !== undefined && (!story || !getStoryChoice(story, progress.choice))) return;
   return progress;
 }
 

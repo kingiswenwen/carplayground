@@ -13,5 +13,14 @@ export default defineConfig({
   // Some WebKit versions retain a failed modulepreload resource even across a
   // reload (https://bugs.webkit.org/show_bug.cgi?id=270357). Native imports still
   // split routes, and a normal retry can fetch a previously failed chunk again.
-  build: { target: 'es2020', modulePreload: false },
+  build: {
+    target: 'es2020', modulePreload: false,
+    rollupOptions: {
+      output: {
+        assetFileNames: asset => asset.originalFileNames.some(filename => /^src\/assets\/story-books\/[\w-]+\.(?:webp|mp3)$/.test(filename))
+          ? 'assets/story-books/[name]-[hash][extname]'
+          : 'assets/[name]-[hash][extname]',
+      },
+    },
+  },
 });

@@ -68,7 +68,11 @@ export async function verifyPackage(packageDirectory) {
   for(const filename of names){
     const allowed=filename==='index.html'||appIds.some(id=>filename===`releases/${id}/index.html`||(filename.startsWith(`releases/${id}/assets/`)&&/\.(js|css)$/.test(filename)))||contentIds.some(id=>filename===`content/${id}/manifest.json`||(filename.startsWith(`media/${id}/`)&&/\.(webp|mp3|glb|woff)$/.test(filename))||(filename.startsWith(`media/${id}/rendered-cars/`)&&/^car\d{2,3}-[\w-]+\.webp\.json$/.test(path.posix.basename(filename))&&names.includes(filename.slice(0,-5))));
     const modelPart=contentIds.some(id=>filename.startsWith(`media/${id}/models/`)&&/^(?:car\d{2,3}\.glb\.(?:parts\.json|part-\d{3}\.bin))$/.test(path.posix.basename(filename)));
-    if(!allowed&&!modelPart)throw Error(`发布包包含非网页交付文件：${filename}`);
+    const storyMedia=appIds.some(id=>{
+      const prefix=`releases/${id}/assets/story-books/`;
+      return filename.startsWith(prefix) && /^(?:[a-z-]+-[\w-]{8}\.webp|reader-ST0[123]-[\w-]+-[\w-]{8}\.mp3)$/.test(filename.slice(prefix.length));
+    });
+    if(!allowed&&!modelPart&&!storyMedia)throw Error(`发布包包含非网页交付文件：${filename}`);
   }
   for(const file of manifest.files) {
     const bytes=await fs.readFile(path.join(site,file.path));

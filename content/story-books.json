@@ -1,0 +1,56 @@
+[
+  {
+    "id": "ST01",
+    "title": "追上那只风筝",
+    "invitation": "飘带往左，伙伴往右。你想先去哪儿？",
+    "cover": "kite-cover",
+    "activity": "T03",
+    "playLabel": "把断开的路接好",
+    "frames": [
+      {"title": "一阵大风", "text": "呼！一阵风卷走了红风筝。小黄车开出草地，听见长长的飘带在风里啪嗒响。", "art": "kite-wind"},
+      {"title": "从哪边追？", "text": "风筝飞过了岔路。左边挂着一截红飘带，右边的小绿车也在往远处看。", "art": "kite-fork"},
+      {"title": "柳树顶上", "text": "红风筝挂在大柳树上。树下有一段断开的路，小车停下来看看，怎么才能开到树边。", "art": "kite-willow"},
+      {"title": "风筝又飞起来了", "text": "风小了，两辆车一起接住了垂下来的线。它们回到空旷的草地，红风筝又高高地飞了起来。", "art": "kite-ending"}
+    ],
+    "choices": [
+      {"id": "ribbon", "label": "跟着红飘带", "symbol": "flag", "activity": "T03", "playLabel": "把断开的路接好", "result": {"title": "飘带指到柳树下", "text": "顺着红飘带，小黄车找到了挂在柳树上的风筝。树下有段路没接上，转好路块就能开到树边。", "art": "kite-willow"}},
+      {"id": "friend", "label": "去问小绿车", "symbol": "car", "activity": "H02", "playLabel": "叫伙伴车一起修路", "result": {"title": "两辆车一起找", "text": "小绿车刚看见风筝飞过柳树。它的工具箱里有块维修板，两辆车约好一起过去。", "art": "kite-friend"}}
+    ]
+  },
+  {
+    "id": "ST02",
+    "title": "桥对岸的生日礼物",
+    "invitation": "桥板断了，礼物怎么过河？",
+    "cover": "gift-cover",
+    "activity": "T02",
+    "playLabel": "试试木桥能不能过车",
+    "frames": [
+      {"title": "系上最后一个蝴蝶结", "text": "对岸的屋子挂起了气球。小橙车把系好蝴蝶结的礼物装进货斗，准备出发。", "art": "gift-load"},
+      {"title": "桥中间空了一块", "text": "小橙车在河边停住。木桥少了一块板，岸边还有一条弯弯的路，通向远处的宽桥。", "art": "gift-gap"},
+      {"title": "礼物怎么过河？", "text": "近处的木桥还少一块板。小橙车等在岸边，礼物稳稳地放在货斗里。", "art": "gift-gap"},
+      {"title": "窗边留着一个位置", "text": "礼物到了！小橙车刚停稳，屋里的蜡烛就亮了。窗边还留着一个位置，等它来看拆礼物。", "art": "gift-birthday"}
+    ],
+    "choices": [
+      {"id": "bridge", "label": "搭好木桥再走", "symbol": "bridge", "activity": "T02", "playLabel": "搭一座能载货的桥", "result": {"title": "桥板要够长", "text": "小橙车停在木桥旁。新桥板得够到对岸，还要托得住车和货。它先试了试木板有多长。", "art": "gift-gap"}},
+      {"id": "bank", "label": "沿河绕到宽桥", "symbol": "road", "activity": "H01", "playLabel": "把包裹稳稳送到", "result": {"title": "弯弯的沿河路", "text": "小橙车沿河绕行，远处的宽桥越来越近。路虽长了一点，车斗里的蝴蝶结一点也没松。", "art": "gift-detour"}}
+    ]
+  },
+  {
+    "id": "ST03",
+    "title": "给黑夜画条回家的路",
+    "invitation": "用车灯照路，还是用轮子画路？",
+    "cover": "night-cover",
+    "activity": "A02",
+    "playLabel": "用小车画一条轮印路",
+    "frames": [
+      {"title": "远处还有一扇亮窗", "text": "天黑了，远处的小屋还亮着灯。小蓝车知道那是家的方向，面前的弯却看不清。", "art": "night-window"},
+      {"title": "灯和一截亮粉笔", "text": "车灯能照清眼前的路，轮子沾上亮粉笔也能留下记号。小蓝车想，先试哪一种呢？", "art": "night-choice"},
+      {"title": "把转弯看清楚", "text": "小蓝车停在第一个弯前，留心看着路边的石头。只要看清这个弯，离家就近一点了。", "art": "night-beam"},
+      {"title": "那扇窗就在前面", "text": "弯过去了，亮窗就在前面。小蓝车慢慢开到门口，把回家的路给后面的伙伴留了出来。", "art": "night-return"}
+    ],
+    "choices": [
+      {"id": "beam", "label": "用车灯照弯道", "symbol": "lamp", "activity": "S02", "playLabel": "看车灯把影子照到哪儿", "result": {"title": "车灯照到了路边", "text": "车灯一亮，原来模糊的石头有了影子。小蓝车看清了路边，顺着亮处慢慢往前开。", "art": "night-beam"}},
+      {"id": "chalk", "label": "用轮印画记号", "symbol": "pencil", "activity": "A02", "playLabel": "用小车画一条轮印路", "result": {"title": "车轮画出两道弯线", "text": "轮子沾了粉笔，小蓝车开过弯道，留下两道亮亮的轮印。后来的车也能沿着它们走。", "art": "night-chalk"}}
+    ]
+  }
+]

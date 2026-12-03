@@ -20,7 +20,7 @@ test('静音故事可主动听当前幕，从第一幕从头听也会重新播�
  await expect.poll(()=>soundId(page)).not.toBe(previous);
  await expect.poll(()=>playing(page)).toBe(1);
  await expect(page.locator('.picture-story')).toHaveAttribute('data-frame','0');
- await page.getByRole('button',{name:'跳过玩法，继续故事',exact:true}).click();
+ await page.getByRole('button',{name:'下一幕',exact:true}).click();
  await expect(page.locator('.picture-story')).toHaveAttribute('data-frame','1');
  expect(await playing(page)).toBe(0);
  await expect(page.getByRole('button',{name:'开启声音',exact:true})).toBeVisible();

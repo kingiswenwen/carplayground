@@ -76,16 +76,17 @@ test('作品写入失败、重试、打开车库并导出原来的海报 @smoke'
 
 test('儿童从故事完成试玩回到下一幕，刷新后继续故事 @smoke', async ({page}) => {
   await page.emulateMedia({reducedMotion: 'reduce'});
-  await page.goto('/#/stories/ST01?step=0&origin=studio');
+  await page.goto('/#/stories/ST01?step=1&origin=studio');
+  await page.getByRole('button', {name: '跟着红飘带', exact: true}).click();
   await page.getByRole('link', {name: /一起玩/}).click();
   const id = await page.locator('.town-workshop').getAttribute('data-mission');
   await solveMission(page, id!);
   const next = page.getByRole('link', {name: '继续故事', exact: true});
-  await expect(next).toHaveAttribute('href', /step=1&origin=studio/);
+  await expect(next).toHaveAttribute('href', /step=3&origin=studio/);
   await next.click();
-  await expect(page.locator('.picture-story')).toHaveAttribute('data-frame', '1');
+  await expect(page.locator('.picture-story')).toHaveAttribute('data-frame', '3');
   await page.reload();
-  await expect(page.locator('.picture-story')).toHaveAttribute('data-frame', '1');
+  await expect(page.locator('.picture-story')).toHaveAttribute('data-frame', '3');
   await expect(page.getByRole('link', {name: '回到故事画室', exact: true})).toBeVisible();
 });
 

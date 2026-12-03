@@ -112,6 +112,16 @@ test('前进与回滚改变入口版本，保留旧版本脚本和全部媒体',
       const entry=await fetch(`${url}releases/${id}/index.html`);assert.equal(entry.status,200);
       const script=(await entry.text()).match(/src="([^"]+\.js)"/)[1];
       const response=await fetch(new URL(script,url));assert.equal(response.status,200);assert.match(response.headers.get('content-type'),/javascript/);
+      const storyAssets = manifest.files.filter(file => file.path.startsWith(`releases/${id}/assets/story-books/`));
+      assert.equal(storyAssets.filter(file => file.path.endsWith('.webp')).length, 17);
+      assert.equal(storyAssets.filter(file => file.path.endsWith('.mp3')).length, 18);
+      for (const [extension, mime] of [['.webp', 'image/webp'], ['.mp3', 'audio/mpeg']]) {
+        const file = storyAssets.find(entry => entry.path.endsWith(extension));
+        const delivery = await fetch(url + file.path);
+        assert.equal(delivery.status, 200);
+        assert.equal(delivery.headers.get('content-type'), mime);
+        assert.equal(sha256(Buffer.from(await delivery.arrayBuffer())), file.sha256);
+      }
     }
     const clip=manifest.files.find(f=>f.path.endsWith('/wheel.mp3'));
     const range=await fetch(url+clip.path,{headers:{Range:'bytes=0-31'}});

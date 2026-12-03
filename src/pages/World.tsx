@@ -23,7 +23,7 @@ export function World({sceneId}:{sceneId?:string}) {
       <PlaySymbol name="flag"/><span><strong>小镇调度</strong><small>沿单行路试跑，给后来的车让路</small></span><ArrowRight aria-hidden="true"/>
     </a>}
     <ActivityLinks ids={place.activities} carId={activeCar()}/>
-    {place.id==='studio'&&<TownStories/>}
+    {place.id==='studio'&&<TownStories fromStudio/>}
     <nav className="town-neighbours" aria-label="去别的地方">{townPlaces.filter(p=>p.id!==place.id).map(p=><a key={p.id} href={`#/explore/${p.id}`} aria-label={`去${p.name}`}><PlaySymbol name={p.symbol}/><span>{p.name}</span></a>)}</nav>
   </div>;
   return <div className="picture-world town-world">
