@@ -89,6 +89,8 @@ export type CargoPosition = {at: 'stop' | 'car'; id: string; wet?: boolean};
 export type Trial = {surface: string; push: string; condition?: string; distance: number};
 export type InkPoint = {x: number; y: number};
 export const maximumInkPoints = 160;
+export const maximumWorkshopRuns = 60;
+export const fullPaperNote = '这张画纸画满了。可以先保存，再打开一张新画纸。';
 export function validInkPoint(point: unknown): point is InkPoint {
   if (!point || typeof point !== 'object' || !('x' in point) || !('y' in point)) return false;
   const {x, y} = point;
@@ -299,6 +301,9 @@ export function applyCommand(scenario: Scenario, state: Snapshot, command: Comma
   const car = scenario.vehicles.find(vehicle => vehicle.id === command.vehicle);
   if (!car) return {state, note: '先选一辆车。'};
   const stop = state.cars[car.id];
+  if (scenario.freeDraw && state.runs.length >= maximumWorkshopRuns && (command.kind === 'stroke' || command.kind === 'drive')) {
+    return {state, note: fullPaperNote};
+  }
   switch (command.kind) {
     case 'drive': return drive(scenario, state, car, command.path);
     case 'load': return moveCargo(scenario, state, car, command.cargo, true);
@@ -308,7 +313,7 @@ export function applyCommand(scenario: Scenario, state: Snapshot, command: Comma
       if (!scenario.freeDraw || command.points.length < 2 || command.points.length > maximumInkPoints ||
         !command.points.every(validInkPoint)) return {state, note: '推着小车画一段轮印。'};
       const run = {vehicle: car.id, stops: [stop], points: command.points, ink: state.choices.ink, tread: state.choices.tread};
-      return {state: {...state, runs: [...state.runs.slice(-59), run]}, note: '这笔轮印留在画纸上了。'};
+      return {state: {...state, runs: [...state.runs, run]}, note: '这笔轮印留在画纸上了。'};
     }
     case 'choose': {
       const control = scenario.controls?.find(control => control.id === command.control);

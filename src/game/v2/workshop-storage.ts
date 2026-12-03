@@ -1,4 +1,4 @@
-import {maximumInkPoints, validInkPoint, type Run, type Scenario, type Snapshot} from './rules';
+import {maximumInkPoints, maximumWorkshopRuns, validInkPoint, type Run, type Scenario, type Snapshot} from './rules';
 
 export type SavedBoard = {
   variant: number;
@@ -17,7 +17,7 @@ const keyFor = (mission: string, carId: string) => `${prefix}${mission}:${carId}
 
 function unpack(board: SavedBoard | CompactBoard | null): SavedBoard | null {
   if (!board || !('sharedRuns' in board)) return board;
-  if (!Array.isArray(board.sharedRuns) || board.sharedRuns.length > 60 + 24 || !Array.isArray(board.undo)) return null;
+  if (!Array.isArray(board.sharedRuns) || board.sharedRuns.length > maximumWorkshopRuns + 24 || !Array.isArray(board.undo)) return null;
   const {sharedRuns, ...draft} = board;
   const snapshot = (state: CompactSnapshot): Snapshot => ({
     ...state,
@@ -52,7 +52,7 @@ function pack(board: SavedBoard): SavedBoard | CompactBoard {
 function validSnapshot(scenario: Scenario, value: Snapshot | undefined) {
   const stops = new Set(scenario.stops.map(stop => stop.id));
   return !!value?.cars && !!value.cargo && !!value.choices && Array.isArray(value.runs) &&
-    Array.isArray(value.trials) && value.runs.length <= 60 && value.trials.length <= 12 &&
+    Array.isArray(value.trials) && value.runs.length <= maximumWorkshopRuns && value.trials.length <= 12 &&
     scenario.vehicles.every(car => stops.has(value.cars[car.id])) &&
     new Set(scenario.vehicles.map(car => value.cars[car.id])).size === scenario.vehicles.length &&
     (scenario.controls ?? []).every(control => control.options.some(option => option.id === value.choices[control.id])) &&

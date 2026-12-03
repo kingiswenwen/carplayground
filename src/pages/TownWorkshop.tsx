@@ -12,7 +12,7 @@ import {getMission} from '../game/v2/missions';
 import {RoadDrawing} from '../game/v2/RoadDrawing';
 import {TrackBench, TrackCar, TrackObstacles} from '../game/v2/TestTrack';
 import {
-  applyCommand, isMet, maximumInkPoints, routes, startScenario, vehicleProfiles,
+  applyCommand, fullPaperNote, isMet, maximumInkPoints, maximumWorkshopRuns, routes, startScenario, vehicleProfiles,
   type Command, type InkPoint, type Outcome, type Path, type Scenario, type Stop,
 } from '../game/v2/rules';
 import {readWorkshop, retireDispatchDraft, saveWorkshop, type SavedBoard} from '../game/v2/workshop-storage';
@@ -98,6 +98,7 @@ function Workshop({
   const savingWork = useRef(false);
   const scenario = mission.scenarios[board.variant];
   const {snapshot} = board;
+  const paperFull = scenario.freeDraw && snapshot.runs.length >= maximumWorkshopRuns;
   const latestBoard = useRef(board);
   const car = scenario.vehicles.find(actor => actor.id === selected) ?? scenario.vehicles[0];
   const place = snapshot.cars[car.id];
@@ -284,6 +285,10 @@ function Workshop({
 
   function beginDrag(event: PointerEvent<HTMLButtonElement>, vehicle: string) {
     if (moving || event.button !== 0 || gesture.current) return;
+    if (paperFull) {
+      setFeedback({note: fullPaperNote});
+      return;
+    }
     suppressClick.current = false;
     let paint: PaintGesture | undefined;
     const surface = wetInk.current;
@@ -502,7 +507,11 @@ function Workshop({
               onLostPointerCapture={event => finishDrag(event, true)}
               onClick={() => {
                 if (suppressClick.current) { suppressClick.current = false; return; }
-                if (!moving) { setSelected(vehicle.id === selected ? undefined : vehicle.id); setOffered([]); setPreview(undefined); setFeedback(undefined); }
+                if (!moving) {
+                  setSelected(vehicle.id === selected ? undefined : vehicle.id);
+                  setOffered([]); setPreview(undefined);
+                  setFeedback(paperFull ? {note: fullPaperNote} : undefined);
+                }
               }}>
               {scenario.testTrack ? <TrackCar image={artwork?.side} body={snapshot.choices.body} wheels={snapshot.choices.wheels}/>
                 : image ? <CarThumbnail imageId={image}/> : <PlaySymbol name="car"/>}
