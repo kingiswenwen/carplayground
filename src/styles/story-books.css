@@ -1,0 +1,181 @@
+/* Story art is kept separate from the place cards and from the puzzle board. */
+.storybook-shelf { margin-block: clamp(36px, 6vw, 68px) 10px; }
+.storybook-shelf > h2 {
+  margin: 0 0 16px;
+  color: var(--town-ink);
+  font-size: clamp(24px, 3vw, 36px);
+  line-height: 1.22;
+}
+.storybook-books {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: 13px;
+}
+.town-shell .storybook-link {
+  --book-surface: #e9ecda;
+  --book-title: #263e33;
+  --book-caption: #4a5d4c;
+  display: grid;
+  position: relative;
+  grid-template-columns: minmax(98px, 39%) minmax(0, 1fr) 36px;
+  align-items: stretch;
+  min-width: 0;
+  min-height: 140px;
+  border: 1px solid color-mix(in srgb, var(--book-title) 18%, var(--book-surface));
+  border-radius: 22px;
+  color: var(--book-title);
+  background: var(--book-surface);
+  box-shadow: 0 7px 20px #1e372616;
+}
+.town-shell .storybook-link[data-book=ST02] { --book-surface: #f2e3d0; --book-title: #4f342a; --book-caption: #664e40; }
+.town-shell .storybook-link[data-book=ST03] { --book-surface: #e9e3f1; --book-title: #3f3658; --book-caption: #544767; }
+.town-shell .storybook-link:first-child {
+  grid-column: 1;
+  grid-row: span 2;
+  grid-template-columns: minmax(0, 1fr) 56px;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+.storybook-art { display: grid; position: relative; place-items: center; min-width: 0; overflow: hidden; background: #b5bfab; }
+.storybook-art > img { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.storybook-art[data-unavailable=true] { background: #d7dfcd; }
+.storybook-art > .play-symbol { width: 44px; height: 44px; }
+.town-shell .storybook-link > .storybook-art { display: grid; align-self: stretch; padding: 0; gap: 0; }
+.storybook-link:first-child > .storybook-art { grid-column: 1 / -1; aspect-ratio: 1.32; }
+.storybook-link:first-child .storybook-art > img { object-position: center 43%; }
+.town-shell .storybook-link > .storybook-book-copy {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-width: 0;
+  gap: 5px;
+  padding: clamp(10px, 2.2vw, 25px) 5px clamp(10px, 2.2vw, 25px) clamp(11px, 2vw, 25px);
+}
+.storybook-link .storybook-book-copy strong { color: var(--book-title); font-size: clamp(17px, 2.4vw, 27px); line-height: 1.22; }
+.storybook-link:first-child .storybook-book-copy strong { font-size: clamp(22px, 3vw, 34px); }
+.storybook-link .storybook-book-copy small { color: var(--book-caption); font-size: clamp(12px, 1.3vw, 15px); line-height: 1.6; }
+.town-shell .storybook-link > .town-icon { display: block; width: 20px; height: 20px; margin-right: 10px; align-self: center; }
+.storybook-link:focus-visible { outline: 3px solid var(--town-green); outline-offset: 3px; }
+
+.town-shell .storybook-reader { max-width: 1070px; margin-inline: auto; }
+.storybook-top { display: flex; align-items: center; gap: 12px; margin-bottom: 15px; }
+.town-shell .storybook-top > .picture-button { flex: none; }
+.town-shell .storybook-reader .storybook-top .town-heading { flex: 1; min-width: 0; margin: 0; }
+.storybook-top .town-heading h1 { font-size: clamp(22px, 3vw, 36px); line-height: 1.25; }
+.storybook-listening { display: flex; gap: 7px; }
+.town-shell .storybook-reader :is(.storybook-top,.storybook-navigation) .picture-button {
+  width: 44px; height: 44px; min-width: 44px; min-height: 44px; border-radius: 14px; padding: 8px;
+}
+.storybook-spread {
+  --reading-paper: #f7f2e7;
+  --reading-ink: #303b31;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  overflow: hidden;
+  background: var(--reading-paper);
+  border-radius: 25px;
+  border: 1px solid var(--town-line);
+  box-shadow: 0 12px 32px #283d2521;
+}
+.town-shell .storybook-reader .storybook-picture {
+  position: relative;
+  align-self: stretch;
+  display: block;
+  min-width: 0;
+  min-height: 330px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  aspect-ratio: auto;
+  background: #9dac96;
+  box-shadow: none;
+}
+.storybook-picture > .storybook-art { position: absolute; inset: 0; }
+.storybook-picture img { object-position: center; }
+.storybook-page {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 16px;
+  min-width: 0;
+  padding: clamp(19px, 3vw, 47px);
+  color: var(--reading-ink);
+}
+.storybook-page h2 { margin: 0; font-size: clamp(21px, 2.6vw, 32px); line-height: 1.24; }
+.storybook-page h2:focus:not(:focus-visible) { outline: none; }
+.storybook-narrative { margin: 0; font-size: clamp(15px, 1.75vw, 18px); line-height: 1.86; }
+.storybook-page-actions { display: flex; gap: 8px; }
+.storybook-page-actions .button > .town-icon { width: 18px; height: 18px; }
+.storybook-choices { display: grid; gap: 8px; width: 100%; }
+.town-shell .storybook-choice {
+  display: grid;
+  grid-template-columns: 33px minmax(0, 1fr) 18px;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 54px;
+  padding: 6px 13px;
+  border: 1px solid var(--town-line);
+  border-radius: 13px;
+  text-align: start;
+  color: var(--reading-ink);
+  background: color-mix(in srgb, var(--town-sage) 36%, var(--reading-paper));
+  font: inherit;
+  font-size: 16px;
+  font-weight: 750;
+  cursor: pointer;
+}
+.town-shell .storybook-choice[aria-pressed=true] { border-color: var(--town-green); }
+.storybook-choice > .play-symbol { width: 33px; height: 33px; }
+.storybook-choice > .town-icon { width: 18px; height: 18px; }
+.town-shell .storybook-page .story-activity-link { min-height: 48px; max-width: 100%; text-align: start; }
+.storybook-page .story-activity-link > .play-symbol { width: 21px; height: 21px; }
+.storybook-navigation { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 16px 0 10px; }
+.town-shell .storybook-reader .storybook-navigation .story-progress { gap: 5px; margin: 0; }
+.town-shell .storybook-reader .storybook-navigation .story-dot {
+  display: grid;
+  place-items: center;
+  margin: 0;
+  border: 1px solid var(--town-line);
+  border-radius: 13px;
+  color: var(--town-muted);
+  background: var(--town-paper);
+  font-size: 14px;
+}
+.town-shell .storybook-reader .storybook-navigation .story-dot::after { display: none; }
+.town-shell .storybook-reader .storybook-navigation .story-dot[aria-current=step] {
+  color: var(--town-ink);
+  border-color: var(--town-green);
+  background: color-mix(in srgb, var(--town-sage) 52%, var(--town-paper));
+  font-weight: 800;
+}
+@media (max-width: 700px) {
+  .storybook-books { grid-template-columns: 1fr; gap: 9px; }
+  .town-shell .storybook-link { min-height: 112px; border-radius: 18px; grid-template-columns: minmax(92px, 31%) minmax(0, 1fr) 30px; }
+  .town-shell .storybook-link:first-child { grid-row: auto; grid-template-columns: minmax(0, 1fr) 40px; }
+  .storybook-shelf > h2 { margin-bottom: 11px; }
+  .storybook-spread { grid-template-columns: 1fr; border-radius: 20px; }
+  .town-shell .storybook-reader .storybook-picture { min-height: 0; aspect-ratio: 1.36; }
+  .storybook-page { gap: 13px; padding: 17px; }
+  .storybook-top { gap: 8px; margin-bottom: 11px; }
+  .storybook-top .town-heading h1 { font-size: clamp(17px, 5.4vw, 24px); }
+  .storybook-listening { gap: 4px; }
+  .storybook-choice { font-size: 15px; }
+}
+@media (prefers-color-scheme: dark) {
+  .town-shell .storybook-link[data-book=ST01] { --book-surface: #293d34; --book-title: #eef1d9; --book-caption: #c4d0b9; }
+  .town-shell .storybook-link[data-book=ST02] { --book-surface: #49382e; --book-title: #fff0db; --book-caption: #eacfb6; }
+  .town-shell .storybook-link[data-book=ST03] { --book-surface: #383244; --book-title: #f1e9fc; --book-caption: #d7cbe4; }
+  .storybook-spread { --reading-paper: #21322a; --reading-ink: #eff3e1; box-shadow: 0 12px 32px #09140c54; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .storybook-link img { transition: transform var(--motion-standard) var(--motion-ease); }
+  .storybook-link:is(:hover,:focus-visible) img { transform: scale(1.028); }
+  .storybook-picture[data-turn="1"] .storybook-art { --page-offset: 5px; }
+  .storybook-picture[data-turn="-1"] .storybook-art { --page-offset: -5px; }
+  .storybook-picture[data-turn="1"] .storybook-art, .storybook-picture[data-turn="-1"] .storybook-art {
+    animation: storybook-turn var(--motion-standard) var(--motion-ease);
+  }
+  @keyframes storybook-turn { from { opacity: .7; transform: translateX(var(--page-offset)); } }
+}

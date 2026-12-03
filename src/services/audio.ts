@@ -9,7 +9,7 @@ let error = '';
 const listeners = new Set<() => void>();
 function report(message: string) { error = message; listeners.forEach(fn => fn()); }
 type ClipFeedback = { onPlay: () => void; onError: () => void };
-async function playSequence(ids:string[],requested=false,feedback?:ClipFeedback) {
+async function playSequence(ids:string[],requested=false,feedback?:ClipFeedback, directUrl=false) {
   audio.stop();
   if ((!enabled&&!requested)||document.hidden) return;
   const token=generation;
@@ -23,7 +23,7 @@ async function playSequence(ids:string[],requested=false,feedback?:ClipFeedback)
         if(token===generation){if(feedback)feedback.onError();else report(message);}
         settle(false);
       };
-      const clip=new Howl({src:[assetUrl(id)],volume:.85,preload:true,
+      const clip=new Howl({src:[directUrl?id:assetUrl(id)],volume:.85,preload:true,
         onplay:()=>{if(token===generation)feedback?.onPlay();},
         onend:()=>settle(true),onstop:()=>settle(false),
         onloaderror:()=>fail('声音还没到，点“重听”再试一次。'),
@@ -85,5 +85,6 @@ export const audio = {
   prepareRequested(){const token=generation;Howler.volume(1);void Howler.ctx?.resume().catch(()=>{if(token===generation)report('声音暂时没播放，点“重听”再试一次。');});},
   play(...ids:string[]){return playSequence(ids);},
   playRequested(...ids:string[]){return playSequence(ids,true);},
+  playUrl(url:string,requested=false){return playSequence([url],requested,undefined,true);},
   playRequestedClip(id:string,feedback:ClipFeedback){return playSequence([id],true,feedback);},
 };

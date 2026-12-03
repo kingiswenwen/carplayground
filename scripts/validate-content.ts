@@ -5,6 +5,8 @@ import sharp from 'sharp';
 import releaseData from '../content/r3.json';
 import profiles from '../content/vehicle-profiles.json';
 import nameAudio from '../content/vehicle-name-audio.json';
+import storyRecordings from '../content/story-book-recordings.json';
+import {storyBooks} from '../src/domain/story-books';
 import {releaseSchema} from '../src/domain/content-schema';
 const content=releaseSchema.parse(releaseData);
 import {assertIllustrationSubject} from './illustration-alpha';
@@ -26,6 +28,39 @@ for(const [id,record] of Object.entries(nameAudio.clips)){
   if(!car||car.name!==record.text||!record.phonemes||!asset||asset.sha256!==record.sha256||asset.duration!==record.duration)throw Error('车名语音文件和生成记录不一致 '+id);
 }
 console.log(`${profiles.length} 款车型的科普来源和专属全名语音通过车型、文案与素材登记核对。`);
+
+const storyAssets = path.resolve('src/assets/story-books');
+const currentStories = new Set(storyBooks.map(story => story.id));
+const storyActivities = new Set<string>(content.activities.map(activity => activity.id));
+const recordingIndex = new Map(Object.entries(storyRecordings.clips));
+if (storyBooks.length !== content.stories.length || currentStories.size !== storyBooks.length ||
+  content.stories.some(story => !currentStories.has(story.id))) throw Error('绘本编号与现有记录不一致');
+for (const book of storyBooks) {
+  const choices = book.choices.map(option => option.id);
+  if (book.frames.length !== 4 || choices.length !== 2 || new Set(choices).size !== choices.length ||
+    !storyActivities.has(book.activity) || book.choices.some(option => !storyActivities.has(option.activity)) ||
+    new Set(book.choices.map(option => option.activity)).size !== 2) throw Error('绘本幕数或选择不完整 ' + book.id);
+  const scenes = [...book.frames.map((frame, index) => [String(index), frame] as const),
+    ...book.choices.map(option => [option.id, option.result] as const)];
+  for (const art of new Set([book.cover, ...scenes.map(([, frame]) => frame.art)])) {
+    if (!/^[a-z-]+$/.test(art)) throw Error('绘本插画路径无效 ' + art);
+    const artFile = await sharp(path.join(storyAssets, art + '.webp')).metadata();
+    if (artFile.format !== 'webp' || artFile.width < 360 || artFile.height < 360) throw Error('绘本插画无效 ' + art);
+  }
+  for (const [part, frame] of scenes) {
+    if (!/^[\w-]+$/.test(part)) throw Error('绘本朗读编号无效 ' + part);
+    const id = `reader-${book.id}-${part}`;
+    const entry = recordingIndex.get(id);
+    const bytes = await fs.readFile(path.join(storyAssets, id + '.mp3'));
+    if (!entry || entry.textSha256 !== createHash('sha256').update(frame.text).digest('hex') ||
+      entry.sha256 !== createHash('sha256').update(bytes).digest('hex') || bytes.length < 1024) {
+      throw Error('绘本正文和朗读版本不一致 ' + id);
+    }
+    recordingIndex.delete(id);
+  }
+}
+if (recordingIndex.size) throw Error('绘本存在未引用的朗读记录');
+console.log(`${storyBooks.length} 本绘本的插画、选择、活动与朗读通过核对。`);
 
 const publicRoot = path.resolve('public');
 for (const asset of content.assets) {

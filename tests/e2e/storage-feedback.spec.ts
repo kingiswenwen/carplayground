@@ -30,7 +30,7 @@ test('故事进度读取失败时仍可看，原记录等到读取恢复才更�
   await page.reload();
   await expect(page.getByRole('status')).toContainText('故事进度暂时没读到');
   expect(await storedFrame()).toBe(2);
-  await page.getByRole('button', {name: '跳过玩法，继续故事', exact: true}).click();
+  await page.getByRole('button', {name: '下一幕', exact: true}).click();
   await expect(story).toHaveAttribute('data-frame', '1');
   expect(await storedFrame()).toBe(2);
   await page.evaluate(() => localStorage.removeItem('test-fail-story-read'));
@@ -97,7 +97,7 @@ test('加载中的语音关闭后不恢复旧请求，重新开启仍可播放',
   const errors: string[] = [];
   let hold = true;
   page.on('pageerror', error => errors.push(error.message));
-  await page.route('**/media/**/*.mp3', route => {if (hold) pending.push(route); else void route.continue();});
+  await page.route('**/reader-ST01-0*.mp3', route => {if (hold) pending.push(route); else void route.continue();});
   await page.goto('/#/stories/ST01');
   await page.getByRole('button', {name: '开启声音', exact: true}).click();
   await page.getByRole('button', {name: '听这一幕', exact: true}).click();
@@ -134,10 +134,10 @@ test('故事进度写入等待时仍能连续换幕，立刻刷新也保留最�
    keep();
   };
  }));
- await page.getByRole('button',{name:'跳过玩法，继续故事',exact:true}).click();
+ await page.getByRole('button',{name:'下一幕',exact:true}).click();
  await expect(page.getByRole('status')).toContainText('正在记下这一幕');
  await expect(page.locator('.picture-story')).toHaveAttribute('data-frame','1');
- await page.getByRole('button',{name:'跳过玩法，继续故事',exact:true}).click();
+ await page.getByRole('button',{name:'先往下看',exact:true}).click();
  await expect(page.locator('.picture-story')).toHaveAttribute('data-frame','2');
  await page.reload({waitUntil:'domcontentloaded'});
  await expect(page.locator('.picture-story')).toHaveAttribute('data-frame','2');

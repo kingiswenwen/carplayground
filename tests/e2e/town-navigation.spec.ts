@@ -25,17 +25,18 @@ for(const width of [320,768,1440])test(`六地点通向全部26项活动，保�
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
  }
 });
-test('场景图失败仍可进入活动，晴天准备不再藏在雨天画面中 @smoke',async({page})=>{
+test('场景图失败仍可进入活动，选搭桥会进入对应玩法 @smoke',async({page})=>{
  await page.route('**/media/town/wash.webp*',route=>route.abort());
  await page.goto('/#/explore/wash');await expect(page.getByRole('link',{name:'开车做一次养护',exact:true})).toBeVisible();
  await page.getByRole('link',{name:'开车做一次养护',exact:true}).click();await expect(page.locator('.town-workshop')).toHaveAttribute('data-mission','H03');
  await page.goto('/#/stories/ST02?step=1');
- await expect(page.getByText('雨停了，太阳出来啦')).toBeVisible();
- await expect(page.locator('.town-story-environment img')).toHaveAttribute('src',/story-ST02-1\.webp/);
+ await expect(page.getByRole('heading',{name:'桥中间空了一块'})).toBeVisible();
+ await expect(page.locator('.storybook-picture img')).toHaveAttribute('src',/gift-gap(?:-[\w-]+)?\.webp$/);
+ await page.getByRole('button',{name:'搭好木桥再走',exact:true}).click();
  await page.getByRole('link',{name:/一起玩/}).click();
- await expect(page).toHaveURL(/play\/L01\?story=ST02&step=1&car=/);
+ await expect(page).toHaveURL(/play\/T02\?story=ST02&step=2&car=/);
  await page.getByRole('link',{name:'回到故事',exact:true}).click();
- await expect(page.locator('.picture-story')).toHaveAttribute('data-frame','1');
+ await expect(page.locator('.picture-story')).toHaveAttribute('data-frame','2');
 });
 
 test('小镇字体与场景共用版本化媒体路径，并能实际加载 @smoke',async({page})=>{

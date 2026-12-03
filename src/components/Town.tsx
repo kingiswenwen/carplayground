@@ -4,6 +4,9 @@ import {assetUrl, content} from '../domain/content';
 import {activeCar} from '../domain/active-car';
 import {PlaySymbol} from './PlaySymbol';
 import {CarThumbnail} from './CarImage';
+import {StoryArtwork} from './StoryScene';
+import {storyBooks} from '../domain/story-books';
+import '../styles/story-books.css';
 
 export function TownImage({name,className='',priority=false,alt='',linkSymbol}:{name:string;className?:string;priority?:boolean;alt?:string;linkSymbol?:string}) {
   const [failed,setFailed]=useState(false),[attempt,setAttempt]=useState(0);
@@ -21,8 +24,17 @@ export function TownImage({name,className='',priority=false,alt='',linkSymbol}:{
 export function TownHeading({title,description,back,children}:{title:string;description?:string;back?:string;children?:ReactNode}) {
   return <div className="town-heading">{back&&<a className="picture-button" data-town-back href={back} aria-label="回到小镇"><ArrowLeft/></a>}<div><h1>{title}</h1>{description&&<p>{description}</p>}</div>{children}</div>;
 }
-export function TownStories() {
-  return <section className="town-stories" aria-label="小镇故事"><div className="town-section-heading"><h2>小车的故事时间</h2><PlaySymbol name="book"/></div><div className="town-story-shelf">{content.stories.map((story,index)=><a href={`#/stories/${story.id}`} aria-label={story.title} key={story.id} className={`town-story-book book-${index}`}><TownImage name={`story-${story.id}`} linkSymbol="book"/><span><strong>{story.title}</strong><small>四幕故事 · 一起听，一起玩</small></span><ArrowRight aria-hidden="true"/></a>)}</div></section>;
+export function TownStories({fromStudio = false}: {fromStudio?: boolean}) {
+  return <section className="town-stories storybook-shelf" aria-label="小镇故事">
+    <h2>开进故事里</h2>
+    <div className="storybook-books">{storyBooks.map(book =>
+      <a href={`#/stories/${book.id}${fromStudio ? '?origin=studio' : ''}`} aria-label={book.title}
+        key={book.id} className="town-story-book storybook-link" data-book={book.id}>
+        <StoryArtwork name={book.cover}/>
+        <span className="storybook-book-copy"><strong>{book.title}</strong><small>{book.invitation}</small></span>
+        <ArrowRight aria-hidden="true"/>
+      </a>)}</div>
+  </section>;
 }
 export function TownCarInvitation() {
   const car=content.cars.find(car=>car.id===activeCar())||content.cars[0];

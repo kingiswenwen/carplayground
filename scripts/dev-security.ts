@@ -5,7 +5,7 @@ import type { Connect, Plugin } from 'vite';
 // This is an HTTP boundary, not a Git ignore rule. Adding a new application
 // entry point requires reviewing it here; arbitrary repository files stay private.
 const contentFiles = new Set([
-  'r3.json', 'vehicle-identities.json', 'retired-car-previews.json',
+  'r3.json', 'story-books.json', 'vehicle-identities.json', 'retired-car-previews.json',
   'vehicle-models.json', 'vehicle-profiles.json', 'photo-sources.json', 'photo-view-sources.json',
   'viewer-paints.json', // Public, model-material selections for the viewer only.
 ]);
@@ -50,6 +50,7 @@ function allowedRelative(relative: string, preview: boolean): boolean {
   if (preview) return /^(?:assets|media|references)\//.test(relative) &&
     (mediaExtension.test(relative) || /\.(?:js|css)$/.test(relative) || relative.endsWith('.parts.json'));
   if (relative === 'package.json') return true; // content-schema imports the app version.
+  if (/^src\/assets\/story-books\/[\w-]+\.(?:webp|mp3)$/.test(relative)) return true;
   if (relative.startsWith('src/')) return moduleExtension.test(relative);
   if (relative.startsWith('content/')) return contentFiles.has(relative.slice(8));
   if (dependency) return dependencyExtension.test(relative);
