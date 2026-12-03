@@ -1,6 +1,7 @@
 import {expect, type Page} from '@playwright/test';
 import {applyCommand, routes, startScenario, type Command, type Scenario, type Snapshot} from '../../src/game/v2/rules';
 import {getMission} from '../../src/game/v2/missions';
+import {storyWorkshopScenario, type StoryPlay} from '../../src/game/v2/story-workshop';
 import {findSolution} from '../town-workshop-solver';
 
 export async function playCommand(page: Page, scenario: Scenario, state: Snapshot, command: Command) {
@@ -40,8 +41,8 @@ export async function playCommand(page: Page, scenario: Scenario, state: Snapsho
   }
 }
 
-export async function solveMission(page: Page, missionId: string) {
-  const scenario = getMission(missionId)!.scenarios[0];
+export async function solveMission(page: Page, missionId: string, storyPlay?: StoryPlay) {
+  const scenario = storyWorkshopScenario(getMission(missionId)!.scenarios[0], storyPlay);
   let state = startScenario(scenario);
   for (const command of findSolution(scenario)!.commands) {
     await playCommand(page, scenario, state, command);

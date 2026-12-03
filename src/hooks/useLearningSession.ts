@@ -54,14 +54,13 @@ export function useLearningSession(activity: ActivityDefinition, settings: Setti
     saving.current = false;
     if (alive.current) setRecordStatus(saved ? (ended.current ? 'saved' : 'idle') : 'error');
   };
-  const finish = (summary: string, text: string) => {
+  const finish = (summary: string) => {
     if (!alive.current || ended.current || isPaused.current) return;
     ended.current = true;
     const result: SessionResult = {...initial, state: activity.mode === 'open' ? 'participated' : 'completed',
       durationMs: elapsed.current + performance.now() - last.current, summary, endedAt: new Date().toISOString()};
     queueSessionResult(result, start.current);
     void retrySave();
-    audio.feedback(text, []);
   };
   const resume = () => {last.current = performance.now(); isPaused.current = false; setPaused(false);};
   const observe = async (text: string): Promise<boolean> => {

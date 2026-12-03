@@ -52,7 +52,7 @@ export function Parent({settings,update,storageFailed,reload}:{settings:Settings
   const id=++previewId.current;
   if(previewing){audio.stop();setPreviewing(false);return;}
   setPreviewing(true);
-  try{await audio.playRequested('story-ST01-0');}
+  try{await audio.playRequested('reader-ST01-0');}
   finally{if(id===previewId.current)setPreviewing(false);}
  };
  const run=async(label:Operation,work:()=>Promise<void>)=>{

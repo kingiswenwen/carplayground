@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { Camera, ChevronDown, RefreshCw } from './TownIcons';
 import { assetUrl, content, getCar } from '../domain/content';
+import {seatLine} from '../domain/voice-lines';
 import { audio } from '../services/audio';
 import '../styles/photo-gallery.css';
 
@@ -29,7 +30,7 @@ export function CarPhotoGallery({ carId, interiorOnly = false }: { carId: string
         <img ref={image} key={`${selected.image}-${retry}`} src={assetUrl(selected.image) + (retry ? `?retry=${retry}` : '')} alt={`${car.name}，${selected.caption}`} width={asset.width} height={asset.height} loading="lazy" draggable={false} onLoad={() => setStatus('ready')} onError={() => setStatus('error')}/>
         {status === 'loading' && <span className="photo-view-loading" role="status">照片正在准备…</span>}
         {status === 'error' && <div className="photo-view-error" role="alert"><p>这张照片还没到，可以再试一次。</p><button className="button" onClick={() => { setStatus('loading'); setRetry(n => n + 1); }}><RefreshCw size={19}/>重试照片</button></div>}
-        {status === 'ready' && selected.hotspots?.map(point => <button key={point.word} className={`photo-word-hotspot ${word ? 'selected' : ''}`} style={{ left: `${point.x * 100}%`, top: `${point.y * 100}%` }} aria-label="座椅 seat" aria-pressed={word} onClick={() => { setWord(true); void audio.play('zh-seat', 'seat'); }}><span/>座椅</button>)}
+        {status === 'ready' && selected.hotspots?.map(point => <button key={point.word} className={`photo-word-hotspot ${word ? 'selected' : ''}`} style={{ left: `${point.x * 100}%`, top: `${point.y * 100}%` }} aria-label="座椅 seat" aria-pressed={word} onClick={() => { setWord(true); void audio.play(seatLine.id); }}><span/>座椅</button>)}
       </div>
       <figcaption>{selected.caption}</figcaption>
     </figure>
