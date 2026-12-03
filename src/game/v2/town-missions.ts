@@ -49,8 +49,17 @@ const commonTrip = [entrance, point, target];
 const straight = [road('entry', 'junction'), road('junction', 'finish')];
 const roadPart = (id: string, title: string) => control(id, title, 'off',
   [choice('off', '缺口朝上', 'road'), choice('on', '两端接通', 'road')]);
-const wheels = control('wheels', '轮子', 'small', [choice('small', '小轮', 'wheel', 1), choice('big', '大轮', 'wheel', 2)]);
-const body = control('body', '底盘', 'compact', [choice('compact', '短底盘', 'car', 0), choice('wide', '宽底盘', 'car', 1)]);
+const wheels = control('wheels', '轮子', 'small', [
+  choice('small', '矮轮', 'wheel', 1),
+  {...choice('big', '宽高轮', 'wheel', 2), axle: 1},
+  choice('tall', '窄高轮', 'wheel', 2),
+]);
+const body = control('body', '底盘', 'wide', [choice('compact', '短底盘', 'car', 0), choice('wide', '宽底盘', 'car', 1)]);
+const testStops = [
+  stop('entry', 14, 54, '装配位', 'tool'),
+  stop('junction', 50, 54, '门后平台', 'road'),
+  stop('finish', 85, 54, '试车终点', 'flag'),
+];
 const fix = switcher('wheelCheck', '检查车轮', '轮子松着', '装牢车轮', 'wheel', 'entry');
 const lightFix = switcher('lampCheck', '检查灯', '灯没接好', '接好车灯', 'lamp', 'entry');
 
@@ -179,17 +188,19 @@ export const townMissions: readonly Mission[] = [
   }),
   send('T04', '造辆能过试车场的车', 'construction', {
     prompt: '车要穿过窄门，再越过一个小凸起。试试底盘和轮子。',
-    success: '这辆你装的小车通过了试车场。',
-    stops: [entrance, stop('junction', 49, 48, '窄门', 'garage'), target], vehicles: [car('entry')],
-    controls: [body, wheels],
+    success: '你的车穿过窄门，也爬上了台阶。',
+    stops: testStops, vehicles: [car('entry')], controls: [body, wheels], testTrack: 'ramp',
     roads: [road('entry', 'junction', {width: 1}),
-      road('junction', 'finish', {checks: [{kind: 'wheel', min: 2, message: '小轮够不到坡上，试试大轮。'}]})],
+      road('junction', 'finish', {checks: [{kind: 'wheel', min: 2, message: '前轮碰到台阶，车底还没抬起来。'}]})],
     goal: {kind: 'park', cars: {car: 'finish'}},
   }, {
-    prompt: '试车场换成低坡和转弯空间。哪种底盘短到能转出去？',
-    controls: [{...body, initial: 'wide'}, wheels],
-    roads: [road('entry', 'junction', {checks: [{kind: 'length', max: 1, message: '车身太长，转不过这个角。'}]}),
-      road('junction', 'finish', {checks: [{kind: 'wheel', min: 1, message: '先装上轮子。'}]})],
+    prompt: '这次要转进小弯，还要从横杆下钻过去。',
+    success: '你的车转过小弯，也从横杆下钻过去了。',
+    testTrack: 'low-bar',
+    stops: [testStops[0], {...testStops[1], title: '弯后平台'}, testStops[2]],
+    controls: [body, {...wheels, initial: 'tall'}],
+    roads: [road('entry', 'junction', {checks: [{kind: 'length', max: 1, message: '车尾碰到弯道内侧了。'}]}),
+      road('junction', 'finish', {checks: [{kind: 'clearance', max: 1, message: '车顶碰到横杆了。'}]})],
   }),
   send('H02', '叫伙伴车一起修路', 'delivery', {
     prompt: '送去一块维修板，把停着的爱车接回家。', success: '维修板运到了，爱车可以开回家了。',

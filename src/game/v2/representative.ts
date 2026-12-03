@@ -90,7 +90,7 @@ const creation: Scenario = {
   id: 'base', prompt: '给爱车换个轮胎样式，开过画纸。每一段都会留下轮印。', success: '轮印已经画出来了。可以保存，也可以继续画。',
   stops: [start, stop('north', 48, 21, '上方画纸', 'palette'), end, stop('south', 50, 80, '下方画纸', 'palette')],
   roads: [road('start', 'north'), road('north', 'end'), road('start', 'south'), road('south', 'end')],
-  vehicles: [car('start')], controls: [inkControl, treadControl], goal: {kind: 'create', minRuns: 1},
+  vehicles: [car('start')], controls: [inkControl, treadControl], goal: {kind: 'create', minRuns: 1}, freeDraw: true,
 };
 
 export const representativeMissions: readonly Mission[] = [
