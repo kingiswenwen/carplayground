@@ -99,6 +99,7 @@ test('加载中的语音关闭后不恢复旧请求，重新开启仍可播放',
   page.on('pageerror', error => errors.push(error.message));
   await page.route('**/reader-ST01-0*.mp3', route => {if (hold) pending.push(route); else void route.continue();});
   await page.goto('/#/stories/ST01');
+  await expect(page.locator('.picture-story')).toHaveAttribute('data-save', 'saved');
   await page.getByRole('button', {name: '开启声音', exact: true}).click();
   await page.getByRole('button', {name: '听这一幕', exact: true}).click();
   await expect.poll(() => pending.length).toBeGreaterThan(0);
