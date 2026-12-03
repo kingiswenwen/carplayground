@@ -1,6 +1,48 @@
-import {describe, expect, it} from 'vitest';
+import {describe, expect, it, vi} from 'vitest';
 import {getMission, representativeMissions} from '../src/game/v2/missions';
-import {applyCommand, isMet, routes, startScenario, type Command, type Scenario, type Snapshot} from '../src/game/v2/rules';
+import {applyCommand, isMet, maximumWorkshopRuns, routes, startScenario, type Command, type Scenario, type Snapshot} from '../src/game/v2/rules';
+import {readWorkshop, saveWorkshop} from '../src/game/v2/workshop-storage';
+
+it('密集轮印和旧版撤回记录在配额内一起保存', () => {
+  const mission = getMission('A02')!;
+  const scenario = mission.scenarios[0];
+  const board = {variant: 0, snapshot: startScenario(scenario), undo: [] as Snapshot[]};
+  const state = new Map<string, string>();
+  vi.stubGlobal('sessionStorage', {
+    getItem: (key: string) => state.get(key) ?? null,
+    setItem: (key: string, value: string) => {
+      if (value.length > 1_200_000) throw new Error('quota');
+      state.set(key, value);
+    },
+  });
+  try {
+    for (let step = 0; step < 48; step++) {
+      const to = step % 2 === 0 ? 'end' : 'start';
+      board.undo = [...board.undo.slice(-23), board.snapshot];
+      board.snapshot = applyCommand(scenario, board.snapshot,
+        {kind: 'drive', vehicle: 'car', path: routes(scenario, board.snapshot.cars.car, to)[0]}).state;
+    }
+    saveWorkshop('A02', 'CAR03', board);
+    const draw = (snapshot: Snapshot, stroke: number) => applyCommand(scenario, snapshot, {kind: 'stroke', vehicle: 'car',
+      points: Array.from({length: 150}, (_, index) => ({x: .1 + index / 200, y: .5 + Math.sin(index * .3 + stroke) * .27})),
+    });
+    const oldDraft = readWorkshop('A02', 'CAR03', mission.scenarios)!;
+    oldDraft.snapshot = draw(oldDraft.snapshot, 1).state;
+    saveWorkshop('A02', 'CAR03', oldDraft);
+    expect(readWorkshop('A02', 'CAR03', mission.scenarios)).toEqual(oldDraft);
+
+    const draft = {variant: 0, snapshot: startScenario(scenario), undo: [] as Snapshot[]};
+    for (let stroke = 0; stroke < maximumWorkshopRuns; stroke++) {
+      draft.undo = [...draft.undo.slice(-23), draft.snapshot];
+      draft.snapshot = draw(draft.snapshot, stroke).state;
+    }
+    saveWorkshop('A02', 'CAR03', draft);
+    expect(readWorkshop('A02', 'CAR03', mission.scenarios)).toEqual(draft);
+    expect(draw(draft.snapshot, maximumWorkshopRuns).state).toBe(draft.snapshot);
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});
 
 function play(scenario: Scenario) {
   let state = startScenario(scenario);

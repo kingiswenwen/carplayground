@@ -27,7 +27,7 @@ export type Cargo = {
   id: string; title: string; symbol: string; start: string; goal?: string;
   passenger?: boolean; handling?: Condition;
 };
-export type Choice = {id: string; title: string; symbol: string; value?: number; after?: Condition};
+export type Choice = {id: string; title: string; symbol: string; value?: number; axle?: number; after?: Condition};
 export type Control = {
   id: string;
   title: string;
@@ -42,6 +42,7 @@ export type RoadCheck =
   | {kind: 'cargo'; id: string; message: string}
   | {kind: 'length'; max: number; message: string}
   | {kind: 'wheel'; min: number; message: string}
+  | {kind: 'clearance'; max: number; message: string}
   | {kind: 'span'; min: number; message: string}
   | {kind: 'load'; capacity: number; message: string};
 export type Road = {
@@ -79,12 +80,23 @@ export type Scenario = {
   controls?: readonly Control[];
   experiment?: Experiment;
   rescue?: Rescue;
+  testTrack?: 'ramp' | 'low-bar';
+  freeDraw?: boolean;
   goal: Goal;
 };
 export type Path = {stops: string[]; roads: string[]};
 export type CargoPosition = {at: 'stop' | 'car'; id: string; wet?: boolean};
 export type Trial = {surface: string; push: string; condition?: string; distance: number};
-export type Run = {vehicle: string; stops: string[]; ink?: string; tread?: string};
+export type InkPoint = {x: number; y: number};
+export const maximumInkPoints = 160;
+export const maximumWorkshopRuns = 60;
+export const fullPaperNote = '这张画纸画满了。可以先保存，再打开一张新画纸。';
+export function validInkPoint(point: unknown): point is InkPoint {
+  if (!point || typeof point !== 'object' || !('x' in point) || !('y' in point)) return false;
+  const {x, y} = point;
+  return typeof x === 'number' && x >= 0 && x <= 1 && typeof y === 'number' && y >= 0 && y <= 1;
+}
+export type Run = {vehicle: string; stops: string[]; ink?: string; tread?: string; points?: InkPoint[]};
 export type Snapshot = {
   cars: Readonly<Record<string, string>>;
   cargo: Readonly<Record<string, CargoPosition>>;
@@ -97,6 +109,7 @@ export type Command =
   | {kind: 'load'; vehicle: string; cargo: string}
   | {kind: 'unload'; vehicle: string; cargo: string}
   | {kind: 'choose'; vehicle: string; control: string; choice: string}
+  | {kind: 'stroke'; vehicle: string; points: InkPoint[]}
   | {kind: 'test'; vehicle: string}
   | {kind: 'tow'; vehicle: string};
 export type Outcome = {
@@ -173,8 +186,12 @@ export function isMet(goal: Goal, state: Snapshot, scenario: Scenario): boolean 
   }
 }
 
+function selectedChoice(scenario: Scenario, state: Snapshot, id: string) {
+  return scenario.controls?.find(control => control.id === id)?.options.find(option => option.id === state.choices[id]);
+}
+
 export function choiceValue(scenario: Scenario, state: Snapshot, id: string) {
-  return scenario.controls?.find(control => control.id === id)?.options.find(option => option.id === state.choices[id])?.value ?? 0;
+  return selectedChoice(scenario, state, id)?.value ?? 0;
 }
 
 function checkRoad(check: RoadCheck, scenario: Scenario, state: Snapshot, car: Vehicle): boolean {
@@ -184,6 +201,7 @@ function checkRoad(check: RoadCheck, scenario: Scenario, state: Snapshot, car: V
     case 'cargo': return state.cargo[check.id]?.at === 'car' && state.cargo[check.id].id === car.id;
     case 'length': return vehicleProfiles[car.profile].length + choiceValue(scenario, state, 'body') <= check.max;
     case 'wheel': return choiceValue(scenario, state, 'wheels') >= check.min;
+    case 'clearance': return choiceValue(scenario, state, 'wheels') <= check.max;
     case 'span': return choiceValue(scenario, state, 'span') >= check.min;
     case 'load': return carried(state, car.id).length <= check.capacity +
       choiceValue(scenario, state, 'strength') + choiceValue(scenario, state, 'support');
@@ -206,12 +224,13 @@ function drive(scenario: Scenario, state: Snapshot, car: Vehicle, path: Path): O
       (item.from === last && item.to === next || !item.oneWay && item.to === last && item.from === next));
     const place = scenario.stops.find(stop => stop.id === next);
     if (!road || !place) return {state, note: '这段路没有接上。', blocked: {stop: last}};
-    const width = vehicleProfiles[car.profile].width + choiceValue(scenario, state, 'body');
+    const width = vehicleProfiles[car.profile].width + choiceValue(scenario, state, 'body') +
+      (selectedChoice(scenario, state, 'wheels')?.axle ?? 0);
     const occupied = Object.entries(state.cars).some(([id, stop]) => id !== car.id && stop === next);
     const failedCheck = road.checks?.find(check => !checkRoad(check, scenario, {...state, cargo}, car));
     const shortBay = place.bay && vehicleProfiles[car.profile].length + choiceValue(scenario, state, 'body') > place.bay;
     const tooWide = road.width !== undefined && width > road.width;
-    message = tooWide ? '车身宽过了入口，换条路或换辆短车。'
+    message = tooWide ? scenario.testTrack ? '两边碰到门框了。' : '车身宽过了入口，换条路或换辆短车。'
       : occupied ? '前面有辆车，可以先让它挪开。'
       : shortBay ? '这个车位太短了，车尾留在外面。'
       : road.closed ?? failedCheck?.message ?? '';
@@ -282,18 +301,31 @@ export function applyCommand(scenario: Scenario, state: Snapshot, command: Comma
   const car = scenario.vehicles.find(vehicle => vehicle.id === command.vehicle);
   if (!car) return {state, note: '先选一辆车。'};
   const stop = state.cars[car.id];
+  if (scenario.freeDraw && state.runs.length >= maximumWorkshopRuns && (command.kind === 'stroke' || command.kind === 'drive')) {
+    return {state, note: fullPaperNote};
+  }
   switch (command.kind) {
     case 'drive': return drive(scenario, state, car, command.path);
     case 'load': return moveCargo(scenario, state, car, command.cargo, true);
     case 'unload': return moveCargo(scenario, state, car, command.cargo, false);
     case 'test': return testDrive(scenario, state);
+    case 'stroke': {
+      if (!scenario.freeDraw || command.points.length < 2 || command.points.length > maximumInkPoints ||
+        !command.points.every(validInkPoint)) return {state, note: '推着小车画一段轮印。'};
+      const run = {vehicle: car.id, stops: [stop], points: command.points, ink: state.choices.ink, tread: state.choices.tread};
+      return {state: {...state, runs: [...state.runs, run]}, note: '这笔轮印留在画纸上了。'};
+    }
     case 'choose': {
       const control = scenario.controls?.find(control => control.id === command.control);
       const option = control?.options.find(option => option.id === command.choice);
       if (!option || control?.stop && control.stop !== stop || control?.vehicle && control.vehicle !== car.id) return {state, note: '先把车开到可以操作的地方。', blocked: {stop}};
       if (option.after && !matches(state, option.after)) return {state, note: '先完成旁边的准备，再试这一步。', blocked: {stop}};
       if (state.choices[control!.id] === option.id) return {state, note: option.title};
-      return {state: {...state, choices: {...state.choices, [control!.id]: option.id}}, note: `已选${option.title}。`};
+      return {
+        state: {...state, choices: {...state.choices, [control!.id]: option.id},
+          cars: scenario.testTrack ? {...state.cars, [car.id]: car.start} : state.cars},
+        note: scenario.testTrack ? `换上了${option.title}。` : `已选${option.title}。`,
+      };
     }
     case 'tow': {
       const rescue = scenario.rescue;

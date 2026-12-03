@@ -1,6 +1,7 @@
 import {expect, test, type Page} from '@playwright/test';
 import {localRows} from './storage-helpers';
 import {solveMission} from './workshop-helpers';
+import type {Mark} from '../../src/services/storage';
 
 async function failWrites(page: Page, store: string) {
   await page.addInitScript(name => {
@@ -118,6 +119,58 @@ test('转动设备保留停靠和草稿，回到竖屏可以撤回 @smoke', asyn
   await expect(vehicle).toHaveAttribute('data-stop', stopped!);
   await page.getByRole('button', {name: '撤回一步', exact: true}).click();
   await expect(vehicle).toHaveAttribute('data-stop', initial!);
+});
+
+test('试车场在实际障碍处停下，换装后用同一辆车再试 @smoke', async ({page}) => {
+  await page.emulateMedia({reducedMotion: 'reduce'});
+  await page.goto('/#/play/T04?car=CAR03');
+  const stage = page.locator('.workshop-board');
+  const check = stage.locator('.test-track-obstacle');
+  const tryRun = page.getByRole('button', {name: '试跑', exact: true});
+  const car = stage.locator('[data-unit=car]');
+  await tryRun.click();
+  await expect(check.first()).toHaveAttribute('data-state', 'blocked');
+  await page.getByRole('button', {name: '短底盘', exact: true}).click();
+  await tryRun.click();
+  await expect(check.last()).toHaveAttribute('data-state', 'blocked');
+  await expect(car).toHaveAttribute('data-stop', 'junction');
+  await page.getByRole('button', {name: '宽高轮', exact: true}).click();
+  await expect(car).toHaveAttribute('data-stop', 'entry');
+  await tryRun.click();
+  await expect(check.first()).toHaveAttribute('data-state', 'blocked');
+  await page.getByRole('button', {name: '窄高轮', exact: true}).click();
+  await tryRun.click();
+  await expect(check.last()).toHaveAttribute('data-state', 'passed');
+  await expect(page.locator('.workshop-finish')).toBeVisible();
+});
+
+test('轮印画室保存实际手绘曲线，刷新仍可撤回一笔', async ({page}) => {
+  await page.emulateMedia({reducedMotion: 'reduce'});
+  await page.goto('/#/play/A02?car=CAR03');
+  const track = page.locator('.workshop-board');
+  const car = await track.locator('[data-unit=car] button').boundingBox();
+  const paper = await track.boundingBox();
+  if (!car || !paper) throw new Error('画纸和小车需要可见');
+
+  await page.mouse.move(car.x + car.width / 2, car.y + car.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(paper.x + paper.width * .38, paper.y + paper.height * .29, {steps: 6});
+  await page.mouse.move(paper.x + paper.width * .72, paper.y + paper.height * .64, {steps: 8});
+  await page.mouse.up();
+  await expect(page.locator('.workshop-finish')).toBeVisible();
+  await page.reload();
+  await page.getByRole('button', {name: '换个题面', exact: true}).click();
+  await expect(page.getByText('这张画还没保存。', {exact: true})).toBeVisible();
+  await page.getByRole('button', {name: '继续画', exact: true}).click();
+  await page.getByRole('button', {name: '保存作品', exact: true}).click();
+  await expect(page.getByRole('button', {name: '已存到车库'})).toBeDisabled();
+  const [drawing] = await localRows(page, 'creations');
+  const marks = drawing.marks as Mark[];
+  expect(marks.length).toBeGreaterThan(8);
+  expect(marks.some(mark => mark.x > .32 && mark.x < .48 && mark.y < .36)).toBe(true);
+  expect(marks.at(-1)?.y).toBeGreaterThan(.58);
+  await page.getByRole('button', {name: '撤回一步', exact: true}).click();
+  await expect(page.locator('.workshop-finish')).toHaveCount(0);
 });
 
 test.describe('手机拖动', () => {
