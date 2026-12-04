@@ -2,16 +2,28 @@ import books from '../../content/story-books.json' with {type: 'json'};
 import type {ActivityId} from './content-ids';
 
 export type StoryFrame = {title: string; text: string; art: string};
+export const storyIdPattern = /^ST(?:0[1-9]|[1-9]\d{1,5})$/;
+export const storyPalettes = ['park', 'gold', 'dusk', 'aqua', 'clay'] as const;
 export const storyPlayStages = ['intro', 'progress', 'success'] as const;
 export type StoryPlayStage = typeof storyPlayStages[number];
+export type StoryMilestone =
+  | {kind: 'control'; id: string; option: string}
+  | {kind: 'cargo'; id: string; at: 'car' | 'stop'; target: string}
+  | {kind: 'stop'; vehicle: string; stop: string}
+  | {kind: 'trial'}
+  | {kind: 'moves'};
 export type StoryChoice = {
   id: string; label: string; symbol: string; activity: ActivityId; playLabel: string; result: StoryFrame;
   play: Record<StoryPlayStage, string>; ending: string;
+  milestones: readonly StoryMilestone[];
+  landmarks?: Readonly<Record<string, string>>;
+  minimumRuns?: number;
 };
 export type StoryBook = {
   id: string;
   title: string;
   invitation: string;
+  palette: typeof storyPalettes[number];
   cover: string;
   activity: ActivityId;
   playLabel: string;

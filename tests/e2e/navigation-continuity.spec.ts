@@ -43,7 +43,7 @@ test('故事返回到原来的活动入口，等异步故事完成后恢复焦�
 
 test('从故事画室进入玩法，沿途返回仍停在原来的书上', async ({page}) => {
   await page.goto('/#/explore/studio');
-  const book = page.locator('.town-story-book').first();
+  const book = page.getByRole('link', {name: '追上那只风筝', exact: true});
   await book.click();
   await page.getByRole('button', {name: '下一幕', exact: true}).click();
   await page.getByRole('button', {name: '去问小绿车', exact: true}).click();

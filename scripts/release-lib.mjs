@@ -70,11 +70,11 @@ export async function verifyPackage(packageDirectory) {
     const modelPart=contentIds.some(id=>filename.startsWith(`media/${id}/models/`)&&/^(?:car\d{2,3}\.glb\.(?:parts\.json|part-\d{3}\.bin))$/.test(path.posix.basename(filename)));
     const storyMedia=appIds.some(id=>{
       const prefix=`releases/${id}/assets/story-books/`;
-      return filename.startsWith(prefix) && /^(?:[a-z-]+-[\w-]{8}\.webp|reader-ST0[123]-[\w-]+-[\w-]{8}\.mp3)$/.test(filename.slice(prefix.length));
+      return filename.startsWith(prefix) && /^(?:[a-z][a-z0-9-]*-[\w-]{8}\.webp|reader-ST(?:0[1-9]|[1-9]\d{1,5})-(?:[0-3]|[a-z][a-z0-9-]{0,15})-[\w-]{8}\.mp3)$/.test(filename.slice(prefix.length));
     });
     const voiceMedia=appIds.some(id=>{
       const prefix=`releases/${id}/assets/voices/`;
-      return filename.startsWith(prefix) && /^(?:guide-[A-Z]\d{2}-[\w-]+-(?:prompt|success)|scene-ST0[123]-[a-z]+-(?:intro|progress|success|ending)|name-CAR\d+|word-seat)-[\w-]{8}\.mp3$/.test(filename.slice(prefix.length));
+      return filename.startsWith(prefix) && /^(?:guide-[A-Z]\d{2}-[\w-]+-(?:prompt|success)|scene-ST(?:0[1-9]|[1-9]\d{1,5})-[a-z][a-z0-9-]{0,15}-(?:intro|progress|success|ending)|name-CAR\d+|word-seat)-[\w-]{8}\.mp3$/.test(filename.slice(prefix.length));
     });
     if(!allowed&&!modelPart&&!storyMedia&&!voiceMedia)throw Error(`发布包包含非网页交付文件：${filename}`);
   }

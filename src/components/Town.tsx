@@ -8,6 +8,8 @@ import {StoryArtwork} from './StoryScene';
 import {storyBooks} from '../domain/story-books';
 import '../styles/story-books.css';
 
+const latestStoryBooks = [...storyBooks].reverse();
+
 export function TownImage({name,className='',priority=false,alt='',linkSymbol}:{name:string;className?:string;priority?:boolean;alt?:string;linkSymbol?:string}) {
   const [failed,setFailed]=useState(false),[attempt,setAttempt]=useState(0);
   return <span className={`town-art ${className}`} data-unavailable={failed}>
@@ -25,12 +27,16 @@ export function TownHeading({title,description,back,children}:{title:string;desc
   return <div className="town-heading">{back&&<a className="picture-button" data-town-back href={back} aria-label="回到小镇"><ArrowLeft/></a>}<div><h1>{title}</h1>{description&&<p>{description}</p>}</div>{children}</div>;
 }
 export function TownStories({fromStudio = false}: {fromStudio?: boolean}) {
-  return <section className="town-stories storybook-shelf" aria-label="小镇故事">
-    <h2>开进故事里</h2>
-    <div className="storybook-books">{storyBooks.map(book =>
+  const books = fromStudio ? latestStoryBooks : latestStoryBooks.slice(0, 3);
+  return <section className="town-stories storybook-shelf" aria-label="小镇故事" data-full-shelf={fromStudio}>
+    <header className="storybook-shelf-heading">
+      <h2>开进故事里</h2>
+      {!fromStudio && <a className="button" href="#/explore/studio">全部故事<ArrowRight aria-hidden="true"/></a>}
+    </header>
+    <div className="storybook-books">{books.map((book, i) =>
       <a href={`#/stories/${book.id}${fromStudio ? '?origin=studio' : ''}`} aria-label={book.title}
-        key={book.id} className="town-story-book storybook-link" data-book={book.id}>
-        <StoryArtwork name={book.cover}/>
+        key={book.id} className="town-story-book storybook-link" data-book={book.id} data-palette={book.palette}>
+        <StoryArtwork name={book.cover} priority={fromStudio && i === 0}/>
         <span className="storybook-book-copy"><strong>{book.title}</strong><small>{book.invitation}</small></span>
         <ArrowRight aria-hidden="true"/>
       </a>)}</div>

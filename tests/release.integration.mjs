@@ -6,6 +6,11 @@ import { execFileSync, spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { sha256, verifyPackage, verifySourceTree } from '../scripts/release-lib.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const books=JSON.parse(await fs.readFile(path.join(root,'content/story-books.json'),'utf8'));
+const recordings=JSON.parse(await fs.readFile(path.join(root,'content/voice-recordings.json'),'utf8'));
+const latestBook=books.at(-1);
+const artworkCount=new Set(books.flatMap(book=>[book.cover,...book.frames.map(frame=>frame.art),...book.choices.map(choice=>choice.result.art)])).size;
+const narrationCount=new Set(Object.entries(recordings.clips).filter(([id])=>id.startsWith('reader-')).map(([,clip])=>clip.sha256)).size;
 // Keep large, independent release copies off a potentially tiny /tmp tmpfs.
 // A unique sibling is outside both public/ and the source tree: Vite and source
 // archives cannot accidentally include these packages or restored source files.
@@ -114,16 +119,17 @@ test('前进与回滚改变入口版本，保留旧版本脚本和全部媒体',
       const response=await fetch(new URL(script,url));assert.equal(response.status,200);assert.match(response.headers.get('content-type'),/javascript/);
       const storyAssets = manifest.files.filter(file => file.path.startsWith(`releases/${id}/assets/story-books/`));
       const voiceAssets = manifest.files.filter(file => file.path.startsWith(`releases/${id}/assets/voices/`));
-      assert.equal(storyAssets.filter(file => file.path.endsWith('.webp')).length, 17);
-      assert.equal(storyAssets.filter(file => file.path.endsWith('.mp3')).length, 18);
-      for (const [extension, mime] of [['.webp', 'image/webp'], ['.mp3', 'audio/mpeg']]) {
-        const file = storyAssets.find(entry => entry.path.endsWith(extension));
+      assert.equal(storyAssets.filter(file => file.path.endsWith('.webp')).length, artworkCount);
+      assert.equal(storyAssets.filter(file => file.path.endsWith('.mp3')).length, narrationCount);
+      for (const [assetPrefix, mime] of [[latestBook.cover + '-', 'image/webp'], [`reader-${latestBook.id}-0-`, 'audio/mpeg']]) {
+        const file = storyAssets.find(entry => path.basename(entry.path).startsWith(assetPrefix));
+        assert.ok(file, assetPrefix);
         const delivery = await fetch(url + file.path);
         assert.equal(delivery.status, 200);
         assert.equal(delivery.headers.get('content-type'), mime);
         assert.equal(sha256(Buffer.from(await delivery.arrayBuffer())), file.sha256);
       }
-      for (const clip of ['/scene-ST01-ribbon-progress-', '/guide-T03-base-prompt-', '/name-CAR01-']) {
+      for (const clip of [`/scene-${latestBook.id}-${latestBook.choices[0].id}-progress-`, '/guide-T03-base-prompt-', '/name-CAR01-']) {
         const file = voiceAssets.find(entry => entry.path.includes(clip));
         assert.ok(file, clip);
         const delivery = await fetch(url + file.path);
