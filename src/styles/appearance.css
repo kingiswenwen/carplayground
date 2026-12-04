@@ -37,7 +37,7 @@
     border-color: var(--town-line);
   }
 
-  .town-shell :is(.town-place-sign, .town-story-book, .town-activity-caption,
+  .town-shell :is(.town-place-sign, .town-activity-caption,
       .picture-activities .picture-activity, .picture-garage .creation-card,
       .garage-paged .car-gallery-card, .car-roundabout, .vehicle-profile,
       .parent-card, .parent-gate, .play-guide, .town-art-recovery) {
@@ -60,7 +60,7 @@
     border-color: var(--town-green);
   }
 
-  .town-shell :is(.town-place-sign small, .town-story-book small, .town-activity-caption small,
+  .town-shell :is(.town-place-sign small, .town-activity-caption small,
       .town-empty-copy, .garage-count, .garage-car-name, .garage-results,
       .garage-empty, .garage-pager > span, .garage-filters, .garage-reference-switch,
       .vehicle-specs dt, .vehicle-paint-slider, .vehicle-color-code, .paint-reset[aria-pressed=true],

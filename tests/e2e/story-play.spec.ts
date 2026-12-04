@@ -71,3 +71,20 @@ test('从共享的非默认棋盘返回后，仍然打开对应故事分支', as
   await expect(page.locator('.storybook-page h2')).toHaveText(choice.result.title);
   await expect(page.getByRole('link', {name: /一起玩/})).toHaveAttribute('href', new RegExp(`/play/${choice.activity}\\?`));
 });
+
+test('地图预览最近的故事，画室完整书架自动列出新增绘本', async ({page}) => {
+  await page.setViewportSize({width: 390, height: 844});
+  await page.goto('/#/explore');
+  const shelf = page.getByRole('region', {name: '小镇故事'});
+  await expect(shelf.locator('.town-story-book')).toHaveCount(Math.min(3, storyBooks.length));
+  await shelf.getByRole('link', {name: '全部故事', exact: true}).click();
+  await expect(shelf.locator('.town-story-book')).toHaveCount(storyBooks.length);
+  const latest = storyBooks.at(-1)!;
+  const cover = shelf.getByRole('link', {name: latest.title, exact: true});
+  await expect(shelf.locator('.town-story-book').first()).toHaveAttribute('data-book', latest.id);
+  await expect.poll(() => cover.locator('.storybook-art img').evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  await cover.click();
+  await expect(page.getByRole('heading', {name: latest.title, exact: true})).toBeVisible();
+  await page.getByRole('link', {name: '回到故事画室', exact: true}).click();
+  await expect(cover).toBeFocused();
+});

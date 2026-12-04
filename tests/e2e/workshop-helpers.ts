@@ -11,6 +11,10 @@ export async function playCommand(page: Page, scenario: Scenario, state: Snapsho
   if (!scenario.experiment && await actor.getAttribute('aria-pressed') !== 'true') await actor.click();
   switch (command.kind) {
     case 'drive': {
+      if (scenario.testTrack) {
+        await page.getByRole('button', {name: '试跑', exact: true}).click();
+        break;
+      }
       const destination = command.path.stops.at(-1)!;
       const stop = scenario.stops.find(item => item.id === destination)!;
       await board.getByRole('button', {name: stop.title, exact: true}).click();

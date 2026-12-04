@@ -1,4 +1,5 @@
 import {releaseSchema} from '../src/domain/content-schema';
+import {storyBooks} from '../src/domain/story-books';
 import'fake-indexeddb/auto';import{afterAll,describe,expect,it}from'vitest';import{content}from'../src/domain/content';import{backupSchema,makeBackup,parseBackup,replaceBackup,MAX_BACKUP_BYTES}from'../src/services/backup';import{db}from'../src/services/storage';
 describe('完整内容与可核验的规则',()=>{
  it('扩充游戏车四场景二十六个独立活动、三个四幕故事，覆盖八个方向',()=>{expect(content.scenes).toHaveLength(4);expect(content.activities).toHaveLength(26);expect(new Set(content.activities.map(a=>a.id)).size).toBe(26);expect(new Set(content.activities.map(a=>a.domain)).size).toBe(8);for(const car of content.cars)expect(content.activities.filter(a=>a.carIds.includes(car.id)).length).toBeGreaterThanOrEqual(2);expect(content.stories.every(s=>s.frames.length===4)).toBe(true);});
@@ -9,4 +10,12 @@ describe('本地备份事务与输入边界',()=>{
  it('未知版本、重复编号、越界对象与超限文件被拒绝，旧记录保留',async()=>{const current=await makeBackup();expect(()=>parseBackup(JSON.stringify({...current,formatVersion:99}))).toThrow();expect(()=>parseBackup(' '.repeat(MAX_BACKUP_BYTES+1))).toThrow(/64 MiB/);const duplicate=structuredClone(current);duplicate.favorites.push(duplicate.favorites[0]);expect(()=>parseBackup(JSON.stringify(duplicate))).toThrow();const invalid=structuredClone(current);invalid.storyProgress[0].frame=8;expect(()=>parseBackup(JSON.stringify(invalid))).toThrow();expect((await db.favorites.toArray())[0].carId).toBe('CAR03');});
  it('替换中途失败会回滚，原档案不会被清成半份',async()=>{const before=await makeBackup();const next=structuredClone(before);next.profile.nickname='不应写入';const hook=()=>{throw Error('模拟写入失败');};db.creations.hook('creating',hook);await expect(replaceBackup(next)).rejects.toThrow('模拟写入失败');db.creations.hook('creating').unsubscribe(hook);expect((await db.profiles.get('default'))?.nickname).toBe(before.profile.nickname);expect(await db.creations.count()).toBe(before.creations.length);});
  afterAll(()=>db.delete());
+});
+
+it('备份能保留完整动态书架的进度与最后一本的分支结尾', () => {
+  const rows = storyBooks.map(book => ({
+    storyId: book.id, version: 1 as const, frame: 3, finished: true, updatedAt: '2026-12-04T00:00:00.000Z',
+    choice: book.choices[0].id, completedChoice: book.choices[0].id,
+  }));
+  expect(backupSchema.shape.storyProgress.parse(rows)).toEqual(rows);
 });

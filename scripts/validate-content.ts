@@ -6,7 +6,7 @@ import releaseData from '../content/r3.json';
 import profiles from '../content/vehicle-profiles.json';
 import nameAudio from '../content/vehicle-name-audio.json';
 import voiceRecordings from '../content/voice-recordings.json';
-import {storyBooks} from '../src/domain/story-books';
+import {checkStoryCatalog} from './story-catalog';
 import {voiceInputs} from './voice-inputs';
 import {releaseSchema} from '../src/domain/content-schema';
 const content=releaseSchema.parse(releaseData);
@@ -35,19 +35,12 @@ for(const [id,record] of Object.entries(nameAudio.clips)){
 console.log(`${profiles.length} 款车型的科普来源和专属全名语音通过车型、文案与素材登记核对。`);
 
 const storyAssets = path.resolve('src/assets/story-books');
+const storyBooks = checkStoryCatalog();
 const currentStories = new Set(storyBooks.map(story => story.id));
-const storyActivities = new Set<string>(content.activities.map(activity => activity.id));
-if (storyBooks.length !== content.stories.length || currentStories.size !== storyBooks.length ||
-  content.stories.some(story => !currentStories.has(story.id))) throw Error('绘本编号与现有记录不一致');
+if (content.stories.some(story => !currentStories.has(story.id))) throw Error('保留旧绘本编号以兼容历史进度');
 for (const book of storyBooks) {
-  const choices = book.choices.map(option => option.id);
-  if (book.frames.length !== 4 || choices.length !== 2 || new Set(choices).size !== choices.length ||
-    !storyActivities.has(book.activity) || book.choices.some(option => !storyActivities.has(option.activity)) ||
-    !book.choices.some(option => option.activity === book.activity) ||
-    new Set(book.choices.map(option => option.activity)).size !== 2) throw Error('绘本幕数或选择不完整 ' + book.id);
   const artwork = new Set([book.cover, ...book.frames.map(frame => frame.art), ...book.choices.map(choice => choice.result.art)]);
   for (const art of artwork) {
-    if (!/^[a-z-]+$/.test(art)) throw Error('绘本插画路径无效 ' + art);
     const artFile = await sharp(path.join(storyAssets, art + '.webp')).metadata();
     if (artFile.format !== 'webp' || artFile.width < 360 || artFile.height < 360) throw Error('绘本插画无效 ' + art);
   }
