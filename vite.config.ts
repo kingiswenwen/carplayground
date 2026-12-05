@@ -19,7 +19,7 @@ export default defineConfig({
       output: {
         assetFileNames: asset => {
           const packaged = asset.originalFileNames.map(filename =>
-            /^src\/assets\/(story-books|voices)\/[\w-]+\.(?:webp|mp3)$/.exec(filename)?.[1],
+            /^src\/assets\/(story-books|voices|town)\/[\w-]+\.(?:webp|mp3)$/.exec(filename)?.[1],
           ).find(Boolean);
           return `assets/${packaged ? `${packaged}/` : ''}[name]-[hash][extname]`;
         },

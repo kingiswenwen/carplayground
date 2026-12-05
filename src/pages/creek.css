@@ -1,0 +1,309 @@
+.creek-page {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: clamp(10px, 3.5vw, 36px) 0 30px;
+}
+.creek-heading {
+  display: grid;
+  grid-template-columns: 48px minmax(0,1fr) auto;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.creek-heading h1 {
+  margin: 0;
+  font-size: clamp(19px, 4vw, 32px);
+  line-height: 1.23;
+  letter-spacing: -.025em;
+  font-weight: 800;
+}
+.creek-tools { display: flex; gap: 4px; }
+.town-shell .creek-heading .picture-button {
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 8px;
+}
+.creek-tools [disabled] { opacity: .44; }
+.creek-scene {
+  --creek-pull: 0;
+  --wood-light: #f2c990;
+  --wood-dark: #9f6537;
+  --edge: #3a5a53;
+  position: relative;
+  container-type: size;
+  isolation: isolate;
+  height: clamp(340px, 54vw, 540px);
+  overflow: hidden;
+  border: 1px solid #88905155;
+  border-radius: clamp(21px, 4vw, 34px);
+  background:
+    url('../assets/town/creek-field.webp') center 37% / cover no-repeat,
+    linear-gradient(90deg,transparent 46%,#408591 46%,#76afae 59%,transparent 59%),
+    radial-gradient(ellipse at 20% 8%, #f7eeb8, transparent 58%),
+    radial-gradient(ellipse at 79% 93%, #839c68, transparent 58%),
+    #adc68d;
+  box-shadow: 0 25px 50px #2f503022, inset 0 1px 0 #f9ffe2;
+  user-select: none;
+}
+.creek-road {
+  position: absolute;
+  height: clamp(33px, 10%, 53px);
+  transform: translateY(-50%);
+  border: 2px solid #ded3a0;
+  border-radius: 28px;
+  background: linear-gradient(180deg,#647c65,#4e685c);
+  box-shadow: 0 3px 0 #314c433b, inset 0 2px 1px #e5eed22c;
+}
+.creek-road::after {
+  position: absolute;
+  top: calc(50% - 1px);
+  left: 10px;
+  right: 11px;
+  height: 2px;
+  background: repeating-linear-gradient(90deg,#f5e4baba 0 12px,transparent 12px 25px);
+  content: '';
+}
+.creek-road-west { left: -4%; width: 50.8%; top: 58%; }
+.creek-road-east { left: 58.5%; right: -5%; top: 58%; }
+.creek-road-yard { width: 26%; left: 13%; top: 69%; transform: translateY(-50%) rotate(14deg); }
+.creek-bank-pier {
+  position: absolute;
+  top: 57.8%;
+  width: max(9px,2.5%);
+  height: 12.5%;
+  transform: translate(-50%,-50%);
+  border: 1px solid #9b6a3e;
+  border-radius: 4px;
+  background: repeating-linear-gradient(0deg,#b0794c 0 6px,#deb280 7px 12px);
+  box-shadow: 2px 3px 0 #86684762;
+}
+.creek-bank-pier-west { left: 46%; }
+.creek-bank-pier-east { left: 59.1%; }
+.creek-garage {
+  position: absolute;
+  left: 17%;
+  top: 30%;
+  width: clamp(75px,21%,150px);
+  aspect-ratio: 1.2;
+  transform: translate(-50%,-50%);
+}
+.creek-garage .play-symbol { width: 100%; height: 100%; filter: drop-shadow(1px 6px 5px #28392148); }
+.creek-garage > span:last-child {
+  position: absolute;
+  right: 17%;
+  top: 57%;
+  width: 20%;
+  height: 15%;
+  border: 1px solid #aee4f1;
+  border-radius: 20%;
+  background: repeating-linear-gradient(0deg,#4c91ae 0 2px,#c8e9ed 2px 4px);
+  transform: skewY(-18deg);
+}
+.creek-garage[data-lit=true] > span:last-child { box-shadow: 0 0 14px 7px #ffe583bf; }
+.creek-bridge {
+  position: absolute;
+  z-index: 2;
+  left: 45.6%;
+  top: 57.8%;
+  width: 14.3%;
+  height: 10.6%;
+  transform-origin: right center;
+  transform: translateY(-50%) scaleX(.40) skewY(-27deg);
+  border: 1px solid #9e6b41;
+  border-radius: 4px;
+  background: repeating-linear-gradient(90deg,#eabd83 0 9px,#b77946 10px 12px);
+  box-shadow: 0 4px 6px #243e4c7d, inset 0 2px #fbdaa0;
+  pointer-events: none;
+}
+.creek-scene:not([data-bridge=raised]) .creek-bridge { transform: translateY(-50%); }
+.creek-bridge i { position: absolute; left: 0; right: 0; height: 3px; border-radius: 4px; background: #ad7848; }
+.creek-bridge i:first-child { top: 4px; }
+.creek-bridge i:last-child { bottom: 4px; }
+.creek-arm {
+  position: absolute;
+  left: 35%;
+  top: 73%;
+  width: 15%;
+  height: 4px;
+  background: #9e6945;
+  border-top: 1px solid #ffe3a6;
+  transform-origin: left center;
+  transform: rotate(-33deg);
+  opacity: .96;
+}
+.creek-scene[data-bridge=temporary] .creek-arm { transform: rotate(-24deg); }
+.creek-stop,
+.creek-plate,
+.creek-latch,
+.creek-car {
+  position: absolute;
+  translate: -50% -50%;
+  padding: 0;
+  border: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+.town-shell .creek-scene button:focus-visible { outline: 3px solid #ffdb7d; outline-offset: 3px; }
+.creek-stop {
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: clamp(47px,12%,90px);
+  height: clamp(45px,13%,69px);
+  border-radius: 16px;
+  background: transparent;
+  touch-action: manipulation;
+}
+.creek-stop:disabled { cursor: default; }
+.creek-stop:not(:disabled):hover { background: #ffefb435; }
+.creek-stop-ramp {
+  width: clamp(48px,10%,86px);
+  height: clamp(44px,10%,65px);
+  border: 1px solid var(--wood-dark);
+  border-radius: 10px 4px 4px 10px;
+  background: repeating-linear-gradient(90deg,var(--wood-light) 0 8px,#b98048 9px 11px);
+  box-shadow: inset 0 2px #ffe5b5, 1px 4px 0 #956445;
+  rotate: -14deg;
+}
+.creek-stop-ramp:not(:disabled):hover { background: repeating-linear-gradient(90deg,#ffe1a8 0 8px,#cb9259 9px 11px); }
+.creek-spring {
+  width: 45%;
+  height: 9px;
+  border-radius: 7px;
+  background: repeating-linear-gradient(90deg,#d6e0d7 0 4px,#697b68 5px 7px);
+  box-shadow: inset 0 2px #dfe7dca1;
+  transform: scaleX(calc(1 - var(--creek-pull) * .54));
+}
+.creek-plate {
+  z-index: 4;
+  width: clamp(52px,13%,105px);
+  height: clamp(49px,12%,68px);
+  border: 2px solid var(--wood-dark);
+  border-radius: 13px;
+  background: repeating-linear-gradient(90deg,#ebc692 0 8px,#b98755 9px 10px);
+  box-shadow: 0 5px 0 #976a43, inset 0 2px #fff5bf;
+  color: #844c28;
+  font-size: 23px;
+  font-weight: 900;
+  touch-action: manipulation;
+}
+.creek-plate:active, .creek-scene[data-car-stop=plate] .creek-plate {
+  translate: -50% calc(-50% + 4px);
+  box-shadow: 0 1px 0 #976a43, inset 0 2px #fff5bf;
+}
+.creek-latch {
+  z-index: 4;
+  width: clamp(45px,9%,59px);
+  height: clamp(45px,9%,59px);
+  border: 1px solid #926442;
+  border-radius: 50%;
+  background: radial-gradient(circle,#fff0bb 0 25%,#d9ad78 28% 61%,#b67e4a 65%);
+  box-shadow: 0 4px 0 #81664979;
+  opacity: .9;
+  touch-action: manipulation;
+}
+.creek-handle {
+  display: block;
+  width: 63%;
+  height: 8px;
+  margin: auto;
+  border-radius: 7px;
+  background: #525956;
+  box-shadow: 0 2px 1px #16352b55;
+  transform: rotate(-35deg);
+}
+.creek-handle::after {
+  display: block;
+  width: 12px;
+  height: 12px;
+  margin-left: auto;
+  border: 1px solid #804e28;
+  border-radius: 50%;
+  background: #ecad5f;
+  content: '';
+}
+.creek-scene[data-bridge=fixed] .creek-handle { transform: rotate(55deg); }
+.creek-car {
+  z-index: 7;
+  width: clamp(58px,15%,128px);
+  height: clamp(48px,12%,72px);
+  background: none;
+  transform: translate3d(var(--creek-drag-x,0px),var(--creek-drag-y,0px),0);
+  filter: drop-shadow(2px 6px 4px #1d3a2b61);
+}
+.creek-car img,.creek-car .play-symbol { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.creek-car:active { filter: drop-shadow(1px 6px 5px #1d3a2b7d) brightness(1.09); }
+.town-shell .creek-car { transition: none; }
+.creek-driver { touch-action: none; cursor: grab; }
+.creek-driver[data-long=true] { width: clamp(66px,18%,145px); }
+.creek-driver[aria-pressed=true]::after {
+  position: absolute;
+  inset: 0 3%;
+  border: 2px solid #ffe18b;
+  border-radius: 15px;
+  box-shadow: 0 0 0 2px #45605180;
+  content: '';
+}
+.creek-driver:active { cursor: grabbing; }
+.creek-partner { touch-action: manipulation; rotate: 180deg; }
+.creek-partner[data-returning=true] { rotate: 0deg; }
+.creek-scene[data-partner=home]:not([data-motion=partner]) .creek-partner img { scale: .64; }
+.creek-blue-flag {
+  position: absolute;
+  background: repeating-linear-gradient(0deg,#6db5d1 0 2px,#d2eff5 2px 4px);
+  border: 1px solid #e8fbff;
+  border-radius: 4px;
+  width: 8px;
+  height: 12px;
+  left: 21%;
+  top: 40%;
+  pointer-events: none;
+}
+.creek-tracks {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+}
+.creek-tracks i {
+  position: absolute;
+  width: hypot(calc(var(--trail-x) * 100cqw),calc(var(--trail-y) * 100cqh));
+  height: 8px;
+  border-block: 2px dashed #31382b90;
+  transform: rotate(atan2(calc(var(--trail-y) * 100cqh),calc(var(--trail-x) * 100cqw)));
+  transform-origin: left center;
+  opacity: var(--trail-opacity);
+}
+.creek-caption {
+  margin: 12px 5px 0;
+  min-height: 42px;
+  font-size: clamp(15px,2.1vw,18px);
+  font-weight: 660;
+}
+.creek-retry { display: flex; gap: 9px; align-items: center; padding: 8px 0; }
+.creek-retry button { min-height: 44px; }
+@media (prefers-reduced-motion: no-preference) {
+  .creek-bridge,.creek-arm,.creek-handle { transition: transform var(--motion-standard,210ms) var(--motion-ease,ease-out); }
+  .creek-partner[data-waiting=true] img { animation: creek-near-bank 900ms 500ms var(--motion-ease,ease-out) both; }
+  .creek-partner img { transition: scale var(--motion-fast,110ms) var(--motion-ease,ease-out); }
+  .creek-plate { transition: translate var(--motion-fast,110ms) var(--motion-ease,ease-out); }
+}
+@media (prefers-color-scheme: dark) {
+  .creek-scene { border-color: #aabc8373; }
+}
+@media (max-width: 365px) {
+  .creek-heading { grid-template-columns: 44px minmax(0,1fr) auto; gap: 6px; }
+  .creek-heading h1 { font-size: 18px; }
+}
+@media (max-width: 520px) {
+  .creek-scene {
+    background-image: url('../assets/town/creek-mobile.webp'),
+      linear-gradient(90deg,transparent 45%,#408591 45%,#76afae 59%,transparent 59%);
+  }
+}
+
+@keyframes creek-near-bank {
+  0%, 40%, 100% { translate: 0 0; }
+  28% { translate: 7px 0; }
+}

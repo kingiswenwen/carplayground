@@ -74,9 +74,13 @@ export async function verifyPackage(packageDirectory) {
     });
     const voiceMedia=appIds.some(id=>{
       const prefix=`releases/${id}/assets/voices/`;
-      return filename.startsWith(prefix) && /^(?:guide-[A-Z]\d{2}-[\w-]+-(?:prompt|success)(?:-female)?|scene-ST(?:0[1-9]|[1-9]\d{1,5})-[a-z][a-z0-9-]{0,15}-(?:intro|progress|success|ending)(?:-male)?|reader-ST(?:0[1-9]|[1-9]\d{1,5})-(?:[0-3]|[a-z][a-z0-9-]{0,15})-male|branch-ST(?:0[1-9]|[1-9]\d{1,5})-[a-z][a-z0-9-]{0,15}(?:-male)?|(?:vehicle-)?name-CAR\d+(?:-male)?|type-[0-9a-f-]+(?:-male)?|step-[a-z]+(?:-male)?|word-seat(?:-male)?)-[\w-]{8}\.mp3$/.test(filename.slice(prefix.length));
+      return filename.startsWith(prefix) && /^(?:guide-[A-Z]\d{2}-[\w-]+-(?:prompt|success)(?:-female)?|scene-ST(?:0[1-9]|[1-9]\d{1,5})-[a-z][a-z0-9-]{0,15}-(?:intro|progress|success|ending)(?:-male)?|reader-ST(?:0[1-9]|[1-9]\d{1,5})-(?:[0-3]|[a-z][a-z0-9-]{0,15})-male|branch-ST(?:0[1-9]|[1-9]\d{1,5})-[a-z][a-z0-9-]{0,15}(?:-male)?|(?:vehicle-)?name-CAR\d+(?:-male)?|type-[0-9a-f-]+(?:-male)?|step-[a-z]+(?:-male)?|word-seat(?:-male)?|creek-[a-z]+(?:-male)?)-[\w-]{8}\.mp3$/.test(filename.slice(prefix.length));
     });
-    if(!allowed&&!modelPart&&!storyMedia&&!voiceMedia)throw Error(`发布包包含非网页交付文件：${filename}`);
+    const townArt=appIds.some(id=>{
+      const prefix=`releases/${id}/assets/town/`;
+      return filename.startsWith(prefix) && /^creek-(?:field|mobile)-[\w-]{8}\.webp$/.test(filename.slice(prefix.length));
+    });
+    if(!allowed&&!modelPart&&!storyMedia&&!voiceMedia&&!townArt)throw Error(`发布包包含非网页交付文件：${filename}`);
   }
   for(const file of manifest.files) {
     const bytes=await fs.readFile(path.join(site,file.path));

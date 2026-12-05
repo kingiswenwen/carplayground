@@ -4,8 +4,8 @@ import {storyBooks, storyPlayStages, type StoryBook} from '../src/domain/story-b
 import {checkStoryCatalog} from './story-catalog';
 import profiles from '../content/vehicle-profiles.json';
 import {
-  seatLine, stepLine, stepLines, storyChoiceLine, storyLine, storyPlayLine, vehicleTypeLine,
-  voiceAssetId, voiceModel, voiceOptions, workshopLine, type StepLine, type Voice,
+  creekLine, creekLines, seatLine, stepLine, stepLines, storyChoiceLine, storyLine, storyPlayLine, vehicleTypeLine,
+  voiceAssetId, voiceModel, voiceOptions, workshopLine, type CreekVoice, type StepLine, type Voice,
 } from '../src/domain/voice-lines';
 import {missions} from '../src/game/v2/missions';
 
@@ -31,7 +31,10 @@ export function storyVoiceInputs(books: readonly StoryBook[]): VoiceInput[] {
   ]);
 }
 
+const creekVoiceInputs = Object.entries(creekLines).flatMap(([line, text]) => paired(creekLine(line as CreekVoice), text));
+
 export const voiceInputs = [
+  ...creekVoiceInputs,
   ...storyVoiceInputs(storyBooks),
   ...missions.flatMap(mission => mission.scenarios.flatMap(scenario =>
     (['prompt', 'success'] as const).flatMap(part => paired(workshopLine(mission.id, scenario.id, part), scenario[part])))),
@@ -47,6 +50,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const argument = process.argv[2];
   if (argument === '--next') {
     console.log(`ST${String(Number(books[books.length - 1].id.slice(2)) + 1).padStart(2, '0')}`);
+  } else if (argument === 'creek') {
+    console.log(JSON.stringify(creekVoiceInputs));
   } else {
     const book = books.find(item => item.id === argument);
     if (!book) throw Error('未知绘本编号：' + argument);
