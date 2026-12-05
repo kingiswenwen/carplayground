@@ -297,3 +297,9 @@
 .dispatch-invitation > :last-child { margin-inline-start: auto; }
 .dispatch-invitation strong { display: block; font-size: 19px; }
 .dispatch-invitation small { display: block; color: var(--town-muted); font-size: 13px; }
+
+.creek-invitation.town-primary-link {
+  width: fit-content;
+  margin: 0 0 14px;
+  min-height: 52px;
+}

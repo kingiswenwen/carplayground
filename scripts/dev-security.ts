@@ -51,6 +51,7 @@ function allowedRelative(relative: string, preview: boolean): boolean {
     (mediaExtension.test(relative) || /\.(?:js|css)$/.test(relative) || relative.endsWith('.parts.json'));
   if (relative === 'package.json') return true; // content-schema imports the app version.
   if (/^src\/assets\/story-books\/[\w-]+\.(?:webp|mp3)$/.test(relative)) return true;
+  if (/^src\/assets\/town\/creek-(?:field|mobile)\.webp$/.test(relative)) return true;
   if (/^src\/assets\/voices\/[\w-]+\.mp3$/.test(relative)) return true;
   if (relative.startsWith('src/')) return moduleExtension.test(relative);
   if (relative.startsWith('content/')) return contentFiles.has(relative.slice(8));

@@ -30,3 +30,15 @@ export const stepLines = {
 } as const;
 export type StepLine = keyof typeof stepLines;
 export const stepLine = (step: StepLine) => `step-${step}`;
+
+export const creekLines = {
+  intro: '小蓝车想回家，桥还抬着。摸一摸岸边你的小车。',
+  short: '小车停在岸边了。再往后拉一点试试。',
+  plate: '木板压下去了，桥落下来了。小蓝车能走了。',
+  jump: '小车跳到对岸了。旁边的转柄连着木桥。',
+  latch: '桥扣住了。两边的小车都能走这条路了。',
+  home: '小蓝车到家啦。你还可以在这里开一会儿。',
+  shore: '小蓝车在等桥落下来。',
+} as const;
+export type CreekVoice = keyof typeof creekLines;
+export const creekLine = (line: CreekVoice) => `creek-${line}`;

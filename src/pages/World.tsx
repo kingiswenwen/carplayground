@@ -28,6 +28,7 @@ export function World({sceneId}:{sceneId?:string}) {
   </div>;
   return <div className="picture-world town-world">
     <TownHeading title="今天，小车想去哪儿？" description="选一座房子，开进一个小发现。"><TownCarInvitation/></TownHeading>
+    <a className="town-primary-link creek-invitation" href="#/explore/creek"><PlaySymbol name="bridge"/><span>去溪谷帮小蓝车</span><ArrowRight aria-hidden="true"/></a>
     <div className="town-map" aria-label="汽车小镇六个地点">
       {!compact&&<TownImage name="town" className="town-map-art" priority alt="道路连着车展大厅、停车广场、修车工坊、泡泡洗车屋、科学公园和故事画室的微缩汽车小镇"/>}
       <nav className="town-destinations" aria-label="选择小镇地点">{townPlaces.map((place,index)=><a key={place.id} className={`town-destination town-destination-${place.id}`} href={`#/explore/${place.id}`} aria-label={place.name} style={{'--place-x':`${place.x}%`,'--place-y':`${place.y}%`} as CSSProperties}>
