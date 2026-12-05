@@ -4,7 +4,7 @@ import {audio} from '../services/audio';
 // Let the current sentence finish while the player keeps moving. If several
 // steps happen during it, only the latest one still applies.
 export function useWorkshopNarration(clip: string, autoplay: boolean) {
-  const [listening, setListening] = useState(false);
+  const [listeningId, setListeningId] = useState<string>();
   const playing = useRef<string | undefined>(undefined);
   const pending = useRef<string | undefined>(undefined);
   const stopped = useRef(false);
@@ -13,11 +13,11 @@ export function useWorkshopNarration(clip: string, autoplay: boolean) {
   const play = useCallback(async function play(id: string, requested: boolean) {
     const token = ++generation.current;
     playing.current = id;
-    setListening(true);
+    setListeningId(id);
     await (requested ? audio.playRequested(id) : audio.play(id));
     if (token !== generation.current) return;
     playing.current = undefined;
-    setListening(false);
+    setListeningId(undefined);
     const next = pending.current;
     pending.current = undefined;
     if (next && next !== id && !document.hidden) void play(next, false);
@@ -37,18 +37,19 @@ export function useWorkshopNarration(clip: string, autoplay: boolean) {
     audio.stop();
   }, []);
 
-  function toggle() {
-    if (playing.current) {
+  function toggle(requestedClip = clip) {
+    if (playing.current === requestedClip) {
       stopped.current = true;
       generation.current++;
       playing.current = undefined;
       pending.current = undefined;
       audio.stop();
-      setListening(false);
+      setListeningId(undefined);
     } else {
       stopped.current = false;
-      void play(clip, true);
+      pending.current = undefined;
+      void play(requestedClip, true);
     }
   }
-  return {listening, toggle};
+  return {listeningId, listening: !!listeningId, toggle};
 }

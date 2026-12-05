@@ -126,9 +126,10 @@
 .storybook-page-actions { display: flex; gap: 8px; }
 .storybook-page-actions .button > .town-icon { width: 18px; height: 18px; }
 .storybook-choices { display: grid; gap: 8px; width: 100%; }
+.storybook-branch { display: grid; grid-template-columns: minmax(0, 1fr) 44px; align-items: center; gap: 7px; }
 .town-shell .storybook-choice {
   display: grid;
-  grid-template-columns: 33px minmax(0, 1fr) 18px;
+  grid-template-columns: 48px minmax(0, 1fr) 23px;
   align-items: center;
   gap: 9px;
   width: 100%;
@@ -144,9 +145,10 @@
   font-weight: 750;
   cursor: pointer;
 }
-.town-shell .storybook-choice[aria-pressed=true] { border-color: var(--town-green); }
-.storybook-choice > .play-symbol { width: 33px; height: 33px; }
-.storybook-choice > .town-icon { width: 18px; height: 18px; }
+.town-shell .storybook-choice[aria-current=true] { border-color: var(--town-green); }
+.storybook-choice > .storybook-art { width: 48px; height: 42px; border-radius: 8px; }
+.storybook-choice > .play-symbol { width: 23px; height: 23px; }
+.town-shell .storybook-branch > .picture-button { min-width: 44px; width: 44px; height: 44px; padding: 8px; }
 .town-shell .storybook-page .story-activity-link { min-height: 48px; max-width: 100%; text-align: start; }
 .storybook-page .story-activity-link > .play-symbol { width: 21px; height: 21px; }
 .storybook-navigation { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 16px 0 10px; }

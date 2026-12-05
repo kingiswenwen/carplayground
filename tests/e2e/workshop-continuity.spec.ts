@@ -1,6 +1,6 @@
 import {expect, test, type Page} from '@playwright/test';
 import {localRows} from './storage-helpers';
-import {solveMission} from './workshop-helpers';
+import {followStoryGuide, solveMission} from './workshop-helpers';
 import {getStoryBook, getStoryChoice} from '../../src/domain/story-books';
 import type {Mark} from '../../src/services/storage';
 
@@ -78,12 +78,10 @@ test('作品写入失败、重试、打开车库并导出原来的海报 @smoke'
 test('儿童从故事完成试玩回到下一幕，刷新后继续故事 @smoke', async ({page}) => {
   await page.emulateMedia({reducedMotion: 'reduce'});
   await page.goto('/#/stories/ST01?step=1&origin=studio');
-  await page.getByRole('button', {name: '跟着红飘带', exact: true}).click();
-  await page.getByRole('link', {name: /一起玩/}).click();
-  const id = await page.locator('.town-workshop').getAttribute('data-mission');
+  await page.getByRole('link', {name: '跟着红飘带', exact: true}).click();
   const book = getStoryBook('ST01')!;
   const choice = getStoryChoice(book, 'ribbon')!;
-  await solveMission(page, id!, {book, choice});
+  await followStoryGuide(page);
   const next = page.getByRole('link', {name: '继续故事', exact: true});
   await expect(next).toHaveAttribute('href', /step=3&origin=studio/);
   await next.click();

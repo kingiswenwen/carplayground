@@ -355,3 +355,22 @@
   padding-inline: 12px;
   white-space: nowrap;
 }
+
+.vehicle-type-audio { min-width: 0; }
+.vehicle-type-listen {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 5px;
+  padding: 3px 5px;
+  font: inherit;
+  line-height: 1.31;
+  text-align: start;
+  color: var(--town-ink);
+  background: color-mix(in srgb, var(--town-sage) 32%, var(--town-paper));
+  border: 1px solid var(--town-line);
+  border-radius: 9px;
+  cursor: pointer;
+}
+.vehicle-type-listen .town-icon { width: 20px; height: 20px; flex: 0 0 20px; }
+.vehicle-type-listen[aria-pressed=true] { border-color: var(--town-green); }

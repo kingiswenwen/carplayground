@@ -46,9 +46,8 @@ test('从故事画室进入玩法，沿途返回仍停在原来的书上', async
   const book = page.getByRole('link', {name: '追上那只风筝', exact: true});
   await book.click();
   await page.getByRole('button', {name: '下一幕', exact: true}).click();
-  await page.getByRole('button', {name: '去问小绿车', exact: true}).click();
+  await page.getByRole('link', {name: '去问小绿车', exact: true}).click();
   const invitation = page.getByRole('link', {name: /一起玩/});
-  await invitation.click();
   await expect(page.locator('.town-workshop')).toBeVisible();
   await page.getByRole('link', {name: '回到故事', exact: true}).click();
   await expect(invitation).toBeFocused();
@@ -78,17 +77,22 @@ test('三个故事的两种选择都带到不同试玩，刷新后仍记得选�
   ];
   for (const [story, left, leftMission, right, rightMission] of branches) {
     await page.goto(`/#/stories/${story}?step=1`);
-    await page.getByRole('button', {name: left, exact: true}).click();
+    await page.getByRole('link', {name: left, exact: true}).click();
+    await expect(page.locator('.town-workshop')).toHaveAttribute('data-mission', leftMission);
+    await page.getByRole('link', {name: '回到故事', exact: true}).click();
     const title = page.locator('.storybook-page h2');
     const scene = page.locator('.storybook-picture img');
+    await expect(page.locator('.picture-story')).toHaveAttribute('data-frame', '2');
     const leftTitle = await title.innerText();
     const leftPicture = await scene.getAttribute('src');
     await expect(page.getByRole('link', {name: /^一起玩/})).toHaveAttribute('href', new RegExp(`play/${leftMission}\\?`));
     await page.reload();
     await expect(title).toHaveText(leftTitle);
     await page.getByRole('button', {name: '上一幕', exact: true}).click();
-    await expect(page.getByRole('button', {name: left, exact: true})).toHaveAttribute('aria-pressed', 'true');
-    await page.getByRole('button', {name: right, exact: true}).click();
+    await expect(page.getByRole('link', {name: left, exact: true})).toHaveAttribute('aria-current', 'true');
+    await page.getByRole('link', {name: right, exact: true}).click();
+    await expect(page.locator('.town-workshop')).toHaveAttribute('data-mission', rightMission);
+    await page.getByRole('link', {name: '回到故事', exact: true}).click();
     await expect(title).not.toHaveText(leftTitle);
     if (leftPicture) await expect(scene).not.toHaveAttribute('src', leftPicture);
     await expect(page.getByRole('link', {name: /^一起玩/})).toHaveAttribute('href', new RegExp(`play/${rightMission}\\?`));

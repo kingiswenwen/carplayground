@@ -5,16 +5,16 @@ import {ArrowLeft, ArrowRight, Volume2, Pause, RotateCcw, Check} from '../compon
 import {StoryArtwork} from '../components/StoryScene';
 import {PlaySymbol} from '../components/PlaySymbol';
 import {activeCar} from '../domain/active-car';
-import {getStoryBook, getStoryChoice} from '../domain/story-books';
-import {storyLine, storyPlayLine} from '../domain/voice-lines';
+import {getStoryBook, getStoryChoice, type StoryChoice} from '../domain/story-books';
+import {storyChoiceLine, storyLine, storyPlayLine} from '../domain/voice-lines';
 import {audio} from '../services/audio';
 import {db, safely, type StoryProgress} from '../services/storage';
 import {bufferStoryProgress, pendingStoryProgress, releaseStoryProgress, storyPlayCompletion} from '../services/pending-story-progress';
 
 const version = 1;
 
-export function Story({storyId, initialFrame, initialBranch, playedBranch, backToStudio = false}: {
-  storyId: string; initialFrame?: number; initialBranch?: string; playedBranch?: string; backToStudio?: boolean;
+export function Story({storyId, initialFrame, initialBranch, playedBranch, soundEnabled, backToStudio = false}: {
+  storyId: string; initialFrame?: number; initialBranch?: string; playedBranch?: string; soundEnabled: boolean; backToStudio?: boolean;
 }) {
   const story = getStoryBook(storyId)!;
   const [draft] = useState(() => pendingStoryProgress(storyId, version, story.frames.length));
@@ -36,7 +36,7 @@ export function Story({storyId, initialFrame, initialBranch, playedBranch, backT
   const requestedNarration=useRef(false);
   const [narration,setNarration]=useState(0);
 
-  const [listening,setListening]=useState(false);
+  const [listening,setListening]=useState<string>();
   const voiceId=useRef(0);
   const turnDirection=useRef(0);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -56,13 +56,13 @@ export function Story({storyId, initialFrame, initialBranch, playedBranch, backT
   const stopNarration=useCallback(()=>{
     voiceId.current++;
     audio.stop();
-    setListening(false);
+    setListening(undefined);
   },[]);
   const playNarration=useCallback(async(clip:string,requested:boolean)=>{
     const id=++voiceId.current;
-    setListening(true);
+    setListening(clip);
     try{await (requested ? audio.playRequested(clip) : audio.play(clip));}
-    finally{if(id===voiceId.current)setListening(false);}
+    finally{if(id===voiceId.current)setListening(undefined);}
   },[]);
 
   const consumeReturnStep = () => {
@@ -154,16 +154,22 @@ export function Story({storyId, initialFrame, initialBranch, playedBranch, backT
       heading.current?.focus({preventScroll: true});
     }
   }, [frame]);
-  useEffect(()=>{if(loaded&&clip){const requested=requestedNarration.current;requestedNarration.current=false;void playNarration(clip,requested);}},[loaded,clip,narration,playNarration]);
+  useEffect(()=>{
+    if(!loaded)return;
+    const requested=requestedNarration.current;
+    requestedNarration.current=false;
+    if(requested || soundEnabled)void playNarration(clip,requested);
+  },[loaded,clip,narration,soundEnabled,playNarration]);
   useEffect(()=>()=>{voiceId.current++;audio.stop();},[]);
   if (!loaded) return <div className="pictorial-loading story-loading" data-route-pending role="status"><PlaySymbol name="book"/><span>故事正在打开…</span></div>;
-  const playHref = `#/play/${sceneChoice?.activity ?? story.activity}?story=${storyId}&step=${frame}&car=${activeCar()}${backToStudio ? '&origin=studio' : ''}${sceneChoice ? `&choice=${sceneChoice.id}` : ''}`;
+  const playHref = (branch?: StoryChoice) => `#/play/${branch?.activity ?? story.activity}?story=${storyId}&step=2&car=${activeCar()}${backToStudio ? '&origin=studio' : ''}${branch ? `&choice=${branch.id}` : ''}`;
+  const listen = (id: string) => listening === id ? stopNarration() : void playNarration(id, true);
   return <div className="picture-story storybook-reader" data-frame={frame} data-story={storyId} data-save={saveState} data-choice={choice}>
    <div className="storybook-top">
     <a className="picture-button" data-town-back href={backToStudio?'#/explore/studio':'#/explore'} aria-label={backToStudio?'回到故事画室':'回到探索'}><ArrowLeft/></a>
     <TownHeading title={story.title}/>
     <div className="storybook-listening">
-     {clip && <button type="button" className="picture-button" aria-label={listening?'停止朗读':'听这一幕'} aria-pressed={listening} onClick={()=>listening?stopNarration():void playNarration(clip,true)}>{listening?<Pause/>:<Volume2/>}</button>}
+     {clip && <button type="button" className="picture-button" aria-label={listening===clip?'停止朗读':'听这一幕'} aria-pressed={listening===clip} onClick={()=>listen(clip)}>{listening===clip?<Pause/>:<Volume2/>}</button>}
      {clip && <button type="button" className="picture-button" aria-label="从头听" onClick={()=>changeFrame(0,finished,true)}><RotateCcw/></button>}
     </div>
    </div>
@@ -175,12 +181,21 @@ export function Story({storyId, initialFrame, initialBranch, playedBranch, backT
      <h2 ref={heading} tabIndex={-1}>{current.title}</h2>
      <p className="storybook-narrative">{currentText}</p>
      {frame===1 && <div className="storybook-choices" aria-label="选择接下来怎么做" role="group">
-      {story.choices.map(option => <button key={option.id} type="button" className="storybook-choice" aria-pressed={selected?.id===option.id}
-        onClick={()=>changeFrame(2,finished,false,option.id)}>
-       <PlaySymbol name={option.symbol}/><span>{option.label}</span><ArrowRight aria-hidden="true"/>
-      </button>)}
+      {story.choices.map(option => {
+        const optionClip=storyChoiceLine(story,option);
+        return <div className="storybook-branch" key={option.id}>
+          <a className="storybook-choice" href={playHref(option)} aria-current={selected?.id===option.id?'true':undefined}
+            onClick={()=>void persist(makeProgress(2,finished,option.id,latestCompletedChoice(option.id,completedChoice)))}>
+            <StoryArtwork name={option.result.art}/><span>{option.label}</span><PlaySymbol name="play"/>
+          </a>
+          <button type="button" className="picture-button" aria-pressed={listening===optionClip}
+            aria-label={`${listening===optionClip?'停止听':'听选项'}：${option.label}`} onClick={()=>listen(optionClip)}>
+            {listening===optionClip?<Pause/>:<Volume2/>}
+          </button>
+        </div>;
+      })}
      </div>}
-     {frame===2 && <a className="button primary story-activity-link" href={playHref}>一起玩 · {sceneChoice?.playLabel ?? story.playLabel}<PlaySymbol name="play"/></a>}
+     {frame===2 && <a className="button primary story-activity-link" href={playHref(sceneChoice)}>一起玩 · {sceneChoice?.playLabel ?? story.playLabel}<PlaySymbol name="play"/></a>}
      <div className="storybook-page-actions">
       {frame<3 ? <button className="button story-turn-button" type="button" onClick={()=>changeFrame(frame+1)}>
         {frame===1 ? '先往下看' : frame===2 ? '先看结尾' : '下一幕'}<ArrowRight/>

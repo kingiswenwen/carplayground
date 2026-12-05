@@ -1,4 +1,4 @@
-"""Render one published-format book with the site's pinned narrator."""
+"""Render one published-format book with both of the site's pinned voices."""
 import argparse
 import hashlib
 import io
@@ -13,7 +13,6 @@ import urllib.request
 ROOT = Path(__file__).resolve().parents[1]
 INDEX = ROOT / 'content/voice-recordings.json'
 CONFIG_HASH = 'bc333efa5ce4ceff433c8c8e5d027a1eca0166001e4e4a62bea2d26ff7a46890'
-NARRATOR = 'zf_001'
 
 
 def digest(path):
@@ -46,10 +45,9 @@ def render_narration(pending, pack, cache):
     import torch
     from kokoro import KModel, KPipeline
 
-    voice_settings = pack['voices'][NARRATOR]
     config = verified_model(cache, pack, 'config.json', CONFIG_HASH)
     weights = verified_model(cache, pack, 'kokoro-v1_1-zh.pth', pack['weightsSha256'])
-    voice = verified_model(cache, pack, f'voices/{NARRATOR}.pt', voice_settings['sha256'])
+    voices = {}
     torch.set_num_threads(2)
     torch.set_num_interop_threads(1)
     model = KModel(repo_id=pack['model'], config=str(config), model=str(weights)).to('cpu').eval()
@@ -58,6 +56,11 @@ def render_narration(pending, pack, cache):
                         en_callable=lambda text: ' '.join(part.phonemes for part in english(text)))
 
     for clip, target, text_hash in pending:
+        narrator = clip['voice']
+        voice_settings = pack['voices'][narrator]
+        if narrator not in voices:
+            voices[narrator] = verified_model(cache, pack, f'voices/{narrator}.pt', voice_settings['sha256'])
+        voice = voices[narrator]
         segments = list(chinese(clip['text'], voice=str(voice), speed=voice_settings['speed'], model=model))
         if not segments or any(part.audio is None or not len(part.audio) for part in segments):
             raise RuntimeError(f"录音为空：{clip['id']}")
@@ -74,7 +77,7 @@ def render_narration(pending, pack, cache):
             raise RuntimeError(f"录音不完整：{clip['id']}")
         yield target, audio
         pack['clips'][clip['id']] = {
-            'voice': NARRATOR, 'textSha256': text_hash, 'sha256': hashlib.sha256(audio).hexdigest(),
+            'voice': narrator, 'textSha256': text_hash, 'sha256': hashlib.sha256(audio).hexdigest(),
         }
         print(clip['id'], flush=True)
 
@@ -94,7 +97,7 @@ def main():
         target = ROOT / 'src/assets' / clip['folder'] / (clip['id'] + '.mp3')
         text_hash = hashlib.sha256(clip['text'].encode()).hexdigest()
         previous = pack['clips'].get(clip['id'], {})
-        if (previous.get('voice') != NARRATOR or previous.get('textSha256') != text_hash
+        if (previous.get('voice') != clip['voice'] or previous.get('textSha256') != text_hash
                 or not target.is_file() or digest(target) != previous.get('sha256')):
             pending.append((clip, target, text_hash))
     if not pending:

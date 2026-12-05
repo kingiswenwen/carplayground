@@ -1,3 +1,4 @@
+import {vehicleTypeLine} from '../domain/voice-lines';
 import {TownHeading,TownImage} from '../components/Town';
 import {activityHref} from '../domain/town';
 import {ActivityLinks} from '../components/ActivityLinks';
@@ -19,7 +20,7 @@ import vehicleProfiles from '../../content/vehicle-profiles.json';
 const vehicleBayUrl=new URL(assetUrl('town-vehicle-bay'),document.baseURI);
 const vehicleBayStyle={'--town-bay-art':`url("${vehicleBayUrl.href}")`} as CSSProperties;
 
-function CarNameButton({car}:{car:Car}){
+function SpokenVehicleLabel({clip, label, visible = '听车名', typeLabel = false}: {clip: string; label: string; visible?: string; typeLabel?: boolean}) {
  const [phase,setPhase]=useState<'idle'|'loading'|'playing'|'error'>('idle');
  const request=useRef(0),playing=useRef(false);
  const active=phase==='loading'||phase==='playing';
@@ -30,30 +31,34 @@ function CarNameButton({car}:{car:Car}){
   let failed=false;
   setPhase('loading');
   try{
-   await audio.playRequestedClip(car.audio,{
+   await audio.playRequestedClip(clip,{
     onPlay:()=>{if(request.current===attempt)setPhase('playing');},
     onError:()=>{failed=true;},
    });
   }catch{failed=true;}
   if(request.current===attempt){playing.current=false;setPhase(failed?'error':'idle');}
  };
- const label=active?'停止听车名':phase==='error'?'重试听车名':'听车名';
- return <div className="vehicle-audio">
-  <button className="vehicle-secondary" type="button" onClick={()=>void toggle()} aria-label={label} aria-pressed={active}>
+ const accessible=active?`停止${label}`:phase==='error'?`重试${label}`:label;
+ return <div className={typeLabel?"vehicle-audio vehicle-type-audio":"vehicle-audio"}>
+  <button className={typeLabel?"vehicle-type-listen":"vehicle-secondary"} type="button" onClick={()=>void toggle()} aria-label={accessible} aria-pressed={active}>
     {active?<Pause aria-hidden="true"/>:<Volume2 aria-hidden="true"/>}
-    <span>{phase==='loading'?'停止等待':label}</span>
+    <span>{typeLabel?visible:phase==='loading'?'停止等待':accessible}</span>
   </button>
-  <span className="sr-only" role="status">{phase==='loading'?'正在打开车名录音':phase==='playing'?'正在播放车名':phase==='error'?'车名暂时没能播放，可以再试一次。':''}</span>
+  <span className="sr-only" role="status">{phase==='loading'?'正在打开录音':phase==='playing'?'正在播放录音':phase==='error'?'录音暂时没能播放，可以再试一次。':''}</span>
  </div>;
 }
-function VehicleProfile({car,id,hidden=false,showName=false}:{car:Car;id:string;hidden?:boolean;showName?:boolean}){
+function VehicleTypeButton({car}: {car: Car}) {
+ const name = vehicleProfiles.find(item=>item.id===car.id)!.bodyStyle;
+ return <SpokenVehicleLabel clip={vehicleTypeLine(name)} label={`听车身类型：${name}`} visible={name} typeLabel/>;
+}
+function VehicleProfile({car,id,hidden=false,showName=false,listenType=false}:{car:Car;id:string;hidden?:boolean;showName?:boolean;listenType?:boolean}){
  const profile=vehicleProfiles.find(item=>item.id===car.id)!;
  return <section className="vehicle-profile" id={id} hidden={hidden} aria-labelledby={`${id}-heading`}>
   <header className="vehicle-profile-header"><h2 id={`${id}-heading`}>车型详情</h2>{showName&&<p>{car.name}</p>}</header>
   <dl className="vehicle-specs">
    <div><dt>品牌</dt><dd>{car.zhBrand}</dd></div>
    <div><dt>品牌发源地</dt><dd>{brandOrigin(car.brand)}</dd></div>
-   <div><dt>车身类型</dt><dd>{profile.bodyStyle}</dd></div>
+   <div><dt>车身类型</dt><dd>{listenType ? <VehicleTypeButton car={car}/> : profile.bodyStyle}</dd></div>
   </dl>
   <p className="vehicle-fact">{profile.fact}</p>
   <a className="vehicle-text-control vehicle-source" href={profile.source} target="_blank" rel="noreferrer">查看车型资料<ArrowRight aria-hidden="true"/></a>
@@ -144,7 +149,7 @@ export function Showroom({favorites,favoritePending,favoriteErrors,toggleFavorit
  const countries=[...new Set(available.filter(c=>brand==='all'||c.brand===brand).map(c=>brandOrigin(c.brand)).filter(Boolean))];
  const filtered=filterCatalogue(available,{brand,origin,query});const pages=Math.max(1,Math.ceil(filtered.length/8)),current=Math.min(page,pages-1);
  const clearFilters=()=>updateCatalogue({brand:'all',origin:'all',query:'',page:0});
- const choose=(id:string)=>{const next=content.cars.findIndex(c=>c.id===id);if(next===index)return;audio.stop();setProfileOpen(false);revealPreview.current=true;setIndex(next);rememberCar(id);};
+ const choose=(id:string)=>{const next=content.cars.findIndex(c=>c.id===id);if(next===index||next<0)return;setProfileOpen(false);revealPreview.current=true;setIndex(next);rememberCar(id);void audio.play(content.cars[next].audio);};
  return <div className="picture-showroom"><TownHeading title="带哪辆小车出发？"><button type="button" className="vehicle-text-control showroom-picker-shortcut" aria-controls="showroom-picker" onClick={()=>{
     picker.current?.focus({preventScroll:true});
     picker.current?.scrollIntoView({block:'start',behavior:'instant'});
@@ -152,7 +157,8 @@ export function Showroom({favorites,favoritePending,favoriteErrors,toggleFavorit
  <div className="car-roundabout" ref={preview}>
   <VehicleViews carId={car.id} title={car.name}>
    <div className="vehicle-utilities">
-    <CarNameButton key={car.id} car={car}/>
+    <SpokenVehicleLabel key={car.id} clip={car.audio} label="听车名"/>
+    <VehicleTypeButton key={`${car.id}-type`} car={car}/>
     <FavoriteButton favorite={favorites.includes(car.id)} favoriteBusy={favoritePending.includes(car.id)} toggleFavorite={()=>toggleFavorite(car.id)} loaded={loaded} favoritesUnavailable={favoritesUnavailable} reloadFavorites={reloadFavorites}/>
     <button type="button" className="vehicle-secondary vehicle-profile-toggle" aria-expanded={profileOpen} aria-controls="showroom-vehicle-profile" onClick={()=>setProfileOpen(value=>!value)}>车型详情<ChevronDown aria-hidden="true"/></button>
    </div>
@@ -180,11 +186,11 @@ export function Detail({carId,backToGarage=false,favorite,favoriteBusy=false,fav
  return <div className="picture-detail">
  <a className="vehicle-back vehicle-text-control" data-town-back href={backToGarage?'#/garage':'#/cars'}><ArrowLeft aria-hidden="true"/>{backToGarage?'回车库':'回到选车'}</a>
  <TownHeading title={car.name}/>
- <VehicleProfile car={car} id="vehicle-profile"/>
+ <VehicleProfile car={car} id="vehicle-profile" listenType/>
  <div className="car-roundabout">
   <VehicleViews carId={carId}>
    <div className="vehicle-utilities">
-    <CarNameButton key={car.id} car={car}/>
+    <SpokenVehicleLabel key={car.id} clip={car.audio} label="听车名"/>
     <FavoriteButton favorite={favorite} favoriteBusy={favoriteBusy} toggleFavorite={toggleFavorite} favoritesUnavailable={favoritesUnavailable} reloadFavorites={reloadFavorites}/>
    </div>
    <FavoriteError message={favoritesUnavailable?undefined:favoriteError} retry={toggleFavorite}/>

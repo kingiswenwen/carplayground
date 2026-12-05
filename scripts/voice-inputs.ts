@@ -2,37 +2,45 @@ import {content} from '../src/domain/content';
 import {pathToFileURL} from 'node:url';
 import {storyBooks, storyPlayStages, type StoryBook} from '../src/domain/story-books';
 import {checkStoryCatalog} from './story-catalog';
-import {seatLine, storyLine, storyPlayLine, workshopLine} from '../src/domain/voice-lines';
+import profiles from '../content/vehicle-profiles.json';
+import {
+  seatLine, stepLine, stepLines, storyChoiceLine, storyLine, storyPlayLine, vehicleTypeLine,
+  voiceAssetId, voiceModel, voiceOptions, workshopLine, type StepLine, type Voice,
+} from '../src/domain/voice-lines';
 import {missions} from '../src/game/v2/missions';
 
-type VoiceInput = {id: string; text: string; voice: 'zf_001' | 'zm_009'; folder: 'story-books' | 'voices'};
-export function storyVoiceInputs(books: readonly StoryBook[]): VoiceInput[] {
-  const inputs: VoiceInput[] = [];
-  for (const book of books) {
-    book.frames.forEach(({text}, i) => inputs.push({id: storyLine(book, i), text, folder: 'story-books', voice: 'zf_001'}));
-    for (const choice of book.choices) {
-      inputs.push({id: storyLine(book, choice.id), text: choice.result.text, folder: 'story-books', voice: 'zf_001'});
-      for (const part of storyPlayStages) {
-        inputs.push({id: storyPlayLine(book, choice, part), text: choice.play[part], folder: 'voices', voice: 'zf_001'});
-      }
-      inputs.push({id: storyPlayLine(book, choice, 'ending'), text: choice.ending, folder: 'voices', voice: 'zf_001'});
-    }
-  }
-  return inputs;
+type Folder = 'story-books' | 'voices';
+type VoiceInput = {id: string; text: string; voice: typeof voiceModel[Voice]; folder: Folder};
+
+function paired(id: string, text: string, defaultFolder: Folder = 'voices'): VoiceInput[] {
+  return voiceOptions.map(voice => {
+    const asset = voiceAssetId(id, voice);
+    return {id: asset, text, folder: asset === id ? defaultFolder : 'voices', voice: voiceModel[voice]};
+  });
 }
 
-export const voiceInputs = storyVoiceInputs(storyBooks);
-for (const mission of missions) {
-  for (const scenario of mission.scenarios) {
-    for (const part of ['prompt', 'success'] as const) {
-      voiceInputs.push({id: workshopLine(mission.id, scenario.id, part), text: scenario[part], folder: 'voices', voice: 'zm_009'});
-    }
-  }
+export function storyVoiceInputs(books: readonly StoryBook[]): VoiceInput[] {
+  return books.flatMap(book => [
+    ...book.frames.flatMap(({text}, i) => paired(storyLine(book, i), text, 'story-books')),
+    ...book.choices.flatMap(choice => [
+      ...paired(storyLine(book, choice.id), choice.result.text, 'story-books'),
+      ...paired(storyChoiceLine(book, choice), choice.label),
+      ...storyPlayStages.flatMap(part => paired(storyPlayLine(book, choice, part), choice.play[part])),
+      ...paired(storyPlayLine(book, choice, 'ending'), choice.ending),
+    ]),
+  ]);
 }
-for (const car of content.cars) {
-  if (!car.audio.startsWith('vehicle-name-')) voiceInputs.push({id: car.audio, text: car.name, folder: 'voices', voice: 'zf_001'});
-}
-voiceInputs.push({...seatLine, folder: 'voices', voice: 'zf_001'});
+
+export const voiceInputs = [
+  ...storyVoiceInputs(storyBooks),
+  ...missions.flatMap(mission => mission.scenarios.flatMap(scenario =>
+    (['prompt', 'success'] as const).flatMap(part => paired(workshopLine(mission.id, scenario.id, part), scenario[part])))),
+  ...content.cars.flatMap(car => paired(car.audio, car.name).filter(clip =>
+    !car.audio.startsWith('vehicle-name-') || clip.id !== car.audio)),
+  ...[...new Set(profiles.map(profile=>profile.bodyStyle))].flatMap(text => paired(vehicleTypeLine(text), text)),
+  ...Object.entries(stepLines).flatMap(([step, text]) => paired(stepLine(step as StepLine), text)),
+  ...paired(seatLine.id, seatLine.text),
+];
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const books = checkStoryCatalog();
