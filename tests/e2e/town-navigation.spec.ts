@@ -32,8 +32,7 @@ test('场景图失败仍可进入活动，选搭桥会进入对应玩法 @smoke'
  await page.goto('/#/stories/ST02?step=1');
  await expect(page.getByRole('heading',{name:'桥中间空了一块'})).toBeVisible();
  await expect(page.locator('.storybook-picture img')).toHaveAttribute('src',/gift-gap(?:-[\w-]+)?\.webp$/);
- await page.getByRole('button',{name:'搭好木桥再走',exact:true}).click();
- await page.getByRole('link',{name:/一起玩/}).click();
+ await page.getByRole('link',{name:'搭好木桥再走',exact:true}).click();
  await expect(page).toHaveURL(/play\/T02\?story=ST02&step=2&car=/);
  await page.getByRole('link',{name:'回到故事',exact:true}).click();
  await expect(page.locator('.picture-story')).toHaveAttribute('data-frame','2');

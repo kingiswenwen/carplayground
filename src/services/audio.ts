@@ -1,17 +1,14 @@
 import { Howl, Howler } from 'howler';
 import { assetUrl } from '../domain/content';
+import {voiceAssetId, type Voice} from '../domain/voice-lines';
 
-const packagedClips = import.meta.glob<string>(
-  ['../assets/story-books/*.mp3', '../assets/voices/*.mp3'],
-  {eager: true, query: '?url', import: 'default'},
-);
 function resolveVoice(id: string) {
-  return packagedClips[`../assets/voices/${id}.mp3`] ??
-    packagedClips[`../assets/story-books/${id}.mp3`] ??
-    (/^vehicle-name-CAR\d+$/.test(id) ? assetUrl(id) : undefined);
+  const clip = voiceAssetId(id, voice);
+  return /^vehicle-name-CAR\d+$/.test(clip) ? assetUrl(clip) : import('./voice-catalog').then(pack => pack.voiceUrl(clip));
 }
 
 let enabled = false;
+let voice: Voice = 'female';
 let current: Howl | undefined;
 let settleCurrent: ((success: boolean) => void) | undefined;
 let generation = 0;
@@ -23,9 +20,29 @@ async function playSequence(ids:string[],requested=false,feedback?:ClipFeedback)
   audio.stop();
   if ((!enabled&&!requested)||document.hidden) return;
   const token=generation;
-  if(requested)Howler.volume(1);
+  if(requested) {
+    Howler.volume(1);
+    void Howler.ctx?.resume().catch(() => {});
+  }
   for(const id of ids){
     if(token!==generation||(!enabled&&!requested))return;
+    let url: string | undefined;
+    try {
+      const clip = resolveVoice(id);
+      url = typeof clip === 'string' ? clip : await clip;
+    } catch {
+      if (token === generation) {
+        if (feedback) feedback.onError();
+        else report('声音暂时没播放，再点一次试试。');
+      }
+      return;
+    }
+    if (token !== generation || document.hidden) return;
+    if (!url) {
+      if (feedback) feedback.onError();
+      else report('这段声音暂时没找到。');
+      return;
+    }
     const success=await new Promise<boolean>(resolve=>{
       const settle=(success:boolean)=>{if(settleCurrent===settle)settleCurrent=undefined;resolve(success);};
       settleCurrent=settle;
@@ -33,8 +50,6 @@ async function playSequence(ids:string[],requested=false,feedback?:ClipFeedback)
         if(token===generation){if(feedback)feedback.onError();else report(message);}
         settle(false);
       };
-      const url = resolveVoice(id);
-      if (!url) {fail('这段声音暂时没找到。'); return;}
       const clip=new Howl({src:[url],volume:.85,preload:true,
         onplay:()=>{if(token===generation)feedback?.onPlay();},
         onend:()=>settle(true),onstop:()=>settle(false),
@@ -53,6 +68,11 @@ async function playSequence(ids:string[],requested=false,feedback?:ClipFeedback)
 export const audio = {
   subscribe(fn: () => void) { listeners.add(fn); return () => { listeners.delete(fn); }; },
   getError: () => error,
+  setVoice(value: Voice) {
+    if (voice === value) return;
+    voice = value;
+    this.stop();
+  },
   setEnabled(value: boolean, unlock = false) {
     enabled = value;
     if (!value) { this.stop(); return; }

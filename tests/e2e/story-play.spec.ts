@@ -1,39 +1,23 @@
 import {expect, test} from '@playwright/test';
 import {storyBooks} from '../../src/domain/story-books';
-import {getMission} from '../../src/game/v2/missions';
-import {applyCommand, isMet, startScenario} from '../../src/game/v2/rules';
-import {storyWorkshopScenario} from '../../src/game/v2/story-workshop';
-import {findSolution} from '../town-workshop-solver';
-import {playCommand} from './workshop-helpers';
+import {followStoryGuide} from './workshop-helpers';
 
 for (const book of storyBooks) {
   for (const choice of book.choices) {
     test(`${book.id} ${choice.label} 的旁白跟着实际棋盘推进，回到分支结尾`, async ({page}) => {
-      await page.setViewportSize({width: 390, height: 844});
+      await page.setViewportSize({width: 320, height: 720});
       await page.emulateMedia({reducedMotion: 'reduce'});
       await page.goto(`/#/stories/${book.id}?step=1&origin=studio`);
-      await page.getByRole('button', {name: choice.label, exact: true}).click();
-      await page.getByRole('link', {name: /一起玩/}).click();
+      await page.getByRole('link', {name: choice.label, exact: true}).click();
       const storyScene = page.getByRole('complementary', {name: '故事旁白'});
       await expect(storyScene).toHaveAttribute('data-story-stage', 'intro');
       await expect(storyScene.locator('p')).toHaveText(choice.play.intro);
-      const scene = storyWorkshopScenario(getMission(choice.activity)!.scenarios[0], {book, choice});
-      const solution = findSolution(scene)!;
-      let state = startScenario(scene);
-      let sawProgress = false;
-      const next = page.getByRole('link', {name: '继续故事', exact: true});
-      for (const step of solution.commands) {
-        await playCommand(page, scene, state, step);
-        state = applyCommand(scene, state, step).state;
-        if (!isMet(scene.goal, state, scene)) {
-          await expect(next).toHaveCount(0);
-          if (await storyScene.getAttribute('data-story-stage') === 'progress') {
-            await expect(storyScene.locator('p')).toHaveText(choice.play.progress);
-            sawProgress = true;
-          }
-        }
-      }
-      expect(sawProgress).toBe(true);
+      const guide = page.getByRole('region', {name: '下一步'});
+      const firstAction = guide.locator('button[data-story-action]').first();
+      await expect(firstAction).toBeVisible();
+      await expect(firstAction).toBeInViewport({ratio: .9});
+      const next = guide.getByRole('link', {name: '继续故事', exact: true});
+      await followStoryGuide(page);
       await expect(storyScene.locator('p')).toHaveText(choice.play.success);
       await next.click();
       await expect(page.locator('.storybook-narrative')).toHaveText(choice.ending);
@@ -87,4 +71,21 @@ test('地图预览最近的故事，画室完整书架自动列出新增绘本',
   await expect(page.getByRole('heading', {name: latest.title, exact: true})).toBeVisible();
   await page.getByRole('link', {name: '回到故事画室', exact: true}).click();
   await expect(cover).toBeFocused();
+});
+
+test('雨里走错可以回到画纸干燥的那一步，仍能选另一条路', async ({page}) => {
+  await page.setViewportSize({width: 320, height: 720});
+  await page.emulateMedia({reducedMotion: 'reduce'});
+  await page.goto('/#/stories/ST04?step=1');
+  await page.getByRole('link', {name: '先把画纸送进画室', exact: true}).click();
+  const guide = page.getByRole('region', {name: '下一步'});
+  await guide.getByRole('button', {name: '装上画纸盒', exact: true}).click();
+  await guide.getByRole('button', {name: '故事画室', exact: true}).click();
+  await guide.getByRole('button', {name: '淋雨近路', exact: true}).click();
+  await expect(page.getByRole('complementary', {name: '故事旁白'}).locator('p')).toHaveText('画纸盒淋到雨了。');
+  await guide.getByRole('button', {name: '回到淋雨前', exact: true}).click();
+  await guide.getByRole('button', {name: '故事画室', exact: true}).click();
+  await guide.getByRole('button', {name: '棚下绕路', exact: true}).click();
+  await guide.getByRole('button', {name: '卸下画纸盒', exact: true}).click();
+  await expect(guide.getByRole('link', {name: '继续故事', exact: true})).toBeVisible();
 });

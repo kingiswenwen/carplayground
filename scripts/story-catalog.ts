@@ -1,5 +1,6 @@
 import {z} from 'zod';
 import {activityIds} from '../src/domain/content-ids';
+import {getCar} from '../src/domain/content';
 import {
   storyBooks, storyIdPattern, storyPalettes, type StoryChoice, type StoryMilestone,
 } from '../src/domain/story-books';
@@ -25,6 +26,8 @@ const choice = z.strictObject({
   play: z.strictObject({intro: copy, progress: copy, success: copy}), ending: copy,
   milestones: z.array(milestone).min(1).max(8),
   landmarks: z.record(key, title).optional(),
+  cargoNames: z.record(key, title).optional(),
+  cast: z.record(key, z.strictObject({name: title, model: z.string().regex(/^CAR\d+$/).optional()})).optional(),
   minimumRuns: z.number().int().min(1).max(maximumWorkshopRuns).optional(),
 });
 const catalog = z.array(z.strictObject({
@@ -51,6 +54,8 @@ function checkChoice(storyId: string, option: StoryChoice) {
   const scenario = mission.scenarios[0];
   if (option.milestones.some(event => !validMilestone(event, scenario)) ||
       Object.keys(option.landmarks ?? {}).some(id => !scenario.stops.some(stop => stop.id === id)) ||
+      Object.keys(option.cargoNames ?? {}).some(id => !scenario.cargo?.some(cargo => cargo.id === id)) ||
+      Object.entries(option.cast ?? {}).some(([id, role]) => !scenario.vehicles.some(vehicle => vehicle.id === id) || (role.model && !getCar(role.model))) ||
       (option.minimumRuns !== undefined && scenario.goal.kind !== 'create')) {
     throw Error(`绘本 ${storyId}/${option.id} 的地点、里程碑或完成目标与玩法不一致`);
   }

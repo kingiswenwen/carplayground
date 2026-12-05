@@ -17,6 +17,8 @@ export type StoryChoice = {
   play: Record<StoryPlayStage, string>; ending: string;
   milestones: readonly StoryMilestone[];
   landmarks?: Readonly<Record<string, string>>;
+  cargoNames?: Readonly<Record<string, string>>;
+  cast?: Readonly<Record<string, {name: string; model?: string}>>;
   minimumRuns?: number;
 };
 export type StoryBook = {

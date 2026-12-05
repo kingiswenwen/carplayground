@@ -54,3 +54,16 @@ export async function solveMission(page: Page, missionId: string, storyPlay?: St
   }
   await expect(page.locator('.workshop-finish')).toBeVisible();
 }
+
+export async function followStoryGuide(page: Page) {
+  const guide = page.getByRole('region', {name: '下一步'});
+  const next = guide.getByRole('link', {name: '继续故事', exact: true});
+  for (let i = 0; i < 22; i++) {
+    const action = guide.locator('button[data-story-action]:not(:disabled)');
+    await expect(action.first().or(next)).toBeVisible();
+    if (await next.isVisible()) return;
+    const suggested = action.filter({visible: true}).and(guide.locator('[data-emphasized="true"]')).first();
+    await (await suggested.isVisible() ? suggested : action.first()).click();
+  }
+  await expect(next).toBeVisible();
+}

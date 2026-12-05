@@ -5,7 +5,7 @@ export type StoryPlay = {book: StoryBook; choice: StoryChoice};
 
 export function storyWorkshopScenario(scenario: Scenario, play: StoryPlay | undefined): Scenario {
   if (!play) return scenario;
-  const {landmarks, minimumRuns} = play.choice;
+  const {landmarks, minimumRuns, cargoNames, cast} = play.choice;
   const stops = landmarks ? scenario.stops.map(stop => {
     const title = landmarks[stop.id];
     return title ? {...stop, title} : stop;
@@ -13,7 +13,12 @@ export function storyWorkshopScenario(scenario: Scenario, play: StoryPlay | unde
   const goal = minimumRuns && scenario.goal.kind === 'create'
     ? {...scenario.goal, minRuns: minimumRuns}
     : scenario.goal;
-  return {...scenario, stops, goal};
+  const cargo = cargoNames ? scenario.cargo?.map(item => ({...item, title: cargoNames[item.id] ?? item.title})) : scenario.cargo;
+  const vehicles = cast ? scenario.vehicles.map(vehicle => {
+    const role = cast[vehicle.id];
+    return role ? {...vehicle, title: role.name, appearance: role.model ?? vehicle.appearance} : vehicle;
+  }) : scenario.vehicles;
+  return {...scenario, stops, goal, cargo, vehicles};
 }
 
 function reached(event: StoryMilestone, state: Snapshot): boolean {
