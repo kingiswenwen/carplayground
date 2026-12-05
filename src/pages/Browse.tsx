@@ -155,10 +155,9 @@ export function Showroom({favorites,favoritePending,favoriteErrors,toggleFavorit
     picker.current?.scrollIntoView({block:'start',behavior:'instant'});
    }}>换辆车</button></TownHeading>
  <div className="car-roundabout" ref={preview}>
-  <VehicleViews carId={car.id} title={car.name}>
+  <VehicleViews carId={car.id} title={car.name} titleAccessory={<VehicleTypeButton key={car.id} car={car}/>}>
    <div className="vehicle-utilities">
     <SpokenVehicleLabel key={car.id} clip={car.audio} label="听车名"/>
-    <VehicleTypeButton key={`${car.id}-type`} car={car}/>
     <FavoriteButton favorite={favorites.includes(car.id)} favoriteBusy={favoritePending.includes(car.id)} toggleFavorite={()=>toggleFavorite(car.id)} loaded={loaded} favoritesUnavailable={favoritesUnavailable} reloadFavorites={reloadFavorites}/>
     <button type="button" className="vehicle-secondary vehicle-profile-toggle" aria-expanded={profileOpen} aria-controls="showroom-vehicle-profile" onClick={()=>setProfileOpen(value=>!value)}>车型详情<ChevronDown aria-hidden="true"/></button>
    </div>

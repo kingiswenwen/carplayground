@@ -94,6 +94,7 @@
   padding: 24px 19px 20px;
   border-left: 1px solid #e4e0d1;
 }
+.vehicle-console-heading { display: grid; grid-template-columns: minmax(0, 1fr) fit-content(43%); align-items: center; gap: 5px; }
 .vehicle-name { margin-inline: 2px; font-size: clamp(21px, 2vw, 28px); font-weight: 800; overflow-wrap: anywhere; }
 .vehicle-option-label { font-size: 15px; font-weight: 800; }
 .vehicle-secondary {
@@ -357,6 +358,7 @@
 }
 
 .vehicle-type-audio { min-width: 0; }
+.vehicle-console-heading .vehicle-type-audio { font-size: 14px; }
 .vehicle-type-listen {
   display: inline-flex;
   align-items: center;

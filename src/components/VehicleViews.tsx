@@ -9,7 +9,7 @@ import type {ShowroomPaint} from '../domain/showroom-paint';
 import {MIN_VEHICLE_ZOOM, MAX_VEHICLE_ZOOM, VEHICLE_ZOOM_STEP, type VehicleViewActions} from '../domain/vehicle-view';
 
 const Model = lazy(() => import('../three/VehicleStage').then(module => ({default:module.VehicleStage})));
-export function VehicleViews({carId, title, children}:{carId:string; title?:string; children:ReactNode}) {
+export function VehicleViews({carId, title, titleAccessory, children}:{carId:string; title?:string; titleAccessory?:ReactNode; children:ReactNode}) {
   const car = getCar(carId)!;
   const spec = vehicleModel(carId);
   const [readyCar,setReadyCar] = useState('');
@@ -69,7 +69,7 @@ export function VehicleViews({carId, title, children}:{carId:string; title?:stri
       </div>
     </div>
     <div className="vehicle-console">
-      {title&&<h2 className="vehicle-name">{title}</h2>}
+      {title&&<div className="vehicle-console-heading"><h2 className="vehicle-name">{title}</h2>{titleAccessory}</div>}
       <div className="vehicle-actions">{children}</div>
       {!failed&&(ready
         ? <VehiclePaintControls key={carId} paint={paint} original={original} change={setPaint}/>
