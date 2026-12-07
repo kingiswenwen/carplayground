@@ -47,6 +47,24 @@
   box-shadow: 0 25px 50px #2f503022, inset 0 1px 0 #f9ffe2;
   user-select: none;
 }
+/* Reflections stay on the water. Cars and bridges read as objects above it. */
+.creek-water-light {
+  position: absolute;
+  inset: 0 40.6% 0 46%;
+  pointer-events: none;
+  overflow: hidden;
+}
+.creek-water-light i {
+  position: absolute;
+  inset-inline: 12%;
+  height: 13%;
+  background: repeating-linear-gradient(168deg,transparent 0 17px,#e5fff383 18px 19px,transparent 21px 31px);
+  mask-image: linear-gradient(transparent,#000 30% 66%,transparent);
+  opacity: .42;
+}
+.creek-water-light i:nth-child(1) { top: 17%; }
+.creek-water-light i:nth-child(2) { top: 68%; inset-inline: 20% 5%; }
+.creek-water-light i:nth-child(3) { top: 35%; inset-inline: 4% 35%; opacity: .23; }
 .creek-road {
   position: absolute;
   height: clamp(33px, 10%, 53px);
@@ -90,7 +108,7 @@
   transform: translate(-50%,-50%);
 }
 .creek-garage .play-symbol { width: 100%; height: 100%; filter: drop-shadow(1px 6px 5px #28392148); }
-.creek-garage > span:last-child {
+.creek-garage-flag {
   position: absolute;
   right: 17%;
   top: 57%;
@@ -101,7 +119,20 @@
   background: repeating-linear-gradient(0deg,#4c91ae 0 2px,#c8e9ed 2px 4px);
   transform: skewY(-18deg);
 }
-.creek-garage[data-lit=true] > span:last-child { box-shadow: 0 0 14px 7px #ffe583bf; }
+.creek-garage[data-lit=true] .creek-garage-flag { box-shadow: 0 0 12px 5px #ffe583bf; }
+.creek-garage-light {
+  position: absolute;
+  left: 20%;
+  right: 18%;
+  top: 46%;
+  height: 76%;
+  opacity: 0;
+  transform-origin: 50% 18%;
+  transform: scale(.44);
+  background: radial-gradient(ellipse at 50% 21%,#fff3bbf0 0%,#ffd47797 37%,#ffc95430 61%,transparent 74%);
+  clip-path: polygon(27% 5%,74% 5%,100% 100%,0 100%);
+}
+.creek-garage[data-lit=true] .creek-garage-light { opacity: .96; transform: scale(1.25); }
 .creek-bridge {
   position: absolute;
   z-index: 2;
@@ -110,14 +141,45 @@
   width: 14.3%;
   height: 10.6%;
   transform-origin: right center;
-  transform: translateY(-50%) scaleX(.40) skewY(-27deg);
+  transform: translateY(-50%) perspective(220px) rotateY(-66deg) rotate(-14deg);
   border: 1px solid #9e6b41;
   border-radius: 4px;
   background: repeating-linear-gradient(90deg,#eabd83 0 9px,#b77946 10px 12px);
   box-shadow: 0 4px 6px #243e4c7d, inset 0 2px #fbdaa0;
   pointer-events: none;
 }
-.creek-scene:not([data-bridge=raised]) .creek-bridge { transform: translateY(-50%); }
+.creek-scene:not([data-bridge=raised]):not([data-lifting=true]) .creek-bridge {
+  transform: translateY(-50%) perspective(220px) rotateY(0) rotate(0);
+}
+.creek-bridge b {
+  position: absolute;
+  inset: 32% auto 32% -4px;
+  width: 9px;
+  border: 1px solid #b26e37;
+  border-radius: 3px;
+  background: #d0a27a;
+}
+.creek-scene[data-bridge=fixed] .creek-bridge b {
+  background: #eac365;
+  box-shadow: 0 0 0 1px #7c552d, 0 0 6px #ffd17f;
+}
+.creek-road-light {
+  z-index: 3;
+  position: absolute;
+  width: 9px;
+  height: 5px;
+  top: 52%;
+  border-radius: 20px;
+  background: #70603e;
+  opacity: .84;
+  pointer-events: none;
+}
+.creek-road-light-west { left: 43.7%; }
+.creek-road-light-east { left: 59.4%; }
+.creek-scene:not([data-bridge=raised]):not([data-lifting=true]) .creek-road-light {
+  background: #fff6ba;
+  box-shadow: 0 0 1px 1px #e8c777, 0 0 11px #ffe59b;
+}
 .creek-bridge i { position: absolute; left: 0; right: 0; height: 3px; border-radius: 4px; background: #ad7848; }
 .creek-bridge i:first-child { top: 4px; }
 .creek-bridge i:last-child { bottom: 4px; }
@@ -126,14 +188,24 @@
   left: 35%;
   top: 73%;
   width: 15%;
-  height: 4px;
+  height: 6px;
   background: #9e6945;
   border-top: 1px solid #ffe3a6;
   transform-origin: left center;
   transform: rotate(-33deg);
   opacity: .96;
 }
-.creek-scene[data-bridge=temporary] .creek-arm { transform: rotate(-24deg); }
+.creek-arm::after {
+  position: absolute;
+  inset: -3px -1px auto auto;
+  width: 9px;
+  height: 9px;
+  border: 1px solid #886240;
+  border-radius: 50%;
+  background: #efcb92;
+  content: '';
+}
+.creek-scene[data-bridge=temporary]:not([data-lifting=true]) .creek-arm { transform: translateY(3px) rotate(-24deg); }
 .creek-stop,
 .creek-plate,
 .creek-latch,
@@ -168,13 +240,25 @@
 }
 .creek-stop-ramp:not(:disabled):hover { background: repeating-linear-gradient(90deg,#ffe1a8 0 8px,#cb9259 9px 11px); }
 .creek-spring {
-  width: 45%;
-  height: 9px;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  width: 62%;
+  height: 11px;
   border-radius: 7px;
-  background: repeating-linear-gradient(90deg,#d6e0d7 0 4px,#697b68 5px 7px);
-  box-shadow: inset 0 2px #dfe7dca1;
-  transform: scaleX(calc(1 - var(--creek-pull) * .54));
+  border-inline: 3px solid #605e45;
+  background: #806844;
+  transform-origin: right center;
+  transform: scaleX(calc(1 - var(--creek-pull) * .48));
 }
+.creek-spring i {
+  height: 129%;
+  width: 4px;
+  border-radius: 8px;
+  background: linear-gradient(#f8fff3,#acb7a4 54%,#638270);
+  transform: rotate(20deg);
+}
+.creek-scene[data-charged] .creek-spring i { background: linear-gradient(#fff6bb,#e8b653 58%,#a96b3d); }
 .creek-plate {
   z-index: 4;
   width: clamp(52px,13%,105px);
@@ -188,7 +272,7 @@
   font-weight: 900;
   touch-action: manipulation;
 }
-.creek-plate:active, .creek-scene[data-car-stop=plate] .creek-plate {
+.creek-plate:active, .creek-scene[data-car-stop=plate]:not([data-lifting=true]) .creek-plate {
   translate: -50% calc(-50% + 4px);
   box-shadow: 0 1px 0 #976a43, inset 0 2px #fff5bf;
 }
@@ -226,29 +310,53 @@
 .creek-scene[data-bridge=fixed] .creek-handle { transform: rotate(55deg); }
 .creek-car {
   z-index: 7;
-  width: clamp(58px,15%,128px);
-  height: clamp(48px,12%,72px);
+  width: clamp(62px,16%,137px);
+  height: clamp(48px,12%,73px);
   background: none;
   transform: translate3d(var(--creek-drag-x,0px),var(--creek-drag-y,0px),0);
-  filter: drop-shadow(2px 6px 4px #1d3a2b61);
 }
-.creek-car img,.creek-car .play-symbol { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
-.creek-car:active { filter: drop-shadow(1px 6px 5px #1d3a2b7d) brightness(1.09); }
+.creek-car-shadow {
+  position: absolute;
+  inset: 42% 13% 24%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse,#203627df 0%,#172d25a8 39%,#16322600 71%);
+  opacity: .44;
+  pointer-events: none;
+}
+.creek-car-body {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform-origin: center;
+  filter: drop-shadow(0 2px 1px #2c453450);
+  cursor: inherit;
+}
+.creek-car-body img,.creek-car-body .play-symbol {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+.creek-car:active .creek-car-body { scale: .97; }
 .town-shell .creek-car { transition: none; }
 .creek-driver { touch-action: none; cursor: grab; }
-.creek-driver[data-long=true] { width: clamp(66px,18%,145px); }
+.creek-driver[data-long=true] { width: clamp(70px,18%,148px); }
 .creek-driver[aria-pressed=true]::after {
   position: absolute;
-  inset: 0 3%;
-  border: 2px solid #ffe18b;
-  border-radius: 15px;
-  box-shadow: 0 0 0 2px #45605180;
+  z-index: -1;
+  inset: 23% 7%;
+  border: 2px solid #f8e5a4;
+  border-radius: 20px;
+  background: #f2c86e18;
+  box-shadow: 0 2px 4px #4e603872;
+  pointer-events: none;
   content: '';
 }
 .creek-driver:active { cursor: grabbing; }
-.creek-partner { touch-action: manipulation; rotate: 180deg; }
-.creek-partner[data-returning=true] { rotate: 0deg; }
-.creek-scene[data-partner=home]:not([data-motion=partner]) .creek-partner img { scale: .64; }
+.creek-partner { touch-action: manipulation; }
+.creek-partner .creek-car-body { transform: rotate(180deg); }
+.creek-scene[data-partner=home]:not([data-motion=partner]) .creek-partner .creek-car-body { transform: rotate(-114deg) scale(.64); }
 .creek-blue-flag {
   position: absolute;
   background: repeating-linear-gradient(0deg,#6db5d1 0 2px,#d2eff5 2px 4px);
@@ -260,6 +368,94 @@
   top: 40%;
   pointer-events: none;
 }
+.creek-brake {
+  position: absolute;
+  width: 9px;
+  height: 28%;
+  top: 36%;
+  left: 16%;
+  border-radius: 40%;
+  background: #f765485c;
+  box-shadow: 0 0 8px #fe9255;
+  opacity: 0;
+  pointer-events: none;
+}
+.creek-headlamps {
+  position: absolute;
+  width: 27%;
+  height: 54%;
+  top: 23%;
+  right: -4%;
+  background: linear-gradient(90deg,#fff2b3c2,#ffdeb800);
+  clip-path: polygon(3% 28%,100% 5%,100% 95%,3% 73%);
+  opacity: 0;
+  pointer-events: none;
+}
+.creek-driver[aria-pressed=true] .creek-headlamps { opacity: .8; }
+.creek-scene[data-motion-kind=blocked] .creek-partner .creek-brake,
+.creek-scene[data-motion-kind=short] .creek-driver .creek-brake { opacity: .95; }
+.creek-charge {
+  position: absolute;
+  top: 61%;
+  left: -8%;
+  display: flex;
+  gap: 3px;
+  transform: rotate(-16deg);
+  opacity: 0;
+  pointer-events: none;
+}
+.creek-scene[data-pulling] .creek-charge { opacity: 1; }
+.creek-charge i {
+  width: 6px;
+  height: 12px;
+  border-radius: 5px;
+  border: 1px solid #e8e3bf;
+  background: #f4efd5;
+  transform-origin: bottom center;
+  transform: scaleY(calc(.5 + var(--creek-pull) * .62));
+}
+.creek-charge i:first-child { height: 6px; }
+.creek-charge i:last-child { height: 17px; }
+.creek-scene[data-charged] .creek-charge i { background: #ffc864; border-color: #fff3b5; }
+.creek-dust {
+  position: absolute;
+  z-index: 6;
+  width: clamp(28px,8%,58px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: radial-gradient(circle at 33% 53%,#ffe9ba 0 14%,transparent 20%),
+    radial-gradient(circle at 54% 37%,#f1d7a8 0 15%,transparent 21%),
+    radial-gradient(circle at 61% 64%,#ffdfa5 0 10%,transparent 16%);
+  opacity: 0;
+  pointer-events: none;
+}
+.creek-dust-takeoff { left: 39%; top: 45%; }
+.creek-dust-bank { left: 38%; top: 56%; }
+.creek-dust-land { left: 69%; top: 45%; }
+.creek-feedback { position: absolute; z-index: 8; pointer-events: none; }
+.creek-feedback-bridge { left: 51%; top: 57%; }
+.creek-feedback-home { left: 17%; top: 31%; }
+.creek-feedback i { position: absolute; opacity: 0; }
+.creek-feedback-bridge i {
+  width: clamp(38px,8vw,93px);
+  height: 29px;
+  translate: -50% -50%;
+  border: 2px solid #d8fff1;
+  border-radius: 50%;
+}
+.creek-feedback-home i {
+  --welcome-x: 26px;
+  --welcome-y: -20px;
+  width: 9px;
+  height: 13px;
+  border-radius: 5px 2px;
+  background: #fff1a3;
+  box-shadow: 0 0 5px #fff7bc;
+}
+.creek-feedback-home i:nth-child(2) { --welcome-x: -27px; --welcome-y: -14px; background: #a0e3da; }
+.creek-feedback-home i:nth-child(3) { --welcome-x: -17px; --welcome-y: 20px; background: #ffe291; }
+.creek-feedback-home i:nth-child(4) { --welcome-x: 24px; --welcome-y: 15px; background: #ffb581; }
+.creek-feedback-home i:nth-child(5) { --welcome-x: 0px; --welcome-y: -32px; }
 .creek-tracks {
   position: absolute;
   z-index: 2;
@@ -284,10 +480,39 @@
 .creek-retry { display: flex; gap: 9px; align-items: center; padding: 8px 0; }
 .creek-retry button { min-height: 44px; }
 @media (prefers-reduced-motion: no-preference) {
-  .creek-bridge,.creek-arm,.creek-handle { transition: transform var(--motion-standard,210ms) var(--motion-ease,ease-out); }
+  .creek-bridge { transition: transform 430ms cubic-bezier(.23,.82,.31,1.08) 60ms; }
+  .creek-arm, .creek-handle { transition: transform var(--motion-standard,210ms) var(--motion-ease,ease-out); }
+  .creek-road-light { transition: background-color 170ms ease-out 310ms, box-shadow 170ms ease-out 310ms; }
   .creek-partner[data-waiting=true] img { animation: creek-near-bank 900ms 500ms var(--motion-ease,ease-out) both; }
-  .creek-partner img { transition: scale var(--motion-fast,110ms) var(--motion-ease,ease-out); }
+  .creek-driver[aria-pressed=true] .creek-headlamps { animation: creek-lamps 230ms ease-out both; }
   .creek-plate { transition: translate var(--motion-fast,110ms) var(--motion-ease,ease-out); }
+  .creek-garage-light { transition: opacity 250ms ease-out, transform 460ms var(--motion-ease,ease-out); }
+  .creek-water-light i { animation: creek-stream 6.5s linear infinite; }
+  .creek-water-light i:nth-child(2) { animation-delay: -3.3s; }
+  .creek-water-light i:nth-child(3) { animation-delay: -1.8s; }
+  .creek-feedback-bridge i { animation: creek-ripple 470ms 375ms ease-out both; }
+  .creek-feedback-bridge i + i { animation-delay: 475ms; }
+  .creek-feedback-home i { animation: creek-welcome 650ms var(--motion-ease,ease-out) both; }
+  .creek-feedback-home i:nth-child(even) { animation-delay: 55ms; }
+}
+@keyframes creek-stream {
+  from { transform: translateY(-32px); opacity: 0; }
+  20%, 65% { opacity: .45; }
+  to { transform: translateY(47px); opacity: 0; }
+}
+@keyframes creek-lamps {
+  0% { opacity: 0; }
+  40% { opacity: .98; }
+  100% { opacity: .8; }
+}
+@keyframes creek-ripple {
+  from { opacity: .7; transform: scale(.24); }
+  to { opacity: 0; transform: scale(1.52); }
+}
+@keyframes creek-welcome {
+  from { opacity: 0; transform: translate(0,5px) scale(.42); }
+  24% { opacity: 1; }
+  to { opacity: 0; transform: translate(var(--welcome-x),var(--welcome-y)) rotate(52deg) scale(.64); }
 }
 @media (prefers-color-scheme: dark) {
   .creek-scene { border-color: #aabc8373; }
