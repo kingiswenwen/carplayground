@@ -142,3 +142,50 @@ test('溪谷使用家长选择的全站男声，旁白与蓝车的位置一致',
   await creek.getByRole('button', {name: '开回出发处'}).click();
   await expect(caption).toContainText('桥还抬着');
 });
+
+test('实际触控蓄力、起跳和落地有不同画面，暂停会一起停住车和影子', async ({browser, browserName}) => {
+  test.skip(browserName !== 'chromium', 'Uses Chromium touch dispatch');
+  const context = await browser.newContext({viewport: {width: 390, height: 844}, hasTouch: true, isMobile: true, reducedMotion: 'no-preference'});
+  try {
+    const page = await context.newPage();
+    await page.goto('/#/explore/creek');
+    const creek = page.getByRole('region', {name: '溪谷', exact: true});
+    const car = creek.locator('.creek-driver');
+    const start = await centre(car);
+    const touch = await context.newCDPSession(page);
+    await touch.send('Input.dispatchTouchEvent', {type: 'touchStart', touchPoints: [start]});
+    await touch.send('Input.dispatchTouchEvent', {type: 'touchMove', touchPoints: [{x: start.x - 13, y: start.y}]});
+    await expect(creek).toHaveAttribute('data-pulling', '');
+    await expect(creek).not.toHaveAttribute('data-charged');
+    await touch.send('Input.dispatchTouchEvent', {type: 'touchMove', touchPoints: [{x: start.x - 42, y: start.y}]});
+    await expect(creek).toHaveAttribute('data-charged', '');
+    await creek.evaluate(element => {
+      const body = element.querySelector('.creek-driver .creek-car-body')!;
+      const shadow = element.querySelector('.creek-driver .creek-car-shadow')!;
+      let lift = 0;
+      const sample = () => {
+        if (element.getAttribute('data-car-stop') === 'meadow') return;
+        lift = Math.max(lift, shadow.getBoundingClientRect().top - body.getBoundingClientRect().top);
+        element.setAttribute('data-test-lift', String(lift));
+        requestAnimationFrame(sample);
+      };
+      requestAnimationFrame(sample);
+    });
+    await touch.send('Input.dispatchTouchEvent', {type: 'touchEnd', touchPoints: []});
+    await expect(creek).toHaveAttribute('data-motion-kind', 'jump');
+    await car.press('Enter');
+    await expect(creek).toHaveAttribute('data-paused', 'true');
+    await expect.poll(() => car.evaluate(el => el.getAnimations({subtree: true}).map(animation => animation.playState))).toEqual(['paused','paused','paused']);
+    await car.press('Enter');
+    await expect(creek).toHaveAttribute('data-car-stop', 'meadow');
+    expect(Number(await creek.getAttribute('data-test-lift'))).toBeGreaterThan(45);
+    await creek.getByRole('button', {name: '转动桥柄，把木桥放下来'}).tap();
+    await expect(creek.locator('.creek-feedback-bridge')).toHaveCount(1);
+    await creek.getByRole('button', {name: '请小蓝车过溪回家'}).tap();
+    await expect(creek).toHaveAttribute('data-partner', 'home');
+    await expect(creek.locator('.creek-garage-light')).toHaveCSS('opacity', '0.96');
+    await expect(creek.locator('.creek-feedback-home')).toHaveCount(1);
+  } finally {
+    await context.close();
+  }
+});

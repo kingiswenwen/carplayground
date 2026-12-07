@@ -6,50 +6,48 @@ import profiles from '../../content/vehicle-profiles.json';
 import {assetUrl, getCar, type Car} from '../domain/content';
 import {creekLine, creekLines, type CreekVoice} from '../domain/voice-lines';
 import {
-  canCrossCreek, canDriveCreek, canLaunchCreek, commitCreek, creekBridge, creekStops,
+  canCrossCreek, canDriveCreek, canLaunchCreek, commitCreek, creekBridge, creekStops, launchLength,
   loadCreek, playCreek, saveCreek, undoCreek,
   type CreekAction, type CreekGame, type CreekResult, type CreekState, type CreekStop, type CreekTrail,
 } from '../game/town/creek';
+import {creekMotion, drivingPath, farPartner, homePartner, type CreekMotionKind, type CreekPoint} from '../game/town/creek-motion';
 import {useWorkshopNarration} from '../hooks/useWorkshopNarration';
 import './creek.css';
 
-type Point = {x: number; y: number};
+type Point = CreekPoint;
 type Actor = 'car' | 'partner';
-type Motion = {actor: Actor; animation: Animation};
+type Motion = {actor: Actor; animation: Animation; layers: Animation[]};
+type Feedback = {id: number; kind: 'bridge' | 'home'};
 type TouchPress = {id: number; button: HTMLButtonElement | null; point: Point};
 type Gesture = {id: number; start: Point; current: Point; box: DOMRect; activated: boolean; frame?: number};
 
-const farPartner = {x: 82, y: 58};
-const homePartner = {x: 17, y: 32};
-const westCrossing = {x: 42, y: 58};
-const eastCrossing = {x: 61, y: 58};
 const stopLabels: Record<CreekStop, string> = {
   yard: '开回出发处', ramp: '从弹力坡试跳', plate: '把车开上压板',
   bank: '开到近岸桥口', meadow: '开到对岸草地', hinge: '开到对岸桥口',
 };
 const stops = Object.keys(creekStops) as CreekStop[];
-const curve = 'cubic-bezier(.22,.64,.32,1)';
 const minimumGesture = 9;
 
 function position({x, y}: Point): CSSProperties {
   return {left: `${x}%`, top: `${y}%`};
 }
 
-function drivingPath(trail: CreekTrail): Point[] {
-  const from = creekStops[trail.from];
-  const to = creekStops[trail.to];
-  if (trail.kind === 'jump') return [from, {x: 35, y: 48}, {x: 54, y: 38}, to];
-  if (from.bank === to.bank) return [from, to];
-  return from.bank === 'west' ? [from, westCrossing, eastCrossing, to] : [from, eastCrossing, westCrossing, to];
+function CreekFeedback({kind}: {kind: Feedback['kind']}) {
+  return <div className={`creek-feedback creek-feedback-${kind}`} aria-hidden="true">
+    {kind === 'bridge' ? <><i/><i/></> : <><i/><i/><i/><i/><i/></>}
+  </div>;
 }
 
-function makeFrames(points: Point[], begin: Point, box: DOMRect, jumping: boolean): Keyframe[] {
-  return points.map((point, index) => {
-    const dx = (point.x - begin.x) * box.width / 100;
-    const dy = (point.y - begin.y) * box.height / 100;
-    const scale = jumping && index === points.length - 2 ? 1.18 : 1;
-    return {transform: `translate3d(${dx}px,${dy}px,0) scale(${scale})`};
-  });
+function CarLayers({car, flag}: {car: Car; flag?: boolean}) {
+  return <>
+    <span className="creek-car-shadow" aria-hidden="true"/>
+    <span className="creek-car-body">
+      <CarPicture car={car}/>
+      {flag && <span className="creek-blue-flag" aria-hidden="true"/>}
+      <span className="creek-headlamps" aria-hidden="true"/>
+      <span className="creek-brake" aria-hidden="true"/>
+    </span>
+  </>;
 }
 
 function creekVoiceFor(state: CreekState): CreekVoice {
@@ -64,7 +62,7 @@ function Tracks({trails}: {trails: CreekTrail[]}) {
   return <div className="creek-tracks" aria-hidden="true">{trails.flatMap((trail, index) => {
     const path = drivingPath(trail);
     // The airborne part leaves no tire tracks on the water.
-    const sections = trail.kind === 'jump' ? [[path[0], path[1]], [{x: 67, y: 44}, path[3]]]
+    const sections = trail.kind === 'jump' ? [[path[0], path[1]], [path[2], path[3]]]
       : path.slice(1).map((point, i) => [path[i], point]);
     return sections.map(([from, to], segment) => {
       const dx = to.x - from.x;
@@ -92,6 +90,10 @@ export function Creek({car, backHref, sound}: {car: Car; backHref: string; sound
   const [saveFailed, setSaveFailed] = useState(false);
   const [motionActor, setMotionActor] = useState<Actor>();
   const [paused, setPaused] = useState(false);
+  const [motionKind, setMotionKind] = useState<CreekMotionKind>();
+  const [lifting, setLifting] = useState(false);
+  const [feedback, setFeedback] = useState<Feedback>();
+  const noticeCount = useRef(0);
   const scene = useRef<HTMLDivElement>(null);
   const player = useRef<HTMLButtonElement>(null);
   const partner = useRef<HTMLButtonElement>(null);
@@ -116,11 +118,14 @@ export function Creek({car, backHref, sound}: {car: Car; backHref: string; sound
     player.current?.style.removeProperty('--creek-drag-y');
     scene.current?.style.removeProperty('--creek-pull');
     scene.current?.removeAttribute('data-grabbing');
+    scene.current?.removeAttribute('data-charged');
+    scene.current?.removeAttribute('data-pulling');
     gesture.current = null;
   }
 
   useEffect(() => () => {
     motion.current?.animation.cancel();
+    motion.current?.layers.forEach(layer => layer.cancel());
     motion.current = null;
     if (gesture.current?.frame !== undefined) cancelAnimationFrame(gesture.current.frame);
   }, []);
@@ -132,6 +137,9 @@ export function Creek({car, backHref, sound}: {car: Car; backHref: string; sound
 
   function settle(result: CreekResult) {
     if (result.state !== state) save(commitCreek(game, result.state));
+    const opening = bridge === 'raised' && creekBridge(result.state) !== 'raised';
+    const kind = result.event === 'home' ? 'home' : opening ? 'bridge' : undefined;
+    setFeedback(kind ? {id: ++noticeCount.current, kind} : undefined);
     setSelected(false);
     setNotice(result.event);
   }
@@ -144,54 +152,76 @@ export function Creek({car, backHref, sound}: {car: Car; backHref: string; sound
     const box = scene.current?.getBoundingClientRect();
     const crossing = result.state.partner !== state.partner;
     const track = result.trail;
-    if (!mover?.animate || !box || matchMedia('(prefers-reduced-motion: reduce)').matches || (!track && !crossing && !released)) {
+    const kind: CreekMotionKind | undefined = crossing ? 'cross'
+      : result.event === 'short' || track?.kind === 'jump' ? track?.kind === 'jump' ? 'jump' : 'short'
+      : result.event === 'shore' ? 'blocked' : released ? 'return' : track ? 'roll' : undefined;
+    if (!mover?.animate || !box || !kind || matchMedia('(prefers-reduced-motion: reduce)').matches) {
       settle(result);
       return;
     }
 
-    const origin = actor === 'car' ? creekStops[state.car] : state.partner === 'far' ? farPartner : homePartner;
-    const drivePath = track ? drivingPath(track) : [origin];
-    const points = crossing ? state.partner === 'far'
-      ? [farPartner, eastCrossing, westCrossing, {x: 25, y: 49}, homePartner]
-      : [homePartner, {x: 25, y: 49}, westCrossing, eastCrossing, farPartner]
-      : released ? action?.type === 'launch' ? [released, ...drivePath] : [released, drivePath.at(-1)!] : drivePath;
-    const animation = mover.animate(makeFrames(points, origin, box, track?.kind === 'jump'), {
-      duration: crossing ? 930 : track?.kind === 'jump' ? 620 : released ? 180 : 360,
-      easing: curve,
-      fill: 'forwards',
-    });
-    const running: Motion = {actor, animation};
+    const atHome = state.partner === 'home';
+    const origin = actor === 'car' ? creekStops[state.car] : atHome ? homePartner : farPartner;
+    const path = track ? drivingPath(track) : [origin];
+    const points = released ? [released, path.at(-1)!] : path;
+    const distance = action?.type === 'launch' ? action.distance : 0;
+    const {ground, body, shadow, options} = creekMotion({kind, origin, points, box, atHome, distance});
+    const animation = mover.animate(ground, options);
+    const layers = [
+      mover.querySelector('.creek-car-body')!.animate(body, options),
+      mover.querySelector('.creek-car-shadow')!.animate(shadow, options),
+    ];
+    if (kind === 'jump' || kind === 'short') {
+      const takeoff = scene.current?.querySelector('.creek-dust-takeoff');
+      const landing = scene.current?.querySelector(kind === 'jump' ? '.creek-dust-land' : '.creek-dust-bank');
+      for (const [element, delay] of [[takeoff, kind === 'jump' ? 205 : 155], [landing, kind === 'jump' ? 720 : 375]] as const) {
+        if (element) layers.push(element.animate([
+          {transform: 'scale(.45)', opacity: 0},
+          {transform: 'scale(.9)', opacity: .96, offset: .24},
+          {transform: 'scale(1.6)', opacity: 0},
+        ], {delay, duration: 205, fill: 'both', easing: 'ease-out'}));
+      }
+    }
+    const running: Motion = {actor, animation, layers};
     motion.current = running;
+    setFeedback(undefined);
     setMotionActor(actor);
+    setMotionKind(kind);
+    setLifting(track?.from === 'plate' && !state.latched);
     void animation.finished.then(() => {
       if (motion.current !== running) return;
       motion.current = null;
       flushSync(() => {
         settle(result);
         setMotionActor(undefined);
+        setMotionKind(undefined);
+        setLifting(false);
         setPaused(false);
       });
       animation.cancel();
+      layers.forEach(layer => layer.cancel());
     }, () => {});
   }
 
   function toggleMotion(actor: Actor) {
     const active = motion.current;
     if (active?.actor !== actor) return;
-    if (active.animation.playState === 'paused') {
-      active.animation.play();
-      setPaused(false);
-    } else {
-      active.animation.pause();
-      setPaused(true);
+    const resume = active.animation.playState === 'paused';
+    for (const animation of [active.animation, ...active.layers]) {
+      if (resume) animation.play();
+      else animation.pause();
     }
+    setPaused(!resume);
   }
 
   function rewind() {
     if (motion.current) {
       motion.current.animation.cancel();
+      motion.current.layers.forEach(layer => layer.cancel());
       motion.current = null;
       setMotionActor(undefined);
+      setMotionKind(undefined);
+      setLifting(false);
       setPaused(false);
       return;
     }
@@ -200,6 +230,7 @@ export function Creek({car, backHref, sound}: {car: Car; backHref: string; sound
     if (next === game) return;
     save(next);
     setNotice(undefined);
+    setFeedback(undefined);
     setSelected(false);
   }
 
@@ -224,8 +255,12 @@ export function Creek({car, backHref, sound}: {car: Car; backHref: string; sound
       drag.frame = undefined;
       const dx = drag.current.x - drag.start.x;
       const dy = drag.current.y - drag.start.y;
-      const power = canLaunchCreek(state.car) ? Math.max(0, Math.min(1, -dx / (drag.box.width * .17))) : 0;
+      const pulling = canLaunchCreek(state.car) && dx <= -minimumGesture && -dx > Math.abs(dy) * 1.3;
+      const distance = pulling ? -dx / drag.box.width * 540 : 0;
+      const power = Math.min(1, distance / (longCar ? 53 : 42));
       scene.current?.setAttribute('data-grabbing', 'true');
+      scene.current?.toggleAttribute('data-pulling', pulling);
+      scene.current?.toggleAttribute('data-charged', pulling && launchLength(distance, longCar) === 'jump');
       scene.current?.style.setProperty('--creek-pull', String(power));
       player.current?.style.setProperty('--creek-drag-x', `${dx}px`);
       player.current?.style.setProperty('--creek-drag-y', `${dy}px`);
@@ -254,11 +289,12 @@ export function Creek({car, backHref, sound}: {car: Car; backHref: string; sound
     run(action, released);
   }
 
-  function tapCar() {
-    if (handledDrag.current) {
+  function tapCar(e: ReactMouseEvent<HTMLButtonElement>) {
+    if (handledDrag.current && e.detail > 0) {
       handledDrag.current = false;
       return;
     }
+    handledDrag.current = false;
     if (motion.current) {
       toggleMotion('car');
       return;
@@ -299,27 +335,34 @@ export function Creek({car, backHref, sound}: {car: Car; backHref: string; sound
       </div>
     </header>
     <div ref={scene} className="creek-scene" role="region" aria-label="溪谷" data-bridge={bridge} data-car-stop={state.car}
-      data-partner={state.partner} data-motion={motionActor} data-paused={paused}
+      data-partner={state.partner} data-motion={motionActor} data-motion-kind={motionKind} data-lifting={lifting} data-paused={paused}
       onPointerDown={touchStart} onPointerUp={touchEnd} onPointerCancel={touchEnd} onClickCapture={ignoreNativeTap}
       onClick={e => {if (e.target instanceof Element && !e.target.closest('button')) setSelected(false);}}>
+      <div className="creek-water-light" aria-hidden="true"><i/><i/><i/></div>
       <div className="creek-road creek-road-west" aria-hidden="true"/>
       <div className="creek-road creek-road-east" aria-hidden="true"/>
       <div className="creek-road creek-road-yard" aria-hidden="true"/>
       <div className="creek-bank-pier creek-bank-pier-west" aria-hidden="true"/>
       <div className="creek-bank-pier creek-bank-pier-east" aria-hidden="true"/>
       <div className="creek-garage" data-lit={state.partner === 'home'} aria-hidden="true">
-        <PlaySymbol name="garage"/><span/>
+        <span className="creek-garage-light"/><PlaySymbol name="garage"/><span className="creek-garage-flag"/>
       </div>
-      <div className="creek-bridge" aria-hidden="true"><i/><i/></div>
+      <div className="creek-bridge" aria-hidden="true"><i/><i/><b/></div>
+      <div className="creek-road-light creek-road-light-west" aria-hidden="true"/>
+      <div className="creek-road-light creek-road-light-east" aria-hidden="true"/>
       <div className="creek-arm" aria-hidden="true"/>
       <Tracks trails={state.trails}/>
+      <div className="creek-dust creek-dust-takeoff" aria-hidden="true"/>
+      <div className="creek-dust creek-dust-bank" aria-hidden="true"/>
+      <div className="creek-dust creek-dust-land" aria-hidden="true"/>
+      {feedback && <CreekFeedback key={feedback.id} kind={feedback.kind}/>}
       {stops.filter(stop => stop !== 'plate' && stop !== 'hinge').map(stop => {
         const ramp = stop === 'ramp' && canLaunchCreek(state.car);
         return <button key={stop} type="button" className={`creek-stop creek-stop-${stop}`} style={position(creekStops[stop])}
           aria-label={ramp ? stopLabels.ramp : stop === 'ramp' ? '开到弹力坡' : stopLabels[stop]}
           disabled={(!ramp && !canDriveCreek(state, stop)) || !!motionActor}
           onClick={() => run(ramp ? {type: 'launch', distance: state.car === 'bank' ? 62 : 26, longCar} : {type: 'drive', to: stop})}>
-          {stop === 'ramp' && <span className="creek-spring" aria-hidden="true"/>}
+          {stop === 'ramp' && <span className="creek-spring" aria-hidden="true"><i/><i/><i/></span>}
         </button>;
       })}
       <button type="button" className="creek-plate" style={position(creekStops.plate)} aria-label={stopLabels.plate}
@@ -335,7 +378,7 @@ export function Creek({car, backHref, sound}: {car: Car; backHref: string; sound
         disabled={!!motionActor && motionActor !== 'partner'} data-waiting={!open && state.partner === 'far'}
         data-returning={state.partner === 'home' && motionActor === 'partner'}
         onClick={() => motion.current ? toggleMotion('partner') : run({type: 'partner'})}>
-        <CarPicture car={partnerCar}/><span className="creek-blue-flag" aria-hidden="true"/>
+        <CarLayers car={partnerCar} flag/>
       </button>
       <button ref={player} type="button" className="creek-car creek-driver" style={position(creekStops[state.car])}
         data-long={longCar} aria-pressed={selected}
@@ -344,7 +387,10 @@ export function Creek({car, backHref, sound}: {car: Car; backHref: string; sound
         disabled={!!motionActor && motionActor !== 'car'}
         onPointerDown={startDrag} onPointerMove={moveDrag} onPointerUp={finishDrag}
         onPointerCancel={finishDrag} onLostPointerCapture={finishDrag}
-        onClick={tapCar}><CarPicture key={car.id} car={car}/></button>
+        onClick={tapCar}>
+        <span className="creek-charge" aria-hidden="true"><i/><i/><i/></span>
+        <CarLayers key={car.id} car={car}/>
+      </button>
     </div>
     <p className="creek-caption" role="status">{creekLines[event]}</p>
     {saveFailed && <div className="creek-retry" role="status"><span>这次进度还没有保存。</span><button type="button" onClick={() => save(game)}>重试保存</button></div>}
