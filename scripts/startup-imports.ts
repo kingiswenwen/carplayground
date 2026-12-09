@@ -21,7 +21,7 @@ export function startupImports():Plugin {
    if(!context.bundle)return html;
    const bundle=context.bundle;
    const routes:Record<string,string[]>={};
-   for(const name of ['Browse','TownWorkshop','World','Creek','Stories','Parent']){
+   for(const name of ['Browse','Playroom','World','Stories','Parent']){
     const entry=Object.values(bundle).find(chunk=>chunk.type==='chunk'&&chunk.facadeModuleId?.replaceAll('\\','/').endsWith(`/src/pages/${name}.tsx`));
     if(!entry||entry.type!=='chunk')continue;
     const seen=new Set<string>();
@@ -29,8 +29,8 @@ export function startupImports():Plugin {
     visit(entry.fileName);routes[name]=[...seen].map(file=>base+file);
    }
    const startup=`const routes=${JSON.stringify(routes)};
-const path=(location.hash.slice(1).split('?')[0]||'/welcome').replace(/\\/+$/,'')||'/welcome';
-const route=path==='/welcome'||path.startsWith('/cars')||path==='/garage'?'Browse':path.startsWith('/play/')?'TownWorkshop':path==='/explore/creek'?'Creek':path.startsWith('/explore')?'World':path.startsWith('/stories/')?'Stories':path==='/parent'?'Parent':'';
+const path=(location.hash.slice(1).split('?')[0]||'/explore').replace(/\\/+$/,'')||'/explore';
+const route=path==='/welcome'||path.startsWith('/cars')||path==='/garage'?'Browse':path.startsWith('/play/')||path==='/explore/creek'?'Playroom':path.startsWith('/explore')?'World':path.startsWith('/stories/')?'Stories':path==='/parent'?'Parent':'';
 for(const url of routes[route]||[])import(url).catch(()=>{});`;
    // Run before the entry module, while keeping the encoding declaration first.
    return html.replace(/(<meta\s+charset=["'][^"']+["']\s*\/?>)/i,tag=>`${tag}\n<script type="module">${startup}</script>`);
