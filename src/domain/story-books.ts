@@ -6,6 +6,8 @@ export const storyIdPattern = /^ST(?:0[1-9]|[1-9]\d{1,5})$/;
 export const storyPalettes = ['park', 'gold', 'dusk', 'aqua', 'clay'] as const;
 export const storyPlayStages = ['intro', 'progress', 'success'] as const;
 export type StoryPlayStage = typeof storyPlayStages[number];
+export const storyToyActivities = {wash: 'H03', ride: 'E02', repair: 'T01', compare: 'S01', crossing: 'E03', backpack: 'C02'} as const satisfies Record<string, ActivityId>;
+export type StoryToy = keyof typeof storyToyActivities;
 export type StoryMilestone =
   | {kind: 'control'; id: string; option: string}
   | {kind: 'cargo'; id: string; at: 'car' | 'stop'; target: string}
@@ -15,6 +17,7 @@ export type StoryMilestone =
 export type StoryChoice = {
   id: string; label: string; symbol: string; activity: ActivityId; playLabel: string; result: StoryFrame;
   play: Record<StoryPlayStage, string>; ending: string;
+  toy?: StoryToy;
   milestones: readonly StoryMilestone[];
   landmarks?: Readonly<Record<string, string>>;
   cargoNames?: Readonly<Record<string, string>>;

@@ -2912,483 +2912,483 @@
     },
     "reader-ST07-0": {
       "voice": "zf_001",
-      "textSha256": "0740cf6d0bbebef7f54634cf1f1109613b1b53975eb3c62cf1fd41af6071f1a4",
-      "sha256": "7eda82251c46e730ac5a8cc83c7d136686bcaf8e9198cbe1c1cf8fe0fcecefd8"
+      "textSha256": "cf69d38efefba1e39cf364de21bf7a9906769427ec0b8ffc68bedca325da0eea",
+      "sha256": "f0009e8b347a672ac280373ac9358ed52d5213f528b4a93744e26acf83aa16d9"
     },
     "reader-ST07-0-male": {
       "voice": "zm_009",
-      "textSha256": "0740cf6d0bbebef7f54634cf1f1109613b1b53975eb3c62cf1fd41af6071f1a4",
-      "sha256": "f6430b4823b146b5cab49c04b4c5111d218f9978fdca0b829643599fb9e930e8"
+      "textSha256": "cf69d38efefba1e39cf364de21bf7a9906769427ec0b8ffc68bedca325da0eea",
+      "sha256": "257106a7b2daff093e400b0cd05898f781275e34372c5c7f39d09731ae2e7202"
     },
     "reader-ST07-1": {
       "voice": "zf_001",
-      "textSha256": "d0ccda2130dbf177e04138ad8b34d9ff3e73ba9309774741d3b2265c8de082db",
-      "sha256": "0c8161d452ad2800daac464b93854f10bcee2ea90fbce778c67ef4146dfb20dc"
+      "textSha256": "3288843bea9b3d4987473b22da7ba14d1c6204ceafa1b5dafc896cc5d5b06439",
+      "sha256": "32fa6fb1e43df9f575eb86a8f188224574637546ee5ba3f6bc49a88f800e8834"
     },
     "reader-ST07-1-male": {
       "voice": "zm_009",
-      "textSha256": "d0ccda2130dbf177e04138ad8b34d9ff3e73ba9309774741d3b2265c8de082db",
-      "sha256": "dc699d6ed3b3fa28eb504b0f275c0c5446377158117a93cfb6c8e1547a57a02b"
+      "textSha256": "3288843bea9b3d4987473b22da7ba14d1c6204ceafa1b5dafc896cc5d5b06439",
+      "sha256": "165b9cbf1d085256817786a1ef08723e8d8bc3d076a0f7169b91e3f8cdb23108"
     },
     "reader-ST07-2": {
       "voice": "zf_001",
-      "textSha256": "0cfa8f8317330cff490ce8823402f5c04c6a39faee7bbc8b49409525038d0fea",
-      "sha256": "f132765fb81f7eff46186230c528e74f3391d4504bd172ebb279999fcd607bbc"
+      "textSha256": "072dcc5e1b4746f9c3a4c6c4c2a13f3469cc4f57d625cc8f6970b7e330565579",
+      "sha256": "d8fa3f9a8e54e1aa3f7bdb1d7a38bf54cee9ee021ba28b529ffd546e05e4b412"
     },
     "reader-ST07-2-male": {
       "voice": "zm_009",
-      "textSha256": "0cfa8f8317330cff490ce8823402f5c04c6a39faee7bbc8b49409525038d0fea",
-      "sha256": "545180d1216f424bfa907fc43118c5b995294cf7a2b68b20faeeb16f73cd6b89"
+      "textSha256": "072dcc5e1b4746f9c3a4c6c4c2a13f3469cc4f57d625cc8f6970b7e330565579",
+      "sha256": "41523db6c3ef2aedb8c1bdcff56e20e1016a4d77d29fe0af4cfb37ba5c3a61d1"
     },
     "reader-ST07-3": {
       "voice": "zf_001",
-      "textSha256": "342ab307ff916fd46fc29622b028db2bba6e8b8c33727ed82783a5b4cb5cac13",
-      "sha256": "8ee55a469703950c4433fae1c125cc16b331118158d86040ffed09a7a61cb981"
+      "textSha256": "bc6f02f6562e294373dbb3052d05d2fa2684f431b5392be8842d64ae0343c8ca",
+      "sha256": "613c206c00e5206c1c8db6aa676a2952c75671b710b676c84bd6e03eb95ec585"
     },
     "reader-ST07-3-male": {
       "voice": "zm_009",
-      "textSha256": "342ab307ff916fd46fc29622b028db2bba6e8b8c33727ed82783a5b4cb5cac13",
-      "sha256": "a9549dc65d62e5aba7134b213ac3b1b8c8c81d0771b187b58659e55a6e51ddf2"
+      "textSha256": "bc6f02f6562e294373dbb3052d05d2fa2684f431b5392be8842d64ae0343c8ca",
+      "sha256": "f8c590cf713af4fdd74dfa084a50f8ea6e0d99974ce4fb8c9e503bc88c2658f1"
     },
     "reader-ST07-wash": {
       "voice": "zf_001",
-      "textSha256": "10c608d369b7bc250d4b10bede64682cdb907254a5a75527d63727d9ccba3448",
-      "sha256": "723c3788e099ba8d8d198ba2be32a47d5fd6347d142c63bac393d1edb140619f"
+      "textSha256": "072dcc5e1b4746f9c3a4c6c4c2a13f3469cc4f57d625cc8f6970b7e330565579",
+      "sha256": "0fe5219eb8032345239d04ccd2760b888e4d0d9480b1280c2af5b0fd1376e07f"
     },
     "reader-ST07-wash-male": {
       "voice": "zm_009",
-      "textSha256": "10c608d369b7bc250d4b10bede64682cdb907254a5a75527d63727d9ccba3448",
-      "sha256": "1ecbe2c5e66325f86286edc8720c19daba1e5baa99d92be852b23bf2df080978"
+      "textSha256": "072dcc5e1b4746f9c3a4c6c4c2a13f3469cc4f57d625cc8f6970b7e330565579",
+      "sha256": "cae70e9936b13d9f26a53669ea1ef14d2d844e4a61218796f4fe6a4def9b5512"
     },
     "branch-ST07-wash": {
       "voice": "zf_001",
-      "textSha256": "8abe94a162db93683b4ed587d349fc6566ca5d07809fe60a7478d6b37e41e3de",
-      "sha256": "2d1526ac0e2a882f8d15f315e0469a1cff00bd6de9ab64ea7268e7cd5200f571"
+      "textSha256": "be570ae76bb68079f308cb8da6caf0e13e156162faa783ed7938cd2c966549d8",
+      "sha256": "a0da86ffc03cb8fdab96e2cffaf6df46235c2be2249b9ce3982085f808c2db05"
     },
     "branch-ST07-wash-male": {
       "voice": "zm_009",
-      "textSha256": "8abe94a162db93683b4ed587d349fc6566ca5d07809fe60a7478d6b37e41e3de",
-      "sha256": "ae10b8e7c7f35aec70fdf74f5d7d6c9aa749ca8f26c502df0325fa53d56ed0fc"
+      "textSha256": "be570ae76bb68079f308cb8da6caf0e13e156162faa783ed7938cd2c966549d8",
+      "sha256": "a631fafb4751ffaa6119987e6c3370de2f9f82947638320909c25b84bbca0d6d"
     },
     "scene-ST07-wash-intro": {
       "voice": "zf_001",
-      "textSha256": "39038247f75aad741bc6b817842edae75d9349c0cd0a3947ea9be797529f779e",
-      "sha256": "acafc20be1d0b858ff4d6a7917043844a045d512ed6c1d3be08aae4716f940ad"
+      "textSha256": "05e77b40cc837e29d0a36082cc3e0bcd40c9c232b4b1c62fb55196d6f534c123",
+      "sha256": "f1b6ec2b7f92c221dea7f05d2c4852e1d2fcf40ef5e6cac412ac99d005658a5e"
     },
     "scene-ST07-wash-intro-male": {
       "voice": "zm_009",
-      "textSha256": "39038247f75aad741bc6b817842edae75d9349c0cd0a3947ea9be797529f779e",
-      "sha256": "1c90fe9ada7aee6265152fca752665c8b582ae1dc40b9df1a7d7445e12d62e8e"
+      "textSha256": "05e77b40cc837e29d0a36082cc3e0bcd40c9c232b4b1c62fb55196d6f534c123",
+      "sha256": "ed09b320cfca7d2acbf246d8a7088c181cd7a617ad73d7ff6ec7c5f09b5df5ed"
     },
     "scene-ST07-wash-progress": {
       "voice": "zf_001",
-      "textSha256": "738ac750c8b491fe778f594d061b18ff7b551dc8b59538d909f2e25940256696",
-      "sha256": "de3d300e78837bea91abcb81093bca0b3e36b3fd8b31bf6ea58a437accfde4eb"
+      "textSha256": "0cde62d98dce3168cf0b99d2aebab570e6beaae30632135fb7067e40fe5a5faf",
+      "sha256": "7ce7d96d4242a12822bb70c62992bd56e4377f86d632d41afbaebc1087b2957b"
     },
     "scene-ST07-wash-progress-male": {
       "voice": "zm_009",
-      "textSha256": "738ac750c8b491fe778f594d061b18ff7b551dc8b59538d909f2e25940256696",
-      "sha256": "09c3f57f221099788e838ca0e365ac19031c06eacfb0c27f38d2d194693c6bc3"
+      "textSha256": "0cde62d98dce3168cf0b99d2aebab570e6beaae30632135fb7067e40fe5a5faf",
+      "sha256": "6082eeb7fe5604ac1513e70cddd340774ddef107e4b290371043cbe8547f088a"
     },
     "scene-ST07-wash-success": {
       "voice": "zf_001",
-      "textSha256": "e8d06841e478068c5245a8428cba576a9cd650522c42f1e2cf9ef27c93378b43",
-      "sha256": "024e09ec7cda3f0dfaa02601d7b6f23614a2169efa9b3e37fab7827eb5570988"
+      "textSha256": "9fd17bfb46ace4b65bd97602943a477df33ba05aee41603ec056f13115f2468f",
+      "sha256": "74c5f041ed694c092b0aea2ea250ee0d774af48d860fa6e7b42635385c177849"
     },
     "scene-ST07-wash-success-male": {
       "voice": "zm_009",
-      "textSha256": "e8d06841e478068c5245a8428cba576a9cd650522c42f1e2cf9ef27c93378b43",
-      "sha256": "642996aa81c32cdf5a017ac26f9193ebd975cbafa706df91bd47b0a71c890a58"
+      "textSha256": "9fd17bfb46ace4b65bd97602943a477df33ba05aee41603ec056f13115f2468f",
+      "sha256": "afa870651b143ac97601edf45fa06192235452d1d920760a8aac11622d31af89"
     },
     "scene-ST07-wash-ending": {
       "voice": "zf_001",
-      "textSha256": "3981c892022458c37a332ba3cbd7f8f5d22038a83498d016d3d38d99d61f6997",
-      "sha256": "52b8e29e29acb51f7d7877b4fb4a621e83fe01f4944869f4ff9f095232219fa6"
+      "textSha256": "b7bba61151dff9f21573b327860f5006193fac46bca069724c93748ee0c5eee1",
+      "sha256": "8df3da4228ef0798509d2f1970674050aedc2ac51fed571252c01a3dce38858c"
     },
     "scene-ST07-wash-ending-male": {
       "voice": "zm_009",
-      "textSha256": "3981c892022458c37a332ba3cbd7f8f5d22038a83498d016d3d38d99d61f6997",
-      "sha256": "eaf721596bcac1b0ec2963c4fff441c645d717f4801c388a7b8e43bc0e986d7b"
+      "textSha256": "b7bba61151dff9f21573b327860f5006193fac46bca069724c93748ee0c5eee1",
+      "sha256": "1a1f241d9df9fc4c4caf7e6d0fb6a3dbccf999f6279d4e694ad0f260408c0dae"
     },
     "reader-ST07-ride": {
       "voice": "zf_001",
-      "textSha256": "de00200eadfda631d9f4f76552d3544d10487e37c56ee6f93bb370350c7bb3e4",
-      "sha256": "02cfed21f548b58b9a8d8dc79849077f63da474cabc85e09cc0bce5715cb9cc2"
+      "textSha256": "74b0abc9724aa1af17468c79e8eb0c13933176147a20b985d65d9312d10e44dd",
+      "sha256": "58bc3dbd336e8611d7040ac2f4510c9b7985afa598ac3232a05ee1b9f2f440da"
     },
     "reader-ST07-ride-male": {
       "voice": "zm_009",
-      "textSha256": "de00200eadfda631d9f4f76552d3544d10487e37c56ee6f93bb370350c7bb3e4",
-      "sha256": "868090b150c49299784f37986c333a32f8325735f82a3cdf6adbc6847576c4bd"
+      "textSha256": "74b0abc9724aa1af17468c79e8eb0c13933176147a20b985d65d9312d10e44dd",
+      "sha256": "52389c63bb07d44e4612f2f7af1cba06dea0a272aba8a5941a142b7395869938"
     },
     "branch-ST07-ride": {
       "voice": "zf_001",
-      "textSha256": "ff00fc0fdac6f14a5c71406c74ea4a6272da4553f22e1449b12142263d6a8056",
-      "sha256": "6e27c191e939c453c66b24e87278256c21c9886251a1adeafce0d22c14e1f3f9"
+      "textSha256": "8b7be8f73b4b4f7c2a0c239ef60a0cc0a7443f32ed84f45c33decfb943d5fca5",
+      "sha256": "dddaecdf477a53e12027637e83297a2ff215abfd8e9b0d0e0254293622e98f66"
     },
     "branch-ST07-ride-male": {
       "voice": "zm_009",
-      "textSha256": "ff00fc0fdac6f14a5c71406c74ea4a6272da4553f22e1449b12142263d6a8056",
-      "sha256": "20ee2bd358971c494ba88c9f2a4b0a8ead619dc5f9c9c792b75146c7e704867a"
+      "textSha256": "8b7be8f73b4b4f7c2a0c239ef60a0cc0a7443f32ed84f45c33decfb943d5fca5",
+      "sha256": "ac045c4c7c3b53737bbedd05f4b7baaf27a55ba7c0f85e25861ca2959639914f"
     },
     "scene-ST07-ride-intro": {
       "voice": "zf_001",
-      "textSha256": "74a8f75f1739e5fbe4f81de225492f126a24c1ae1740cfe642ce7f6504613119",
-      "sha256": "3de89d8dd8ed09d6f225b5bc6fc0ee26aaa0d42a6d59f4e3b6c1e5fb0eea5f23"
+      "textSha256": "75b298efc46f5c3b5edc216811d67cf073d287f2472610de76099aa645ef3d3e",
+      "sha256": "4f8982d16ad0bd3145160dbc087a3cf53b0e95cc8be3a42e43f79b31ef8aefb4"
     },
     "scene-ST07-ride-intro-male": {
       "voice": "zm_009",
-      "textSha256": "74a8f75f1739e5fbe4f81de225492f126a24c1ae1740cfe642ce7f6504613119",
-      "sha256": "3beebefd95383938c836ca89266976c519d78021c025a3a72d9b48f74dab1d0c"
+      "textSha256": "75b298efc46f5c3b5edc216811d67cf073d287f2472610de76099aa645ef3d3e",
+      "sha256": "4c675e20e9b173d70e5289a34666313cb16aab450606434ddba9723e19381ece"
     },
     "scene-ST07-ride-progress": {
       "voice": "zf_001",
-      "textSha256": "4cc90e4e95d734f3fd3445d7d7cb67ebffec51ae156d004e43a5dadc5f8cb461",
-      "sha256": "e6095c2579919688a994cb04a60e39e6c2c8692586b185894ea0754212434280"
+      "textSha256": "25d859b6926fc0fc25c241e31be97bf92428cb6e6bcc454d16968fca6732a813",
+      "sha256": "c83fcdad61cf533c649bf596d16327cc9381324f21e05d2111eb58c49fbf1270"
     },
     "scene-ST07-ride-progress-male": {
       "voice": "zm_009",
-      "textSha256": "4cc90e4e95d734f3fd3445d7d7cb67ebffec51ae156d004e43a5dadc5f8cb461",
-      "sha256": "42b8502e6d3639a94de2d7aeb333528f3bb3b538a72d4f030edc3e0e94727a78"
+      "textSha256": "25d859b6926fc0fc25c241e31be97bf92428cb6e6bcc454d16968fca6732a813",
+      "sha256": "d18dc1b30fc44df9035271bcc7965399c6a8ac96db394a3bd6ad95d0936a5066"
     },
     "scene-ST07-ride-success": {
       "voice": "zf_001",
-      "textSha256": "2c71baf070dc55d41ab6ed314717333cfa4054b637e4a4d0511a81bbf31b3c4f",
-      "sha256": "08e46c1b0ad45b657399275c5f4e277e0ecf912d159b37040907108cf052a1b7"
+      "textSha256": "cbdb2e4a0f864ace2291ab13c7eeb69e5beb5cb17bd940909c68f7427b49592f",
+      "sha256": "ce3a6aa6257757d77f42c5f39446bae1acb50bbdca56f6821f8f48ed5683a869"
     },
     "scene-ST07-ride-success-male": {
       "voice": "zm_009",
-      "textSha256": "2c71baf070dc55d41ab6ed314717333cfa4054b637e4a4d0511a81bbf31b3c4f",
-      "sha256": "bfdbcd7421d0c30783e1bba4cc9acc427eb650e8128fc986b82bd627bc958d22"
+      "textSha256": "cbdb2e4a0f864ace2291ab13c7eeb69e5beb5cb17bd940909c68f7427b49592f",
+      "sha256": "f066d5dce645a9d2ff797128f51127eeee2bac77d9de4241cef2faf319d44d8f"
     },
     "scene-ST07-ride-ending": {
       "voice": "zf_001",
-      "textSha256": "5b1fdbf19d8dd157aa1a80bd63fe19b129fa1e870793ff3f528674f271c1a082",
-      "sha256": "136556ee0816114ad7725bd04643e8c44427cb2be4d0f120852b10098c507ce8"
+      "textSha256": "0f96fba7aee6497d6a3420300109c1c8d62358c2ba440a636d9d4f56dc75e34a",
+      "sha256": "47d2dfa84583257c7cb4b27fc97f02161407fca547a02aabce0616aefcdab556"
     },
     "scene-ST07-ride-ending-male": {
       "voice": "zm_009",
-      "textSha256": "5b1fdbf19d8dd157aa1a80bd63fe19b129fa1e870793ff3f528674f271c1a082",
-      "sha256": "8c8d297f1201edc70febfe197bf45a2ff74965f32b55ac03808fd8c6126a7f59"
+      "textSha256": "0f96fba7aee6497d6a3420300109c1c8d62358c2ba440a636d9d4f56dc75e34a",
+      "sha256": "706d6c271605c058c50efbb8a0a6582d28c68046ff0bc330774a967d4f432bf7"
     },
     "reader-ST08-0": {
       "voice": "zf_001",
-      "textSha256": "cd4a6599cb959ab7666e436b714ecca155536376fbf1b75f68ee08e73806b755",
-      "sha256": "270349cb2b41a18d350f345b95af2c81500774d4c8c0ceb14cd60bb3298ea665"
+      "textSha256": "cf54188c0e678d2e68b93bab9da02f743bfe2bc8576a33254329a0fcad05c93f",
+      "sha256": "475e49d9340e82590931da42ae42abd39906644b6744d3329ecb9c80b5f0b653"
     },
     "reader-ST08-0-male": {
       "voice": "zm_009",
-      "textSha256": "cd4a6599cb959ab7666e436b714ecca155536376fbf1b75f68ee08e73806b755",
-      "sha256": "b26c5ba4dffd37d27ef819c506b6a5741444d5359a51da6de19a9a830bef092c"
+      "textSha256": "cf54188c0e678d2e68b93bab9da02f743bfe2bc8576a33254329a0fcad05c93f",
+      "sha256": "f9a7ee9844b5fa643092c70f81407b9d1fc384930ba6d357c53f24f98e830897"
     },
     "reader-ST08-1": {
       "voice": "zf_001",
-      "textSha256": "da0a839aeabb1f99e0038f86f0cd61071cd37eb55462e7dfaee0a1ed1ecc4c7d",
-      "sha256": "07b94f740069eeee6d5fb2811bb7adcfe7a6b7ccea03767941a811177db808da"
+      "textSha256": "0483c2af821a789924d2b6d0777daab4617d6fd04117bb5462c44e5d63d8b9e5",
+      "sha256": "6fc9d46e12c49d06194ebfcfa7b5fa490dc4508672a5307b2317be13c2915f5a"
     },
     "reader-ST08-1-male": {
       "voice": "zm_009",
-      "textSha256": "da0a839aeabb1f99e0038f86f0cd61071cd37eb55462e7dfaee0a1ed1ecc4c7d",
-      "sha256": "29b775bf72d13619f9881f1632730d6aba6f633c50cd9e1b41c1b111cba98bfa"
+      "textSha256": "0483c2af821a789924d2b6d0777daab4617d6fd04117bb5462c44e5d63d8b9e5",
+      "sha256": "35284c534eaa14f9bd4ce877b8e56ca5ea0232b544cbb676b51bf3c976cfb62c"
     },
     "reader-ST08-2": {
       "voice": "zf_001",
-      "textSha256": "f38290f584c38ae80b217642c638d8fdd16ee6dd2b3d104118ed8ff4387f51db",
-      "sha256": "4c9abd9540f8b3ad69bbb66783bff06ea3863959a4ca92c7e5c7290a0c244431"
+      "textSha256": "404d1bb26aed0335bc181879d7721e5288bb28e80d0adf62023c4dbe7e6d3c9e",
+      "sha256": "0cca151d34271ac92c497afa59f1633da2f7c36d726116ccd7ab8a029525388d"
     },
     "reader-ST08-2-male": {
       "voice": "zm_009",
-      "textSha256": "f38290f584c38ae80b217642c638d8fdd16ee6dd2b3d104118ed8ff4387f51db",
-      "sha256": "5eb6ac79d15ea0fdacbbb6dba9a028808181ffd1925d926c725a5ba3cdd0fe6b"
+      "textSha256": "404d1bb26aed0335bc181879d7721e5288bb28e80d0adf62023c4dbe7e6d3c9e",
+      "sha256": "ec58b8931c42e389dbd235b9423dbc88fbc8c116dfae65156a709752ff9b1f39"
     },
     "reader-ST08-3": {
       "voice": "zf_001",
-      "textSha256": "72844b8fb063462ef72a69b0e1ad0d1ac60f7663f672245eb98b8590e4f6e753",
-      "sha256": "f782dd836bd4d4e05c8fcba800b2246c367230b9cef386687ad4c8a7715699ac"
+      "textSha256": "3cceed642ff02b5a9049a478d16d2d9915e0c06eddb42a63ce1f6f478d33b151",
+      "sha256": "92be446e6dc75226d7dbd8c431b597e95d15dbeec055bd7256d42cf3cf543b0f"
     },
     "reader-ST08-3-male": {
       "voice": "zm_009",
-      "textSha256": "72844b8fb063462ef72a69b0e1ad0d1ac60f7663f672245eb98b8590e4f6e753",
-      "sha256": "4706a8d1f3cb2840255f83461145e7e31b414a3aa4b1efd3f414a7ff072fb175"
+      "textSha256": "3cceed642ff02b5a9049a478d16d2d9915e0c06eddb42a63ce1f6f478d33b151",
+      "sha256": "3943580610b8ffbf776539b6a8df9da3dd123b35f2e90de4e25a26e9df6217fc"
     },
     "reader-ST08-repair": {
       "voice": "zf_001",
-      "textSha256": "a8ed8b81628e4deecdb7e9ea5896be9d1db7c1b0367eaa1f58aa93e791f548fb",
-      "sha256": "ca7b7ffe74c22bb4f7c22edc67b68d5fa36ecc9f92b6114b7e70b58834bf7973"
+      "textSha256": "404d1bb26aed0335bc181879d7721e5288bb28e80d0adf62023c4dbe7e6d3c9e",
+      "sha256": "7028bd84b79ae6d4225c4441e13138a1103135f9f6b8f424b1c12cd632c91f88"
     },
     "reader-ST08-repair-male": {
       "voice": "zm_009",
-      "textSha256": "a8ed8b81628e4deecdb7e9ea5896be9d1db7c1b0367eaa1f58aa93e791f548fb",
-      "sha256": "f02b97aa46c73fe371b3ee64b1302c68f0c19829594f759d8c8b71922c35d76f"
+      "textSha256": "404d1bb26aed0335bc181879d7721e5288bb28e80d0adf62023c4dbe7e6d3c9e",
+      "sha256": "c551ebd9f1d071071c6b6dfe4dc55c3c170f04c4296b53842ba282d960253e55"
     },
     "branch-ST08-repair": {
       "voice": "zf_001",
-      "textSha256": "020bc23e36ed78c77bacf49540c02dfc0af29dec345c38c4128e45f570431e14",
-      "sha256": "f6ba514a00fd9af385feacfa970e21bd7ad9ba4d99a92fe42e2eb1e30390b89b"
+      "textSha256": "02b240de00c02117113d0f62514762449f165bb143886f1c1c4ad42e15df0a31",
+      "sha256": "b0b0d8c43193b21825ea35889b45b2764f81a1ebb8115f3c819ea7c4e355064f"
     },
     "branch-ST08-repair-male": {
       "voice": "zm_009",
-      "textSha256": "020bc23e36ed78c77bacf49540c02dfc0af29dec345c38c4128e45f570431e14",
-      "sha256": "eb28e8286b4be5c102fe7d7140db2aea78016807b4707f5acfa161628191e5b6"
+      "textSha256": "02b240de00c02117113d0f62514762449f165bb143886f1c1c4ad42e15df0a31",
+      "sha256": "9145ecac150fc424e727d82f510ab837eb6abaedc0b6d91c7e3475cebb309c39"
     },
     "scene-ST08-repair-intro": {
       "voice": "zf_001",
-      "textSha256": "e75724299117b9bca493a66497ace460bb6ace14045ade7f581dbdc87910e6ca",
-      "sha256": "def84691de1bfa999a12296e2b62640c7b90c73bb2c55160eaa1034748fcd658"
+      "textSha256": "143ed4c193ed59eb3ef4c1b3a582664e4f2ae90a9b142cc12842fd92a9c9be0e",
+      "sha256": "0fef2de6aca3f854536a43eb81cd7382e3a6159283b17655ec889c52d92b72ca"
     },
     "scene-ST08-repair-intro-male": {
       "voice": "zm_009",
-      "textSha256": "e75724299117b9bca493a66497ace460bb6ace14045ade7f581dbdc87910e6ca",
-      "sha256": "877d4236adde3cd9a64b7d4474af58171d3749a667fe7785a9dc09019faa2953"
+      "textSha256": "143ed4c193ed59eb3ef4c1b3a582664e4f2ae90a9b142cc12842fd92a9c9be0e",
+      "sha256": "5f442d0b45e99e33217b80447863cd72c4094d7d544472bb892d7d382b1a33eb"
     },
     "scene-ST08-repair-progress": {
       "voice": "zf_001",
-      "textSha256": "d06b7dbfbbb66d6e4d28ecc63edec9c4524dab7c8fc15d89df60db0d7444c740",
-      "sha256": "3f3f128fd1cc9d28a2d9458eaa0c56fd1c62af29bf8cbaa44d719b53855f733c"
+      "textSha256": "7e00d3f25069ea49d36e4ffb9d989b143d5e4e0b30304d4ab308b5cc02971048",
+      "sha256": "51b05c33c353c2d441c463d005ba7344d7818550ae06d44806322162e548271e"
     },
     "scene-ST08-repair-progress-male": {
       "voice": "zm_009",
-      "textSha256": "d06b7dbfbbb66d6e4d28ecc63edec9c4524dab7c8fc15d89df60db0d7444c740",
-      "sha256": "397f7acdb1c2be446c6acced5ec46a35707ae8bd3ca7b2b63489426802fe4f7a"
+      "textSha256": "7e00d3f25069ea49d36e4ffb9d989b143d5e4e0b30304d4ab308b5cc02971048",
+      "sha256": "891e7e75eee18e5f7d14c209cffbcb1e334bde5efd584d34c20760fde950f4b1"
     },
     "scene-ST08-repair-success": {
       "voice": "zf_001",
-      "textSha256": "a7d93ea642b76b0b8acf44dec2a131d38929840ecb3e700272c63571d5d14dd0",
-      "sha256": "2a0844fe1364994b505f0323e189e637b6769b0b06e283a72f5511a65da117e3"
+      "textSha256": "c43524d63187bc948b8b91e4cc00f1f19748066056c9a4f7f542b45465069bc4",
+      "sha256": "7f43a836d592b0bd77cdcea687bf562afefb586f301677e60f5727f713a8ed12"
     },
     "scene-ST08-repair-success-male": {
       "voice": "zm_009",
-      "textSha256": "a7d93ea642b76b0b8acf44dec2a131d38929840ecb3e700272c63571d5d14dd0",
-      "sha256": "7ae330a66e0c7a37e458d07eae8dfaa5c90e4b684f1db8a29b9ec9cfeab97253"
+      "textSha256": "c43524d63187bc948b8b91e4cc00f1f19748066056c9a4f7f542b45465069bc4",
+      "sha256": "a49c1d6154a82a20934d6ee81fb33ad624e6094da43e576d47b41c1b4074f5d4"
     },
     "scene-ST08-repair-ending": {
       "voice": "zf_001",
-      "textSha256": "5166438ba77bf8e126eab4d5c6b4379f7e2b44000442b4052a200dab31c99824",
-      "sha256": "d1fad9e7e575cb3871b73e7d5d735398af2b7ae014120aee3167d48b754b65a7"
+      "textSha256": "133563eeddeb59bd631d3c24339afda145eac3243b2446eea54520f4e8e1309a",
+      "sha256": "a35df3e76dd5ca30a0791ba59b3ee46f7276d15de04fa047cca67b38b21f933f"
     },
     "scene-ST08-repair-ending-male": {
       "voice": "zm_009",
-      "textSha256": "5166438ba77bf8e126eab4d5c6b4379f7e2b44000442b4052a200dab31c99824",
-      "sha256": "8430b57333467dbdbd9358deed362a8ac8f2d8e2630a76d4d5c507d2ca53920f"
+      "textSha256": "133563eeddeb59bd631d3c24339afda145eac3243b2446eea54520f4e8e1309a",
+      "sha256": "6921d8cc622bf3d38fe47f4a86950e4fba12281a8d91b97fcdf75352bda61704"
     },
     "reader-ST08-compare": {
       "voice": "zf_001",
-      "textSha256": "6b43d29a9935d7ff175d309397a73b89263f810de79912dce83af4d11018ede5",
-      "sha256": "073e2c027d1179aad5ed5d7f3259cb7adba343fff6bc10d1d8b25b6b20707393"
+      "textSha256": "0903baef74622cfb599f4ee1bf00950e509b06e5fc0e47123e97c259c6593589",
+      "sha256": "17ad1b293d9a872427c36240ebdd026878b5120ec9f37dafe3a3695981f96637"
     },
     "reader-ST08-compare-male": {
       "voice": "zm_009",
-      "textSha256": "6b43d29a9935d7ff175d309397a73b89263f810de79912dce83af4d11018ede5",
-      "sha256": "53d3b5573d50cae413da665f356659eaf965094174ff911841cab847e0255aa7"
+      "textSha256": "0903baef74622cfb599f4ee1bf00950e509b06e5fc0e47123e97c259c6593589",
+      "sha256": "0cecec823f19d6ea09c9ede53ab0ac3dbbcf1751d17613d971b722c63d8da775"
     },
     "branch-ST08-compare": {
       "voice": "zf_001",
-      "textSha256": "14408eda61ffc2091aae529e2e6322a1a1b4174365754d35c6fb2e77b370def5",
-      "sha256": "c38645db504d8ed89d9f4600477bc85b218bce4243d2df55dd70312f3ad1a71a"
+      "textSha256": "e5824b895a719cec9075231547092e82ab6147db961689c8da68d8ad03eef6ef",
+      "sha256": "92e96057b6f215841b093b6f47b670839ab5f9c4a9ffb89395bdbfdf5bf4aa36"
     },
     "branch-ST08-compare-male": {
       "voice": "zm_009",
-      "textSha256": "14408eda61ffc2091aae529e2e6322a1a1b4174365754d35c6fb2e77b370def5",
-      "sha256": "bb4a9f17f53c470ec52d36e322925199896246b2238d297ee988a6a2765e2e26"
+      "textSha256": "e5824b895a719cec9075231547092e82ab6147db961689c8da68d8ad03eef6ef",
+      "sha256": "3bd925df0b107016f3e127645ac4050336f319b932a8870cea98901318a7b2c6"
     },
     "scene-ST08-compare-intro": {
       "voice": "zf_001",
-      "textSha256": "3fb9de15fd55388f44024f7e3a7526f789faf068ede48238796304dcba49ccc9",
-      "sha256": "9ada19aaaceb95d577892b599bc475bd0de7a0e82133bc9fa9a3812af54a6512"
+      "textSha256": "46f35dd0d415efc1145ae6e813dbac7657e69546942b85329e424a43ca57212f",
+      "sha256": "4788024d4f25439267cffb919b059e2659e0fa0648d3c5f0ba1442d79a2ca8b2"
     },
     "scene-ST08-compare-intro-male": {
       "voice": "zm_009",
-      "textSha256": "3fb9de15fd55388f44024f7e3a7526f789faf068ede48238796304dcba49ccc9",
-      "sha256": "3fc92ca50542901f6802d792c681111c10450ab4044593ab0806b7be94c7f1f7"
+      "textSha256": "46f35dd0d415efc1145ae6e813dbac7657e69546942b85329e424a43ca57212f",
+      "sha256": "7741fc02a7610cd88a732175ed8a2204d11de2dd73e8ea51b284bb39640681c7"
     },
     "scene-ST08-compare-progress": {
       "voice": "zf_001",
-      "textSha256": "fe037020359bb9ef7c2a41211789ca0b87c0c3292ed2ba0bba80ba0e59b6cee1",
-      "sha256": "4af73b125f6118dee7ab9607b0c01d31993443d8bf70050240852d90b1d78b31"
+      "textSha256": "dccdef1cc6ee1467ab2f802bf32e1bd21063e560d25c311004910f02d1d2923f",
+      "sha256": "26b43d73c1d2ddcce132365f42e0bb42d8d998cb1d792af07b47e6a47cc49625"
     },
     "scene-ST08-compare-progress-male": {
       "voice": "zm_009",
-      "textSha256": "fe037020359bb9ef7c2a41211789ca0b87c0c3292ed2ba0bba80ba0e59b6cee1",
-      "sha256": "c6303ec80521b840bc987b5049abc159ecf476b375774783cd80fbf7b4b082bf"
+      "textSha256": "dccdef1cc6ee1467ab2f802bf32e1bd21063e560d25c311004910f02d1d2923f",
+      "sha256": "589145a2b30ec5aac4ae8c2e58fdb12c77f4caf5e2e32f5435e975a53017fd30"
     },
     "scene-ST08-compare-success": {
       "voice": "zf_001",
-      "textSha256": "e009d7fb7511236713fe5ff4e96d24cc74109c4ae30790be6490b2ee758c209d",
-      "sha256": "ce81be114ec5bc84cfd13f6cb10b8eb82bb2a95b02b8a7678bee16ec4912b79a"
+      "textSha256": "32d34f7358cbfc8751c001a9e4fc87da3b4546b62680e3f712fa65ef437b6b20",
+      "sha256": "b37372723e9881bf853179b703940ac2c604e4eb670ea3f1f43941ef0152e736"
     },
     "scene-ST08-compare-success-male": {
       "voice": "zm_009",
-      "textSha256": "e009d7fb7511236713fe5ff4e96d24cc74109c4ae30790be6490b2ee758c209d",
-      "sha256": "cd748b6d98c6919039554a8ab13a00966e0ff0b75552fd58c598c8c277935337"
+      "textSha256": "32d34f7358cbfc8751c001a9e4fc87da3b4546b62680e3f712fa65ef437b6b20",
+      "sha256": "ff6d4c172267d47bd30e2d47f2589ed2ce09d126bd81c2e64c0f0a027e486780"
     },
     "scene-ST08-compare-ending": {
       "voice": "zf_001",
-      "textSha256": "63eb58053805d0d585f116637f82b7eac4609de7b9ac0ad1efe44f57a0bedc7a",
-      "sha256": "c21f895ead47cd3e20ec7c279c38bdbdc9031368449aaaeeaeeb2674c70dd858"
+      "textSha256": "5fe43d925ae50df4a973d551bc537adcaa0449441364beb03e4b0d75c221b140",
+      "sha256": "572cbbb74bcaa5d1fbb8248ae8abe32d308e91764ce34b3964492b3c0bdf3d6c"
     },
     "scene-ST08-compare-ending-male": {
       "voice": "zm_009",
-      "textSha256": "63eb58053805d0d585f116637f82b7eac4609de7b9ac0ad1efe44f57a0bedc7a",
-      "sha256": "dfc45adb43ebc4944089cf96495de15b5f1f14a569d48ace9b3ad9150ab422fb"
+      "textSha256": "5fe43d925ae50df4a973d551bc537adcaa0449441364beb03e4b0d75c221b140",
+      "sha256": "ed33b79eded101b0792adff3ce247584071eb1eb0bf6cc58cb09b8526a86be3a"
     },
     "reader-ST09-0": {
       "voice": "zf_001",
-      "textSha256": "4f651bab3f08d2ae030adf37b2dc279cc493912f5f8e5619cd8c290e9b25d517",
-      "sha256": "ef55e75956c2413dd9a2e6e352fe639f74b78fd5e637602c1ce44ce267785dba"
+      "textSha256": "18f69ff3256ac854ccb72689031dc40175e5221ca8718f6b4d2037287f683cfc",
+      "sha256": "b7acdb2b1439c732aea76b2ba6c166019dfd0dc9674c0b7bfc0d112a73d759fd"
     },
     "reader-ST09-0-male": {
       "voice": "zm_009",
-      "textSha256": "4f651bab3f08d2ae030adf37b2dc279cc493912f5f8e5619cd8c290e9b25d517",
-      "sha256": "b786a8638c90ec52dc8aeac7ff8614898fde12011dff903e792b2a1677ffc12b"
+      "textSha256": "18f69ff3256ac854ccb72689031dc40175e5221ca8718f6b4d2037287f683cfc",
+      "sha256": "9b625010b66c8e06aa40a14ddbc60fc82108e776b9a50ba91df3fc1205561aa5"
     },
     "reader-ST09-1": {
       "voice": "zf_001",
-      "textSha256": "5625240751e036e07e0958853ca0cdab3825fdfb98578c0521dc3af417e909da",
-      "sha256": "4ba382488e162b592af2d93160338d53f1732135c594fff2181e730075e1c29c"
+      "textSha256": "46a41146448b8f8ef260b2a6899d9a96ad65db9a8bc0f056dbb514b6adced7d4",
+      "sha256": "d548a301f5d8cdff6d873186ce9d2e3e8223c9eb3ae6bb65261c6775a5ad4e84"
     },
     "reader-ST09-1-male": {
       "voice": "zm_009",
-      "textSha256": "5625240751e036e07e0958853ca0cdab3825fdfb98578c0521dc3af417e909da",
-      "sha256": "3540de876600a0dfefdd9cce245ad86ea50ca2bf116a0f4d40baa6de105b83fd"
+      "textSha256": "46a41146448b8f8ef260b2a6899d9a96ad65db9a8bc0f056dbb514b6adced7d4",
+      "sha256": "39c2084266078d63589fc5dddf3c3eb9d5df5d27c566ec6b1602ea46cd4c68fc"
     },
     "reader-ST09-2": {
       "voice": "zf_001",
-      "textSha256": "9618ed66deade679f36e94603d75177689b84bac5a5f1e9d39841509caa0b058",
-      "sha256": "4f62cab324c19364673b61aef50549331ef9af764b500168735b42bac22eb014"
+      "textSha256": "f3a075547c20789d45cb168fcc1a031168d3dbbb578a6fcb6b10e850b639817f",
+      "sha256": "82e75cc0b7615de9d19087af4a6fe132b9e0c17a63b526bae61e57b0e3ac9fde"
     },
     "reader-ST09-2-male": {
       "voice": "zm_009",
-      "textSha256": "9618ed66deade679f36e94603d75177689b84bac5a5f1e9d39841509caa0b058",
-      "sha256": "f2c7f24c050b4071f1063b6eea6e12f6dda37ea555302cfcc851b98d48a85404"
+      "textSha256": "f3a075547c20789d45cb168fcc1a031168d3dbbb578a6fcb6b10e850b639817f",
+      "sha256": "ce9c1dd8ff10fb2e3011adb490df41a9bf0a022da7d2f3b253baa0319998c165"
     },
     "reader-ST09-3": {
       "voice": "zf_001",
-      "textSha256": "0fae8cecd56b2ea7d3f0eabf7ef2a810fabf9b06b55796e642b880f907140a69",
-      "sha256": "42c53e052840d222384a30b12e137f58870be041a83a50f9b2f0b324e3db132d"
+      "textSha256": "de102c783f9fd9b81aae0219b2681389b65f7f0f30249a28758ad38f4fc8a137",
+      "sha256": "396255399df89e2070a3b8c2d7af7b08514e04b6a252457cbc1cf5c807ab0aa7"
     },
     "reader-ST09-3-male": {
       "voice": "zm_009",
-      "textSha256": "0fae8cecd56b2ea7d3f0eabf7ef2a810fabf9b06b55796e642b880f907140a69",
-      "sha256": "436027a96f7a65095b11ef9348cce99ad9984543e830fcb08f6adfb4ae1fd981"
+      "textSha256": "de102c783f9fd9b81aae0219b2681389b65f7f0f30249a28758ad38f4fc8a137",
+      "sha256": "ffa74783e1dbff009fcf8007e6db1828df192466d883b3cacfb302066738e0d4"
     },
     "reader-ST09-crossing": {
       "voice": "zf_001",
-      "textSha256": "7ac5a41895fe2a070d5ba0eab25a49e9fd5b5b3e334bbca43dbf242c4814fe02",
-      "sha256": "6360e591fed9e7e551193094501f1270aa3957fa6fd25bc17485e493bc773243"
+      "textSha256": "18eab16c80a7d6a1eb872985be484173cc3789bb22a073c7223235b016ab6d4e",
+      "sha256": "f3c99bc7a95fb7fcc8fd4b3645d2c7553f1b4fb758ec7b60dcc073e87f2411d6"
     },
     "reader-ST09-crossing-male": {
       "voice": "zm_009",
-      "textSha256": "7ac5a41895fe2a070d5ba0eab25a49e9fd5b5b3e334bbca43dbf242c4814fe02",
-      "sha256": "faa8a71b2a5181ea21693f39a64efe77937c19fe73e77414d7c4c710f02376ce"
+      "textSha256": "18eab16c80a7d6a1eb872985be484173cc3789bb22a073c7223235b016ab6d4e",
+      "sha256": "db0517391957d2bccd6a8d4097868712f9ce136c27bb9adf5952ea15f67535ad"
     },
     "branch-ST09-crossing": {
       "voice": "zf_001",
-      "textSha256": "c3419f0eb745b31adb45281ebe7ef6a062d89ceb163e1186669c9bd08ec08de9",
-      "sha256": "5d72aeb9b2f9affc3a5182d1ee188f728533a7ab92aff9cc5429fc9633c25109"
+      "textSha256": "057f62290821373952e3fe6accf5859cb964510ad4732408267579b3fbd82c79",
+      "sha256": "3deccf819ecca12d8b683ce59a00cb337a6e07c478062b549acea6b0e233cca8"
     },
     "branch-ST09-crossing-male": {
       "voice": "zm_009",
-      "textSha256": "c3419f0eb745b31adb45281ebe7ef6a062d89ceb163e1186669c9bd08ec08de9",
-      "sha256": "87c1da566706e93715ab1ebd7b69add1feab8d73398839939ce2eb7e01fe8861"
+      "textSha256": "057f62290821373952e3fe6accf5859cb964510ad4732408267579b3fbd82c79",
+      "sha256": "275e1d2abe74769bec76aa3ae629e798060326f780105102b4b8e5b8fc72e178"
     },
     "scene-ST09-crossing-intro": {
       "voice": "zf_001",
-      "textSha256": "b290ed093cc5fd3ce910162663385911b1023bdce27f9f7b626838c1e1077180",
-      "sha256": "b5389a60eff715920909364b10e6d78ca480bdf86067f8e111478e07c89d19ca"
+      "textSha256": "abf81d744bfa19f735a27798d5ec24ccca9d1edcb2879e6ecb6600e4d873bf27",
+      "sha256": "28be45ab10dde9f7238cc6b89d014483bcc780d9463892f22f522b4d09a93584"
     },
     "scene-ST09-crossing-intro-male": {
       "voice": "zm_009",
-      "textSha256": "b290ed093cc5fd3ce910162663385911b1023bdce27f9f7b626838c1e1077180",
-      "sha256": "6a4dd8c59842741fcce9458476daaf37d86d6d0fe2329846e985b24b51d21ed8"
+      "textSha256": "abf81d744bfa19f735a27798d5ec24ccca9d1edcb2879e6ecb6600e4d873bf27",
+      "sha256": "063c74f966547716530684605a0ba658b03916801c09231a5e2de4bed8973468"
     },
     "scene-ST09-crossing-progress": {
       "voice": "zf_001",
-      "textSha256": "4253026f5fcc830a31308a03b8a9434facbb53c38c5f81574c3c42d58bd84719",
-      "sha256": "a5ec99ccb9ba76a3d3b9eb40abf5448cda7487a6c2f4c0f720ecf308c5f7f918"
+      "textSha256": "b986ed9a90e948ba9324ce1b35d7e0b983da2ede3a1b0c1edafae0e2918cc3a1",
+      "sha256": "2e4dbad21177be97be0b69e5dac9bac2ecae54440010cfadb4f2e1e4f8b3946c"
     },
     "scene-ST09-crossing-progress-male": {
       "voice": "zm_009",
-      "textSha256": "4253026f5fcc830a31308a03b8a9434facbb53c38c5f81574c3c42d58bd84719",
-      "sha256": "42510ee5289bb1e278e2f99cedec8a669201bf18bf41667c34673fe15dc7e792"
+      "textSha256": "b986ed9a90e948ba9324ce1b35d7e0b983da2ede3a1b0c1edafae0e2918cc3a1",
+      "sha256": "51ae992bbde7d8854b1402195b42550e72d31a73b977b3222e760db23424d070"
     },
     "scene-ST09-crossing-success": {
       "voice": "zf_001",
-      "textSha256": "d30a4be7850f29a6376d156265215a67810c1a3753b69778c560fc34a9a315d0",
-      "sha256": "4c647b261ed6b7f93d65412127cd151068dcce6dfa1b6214f4e9b47bd49ad112"
+      "textSha256": "0403ac9445e0890a93cd93d0bf1b34f794db3c2c53fa0016dc18d07abad27e23",
+      "sha256": "1a235b420ad75552e02b9e16512b8e88febbdbe8d415fa3c846b938a2c51c124"
     },
     "scene-ST09-crossing-success-male": {
       "voice": "zm_009",
-      "textSha256": "d30a4be7850f29a6376d156265215a67810c1a3753b69778c560fc34a9a315d0",
-      "sha256": "5f09534460591a706c08b3a1b2998cdfff191de2637429878902f03010dd7a04"
+      "textSha256": "0403ac9445e0890a93cd93d0bf1b34f794db3c2c53fa0016dc18d07abad27e23",
+      "sha256": "d2d1f670bd961f6332380b4e1a97bbcd525aefb6aac86cb80db8d1d4a9a47ce6"
     },
     "scene-ST09-crossing-ending": {
       "voice": "zf_001",
-      "textSha256": "5c6c44fce07bc9da90fbc50b6f0b6e6d00699a3f9de5a432734d3934f46712f7",
-      "sha256": "2893dead5b3f7b914b4ebd226642f77a08883fb3c97eb4ac917d3990f0aa8dc8"
+      "textSha256": "2b3068280de69a0bd3976b724802184fb66dd0cfe989ca8a4bce208d04af7e76",
+      "sha256": "68bb96aadd2c5743969d906f3ccd12449137a8d9f2fd2010da4b9a3a05c91611"
     },
     "scene-ST09-crossing-ending-male": {
       "voice": "zm_009",
-      "textSha256": "5c6c44fce07bc9da90fbc50b6f0b6e6d00699a3f9de5a432734d3934f46712f7",
-      "sha256": "c29bc5cebdb97a524b41232134fef22443b3866bcf4b98e18b61ea31a4c2168a"
+      "textSha256": "2b3068280de69a0bd3976b724802184fb66dd0cfe989ca8a4bce208d04af7e76",
+      "sha256": "143a5f2a61d6222026d5eb5d3b99b02da5cc0e0df959aa9bb3ab243ebf8dcf69"
     },
     "reader-ST09-backpack": {
       "voice": "zf_001",
-      "textSha256": "8b4dcfb069baf1d02d9d2e14373e68260a01afcb059605f11e119c07e1a19c3a",
-      "sha256": "9300ab49417ff2f610449f4444197d235f0687f5d69728f4477a72cbbf470260"
+      "textSha256": "109d6e7dbb439d758561782e521729ed7ae43989a1c67640bb0d944617af4d23",
+      "sha256": "86625566c709748b4f5f7527b35c313f3a851fb70b6d160e98f88574766bfa83"
     },
     "reader-ST09-backpack-male": {
       "voice": "zm_009",
-      "textSha256": "8b4dcfb069baf1d02d9d2e14373e68260a01afcb059605f11e119c07e1a19c3a",
-      "sha256": "c08ea876c2e700b6a71951cb242d865bdb90bfabd9aafc536b9c2b85f9a013d7"
+      "textSha256": "109d6e7dbb439d758561782e521729ed7ae43989a1c67640bb0d944617af4d23",
+      "sha256": "f4116808372e63ffb833e766ac3d1270912b22b0d222f28ce45da64a60c4a90d"
     },
     "branch-ST09-backpack": {
       "voice": "zf_001",
-      "textSha256": "e2369cc6b3aaf36d8c99926b0449655cb89dfa31ca6288f837ec1b782f8b9676",
-      "sha256": "a8f1e263eadec52c9f7b25821135f119581295e7a46441738c885eff383ea979"
+      "textSha256": "d39ecc12d8ad7edbd0621cc327e507fbc023f14cb55193d6a87f7462b592e8fb",
+      "sha256": "e1a3a09b4db7d822e2bf522899bdf35a1fc5c4a8e56bcf6be07c8d1269d91cb9"
     },
     "branch-ST09-backpack-male": {
       "voice": "zm_009",
-      "textSha256": "e2369cc6b3aaf36d8c99926b0449655cb89dfa31ca6288f837ec1b782f8b9676",
-      "sha256": "28afe29d165427ca197d73dbd43feac09ea08fb92bbfb8825289eeb72aa84280"
+      "textSha256": "d39ecc12d8ad7edbd0621cc327e507fbc023f14cb55193d6a87f7462b592e8fb",
+      "sha256": "e772bf94b6702ee5b9cceeabba527fb5d04b8cf995882dcd6a9b5516d13180d2"
     },
     "scene-ST09-backpack-intro": {
       "voice": "zf_001",
-      "textSha256": "cd4cb99f879c21aefea1c1a07ea1a2c143d2e9981ec0a5d63f74a69e7c0edddb",
-      "sha256": "171b69690d36cf3603adbcf3599ab98b3ce30808935d1352128a4104a1bab29a"
+      "textSha256": "5fe21807d51d705f0ce07b08fd09c3957e182d9a89c8bbd3b60470d79f8b62fe",
+      "sha256": "5e3b9fc20705096b28cc9d3d056758433bb49da42764565f9afe63b29b24df1a"
     },
     "scene-ST09-backpack-intro-male": {
       "voice": "zm_009",
-      "textSha256": "cd4cb99f879c21aefea1c1a07ea1a2c143d2e9981ec0a5d63f74a69e7c0edddb",
-      "sha256": "4d1294989c47e64b02fde7e60ddbef627d1d4acd5b2204bee048bdd475d06dd2"
+      "textSha256": "5fe21807d51d705f0ce07b08fd09c3957e182d9a89c8bbd3b60470d79f8b62fe",
+      "sha256": "f75a1dfe8a925c8c9793790a5d89f204d47dc997272e492ee30c8fec3ba06729"
     },
     "scene-ST09-backpack-progress": {
       "voice": "zf_001",
-      "textSha256": "15c25f6279cd46985b8754280775b80e6162ed888809f9c199712ef9f01031da",
-      "sha256": "eaca15f9e705ad87269bea7a4ddfd0e007fe14eb4ba719aff6f7ddb2d7411f4d"
+      "textSha256": "1f4e77d6e5a05f5ecbd509b6c90c52b232a76b4ed43413958429aebf54ddee99",
+      "sha256": "aac3bf217f8ea0637cc600093a8fc477246b728fca3441d66a8c2b52f8f527ce"
     },
     "scene-ST09-backpack-progress-male": {
       "voice": "zm_009",
-      "textSha256": "15c25f6279cd46985b8754280775b80e6162ed888809f9c199712ef9f01031da",
-      "sha256": "2880c7bd1a70d463efcbcb6aeaa78bbfbbb6f1ad8e581355edf05e54e0af12c6"
+      "textSha256": "1f4e77d6e5a05f5ecbd509b6c90c52b232a76b4ed43413958429aebf54ddee99",
+      "sha256": "ba06e0f478911f86c8ff489c0372ad1d3bdd249f91b69a165c7c702e2fde05c9"
     },
     "scene-ST09-backpack-success": {
       "voice": "zf_001",
-      "textSha256": "46a4cae6f454b62e5484f1ca50c47c48c57945049472269ac706dd375f9ad361",
-      "sha256": "39da4d8c1a1c5619d7b61df795c268391c5063ac52ca15b67c058e818bf800ea"
+      "textSha256": "35eb3ca1af3645c278d4c0699d6ada8636028c4287f0645b8ba0aa7f70309d37",
+      "sha256": "5712a2c07aef9aa3b2c4d56bb18ea1645f82e9ed7e77a379b859f18147d5187d"
     },
     "scene-ST09-backpack-success-male": {
       "voice": "zm_009",
-      "textSha256": "46a4cae6f454b62e5484f1ca50c47c48c57945049472269ac706dd375f9ad361",
-      "sha256": "48cb024061ba7c07a23164f009660feecee951ad104d72f4f69007bef61a44cf"
+      "textSha256": "35eb3ca1af3645c278d4c0699d6ada8636028c4287f0645b8ba0aa7f70309d37",
+      "sha256": "2e1dd9a7444a208d57cef87130a0cdec5b740539779546ef96aca650ff8c3ecf"
     },
     "scene-ST09-backpack-ending": {
       "voice": "zf_001",
-      "textSha256": "269bcb5e87034d1d8b6f4b31213bb360eb4babffa5d44008f32bc30c4deb8bde",
-      "sha256": "fdbe019199fb85ed447d359404bf242bac5ca7016b1137cbc8e1163f6d1d0c3b"
+      "textSha256": "7a67ddfe42383f74fad3d4e23c6b7b064104017ceca42be6a077998faa03778b",
+      "sha256": "751f4d03d72215ea298c0ee6ebb989b5ca01888bb11b714175121e81d7a02d16"
     },
     "scene-ST09-backpack-ending-male": {
       "voice": "zm_009",
-      "textSha256": "269bcb5e87034d1d8b6f4b31213bb360eb4babffa5d44008f32bc30c4deb8bde",
-      "sha256": "ebb9f98217d5dad94c7bfe8e229c399635f81aa806a318681d9024c1296d734f"
+      "textSha256": "7a67ddfe42383f74fad3d4e23c6b7b064104017ceca42be6a077998faa03778b",
+      "sha256": "b8651a5b6db3c3d77e065e476f6dcda563792fc52f13441e8f695a9bf7db2814"
     }
   }
 }
