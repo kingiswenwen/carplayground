@@ -244,5 +244,128 @@
         "milestones": [{"kind": "stop", "vehicle": "car", "stop": "finish"}]
       }
     ]
+  },
+  {
+    "id": "ST07",
+    "title": "小剧场开灯了",
+    "invitation": "开场前，谁需要小车帮个忙？",
+    "palette": "dusk",
+    "cover": "theatre-cover",
+    "activity": "H03",
+    "playLabel": "带小车去洗车台",
+    "frames": [
+      {"title": "窗里亮了一盏灯", "text": "小剧场今晚演影子戏。窗里亮起第一盏灯，小车听见屋里咚、咚两声，知道开场快到了。", "art": "theatre-start"},
+      {"title": "路边有人招手", "text": "洗车台旁，两辆车还沾着泥。巷口有个朋友在招手，想搭车去剧场。小车可以先去哪儿？", "art": "theatre-choice"},
+      {"title": "把泥带到洗车台", "text": "一辆车的轮胎沾了泥，另一辆车的车灯上有泥点。洗车台有水和海绵。", "art": "theatre-wash"},
+      {"title": "戏开场啦", "text": "第二声铃响过，剧场的门轻轻开了。屋里的灯一暗，墙上跳出一只长耳朵的兔子。", "art": "theatre-end"}
+    ],
+    "choices": [
+      {
+        "id": "wash",
+        "label": "帮两辆车洗掉泥",
+        "symbol": "shower",
+        "activity": "H03",
+        "playLabel": "带小车去洗车台",
+        "result": {"title": "把泥带到洗车台", "text": "一辆车的轮胎沾了泥，另一辆车的车灯上有泥点。水能冲轮胎，海绵能擦车灯。", "art": "theatre-wash"},
+        "play": {"intro": "轮胎上是一圈泥，车灯上是几点泥。洗车台可以帮到两辆车。", "progress": "有辆车到了洗车台。看看它的泥在轮胎上，还是在车灯上。", "success": "轮胎冲干净了，车灯也擦亮了。两辆车都开过了试车路。"},
+        "ending": "车灯擦干净以后，路边的小水洼亮了一下。两辆车在剧场门外停稳，灯慢慢熄下去，窗里的兔子跳了出来。",
+        "milestones": [{"kind": "stop", "vehicle": "car", "stop": "junction"}, {"kind": "stop", "vehicle": "friend", "stop": "junction"}, {"kind": "control", "id": "rinse", "option": "on"}, {"kind": "control", "id": "glass", "option": "on"}],
+        "landmarks": {"a": "轮胎试车出口", "b": "车灯试车出口"}
+      },
+      {
+        "id": "ride",
+        "label": "接招手的朋友",
+        "symbol": "friend",
+        "activity": "E02",
+        "playLabel": "开车送朋友去剧场",
+        "result": {"title": "路灯照不到的小巷", "text": "朋友在巷口等车。去剧场要经过一段暗路，车门和车灯都能帮忙。", "art": "theatre-ride"},
+        "play": {"intro": "朋友在巷口等车。今晚的剧场就在暗路那头。", "progress": "朋友上车了。门关稳，灯照亮，到了剧场别忘了让朋友下车。", "success": "朋友下车啦。剧场就在眼前，门里的铃刚响了一声。"},
+        "ending": "朋友在门口回过头，朝小车挥挥手。刚才照亮暗路的是车灯，现在照出长耳朵影子的是舞台灯。",
+        "milestones": [{"kind": "cargo", "id": "guest", "at": "car", "target": "car"}],
+        "landmarks": {"finish": "小剧场"}
+      }
+    ]
+  },
+  {
+    "id": "ST08",
+    "title": "小车的两双鞋",
+    "invitation": "轮子摇摇晃晃，木坡上还能试什么？",
+    "palette": "gold",
+    "cover": "roll-cover",
+    "activity": "T01",
+    "playLabel": "修好轮子再试车",
+    "frames": [
+      {"title": "车轮说咔嗒", "text": "珊瑚屋顶的工坊旁有条木头试车路。小车才出发，左边的轮子就咔嗒响了一下。", "art": "roll-start"},
+      {"title": "工具台和一块木坡", "text": "工具台就在身边。旁边的木坡还能给小车换底座。今天先修轮子，还是去看看底座怎么滑？", "art": "roll-choice"},
+      {"title": "让轮子站稳", "text": "工坊门口有一段试车路。先看看小车的轮子，再试试它能不能顺顺当当地开过去。", "art": "roll-repair"},
+      {"title": "在停住的地方做个记号", "text": "小车留在工坊的下午。后来的朋友把小旗放在木坡旁，想知道下一辆车会停在哪儿。", "art": "roll-end"}
+    ],
+    "choices": [
+      {
+        "id": "repair",
+        "label": "装牢松动的车轮",
+        "symbol": "wheel",
+        "activity": "T01",
+        "playLabel": "修好轮子再试车",
+        "result": {"title": "让轮子站稳", "text": "小车就在工坊出发位。轮子有点松，旁边的工作台可以检查它。", "art": "roll-repair"},
+        "play": {"intro": "小车的轮子刚才咔嗒响了一下。这里有工作台，还有一段试车路。", "progress": "轮子装牢了。开到试车路那头，听听车轮现在怎么响。", "success": "小车顺顺当当地开过了试车路。刚才卡住的地方也过去了。"},
+        "ending": "小车开完试车路，又在工坊门口轻轻转了个弯。咔嗒声没回来了，安静得能听见屋檐下的小风铃。",
+        "milestones": [{"kind": "control", "id": "wheelCheck", "option": "on"}],
+        "landmarks": {"finish": "试车终点"}
+      },
+      {
+        "id": "compare",
+        "label": "换个底座比一比",
+        "symbol": "plank",
+        "activity": "S01",
+        "playLabel": "在同一块木坡上试两次",
+        "result": {"title": "滚下去，还是滑下去？", "text": "带轮的底座和平滑的木底座都能放在木坡上。两次用一样的力，看看各停在哪儿。", "art": "roll-compare"},
+        "play": {"intro": "这块木坡有两种底座。我们用一样的力，看它们各停在哪里。", "progress": "第一个停点已经留下。换成另一种底座，用一样的力再试一次。", "success": "两个停点都留下了。同一块木坡，滚过去和滑过去，停的地方不一样。"},
+        "ending": "两面小旗各站在一个停点上。下一辆车来时，小车请它先猜一猜，哪回是用轮子滚，哪回是用木板滑。",
+        "milestones": [{"kind": "trial"}]
+      }
+    ]
+  },
+  {
+    "id": "ST09",
+    "title": "带一包种子去公园",
+    "invitation": "一条要等人先走的路，一只要送到的背包。",
+    "palette": "park",
+    "cover": "seeds-cover",
+    "activity": "E03",
+    "playLabel": "等行人，再让两辆车过去",
+    "frames": [
+      {"title": "公园有一块空花圃", "text": "公园门口有一块松过土的小花圃。朋友带来了种子，绿背包装得鼓鼓的。", "art": "seeds-start"},
+      {"title": "斑马线和小路", "text": "斑马线这边有朋友在过街，公园小路那头有人等背包。小车可以先帮哪边？", "art": "seeds-choice"},
+      {"title": "等脚步声过去", "text": "两辆车到了路口，斑马线上有人。让脚步先过去，小车才能继续开。", "art": "seeds-crossing"},
+      {"title": "花圃等着种子", "text": "朋友蹲在花圃边，摸了摸松松的泥土。等种子到了，就给它们找一处有阳光的位置。", "art": "seeds-end"}
+    ],
+    "choices": [
+      {
+        "id": "crossing",
+        "label": "让走路的朋友先过街",
+        "symbol": "signal",
+        "activity": "E03",
+        "playLabel": "等行人，再让两辆车过去",
+        "result": {"title": "等脚步声过去", "text": "两辆车在不同方向等着。路口现在是红灯，斑马线上还有人在走。", "art": "seeds-crossing"},
+        "play": {"intro": "朋友正走过斑马线。两辆车都在路口，等到安全再走。", "progress": "行人已经走到对面。接下来轮到两辆车过路口了。", "success": "朋友和两辆车都到了对面。斑马线又空出来了。"},
+        "ending": "走过斑马线的朋友回头挥了挥手。他沿着公园栏杆慢慢走，选中了花圃边最容易看见第一颗芽的位置。",
+        "milestones": [{"kind": "control", "id": "walk", "option": "on"}],
+        "landmarks": {"a": "公园北边出口", "b": "公园南边出口"}
+      },
+      {
+        "id": "backpack",
+        "label": "把种子背包送过去",
+        "symbol": "bag",
+        "activity": "C02",
+        "playLabel": "带背包去公园花圃",
+        "result": {"title": "背包在车旁边", "text": "绿背包里有几包花种子。装上车，开到花圃边，再把背包交给等在那里的朋友。", "art": "seeds-backpack"},
+        "play": {"intro": "种子装在背包里，公园花圃的朋友正等着它。", "progress": "种子背包已经上车。送到花圃边，停稳了再把背包卸下来。", "success": "背包在花圃旁放好了。朋友可以打开它，把里面的种子拿出来。"},
+        "ending": "朋友解开你送来的背包，小纸包里滚出了几颗圆种子。小车在路边等着，等每一颗种子都有土可以盖。",
+        "milestones": [{"kind": "cargo", "id": "bag", "at": "car", "target": "car"}],
+        "landmarks": {"finish": "公园花圃"},
+        "cargoNames": {"bag": "种子背包"}
+      }
+    ]
   }
 ]

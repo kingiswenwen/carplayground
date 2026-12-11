@@ -60,6 +60,27 @@
   box-shadow: var(--town-shadow), inset 0 0 0 7px #a3bad526;
 }
 .workshop-board[data-night] .workshop-trial p { color: #eef2f5; }
+.workshop-crosswalk {
+  position: absolute;
+  z-index: 1;
+  width: 17px;
+  height: 32px;
+  translate: -31px -50%;
+  border-radius: 2px;
+  background: repeating-linear-gradient(#fff6d7 0 4px, transparent 4px 7px);
+  pointer-events: none;
+}
+.workshop-crosswalk .play-symbol {
+  position: absolute;
+  inset: -13px -4px auto;
+  width: 25px;
+  height: 25px;
+  filter: drop-shadow(0 2px 1px #443f3d58);
+}
+.workshop-crosswalk[data-crossed=true] .play-symbol { transform: translateY(35px); }
+@media (prefers-reduced-motion: no-preference) {
+  .workshop-crosswalk .play-symbol { transition: transform var(--motion-standard,210ms) var(--motion-ease,ease-out); }
+}
 .town-shell .workshop-board[data-paper=true] .workshop-vehicle[aria-pressed=true] {
   border-color: #c29047;
   background: #fbefd3a3;
