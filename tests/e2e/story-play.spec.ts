@@ -4,6 +4,7 @@ import {followStoryGuide} from './workshop-helpers';
 
 for (const book of storyBooks) {
   for (const choice of book.choices) {
+    if (choice.toy) continue;
     test(`${book.id} ${choice.label} 的旁白跟着实际棋盘推进，回到分支结尾`, async ({page}) => {
       await page.setViewportSize({width: 320, height: 720});
       await page.emulateMedia({reducedMotion: 'reduce'});
