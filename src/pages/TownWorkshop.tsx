@@ -507,6 +507,7 @@ function Workshop({
 
   const parkingPairs = storyPlay && scenario.goal.kind === 'park' && Object.keys(scenario.goal.cars).length > 1
     ? Object.entries(scenario.goal.cars) : [];
+  const crossing = storyPlay && mission.id === 'E03' ? places.get('junction') : undefined;
   const matchingMark = (vehicle?: string, stop?: string) => matchSymbols[parkingPairs.findIndex(pair => vehicle ? pair[0] === vehicle : pair[1] === stop)];
   const guide = storyPlay && <StoryNextStep step={guided} progressing={moving} planning={planning && !trialPath && offered.length === 0} listening={narration.listeningId === guideClip}
     onListen={() => narration.toggle(guideClip)} onAction={takeGuideAction} onStop={stopRun} undoWet={dryTurn >= 0}
@@ -569,6 +570,8 @@ function Workshop({
       {scenario.testTrack ? <TrackObstacles track={scenario.testTrack} blocked={feedback?.blocked} at={place} previous={lastTrackStop}/>
         : !scenario.experiment && <RoadDrawing {...{scenario, state: snapshot, preview}} alternatives={offered}
           blocked={feedback?.blocked} trails={mission.family === 'creation'}/>}
+      {crossing && <span className="workshop-crosswalk" style={positionAt(crossing)}
+        data-crossed={snapshot.choices.walk === 'on'} aria-hidden="true"><PlaySymbol name="friend"/></span>}
       {scenario.freeDraw && <canvas className="workshop-roads" ref={wetInk} aria-hidden="true"/>}
       {!scenario.testTrack && !(storyPlay && scenario.experiment?.lamp) && <span className="workshop-foliage" aria-hidden="true"><PlaySymbol name={mission.family === 'creation' ? 'palette' : 'tree'}/></span>}
       {scenario.experiment ? <div className="workshop-trials">
