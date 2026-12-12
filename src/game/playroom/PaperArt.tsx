@@ -1,7 +1,8 @@
-import {stationInfo, type Station} from './shelf';
+import {useId} from 'react';
+import {symbolImage} from '../../visual/play-symbols';
+import {stationInfo, type Station, type ToyId} from './shelf';
 
 const outline = '#304e4b';
-
 export function Wheel({x = 0, y = 0, r = 16}: {x?: number; y?: number; r?: number}) {
   return (
     <g transform={`translate(${x} ${y})`}>
@@ -201,6 +202,25 @@ export function Spark({x, y, s = 1, color = '#ffdf72'}: {x: number; y: number; s
     />
   );
 }
+export function Plank({color = '#d99356', w = 74}: {color?: string; w?: number}) {
+  return (
+    <g>
+      <rect x={-w / 2} y="-17" width={w} height="36" rx="6" fill="#845e42" />
+      <rect x={-w / 2} y="-20" width={w} height="33" rx="6" fill={color} />
+      <path
+        d={`M${-w * 0.32} -7q12-5 26-1m-16 9 17-1`}
+        stroke="#fff5c6"
+        opacity=".55"
+        strokeWidth="3"
+        fill="none"
+        strokeLinecap="round"
+      />
+      {[-1, 1].map((n) => (
+        <circle key={n} cx={n * (w / 2 - 7)} cy="4" r="2.5" fill="#805d47" />
+      ))}
+    </g>
+  );
+}
 export function Bubble({x, y, r = 14}: {x: number; y: number; r?: number}) {
   return (
     <g>
@@ -218,7 +238,7 @@ export function Bubble({x, y, r = 14}: {x: number; y: number; r?: number}) {
 export function Sky({station}: {station: Station}) {
   const night = station === 'light',
     sand = station === 'ramp',
-    work = ['wheels', 'wash'].includes(station);
+    work = ['garage', 'wheels', 'wash'].includes(station);
   return (
     <g aria-hidden="true">
       <rect width="640" height="420" fill={stationInfo[station].sky} />
@@ -300,6 +320,24 @@ export function Sky({station}: {station: Station}) {
     </g>
   );
 }
+export function CreekBank() {
+  return (
+    <g>
+      <path d="M230 207q40 30 8 60t-28 63q20 49-100 90h345q74-44 4-83t-36-77q29-33-15-51z" fill="#79bdb5" />
+      {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
+        <path
+          key={i}
+          d={`M${234 + ((i * 47) % 150)} ${252 + ((i * 39) % 153)}q14 6 31-1`}
+          fill="none"
+          stroke="#d1e8cc"
+          opacity=".8"
+          strokeWidth="3"
+          strokeLinecap="round"
+        />
+      ))}
+    </g>
+  );
+}
 export function Flag({x, y, color = '#e66748', s = 1}: {x: number; y: number; color?: string; s?: number}) {
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`}>
@@ -318,6 +356,222 @@ export function Cabin({x, y, color = '#d77b51', s = 1}: {x: number; y: number; c
       <path d="M-31 5v-35q0-19 30-19t30 19V5" fill="#617362" />
       <rect x="-22" y="-86" width="42" height="19" rx="7" fill="#ffefc7" />
       <circle cy="-77" r="5" fill={color} />
+    </g>
+  );
+}
+export function Gift({color = '#e99953'}: {color?: string}) {
+  return (
+    <g>
+      <rect x="-27" y="-16" width="54" height="39" rx="4" fill={color} />
+      <rect x="-31" y="-22" width="62" height="12" rx="3" fill={color} />
+      <rect x="-5" y="-22" width="10" height="45" fill="#fff1b9" />
+      <path
+        d="M0-22q-29 0-21-12 8-10 21 12 8-21 18-14 11 10-18 14"
+        fill="none"
+        stroke="#ffefb9"
+        strokeWidth="5"
+      />
+    </g>
+  );
+}
+const coverProps: Partial<Record<ToyId, string>> = {
+  T02: 'cube',
+  H02: 'plank',
+  A01: 'camera',
+  C01: 'flower',
+  D01: 'signal',
+  D02: 'parking',
+  D03: 'tool',
+  T01: 'tool',
+  L03: 'moon',
+  P01: 'flag',
+  E01: 'flag',
+};
+export function Cover({station, hero = false, toy}: {station: Station; hero?: boolean; toy?: ToyId}) {
+  const id = useId();
+  return (
+    <svg
+      className="motor-cover"
+      aria-hidden="true"
+      viewBox={hero ? '0 0 640 400' : '60 75 520 280'}
+      preserveAspectRatio="xMidYMid slice"
+    >
+      <Sky station={toy === 'L03' ? 'light' : station} />
+      {toy === 'M02' ? (
+        <>
+          {[0, 1, 2].map((i) => (
+            <rect
+              key={i}
+              x={107 + i * 147}
+              y="222"
+              width="128"
+              height="66"
+              rx="10"
+              fill="none"
+              stroke="#fff7d7"
+              strokeWidth="7"
+            />
+          ))}
+          <Van x={320} y={233} s={0.66} />
+          <g transform="translate(173 179) rotate(-24)">
+            <rect x="-38" y="-16" width="76" height="28" rx="8" fill="#fff2ca" />
+            <path d="M32-2h12v22H0v27" stroke="#8a7456" strokeWidth="7" fill="none" />
+          </g>
+        </>
+      ) : toy === 'M01' || toy === 'M04' ? (
+        <>
+          {[0, 1, 2].slice(0, toy === 'M01' ? 2 : 3).map((i) => (
+            <g
+              key={i}
+              transform={`translate(${toy === 'M01' ? 196 + i * 235 : 156 + i * 155} ${246 - (i % 2) * 33}) scale(${i === 1 && toy === 'M01' ? -0.85 : 0.8} .8)`}
+            >
+              <Van color={i === 1 ? '#4b9299' : '#e0845e'} />
+              <Flag x={-51} y={-53} s={0.62} color={i === 1 ? '#4b9299' : '#e0845e'} />
+            </g>
+          ))}
+        </>
+      ) : station === 'bridge' ? (
+        <>
+          <CreekBank />
+          <path d="M146 273q155-28 325-3" fill="none" stroke="#895d40" strokeWidth="19" />
+          {[0, 1, 2, 3, 4, 5, 6].map((i) => (
+            <g key={i} transform={`translate(${170 + i * 44} ${270 - Math.sin((i / 6) * Math.PI) * 14})`}>
+              <Plank w={45} color={['#f7b851', '#d9895c', '#caa475'][i % 3]} />
+            </g>
+          ))}
+          <Flag x={491} y={245} />
+          <Van x={298} y={202} s={1.25} luggage />
+          <Friend x={529} y={238} s={0.83} wave />
+        </>
+      ) : station === 'wash' ? (
+        <>
+          <rect x="120" y="115" width="400" height="166" rx="40" fill="#4b9393" />
+          <rect x="138" y="140" width="364" height="135" rx="26" fill="#9fcebc" />
+          <path d="M143 137h352" stroke="#ffcf70" strokeWidth="12" strokeLinecap="round" />
+          <Van x={324} y={236} s={1.22} color="#e97c51" />
+          {[
+            [180, 215, 23],
+            [214, 170, 15],
+            [378, 180, 18],
+            [435, 218, 24],
+            [465, 183, 11],
+          ].map(([x, y, r]) => (
+            <Bubble key={x} {...{x, y, r}} />
+          ))}
+        </>
+      ) : station === 'ramp' ? (
+        <>
+          <path d="M56 292q125-9 222-85v87z" fill="#cc8955" />
+          <path d="M54 289q127-10 224-85" stroke="#fff0bd" fill="none" strokeWidth="11" />
+          <g transform="rotate(-13 356 173)">
+            <Van x={356} y={173} color="#36888b" />
+          </g>
+          <Flag x={502} y={291} s={0.85} />
+        </>
+      ) : station === 'light' ? (
+        <>
+          <path d="M260 228 529 117v151z" fill="#ffe7a0" opacity=".6" />
+          <Face x={467} y={207} animal="bear" />
+          <Van x={203} y={237} s={0.92} color="#65a4aa" />
+          {[0, 1, 2, 3].map((i) => (
+            <Spark key={i} x={330 + i * 38} y={164 + (i % 2) * 80} s={0.42} />
+          ))}
+        </>
+      ) : station === 'studio' ? (
+        <>
+          <rect x="82" y="102" width="482" height="222" rx="10" fill="#fff0d2" />
+          <path
+            d="M106 236q110 93 180-20t106-15"
+            stroke="#e68265"
+            strokeWidth="17"
+            strokeDasharray="7 6"
+            fill="none"
+          />
+          <Van x={386} y={186} color="#e0ad45" />
+          <Spark x={174} y={163} s={1.8} color="#6ba09c" />
+        </>
+      ) : station === 'tow' ? (
+        <>
+          <ellipse cx="445" cy="275" rx="92" ry="20" fill="#9e7b5a" />
+          <path d="M227 255q45 20 118 1" stroke="#876c49" fill="none" strokeWidth="6" />
+          <Van x={175} y={238} s={0.84} color="#448c95" luggage />
+          <Van x={420} y={250} s={0.8} color="#e6a447" animal="bear" />
+        </>
+      ) : station === 'crossing' ? (
+        <>
+          <path d="M258 244h74l7 15h-82zm-6 27h94l8 17H245zm-9 30h119l10 19H232z" fill="#fff2c8" />
+          <Van x={169} y={222} s={0.8} />
+          {[0, 1, 2].map((i) => (
+            <Friend key={i} x={330 + i * 53} y={220 + (i % 2) * 28} animal="duck" s={0.7} />
+          ))}
+        </>
+      ) : station === 'garage' ? (
+        <>
+          <Cabin x={420} y={263} s={1.55} color={toy === 'L03' ? '#7c9b91' : '#d77b51'} />
+          <Van x={218} y={255} s={toy === 'M03' ? 1.27 : 1} color={toy === 'D02' ? '#e6ae54' : '#d77b51'} />
+        </>
+      ) : station === 'wheels' ? (
+        <>
+          <Van x={290} y={221} color="#df9f3c" s={1.25} wheels={false} />
+          <Wheel x={213} y={265} r={34} />
+          <Wheel x={421} y={282} r={35} />
+        </>
+      ) : (
+        <>
+          <Van x={286} y={225} s={1.23} luggage color="#599781" />
+          <g transform="translate(463 249)">
+            {toy === 'E02' ? (
+              <Friend animal="rabbit" />
+            ) : toy === 'C02' ? (
+              <Gift />
+            ) : (
+              <image
+                href={symbolImage(
+                  toy === 'S03' ? 'umbrella' : toy === 'L01' ? 'water' : toy === 'C03' ? 'dinosaur' : 'bag',
+                )}
+                x="-51"
+                y="-51"
+                width="102"
+                height="102"
+              />
+            )}
+          </g>
+          <Friend x={148} y={238} animal="bear" s={0.85} />
+        </>
+      )}
+      {toy === 'T03' && (
+        <g transform="translate(474 136)">
+          <path d="M0 14q-31 43 6 60" fill="none" stroke="#fff3c3" strokeWidth="3" />
+          <path d="m0-30 34 24-33 36-32-31z" fill="#df775d" />
+          <path d="m0-30 1 60 33-36z" fill="#edc063" />
+        </g>
+      )}
+      {toy && coverProps[toy] && (
+        <image x="106" y="119" width="81" height="81" href={symbolImage(coverProps[toy]!)} />
+      )}
+      <defs>
+        <pattern id={id} width="7" height="7" patternUnits="userSpaceOnUse">
+          <circle cx="1" cy="1" r=".7" fill="#375440" opacity=".17" />
+        </pattern>
+      </defs>
+      <rect width="640" height="420" fill={`url(#${id})`} pointerEvents="none" />
+    </svg>
+  );
+}
+export function Stamp({index, color}: {index: number; color: string}) {
+  return index === 0 ? (
+    <path d="m0-24 7 15 16 2-12 12 3 16L0 14l-15 8 3-17-12-12 17-2z" fill={color} />
+  ) : index === 1 ? (
+    <g>
+      <path d="M-20 18q-8-40 43-40 1 42-43 40" fill={color} />
+      <path d="m-19 17 29-27" stroke="#fff1c8" strokeWidth="3" />
+    </g>
+  ) : (
+    <g>
+      {[0, 60, 120, 180, 240, 300].map((n) => (
+        <ellipse key={n} transform={`rotate(${n})`} cy="-13" rx="8" ry="12" fill={color} />
+      ))}
+      <circle r="8" fill="#ffe293" />
     </g>
   );
 }

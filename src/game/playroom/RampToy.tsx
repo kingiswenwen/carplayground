@@ -31,7 +31,7 @@ export function Ramp({id, carId, cue, finish, progress, draft}: PlayProps) {
       else if (flights.length) cue('两面小旗挨得很近。换点力气，或者换一块路面试试。', 'bell');
       else cue('小旗留下来了，再拉一次试试。', 'bell');
       progress?.();
-    }, progress && matchMedia('(prefers-reduced-motion: reduce)').matches ? 140 : 1320);
+    }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 140 : 1320);
   }
   const last = flights.at(-1);
   return (
@@ -39,7 +39,7 @@ export function Ramp({id, carId, cue, finish, progress, draft}: PlayProps) {
       <path d="M74 281q119 0 168-53l4 56z" fill="#bd8154" />
       <path d="M70 277q112 3 173-53" fill="none" stroke="#ffe6ab" strokeWidth="9" strokeLinecap="round" />
       <path d="M268 279h350" stroke={sand ? '#dca769' : '#839a92'} strokeWidth="22" strokeLinecap="round" />
-      {(progress && flying ? flights.slice(0, -1) : flights).map((f, i) => (
+      {(flying ? flights.slice(0, -1) : flights).map((f, i) => (
         <g key={i} data-landing={f.x}><Flag x={f.x} y={283} s={0.57} color={i === 0 ? '#dc6f56' : '#378f94'} /></g>
       ))}
       {!flying && (

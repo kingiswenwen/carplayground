@@ -130,7 +130,7 @@ test('前进与回滚改变入口版本，保留旧版本脚本和全部媒体',
         assert.equal(sha256(Buffer.from(await delivery.arrayBuffer())), file.sha256);
       }
       for (const clip of [`/scene-${latestBook.id}-${latestBook.choices[0].id}-progress-male-`,
-        `/reader-${latestBook.id}-0-male-`, '/guide-T03-base-prompt-female-', '/name-CAR01-male-']) {
+        `/reader-${latestBook.id}-0-male-`, '/guide-T03-base-prompt-female-', '/name-CAR01-male-', '/toy-creek-male-', '/toy-H01-']) {
         const file = voiceAssets.find(entry => entry.path.includes(clip));
         assert.ok(file, clip);
         const delivery = await fetch(url + file.path);

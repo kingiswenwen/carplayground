@@ -1,21 +1,37 @@
+import type {CSSProperties} from 'react';
 import {activeCar} from '../domain/active-car';
-import {getActivity, type ActivityId} from '../domain/content';
-import {activityHref} from '../domain/town';
-import {PlayPicture} from './PlayPicture';
-import {ArrowRight} from './TownIcons';
+import {Cover} from '../game/playroom/PaperArt';
+import {stationInfo, stationNumber, tickets, toyHref, type ToyId} from '../game/playroom/shelf';
+import '../styles/playroom.css';
 
-export function ActivityLinks({ids, carId = activeCar()}: {ids: readonly ActivityId[]; carId?: string}) {
-  return <div className="activity-links picture-activities">
-    {ids.map(getActivity).filter(activity => activity !== undefined).map(activity =>
-      <a href={activityHref(activity.id, carId)} className={`activity-link picture-activity play-${activity.id}`}
-        key={activity.id} aria-label={activity.title}>
-        <PlayPicture id={activity.id}/>
-        <span className="town-activity-caption">
-          <strong>{activity.title}</strong>
-          <small>{activity.subtitle}</small>
-          <ArrowRight aria-hidden="true"/>
-        </span>
-      </a>
-    )}
-  </div>;
+export function ActivityLinks({ids, carId = activeCar()}: {ids: readonly ToyId[]; carId?: string}) {
+  return (
+    <div className="motor-cards">
+      {ids.map((id) => {
+        const t = tickets[id],
+          place = stationInfo[t.station];
+        return (
+          <a
+            key={id}
+            href={toyHref(id, carId)}
+            className="motor-card"
+            aria-label={t.title}
+            style={{'--stop-ink': place.ink, '--stop-paper': place.paper} as CSSProperties}
+          >
+            <div className="motor-card-art">
+              <Cover station={t.station} toy={id} />
+              <span className="motor-card-index" aria-hidden="true">
+                Nº {stationNumber(t.station)}
+              </span>
+            </div>
+            <div className="motor-card-copy">
+              <strong>{t.title}</strong>
+              <span>{place.label}</span>
+              <i aria-hidden="true">▶</i>
+            </div>
+          </a>
+        );
+      })}
+    </div>
+  );
 }

@@ -4,6 +4,20 @@ import {limit, type Point} from './shelf';
 export const gestureSlop = (pointer: string, draggable: boolean) =>
   pointer === 'mouse' ? (draggable ? 4 : 6) : draggable ? 7 : 14;
 
+export const deck = {left: 194, span: 84, start: 88, end: 536, wheelLead: 49};
+export const bridgeSlots = Array.from({length: 3}, (_, i) => ({
+  x: deck.left + (i + 0.5) * deck.span,
+  y: 260,
+}));
+export function driveLimit(slots: readonly (number | null)[]) {
+  const gap = slots.indexOf(null);
+  return gap < 0 ? deck.end : deck.left + gap * deck.span - deck.wheelLead;
+}
+export function boardUnderWheel(carX: number) {
+  const i = Math.floor((carX - deck.left) / deck.span);
+  return i >= 0 && i < 3 ? i : -1;
+}
+
 export type Patch = 'mud' | 'wet' | 'foam' | 'clean';
 export type WashTool = 'sponge' | 'hose';
 export const patchCount = 12;

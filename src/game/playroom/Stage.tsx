@@ -1,5 +1,6 @@
 import {useRef, type ReactNode, type CSSProperties, type PointerEvent as PE} from 'react';
 import {assetUrl, getCar} from '../../domain/content';
+import type {Mark} from '../../services/storage';
 import {distance, type Point, type ToyId} from './shelf';
 import {Van} from './PaperArt';
 import {gestureSlop} from './handling';
@@ -7,24 +8,26 @@ import {gestureSlop} from './handling';
 export type Beat = 'pop' | 'splash' | 'roll' | 'bell' | 'click' | 'low' | 'middle' | 'high';
 export type ToyDraft = {initial: Record<string, unknown>; save: (change: Record<string, unknown>) => void};
 export type PlayProps = {
+  progress?: () => void;
+  draft?: ToyDraft;
   id: ToyId;
   carId: string;
   gentle: boolean;
   cue: (message: string, beat?: Beat) => void;
-  progress?: () => void;
-  draft?: ToyDraft;
   finish: (message: string) => void;
   tone?: (beat: Beat) => void;
+  saveArt?: (marks: Mark[], poster: boolean) => void;
+  changedArt?: () => void;
   round: number;
   replayRound: () => void;
 };
 export const at = (p: Point) => `translate(${p.x} ${p.y})`;
-function localPoint(e: PE<SVGElement>): Point {
+export function localPoint(e: PE<SVGElement>): Point {
   const svg = e.currentTarget.ownerSVGElement!;
   const m = svg.getScreenCTM();
   return m ? new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse()) : {x: 0, y: 0};
 }
-function Hint({x = 0, y = 0, drag = false}: {x?: number; y?: number; drag?: boolean}) {
+export function Hint({x = 0, y = 0, drag = false}: {x?: number; y?: number; drag?: boolean}) {
   return (
     <g transform={`translate(${x} ${y})`} className="toy-hint" pointerEvents="none" aria-hidden="true">
       <g className={drag ? 'toy-hand slide' : 'toy-hand'}>
@@ -185,6 +188,49 @@ export function Model({carId, w = 200}: {carId: string; w?: number}) {
     <Van s={w / 200} />
   );
 }
+export function Badge({
+  symbol = 'arrow',
+  color = '#387e70',
+  r = 34,
+}: {
+  symbol?: 'arrow' | 'camera' | 'hook' | 'rain' | 'turn';
+  color?: string;
+  r?: number;
+}) {
+  return (
+    <g>
+      <circle cy="3" r={r} fill="#5f634b" opacity=".5" />
+      <circle r={r} fill={color} stroke="#fff2ca" strokeWidth="4" />
+      {symbol === 'arrow' ? (
+        <path d="M-8-13 13 0-8 13z" fill="#fff3ce" />
+      ) : symbol === 'camera' ? (
+        <g fill="#fff2ca">
+          <rect x="-19" y="-11" width="38" height="26" rx="5" />
+          <rect x="-10" y="-16" width="16" height="8" rx="2" />
+          <circle r="8" fill={color} />
+        </g>
+      ) : symbol === 'hook' ? (
+        <path
+          d="M1-18v12q0 6 7 9 8 5 1 13-13 11-21-4"
+          fill="none"
+          stroke="#fff2ca"
+          strokeWidth="6"
+          strokeLinecap="round"
+        />
+      ) : symbol === 'turn' ? (
+        <path
+          d="M14 1A15 15 0 1 1-4-13m0-5 9 6-11 4"
+          fill="none"
+          stroke="#fff2ca"
+          strokeWidth="4"
+          strokeLinecap="round"
+        />
+      ) : (
+        <path d="M0-20q-26 31-4 36 25 3 4-36" fill="#e3f6ea" />
+      )}
+    </g>
+  );
+}
 export function Target({p, w = 100, h = 68}: {p: Point; w?: number; h?: number}) {
   return (
     <rect
@@ -201,11 +247,39 @@ export function Target({p, w = 100, h = 68}: {p: Point; w?: number; h?: number})
     />
   );
 }
+export function Dash({from, to}: {from: Point; to: Point}) {
+  return (
+    <path
+      d={`M${from.x} ${from.y}Q${from.x} ${to.y} ${to.x} ${to.y}`}
+      fill="none"
+      stroke="#fff7d3"
+      opacity=".88"
+      strokeDasharray="5 10"
+      strokeLinecap="round"
+      strokeWidth="5"
+      pointerEvents="none"
+    />
+  );
+}
 export function GroundCar({p, carId, w = 200}: {p: Point; carId: string; w?: number}) {
   return (
     <g transform={at(p)}>
       <ellipse cy={w * 0.16} rx={w * 0.43} ry={w * 0.035} fill="#3d5849" opacity=".18" />
       <Model carId={carId} w={w} />
+    </g>
+  );
+}
+export function Confetti() {
+  return (
+    <g aria-hidden="true" pointerEvents="none" className="toy-confetti">
+      {Array.from({length: 20}, (_, i) => (
+        <g
+          key={i}
+          transform={`translate(${24 + ((i * 97) % 590)} ${39 + ((i * 79) % 226)}) rotate(${i * 31})`}
+        >
+          <rect width="8" height="15" rx="3" fill={['#dc6e56', '#ffdc78', '#fff2ce', '#579d9a'][i % 4]} />
+        </g>
+      ))}
     </g>
   );
 }
