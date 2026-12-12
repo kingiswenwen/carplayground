@@ -376,3 +376,13 @@
 }
 .vehicle-type-listen .town-icon { width: 20px; height: 20px; flex: 0 0 20px; }
 .vehicle-type-listen[aria-pressed=true] { border-color: var(--town-green); }
+
+.garage-picker-bar { flex-wrap: wrap; }
+.garage-picker-bar .arrivals-toggle { min-width: 98px; padding-inline: 6px; }
+@media (max-width: 360px) {
+  .garage-picker-bar { padding-inline: 0; gap: 4px; }
+  .garage-picker-bar .garage-count .town-icon { display: none; }
+}
+@media (prefers-color-scheme: light) {
+  .garage-picker-bar .arrivals-toggle[aria-pressed="true"] { background: #285e51; color: #fff; }
+}

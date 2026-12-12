@@ -3689,6 +3689,181 @@
       "voice": "zm_009",
       "textSha256": "71683d85a2976682fc3e7cb479f5384c630ee7939eed14dcd7b58d017f46a393",
       "sha256": "0889fb143343aa5f15849845354841d534892d97742685ce05a0ff2fa2e4cc7a"
+    },
+    "vehicle-name-CAR201-male": {
+      "voice": "zm_009",
+      "textSha256": "b185e6f6d1955019e3f465868415bb876701233881a23ff25f6dc67c2f3493ec",
+      "sha256": "b9c459658bbe2b44a394d4f34997aab968b35b1dfa61f6e1f3c5a7ec6c450b74"
+    },
+    "vehicle-name-CAR202-male": {
+      "voice": "zm_009",
+      "textSha256": "ad90495237cc1c1fff9c0134009b533acfe37d07aaf1a1dd428bb59615f86eae",
+      "sha256": "b78c53892349d034fff4631fd6965025de9c4e1f8f6acd7343ce874c82716d09"
+    },
+    "vehicle-name-CAR203-male": {
+      "voice": "zm_009",
+      "textSha256": "1aff6d499ceea9c61d614f2844e23f1143cceb43831bd0ed16d891f2e2a16e99",
+      "sha256": "baacd6332d4775926e97edfd4d498d35cc2969d325c100b5a0ef1e6e7f363ccd"
+    },
+    "type-53a2-5f0f-8d27-8f66": {
+      "voice": "zf_001",
+      "textSha256": "9cb2e29b984abdf79da2b3d46903782fec8f7c0e3fe337bf0ebc5ad1323a08da",
+      "sha256": "bf67c483a73029dd30e0b3d532fc1124926791d446e1605c0948f6fe7a707866"
+    },
+    "type-53a2-5f0f-8d27-8f66-male": {
+      "voice": "zm_009",
+      "textSha256": "9cb2e29b984abdf79da2b3d46903782fec8f7c0e3fe337bf0ebc5ad1323a08da",
+      "sha256": "815faac77256af912fe5ee858c4c9b8f96303e33eaa238c8cff62ea4bca25796"
+    },
+    "vehicle-name-CAR205-male": {
+      "voice": "zm_009",
+      "textSha256": "0911f4b9797f04f8d17762125eae89bf4cf7d3907424d80af3c1f8028d1748ee",
+      "sha256": "8d7a4e0cc41bd116d819f2fdd2dd053cece09db6f214f5451b54168cb34e4cd5"
+    },
+    "type-56db-95e8-7535-52a8-76ae-5361": {
+      "voice": "zf_001",
+      "textSha256": "3ffe01f94fccdf9cc2cde37c0a70ebb31d5145a59044925b6de7b4e18707b657",
+      "sha256": "b4ebf307e1daafbefbbe85e8652f635483dd169bcec786b86917ac9cf96a0199"
+    },
+    "type-56db-95e8-7535-52a8-76ae-5361-male": {
+      "voice": "zm_009",
+      "textSha256": "3ffe01f94fccdf9cc2cde37c0a70ebb31d5145a59044925b6de7b4e18707b657",
+      "sha256": "8a6d415ef1327167d6436e228234fe63095f8059741abe1d422b323c444a088a"
+    },
+    "vehicle-name-CAR206-male": {
+      "voice": "zm_009",
+      "textSha256": "8cd88fb8f9f0dc9c6c92ea24ccf368d303b071af21b516b8abd7c74ead8fcacd",
+      "sha256": "32b7b25b4b161b35b66dce9bb4551718f8fc30175ce673de781c3912f409d270"
+    },
+    "type-7d27-51d1-578b-20-53-55-56": {
+      "voice": "zf_001",
+      "textSha256": "a3737b33eb6bac3b3c3a407027b7b5231ab664e4f840db64b24d9e37efb81e25",
+      "sha256": "cd8cf782dfaab87f166e8475e9a4c31c97983517d14588efee928e939e88bdc8"
+    },
+    "type-7d27-51d1-578b-20-53-55-56-male": {
+      "voice": "zm_009",
+      "textSha256": "a3737b33eb6bac3b3c3a407027b7b5231ab664e4f840db64b24d9e37efb81e25",
+      "sha256": "1018311b979ff0de29b864b87e7f23ced8166a028f93cb7191dba463583a80d1"
+    },
+    "vehicle-name-CAR208-male": {
+      "voice": "zm_009",
+      "textSha256": "ce87fc87bc15130302a50eea07786157e5a6fcd70773c83b3015be5ac763d3ef",
+      "sha256": "3790c8030509c8e44b5df6336693d7dbcd4d37374f73d9fe1e699303cce26fac"
+    },
+    "vehicle-name-CAR209-male": {
+      "voice": "zm_009",
+      "textSha256": "c48e06dfe344a3da42aef130716aa95dccd4f8320c5ee2e975d8fbc22b20cedb",
+      "sha256": "c989287cb69e2fc0c803774326889621f16d3cd83475c4d9a9f9e59d9c5295b6"
+    },
+    "vehicle-name-CAR210-male": {
+      "voice": "zm_009",
+      "textSha256": "86e470757f735ae1c8df0749a2b0fb5eaf14db7cec6b3ff2f28ee7678a4b93fa",
+      "sha256": "4547260f93787d71278b3eb212e44b8ae194ccae34019346ec799b59d81778dd"
+    },
+    "vehicle-name-CAR212-male": {
+      "voice": "zm_009",
+      "textSha256": "50e20a2f1df5861ac082cfae12be1068f5de0727d66dbdc714868f254f6833c3",
+      "sha256": "fbe97206bd70314a828a63f6196aec33f84fd9a98e599a6073c6bd50e605fa77"
+    },
+    "vehicle-name-CAR213-male": {
+      "voice": "zm_009",
+      "textSha256": "fff85ee64d65cb87ee2077525a8ca593e100838b2270a89dc36fecf96bdd1215",
+      "sha256": "e51dfe0335e27ed0d873585b1e95eb4dfb0224b7470909a35ae7a3c636451a7b"
+    },
+    "type-5bb6-7528-20-53-55-56": {
+      "voice": "zf_001",
+      "textSha256": "a6d92aebe161149164895e05ee79984887f21ff56e415a7f8ae65c13ecfe62da",
+      "sha256": "77315ba17780ddf10f39398d90b17cfa025a8aedbdfbc9bccf243d45c5a20dfb"
+    },
+    "type-5bb6-7528-20-53-55-56-male": {
+      "voice": "zm_009",
+      "textSha256": "a6d92aebe161149164895e05ee79984887f21ff56e415a7f8ae65c13ecfe62da",
+      "sha256": "8876d3478a50118613c0b5eb43e5263e5b478248fdba1b631401722c0e12f814"
+    },
+    "vehicle-name-CAR214-male": {
+      "voice": "zm_009",
+      "textSha256": "c10a862b1749a265e34325c1f2d4bc4d6ce58573306f54144c9c5d1ccec801f7",
+      "sha256": "e82f837146b262a6051657372713513b00d0197bcc038c2eeca425cb4c7d86c5"
+    },
+    "vehicle-name-CAR215-male": {
+      "voice": "zm_009",
+      "textSha256": "06f7692335da8913af78b46fe26f88f479d5c1165515c931b860dd2b8eaa975f",
+      "sha256": "63e738b4db4a7581b1999636a00a2eb1f71c4e224d430564b55812339863fcc3"
+    },
+    "type-53cc-95e8-5c0f-8d27-8f66": {
+      "voice": "zf_001",
+      "textSha256": "3ec2bf51d17eba8077f1fed3378d20c28234038a00487fe1c18c664e45b933e4",
+      "sha256": "80f254a01c910d302c84830428d5786021bf5602df4d2ac158e02c63ee1cff6d"
+    },
+    "type-53cc-95e8-5c0f-8d27-8f66-male": {
+      "voice": "zm_009",
+      "textSha256": "3ec2bf51d17eba8077f1fed3378d20c28234038a00487fe1c18c664e45b933e4",
+      "sha256": "2446c3e97280d0333bc715bbcbae57147ba4241751e8bf8b67624e9d1f0a42d4"
+    },
+    "vehicle-name-CAR216-male": {
+      "voice": "zm_009",
+      "textSha256": "659ea35a5310f0326479c8e6861d580067440aaa5cc38de2019f74636bd35529",
+      "sha256": "93225a37deef2230ec0d0ac18ab2f8c379098abdfde7cd282fcdc6119c5b724c"
+    },
+    "type-6df7-52a8-6380-80cc-8f66": {
+      "voice": "zf_001",
+      "textSha256": "70e01739684e6a003813b19282785fe82cfbb670a4998431e7caf4435107c338",
+      "sha256": "79b4568e0d1cc29fac8df2d59039ed0ccaa9326c2b39ef25a6fd764e5b6b3a29"
+    },
+    "type-6df7-52a8-6380-80cc-8f66-male": {
+      "voice": "zm_009",
+      "textSha256": "70e01739684e6a003813b19282785fe82cfbb670a4998431e7caf4435107c338",
+      "sha256": "82e460f8938b94aab41645551a0617ee1cc5229f4b31446187a5c7e866b73feb"
+    },
+    "vehicle-name-CAR217-male": {
+      "voice": "zm_009",
+      "textSha256": "3d726871681f5e22203d5df5ce1c158f6b79af204da49dbe7e4ba77b4c52964c",
+      "sha256": "0d10beb07609e15dbfd2dc32e394cdcfcd34665a96e72ae020eb5b4271568898"
+    },
+    "vehicle-name-CAR218-male": {
+      "voice": "zm_009",
+      "textSha256": "fb250c532f891cc80d2cab0f89adbfdcbac173c95c0c4b7d28e6d040ca808da4",
+      "sha256": "df99aecdd2d5e3babe586d6c100b2f797c05121ca6f75d888a98f7fae3398ff4"
+    },
+    "vehicle-name-CAR219-male": {
+      "voice": "zm_009",
+      "textSha256": "167bcb9059cc7b2fa9b80de82501458ca9d97c9a42fa8e63a09421da14bc54e3",
+      "sha256": "592b6fafab6d8febaae7f8d189fe598e6c32313ebb2bae4159e39ca21f9a7592"
+    },
+    "type-65c5-884c-8f66": {
+      "voice": "zf_001",
+      "textSha256": "360028e8a7e8df680be87c790101a8d15a48a287f89a7014c0a55b2d07bd7601",
+      "sha256": "a4780af7597281097b0acc53a5e01c528b86ec2b7f08518fc6a8efbf38fcd597"
+    },
+    "type-65c5-884c-8f66-male": {
+      "voice": "zm_009",
+      "textSha256": "360028e8a7e8df680be87c790101a8d15a48a287f89a7014c0a55b2d07bd7601",
+      "sha256": "9604f25f42c4bfd1d37fa04d79f73dff34308a2df104ea0cbccc5e401247d80f"
+    },
+    "vehicle-name-CAR220-male": {
+      "voice": "zm_009",
+      "textSha256": "df6acd19eb196b4e578d957acd60d4074faf9b1a71d868838d0dc1e8ce8dbc56",
+      "sha256": "e14d66dd5eca3621f713227304628addcc80344a78e8cf8ec1c60ef2d00093d6"
+    },
+    "vehicle-name-CAR221-male": {
+      "voice": "zm_009",
+      "textSha256": "6b860303a9f30865ab46f59a0269780eb5ee964326d65e06a2216c71a4e8dc3f",
+      "sha256": "e4457d5dbcaeb845ae4edc62eb455eed1866d56b7f9c15108994321cee080e5a"
+    },
+    "vehicle-name-CAR222-male": {
+      "voice": "zm_009",
+      "textSha256": "27026a29e7c08bb945d040f9770c2be6e5377d2ecb36f699babe57ae0711a34b",
+      "sha256": "3c7b39fad37c99337354b449db1282fb69bf44d3a1cc5de580dc3c81600989b8"
+    },
+    "vehicle-name-CAR223-male": {
+      "voice": "zm_009",
+      "textSha256": "c8878dc7be8bbe65fcb684595578f38926ea37d610513721e505371d00e83b57",
+      "sha256": "456e69a6248b512a755f68ff5f0f11ac1ab44f5dab6bb5cecfd2fd68f58b3d87"
+    },
+    "vehicle-name-CAR224-male": {
+      "voice": "zm_009",
+      "textSha256": "75d9ee0b066acb5b42c7a3a5a42d15313d10c70ad36f7431bd02f16cb6764bc0",
+      "sha256": "bbd0c692b4dede5186db959d554154d662f232680bfe328ca0bc6d4458cc8c78"
     }
   }
 }

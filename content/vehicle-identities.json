@@ -544,6 +544,174 @@
       "catalogKey": "mercedes-benz/190-e",
       "productionStatus": "production",
       "reference": "https://media.mercedes-benz.com/en/article/25dd00e4-5ef9-4c2f-b12c-55169f795d4d"
+    },
+    {
+      "id": "CAR201",
+      "brand": "Audi",
+      "model": "A6",
+      "catalogKey": "audi/a6",
+      "productionStatus": "production",
+      "reference": "https://www.audiusa.com/en/models/a6/a6-sedan/2026/overview/"
+    },
+    {
+      "id": "CAR202",
+      "brand": "Audi",
+      "model": "Q7",
+      "catalogKey": "audi/q7",
+      "productionStatus": "production",
+      "reference": "https://www.audiusa.com/en/models/q7/q7/2026/overview/"
+    },
+    {
+      "id": "CAR203",
+      "brand": "Audi",
+      "model": "RS Q8",
+      "catalogKey": "audi/q8",
+      "productionStatus": "production",
+      "reference": "https://www.audiusa.com/en/models/q8/rsq8/2026/overview/"
+    },
+    {
+      "id": "CAR205",
+      "brand": "Chevrolet",
+      "model": "Silverado EV",
+      "catalogKey": "chevrolet/silverado",
+      "productionStatus": "production",
+      "reference": "https://www.chevrolet.com/electric/silverado-ev"
+    },
+    {
+      "id": "CAR206",
+      "brand": "Honda",
+      "model": "CR-V",
+      "catalogKey": "honda/cr-v",
+      "productionStatus": "production",
+      "reference": "https://automobiles.honda.com/cr-v"
+    },
+    {
+      "id": "CAR208",
+      "brand": "Hyundai",
+      "model": "途胜",
+      "catalogKey": "hyundai/tucson",
+      "productionStatus": "production",
+      "reference": "https://www.hyundaiusa.com/us/en/vehicles/tucson"
+    },
+    {
+      "id": "CAR209",
+      "brand": "Jeep",
+      "model": "大切诺基",
+      "catalogKey": "jeep/grand-cherokee",
+      "productionStatus": "production",
+      "reference": "https://www.jeep.com/grand-cherokee.html"
+    },
+    {
+      "id": "CAR210",
+      "brand": "Kia",
+      "model": "狮铂拓界",
+      "catalogKey": "kia/sportage",
+      "productionStatus": "production",
+      "reference": "https://www.kia.com/us/en/sportage"
+    },
+    {
+      "id": "CAR212",
+      "brand": "Mercedes-Benz",
+      "model": "G 63",
+      "catalogKey": "mercedes-benz/g-class",
+      "productionStatus": "production",
+      "reference": "https://www.mbusa.com/en/vehicles/class/g-class/suv"
+    },
+    {
+      "id": "CAR213",
+      "brand": "Nissan",
+      "model": "奇骏",
+      "catalogKey": "nissan/x-trail",
+      "productionStatus": "production",
+      "reference": "https://www.nissan.co.uk/vehicles/new-vehicles/x-trail.html"
+    },
+    {
+      "id": "CAR214",
+      "brand": "Subaru",
+      "model": "森林人",
+      "catalogKey": "subaru/forester",
+      "productionStatus": "production",
+      "reference": "https://www.subaru.com/vehicles/forester.html"
+    },
+    {
+      "id": "CAR215",
+      "brand": "Suzuki",
+      "model": "Carry",
+      "catalogKey": "suzuki/carry",
+      "productionStatus": "production",
+      "reference": "https://www.globalsuzuki.com/automobile/lineup/carry/"
+    },
+    {
+      "id": "CAR216",
+      "brand": "Toyota",
+      "model": "普锐斯",
+      "catalogKey": "toyota/prius",
+      "productionStatus": "production",
+      "reference": "https://www.toyota.co.uk/new-cars/prius"
+    },
+    {
+      "id": "CAR217",
+      "brand": "Toyota",
+      "model": "GR Yaris",
+      "catalogKey": "toyota/yaris",
+      "productionStatus": "production",
+      "reference": "https://www.toyota.co.uk/new-cars/gr-yaris"
+    },
+    {
+      "id": "CAR218",
+      "brand": "Volkswagen",
+      "model": "Tiguan",
+      "catalogKey": "volkswagen/tiguan",
+      "productionStatus": "production",
+      "reference": "https://www.vw.com/en/models/tiguan.html"
+    },
+    {
+      "id": "CAR219",
+      "brand": "Volvo",
+      "model": "V60",
+      "catalogKey": "volvo/v60",
+      "productionStatus": "production",
+      "reference": "https://www.volvocars.com/uk/cars/v60/"
+    },
+    {
+      "id": "CAR220",
+      "brand": "Volkswagen",
+      "model": "Transporter T1",
+      "catalogKey": "volkswagen/transporter",
+      "productionStatus": "production",
+      "reference": "https://www.volkswagen-vans.co.uk/en/new-vehicles/transporter-panel-van.html"
+    },
+    {
+      "id": "CAR221",
+      "brand": "Mercedes-Benz",
+      "model": "E 级",
+      "catalogKey": "mercedes-benz/e-class",
+      "productionStatus": "production",
+      "reference": "https://www.mbusa.com/en/vehicles/class/e-class/sedan"
+    },
+    {
+      "id": "CAR222",
+      "brand": "Toyota",
+      "model": "凯美瑞",
+      "catalogKey": "toyota/camry",
+      "productionStatus": "production",
+      "reference": "https://pressroom.toyota.com/vehicle/2025-toyota-camry/"
+    },
+    {
+      "id": "CAR223",
+      "brand": "BMW",
+      "model": "X3",
+      "catalogKey": "bmw/x3",
+      "productionStatus": "production",
+      "reference": "https://www.bmwusa.com/vehicles/x-models/x3/sports-activity-vehicle/overview.html"
+    },
+    {
+      "id": "CAR224",
+      "brand": "BMW",
+      "model": "7 系",
+      "catalogKey": "bmw/7-series",
+      "productionStatus": "production",
+      "reference": "https://www.bmwusa.com/vehicles/7-series/sedan/overview.html"
     }
   ],
   "retired": [

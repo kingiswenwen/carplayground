@@ -99,15 +99,12 @@ export function Toy({
   onCancel?: () => void;
   className?: string;
 }) {
-  const drag = useRef<{id: number; start: Point; screen: Point; moved: boolean} | undefined>(undefined),
-    skip = useRef(false);
+  const drag = useRef<{id: number; start: Point; screen: Point; moved: boolean} | undefined>(undefined);
   function end(e: PE<SVGGElement>, cancel: boolean) {
     const g = drag.current;
     if (!g || g.id !== e.pointerId) return;
     drag.current = undefined;
     // Own the pointer release; mobile browsers may omit click after a small drift.
-    // Keep click for assistive technology, but never perform the same pointer turn twice.
-    skip.current = true;
     if (cancel) {
       onCancel?.();
       return;
@@ -133,16 +130,12 @@ export function Toy({
         }
       }}
       onClick={(e) => {
-        if (skip.current && e.detail !== 0) {
-          skip.current = false;
-          return;
-        }
-        const m = e.currentTarget.ownerSVGElement?.getScreenCTM();
-        onTap(e.detail && m ? new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse()) : undefined);
+        // The synthetic click can land on a different toy when a car moves
+        // under the finger on pointerup. Only non-pointer activation remains.
+        if (e.detail === 0) onTap();
       }}
       onPointerDown={(e) => {
         if (!e.isPrimary || e.button !== 0) return;
-        skip.current = false;
         drag.current = {
           id: e.pointerId,
           start: localPoint(e),

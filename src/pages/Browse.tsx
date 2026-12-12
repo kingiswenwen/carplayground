@@ -7,12 +7,12 @@ import {TownSearch} from '../components/TownSearch';
 import {activeCar,rememberCar} from '../domain/active-car';
 import {useEffect,useLayoutEffect,useRef,useState,type CSSProperties} from 'react';
 import {VehicleViews} from '../components/VehicleViews';
-import {ArrowLeft,ArrowRight,Box,Camera,ChevronDown,Heart,Volume2,Pause,Download,RotateCcw} from '../components/TownIcons';
+import {ArrowLeft,ArrowRight,Box,Camera,Check,ChevronDown,Heart,Volume2,Pause,Download,RotateCcw} from '../components/TownIcons';
 import {CarImage} from '../components/CarImage';
 import {PlaySymbol} from '../components/PlaySymbol';
 import {vehicleModel,vehicleModels} from '../domain/vehicle-models';
 import {assetUrl,content,getCar,selectableCarIds,type Car} from '../domain/content';
-import {brandOrigin,filterCatalogue} from '../domain/catalog';
+import {arrivals,brandOrigin,filterCatalogue} from '../domain/catalog';
 import {audio} from '../services/audio';
 import {db,safely,type Creation} from '../services/storage';
 import {ArtworkView} from '../components/ArtworkView';
@@ -97,7 +97,7 @@ type ShowroomProps = FavoriteAvailability & {
  toggleFavorite:(id:string)=>void;
  loaded:boolean;
 };
-const defaultCatalogue = { brand: 'all', origin: 'all', query: '', page: 0, references: false };
+const defaultCatalogue = { brand: 'all', origin: 'all', query: '', page: 0, references: false, newOnly: false };
 type CatalogueState=typeof defaultCatalogue;
 const catalogueByEntry=new Map<string,CatalogueState>();
 function catalogueEntry(){
@@ -116,7 +116,7 @@ function readCatalogue(){
 export function Showroom({favorites,favoritePending,favoriteErrors,toggleFavorite,loaded,favoritesUnavailable,reloadFavorites}:ShowroomProps){
  const [catalogue,setCatalogue]=useState<CatalogueState>(readCatalogue);
  const latestCatalogue=useRef(catalogue);
- const {brand,origin,query,page,references}=catalogue;
+ const {brand,origin,query,page,references,newOnly=false}=catalogue;
  const updateCatalogue=(patch:Partial<CatalogueState>)=>{
   const next={...latestCatalogue.current,...patch};
   latestCatalogue.current=next;
@@ -145,10 +145,11 @@ export function Showroom({favorites,favoritePending,favoriteErrors,toggleFavorit
  },[index]);
  const car=content.cars[index];
  const available=content.cars.filter(c=>references?!vehicleModel(c.id):!!vehicleModel(c.id));
+ const selection=newOnly ? arrivals.flatMap(id=>available.filter(c=>c.id===id)) : available;
  const brands=[...new Set(available.filter(c=>origin==='all'||brandOrigin(c.brand)===origin).map(c=>c.brand))];
  const countries=[...new Set(available.filter(c=>brand==='all'||c.brand===brand).map(c=>brandOrigin(c.brand)).filter(Boolean))];
- const filtered=filterCatalogue(available,{brand,origin,query});const pages=Math.max(1,Math.ceil(filtered.length/8)),current=Math.min(page,pages-1);
- const clearFilters=()=>updateCatalogue({brand:'all',origin:'all',query:'',page:0});
+ const filtered=filterCatalogue(selection,{brand,origin,query});const pages=Math.max(1,Math.ceil(filtered.length/8)),current=Math.min(page,pages-1);
+ const clearFilters=()=>updateCatalogue(defaultCatalogue);
  const choose=(id:string)=>{const next=content.cars.findIndex(c=>c.id===id);if(next===index||next<0)return;setProfileOpen(false);revealPreview.current=true;setIndex(next);rememberCar(id);void audio.play(content.cars[next].audio);};
  return <div className="picture-showroom"><TownHeading title="带哪辆小车出发？"><button type="button" className="vehicle-text-control showroom-picker-shortcut" aria-controls="showroom-picker" onClick={()=>{
     picker.current?.focus({preventScroll:true});
@@ -166,17 +167,20 @@ export function Showroom({favorites,favoritePending,favoriteErrors,toggleFavorit
   </VehicleViews>
  </div>
  <VehicleProfile car={car} id="showroom-vehicle-profile" hidden={!profileOpen} showName/>
- <section className="garage-picker" id="showroom-picker" ref={picker} tabIndex={-1} aria-label="挑选跑车" style={vehicleBayStyle}><div className="garage-picker-bar"><span className="garage-count">{references?<Camera aria-hidden="true"/>:<Box aria-hidden="true"/>}{references?`${content.cars.length-vehicleModels.length} 款真实车型 · 模型待补`:`${vehicleModels.length} 款立体车 · ${content.cars.length} 款真实车型`}</span></div>
+ <section className="garage-picker" id="showroom-picker" ref={picker} tabIndex={-1} aria-label="挑选小车" style={vehicleBayStyle}><div className="garage-picker-bar"><span className="garage-count">{references?<Camera aria-hidden="true"/>:<Box aria-hidden="true"/>}{references?`${content.cars.length-vehicleModels.length} 款真实车型 · 模型待补`:`${vehicleModels.length} 款立体车 · ${content.cars.length} 款真实车型`}</span>
+  <button type="button" className="vehicle-secondary arrivals-toggle" aria-pressed={newOnly}
+    onClick={()=>updateCatalogue({newOnly:!newOnly,page:0})}>{newOnly && <Check aria-hidden="true"/>}只看新车</button>
+ </div>
  <div className="garage-filters">
-  <TownSearch className="garage-search" label="查找车型或品牌" clearLabel="清空车型搜索" placeholder="找车型或品牌" value={query}
+  <TownSearch className="garage-search" label="查找车型或品牌" clearLabel="清空车型搜索" placeholder="找品牌、车型或车身类型" value={query}
     change={value=>updateCatalogue({query:value,page:0})}/>
   <CatalogueSelect label="品牌" name="按汽车品牌筛选" value={brand} onChange={value=>updateCatalogue({brand:value,page:0})} options={[{value:'all',label:'全部品牌'},...brands.map(b=>({value:b,label:available.find(c=>c.brand===b)?.zhBrand||b,keywords:b}))]}/>
   <CatalogueSelect label="品牌发源地" name="按品牌发源地筛选" value={origin} onChange={value=>updateCatalogue({origin:value,page:0})} options={[{value:'all',label:'世界各地'},...countries.map(country=>({value:country,label:country}))]}/>
  </div>
- <p className="garage-results" role="status">{filtered.length} 款可选车型{(brand!=='all'||origin!=='all'||query.trim())&&<button className="text-button" onClick={clearFilters}>清除筛选</button>}</p>
- <div className="car-gallery car-ribbon garage-paged" aria-label="选择跑车">{filtered.slice(current*8,current*8+8).map(c=><button key={c.id} className={`car-gallery-card ${c.id===car.id?'selected':''}`} aria-label={`选择 ${c.name}${vehicleModel(c.id)?'，有独立立体模型':'，参考图片，模型待补'}`} aria-pressed={c.id===car.id} onClick={()=>choose(c.id)}><CarImage carId={c.id} presentation="catalogue" recovery="symbol" lazy/><span className="garage-car-name">{c.model}</span>{!vehicleModel(c.id)&&<small>参考图片 · 模型待补</small>}</button>)}</div>
+ <p className="garage-results" role="status">{filtered.length} 款可选车型{(newOnly||brand!=='all'||origin!=='all'||query.trim())&&<button className="text-button" onClick={clearFilters}>清除筛选</button>}</p>
+ <div className="car-gallery car-ribbon garage-paged" aria-label="选择小车">{filtered.slice(current*8,current*8+8).map(c=><button key={c.id} className={`car-gallery-card ${c.id===car.id?'selected':''}`} aria-label={`选择 ${c.name}${vehicleModel(c.id)?'，有独立立体模型':'，参考图片，模型待补'}`} aria-pressed={c.id===car.id} onClick={()=>choose(c.id)}><CarImage carId={c.id} presentation="catalogue" recovery="symbol" lazy/><span className="garage-car-name">{c.model}</span>{!vehicleModel(c.id)&&<small>参考图片 · 模型待补</small>}</button>)}</div>
  {!filtered.length&&<p className="garage-empty">没有找到这辆车，可以换个名字，或清除筛选再看看。</p>}
- {pages>1&&<div className="garage-pager"><button className="picture-button" aria-label="上一组跑车" disabled={current===0} onClick={()=>updateCatalogue({page:current-1})}><ArrowLeft/></button><span aria-live="polite">{current+1} / {pages}</span><button className="picture-button" aria-label="下一组跑车" disabled={current===pages-1} onClick={()=>updateCatalogue({page:current+1})}><ArrowRight/></button></div>}
+ {pages>1&&<div className="garage-pager"><button className="picture-button" aria-label="上一组小车" disabled={current===0} onClick={()=>updateCatalogue({page:current-1})}><ArrowLeft/></button><span aria-live="polite">{current+1} / {pages}</span><button className="picture-button" aria-label="下一组小车" disabled={current===pages-1} onClick={()=>updateCatalogue({page:current+1})}><ArrowRight/></button></div>}
  {content.cars.some(c=>!vehicleModel(c.id))&&<button className="garage-reference-switch" aria-pressed={references} onClick={()=>updateCatalogue({...defaultCatalogue,references:!references})}>{references?'回到立体车库':`查看 ${content.cars.length-vehicleModels.length} 款参考车图（模型待补）`}</button>}</section>
  <ActivityLinks carId={car.id} ids={['H03','M01','T04']}/></div>;
 }

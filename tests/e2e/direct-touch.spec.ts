@@ -7,7 +7,7 @@ test('立体车库支持品牌筛选、八辆分页与对应模型默认打开 @
  // This journey opens the showroom and two detail viewers, including GLB loads.
  test.setTimeout(90000);
  await page.goto('/#/cars');await expect(page.locator('.car-gallery-card')).toHaveCount(8);await expect(page.locator('.garage-count')).toContainText(String(modelIds.size));
- const first=await page.locator('.car-gallery-card').first().getAttribute('aria-label');await page.getByRole('button',{name:'下一组跑车'}).click();await expect(page.locator('.car-gallery-card').first()).not.toHaveAttribute('aria-label',first!);
+ const first=await page.locator('.car-gallery-card').first().getAttribute('aria-label');await page.getByRole('button',{name:'下一组小车'}).click();await expect(page.locator('.car-gallery-card').first()).not.toHaveAttribute('aria-label',first!);
  const ferraris=content.cars.filter(car=>car.brand==='Ferrari'&&modelIds.has(car.id));
  await page.getByRole('combobox',{name:'按汽车品牌筛选'}).click();await page.getByRole('option',{name:'法拉利',exact:true}).click();
  await expect(page.locator('.car-gallery-card')).toHaveCount(Math.min(8,ferraris.length));

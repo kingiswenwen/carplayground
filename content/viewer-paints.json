@@ -232,5 +232,162 @@
       "Car_body_color"
     ],
     "mode": "body"
+  },
+  "CAR201": {
+    "materials": [
+      "Metallic"
+    ],
+    "mode": "body"
+  },
+  "CAR202": {
+    "materials": [
+      "varnish"
+    ],
+    "mode": "body"
+  },
+  "CAR203": {
+    "materials": [
+      "Metallic"
+    ],
+    "mode": "body"
+  },
+  "CAR205": {
+    "materials": [
+      "M_Body_paint.002"
+    ],
+    "mode": "body"
+  },
+  "CAR206": {
+    "materials": [
+      "paintBlue"
+    ],
+    "mode": "body"
+  },
+  "CAR208": {
+    "materials": [
+      "varnish"
+    ],
+    "mode": "body"
+  },
+  "CAR209": {
+    "materials": [
+      "Body"
+    ],
+    "mode": "body"
+  },
+  "CAR210": {
+    "materials": [
+      "material"
+    ],
+    "mode": "body"
+  },
+  "CAR212": {
+    "materials": [
+      "bodypaint"
+    ],
+    "mode": "body"
+  },
+  "CAR213": {
+    "materials": [
+      "Car_Paint"
+    ],
+    "mode": "body"
+  },
+  "CAR214": {
+    "materials": [
+      "Body_Color"
+    ],
+    "mode": "body"
+  },
+  "CAR215": {
+    "materials": [
+      "blinn3",
+      "blinn4"
+    ],
+    "mode": "body",
+    "mesh": "^(?!Object_(149|159|161)$)"
+  },
+  "CAR216": {
+    "materials": [
+      "Color.002"
+    ],
+    "mode": "body"
+  },
+  "CAR217": {
+    "materials": [
+      "Bonnetunrefunblend1Mtl",
+      "Intbodyunrefunblendbodyunrefunblend1Mtl"
+    ],
+    "mode": "masked",
+    "source": [
+      1,
+      1,
+      1
+    ],
+    "separateWheelMaterial": true,
+    "protectedUV": {
+      "Intbodyunrefunblendbodyunrefunblend1Mtl": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0.409
+          ],
+          [
+            0,
+            0.409
+          ]
+        ]
+      ]
+    }
+  },
+  "CAR218": {
+    "materials": [
+      "Paint_Color"
+    ],
+    "mode": "body"
+  },
+  "CAR219": {
+    "materials": [
+      "body_paint"
+    ],
+    "mode": "body"
+  },
+  "CAR220": {
+    "materials": [
+      "Blue_Car_Paint"
+    ],
+    "mode": "body"
+  },
+  "CAR221": {
+    "materials": [
+      "Body_Color"
+    ],
+    "mode": "body"
+  },
+  "CAR222": {
+    "materials": [
+      "CAMRY"
+    ],
+    "mode": "body"
+  },
+  "CAR223": {
+    "materials": [
+      "Carro_Pintura"
+    ],
+    "mode": "body"
+  },
+  "CAR224": {
+    "materials": [
+      "Body_Color"
+    ],
+    "mode": "body"
   }
 }
