@@ -474,5 +474,152 @@
     "bodyStyle": "四门轿车",
     "fact": "190 E 属于代号 W201 的 190 系列。梅赛德斯-奔驰用字母 E 标记采用汽油喷射的版本。",
     "source": "https://en.wikipedia.org/wiki/Mercedes-Benz_W201"
+  },
+  {
+    "id": "CAR201",
+    "catalogKey": "audi/a6",
+    "bodyStyle": "四门轿车",
+    "fact": "从侧面数一数，两边各有两扇车门。车顶到了后排开始往下弯，后备厢还有一小段平平的盖子。",
+    "source": "https://www.audiusa.com/en/models/a6/a6-sedan/2026/overview/"
+  },
+  {
+    "id": "CAR202",
+    "catalogKey": "audi/q7",
+    "bodyStyle": "大型 SUV",
+    "fact": "车顶一直伸到车尾。后门后面还有一块侧窗，坐在第三排的小朋友也能向外看。",
+    "source": "https://www.audiusa.com/en/models/q7/q7/2026/overview/"
+  },
+  {
+    "id": "CAR203",
+    "catalogKey": "audi/q8",
+    "bodyStyle": "高性能 SUV",
+    "fact": "找找后门上方的车顶线。它向车尾斜着滑下去，后窗也跟着倾斜，看起来像一道小滑梯。",
+    "source": "https://www.audiusa.com/en/models/q8/rsq8/2026/overview/"
+  },
+  {
+    "id": "CAR205",
+    "catalogKey": "chevrolet/silverado",
+    "bodyStyle": "四门电动皮卡",
+    "fact": "前面两排座位有四扇车门，后面还有露天的货斗。转到车尾看，放下斗门就能往里装东西。",
+    "source": "https://www.chevrolet.com/electric/silverado-ev"
+  },
+  {
+    "id": "CAR206",
+    "catalogKey": "honda/cr-v",
+    "bodyStyle": "紧凑型 SUV",
+    "fact": "转到车尾，看看左右两盏红色尾灯。它们沿着后窗两边往上伸，像给窗户镶了两条红边。",
+    "source": "https://automobiles.honda.com/cr-v"
+  },
+  {
+    "id": "CAR208",
+    "catalogKey": "hyundai/tucson",
+    "bodyStyle": "紧凑型 SUV",
+    "fact": "两边各有两扇侧门。后面的大门连着后窗一起向上抬，行李从这里放进去。",
+    "source": "https://www.hyundaiusa.com/us/en/vehicles/tucson"
+  },
+  {
+    "id": "CAR209",
+    "catalogKey": "jeep/grand-cherokee",
+    "bodyStyle": "越野 SUV",
+    "fact": "转到车头，数一数两盏灯之间竖着的小格子。七个格子排成一行，是吉普车很有名的记号。",
+    "source": "https://www.jeep.com/grand-cherokee.html"
+  },
+  {
+    "id": "CAR210",
+    "catalogKey": "kia/sportage",
+    "bodyStyle": "紧凑型 SUV",
+    "fact": "看看车头两边，日间行车灯各拐了一个大弯。它们像两支箭头，尖尖的一头朝向车头中间。",
+    "source": "https://www.kia.com/us/en/sportage"
+  },
+  {
+    "id": "CAR212",
+    "catalogKey": "mercedes-benz/g-class",
+    "bodyStyle": "越野 SUV",
+    "fact": "转到车尾，还有一个圆圆的备胎挂在后门上。打开后门时，备胎也跟着一起转向旁边。",
+    "source": "https://www.mbusa.com/en/vehicles/class/g-class/suv"
+  },
+  {
+    "id": "CAR213",
+    "catalogKey": "nissan/x-trail",
+    "bodyStyle": "家用 SUV",
+    "fact": "看看车顶上两条长长的行李架。配上横杆和专用支架，车顶也能带着自行车出门。",
+    "source": "https://www.nissan.co.uk/vehicles/new-vehicles/x-trail.html"
+  },
+  {
+    "id": "CAR214",
+    "catalogKey": "subaru/forester",
+    "bodyStyle": "紧凑型 SUV",
+    "fact": "后门后面还有一块很大的侧窗。车尾立得直，打开尾门，比较高的行李也好往里放。",
+    "source": "https://www.subaru.com/vehicles/forester.html"
+  },
+  {
+    "id": "CAR215",
+    "catalogKey": "suzuki/carry",
+    "bodyStyle": "双门小货车",
+    "fact": "小小的驾驶室只有一排座位，两边各有一扇门。后面是敞开的货斗，放下侧板就能从旁边装货。",
+    "source": "https://www.globalsuzuki.com/automobile/lineup/carry/"
+  },
+  {
+    "id": "CAR216",
+    "catalogKey": "toyota/prius",
+    "bodyStyle": "混动掀背车",
+    "fact": "车顶从中间慢慢滑到车尾。打开后备厢时，后窗也会一起抬起来。这辆车能用电动机和汽油发动机一起驱动。",
+    "source": "https://www.toyota.co.uk/new-cars/prius"
+  },
+  {
+    "id": "CAR217",
+    "catalogKey": "toyota/yaris",
+    "bodyStyle": "三门掀背车",
+    "fact": "一边一扇车门，怎么叫三门车呢？转到后面，能连着后窗一起掀起来的尾门就是第三扇。",
+    "source": "https://www.toyota.co.uk/new-cars/gr-yaris"
+  },
+  {
+    "id": "CAR218",
+    "catalogKey": "volkswagen/tiguan",
+    "bodyStyle": "紧凑型 SUV",
+    "fact": "沿着车顶找一找，两条行李架从前排一直伸到后排。车尾上方还有一块短短的扰流板，像小帽檐。",
+    "source": "https://www.vw.com/en/models/tiguan.html"
+  },
+  {
+    "id": "CAR219",
+    "catalogKey": "volvo/v60",
+    "bodyStyle": "旅行车",
+    "fact": "看车顶，过了后排还在往后伸。旅行车把这里留给行李，后窗两边还有两道高高的红尾灯。",
+    "source": "https://www.volvocars.com/uk/cars/v60/"
+  },
+  {
+    "id": "CAR220",
+    "catalogKey": "volkswagen/transporter",
+    "bodyStyle": "厢式货车",
+    "fact": "车头像一面小墙，前窗中间还有一根立柱。转到侧面，驾驶室后面那一大片没有窗的地方就是货厢。",
+    "source": "https://www.volkswagen-vans.co.uk/en/new-vehicles/transporter-panel-van.html"
+  },
+  {
+    "id": "CAR221",
+    "catalogKey": "mercedes-benz/e-class",
+    "bodyStyle": "四门轿车",
+    "fact": "前后两排各有自己的车门。转到车尾，后备厢盖在后窗下面，打开盖子时后窗留在原地。",
+    "source": "https://www.mbusa.com/en/vehicles/class/e-class/sedan"
+  },
+  {
+    "id": "CAR222",
+    "catalogKey": "toyota/camry",
+    "bodyStyle": "四门轿车",
+    "fact": "从侧面看，前面是发动机舱，中间高高的是座舱，后面是行李厢。这样的车身叫三厢式车身。",
+    "source": "https://pressroom.toyota.com/vehicle/2025-toyota-camry/"
+  },
+  {
+    "id": "CAR223",
+    "catalogKey": "bmw/x3",
+    "bodyStyle": "家用 SUV",
+    "fact": "看车头，两盏灯中间有一对并排的进气格栅。再转到后面，行李厢的门一直延伸到车顶。",
+    "source": "https://www.bmwusa.com/vehicles/x-models/x3/sports-activity-vehicle/overview.html"
+  },
+  {
+    "id": "CAR224",
+    "catalogKey": "bmw/7-series",
+    "bodyStyle": "四门豪华轿车",
+    "fact": "从侧面看看前后两个轮子，中间隔得很远。这个距离有个名字，叫轴距。前后两排座位就在这中间。",
+    "source": "https://www.bmwusa.com/vehicles/7-series/sedan/overview.html"
   }
 ]

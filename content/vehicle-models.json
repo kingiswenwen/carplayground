@@ -1917,5 +1917,631 @@
     "playFile": "media/models/play/car26.glb",
     "playBytes": 161852,
     "playSha256": "e93a7f18585985fcdc57b9dde6093beac01738d8dc0f8a9af62708341a2e6a6d"
+  },
+  {
+    "id": "CAR201",
+    "file": "media/models/car201.glb",
+    "bytes": 877632,
+    "sha256": "a5509977b3facaf83329356894b7ec6621ac48fee33cd374247544a8f16f7b2d",
+    "preservePaint": true,
+    "color": "#121643",
+    "rotationY": -1.5707963267948966,
+    "paintMaterials": [
+      "Metallic"
+    ],
+    "lampMaterials": [],
+    "excludedNodes": [],
+    "recalculateNormals": false,
+    "source": {
+      "title": "Audi A6 55 TFSI Quattro (C8)",
+      "author": "Mona x Supercars",
+      "authorUrl": "https://sketchfab.com/Car2022",
+      "url": "https://sketchfab.com/3d-models/04925f2cea0c4090a58d13d88e3f16d9",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/audi-a6.glb",
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls.",
+      "mirrorSha256": "b502f6089f62ca08ca5eb9ecb3faf828286e9327427a1c7702a4f8aea4229497"
+    },
+    "catalogKey": "audi/a6",
+    "playFile": "media/models/play/car201.glb",
+    "playBytes": 396696,
+    "playSha256": "f0b68ead95c1be5c2f5ae39e7f83454166d10e98d3a4780f907d8b16ed8cb922"
+  },
+  {
+    "id": "CAR202",
+    "file": "media/models/car202.glb",
+    "bytes": 360592,
+    "sha256": "ac4770cdecfc47eed2cdcd2be3eb5889eed32081ea9264e1055d9a3d980ed6f7",
+    "preservePaint": true,
+    "color": "#76797e",
+    "rotationY": 1.5707963267948966,
+    "paintMaterials": [
+      "varnish"
+    ],
+    "lampMaterials": [],
+    "excludedNodes": [],
+    "recalculateNormals": false,
+    "source": {
+      "title": "2015 Audi Q7",
+      "author": "razor24",
+      "authorUrl": "https://sketchfab.com/razor24",
+      "url": "https://sketchfab.com/3d-models/65917c52e0b24f1289126128600ed7aa",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/audi-q7.glb",
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls.",
+      "mirrorSha256": "8f40bd0d2fc6028c8e20dc7ad23cb39084ecf97ac2d730262b95cd9518e87ec9"
+    },
+    "catalogKey": "audi/q7",
+    "playFile": "media/models/play/car202.glb",
+    "playBytes": 156436,
+    "playSha256": "01876d484a08553133045c24495a0280283b18bd123f0a4789cadeb0de77881f"
+  },
+  {
+    "id": "CAR203",
+    "file": "media/models/car203.glb",
+    "bytes": 972816,
+    "sha256": "e467cb0093d7a1b066c51dcb2d34429a28c1a603bfc73dbaefac2fea187eda0b",
+    "preservePaint": true,
+    "color": "#26b94d",
+    "rotationY": -1.5707963267948966,
+    "paintMaterials": [
+      "Metallic"
+    ],
+    "lampMaterials": [],
+    "excludedNodes": [],
+    "recalculateNormals": false,
+    "source": {
+      "title": "2023 Audi RS Q8",
+      "author": "DisneyCars",
+      "authorUrl": "https://sketchfab.com/supercarmodels",
+      "url": "https://sketchfab.com/3d-models/c30b4a6ec479473a814d030da10e97a8",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/audi-q8.glb",
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls.",
+      "mirrorSha256": "24bda475121f10820cec7d7fe28671a0e1870b326fb049923b7fb8a23e75e762"
+    },
+    "catalogKey": "audi/q8",
+    "playFile": "media/models/play/car203.glb",
+    "playBytes": 442332,
+    "playSha256": "2ca3db5b32060240827648b3ec9e8638d1c93b331dbd062662e3ff57a499ddf4"
+  },
+  {
+    "id": "CAR205",
+    "file": "media/models/car205.glb",
+    "bytes": 1399088,
+    "sha256": "3918d7ebf514e0c890d5536df66c7299cb29b8aad42d205c6ba82af6523968f2",
+    "preservePaint": true,
+    "color": "#002675",
+    "rotationY": 1.5707963267948966,
+    "paintMaterials": [
+      "M_Body_paint.002"
+    ],
+    "lampMaterials": [],
+    "excludedNodes": [],
+    "recalculateNormals": false,
+    "source": {
+      "title": "2024 Chevrolet Silverado EV RST",
+      "author": "Ddiaz Design",
+      "authorUrl": "https://sketchfab.com/ddiaz-design",
+      "url": "https://sketchfab.com/3d-models/73a1f1a86dc54b97b1f658daf070460c",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/chevrolet-silverado.glb",
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Additional credit supplied by author: https://vk.com/album-84830094_265110560.",
+      "mirrorSha256": "bb9031248135c533aab88fdb7ed0551a5720100548845cee790d5842c723eeed"
+    },
+    "catalogKey": "chevrolet/silverado",
+    "playFile": "media/models/play/car205.glb",
+    "playBytes": 490404,
+    "playSha256": "86edaeddecf070a6900ff4f154f08c5a4b496d722dd29e1c50e2cd738f698a9a"
+  },
+  {
+    "id": "CAR206",
+    "file": "media/models/car206.glb",
+    "bytes": 508556,
+    "sha256": "81c85bf4bf0519f0e4de6dd3c287a392fba781579b3cc26573fd7daa292fb57c",
+    "preservePaint": true,
+    "color": "#fffffe",
+    "rotationY": 1.5707963267948966,
+    "paintMaterials": [
+      "paintBlue"
+    ],
+    "lampMaterials": [],
+    "excludedNodes": [],
+    "recalculateNormals": false,
+    "source": {
+      "title": "2025 Honda CR-V 1.5 VTEC Turbo CVT",
+      "author": "Palma123 JAAT",
+      "authorUrl": "https://sketchfab.com/palma123.jaat",
+      "url": "https://sketchfab.com/3d-models/91c6673859444597bf006a0ef8570005",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/honda-cr-v.glb",
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls.",
+      "mirrorSha256": "891c4d543d4ab53da52ce7d556aa033f7ee6eafe6f568a102dc634f108aa8777"
+    },
+    "catalogKey": "honda/cr-v",
+    "playFile": "media/models/play/car206.glb",
+    "playBytes": 260828,
+    "playSha256": "60d4b9af0a0e51d559914934b2a2cb6de63d4e47983e2a7c611479edb7972c63"
+  },
+  {
+    "id": "CAR208",
+    "file": "media/models/car208.glb",
+    "bytes": 312572,
+    "sha256": "1b58682b8714db08b71f8b448defc1d6d4c7a9052b7b43517bbaa4778dc5cdcc",
+    "preservePaint": true,
+    "color": "#4f86c1",
+    "rotationY": 1.5707963267948966,
+    "paintMaterials": [
+      "varnish"
+    ],
+    "lampMaterials": [],
+    "excludedNodes": [],
+    "recalculateNormals": false,
+    "source": {
+      "title": "2015 Hyundai Tucson",
+      "author": "razor24",
+      "authorUrl": "https://sketchfab.com/razor24",
+      "url": "https://sketchfab.com/3d-models/7674a3bd168a451daf73fc0a33d39589",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/hyundai-tucson.glb",
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls.",
+      "mirrorSha256": "4011dfd49efe2735387b66d131975488b936a4f241c1bbfb621a685ec8fa16f7"
+    },
+    "catalogKey": "hyundai/tucson",
+    "playFile": "media/models/play/car208.glb",
+    "playBytes": 137940,
+    "playSha256": "d594e00224d402792c51fa4b4e8a20996588ca469d0b9dce8457c88b782b0e02"
+  },
+  {
+    "id": "CAR209",
+    "file": "media/models/car209.glb",
+    "bytes": 1796124,
+    "sha256": "1098cdb8b89d786697465686c54dfbd28a36c8f7c6ec71bed35e8e302b1f8bf8",
+    "preservePaint": true,
+    "color": "#ffffff",
+    "rotationY": 1.5707963267948966,
+    "paintMaterials": [
+      "Body"
+    ],
+    "lampMaterials": [],
+    "excludedNodes": [],
+    "recalculateNormals": false,
+    "source": {
+      "title": "Jeep Grand Cherokee Trackhawk",
+      "author": "David_Holiday",
+      "authorUrl": "https://sketchfab.com/David_Holiday",
+      "url": "https://sketchfab.com/3d-models/none-f8024595e11c48119877c9c7cc554abc",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/jeep-grand-cherokee.glb",
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls.",
+      "mirrorSha256": "b338a2eb7296674a1bd9f6d9c1050cab31c7f2774d0ecaf85e35342d12ab10c7"
+    },
+    "catalogKey": "jeep/grand-cherokee",
+    "playFile": "media/models/play/car209.glb",
+    "playBytes": 765836,
+    "playSha256": "fb01e26b62da6618952fe96226ef58b2fc196b4cf88ea091eb9b8a97c259e493"
+  },
+  {
+    "id": "CAR210",
+    "file": "media/models/car210.glb",
+    "bytes": 885504,
+    "sha256": "85fb891dd436f20cdf8765c261ccbdf29867e638bac2b364685e8b223ace5228",
+    "preservePaint": true,
+    "color": "#ffffff",
+    "rotationY": -3.141592653589793,
+    "paintMaterials": [
+      "material"
+    ],
+    "lampMaterials": [],
+    "excludedNodes": [],
+    "recalculateNormals": false,
+    "source": {
+      "title": "Carro KIA Sportage Xnova360",
+      "author": "xnova360",
+      "authorUrl": "https://sketchfab.com/xnova360",
+      "url": "https://sketchfab.com/3d-models/212016fe1b8b47fda3d0c30e1a22af2f",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/kia-sportage.glb",
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls.",
+      "mirrorSha256": "3aa6ad1fa25290df7acd24a6226bc5bbb847fe5c0b622371ae30683eb2e21b46"
+    },
+    "catalogKey": "kia/sportage",
+    "playFile": "media/models/play/car210.glb",
+    "playBytes": 443460,
+    "playSha256": "4d7da6e0c469283f410b77be2ee0559167a04c31035156c196adb70402649299"
+  },
+  {
+    "id": "CAR212",
+    "file": "media/models/car212.glb",
+    "bytes": 4165520,
+    "sha256": "32b0168ee222852cc432a365b161ae2c3f3eab4949b68a51dcdf504cb790549a",
+    "preservePaint": true,
+    "color": "#ff0000",
+    "rotationY": 1.5707963267948966,
+    "paintMaterials": [
+      "bodypaint"
+    ],
+    "lampMaterials": [],
+    "excludedNodes": [],
+    "recalculateNormals": false,
+    "source": {
+      "title": "Mersedes-Benz G63 AMG",
+      "author": "Black Snow",
+      "authorUrl": "https://sketchfab.com/BlackSnow02",
+      "url": "https://sketchfab.com/3d-models/none-e5e2a1d2238048a1a494b3df983c16bb",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/mercedes-benz-mersedes-g63.glb",
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls.",
+      "mirrorSha256": "d56394074773deeadd11ca4179a1318cc3493f66c24162181e135b3613a6aa5e"
+    },
+    "catalogKey": "mercedes-benz/g-class",
+    "playFile": "media/models/play/car212.glb",
+    "playBytes": 1404496,
+    "playSha256": "8b2d34c172d623117dee831193e9e05e910af0ca0d1a81fff4260894078772eb"
+  },
+  {
+    "id": "CAR213",
+    "file": "media/models/car213.glb",
+    "bytes": 1568260,
+    "sha256": "44462c87da524656fa5535ba5a8d5258a028167c9dc5afddf99e42a70e556ffa",
+    "preservePaint": true,
+    "color": "#aca599",
+    "rotationY": 1.5707963267948966,
+    "paintMaterials": [
+      "Car_Paint"
+    ],
+    "lampMaterials": [],
+    "excludedNodes": [],
+    "recalculateNormals": false,
+    "source": {
+      "title": "2023 Nissan X-Trail 4x4-i",
+      "author": "Ddiaz Design",
+      "authorUrl": "https://sketchfab.com/ddiaz-design",
+      "url": "https://sketchfab.com/3d-models/f9f2cbdacac74ee7acfe1c731195ccaa",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/nissan-x-trail.glb",
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Additional credit supplied by author: https://3dwarehouse.sketchup.com/user/u2e1cd68e-d595-4d99-9454-7258360a0f19/NURIEZARCH.",
+      "mirrorSha256": "c7bf7cc7bef92d73ea38ac23648f0821e1380cacaef9c0fcf96365dcfa7075ba"
+    },
+    "catalogKey": "nissan/x-trail",
+    "playFile": "media/models/play/car213.glb",
+    "playBytes": 843452,
+    "playSha256": "eb583974cf79ec73ee7477f96245d82715c386441352e6d94e877f4d42881e9c"
+  },
+  {
+    "id": "CAR214",
+    "file": "media/models/car214.glb",
+    "bytes": 477744,
+    "sha256": "4aaf6b657a750c5b505e5cce446f505b66f4bea2cbb723fddee35343072d8c1f",
+    "preservePaint": true,
+    "color": "#2e4978",
+    "rotationY": -3.141592653589793,
+    "paintMaterials": [
+      "Body_Color"
+    ],
+    "lampMaterials": [],
+    "excludedNodes": [],
+    "recalculateNormals": false,
+    "source": {
+      "title": "Subaru Forester 2009",
+      "author": "Nieve5677",
+      "authorUrl": "https://sketchfab.com/niev",
+      "url": "https://sketchfab.com/3d-models/925112ae29514dcf89ccf2fc7020338e",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/subaru-forester.glb",
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls.",
+      "mirrorSha256": "cd2a4af01223070afab9eedb732dd3221e02888e5233aa0236503fe049b9b976"
+    },
+    "catalogKey": "subaru/forester",
+    "playFile": "media/models/play/car214.glb",
+    "playBytes": 250532,
+    "playSha256": "b60bb663ec77a353f6c1a47acfa34d0275ef8c37c26f7ddba4b8b54242ae35a7"
+  },
+  {
+    "id": "CAR215",
+    "file": "media/models/car215.glb",
+    "bytes": 1274192,
+    "sha256": "05305f56e9287648cf60fe5c87d2925669dee46f268a4e90b4048f55498e6bab",
+    "preservePaint": true,
+    "color": "#ffffff",
+    "rotationY": 1.5707963267948966,
+    "paintMaterials": [],
+    "lampMaterials": [],
+    "excludedNodes": [],
+    "recalculateNormals": false,
+    "source": {
+      "title": "Carry Pickup | Suzuki | Game ready",
+      "author": "by__Rx",
+      "authorUrl": "https://sketchfab.com/by__Rx",
+      "url": "https://sketchfab.com/3d-models/none-e1654a399b9d448a9a7ce200410ac91d",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/suzuki-carry-pickup.glb",
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls.",
+      "mirrorSha256": "b3abf79b2c2779e31d0e438c14f24589c17540e09d5cbf4ff320a5a54064d322"
+    },
+    "catalogKey": "suzuki/carry",
+    "playFile": "media/models/play/car215.glb",
+    "playBytes": 471460,
+    "playSha256": "829f4d243ca6ebbefe7f903e6b3d2e71116701415245ea84b850121dcb142a54"
+  },
+  {
+    "id": "CAR216",
+    "file": "media/models/car216.glb",
+    "bytes": 778584,
+    "sha256": "db0ea6d0f1fb05ec305fe709d0faf1e2259d276d4382456c30fb704a8c77ed10",
+    "preservePaint": true,
+    "color": "#92a2a0",
+    "rotationY": -1.5707963267948966,
+    "paintMaterials": [
+      "Color.002"
+    ],
+    "lampMaterials": [],
+    "excludedNodes": [],
+    "recalculateNormals": false,
+    "source": {
+      "title": "Toyota Prius 2012",
+      "author": "Doz3",
+      "authorUrl": "https://sketchfab.com/Doz3",
+      "url": "https://sketchfab.com/3d-models/04eaf6b288cc466785365b7d985e3b29",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/toyota-prius.glb",
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls.",
+      "mirrorSha256": "9095a5576b159f1798167217950600c6775997521e2f0e8a6c40039612db32c2"
+    },
+    "catalogKey": "toyota/prius",
+    "playFile": "media/models/play/car216.glb",
+    "playBytes": 494864,
+    "playSha256": "fa5117dcd3de70fe833f986062db108a1b65dabc94a76d68d506b772e4f9664a"
+  },
+  {
+    "id": "CAR217",
+    "file": "media/models/car217.glb",
+    "bytes": 471820,
+    "sha256": "1afbde3ebeb60551598163090c110b1f2445a19a78ea5ef7862f879986345c14",
+    "preservePaint": true,
+    "color": "#ffffff",
+    "rotationY": -1.5707963267948966,
+    "paintMaterials": [],
+    "lampMaterials": [],
+    "excludedNodes": [],
+    "recalculateNormals": false,
+    "source": {
+      "title": "2020 Toyota GR Yaris",
+      "author": "DisneyCars",
+      "authorUrl": "https://sketchfab.com/supercarmodels",
+      "url": "https://sketchfab.com/3d-models/44cb958908b94aa5aad0d856994f35a3",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/toyota-yaris.glb",
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls.",
+      "mirrorSha256": "72950d75629e230a5ed96f0bd0a995888c3a0ab6cc75729e2b64520628b2171f"
+    },
+    "catalogKey": "toyota/yaris",
+    "playFile": "media/models/play/car217.glb",
+    "playBytes": 324600,
+    "playSha256": "c18883082f2a72ee43812842a6a033e4b2c3eb6d2d1fdc05ebb881d310fa298a"
+  },
+  {
+    "id": "CAR218",
+    "file": "media/models/car218.glb",
+    "bytes": 1062792,
+    "sha256": "066de09558ef49977cc841640e0e8b59fcbb1d06f88a95368f42c6d1b2250803",
+    "preservePaint": true,
+    "color": "#707070",
+    "rotationY": 1.5707963267948966,
+    "paintMaterials": [
+      "Paint_Color"
+    ],
+    "lampMaterials": [],
+    "excludedNodes": [],
+    "recalculateNormals": false,
+    "source": {
+      "title": "Volkswagen Tiguan 2020",
+      "author": "ItsDiyor",
+      "authorUrl": "https://sketchfab.com/ItsDiyor",
+      "url": "https://sketchfab.com/3d-models/fc46a721e21440a2a641750007942a13",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/volkswagen-tiguan.glb",
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls.",
+      "mirrorSha256": "83b3e0e16d4c684cced729efa38f5dd2825027527d5320375f2157830f7bf678"
+    },
+    "catalogKey": "volkswagen/tiguan",
+    "playFile": "media/models/play/car218.glb",
+    "playBytes": 515616,
+    "playSha256": "414df36ca226e33896076dfe4655d08bdaceb72ad5e6263e193bc1af055695c8"
+  },
+  {
+    "id": "CAR219",
+    "file": "media/models/car219.glb",
+    "bytes": 295876,
+    "sha256": "a0bc5e5f3e05ccd8adcbdba0aae17e16ec0636ada214e5c8398f6ef8632101fc",
+    "preservePaint": true,
+    "color": "#1990dc",
+    "rotationY": -1.5707963267948966,
+    "paintMaterials": [
+      "body_paint"
+    ],
+    "lampMaterials": [],
+    "excludedNodes": [],
+    "recalculateNormals": false,
+    "source": {
+      "title": "Volvo V60 Polestar (2013)",
+      "author": "Myedsu",
+      "authorUrl": "https://sketchfab.com/myedsu",
+      "url": "https://sketchfab.com/3d-models/504ce39150fe49c7979f702d5f0f8580",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/volvo-v60.glb",
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls.",
+      "mirrorSha256": "2808e756b72a5af76cdc25a6144d73f3488bd6e79b08ea8485c37dcb814d8676"
+    },
+    "catalogKey": "volvo/v60",
+    "playFile": "media/models/play/car219.glb",
+    "playBytes": 202020,
+    "playSha256": "95dea61d39804d8a67347c7caf90b1b0ce744095526b0ab7d044dbe3801e1582"
+  },
+  {
+    "id": "CAR220",
+    "file": "media/models/car220.glb",
+    "bytes": 677200,
+    "sha256": "e4230d45db6bfa906ea0c35b7359d7dc9dcd3e9b6f1b6d317e05926acca113c5",
+    "preservePaint": true,
+    "color": "#3c7190",
+    "rotationY": 1.5707963267948966,
+    "paintMaterials": [
+      "Blue_Car_Paint"
+    ],
+    "lampMaterials": [],
+    "excludedNodes": [],
+    "recalculateNormals": false,
+    "source": {
+      "title": "Volkswagen Transporter T1 - Panel Van",
+      "author": "Render at Night",
+      "authorUrl": "https://sketchfab.com/Render_at_Night",
+      "url": "https://sketchfab.com/3d-models/882d41cabe7644a6b53d6760282bf2eb",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/vw-transporter.glb",
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls.",
+      "mirrorSha256": "b41bcc8b7898c7c9bb35880f135d215dfd6cf8dc9a84f75fb61aac17d4d62b18"
+    },
+    "catalogKey": "volkswagen/transporter",
+    "playFile": "media/models/play/car220.glb",
+    "playBytes": 309232,
+    "playSha256": "6a0de115dab358c1a41b8400cf69ed458bb90edc230dc116297965c7389f4151"
+  },
+  {
+    "id": "CAR221",
+    "file": "media/models/car221.glb",
+    "bytes": 2007960,
+    "sha256": "d51d6c11a42510f6daf6e3a835ee752f90c17ad9fc3ebdc61d2b10988251ae6c",
+    "preservePaint": true,
+    "color": "#8c8c8c",
+    "rotationY": -3.141592653589793,
+    "paintMaterials": [
+      "Body_Color"
+    ],
+    "lampMaterials": [],
+    "excludedNodes": [],
+    "recalculateNormals": false,
+    "source": {
+      "title": "Mersedes-Benz E-class w212",
+      "author": "Black Snow",
+      "authorUrl": "https://sketchfab.com/BlackSnow02",
+      "url": "https://sketchfab.com/3d-models/none-820387a848a8449eb6565ff35e74388a",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/mercedes-benz-mersedes-e-class.glb",
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls.",
+      "mirrorSha256": "b144089a3baffaf9d9a0ae857f69c9804f6e74ea5dd790612503f734c7fe08f8"
+    },
+    "catalogKey": "mercedes-benz/e-class",
+    "playFile": "media/models/play/car221.glb",
+    "playBytes": 488692,
+    "playSha256": "ec40797b1e48ac16b2bacdf7bebd5cf897162e3659e176c63595bfd88c931575"
+  },
+  {
+    "id": "CAR222",
+    "file": "media/models/car222.glb",
+    "bytes": 144448,
+    "sha256": "c2074bcdc04e7565d1f0ebebe805b00b2b219416f35b5d49fd0f03ea9a6bb9f9",
+    "preservePaint": true,
+    "color": "#747474",
+    "rotationY": 1.5707963267948966,
+    "paintMaterials": [
+      "CAMRY"
+    ],
+    "lampMaterials": [],
+    "excludedNodes": [],
+    "recalculateNormals": false,
+    "source": {
+      "title": "Toyota Camry 40",
+      "author": "Ford mondeo",
+      "authorUrl": "https://sketchfab.com/tnikita",
+      "url": "https://sketchfab.com/3d-models/560c174d073f4a10bb153ded41ada8c9",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/toyota-camry.glb",
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls.",
+      "mirrorSha256": "1693b0965296df75697fab3034d3f630e036ed09bf4e29a23847b6eab258a3cb"
+    },
+    "catalogKey": "toyota/camry",
+    "playFile": "media/models/play/car222.glb",
+    "playBytes": 78416,
+    "playSha256": "64c5b6a9792f39c3fc810d37f577dadf9f657e06a0be2231af061c702497bd57"
+  },
+  {
+    "id": "CAR223",
+    "file": "media/models/car223.glb",
+    "bytes": 1150836,
+    "sha256": "a101adbf0579f9330048c80d6d1d8fad833de66a5b199fa6faa0bd418a766cde",
+    "preservePaint": true,
+    "color": "#fcfcfc",
+    "rotationY": 1.5707963267948966,
+    "paintMaterials": [
+      "Carro_Pintura"
+    ],
+    "lampMaterials": [],
+    "excludedNodes": [],
+    "recalculateNormals": false,
+    "source": {
+      "title": "2020 BMW X3",
+      "author": "tonielpro520",
+      "authorUrl": "https://sketchfab.com/tonielpro520",
+      "url": "https://sketchfab.com/3d-models/5142078aebec406688e19401985050ec",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/bmw-x3.glb",
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls.",
+      "mirrorSha256": "b51086a1297a51621132bbfe506ff6d95891f37f177850b5f7088b94e01fd94d"
+    },
+    "catalogKey": "bmw/x3",
+    "playFile": "media/models/play/car223.glb",
+    "playBytes": 553184,
+    "playSha256": "fa4df2642ed92641bbccec33fa1730f3aa381e5ea3c51b0608dee5ec4264d53d"
+  },
+  {
+    "id": "CAR224",
+    "file": "media/models/car224.glb",
+    "bytes": 854908,
+    "sha256": "994a4ef6e88eaa68f5ab1917d6fa365cff10fdd697e123aa5c1f5c316db09f43",
+    "preservePaint": true,
+    "color": "#000000",
+    "rotationY": -3.141592653589793,
+    "paintMaterials": [
+      "Body_Color"
+    ],
+    "lampMaterials": [],
+    "excludedNodes": [],
+    "recalculateNormals": false,
+    "source": {
+      "title": "BMW 7-series (F01)",
+      "author": "Black Snow",
+      "authorUrl": "https://sketchfab.com/BlackSnow02",
+      "url": "https://sketchfab.com/3d-models/none-0806c39847ae42e5996917f50527dda0",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/bmw-7-series-f01.glb",
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls.",
+      "mirrorSha256": "1433f548cd23d5687981c8095d9125a8199d02d0d598747a944288ecfc4b34f4"
+    },
+    "catalogKey": "bmw/7-series",
+    "playFile": "media/models/play/car224.glb",
+    "playBytes": 348660,
+    "playSha256": "b2a8b1f49e78d205a51ffe0f923fb7becfb11e38426c8720b97584291d681f83"
   }
 ]

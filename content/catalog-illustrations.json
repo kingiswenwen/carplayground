@@ -576,5 +576,467 @@
     "asset": "illustration-CAR194-side",
     "sha256": "bd470aa93fc242a1781be7c09bea9813f65e5a95758dc07ff5d78039cfb0cc39",
     "reference": "https://media.mercedes-benz.com/en/article/25dd00e4-5ef9-4c2f-b12c-55169f795d4d"
+  },
+  {
+    "id": "CAR201",
+    "tool": "Built-in GPT Image",
+    "purpose": "Catalogue illustration; independent credited GLB used for 3D and model-derived sprites for gameplay.",
+    "prompt": "Make a square high-resolution transparent game sprite atlas, 2 columns by 4 equal rows. Exactly EIGHT separate realistic toy car illustrations for a preschool car museum. All strict SIDE profile, nose facing RIGHT, TWO wheels visible per vehicle, no perspective. Polished miniature diecast automotive detailing, authentic proportions, accurate panel seams and door handles, distinct rims, glossy highlights, soft studio light, clean edges, opaque glass. Center each whole car INSIDE its individual cell, x centers 25%,75%, y centers 12.5%,37.5%,62.5%,87.5%, car width 40% canvas MAX, leave clear transparent margins between every row and column. No text, no titles, no gridlines, no scenery, no ground or shadows, no people, fully transparent background. Row by row from top to bottom, left then right: 1. midnight blue Audi A6 C8 sedan | silver 2015 Audi Q7 SUV. 2. light mint green 2023 Audi RS Q8 coupe SUV | white 2003 Chevrolet Express cargo van with solid windowless cargo body and black bumpers. 3. cobalt blue 2024 Chevrolet Silverado EV RST four door pickup with black roof and open bed | pearl white 2025 Honda CR-V SUV. 4. pastel blue 2022 Hyundai Elantra N sedan, small spoiler and thin red rocker accent | pale sky blue 2015 Hyundai Tucson SUV.",
+    "generatedFile": "exec-b63bc6f2-b297-417d-934e-92c35ce99c75.png",
+    "sheetSha256": "900ea10f048c81410b68e058e9ef66553496172e14980528343b9ff8555392dc",
+    "atlasFrame": {
+      "index": 0,
+      "columns": 2,
+      "rows": 4,
+      "bounds": {
+        "left": 0,
+        "top": 0,
+        "width": 632,
+        "height": 313
+      }
+    },
+    "asset": "illustration-CAR201-side",
+    "sha256": "ce6cc4c05cde7388c6afd75ad94ade0e2bd56963ca129408b2dc33caaef5b886",
+    "reference": "https://www.audiusa.com/en/models/a6/a6-sedan/2026/overview/"
+  },
+  {
+    "id": "CAR202",
+    "tool": "Built-in GPT Image",
+    "purpose": "Catalogue illustration; independent credited GLB used for 3D and model-derived sprites for gameplay.",
+    "prompt": "Make a square high-resolution transparent game sprite atlas, 2 columns by 4 equal rows. Exactly EIGHT separate realistic toy car illustrations for a preschool car museum. All strict SIDE profile, nose facing RIGHT, TWO wheels visible per vehicle, no perspective. Polished miniature diecast automotive detailing, authentic proportions, accurate panel seams and door handles, distinct rims, glossy highlights, soft studio light, clean edges, opaque glass. Center each whole car INSIDE its individual cell, x centers 25%,75%, y centers 12.5%,37.5%,62.5%,87.5%, car width 40% canvas MAX, leave clear transparent margins between every row and column. No text, no titles, no gridlines, no scenery, no ground or shadows, no people, fully transparent background. Row by row from top to bottom, left then right: 1. midnight blue Audi A6 C8 sedan | silver 2015 Audi Q7 SUV. 2. light mint green 2023 Audi RS Q8 coupe SUV | white 2003 Chevrolet Express cargo van with solid windowless cargo body and black bumpers. 3. cobalt blue 2024 Chevrolet Silverado EV RST four door pickup with black roof and open bed | pearl white 2025 Honda CR-V SUV. 4. pastel blue 2022 Hyundai Elantra N sedan, small spoiler and thin red rocker accent | pale sky blue 2015 Hyundai Tucson SUV.",
+    "generatedFile": "exec-b63bc6f2-b297-417d-934e-92c35ce99c75.png",
+    "sheetSha256": "900ea10f048c81410b68e058e9ef66553496172e14980528343b9ff8555392dc",
+    "atlasFrame": {
+      "index": 1,
+      "columns": 2,
+      "rows": 4,
+      "bounds": {
+        "left": 632,
+        "top": 0,
+        "width": 622,
+        "height": 313
+      }
+    },
+    "asset": "illustration-CAR202-side",
+    "sha256": "634a3df565b921e6931546f6574630adc7d9552d27625ed063c7d2df0716a90b",
+    "reference": "https://www.audiusa.com/en/models/q7/q7/2026/overview/"
+  },
+  {
+    "id": "CAR203",
+    "tool": "Built-in GPT Image",
+    "purpose": "Catalogue illustration; independent credited GLB used for 3D and model-derived sprites for gameplay.",
+    "prompt": "Make a square high-resolution transparent game sprite atlas, 2 columns by 4 equal rows. Exactly EIGHT separate realistic toy car illustrations for a preschool car museum. All strict SIDE profile, nose facing RIGHT, TWO wheels visible per vehicle, no perspective. Polished miniature diecast automotive detailing, authentic proportions, accurate panel seams and door handles, distinct rims, glossy highlights, soft studio light, clean edges, opaque glass. Center each whole car INSIDE its individual cell, x centers 25%,75%, y centers 12.5%,37.5%,62.5%,87.5%, car width 40% canvas MAX, leave clear transparent margins between every row and column. No text, no titles, no gridlines, no scenery, no ground or shadows, no people, fully transparent background. Row by row from top to bottom, left then right: 1. midnight blue Audi A6 C8 sedan | silver 2015 Audi Q7 SUV. 2. light mint green 2023 Audi RS Q8 coupe SUV | white 2003 Chevrolet Express cargo van with solid windowless cargo body and black bumpers. 3. cobalt blue 2024 Chevrolet Silverado EV RST four door pickup with black roof and open bed | pearl white 2025 Honda CR-V SUV. 4. pastel blue 2022 Hyundai Elantra N sedan, small spoiler and thin red rocker accent | pale sky blue 2015 Hyundai Tucson SUV.",
+    "generatedFile": "exec-b63bc6f2-b297-417d-934e-92c35ce99c75.png",
+    "sheetSha256": "900ea10f048c81410b68e058e9ef66553496172e14980528343b9ff8555392dc",
+    "atlasFrame": {
+      "index": 2,
+      "columns": 2,
+      "rows": 4,
+      "bounds": {
+        "left": 0,
+        "top": 313,
+        "width": 632,
+        "height": 314
+      }
+    },
+    "asset": "illustration-CAR203-side",
+    "sha256": "fc9466b000ceb961cb1752a2caa7c0a5f4ff20bd6e0a1a4e3e60962c66e0c91f",
+    "reference": "https://www.audiusa.com/en/models/q8/rsq8/2026/overview/"
+  },
+  {
+    "id": "CAR205",
+    "tool": "Built-in GPT Image",
+    "purpose": "Catalogue illustration; independent credited GLB used for 3D and model-derived sprites for gameplay.",
+    "prompt": "Make a square high-resolution transparent game sprite atlas, 2 columns by 4 equal rows. Exactly EIGHT separate realistic toy car illustrations for a preschool car museum. All strict SIDE profile, nose facing RIGHT, TWO wheels visible per vehicle, no perspective. Polished miniature diecast automotive detailing, authentic proportions, accurate panel seams and door handles, distinct rims, glossy highlights, soft studio light, clean edges, opaque glass. Center each whole car INSIDE its individual cell, x centers 25%,75%, y centers 12.5%,37.5%,62.5%,87.5%, car width 40% canvas MAX, leave clear transparent margins between every row and column. No text, no titles, no gridlines, no scenery, no ground or shadows, no people, fully transparent background. Row by row from top to bottom, left then right: 1. midnight blue Audi A6 C8 sedan | silver 2015 Audi Q7 SUV. 2. light mint green 2023 Audi RS Q8 coupe SUV | white 2003 Chevrolet Express cargo van with solid windowless cargo body and black bumpers. 3. cobalt blue 2024 Chevrolet Silverado EV RST four door pickup with black roof and open bed | pearl white 2025 Honda CR-V SUV. 4. pastel blue 2022 Hyundai Elantra N sedan, small spoiler and thin red rocker accent | pale sky blue 2015 Hyundai Tucson SUV.",
+    "generatedFile": "exec-b63bc6f2-b297-417d-934e-92c35ce99c75.png",
+    "sheetSha256": "900ea10f048c81410b68e058e9ef66553496172e14980528343b9ff8555392dc",
+    "atlasFrame": {
+      "index": 4,
+      "columns": 2,
+      "rows": 4,
+      "bounds": {
+        "left": 0,
+        "top": 627,
+        "width": 632,
+        "height": 313
+      }
+    },
+    "asset": "illustration-CAR205-side",
+    "sha256": "dfe5e781e060756a3ded450a73e98096255c98941ff803ffa2b00d1e29ec5090",
+    "reference": "https://www.chevrolet.com/electric/silverado-ev"
+  },
+  {
+    "id": "CAR206",
+    "tool": "Built-in GPT Image",
+    "purpose": "Catalogue illustration; independent credited GLB used for 3D and model-derived sprites for gameplay.",
+    "prompt": "Make a square high-resolution transparent game sprite atlas, 2 columns by 4 equal rows. Exactly EIGHT separate realistic toy car illustrations for a preschool car museum. All strict SIDE profile, nose facing RIGHT, TWO wheels visible per vehicle, no perspective. Polished miniature diecast automotive detailing, authentic proportions, accurate panel seams and door handles, distinct rims, glossy highlights, soft studio light, clean edges, opaque glass. Center each whole car INSIDE its individual cell, x centers 25%,75%, y centers 12.5%,37.5%,62.5%,87.5%, car width 40% canvas MAX, leave clear transparent margins between every row and column. No text, no titles, no gridlines, no scenery, no ground or shadows, no people, fully transparent background. Row by row from top to bottom, left then right: 1. midnight blue Audi A6 C8 sedan | silver 2015 Audi Q7 SUV. 2. light mint green 2023 Audi RS Q8 coupe SUV | white 2003 Chevrolet Express cargo van with solid windowless cargo body and black bumpers. 3. cobalt blue 2024 Chevrolet Silverado EV RST four door pickup with black roof and open bed | pearl white 2025 Honda CR-V SUV. 4. pastel blue 2022 Hyundai Elantra N sedan, small spoiler and thin red rocker accent | pale sky blue 2015 Hyundai Tucson SUV.",
+    "generatedFile": "exec-b63bc6f2-b297-417d-934e-92c35ce99c75.png",
+    "sheetSha256": "900ea10f048c81410b68e058e9ef66553496172e14980528343b9ff8555392dc",
+    "atlasFrame": {
+      "index": 5,
+      "columns": 2,
+      "rows": 4,
+      "bounds": {
+        "left": 632,
+        "top": 627,
+        "width": 622,
+        "height": 313
+      }
+    },
+    "asset": "illustration-CAR206-side",
+    "sha256": "b8d3e807a60eabf4045053ebb39d8ac7f53b7ab6ff2aa582b041282527d2ea2a",
+    "reference": "https://automobiles.honda.com/cr-v"
+  },
+  {
+    "id": "CAR208",
+    "tool": "Built-in GPT Image",
+    "purpose": "Catalogue illustration; independent credited GLB used for 3D and model-derived sprites for gameplay.",
+    "prompt": "Make a square high-resolution transparent game sprite atlas, 2 columns by 4 equal rows. Exactly EIGHT separate realistic toy car illustrations for a preschool car museum. All strict SIDE profile, nose facing RIGHT, TWO wheels visible per vehicle, no perspective. Polished miniature diecast automotive detailing, authentic proportions, accurate panel seams and door handles, distinct rims, glossy highlights, soft studio light, clean edges, opaque glass. Center each whole car INSIDE its individual cell, x centers 25%,75%, y centers 12.5%,37.5%,62.5%,87.5%, car width 40% canvas MAX, leave clear transparent margins between every row and column. No text, no titles, no gridlines, no scenery, no ground or shadows, no people, fully transparent background. Row by row from top to bottom, left then right: 1. midnight blue Audi A6 C8 sedan | silver 2015 Audi Q7 SUV. 2. light mint green 2023 Audi RS Q8 coupe SUV | white 2003 Chevrolet Express cargo van with solid windowless cargo body and black bumpers. 3. cobalt blue 2024 Chevrolet Silverado EV RST four door pickup with black roof and open bed | pearl white 2025 Honda CR-V SUV. 4. pastel blue 2022 Hyundai Elantra N sedan, small spoiler and thin red rocker accent | pale sky blue 2015 Hyundai Tucson SUV.",
+    "generatedFile": "exec-b63bc6f2-b297-417d-934e-92c35ce99c75.png",
+    "sheetSha256": "900ea10f048c81410b68e058e9ef66553496172e14980528343b9ff8555392dc",
+    "atlasFrame": {
+      "index": 7,
+      "columns": 2,
+      "rows": 4,
+      "bounds": {
+        "left": 632,
+        "top": 940,
+        "width": 622,
+        "height": 314
+      }
+    },
+    "asset": "illustration-CAR208-side",
+    "sha256": "a07ee9698578687df86184fcb9bdd125811ee88e231035d57d7930755a3430f0",
+    "reference": "https://www.hyundaiusa.com/us/en/vehicles/tucson"
+  },
+  {
+    "id": "CAR209",
+    "tool": "Built-in GPT Image",
+    "purpose": "Catalogue illustration; independent credited GLB used for 3D and model-derived sprites for gameplay.",
+    "prompt": "Make a square high-resolution transparent game sprite atlas, 2 columns by 4 equal rows. Exactly EIGHT separate realistic toy car illustrations for a preschool car museum. All strict SIDE profile, nose facing RIGHT, TWO wheels visible per vehicle, no perspective. Polished miniature diecast automotive detailing, authentic proportions, accurate panel seams and door handles, distinct rims, glossy highlights, soft studio light, clean edges, opaque glass. Center each whole car INSIDE its individual cell, x centers 25%,75%, y centers 12.5%,37.5%,62.5%,87.5%, car width 40% canvas MAX, leave clear transparent margins between every row and column. No text, no titles, no gridlines, no scenery, no ground or shadows, no people, fully transparent background. Row by row from top to bottom, left then right: 1. White Jeep Grand Cherokee Trackhawk WK2 SUV with black rims and red brake calipers | white 2023 Kia Sportage SUV, boomerang headlights. 2. 2020 Lamborghini Sián FKP 37 low metallic olive green supercar with bronze wheels | bright vermilion 2019 Mercedes-AMG G 63 boxy four door off-roader, black rims and black spare on tailgate. 3. pearl beige 2023 Nissan X-Trail SUV black roof | medium blue 2009 Subaru Forester with roof rails. 4. white Suzuki Carry tiny cab-over Japanese mini truck, SHORT single cab one door visible, open empty long flat cargo bed with low side panels | pale ice mint 2012 Toyota Prius five door hybrid with iconic wedge hatchback profile.",
+    "generatedFile": "exec-4553b258-d7a9-484c-b409-31bd487d2d61.png",
+    "sheetSha256": "8002104cf4937a73ab0b6f07f80ea954f0c53e1eeedb26eeacccb31d620b25b8",
+    "atlasFrame": {
+      "index": 0,
+      "columns": 2,
+      "rows": 4,
+      "bounds": {
+        "left": 0,
+        "top": 0,
+        "width": 627,
+        "height": 313
+      }
+    },
+    "asset": "illustration-CAR209-side",
+    "sha256": "6cf69a3d81bedfeb3ed62e00fea2baa8da6d60f2a1632e5cc9b085bba5f2ab43",
+    "reference": "https://www.jeep.com/grand-cherokee.html"
+  },
+  {
+    "id": "CAR210",
+    "tool": "Built-in GPT Image",
+    "purpose": "Catalogue illustration; independent credited GLB used for 3D and model-derived sprites for gameplay.",
+    "prompt": "Make a square high-resolution transparent game sprite atlas, 2 columns by 4 equal rows. Exactly EIGHT separate realistic toy car illustrations for a preschool car museum. All strict SIDE profile, nose facing RIGHT, TWO wheels visible per vehicle, no perspective. Polished miniature diecast automotive detailing, authentic proportions, accurate panel seams and door handles, distinct rims, glossy highlights, soft studio light, clean edges, opaque glass. Center each whole car INSIDE its individual cell, x centers 25%,75%, y centers 12.5%,37.5%,62.5%,87.5%, car width 40% canvas MAX, leave clear transparent margins between every row and column. No text, no titles, no gridlines, no scenery, no ground or shadows, no people, fully transparent background. Row by row from top to bottom, left then right: 1. White Jeep Grand Cherokee Trackhawk WK2 SUV with black rims and red brake calipers | white 2023 Kia Sportage SUV, boomerang headlights. 2. 2020 Lamborghini Sián FKP 37 low metallic olive green supercar with bronze wheels | bright vermilion 2019 Mercedes-AMG G 63 boxy four door off-roader, black rims and black spare on tailgate. 3. pearl beige 2023 Nissan X-Trail SUV black roof | medium blue 2009 Subaru Forester with roof rails. 4. white Suzuki Carry tiny cab-over Japanese mini truck, SHORT single cab one door visible, open empty long flat cargo bed with low side panels | pale ice mint 2012 Toyota Prius five door hybrid with iconic wedge hatchback profile.",
+    "generatedFile": "exec-4553b258-d7a9-484c-b409-31bd487d2d61.png",
+    "sheetSha256": "8002104cf4937a73ab0b6f07f80ea954f0c53e1eeedb26eeacccb31d620b25b8",
+    "atlasFrame": {
+      "index": 1,
+      "columns": 2,
+      "rows": 4,
+      "bounds": {
+        "left": 627,
+        "top": 0,
+        "width": 627,
+        "height": 313
+      }
+    },
+    "asset": "illustration-CAR210-side",
+    "sha256": "9d89ab0baf0641c1c9557b9b38b27b02a3522becd9f39af9f6e454c1915d4079",
+    "reference": "https://www.kia.com/us/en/sportage"
+  },
+  {
+    "id": "CAR212",
+    "tool": "Built-in GPT Image",
+    "purpose": "Catalogue illustration; independent credited GLB used for 3D and model-derived sprites for gameplay.",
+    "prompt": "Make a square high-resolution transparent game sprite atlas, 2 columns by 4 equal rows. Exactly EIGHT separate realistic toy car illustrations for a preschool car museum. All strict SIDE profile, nose facing RIGHT, TWO wheels visible per vehicle, no perspective. Polished miniature diecast automotive detailing, authentic proportions, accurate panel seams and door handles, distinct rims, glossy highlights, soft studio light, clean edges, opaque glass. Center each whole car INSIDE its individual cell, x centers 25%,75%, y centers 12.5%,37.5%,62.5%,87.5%, car width 40% canvas MAX, leave clear transparent margins between every row and column. No text, no titles, no gridlines, no scenery, no ground or shadows, no people, fully transparent background. Row by row from top to bottom, left then right: 1. White Jeep Grand Cherokee Trackhawk WK2 SUV with black rims and red brake calipers | white 2023 Kia Sportage SUV, boomerang headlights. 2. 2020 Lamborghini Sián FKP 37 low metallic olive green supercar with bronze wheels | bright vermilion 2019 Mercedes-AMG G 63 boxy four door off-roader, black rims and black spare on tailgate. 3. pearl beige 2023 Nissan X-Trail SUV black roof | medium blue 2009 Subaru Forester with roof rails. 4. white Suzuki Carry tiny cab-over Japanese mini truck, SHORT single cab one door visible, open empty long flat cargo bed with low side panels | pale ice mint 2012 Toyota Prius five door hybrid with iconic wedge hatchback profile.",
+    "generatedFile": "exec-4553b258-d7a9-484c-b409-31bd487d2d61.png",
+    "sheetSha256": "8002104cf4937a73ab0b6f07f80ea954f0c53e1eeedb26eeacccb31d620b25b8",
+    "atlasFrame": {
+      "index": 3,
+      "columns": 2,
+      "rows": 4,
+      "bounds": {
+        "left": 627,
+        "top": 313,
+        "width": 627,
+        "height": 314
+      }
+    },
+    "asset": "illustration-CAR212-side",
+    "sha256": "484a5abd34c1ea107c222b84b15ce92f3f59b0232677d8fdd7331f1c1feb4fa5",
+    "reference": "https://www.mbusa.com/en/vehicles/class/g-class/suv"
+  },
+  {
+    "id": "CAR213",
+    "tool": "Built-in GPT Image",
+    "purpose": "Catalogue illustration; independent credited GLB used for 3D and model-derived sprites for gameplay.",
+    "prompt": "Make a square high-resolution transparent game sprite atlas, 2 columns by 4 equal rows. Exactly EIGHT separate realistic toy car illustrations for a preschool car museum. All strict SIDE profile, nose facing RIGHT, TWO wheels visible per vehicle, no perspective. Polished miniature diecast automotive detailing, authentic proportions, accurate panel seams and door handles, distinct rims, glossy highlights, soft studio light, clean edges, opaque glass. Center each whole car INSIDE its individual cell, x centers 25%,75%, y centers 12.5%,37.5%,62.5%,87.5%, car width 40% canvas MAX, leave clear transparent margins between every row and column. No text, no titles, no gridlines, no scenery, no ground or shadows, no people, fully transparent background. Row by row from top to bottom, left then right: 1. White Jeep Grand Cherokee Trackhawk WK2 SUV with black rims and red brake calipers | white 2023 Kia Sportage SUV, boomerang headlights. 2. 2020 Lamborghini Sián FKP 37 low metallic olive green supercar with bronze wheels | bright vermilion 2019 Mercedes-AMG G 63 boxy four door off-roader, black rims and black spare on tailgate. 3. pearl beige 2023 Nissan X-Trail SUV black roof | medium blue 2009 Subaru Forester with roof rails. 4. white Suzuki Carry tiny cab-over Japanese mini truck, SHORT single cab one door visible, open empty long flat cargo bed with low side panels | pale ice mint 2012 Toyota Prius five door hybrid with iconic wedge hatchback profile.",
+    "generatedFile": "exec-4553b258-d7a9-484c-b409-31bd487d2d61.png",
+    "sheetSha256": "8002104cf4937a73ab0b6f07f80ea954f0c53e1eeedb26eeacccb31d620b25b8",
+    "atlasFrame": {
+      "index": 4,
+      "columns": 2,
+      "rows": 4,
+      "bounds": {
+        "left": 0,
+        "top": 627,
+        "width": 627,
+        "height": 313
+      }
+    },
+    "asset": "illustration-CAR213-side",
+    "sha256": "d0fb6f7388c904d1c33e3cd482a8fcfdce6ecdaa54e30851aa9b561e7d46810f",
+    "reference": "https://www.nissan.co.uk/vehicles/new-vehicles/x-trail.html"
+  },
+  {
+    "id": "CAR214",
+    "tool": "Built-in GPT Image",
+    "purpose": "Catalogue illustration; independent credited GLB used for 3D and model-derived sprites for gameplay.",
+    "prompt": "Make a square high-resolution transparent game sprite atlas, 2 columns by 4 equal rows. Exactly EIGHT separate realistic toy car illustrations for a preschool car museum. All strict SIDE profile, nose facing RIGHT, TWO wheels visible per vehicle, no perspective. Polished miniature diecast automotive detailing, authentic proportions, accurate panel seams and door handles, distinct rims, glossy highlights, soft studio light, clean edges, opaque glass. Center each whole car INSIDE its individual cell, x centers 25%,75%, y centers 12.5%,37.5%,62.5%,87.5%, car width 40% canvas MAX, leave clear transparent margins between every row and column. No text, no titles, no gridlines, no scenery, no ground or shadows, no people, fully transparent background. Row by row from top to bottom, left then right: 1. White Jeep Grand Cherokee Trackhawk WK2 SUV with black rims and red brake calipers | white 2023 Kia Sportage SUV, boomerang headlights. 2. 2020 Lamborghini Sián FKP 37 low metallic olive green supercar with bronze wheels | bright vermilion 2019 Mercedes-AMG G 63 boxy four door off-roader, black rims and black spare on tailgate. 3. pearl beige 2023 Nissan X-Trail SUV black roof | medium blue 2009 Subaru Forester with roof rails. 4. white Suzuki Carry tiny cab-over Japanese mini truck, SHORT single cab one door visible, open empty long flat cargo bed with low side panels | pale ice mint 2012 Toyota Prius five door hybrid with iconic wedge hatchback profile.",
+    "generatedFile": "exec-4553b258-d7a9-484c-b409-31bd487d2d61.png",
+    "sheetSha256": "8002104cf4937a73ab0b6f07f80ea954f0c53e1eeedb26eeacccb31d620b25b8",
+    "atlasFrame": {
+      "index": 5,
+      "columns": 2,
+      "rows": 4,
+      "bounds": {
+        "left": 627,
+        "top": 627,
+        "width": 627,
+        "height": 313
+      }
+    },
+    "asset": "illustration-CAR214-side",
+    "sha256": "27abb1bf1941d3518797fd8c6bb68bf1b899c0ddde63964deb98f5298c1d08e9",
+    "reference": "https://www.subaru.com/vehicles/forester.html"
+  },
+  {
+    "id": "CAR215",
+    "tool": "Built-in GPT Image",
+    "purpose": "Catalogue illustration; independent credited GLB used for 3D and model-derived sprites for gameplay.",
+    "prompt": "Make a square high-resolution transparent game sprite atlas, 2 columns by 4 equal rows. Exactly EIGHT separate realistic toy car illustrations for a preschool car museum. All strict SIDE profile, nose facing RIGHT, TWO wheels visible per vehicle, no perspective. Polished miniature diecast automotive detailing, authentic proportions, accurate panel seams and door handles, distinct rims, glossy highlights, soft studio light, clean edges, opaque glass. Center each whole car INSIDE its individual cell, x centers 25%,75%, y centers 12.5%,37.5%,62.5%,87.5%, car width 40% canvas MAX, leave clear transparent margins between every row and column. No text, no titles, no gridlines, no scenery, no ground or shadows, no people, fully transparent background. Row by row from top to bottom, left then right: 1. White Jeep Grand Cherokee Trackhawk WK2 SUV with black rims and red brake calipers | white 2023 Kia Sportage SUV, boomerang headlights. 2. 2020 Lamborghini Sián FKP 37 low metallic olive green supercar with bronze wheels | bright vermilion 2019 Mercedes-AMG G 63 boxy four door off-roader, black rims and black spare on tailgate. 3. pearl beige 2023 Nissan X-Trail SUV black roof | medium blue 2009 Subaru Forester with roof rails. 4. white Suzuki Carry tiny cab-over Japanese mini truck, SHORT single cab one door visible, open empty long flat cargo bed with low side panels | pale ice mint 2012 Toyota Prius five door hybrid with iconic wedge hatchback profile.",
+    "generatedFile": "exec-4553b258-d7a9-484c-b409-31bd487d2d61.png",
+    "sheetSha256": "8002104cf4937a73ab0b6f07f80ea954f0c53e1eeedb26eeacccb31d620b25b8",
+    "atlasFrame": {
+      "index": 6,
+      "columns": 2,
+      "rows": 4,
+      "bounds": {
+        "left": 0,
+        "top": 940,
+        "width": 627,
+        "height": 314
+      }
+    },
+    "asset": "illustration-CAR215-side",
+    "sha256": "3e0ff034c6ac76880b94f48ff018a0f7ff19cba8c657849bbed520830b6d2298",
+    "reference": "https://www.globalsuzuki.com/automobile/lineup/carry/"
+  },
+  {
+    "id": "CAR216",
+    "tool": "Built-in GPT Image",
+    "purpose": "Catalogue illustration; independent credited GLB used for 3D and model-derived sprites for gameplay.",
+    "prompt": "Make a square high-resolution transparent game sprite atlas, 2 columns by 4 equal rows. Exactly EIGHT separate realistic toy car illustrations for a preschool car museum. All strict SIDE profile, nose facing RIGHT, TWO wheels visible per vehicle, no perspective. Polished miniature diecast automotive detailing, authentic proportions, accurate panel seams and door handles, distinct rims, glossy highlights, soft studio light, clean edges, opaque glass. Center each whole car INSIDE its individual cell, x centers 25%,75%, y centers 12.5%,37.5%,62.5%,87.5%, car width 40% canvas MAX, leave clear transparent margins between every row and column. No text, no titles, no gridlines, no scenery, no ground or shadows, no people, fully transparent background. Row by row from top to bottom, left then right: 1. White Jeep Grand Cherokee Trackhawk WK2 SUV with black rims and red brake calipers | white 2023 Kia Sportage SUV, boomerang headlights. 2. 2020 Lamborghini Sián FKP 37 low metallic olive green supercar with bronze wheels | bright vermilion 2019 Mercedes-AMG G 63 boxy four door off-roader, black rims and black spare on tailgate. 3. pearl beige 2023 Nissan X-Trail SUV black roof | medium blue 2009 Subaru Forester with roof rails. 4. white Suzuki Carry tiny cab-over Japanese mini truck, SHORT single cab one door visible, open empty long flat cargo bed with low side panels | pale ice mint 2012 Toyota Prius five door hybrid with iconic wedge hatchback profile.",
+    "generatedFile": "exec-4553b258-d7a9-484c-b409-31bd487d2d61.png",
+    "sheetSha256": "8002104cf4937a73ab0b6f07f80ea954f0c53e1eeedb26eeacccb31d620b25b8",
+    "atlasFrame": {
+      "index": 7,
+      "columns": 2,
+      "rows": 4,
+      "bounds": {
+        "left": 627,
+        "top": 940,
+        "width": 627,
+        "height": 314
+      }
+    },
+    "asset": "illustration-CAR216-side",
+    "sha256": "7c6161d36abd25e83ec86aec9ae768e915892669b8bd9738b7ce831538b05b50",
+    "reference": "https://www.toyota.co.uk/new-cars/prius"
+  },
+  {
+    "id": "CAR217",
+    "tool": "Built-in GPT Image",
+    "purpose": "Catalogue illustration; independent credited GLB used for 3D and model-derived sprites for gameplay.",
+    "prompt": "Make a square high-resolution transparent game sprite atlas, 2 columns by 4 equal rows. Exactly EIGHT separate realistic toy car illustrations for a preschool car museum. All strict SIDE profile, nose facing RIGHT, TWO wheels visible per vehicle, no perspective. Polished miniature diecast automotive detailing, authentic proportions, accurate panel seams and door handles, distinct rims, glossy highlights, soft studio light, clean edges, opaque glass. Center each whole car INSIDE its individual cell, x centers 25%,75%, y centers 12.5%,37.5%,62.5%,87.5%, car width 40% canvas MAX, leave clear transparent margins between every row and column. No text, no titles, no gridlines, no scenery, no ground or shadows, no people, fully transparent background. Row by row from top to bottom, left then right: 1. pearl white 2020 Toyota GR Yaris 3-door hatchback, one long side door visible, black roof, black rims | metallic graphite 2020 Volkswagen Tiguan SUV. 2. bright sky blue 2013 Volvo V60 Polestar estate station wagon, long roof | vintage sky blue Volkswagen T1 Transporter panel van with solid blue windowless cargo panels, flat nose, round headlamps. 3. pearl silver Mercedes-Benz E-Class W212 sedan | silver 2008 Toyota Camry XV40 sedan. 4. white 2020 BMW X3 SUV | glossy jet black BMW 7 Series F01 four door sedan with silver wheels.",
+    "generatedFile": "exec-4bb9d0cd-dbf9-4fae-a1ab-32ca26676fbc.png",
+    "sheetSha256": "9ddeca45f9994fc8d0cab20d4f46f1d0afc71c105a510711c2b8199f918413fa",
+    "atlasFrame": {
+      "index": 0,
+      "columns": 2,
+      "rows": 4,
+      "bounds": {
+        "left": 0,
+        "top": 0,
+        "width": 627,
+        "height": 313
+      }
+    },
+    "asset": "illustration-CAR217-side",
+    "sha256": "c45f78e9c31976d79c9ea54cd99f76cd55593e060ffa36bee0ea7415cb105209",
+    "reference": "https://www.toyota.co.uk/new-cars/gr-yaris"
+  },
+  {
+    "id": "CAR218",
+    "tool": "Built-in GPT Image",
+    "purpose": "Catalogue illustration; independent credited GLB used for 3D and model-derived sprites for gameplay.",
+    "prompt": "Make a square high-resolution transparent game sprite atlas, 2 columns by 4 equal rows. Exactly EIGHT separate realistic toy car illustrations for a preschool car museum. All strict SIDE profile, nose facing RIGHT, TWO wheels visible per vehicle, no perspective. Polished miniature diecast automotive detailing, authentic proportions, accurate panel seams and door handles, distinct rims, glossy highlights, soft studio light, clean edges, opaque glass. Center each whole car INSIDE its individual cell, x centers 25%,75%, y centers 12.5%,37.5%,62.5%,87.5%, car width 40% canvas MAX, leave clear transparent margins between every row and column. No text, no titles, no gridlines, no scenery, no ground or shadows, no people, fully transparent background. Row by row from top to bottom, left then right: 1. pearl white 2020 Toyota GR Yaris 3-door hatchback, one long side door visible, black roof, black rims | metallic graphite 2020 Volkswagen Tiguan SUV. 2. bright sky blue 2013 Volvo V60 Polestar estate station wagon, long roof | vintage sky blue Volkswagen T1 Transporter panel van with solid blue windowless cargo panels, flat nose, round headlamps. 3. pearl silver Mercedes-Benz E-Class W212 sedan | silver 2008 Toyota Camry XV40 sedan. 4. white 2020 BMW X3 SUV | glossy jet black BMW 7 Series F01 four door sedan with silver wheels.",
+    "generatedFile": "exec-4bb9d0cd-dbf9-4fae-a1ab-32ca26676fbc.png",
+    "sheetSha256": "9ddeca45f9994fc8d0cab20d4f46f1d0afc71c105a510711c2b8199f918413fa",
+    "atlasFrame": {
+      "index": 1,
+      "columns": 2,
+      "rows": 4,
+      "bounds": {
+        "left": 627,
+        "top": 0,
+        "width": 627,
+        "height": 313
+      }
+    },
+    "asset": "illustration-CAR218-side",
+    "sha256": "9cce21d0f3d0d80da52384e87526f3932ab99b531058555110e93dd5af9687e0",
+    "reference": "https://www.vw.com/en/models/tiguan.html"
+  },
+  {
+    "id": "CAR219",
+    "tool": "Built-in GPT Image",
+    "purpose": "Catalogue illustration; independent credited GLB used for 3D and model-derived sprites for gameplay.",
+    "prompt": "Make a square high-resolution transparent game sprite atlas, 2 columns by 4 equal rows. Exactly EIGHT separate realistic toy car illustrations for a preschool car museum. All strict SIDE profile, nose facing RIGHT, TWO wheels visible per vehicle, no perspective. Polished miniature diecast automotive detailing, authentic proportions, accurate panel seams and door handles, distinct rims, glossy highlights, soft studio light, clean edges, opaque glass. Center each whole car INSIDE its individual cell, x centers 25%,75%, y centers 12.5%,37.5%,62.5%,87.5%, car width 40% canvas MAX, leave clear transparent margins between every row and column. No text, no titles, no gridlines, no scenery, no ground or shadows, no people, fully transparent background. Row by row from top to bottom, left then right: 1. pearl white 2020 Toyota GR Yaris 3-door hatchback, one long side door visible, black roof, black rims | metallic graphite 2020 Volkswagen Tiguan SUV. 2. bright sky blue 2013 Volvo V60 Polestar estate station wagon, long roof | vintage sky blue Volkswagen T1 Transporter panel van with solid blue windowless cargo panels, flat nose, round headlamps. 3. pearl silver Mercedes-Benz E-Class W212 sedan | silver 2008 Toyota Camry XV40 sedan. 4. white 2020 BMW X3 SUV | glossy jet black BMW 7 Series F01 four door sedan with silver wheels.",
+    "generatedFile": "exec-4bb9d0cd-dbf9-4fae-a1ab-32ca26676fbc.png",
+    "sheetSha256": "9ddeca45f9994fc8d0cab20d4f46f1d0afc71c105a510711c2b8199f918413fa",
+    "atlasFrame": {
+      "index": 2,
+      "columns": 2,
+      "rows": 4,
+      "bounds": {
+        "left": 0,
+        "top": 313,
+        "width": 627,
+        "height": 314
+      }
+    },
+    "asset": "illustration-CAR219-side",
+    "sha256": "a2157f825a3631dc1de79004277c5e798f9e2e307c31336fa8e5c906dfe0e202",
+    "reference": "https://www.volvocars.com/uk/cars/v60/"
+  },
+  {
+    "id": "CAR220",
+    "tool": "Built-in GPT Image",
+    "purpose": "Catalogue illustration; independent credited GLB used for 3D and model-derived sprites for gameplay.",
+    "prompt": "Make a square high-resolution transparent game sprite atlas, 2 columns by 4 equal rows. Exactly EIGHT separate realistic toy car illustrations for a preschool car museum. All strict SIDE profile, nose facing RIGHT, TWO wheels visible per vehicle, no perspective. Polished miniature diecast automotive detailing, authentic proportions, accurate panel seams and door handles, distinct rims, glossy highlights, soft studio light, clean edges, opaque glass. Center each whole car INSIDE its individual cell, x centers 25%,75%, y centers 12.5%,37.5%,62.5%,87.5%, car width 40% canvas MAX, leave clear transparent margins between every row and column. No text, no titles, no gridlines, no scenery, no ground or shadows, no people, fully transparent background. Row by row from top to bottom, left then right: 1. pearl white 2020 Toyota GR Yaris 3-door hatchback, one long side door visible, black roof, black rims | metallic graphite 2020 Volkswagen Tiguan SUV. 2. bright sky blue 2013 Volvo V60 Polestar estate station wagon, long roof | vintage sky blue Volkswagen T1 Transporter panel van with solid blue windowless cargo panels, flat nose, round headlamps. 3. pearl silver Mercedes-Benz E-Class W212 sedan | silver 2008 Toyota Camry XV40 sedan. 4. white 2020 BMW X3 SUV | glossy jet black BMW 7 Series F01 four door sedan with silver wheels.",
+    "generatedFile": "exec-4bb9d0cd-dbf9-4fae-a1ab-32ca26676fbc.png",
+    "sheetSha256": "9ddeca45f9994fc8d0cab20d4f46f1d0afc71c105a510711c2b8199f918413fa",
+    "atlasFrame": {
+      "index": 3,
+      "columns": 2,
+      "rows": 4,
+      "bounds": {
+        "left": 627,
+        "top": 313,
+        "width": 627,
+        "height": 314
+      }
+    },
+    "asset": "illustration-CAR220-side",
+    "sha256": "3ed3945472831a24b722740674c87cdd9e6c930280ad340d671e590992601e70",
+    "reference": "https://www.volkswagen-vans.co.uk/en/new-vehicles/transporter-panel-van.html"
+  },
+  {
+    "id": "CAR221",
+    "tool": "Built-in GPT Image",
+    "purpose": "Catalogue illustration; independent credited GLB used for 3D and model-derived sprites for gameplay.",
+    "prompt": "Make a square high-resolution transparent game sprite atlas, 2 columns by 4 equal rows. Exactly EIGHT separate realistic toy car illustrations for a preschool car museum. All strict SIDE profile, nose facing RIGHT, TWO wheels visible per vehicle, no perspective. Polished miniature diecast automotive detailing, authentic proportions, accurate panel seams and door handles, distinct rims, glossy highlights, soft studio light, clean edges, opaque glass. Center each whole car INSIDE its individual cell, x centers 25%,75%, y centers 12.5%,37.5%,62.5%,87.5%, car width 40% canvas MAX, leave clear transparent margins between every row and column. No text, no titles, no gridlines, no scenery, no ground or shadows, no people, fully transparent background. Row by row from top to bottom, left then right: 1. pearl white 2020 Toyota GR Yaris 3-door hatchback, one long side door visible, black roof, black rims | metallic graphite 2020 Volkswagen Tiguan SUV. 2. bright sky blue 2013 Volvo V60 Polestar estate station wagon, long roof | vintage sky blue Volkswagen T1 Transporter panel van with solid blue windowless cargo panels, flat nose, round headlamps. 3. pearl silver Mercedes-Benz E-Class W212 sedan | silver 2008 Toyota Camry XV40 sedan. 4. white 2020 BMW X3 SUV | glossy jet black BMW 7 Series F01 four door sedan with silver wheels.",
+    "generatedFile": "exec-4bb9d0cd-dbf9-4fae-a1ab-32ca26676fbc.png",
+    "sheetSha256": "9ddeca45f9994fc8d0cab20d4f46f1d0afc71c105a510711c2b8199f918413fa",
+    "atlasFrame": {
+      "index": 4,
+      "columns": 2,
+      "rows": 4,
+      "bounds": {
+        "left": 0,
+        "top": 627,
+        "width": 627,
+        "height": 313
+      }
+    },
+    "asset": "illustration-CAR221-side",
+    "sha256": "fefa5a828cf0aa8bd5a3b6a72056ad8316299afe720c08fa78b5350dc41ef330",
+    "reference": "https://www.mbusa.com/en/vehicles/class/e-class/sedan"
+  },
+  {
+    "id": "CAR222",
+    "tool": "Built-in GPT Image",
+    "purpose": "Catalogue illustration; independent credited GLB used for 3D and model-derived sprites for gameplay.",
+    "prompt": "Make a square high-resolution transparent game sprite atlas, 2 columns by 4 equal rows. Exactly EIGHT separate realistic toy car illustrations for a preschool car museum. All strict SIDE profile, nose facing RIGHT, TWO wheels visible per vehicle, no perspective. Polished miniature diecast automotive detailing, authentic proportions, accurate panel seams and door handles, distinct rims, glossy highlights, soft studio light, clean edges, opaque glass. Center each whole car INSIDE its individual cell, x centers 25%,75%, y centers 12.5%,37.5%,62.5%,87.5%, car width 40% canvas MAX, leave clear transparent margins between every row and column. No text, no titles, no gridlines, no scenery, no ground or shadows, no people, fully transparent background. Row by row from top to bottom, left then right: 1. pearl white 2020 Toyota GR Yaris 3-door hatchback, one long side door visible, black roof, black rims | metallic graphite 2020 Volkswagen Tiguan SUV. 2. bright sky blue 2013 Volvo V60 Polestar estate station wagon, long roof | vintage sky blue Volkswagen T1 Transporter panel van with solid blue windowless cargo panels, flat nose, round headlamps. 3. pearl silver Mercedes-Benz E-Class W212 sedan | silver 2008 Toyota Camry XV40 sedan. 4. white 2020 BMW X3 SUV | glossy jet black BMW 7 Series F01 four door sedan with silver wheels.",
+    "generatedFile": "exec-4bb9d0cd-dbf9-4fae-a1ab-32ca26676fbc.png",
+    "sheetSha256": "9ddeca45f9994fc8d0cab20d4f46f1d0afc71c105a510711c2b8199f918413fa",
+    "atlasFrame": {
+      "index": 5,
+      "columns": 2,
+      "rows": 4,
+      "bounds": {
+        "left": 627,
+        "top": 627,
+        "width": 627,
+        "height": 313
+      }
+    },
+    "asset": "illustration-CAR222-side",
+    "sha256": "f034d71230b59c6a92812371f01b911ed086684e25f6b53269fe88d8f0afccb9",
+    "reference": "https://pressroom.toyota.com/vehicle/2025-toyota-camry/"
+  },
+  {
+    "id": "CAR223",
+    "tool": "Built-in GPT Image",
+    "purpose": "Catalogue illustration; independent credited GLB used for 3D and model-derived sprites for gameplay.",
+    "prompt": "Make a square high-resolution transparent game sprite atlas, 2 columns by 4 equal rows. Exactly EIGHT separate realistic toy car illustrations for a preschool car museum. All strict SIDE profile, nose facing RIGHT, TWO wheels visible per vehicle, no perspective. Polished miniature diecast automotive detailing, authentic proportions, accurate panel seams and door handles, distinct rims, glossy highlights, soft studio light, clean edges, opaque glass. Center each whole car INSIDE its individual cell, x centers 25%,75%, y centers 12.5%,37.5%,62.5%,87.5%, car width 40% canvas MAX, leave clear transparent margins between every row and column. No text, no titles, no gridlines, no scenery, no ground or shadows, no people, fully transparent background. Row by row from top to bottom, left then right: 1. pearl white 2020 Toyota GR Yaris 3-door hatchback, one long side door visible, black roof, black rims | metallic graphite 2020 Volkswagen Tiguan SUV. 2. bright sky blue 2013 Volvo V60 Polestar estate station wagon, long roof | vintage sky blue Volkswagen T1 Transporter panel van with solid blue windowless cargo panels, flat nose, round headlamps. 3. pearl silver Mercedes-Benz E-Class W212 sedan | silver 2008 Toyota Camry XV40 sedan. 4. white 2020 BMW X3 SUV | glossy jet black BMW 7 Series F01 four door sedan with silver wheels.",
+    "generatedFile": "exec-4bb9d0cd-dbf9-4fae-a1ab-32ca26676fbc.png",
+    "sheetSha256": "9ddeca45f9994fc8d0cab20d4f46f1d0afc71c105a510711c2b8199f918413fa",
+    "atlasFrame": {
+      "index": 6,
+      "columns": 2,
+      "rows": 4,
+      "bounds": {
+        "left": 0,
+        "top": 940,
+        "width": 627,
+        "height": 314
+      }
+    },
+    "asset": "illustration-CAR223-side",
+    "sha256": "6818059da5e2531fc3959dfe4834a592313e9400723a4ff5c6564014cc128dc7",
+    "reference": "https://www.bmwusa.com/vehicles/x-models/x3/sports-activity-vehicle/overview.html"
+  },
+  {
+    "id": "CAR224",
+    "tool": "Built-in GPT Image",
+    "purpose": "Catalogue illustration; independent credited GLB used for 3D and model-derived sprites for gameplay.",
+    "prompt": "Make a square high-resolution transparent game sprite atlas, 2 columns by 4 equal rows. Exactly EIGHT separate realistic toy car illustrations for a preschool car museum. All strict SIDE profile, nose facing RIGHT, TWO wheels visible per vehicle, no perspective. Polished miniature diecast automotive detailing, authentic proportions, accurate panel seams and door handles, distinct rims, glossy highlights, soft studio light, clean edges, opaque glass. Center each whole car INSIDE its individual cell, x centers 25%,75%, y centers 12.5%,37.5%,62.5%,87.5%, car width 40% canvas MAX, leave clear transparent margins between every row and column. No text, no titles, no gridlines, no scenery, no ground or shadows, no people, fully transparent background. Row by row from top to bottom, left then right: 1. pearl white 2020 Toyota GR Yaris 3-door hatchback, one long side door visible, black roof, black rims | metallic graphite 2020 Volkswagen Tiguan SUV. 2. bright sky blue 2013 Volvo V60 Polestar estate station wagon, long roof | vintage sky blue Volkswagen T1 Transporter panel van with solid blue windowless cargo panels, flat nose, round headlamps. 3. pearl silver Mercedes-Benz E-Class W212 sedan | silver 2008 Toyota Camry XV40 sedan. 4. white 2020 BMW X3 SUV | glossy jet black BMW 7 Series F01 four door sedan with silver wheels.",
+    "generatedFile": "exec-4bb9d0cd-dbf9-4fae-a1ab-32ca26676fbc.png",
+    "sheetSha256": "9ddeca45f9994fc8d0cab20d4f46f1d0afc71c105a510711c2b8199f918413fa",
+    "atlasFrame": {
+      "index": 7,
+      "columns": 2,
+      "rows": 4,
+      "bounds": {
+        "left": 627,
+        "top": 940,
+        "width": 627,
+        "height": 314
+      }
+    },
+    "asset": "illustration-CAR224-side",
+    "sha256": "6752fb628eeea3925d0c8da36e76bc97481942059c0a6432e1d60b195ce2d5fc",
+    "reference": "https://www.bmwusa.com/vehicles/7-series/sedan/overview.html"
   }
 ]

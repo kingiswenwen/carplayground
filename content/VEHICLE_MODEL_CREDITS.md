@@ -1,6 +1,6 @@
 # 立体车型来源与许可
 
-68 个独立模型，按真实车型系列去重。模型是作者制作的游戏外观，不是厂商工程数据；图片生成记录另见 catalog-illustrations.json。
+89 个独立模型，按真实车型系列去重。模型是作者制作的游戏外观，不是厂商工程数据；图片生成记录另见 catalog-illustrations.json。
 
 ## CAR01 · 兰博基尼 Revuelto
 
@@ -340,4 +340,109 @@ Authored proportions and textures retained; bounded-error mesh simplification, W
 ## CAR26 · 捷豹 F-Type
 
 [Jaguar F-Type](https://sketchfab.com/3d-models/jaguar-f-type-4dde0628c79c479eb6b71d82248afaa4) · [royjang](https://sketchfab.com/royjang) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls.
+
+## CAR201 · 奥迪 A6
+
+[Audi A6 55 TFSI Quattro (C8)](https://sketchfab.com/3d-models/04925f2cea0c4090a58d13d88e3f16d9) · [Mona x Supercars](https://sketchfab.com/Car2022) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls.
+
+## CAR202 · 奥迪 Q7
+
+[2015 Audi Q7](https://sketchfab.com/3d-models/65917c52e0b24f1289126128600ed7aa) · [razor24](https://sketchfab.com/razor24) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls.
+
+## CAR203 · 奥迪 RS Q8
+
+[2023 Audi RS Q8](https://sketchfab.com/3d-models/c30b4a6ec479473a814d030da10e97a8) · [DisneyCars](https://sketchfab.com/supercarmodels) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls.
+
+## CAR205 · 雪佛兰 Silverado EV
+
+[2024 Chevrolet Silverado EV RST](https://sketchfab.com/3d-models/73a1f1a86dc54b97b1f658daf070460c) · [Ddiaz Design](https://sketchfab.com/ddiaz-design) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Additional credit supplied by author: https://vk.com/album-84830094_265110560.
+
+## CAR206 · 本田 CR-V
+
+[2025 Honda CR-V 1.5 VTEC Turbo CVT](https://sketchfab.com/3d-models/91c6673859444597bf006a0ef8570005) · [Palma123 JAAT](https://sketchfab.com/palma123.jaat) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls.
+
+## CAR208 · 现代 途胜
+
+[2015 Hyundai Tucson](https://sketchfab.com/3d-models/7674a3bd168a451daf73fc0a33d39589) · [razor24](https://sketchfab.com/razor24) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls.
+
+## CAR209 · 吉普 大切诺基
+
+[Jeep Grand Cherokee Trackhawk](https://sketchfab.com/3d-models/none-f8024595e11c48119877c9c7cc554abc) · [David_Holiday](https://sketchfab.com/David_Holiday) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls.
+
+## CAR210 · 起亚 狮铂拓界
+
+[Carro KIA Sportage Xnova360](https://sketchfab.com/3d-models/212016fe1b8b47fda3d0c30e1a22af2f) · [xnova360](https://sketchfab.com/xnova360) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls.
+
+## CAR212 · 梅赛德斯·奔驰 G 63
+
+[Mersedes-Benz G63 AMG](https://sketchfab.com/3d-models/none-e5e2a1d2238048a1a494b3df983c16bb) · [Black Snow](https://sketchfab.com/BlackSnow02) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls.
+
+## CAR213 · 日产 奇骏
+
+[2023 Nissan X-Trail 4x4-i](https://sketchfab.com/3d-models/f9f2cbdacac74ee7acfe1c731195ccaa) · [Ddiaz Design](https://sketchfab.com/ddiaz-design) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Additional credit supplied by author: https://3dwarehouse.sketchup.com/user/u2e1cd68e-d595-4d99-9454-7258360a0f19/NURIEZARCH.
+
+## CAR214 · 斯巴鲁 森林人
+
+[Subaru Forester 2009](https://sketchfab.com/3d-models/925112ae29514dcf89ccf2fc7020338e) · [Nieve5677](https://sketchfab.com/niev) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls.
+
+## CAR215 · 铃木 Carry
+
+[Carry Pickup | Suzuki | Game ready](https://sketchfab.com/3d-models/none-e1654a399b9d448a9a7ce200410ac91d) · [by__Rx](https://sketchfab.com/by__Rx) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls.
+
+## CAR216 · 丰田 普锐斯
+
+[Toyota Prius 2012](https://sketchfab.com/3d-models/04eaf6b288cc466785365b7d985e3b29) · [Doz3](https://sketchfab.com/Doz3) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls.
+
+## CAR217 · 丰田 GR Yaris
+
+[2020 Toyota GR Yaris](https://sketchfab.com/3d-models/44cb958908b94aa5aad0d856994f35a3) · [DisneyCars](https://sketchfab.com/supercarmodels) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls.
+
+## CAR218 · 大众 Tiguan
+
+[Volkswagen Tiguan 2020](https://sketchfab.com/3d-models/fc46a721e21440a2a641750007942a13) · [ItsDiyor](https://sketchfab.com/ItsDiyor) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls.
+
+## CAR219 · 沃尔沃 V60
+
+[Volvo V60 Polestar (2013)](https://sketchfab.com/3d-models/504ce39150fe49c7979f702d5f0f8580) · [Myedsu](https://sketchfab.com/myedsu) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls.
+
+## CAR220 · 大众 Transporter T1
+
+[Volkswagen Transporter T1 - Panel Van](https://sketchfab.com/3d-models/882d41cabe7644a6b53d6760282bf2eb) · [Render at Night](https://sketchfab.com/Render_at_Night) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls.
+
+## CAR221 · 梅赛德斯·奔驰 E 级
+
+[Mersedes-Benz E-class w212](https://sketchfab.com/3d-models/none-820387a848a8449eb6565ff35e74388a) · [Black Snow](https://sketchfab.com/BlackSnow02) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls.
+
+## CAR222 · 丰田 凯美瑞
+
+[Toyota Camry 40](https://sketchfab.com/3d-models/560c174d073f4a10bb153ded41ada8c9) · [Ford mondeo](https://sketchfab.com/tnikita) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls.
+
+## CAR223 · 宝马 X3
+
+[2020 BMW X3](https://sketchfab.com/3d-models/5142078aebec406688e19401985050ec) · [tonielpro520](https://sketchfab.com/tonielpro520) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls.
+
+## CAR224 · 宝马 7 系
+
+[BMW 7-series (F01)](https://sketchfab.com/3d-models/none-0806c39847ae42e5996917f50527dda0) · [Black Snow](https://sketchfab.com/BlackSnow02) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
 Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls.

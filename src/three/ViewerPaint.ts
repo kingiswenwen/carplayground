@@ -4,7 +4,7 @@ import type {VehicleModelSpec} from '../domain/vehicle-models';
 import {getCar} from '../domain/content';
 import type {PaintFinish} from '../domain/showroom-paint';
 
-type PaintSelection={materials:string[];mode:'body'|'masked';mesh?:string;source?:number[];protectedUV?:Record<string,number[][][]>};
+type PaintSelection={materials:string[];mode:'body'|'masked';mesh?:string;separateWheelMaterial?:boolean;source?:number[];protectedUV?:Record<string,number[][][]>};
 type PaintMaterial=T.MeshStandardMaterial|T.MeshBasicMaterial;
 const finishes:Record<PaintFinish,{roughness:number;metalness:number}>={
  gloss:{roughness:.17,metalness:.16},
@@ -50,10 +50,10 @@ export class ViewerPaint{
      Object.assign(shader.uniforms,{viewerPaintEnabled:this.enabled,viewerPaintColor:this.color,viewerPaintRoughness:this.roughness,viewerPaintMetalness:this.metalness,
       viewerPaintMode:new T.Uniform(masked?(neutral?2:1):0),viewerPaintSource:new T.Uniform(sourceHue),
       viewerPaintMin:new T.Uniform(bounds.min),viewerPaintSize:new T.Uniform(size),viewerPaintAlongZ:new T.Uniform(size.z>size.x?1:0),
-      viewerPaintAspect:new T.Uniform(Math.max(size.x,size.z)/Math.max(size.y,.001)),viewerPaintWheels:new T.Uniform(new T.Vector2(wheelPositions[0],wheelPositions[1]))});
+      viewerProtectAxles:new T.Uniform(rule.separateWheelMaterial?0:1),viewerPaintAspect:new T.Uniform(Math.max(size.x,size.z)/Math.max(size.y,.001)),viewerPaintWheels:new T.Uniform(new T.Vector2(wheelPositions[0],wheelPositions[1]))});
      shader.vertexShader='varying vec3 vViewerPaintPosition;\nuniform vec3 viewerPaintMin;\nuniform vec3 viewerPaintSize;\n'+shader.vertexShader;
      shader.vertexShader=shader.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvViewerPaintPosition=((modelMatrix*vec4(transformed,1.0)).xyz-viewerPaintMin)/max(viewerPaintSize,vec3(0.001));');
-     shader.fragmentShader=(mask?'uniform sampler2D viewerPaintMask;\n':'')+'varying vec3 vViewerPaintPosition;\nuniform float viewerPaintEnabled;\nuniform vec3 viewerPaintColor;\nuniform float viewerPaintRoughness;\nuniform float viewerPaintMetalness;\nuniform float viewerPaintMode;\nuniform vec3 viewerPaintSource;\nuniform float viewerPaintAlongZ;\nuniform float viewerPaintAspect;\nuniform vec2 viewerPaintWheels;\n'+shader.fragmentShader;
+     shader.fragmentShader=(mask?'uniform sampler2D viewerPaintMask;\n':'')+'varying vec3 vViewerPaintPosition;\nuniform float viewerPaintEnabled;\nuniform vec3 viewerPaintColor;\nuniform float viewerPaintRoughness;\nuniform float viewerPaintMetalness;\nuniform float viewerPaintMode;\nuniform vec3 viewerPaintSource;\nuniform float viewerPaintAlongZ;\nuniform float viewerProtectAxles;uniform float viewerPaintAspect;\nuniform vec2 viewerPaintWheels;\n'+shader.fragmentShader;
      shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
       float viewerPaintWeight=0.0;
       if(viewerPaintEnabled>0.5){
@@ -72,7 +72,8 @@ export class ViewerPaint{
         float longPaint=mix(vViewerPaintPosition.x,vViewerPaintPosition.z,viewerPaintAlongZ);
         float sidePaint=abs(mix(vViewerPaintPosition.z,vViewerPaintPosition.x,viewerPaintAlongZ)*2.0-1.0);
         float axlePaint=min(length(vec2((longPaint-viewerPaintWheels.x)*viewerPaintAspect,vViewerPaintPosition.y-0.25)),length(vec2((longPaint-viewerPaintWheels.y)*viewerPaintAspect,vViewerPaintPosition.y-0.25)));
-        paintMask*=mix(1.0,smoothstep(0.28,0.35,axlePaint),smoothstep(0.45,0.75,sidePaint));
+        // Only shared wheel/body atlases need extra protection around the axles.
+        paintMask*=mix(1.0,smoothstep(0.28,0.35,axlePaint),viewerProtectAxles*smoothstep(0.45,0.75,sidePaint));
        }
        ${mask?'paintMask*=texture2D(viewerPaintMask,vMapUv).r;':''}
        float paintDetail=0.55+0.45*clamp(highPaint,0.0,1.0);
