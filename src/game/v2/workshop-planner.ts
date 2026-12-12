@@ -65,5 +65,13 @@ export function findSolution(scenario: Scenario, initial = startScenario(scenari
 
 export function nextStoryCommand(scenario: Scenario, state: Snapshot, driver?: string) {
   const direct = driver && findSolution(scenario, state, driver, 4_000);
-  return (direct || findSolution(scenario, state, undefined, 12_000))?.commands[0] ?? null;
+  const next = (direct || findSolution(scenario, state, undefined, 12_000))?.commands[0] ?? null;
+  if (next?.kind !== 'drive') return next;
+  const {blocked, run} = applyCommand(scenario, state, next);
+  if (!blocked || !run) return next;
+  // A partial run can help the search. Show the child the place the car can actually reach.
+  const roads = next.path.roads.slice(0, run.stops.length - 1);
+  const safe = routes(scenario, run.stops[0], run.stops.at(-1)!)
+    .find(path => path.roads.length === roads.length && path.roads.every((road, index) => road === roads[index]));
+  return safe ? {...next, path: safe} : next;
 }

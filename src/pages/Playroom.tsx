@@ -3,7 +3,8 @@ import type {TownLeaveGuard} from '../hooks/useTownNavigation';
 import {PlaySymbol} from '../components/PlaySymbol';
 import {getActivity} from '../domain/content';
 import {newSessionId} from '../domain/session-id';
-import {stepLine} from '../domain/voice-lines';
+import {Pause, Volume2} from '../components/TownIcons';
+import {toyLine, storyPlayLine} from '../domain/voice-lines';
 import {useLearningSession} from '../hooks/useLearningSession';
 import {useWorkshopNarration} from '../hooks/useWorkshopNarration';
 import {rememberStoryPlay} from '../services/pending-story-progress';
@@ -50,7 +51,11 @@ const games = {
 };
 export function Playroom(props: Props) {
   const [round, replay] = useState(0);
-  return <Visit key={round} {...props} round={round} replay={() => replay((n) => n + 1)} />;
+  return <Visit key={round} {...props} round={round} replay={() => {
+    const {storyPlay} = props;
+    if (storyPlay) rememberStoryPlay(storyPlay.book.id, storyPlay.choice.id, false);
+    replay((n) => n + 1);
+  }} />;
 }
 function Visit({
   id,
@@ -122,7 +127,13 @@ function Visit({
   const activity = getActivity(activityFor(id))!;
   const session = useLearningSession(activity, settings, carId, false);
   const play = useToySound(settings.sound);
-  const narration = useWorkshopNarration(stepLine('try'), false);
+  const [progressed, setProgressed] = useState(false);
+  const stage = complete ? 'success' : progressed ? 'progress' : 'intro';
+  const clip = storyPlay ? storyPlayLine(storyPlay.book, storyPlay.choice, stage) : toyLine(id);
+  const narration = useWorkshopNarration(clip, settings.sound);
+  useEffect(() => {
+    if (storyPlay) tell(storyPlay.choice.play[stage]);
+  }, [storyPlay?.choice, stage]);
   useEffect(() => {
     alive.current = true;
     return () => {
@@ -174,7 +185,7 @@ function Visit({
   }, [msg, complete]);
   function help() {
     showGuide();
-    if (settings.sound) narration.toggle(stepLine('try'));
+    narration.toggle(toyLine(id));
   }
   async function saveArt(marks: Mark[], poster: boolean) {
     if (locked.current) return;
@@ -233,9 +244,9 @@ function Visit({
         <div>
           <div className="motor-kicker">
             <i />
-            {storyPlay ? storyPlay.book.title : info.label} · STOP {stationNumber(ticket.station)}
+            {storyPlay ? storyPlay.book.title : info.label + ' · STOP ' + stationNumber(ticket.station)}
           </div>
-          <h1>{ticket.title}</h1>
+          <h1>{storyPlay?.choice.playLabel ?? ticket.title}</h1>
         </div>
       </header>
       <div className="motor-theatre">
@@ -265,19 +276,25 @@ function Visit({
           <Game
             {...{id, carId, round, cue, finish, saveArt, changedArt}}
             replayRound={replay}
+            progress={storyPlay ? () => setProgressed(true) : undefined}
             tone={play}
             gentle={settings.difficulty === 'gentle'}
           />
           {complete && <Confetti />}
         </svg>
-        <div className="motor-caption">
-          {complete ? (
+        <div className="motor-caption" data-story-stage={storyPlay && stage}>
+          {storyPlay ? (
+            <button type="button" className="motor-say" aria-label={narration.listening ? '停止朗读' : '听这一段'}
+              aria-pressed={narration.listening} onClick={() => narration.toggle(narration.listeningId)}>
+              {narration.listening ? <Pause/> : <Volume2/>}
+            </button>
+          ) : complete && !narration.listening ? (
             <span className="motor-say">
               <PlaySymbol name="flag" />
             </span>
           ) : (
-            <button type="button" className="motor-say" onClick={help} aria-label="看小手提示">
-              <PlaySymbol name="hand" />
+            <button type="button" className="motor-say" onClick={help} aria-label={narration.listening ? '停止朗读' : '听玩法'}>
+              {narration.listening ? <Pause/> : <PlaySymbol name="hand" />}
             </button>
           )}
           <strong role="status">{msg}</strong>

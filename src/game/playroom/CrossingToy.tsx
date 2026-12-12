@@ -1,25 +1,28 @@
 import {useState} from 'react';
 import {Face, Flag, Friend, Van} from './PaperArt';
-import {GestureGuide, Toy, type PlayProps} from './Stage';
+import {GestureGuide, Model, Toy, type PlayProps} from './Stage';
 import {usePushRail} from './useToyMotion';
+import {restoreNumber} from './shelf';
 const start = 119,
   stopLine = 185,
   far = 535,
   across = 116;
-export function Crossing({id, cue, finish, replayRound}: PlayProps) {
+export function Crossing({id, carId, cue, finish, replayRound, draft, progress}: PlayProps) {
   const parade = id === 'M04',
     goal = parade ? 3 : 1;
-  const [clear, setClear] = useState(parade),
-    [runs, setRuns] = useState(0),
+  const [clear, setClear] = useState(parade || draft?.initial.clear === true),
+    [runs, setRuns] = useState(draft?.initial.parked === true ? goal : 0),
     [waiting, setWait] = useState(false);
-  const car = usePushRail(start),
-    flock = usePushRail(0);
+  const car = usePushRail(restoreNumber(draft?.initial.carX, start, 80, clear ? far : stopLine)),
+    flock = usePushRail(clear ? across : restoreNumber(draft?.initial.flock, 0, 0, across));
   const done = runs >= goal;
   function clearStreet() {
     if (clear) return;
     flock.put(across);
     setClear(true);
     setWait(false);
+    draft?.save({flock: across, clear: true});
+    progress?.();
     cue('鸭宝宝都到草地上了。轮到小车啦！', 'bell');
   }
   function walk() {
@@ -35,6 +38,7 @@ export function Crossing({id, cue, finish, replayRound}: PlayProps) {
     const n = runs + 1;
     setRuns(n);
     if (n >= goal) {
+      draft?.save({parked: true, carX: far});
       finish(parade ? '三辆彩车都开过啦！' : '小鸭过了街，小车也到家啦。');
     } else {
       car.put(start);
@@ -43,11 +47,13 @@ export function Crossing({id, cue, finish, replayRound}: PlayProps) {
   }
   function sendCar() {
     if (done) {
-      replayRound();
+      if (draft) car.go(car.x > (start + far) / 2 ? start : far, () => draft.save({carX: car.live.current}));
+      else replayRound();
       return;
     }
     const target = clear ? far : stopLine;
     car.go(target, () => {
+      draft?.save({carX: target});
       if (clear) park();
       else {
         setWait(true);
@@ -55,7 +61,7 @@ export function Crossing({id, cue, finish, replayRound}: PlayProps) {
       }
     });
   }
-  const lampLabel = done ? '迎接下一队' : clear ? '放行小车' : '让小鸭过街';
+  const lampLabel = done && !draft ? '迎接下一队' : clear ? '放行小车' : '让小鸭过街';
   return (
     <>
       <path d="M22 239h586v94H22z" fill="#b8b9a0" />
@@ -88,13 +94,14 @@ export function Crossing({id, cue, finish, replayRound}: PlayProps) {
         onGrab={car.grab}
         onTap={sendCar}
         onMove={(_, d) => {
-          if (done) return;
+          if (done && !draft) return;
           const x = car.move(d.x, 80, clear ? far : stopLine);
           setWait(!clear && x >= stopLine);
         }}
         onDrop={(_, d) => {
-          if (done) return;
+          if (done && !draft) return;
           const x = car.move(d.x, 80, clear ? far : stopLine);
+          draft?.save({carX: x});
           if (clear && x >= far - 17) {
             car.put(far);
             park();
@@ -105,7 +112,7 @@ export function Crossing({id, cue, finish, replayRound}: PlayProps) {
         }}
         onCancel={car.cancel}
       >
-        <Van s={0.8} color={parade && runs % 2 ? '#438d98' : '#de8055'} />
+        {parade ? <Van s={0.8} color={parade && runs % 2 ? '#438d98' : '#de8055'} /> : <Model carId={carId} w={148}/> }
         {parade && <Flag x={-38} y={-37} s={0.55} color={runs % 2 ? '#438d98' : '#de8055'} />}{' '}
         {waiting && !clear && (
           <g transform="translate(-4 -69)">
@@ -137,7 +144,10 @@ export function Crossing({id, cue, finish, replayRound}: PlayProps) {
             if (!clear) flock.move(-d.y, 0, across);
           }}
           onDrop={(_, d) => {
-            if (!clear && flock.move(-d.y, 0, across) >= across - 14) clearStreet();
+            if (clear) return;
+            const moved = flock.move(-d.y, 0, across);
+            if (moved >= across - 14) clearStreet();
+            else draft?.save({flock: moved});
           }}
           onCancel={flock.cancel}
         >
@@ -152,7 +162,7 @@ export function Crossing({id, cue, finish, replayRound}: PlayProps) {
         label={lampLabel}
         w={110}
         h={140}
-        onTap={done ? replayRound : clear ? sendCar : walk}
+        onTap={done && !draft ? replayRound : clear ? sendCar : walk}
       >
         <rect
           x="-35"

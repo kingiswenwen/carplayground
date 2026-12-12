@@ -16,7 +16,7 @@ function Token({i, size = 1}: {i: number; size?: number}) {
     </g>
   );
 }
-export function Garage({id, gentle, cue, finish, round}: PlayProps) {
+export function Garage({id, gentle, cue, finish, progress, round}: PlayProps) {
   const stencil = id === 'M02',
     long = id === 'M03' || id === 'D02';
   const total = stencil ? 3 : 2;
@@ -36,7 +36,10 @@ export function Garage({id, gentle, cue, finish, round}: PlayProps) {
     setParked((b) => [...b, i]);
     if (parked.length + 1 === total)
       finish(id === 'L03' ? '晚安！两座小房子的灯亮起来了。' : '车车都有自己的位置啦。');
-    else cue(stencil ? '刷！一个车位画好了。' : '叮！小车到家啦。', 'roll');
+    else {
+      if (!parked.length) progress?.();
+      cue(stencil ? '刷！一个车位画好了。' : '叮！小车到家啦。', 'roll');
+    }
   }
   function pick(side: Pick['side'], i: number) {
     if (parked.includes(i)) return;
@@ -212,7 +215,7 @@ function Cargo({name}: {name: string}) {
     );
   return <image href={symbolImage(name)} x="-35" y="-35" width="70" height="70" />;
 }
-export function Picnic({id, gentle, cue, finish, tone}: PlayProps) {
+export function Picnic({id, gentle, cue, finish, progress, tone}: PlayProps) {
   const options = loads[id] ?? loads.H01,
     need = id === 'C03' ? 1 : options.length,
     rain = id === 'S03',
@@ -239,6 +242,7 @@ export function Picnic({id, gentle, cue, finish, tone}: PlayProps) {
     rail.stop();
     hold(undefined);
     pack((old) => [...old, i]);
+    if (bag.length + 1 === need && (!rain || shelter)) progress?.();
     ask(false);
     cue(names[options[i]] + (options[i] === 'rabbit' ? '坐到窗边啦！' : '装上车啦！'), 'pop');
   }
@@ -257,7 +261,7 @@ export function Picnic({id, gentle, cue, finish, tone}: PlayProps) {
     );
   }
   function arrived() {
-    cue(passenger ? '到啦！点点朋友，请它下车。' : '到啦！点点车或野餐垫卸货。', 'roll');
+    cue(rain ? '到画室啦，点点车，把彩纸送给朋友。' : passenger ? '到啦！点点朋友，请它下车。' : '到啦！点点车或野餐垫卸货。', 'roll');
   }
   function send() {
     if (delivered) {
@@ -289,9 +293,9 @@ export function Picnic({id, gentle, cue, finish, tone}: PlayProps) {
           <path d="M51 151v109" stroke="#937858" strokeWidth="7" />
         </>
       )}
-      <Cabin x={532} y={221} s={0.85} />
+      <Cabin x={532} y={221} s={0.85} color={rain ? "#9874b8" : undefined} />
       <Friend x={548} y={224} s={0.73} wave={delivered} />
-      <Toy p={{x: 451, y: 329}} w={205} h={100} label="去野餐垫交给朋友" onTap={send}>
+      <Toy p={{x: 451, y: 329}} w={205} h={100} label={rain ? '给画室送彩纸' : '去野餐垫交给朋友'} onTap={send}>
         <path d="m-82-30 162 2 26 60H-108z" fill="#d99172" stroke="#f6d9a5" strokeWidth="5" />
         <path
           d="m-69-30-12 60m49-60-5 60m46-60 3 60m38-60 13 60m-157-42h184m-190 22h198"
@@ -310,7 +314,7 @@ export function Picnic({id, gentle, cue, finish, tone}: PlayProps) {
         p={{x: rail.x, y: 241}}
         w={210}
         h={116}
-        label={delivered ? '推车再兜一圈' : ready && atDoor ? '让伙伴下车或卸货' : '推着小车去野餐'}
+        label={delivered ? '推车再兜一圈' : ready && atDoor ? '让伙伴下车或卸货' : rain ? '推车去画室' : '推着小车去野餐'}
         hint={ready && !delivered}
         slide={!atDoor}
         onGrab={rail.grab}
@@ -399,6 +403,7 @@ export function Picnic({id, gentle, cue, finish, tone}: PlayProps) {
           hint={bag.length >= need}
           onTap={() => {
             cover(true);
+            if (bag.length >= need) progress?.();
             ask(false);
             cue('嗒！雨点落在伞上啦。', 'splash');
           }}
@@ -411,7 +416,7 @@ export function Picnic({id, gentle, cue, finish, tone}: PlayProps) {
     </>
   );
 }
-export function Wheels({id, gentle, cue, finish}: PlayProps) {
+export function Wheels({id, gentle, cue, finish, progress}: PlayProps) {
   const [fitted, setFitted] = useState<{wheel: number; slot: number}[]>([]),
     [loose, setLoose] = useState<{i: number; p: Point}>(),
     [run, setRun] = useState(false);
@@ -423,6 +428,7 @@ export function Wheels({id, gentle, cue, finish}: PlayProps) {
   function fit(wheel: number, slot: number) {
     setLoose(undefined);
     setFitted([...fitted, {wheel, slot}]);
+    if (fitted.length === 1) progress?.();
     cue(fitted.length ? '装好了，推推小车去试跑。' : '咔嗒！轮子扣上啦。', 'click');
   }
   function test() {
@@ -500,7 +506,7 @@ export function Wheels({id, gentle, cue, finish}: PlayProps) {
 }
 export {Crossing} from './CrossingToy';
 
-export function Studio({id, carId, cue, finish, saveArt, changedArt}: PlayProps) {
+export function Studio({id, carId, cue, finish, progress, saveArt, changedArt}: PlayProps) {
   const tracks = id === 'A02',
     poster = !tracks;
   const [ink, setInk] = useState(0),
@@ -513,7 +519,7 @@ export function Studio({id, carId, cue, finish, saveArt, changedArt}: PlayProps)
   function draw(raw: Point, force = false) {
     const pt = {x: limit(raw.x, 62, 578), y: limit(raw.y, 51, 282)};
     if (!force && last.current && distance(last.current, pt) < (tracks ? 12 : 37)) return;
-    changedArt();
+    changedArt?.();
     last.current = pt;
     setPos(pt);
     const mark: Mark = {
@@ -524,7 +530,9 @@ export function Studio({id, carId, cue, finish, saveArt, changedArt}: PlayProps)
     };
     work.current = [...work.current.slice(-299), mark];
     setMarks(work.current);
-    if (tracks && !recorded.current && work.current.length >= 3) {
+    if (work.current.length === 1) progress?.();
+    // In the picture book the camera is the last action of both stories.
+    if (tracks && !progress && !recorded.current && work.current.length >= 3) {
       recorded.current = true;
       finish('这条彩色小路，是你画出来的！');
     }
@@ -532,7 +540,7 @@ export function Studio({id, carId, cue, finish, saveArt, changedArt}: PlayProps)
   function picture() {
     setFlash((n) => n + 1);
     finish(tracks ? '轮印画好啦！' : '咔嚓！小车和你的布景在一起啦。');
-    saveArt(sampleTrip(work.current, 100), poster);
+    saveArt?.(sampleTrip(work.current, 100), poster);
   }
   return (
     <>

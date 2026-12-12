@@ -2,7 +2,7 @@ import {z} from 'zod';
 import {activityIds} from '../src/domain/content-ids';
 import {getCar} from '../src/domain/content';
 import {
-  storyBooks, storyIdPattern, storyPalettes, type StoryChoice, type StoryMilestone,
+  storyBooks, storyIdPattern, storyPalettes, storyToyActivities, type StoryChoice, type StoryMilestone, type StoryToy,
 } from '../src/domain/story-books';
 import {getMission} from '../src/game/v2/missions';
 import {maximumWorkshopRuns, type Scenario} from '../src/game/v2/rules';
@@ -23,6 +23,7 @@ const milestone = z.discriminatedUnion('kind', [
 const choice = z.strictObject({
   id: z.string().regex(/^[a-z][a-z0-9-]{0,15}$/),
   label: title, symbol: assetName, activity: z.enum(activityIds), playLabel: title, result: frame,
+  toy: z.enum(Object.keys(storyToyActivities) as StoryToy[]).optional(),
   play: z.strictObject({intro: copy, progress: copy, success: copy}), ending: copy,
   milestones: z.array(milestone).min(1).max(8),
   landmarks: z.record(key, title).optional(),
@@ -49,6 +50,9 @@ function validMilestone(event: StoryMilestone, scenario: Scenario) {
 }
 
 function checkChoice(storyId: string, option: StoryChoice) {
+  if (option.toy && storyToyActivities[option.toy] !== option.activity) {
+    throw Error(`绘本 ${storyId}/${option.id} 的玩具和活动编号不一致`);
+  }
   const mission = getMission(option.activity);
   if (!mission) throw Error(`绘本 ${storyId}/${option.id} 引用了不存在的玩法`);
   const scenario = mission.scenarios[0];

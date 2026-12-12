@@ -5,7 +5,7 @@ import {distance, limit, type Point} from './shelf';
 import {useToyGlide, usePushRail} from './useToyMotion';
 export const towGeometry = {start: 146, hitch: 292, stuck: 458, dry: 306, cable: 186};
 export const towedX = (lead: number, previous: number) => Math.min(previous, lead + towGeometry.cable);
-export function Tow({carId, cue, finish, gentle, replayRound}: PlayProps) {
+export function Tow({carId, cue, finish, progress, gentle, replayRound}: PlayProps) {
   const g = towGeometry,
     lead = usePushRail(g.start),
     glide = useToyGlide();
@@ -22,6 +22,7 @@ export function Tow({carId, cue, finish, gentle, replayRound}: PlayProps) {
   function connect() {
     setHook(undefined);
     latch(true);
+    progress?.();
     call(false);
     cue('咔！拖钩扣住了。往干路拉一拉。', 'click');
   }

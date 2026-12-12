@@ -1,69 +1,64 @@
 import {expect, type Page} from '@playwright/test';
-import {applyCommand, routes, startScenario, type Command, type Scenario, type Snapshot} from '../../src/game/v2/rules';
-import {getMission} from '../../src/game/v2/missions';
-import {storyWorkshopScenario, type StoryPlay} from '../../src/game/v2/story-workshop';
-import {findSolution} from '../town-workshop-solver';
+import {tickets, type ToyId} from '../../src/game/playroom/shelf';
 
-export async function playCommand(page: Page, scenario: Scenario, state: Snapshot, command: Command) {
-  const vehicle = scenario.vehicles.find(item => item.id === command.vehicle)!;
-  const board = page.locator('.workshop-board');
-  const actor = board.getByRole('button', {name: vehicle.title, exact: true});
-  if (!scenario.experiment && await actor.getAttribute('aria-pressed') !== 'true') await actor.click();
-  switch (command.kind) {
-    case 'drive': {
-      if (scenario.testTrack) {
-        await page.getByRole('button', {name: '试跑', exact: true}).click();
-        break;
-      }
-      const destination = command.path.stops.at(-1)!;
-      const stop = scenario.stops.find(item => item.id === destination)!;
-      await board.getByRole('button', {name: stop.title, exact: true}).click();
-      if (routes(scenario, state.cars[vehicle.id], destination).length > 1) {
-        await page.locator(`.workshop-actions [data-route="${command.path.roads.join('/')}"]`).click();
+export const toyButton = (page: Page, name: string) => page.getByRole('button', {name, exact:true});
+export async function finishToy(page: Page, id: ToyId) {
+  const room = page.locator('.motor-room');
+  await expect(room).toHaveAttribute('data-toy', id);
+  const tap = async (...names: string[]) => {
+    for (const name of names) await toyButton(page, name).click();
+  };
+  switch(tickets[id].station) {
+    case 'wash':
+      for (const [state, tool] of [['mud','拿海绵擦泥巴'],['foam','拿花洒冲泡泡']]) {
+        const spots = room.locator('[data-wash-patch="'+state+'"]');
+        for (let n = await spots.count(); n > 0; n = await spots.count()) {
+          await tap(tool);
+          expect(await spots.count()).toBeLessThan(n);
+        }
       }
       break;
-    }
-    case 'choose': {
-      const control = scenario.controls!.find(item => item.id === command.control)!;
-      const option = control.options.find(item => item.id === command.choice)!;
-      await page.getByRole('group', {name: control.title, exact: true}).getByRole('button', {name: option.title, exact: true}).click();
+    case 'bridge':
+      if (id==='T03') await tap('转动第1块路','转动第2块路','转动第3块路');
+      else await tap('铺上星星木板','铺上叶子木板','铺上太阳木板');
+      await tap('推车过桥');
+      break;
+    case 'garage':
+      if (id==='M02') await tap('印出第1个车位','印出第2个车位','印出第3个车位');
+      else await tap('星星车棚','送星星车回家','送叶子车回家','叶子车棚');
+      break;
+    case 'picnic': {
+      const loads:Record<string,string[]>={E02:['兔兔'],C02:['蛋糕'],C03:['恐龙玩偶'],H01:['苹果','野餐包'],L01:['兔兔','水壶'],S03:['彩纸']};
+      if (id==='S03') await tap('撑起雨伞');
+      for (const item of loads[id]) await tap('让'+item+'上车');
+      await tap(id==='S03'?'推车去画室':'推着小车去野餐','让伙伴下车或卸货');
       break;
     }
-    case 'test':
-      await page.getByRole('button', {name: scenario.experiment?.lamp ? '打开车灯试一试' : '放开小车', exact: true}).click();
+    case 'ramp':
+      await tap('拉小车，松手起跳');
+      await expect(toyButton(page,'拉小车，松手起跳')).toBeVisible();
+      await tap(id==='P01'?'换成光滑路面':'换成软沙路面','拉小车，松手起跳');
+      break;
+    case 'light':
+      await tap('照亮第1位朋友','照亮第2位朋友','照亮第3位朋友');
+      break;
+    case 'studio':
+      await tap(id==='A02'?'推车画轮印':'在纸上印图案','拍照存进车库');
+      await expect(page.getByRole('link',{name:/已存到车库/})).toBeVisible();
       break;
     case 'tow':
-      await page.getByRole('button', {name: '帮爱车脱困', exact: true}).click();
+      await tap('把拖钩送给伙伴','拉出泥坑');
       break;
-    case 'load':
-    case 'unload': {
-      const cargo = scenario.cargo!.find(item => item.id === command.cargo)!;
-      const label = cargo.passenger ? `请${cargo.title}${command.kind === 'load' ? '上' : '下'}车` : (command.kind === 'load' ? '装上' : '卸下') + cargo.title;
-      await page.getByRole('button', {name: label, exact: true}).click();
+    case 'wheels':
+      await tap('装上第2个轮胎','装上第1个轮胎','让小车试跑');
       break;
-    }
+    case 'crossing':
+      if (id==='M04') {
+        for(let n=1;n<=3;n++){
+          await tap('放行小车');
+          await expect(room.locator('[aria-label="经过了'+n+'辆彩车"]')).toBeAttached();
+        }
+      } else await tap('带鸭宝宝过斑马线','放行小车');
   }
-}
-
-export async function solveMission(page: Page, missionId: string, storyPlay?: StoryPlay) {
-  const scenario = storyWorkshopScenario(getMission(missionId)!.scenarios[0], storyPlay);
-  let state = startScenario(scenario);
-  for (const command of findSolution(scenario)!.commands) {
-    await playCommand(page, scenario, state, command);
-    state = applyCommand(scenario, state, command).state;
-  }
-  await expect(page.locator('.workshop-finish')).toBeVisible();
-}
-
-export async function followStoryGuide(page: Page) {
-  const guide = page.getByRole('region', {name: '下一步'});
-  const next = guide.getByRole('link', {name: '继续故事', exact: true});
-  for (let i = 0; i < 22; i++) {
-    const action = guide.locator('button[data-story-action]:not(:disabled)');
-    await expect(action.first().or(next)).toBeVisible();
-    if (await next.isVisible()) return;
-    const suggested = action.filter({visible: true}).and(guide.locator('[data-emphasized="true"]')).first();
-    await (await suggested.isVisible() ? suggested : action.first()).click();
-  }
-  await expect(next).toBeVisible();
+  await expect(room).toHaveAttribute('data-complete','true');
 }

@@ -1,126 +1,19 @@
-import {useEffect, useRef, useState, type CSSProperties} from 'react';
-import {Model, Toy, type PlayProps} from './Stage';
-import {Face, Flag, Spark, Van} from './PaperArt';
-import {distance, jumpDistance, limit, type Point} from './shelf';
+import {useRef, useState} from 'react';
+import {Toy, type PlayProps} from './Stage';
+import {Face, Spark, Van} from './PaperArt';
+import {distance, limit, type Point} from './shelf';
 
 export {Wash} from './WashToy';
 export {Bridge} from './BridgeToy';
 
-export function Ramp({id, carId, cue, finish}: PlayProps) {
-  const [pull, setPull] = useState(0),
-    [sand, setSand] = useState(id === 'P01'),
-    [flights, setFlights] = useState<{x: number; sand: boolean; start: number}[]>([]),
-    [flying, setFlying] = useState(false);
-  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  useEffect(() => () => clearTimeout(timer.current), []);
-  function launch(strength: number, release = 0) {
-    if (flying) return;
-    const run = {x: 164 + jumpDistance(strength, sand), sand, start: release};
-    setPull(0);
-    setFlying(true);
-    setFlights((old) => [...old.slice(-1), run]);
-    cue('嗖——小车飞起来啦！', 'roll');
-    timer.current = setTimeout(() => {
-      setFlying(false);
-      if (flights.length) finish('两面小旗，留下了两次落脚的地方。');
-      else cue('小旗留下来了，再拉一次试试。', 'bell');
-    }, 1320);
-  }
-  const last = flights.at(-1);
-  return (
-    <>
-      <path d="M74 281q119 0 168-53l4 56z" fill="#bd8154" />
-      <path d="M70 277q112 3 173-53" fill="none" stroke="#ffe6ab" strokeWidth="9" strokeLinecap="round" />
-      <path d="M268 279h350" stroke={sand ? '#dca769' : '#839a92'} strokeWidth="22" strokeLinecap="round" />
-      {flights.map((f, i) => (
-        <Flag key={i} x={f.x} y={283} s={0.57} color={i === 0 ? '#dc6f56' : '#378f94'} />
-      ))}
-      {!flying && (
-        <>
-          <path
-            d={`M192 256Q${166 - pull} ${270 + pull / 5} ${148 - pull} 250`}
-            stroke="#d17558"
-            strokeWidth="8"
-            fill="none"
-          />
-          <Toy
-            label="拉小车，松手起跳"
-            p={{x: 164 - pull, y: 237 + (pull < 0 ? pull * 0.28 : pull * 0.08)}}
-            w={195}
-            h={135}
-            hint={pull === 0}
-            slide
-            onMove={(_, d) => setPull(limit(-d.x, -75, 95))}
-            onDrop={(_, d) => {
-              if (Math.abs(d.x) < 5) {
-                setPull(0);
-                return;
-              }
-              launch(limit(Math.abs(d.x), 4, 120), limit(-d.x, -75, 95));
-            }}
-            onCancel={() => setPull(0)}
-            onTap={() => launch(70)}
-          >
-            <Model carId={carId} w={187} />
-          </Toy>
-        </>
-      )}
-      {flying && last && (
-        <g transform="translate(164 237)">
-          <g
-            className="toy-fly"
-            style={
-              {
-                '--release-x': `${-last.start}px`,
-                '--release-y': `${last.start * (last.start < 0 ? 0.28 : 0.08)}px`,
-                '--jump-x': `${last.x - 164}px`,
-                '--half-x': `${(last.x - 164) * 0.5}px`,
-              } as CSSProperties
-            }
-          >
-            <Model carId={carId} w={187} />
-          </g>
-        </g>
-      )}
-      {([true, false] as const).map((soft, i) => (
-        <Toy
-          key={String(soft)}
-          p={{x: 388 + i * 115, y: 349}}
-          w={103}
-          h={90}
-          label={soft ? '换成软沙路面' : '换成光滑路面'}
-          onTap={() => {
-            if (flying) return;
-            setSand(soft);
-            cue(soft ? '换上软沙路。' : '换上光滑路。', 'click');
-          }}
-        >
-          <rect
-            x="-47"
-            y="-27"
-            width="94"
-            height="54"
-            rx="24"
-            fill={sand === soft ? '#f7d28c' : '#fff1d0'}
-            stroke={sand === soft ? '#967a47' : '#c5b38b'}
-            strokeWidth={sand === soft ? 4 : 2}
-          />
-          {soft ? (
-            <path d="M-23 9q16-30 45 0z" fill="#b98b59" />
-          ) : (
-            <path d="M-21 6h42m-36-10h30" stroke="#76958e" strokeWidth="6" strokeLinecap="round" />
-          )}
-        </Toy>
-      ))}
-    </>
-  );
-}
+export {Ramp} from './RampToy';
+
 const friends = [
   {x: 133, y: 213},
   {x: 325, y: 157},
   {x: 512, y: 227},
 ];
-export function Night({cue, finish}: PlayProps) {
+export function Night({cue, finish, progress}: PlayProps) {
   const [lamp, setLamp] = useState<Point>({x: 218, y: 295}),
     [seen, setSeen] = useState<number[]>([]),
     [shadows, setShadows] = useState<number[]>([]);
@@ -131,6 +24,7 @@ export function Night({cue, finish}: PlayProps) {
     const i = friends.findIndex((f) => distance(f, p) < 66);
     if (i < 0 || found.current.has(i)) return;
     found.current.add(i);
+    if (found.current.size === 1) progress?.();
     setSeen([...found.current]);
     setShadows((old) => [...old.slice(-1), shadowAt(p)]);
     if (found.current.size === 3) finish('三位朋友都找到了！萤火虫来带路啦。');

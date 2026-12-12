@@ -135,7 +135,7 @@ export function Van({
   y?: number;
   s?: number;
   color?: string;
-  animal?: 'rabbit' | 'bear';
+  animal?: 'rabbit' | 'bear' | null;
   luggage?: boolean;
   wheels?: boolean;
 }) {
@@ -148,9 +148,9 @@ export function Van({
       />
       <path d="M-84-32q0-9 9-9h46v33h-56zm68-9h26q10 0 16 10L42-8h-58z" fill="#c9e9dc" />
       <path d="M-75-37h12l-18 23h-4v-10zm63 2h10l-12 17v-14" fill="#eff5d8" opacity=".85" />
-      <g transform="translate(8 -16) scale(.48)">
+      {animal && <g transform="translate(8 -16) scale(.48)">
         <Face animal={animal} />
-      </g>
+      </g>}
       <path d="M-92 1h162v8H-93z" fill="#ffe2a6" />
       <path d="M-21-42h1v65h-2zM49-4l2 24" fill="none" stroke={outline} opacity=".3" strokeWidth="2" />
       <rect x="-12" y="-3" width="10" height="3" rx="1.5" fill={outline} />

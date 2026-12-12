@@ -102,9 +102,13 @@ function Jet({to, from}: {to: Point; from: Point}) {
   );
 }
 
-export function Wash({carId, cue, finish, round, tone, replayRound}: PlayProps) {
-  const spots = useMemo(() => dirtSpots(round), [round]);
-  const [patches, setPatches] = useState<Patch[]>(newMud),
+export function Wash({carId, cue, finish, progress, round, tone, replayRound, draft}: PlayProps) {
+  const lap = typeof draft?.initial.lap === 'number' ? draft.initial.lap : round;
+  const spots = useMemo(() => dirtSpots(lap), [lap]);
+  const [patches, setPatches] = useState<Patch[]>(() => {
+    const saved = draft?.initial.patches;
+    return Array.isArray(saved) && saved.length === spots.length && saved.every(value => ['mud', 'wet', 'foam', 'clean'].includes(value)) ? saved : newMud();
+  }),
     state = useRef(patches);
   const [held, show] = useState<{tool: WashTool; tip: Point} | null>(null),
     [selected, select] = useState<WashTool>('sponge');
@@ -125,6 +129,8 @@ export function Wash({carId, cue, finish, round, tone, replayRound}: PlayProps) 
     if (!next.some((v, i) => v !== prev[i])) return;
     state.current = next;
     setPatches(next);
+    draft?.save({patches: next, lap});
+    if (next.includes('foam')) progress?.();
     if (next.every((v) => v === 'clean')) finish('亮晶晶！要不要再去踩个泥坑？');
     else if (tool === 'sponge')
       cue(
@@ -229,7 +235,7 @@ export function Wash({carId, cue, finish, round, tone, replayRound}: PlayProps) 
         <rect x="-230" y="-69" width="460" height="138" rx="38" fill="transparent" />
       </Toy>
       {spots.map((pt, i) => (
-        <g key={i} transform={at(pt)} pointerEvents="none">
+        <g key={i} transform={at(pt)} data-wash-patch={patches[i]} pointerEvents="none">
           <Mud index={i} patch={patches[i]} />
         </g>
       ))}

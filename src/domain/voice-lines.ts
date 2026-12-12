@@ -11,6 +11,7 @@ export const storyPlayLine = (book: StoryBook, choice: StoryChoice, part: StoryP
   `scene-${book.id}-${choice.id}-${part}`;
 export const workshopLine = (mission: string, scenario: string, part: 'prompt' | 'success') =>
   `guide-${mission}-${scenario}-${part}`;
+export const toyLine = (id: string) => `toy-${id}`;
 export const seatLine = {id: 'word-seat', text: '座椅。Seat.'};
 export const vehicleTypeLine = (text: string) => `type-${[...text].map(char => char.codePointAt(0)!.toString(16)).join('-')}`;
 export const storyChoiceLine = (book: StoryBook, choice: StoryChoice) => `branch-${book.id}-${choice.id}`;

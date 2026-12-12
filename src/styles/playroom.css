@@ -910,7 +910,7 @@ button.motor-say {
   .toy-hand {
     opacity: 1;
   }
-  .toy-rain,
+  .toy-rain { animation: none; }
   .toy-confetti,
   .toy-flash {
     display: none;

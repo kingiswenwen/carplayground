@@ -49,7 +49,7 @@ test('独立游戏使用固定录音，静音时能主动听完并继续操作',
   await page.goto('/#/play/H01?car=CAR01');
   const guide = page.getByRole('button', {name: '听玩法', exact: true});
   await expect(guide).toBeVisible();
-  const recording = page.waitForRequest(request => /guide-H01-base-prompt-female(?:-[\w-]+)?\.mp3$/.test(new URL(request.url()).pathname));
+  const recording = page.waitForRequest(request => /toy-H01(?:-[\w-]+)?\.mp3$/.test(new URL(request.url()).pathname));
   await guide.click();
   await recording;
   await expect.poll(() => playing(page)).toBe(1);
@@ -58,7 +58,7 @@ test('独立游戏使用固定录音，静音时能主动听完并继续操作',
   await expect(page.getByRole('button', {name: '开启声音', exact: true})).toBeVisible();
 });
 
-test('故事棋盘可以边听边操作，旁白等当前一句播完再更新', async ({page}) => {
+test('故事玩具可以边听边操作，旁白等当前一句播完再更新', async ({page}) => {
   await page.emulateMedia({reducedMotion: 'reduce'});
   await page.goto('/#/stories/ST03?step=1');
   const sound = page.getByRole('button', {name: '开启声音', exact: true});
@@ -68,12 +68,12 @@ test('故事棋盘可以边听边操作，旁白等当前一句播完再更新',
   await intro;
   await expect.poll(() => playing(page)).toBe(1);
   const previous = await soundId(page);
-  await page.getByRole('button', {name: '打开车灯试一试', exact: true}).click();
-  await expect(page.getByRole('complementary', {name: '故事旁白'})).toHaveAttribute('data-story-stage', 'progress');
+  await page.getByRole('button', {name: '照亮第1位朋友', exact: true}).click();
+  await expect(page.locator('.motor-caption')).toHaveAttribute('data-story-stage', 'progress');
   expect(await soundId(page)).toBe(previous);
   await expect.poll(() => soundId(page), {timeout: 14_000}).not.toBe(previous);
   await expect.poll(() => playing(page)).toBe(1);
-  await page.getByRole('button', {name: '停止下一步提示', exact: true}).click();
+  await page.getByRole('button', {name: '停止朗读', exact: true}).click();
   await expect.poll(() => playing(page)).toBe(0);
 });
 
@@ -93,7 +93,7 @@ test('全站男声设置刷新后贯穿绘本、游戏、车型与车名，切�
   await page.goto('/#/stories/ST01');
   await verifyPlayback('听这一幕', /reader-ST01-0-male(?:-[\w-]+)?\.mp3$/);
   await page.goto('/#/play/H01?car=CAR01');
-  await verifyPlayback('听玩法', /guide-H01-base-prompt(?:-[\w-]{8})?\.mp3$/);
+  await verifyPlayback('听玩法', /toy-H01-male(?:-[\w-]{8})?\.mp3$/);
   await page.goto('/#/cars/CAR165');
   await verifyPlayback('听车身类型：小型掀背车', /type-5c0f-578b-6380-80cc-8f66-male(?:-[\w-]+)?\.mp3$/);
   await verifyPlayback('听车名', /vehicle-name-CAR165-male(?:-[\w-]+)?\.mp3$/);

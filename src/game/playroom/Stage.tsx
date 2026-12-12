@@ -6,15 +6,18 @@ import {Van} from './PaperArt';
 import {gestureSlop} from './handling';
 
 export type Beat = 'pop' | 'splash' | 'roll' | 'bell' | 'click' | 'low' | 'middle' | 'high';
+export type ToyDraft = {initial: Record<string, unknown>; save: (change: Record<string, unknown>) => void};
 export type PlayProps = {
+  progress?: () => void;
+  draft?: ToyDraft;
   id: ToyId;
   carId: string;
   gentle: boolean;
   cue: (message: string, beat?: Beat) => void;
   finish: (message: string) => void;
   tone?: (beat: Beat) => void;
-  saveArt: (marks: Mark[], poster: boolean) => void;
-  changedArt: () => void;
+  saveArt?: (marks: Mark[], poster: boolean) => void;
+  changedArt?: () => void;
   round: number;
   replayRound: () => void;
 };

@@ -1,0 +1,13 @@
+@import './playroom.css';
+
+@media (prefers-reduced-motion: no-preference) {
+  .garden-sprout path {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    animation: garden-sprout 360ms cubic-bezier(.22,.68,.35,1) both;
+  }
+  @keyframes garden-sprout {
+    from { transform: scaleY(.3); opacity: .34; }
+    to { transform: scaleY(1); opacity: 1; }
+  }
+}

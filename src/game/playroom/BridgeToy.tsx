@@ -41,7 +41,7 @@ function RequestBoard({i}: {i: number}) {
   );
 }
 
-export function Bridge({id, carId, gentle, cue, finish, tone}: PlayProps) {
+export function Bridge({id, carId, gentle, cue, finish, progress, tone}: PlayProps) {
   const rotate = id === 'T03';
   // A placed plank retains the child's chosen pattern, not the slot's index.
   const [slots, setSlots] = useState<(number | null)[]>([null, null, null]);
@@ -104,7 +104,7 @@ export function Bridge({id, carId, gentle, cue, finish, tone}: PlayProps) {
     const here = position.current;
     if (!full && here >= last - 1) {
       wait(true);
-      cue('前轮停在缺口边，放一块木板就能往前开。', 'click');
+      cue(rotate ? '前轮停在缺口边，转一转横着的路块。' : '前轮停在缺口边，放一块木板就能往前开。', 'click');
       return;
     }
     if (full && here >= deck.end - 2 && !reached.current) {
@@ -160,6 +160,7 @@ export function Bridge({id, carId, gentle, cue, finish, tone}: PlayProps) {
     const s = [...slots];
     s[slot] = piece;
     setSlots(s);
+    if (s.every((n) => n !== null)) progress?.();
     setDrag(undefined);
     wait(false);
     setRing((old) => ({key: slot, seq: old.seq + 1}));
@@ -238,7 +239,7 @@ export function Bridge({id, carId, gentle, cue, finish, tone}: PlayProps) {
         </g>
       )}
       <Flag x={587} y={222} s={0.72} />
-      {rotate && (
+      {(rotate || id === 'H02') && (
         <g transform="translate(484 102)">
           <path d="M0 9q-25 39 4 64" fill="none" stroke="#f9e7b7" strokeWidth="3" />
           <path d="m0-23 28 21-26 28-27-27z" fill="#da775d" />
