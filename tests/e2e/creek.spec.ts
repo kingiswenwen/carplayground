@@ -28,6 +28,18 @@ async function point(stage: Locator, x: number, y: number) {
 
 test.describe('溪谷触摸', () => {
   test.use({viewport:{width:320,height:720}, hasTouch:true, reducedMotion:'reduce'});
+  test('新车第一次点泥坑只走一趟，停在手指下不会触发第二次点击',async({page})=>{
+    await page.addInitScript(() => localStorage.setItem('carplayground-active-car-v1', 'CAR217'));
+    await page.goto('/#/explore');
+    const mat = page.locator('.mat-field');
+    await expect(mat.locator('.mat-car image')).toHaveAttribute('href',/car217/i);
+    await toyButton(page,'开进泥坑').tap();
+    await expect(mat).toHaveAttribute('data-muddy','true');
+    await toyButton(page,'开去冲水').tap();
+    await expect(mat).toHaveAttribute('data-muddy','false');
+    await expect(toyButton(page,'推小车自由兜风')).toHaveAttribute('transform','translate(124 180)');
+  });
+
   test('兜风、踩泥、冲水，再去溪谷带小熊回家 @smoke',async({page,browserName})=>{
     test.skip(browserName !== 'chromium', 'Uses Chromium touch dispatch');
     const touch = await page.context().newCDPSession(page);
