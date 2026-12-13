@@ -1038,5 +1038,893 @@
     "asset": "illustration-CAR224-side",
     "sha256": "6752fb628eeea3925d0c8da36e76bc97481942059c0a6432e1d60b195ce2d5fc",
     "reference": "https://www.bmwusa.com/vehicles/7-series/sedan/overview.html"
+  },
+  {
+    "id": "CAR225",
+    "tool": "Built-in GPT Image",
+    "purpose": "Catalogue illustration; independent credited GLB used for 3D and model-derived sprites for gameplay.",
+    "prompt": "Create a 3-column × 3-row transparent cutout atlas for the CarPlayground car catalogue. In reading order use the exact nine real production vehicle side profiles in the first attached reference sheet, matching the generation, roof shape, side door and sliding door seams, handles, windows, mirrors, hubs, tires and both bumpers. Rows in order: red Fiat Ducato cargo van, navy Ford Ranger crew cab with open bed, pearl silver Honda Fit GK3; sky blue Hyundai Elantra N, pine green Kia Carnival 2011 with sliding rear side door, sky blue Kia Soul 2023 with black roof; white Chevrolet Express cargo van, gunmetal Chevrolet Blazer Premier 2019, silver Fiat Toro crew cab with short open bed. All noses point RIGHT including those originally facing left. Match the second reference's tactile miniature painted metal, smooth clear bright daylight, recognizable details and orthographic side profile. Nine and only nine cars, one centered in each equal-sized invisible rectangular cell. Each subject fits inside its cell with ample clear 10% margins all around. Every tire touches the same baseline within its row. The entire background truly transparent alpha, no ground, no tiled boxes, no shadow outside car contours. No text, guides, extra objects or duplicate cars. Wide canvas.",
+    "generatedFile": "exec-3d1be265-1e44-4993-8cbc-7bf3acea368c.png",
+    "sheetSha256": "a775b424f9fd08535b934da9f356ed77b856509a9d7cf45fa998e7e7613fc202",
+    "atlasFrame": {
+      "index": 0,
+      "columns": 3,
+      "rows": 3,
+      "bounds": {
+        "left": 0,
+        "top": 0,
+        "width": 523,
+        "height": 334
+      }
+    },
+    "asset": "illustration-CAR225-side",
+    "sha256": "c35447a90534a8d48973c5053171ea31ae52701352a396a81c1aececacf39f16",
+    "reference": "https://www.fiat.com.br/carros/ducato.html"
+  },
+  {
+    "id": "CAR228",
+    "tool": "Built-in GPT Image",
+    "purpose": "Catalogue illustration; independent credited GLB used for 3D and model-derived sprites for gameplay.",
+    "prompt": "Create a 3-column × 3-row transparent cutout atlas for the CarPlayground car catalogue. In reading order use the exact nine real production vehicle side profiles in the first attached reference sheet, matching the generation, roof shape, side door and sliding door seams, handles, windows, mirrors, hubs, tires and both bumpers. Rows in order: red Fiat Ducato cargo van, navy Ford Ranger crew cab with open bed, pearl silver Honda Fit GK3; sky blue Hyundai Elantra N, pine green Kia Carnival 2011 with sliding rear side door, sky blue Kia Soul 2023 with black roof; white Chevrolet Express cargo van, gunmetal Chevrolet Blazer Premier 2019, silver Fiat Toro crew cab with short open bed. All noses point RIGHT including those originally facing left. Match the second reference's tactile miniature painted metal, smooth clear bright daylight, recognizable details and orthographic side profile. Nine and only nine cars, one centered in each equal-sized invisible rectangular cell. Each subject fits inside its cell with ample clear 10% margins all around. Every tire touches the same baseline within its row. The entire background truly transparent alpha, no ground, no tiled boxes, no shadow outside car contours. No text, guides, extra objects or duplicate cars. Wide canvas.",
+    "generatedFile": "exec-3d1be265-1e44-4993-8cbc-7bf3acea368c.png",
+    "sheetSha256": "a775b424f9fd08535b934da9f356ed77b856509a9d7cf45fa998e7e7613fc202",
+    "atlasFrame": {
+      "index": 3,
+      "columns": 3,
+      "rows": 3,
+      "bounds": {
+        "left": 0,
+        "top": 334,
+        "width": 523,
+        "height": 334
+      }
+    },
+    "asset": "illustration-CAR228-side",
+    "sha256": "34f65c416b9025dd2f2f1935f7f8e04e02c2f90d7dd7c11ba8ff41e5c7cd41ab",
+    "reference": "https://www.hyundaiusa.com/us/en/vehicles/elantra"
+  },
+  {
+    "id": "CAR231",
+    "tool": "Built-in GPT Image",
+    "purpose": "Catalogue illustration; independent credited GLB used for 3D and model-derived sprites for gameplay.",
+    "prompt": "Create a 3-column × 3-row transparent cutout atlas for the CarPlayground car catalogue. In reading order use the exact nine real production vehicle side profiles in the first attached reference sheet, matching the generation, roof shape, side door and sliding door seams, handles, windows, mirrors, hubs, tires and both bumpers. Rows in order: red Fiat Ducato cargo van, navy Ford Ranger crew cab with open bed, pearl silver Honda Fit GK3; sky blue Hyundai Elantra N, pine green Kia Carnival 2011 with sliding rear side door, sky blue Kia Soul 2023 with black roof; white Chevrolet Express cargo van, gunmetal Chevrolet Blazer Premier 2019, silver Fiat Toro crew cab with short open bed. All noses point RIGHT including those originally facing left. Match the second reference's tactile miniature painted metal, smooth clear bright daylight, recognizable details and orthographic side profile. Nine and only nine cars, one centered in each equal-sized invisible rectangular cell. Each subject fits inside its cell with ample clear 10% margins all around. Every tire touches the same baseline within its row. The entire background truly transparent alpha, no ground, no tiled boxes, no shadow outside car contours. No text, guides, extra objects or duplicate cars. Wide canvas.",
+    "generatedFile": "exec-3d1be265-1e44-4993-8cbc-7bf3acea368c.png",
+    "sheetSha256": "a775b424f9fd08535b934da9f356ed77b856509a9d7cf45fa998e7e7613fc202",
+    "atlasFrame": {
+      "index": 6,
+      "columns": 3,
+      "rows": 3,
+      "bounds": {
+        "left": 0,
+        "top": 668,
+        "width": 523,
+        "height": 334
+      }
+    },
+    "asset": "illustration-CAR231-side",
+    "sha256": "c99bce6d66db4604fd92f775e11679848537e0442b6ee5216448175c6cb6b206",
+    "reference": "https://www.chevrolet.com/commercial/express"
+  },
+  {
+    "id": "CAR232",
+    "tool": "Built-in GPT Image",
+    "purpose": "Catalogue illustration; independent credited GLB used for 3D and model-derived sprites for gameplay.",
+    "prompt": "Create a 3-column × 3-row transparent cutout atlas for the CarPlayground car catalogue. In reading order use the exact nine real production vehicle side profiles in the first attached reference sheet, matching the generation, roof shape, side door and sliding door seams, handles, windows, mirrors, hubs, tires and both bumpers. Rows in order: red Fiat Ducato cargo van, navy Ford Ranger crew cab with open bed, pearl silver Honda Fit GK3; sky blue Hyundai Elantra N, pine green Kia Carnival 2011 with sliding rear side door, sky blue Kia Soul 2023 with black roof; white Chevrolet Express cargo van, gunmetal Chevrolet Blazer Premier 2019, silver Fiat Toro crew cab with short open bed. All noses point RIGHT including those originally facing left. Match the second reference's tactile miniature painted metal, smooth clear bright daylight, recognizable details and orthographic side profile. Nine and only nine cars, one centered in each equal-sized invisible rectangular cell. Each subject fits inside its cell with ample clear 10% margins all around. Every tire touches the same baseline within its row. The entire background truly transparent alpha, no ground, no tiled boxes, no shadow outside car contours. No text, guides, extra objects or duplicate cars. Wide canvas.",
+    "generatedFile": "exec-3d1be265-1e44-4993-8cbc-7bf3acea368c.png",
+    "sheetSha256": "a775b424f9fd08535b934da9f356ed77b856509a9d7cf45fa998e7e7613fc202",
+    "atlasFrame": {
+      "index": 7,
+      "columns": 3,
+      "rows": 3,
+      "bounds": {
+        "left": 523,
+        "top": 668,
+        "width": 523,
+        "height": 334
+      }
+    },
+    "asset": "illustration-CAR232-side",
+    "sha256": "9128f1f6e37f7d38708cb1dc1a783b31912e15fce3524bf71f86563c1c6cdcda",
+    "reference": "https://www.chevrolet.com/suvs/blazer"
+  },
+  {
+    "id": "CAR233",
+    "tool": "Built-in GPT Image",
+    "purpose": "Catalogue illustration; independent credited GLB used for 3D and model-derived sprites for gameplay.",
+    "prompt": "Create a 3-column × 3-row transparent cutout atlas for the CarPlayground car catalogue. In reading order use the exact nine real production vehicle side profiles in the first attached reference sheet, matching the generation, roof shape, side door and sliding door seams, handles, windows, mirrors, hubs, tires and both bumpers. Rows in order: red Fiat Ducato cargo van, navy Ford Ranger crew cab with open bed, pearl silver Honda Fit GK3; sky blue Hyundai Elantra N, pine green Kia Carnival 2011 with sliding rear side door, sky blue Kia Soul 2023 with black roof; white Chevrolet Express cargo van, gunmetal Chevrolet Blazer Premier 2019, silver Fiat Toro crew cab with short open bed. All noses point RIGHT including those originally facing left. Match the second reference's tactile miniature painted metal, smooth clear bright daylight, recognizable details and orthographic side profile. Nine and only nine cars, one centered in each equal-sized invisible rectangular cell. Each subject fits inside its cell with ample clear 10% margins all around. Every tire touches the same baseline within its row. The entire background truly transparent alpha, no ground, no tiled boxes, no shadow outside car contours. No text, guides, extra objects or duplicate cars. Wide canvas.",
+    "generatedFile": "exec-3d1be265-1e44-4993-8cbc-7bf3acea368c.png",
+    "sheetSha256": "a775b424f9fd08535b934da9f356ed77b856509a9d7cf45fa998e7e7613fc202",
+    "atlasFrame": {
+      "index": 8,
+      "columns": 3,
+      "rows": 3,
+      "bounds": {
+        "left": 1046,
+        "top": 668,
+        "width": 524,
+        "height": 334
+      },
+      "flipHorizontal": true
+    },
+    "asset": "illustration-CAR233-side",
+    "sha256": "f47e5ce5473016011024dcade7adf5702c10872b4925c7e1160657c2d227ec9b",
+    "reference": "https://www.fiat.com.br/carros/toro.html"
+  },
+  {
+    "id": "CAR230",
+    "tool": "Built-in GPT Image",
+    "purpose": "Catalogue illustration; independent credited GLB used for 3D and model-derived sprites for gameplay.",
+    "prompt": "Create a 3-column × 3-row transparent cutout atlas for the CarPlayground car catalogue. In reading order use the exact nine real production vehicle side profiles in the first attached reference sheet, matching the generation, roof shape, side door and sliding door seams, handles, windows, mirrors, hubs, tires and both bumpers. Rows in order: red Fiat Ducato cargo van, navy Ford Ranger crew cab with open bed, pearl silver Honda Fit GK3; sky blue Hyundai Elantra N, pine green Kia Carnival 2011 with sliding rear side door, sky blue Kia Soul 2023 with black roof; white Chevrolet Express cargo van, gunmetal Chevrolet Blazer Premier 2019, silver Fiat Toro crew cab with short open bed. All noses point RIGHT including those originally facing left. Match the second reference's tactile miniature painted metal, smooth clear bright daylight, recognizable details and orthographic side profile. Nine and only nine cars, one centered in each equal-sized invisible rectangular cell. Each subject fits inside its cell with ample clear 10% margins all around. Every tire touches the same baseline within its row. The entire background truly transparent alpha, no ground, no tiled boxes, no shadow outside car contours. No text, guides, extra objects or duplicate cars. Wide canvas.",
+    "generatedFile": "exec-3d1be265-1e44-4993-8cbc-7bf3acea368c.png",
+    "sheetSha256": "a775b424f9fd08535b934da9f356ed77b856509a9d7cf45fa998e7e7613fc202",
+    "atlasFrame": {
+      "index": 5,
+      "columns": 3,
+      "rows": 3,
+      "bounds": {
+        "left": 1046,
+        "top": 334,
+        "width": 524,
+        "height": 334
+      },
+      "flipHorizontal": true
+    },
+    "asset": "illustration-CAR230-side",
+    "sha256": "ad108500d6552bafd2e82447b1fb7bbc1be8b243acfadbd4192d191b0e5f2005",
+    "reference": "https://www.kia.ca/en/vehicles/soul"
+  },
+  {
+    "id": "CAR234",
+    "tool": "Built-in GPT Image",
+    "purpose": "Catalogue illustration; independent credited GLB used for 3D and model-derived sprites for gameplay.",
+    "prompt": "Create a high quality transparent 3 by 3 sprite atlas of the exact nine production cars in the first reference, in exactly that row and column order. Rows are navy Audi A4 B5 Avant wagon, silver Audi A8 D3 sedan, dark blue Audi Q3 Sportback; red BMW 5 Series E39 sedan, red BMW X1 E84 compact SUV, red Chevrolet S10 single-cab pickup; white Chevrolet Cruze 2017 sedan, black 1967 Chevrolet Impala two-door coupe, pearl gray Chrysler PT Cruiser. Match precise model and era, lengths, silhouettes, axle positions, door and window seams, door handles, grilles, headlights, mirrors, wheels and bumpers. Uniform 90 degree orthographic full side profile, all cars face RIGHT, horizontal tires. Use the second reference's tactile painted metal scale-model aesthetic, upper left daylight, readable trim and gloss but restrained, weather-free. Three equal columns and three equal rows. Each full car sits centered INSIDE its own invisible equal rectangular cell with 9% transparent margins, evenly aligned, no cropping, no touching the next cell. The entire background must be transparent. No text, borders, guides, pavement, shadows, text or extra objects. Wide landscape canvas.",
+    "generatedFile": "exec-f4a24692-edfe-431d-9bad-1c8e68911851.png",
+    "sheetSha256": "4aa4b1014d893d1a47dc987ffc327bb30aa9376e06c0eab2db7abe63b3568cdf",
+    "atlasFrame": {
+      "index": 0,
+      "columns": 3,
+      "rows": 3,
+      "bounds": {
+        "left": 0,
+        "top": 0,
+        "width": 523,
+        "height": 334
+      }
+    },
+    "asset": "illustration-CAR234-side",
+    "sha256": "3ac53c0e6f740fe9c5e24ef1805cecb65c44e88308419694f51e5ee30513510f",
+    "reference": "https://www.audi.com/en/search?query=Audi%20A4%20Avant"
+  },
+  {
+    "id": "CAR235",
+    "tool": "Built-in GPT Image",
+    "purpose": "Catalogue illustration; independent credited GLB used for 3D and model-derived sprites for gameplay.",
+    "prompt": "Create a high quality transparent 3 by 3 sprite atlas of the exact nine production cars in the first reference, in exactly that row and column order. Rows are navy Audi A4 B5 Avant wagon, silver Audi A8 D3 sedan, dark blue Audi Q3 Sportback; red BMW 5 Series E39 sedan, red BMW X1 E84 compact SUV, red Chevrolet S10 single-cab pickup; white Chevrolet Cruze 2017 sedan, black 1967 Chevrolet Impala two-door coupe, pearl gray Chrysler PT Cruiser. Match precise model and era, lengths, silhouettes, axle positions, door and window seams, door handles, grilles, headlights, mirrors, wheels and bumpers. Uniform 90 degree orthographic full side profile, all cars face RIGHT, horizontal tires. Use the second reference's tactile painted metal scale-model aesthetic, upper left daylight, readable trim and gloss but restrained, weather-free. Three equal columns and three equal rows. Each full car sits centered INSIDE its own invisible equal rectangular cell with 9% transparent margins, evenly aligned, no cropping, no touching the next cell. The entire background must be transparent. No text, borders, guides, pavement, shadows, text or extra objects. Wide landscape canvas.",
+    "generatedFile": "exec-f4a24692-edfe-431d-9bad-1c8e68911851.png",
+    "sheetSha256": "4aa4b1014d893d1a47dc987ffc327bb30aa9376e06c0eab2db7abe63b3568cdf",
+    "atlasFrame": {
+      "index": 1,
+      "columns": 3,
+      "rows": 3,
+      "bounds": {
+        "left": 523,
+        "top": 0,
+        "width": 523,
+        "height": 334
+      }
+    },
+    "asset": "illustration-CAR235-side",
+    "sha256": "953ababdabcc9d3b40991c106af8ac55cd4aa85120a39f92035947f048ff1bcc",
+    "reference": "https://www.audi.co.uk/en/models/a8/a8/"
+  },
+  {
+    "id": "CAR236",
+    "tool": "Built-in GPT Image",
+    "purpose": "Catalogue illustration; independent credited GLB used for 3D and model-derived sprites for gameplay.",
+    "prompt": "Create a high quality transparent 3 by 3 sprite atlas of the exact nine production cars in the first reference, in exactly that row and column order. Rows are navy Audi A4 B5 Avant wagon, silver Audi A8 D3 sedan, dark blue Audi Q3 Sportback; red BMW 5 Series E39 sedan, red BMW X1 E84 compact SUV, red Chevrolet S10 single-cab pickup; white Chevrolet Cruze 2017 sedan, black 1967 Chevrolet Impala two-door coupe, pearl gray Chrysler PT Cruiser. Match precise model and era, lengths, silhouettes, axle positions, door and window seams, door handles, grilles, headlights, mirrors, wheels and bumpers. Uniform 90 degree orthographic full side profile, all cars face RIGHT, horizontal tires. Use the second reference's tactile painted metal scale-model aesthetic, upper left daylight, readable trim and gloss but restrained, weather-free. Three equal columns and three equal rows. Each full car sits centered INSIDE its own invisible equal rectangular cell with 9% transparent margins, evenly aligned, no cropping, no touching the next cell. The entire background must be transparent. No text, borders, guides, pavement, shadows, text or extra objects. Wide landscape canvas.",
+    "generatedFile": "exec-f4a24692-edfe-431d-9bad-1c8e68911851.png",
+    "sheetSha256": "4aa4b1014d893d1a47dc987ffc327bb30aa9376e06c0eab2db7abe63b3568cdf",
+    "atlasFrame": {
+      "index": 2,
+      "columns": 3,
+      "rows": 3,
+      "bounds": {
+        "left": 1046,
+        "top": 0,
+        "width": 523,
+        "height": 334
+      },
+      "flipHorizontal": true
+    },
+    "asset": "illustration-CAR236-side",
+    "sha256": "546fd204f3ed61dd4eae99c3e6e5030dc0dcf6253e892e0e4097c7c6e9381a22",
+    "reference": "https://www.audi.co.uk/en/models/q3/q3-sportback/"
+  },
+  {
+    "id": "CAR237",
+    "tool": "Built-in GPT Image",
+    "purpose": "Catalogue illustration; independent credited GLB used for 3D and model-derived sprites for gameplay.",
+    "prompt": "Create a high quality transparent 3 by 3 sprite atlas of the exact nine production cars in the first reference, in exactly that row and column order. Rows are navy Audi A4 B5 Avant wagon, silver Audi A8 D3 sedan, dark blue Audi Q3 Sportback; red BMW 5 Series E39 sedan, red BMW X1 E84 compact SUV, red Chevrolet S10 single-cab pickup; white Chevrolet Cruze 2017 sedan, black 1967 Chevrolet Impala two-door coupe, pearl gray Chrysler PT Cruiser. Match precise model and era, lengths, silhouettes, axle positions, door and window seams, door handles, grilles, headlights, mirrors, wheels and bumpers. Uniform 90 degree orthographic full side profile, all cars face RIGHT, horizontal tires. Use the second reference's tactile painted metal scale-model aesthetic, upper left daylight, readable trim and gloss but restrained, weather-free. Three equal columns and three equal rows. Each full car sits centered INSIDE its own invisible equal rectangular cell with 9% transparent margins, evenly aligned, no cropping, no touching the next cell. The entire background must be transparent. No text, borders, guides, pavement, shadows, text or extra objects. Wide landscape canvas.",
+    "generatedFile": "exec-f4a24692-edfe-431d-9bad-1c8e68911851.png",
+    "sheetSha256": "4aa4b1014d893d1a47dc987ffc327bb30aa9376e06c0eab2db7abe63b3568cdf",
+    "atlasFrame": {
+      "index": 3,
+      "columns": 3,
+      "rows": 3,
+      "bounds": {
+        "left": 0,
+        "top": 334,
+        "width": 523,
+        "height": 334
+      },
+      "flipHorizontal": true
+    },
+    "asset": "illustration-CAR237-side",
+    "sha256": "a492c3d7f745128cba9d0053383356d0fc28667ff272bc2af5d18d2430f5d61f",
+    "reference": "https://www.bmwgroup-classic.com/en/models/bmw-classics.html"
+  },
+  {
+    "id": "CAR238",
+    "tool": "Built-in GPT Image",
+    "purpose": "Catalogue illustration; independent credited GLB used for 3D and model-derived sprites for gameplay.",
+    "prompt": "Create a high quality transparent 3 by 3 sprite atlas of the exact nine production cars in the first reference, in exactly that row and column order. Rows are navy Audi A4 B5 Avant wagon, silver Audi A8 D3 sedan, dark blue Audi Q3 Sportback; red BMW 5 Series E39 sedan, red BMW X1 E84 compact SUV, red Chevrolet S10 single-cab pickup; white Chevrolet Cruze 2017 sedan, black 1967 Chevrolet Impala two-door coupe, pearl gray Chrysler PT Cruiser. Match precise model and era, lengths, silhouettes, axle positions, door and window seams, door handles, grilles, headlights, mirrors, wheels and bumpers. Uniform 90 degree orthographic full side profile, all cars face RIGHT, horizontal tires. Use the second reference's tactile painted metal scale-model aesthetic, upper left daylight, readable trim and gloss but restrained, weather-free. Three equal columns and three equal rows. Each full car sits centered INSIDE its own invisible equal rectangular cell with 9% transparent margins, evenly aligned, no cropping, no touching the next cell. The entire background must be transparent. No text, borders, guides, pavement, shadows, text or extra objects. Wide landscape canvas.",
+    "generatedFile": "exec-f4a24692-edfe-431d-9bad-1c8e68911851.png",
+    "sheetSha256": "4aa4b1014d893d1a47dc987ffc327bb30aa9376e06c0eab2db7abe63b3568cdf",
+    "atlasFrame": {
+      "index": 4,
+      "columns": 3,
+      "rows": 3,
+      "bounds": {
+        "left": 523,
+        "top": 334,
+        "width": 523,
+        "height": 334
+      }
+    },
+    "asset": "illustration-CAR238-side",
+    "sha256": "3bd712cba5d5de0b78bbaf70887c4ddc034ace7741aed77d39a75a38ccd28662",
+    "reference": "https://www.bmwusa.com/vehicles/x-models/x1/sports-activity-vehicle/overview.html"
+  },
+  {
+    "id": "CAR239",
+    "tool": "Built-in GPT Image",
+    "purpose": "Catalogue illustration; independent credited GLB used for 3D and model-derived sprites for gameplay.",
+    "prompt": "Create a high quality transparent 3 by 3 sprite atlas of the exact nine production cars in the first reference, in exactly that row and column order. Rows are navy Audi A4 B5 Avant wagon, silver Audi A8 D3 sedan, dark blue Audi Q3 Sportback; red BMW 5 Series E39 sedan, red BMW X1 E84 compact SUV, red Chevrolet S10 single-cab pickup; white Chevrolet Cruze 2017 sedan, black 1967 Chevrolet Impala two-door coupe, pearl gray Chrysler PT Cruiser. Match precise model and era, lengths, silhouettes, axle positions, door and window seams, door handles, grilles, headlights, mirrors, wheels and bumpers. Uniform 90 degree orthographic full side profile, all cars face RIGHT, horizontal tires. Use the second reference's tactile painted metal scale-model aesthetic, upper left daylight, readable trim and gloss but restrained, weather-free. Three equal columns and three equal rows. Each full car sits centered INSIDE its own invisible equal rectangular cell with 9% transparent margins, evenly aligned, no cropping, no touching the next cell. The entire background must be transparent. No text, borders, guides, pavement, shadows, text or extra objects. Wide landscape canvas.",
+    "generatedFile": "exec-f4a24692-edfe-431d-9bad-1c8e68911851.png",
+    "sheetSha256": "4aa4b1014d893d1a47dc987ffc327bb30aa9376e06c0eab2db7abe63b3568cdf",
+    "atlasFrame": {
+      "index": 5,
+      "columns": 3,
+      "rows": 3,
+      "bounds": {
+        "left": 1046,
+        "top": 334,
+        "width": 523,
+        "height": 334
+      }
+    },
+    "asset": "illustration-CAR239-side",
+    "sha256": "39c322cc29be479fafba105567bffb26f956a8d88d56f7792212d547ef97c82d",
+    "reference": "https://www.chevrolet.com.br/picapes/s10"
+  },
+  {
+    "id": "CAR240",
+    "tool": "Built-in GPT Image",
+    "purpose": "Catalogue illustration; independent credited GLB used for 3D and model-derived sprites for gameplay.",
+    "prompt": "Create a high quality transparent 3 by 3 sprite atlas of the exact nine production cars in the first reference, in exactly that row and column order. Rows are navy Audi A4 B5 Avant wagon, silver Audi A8 D3 sedan, dark blue Audi Q3 Sportback; red BMW 5 Series E39 sedan, red BMW X1 E84 compact SUV, red Chevrolet S10 single-cab pickup; white Chevrolet Cruze 2017 sedan, black 1967 Chevrolet Impala two-door coupe, pearl gray Chrysler PT Cruiser. Match precise model and era, lengths, silhouettes, axle positions, door and window seams, door handles, grilles, headlights, mirrors, wheels and bumpers. Uniform 90 degree orthographic full side profile, all cars face RIGHT, horizontal tires. Use the second reference's tactile painted metal scale-model aesthetic, upper left daylight, readable trim and gloss but restrained, weather-free. Three equal columns and three equal rows. Each full car sits centered INSIDE its own invisible equal rectangular cell with 9% transparent margins, evenly aligned, no cropping, no touching the next cell. The entire background must be transparent. No text, borders, guides, pavement, shadows, text or extra objects. Wide landscape canvas.",
+    "generatedFile": "exec-f4a24692-edfe-431d-9bad-1c8e68911851.png",
+    "sheetSha256": "4aa4b1014d893d1a47dc987ffc327bb30aa9376e06c0eab2db7abe63b3568cdf",
+    "atlasFrame": {
+      "index": 6,
+      "columns": 3,
+      "rows": 3,
+      "bounds": {
+        "left": 0,
+        "top": 668,
+        "width": 523,
+        "height": 334
+      }
+    },
+    "asset": "illustration-CAR240-side",
+    "sha256": "a5a06a53c9b309099ef17798b872b291830e48e3d4aff186e582c1b001d3f254",
+    "reference": "https://www.chevrolet.com/support/vehicle/manuals-guides"
+  },
+  {
+    "id": "CAR241",
+    "tool": "Built-in GPT Image",
+    "purpose": "Catalogue illustration; independent credited GLB used for 3D and model-derived sprites for gameplay.",
+    "prompt": "Create a high quality transparent 3 by 3 sprite atlas of the exact nine production cars in the first reference, in exactly that row and column order. Rows are navy Audi A4 B5 Avant wagon, silver Audi A8 D3 sedan, dark blue Audi Q3 Sportback; red BMW 5 Series E39 sedan, red BMW X1 E84 compact SUV, red Chevrolet S10 single-cab pickup; white Chevrolet Cruze 2017 sedan, black 1967 Chevrolet Impala two-door coupe, pearl gray Chrysler PT Cruiser. Match precise model and era, lengths, silhouettes, axle positions, door and window seams, door handles, grilles, headlights, mirrors, wheels and bumpers. Uniform 90 degree orthographic full side profile, all cars face RIGHT, horizontal tires. Use the second reference's tactile painted metal scale-model aesthetic, upper left daylight, readable trim and gloss but restrained, weather-free. Three equal columns and three equal rows. Each full car sits centered INSIDE its own invisible equal rectangular cell with 9% transparent margins, evenly aligned, no cropping, no touching the next cell. The entire background must be transparent. No text, borders, guides, pavement, shadows, text or extra objects. Wide landscape canvas.",
+    "generatedFile": "exec-f4a24692-edfe-431d-9bad-1c8e68911851.png",
+    "sheetSha256": "4aa4b1014d893d1a47dc987ffc327bb30aa9376e06c0eab2db7abe63b3568cdf",
+    "atlasFrame": {
+      "index": 7,
+      "columns": 3,
+      "rows": 3,
+      "bounds": {
+        "left": 523,
+        "top": 668,
+        "width": 523,
+        "height": 334
+      }
+    },
+    "asset": "illustration-CAR241-side",
+    "sha256": "9e4cbf9c48b76508ca060dbc6757e5080381de93491126a971950e6f3adb1505",
+    "reference": "https://www.gm.com/heritage/archive/vehicle-information-kits"
+  },
+  {
+    "id": "CAR242",
+    "tool": "Built-in GPT Image",
+    "purpose": "Catalogue illustration; independent credited GLB used for 3D and model-derived sprites for gameplay.",
+    "prompt": "Create a high quality transparent 3 by 3 sprite atlas of the exact nine production cars in the first reference, in exactly that row and column order. Rows are navy Audi A4 B5 Avant wagon, silver Audi A8 D3 sedan, dark blue Audi Q3 Sportback; red BMW 5 Series E39 sedan, red BMW X1 E84 compact SUV, red Chevrolet S10 single-cab pickup; white Chevrolet Cruze 2017 sedan, black 1967 Chevrolet Impala two-door coupe, pearl gray Chrysler PT Cruiser. Match precise model and era, lengths, silhouettes, axle positions, door and window seams, door handles, grilles, headlights, mirrors, wheels and bumpers. Uniform 90 degree orthographic full side profile, all cars face RIGHT, horizontal tires. Use the second reference's tactile painted metal scale-model aesthetic, upper left daylight, readable trim and gloss but restrained, weather-free. Three equal columns and three equal rows. Each full car sits centered INSIDE its own invisible equal rectangular cell with 9% transparent margins, evenly aligned, no cropping, no touching the next cell. The entire background must be transparent. No text, borders, guides, pavement, shadows, text or extra objects. Wide landscape canvas.",
+    "generatedFile": "exec-f4a24692-edfe-431d-9bad-1c8e68911851.png",
+    "sheetSha256": "4aa4b1014d893d1a47dc987ffc327bb30aa9376e06c0eab2db7abe63b3568cdf",
+    "atlasFrame": {
+      "index": 8,
+      "columns": 3,
+      "rows": 3,
+      "bounds": {
+        "left": 1046,
+        "top": 668,
+        "width": 523,
+        "height": 334
+      },
+      "flipHorizontal": true
+    },
+    "asset": "illustration-CAR242-side",
+    "sha256": "ad23140b3f61ee6693118f62468fbbe59f80977f0772c678df7e061d79444c13",
+    "reference": "https://www.media.stellantis.com/em-en/chrysler"
+  },
+  {
+    "id": "CAR244",
+    "tool": "Built-in GPT Image",
+    "purpose": "Catalogue illustration; independent credited GLB used for 3D and model-derived sprites for gameplay.",
+    "prompt": "Create a high quality transparent 3 by 3 sprite atlas of the exact nine production cars in the first reference, in exactly that row and column order. Rows are white Citroën C5 Aircross with black and contrasting trim, red Dodge Durango SRT with dark hood, white Dodge Ram 3500 heavy-duty crew cab pickup; gold Fiat 147 three-door hatchback, white Fiat Bravo hatchback, light blue Fiat Idea MPV; silver European Ford Fusion small five-door hatchback, red Ford Escort XR3 1986 three-door hatchback, blue Hyundai Creta. Match precise model and era, lengths, silhouettes, axle positions, door and window seams, door handles, grilles, headlights, mirrors, wheels and bumpers. Uniform 90 degree orthographic full side profile, all cars face RIGHT, horizontal tires. Use the second reference's tactile painted metal scale-model aesthetic, upper left daylight, readable trim and gloss but restrained, weather-free. Three equal columns and three equal rows. Each full car sits centered INSIDE its own invisible equal rectangular cell with 9% transparent margins, evenly aligned, no cropping, no touching the next cell. The entire background must be transparent. No text, borders, guides, pavement, shadows, text or extra objects. Wide landscape canvas.",
+    "generatedFile": "exec-f620304a-1a3e-4fe6-a5f3-8a14af5efa0f.png",
+    "sheetSha256": "432ba4ea7306893acaad00af99d600a0180c8caecfe737844ee14001811ce03b",
+    "atlasFrame": {
+      "index": 1,
+      "columns": 3,
+      "rows": 3,
+      "bounds": {
+        "left": 523,
+        "top": 0,
+        "width": 523,
+        "height": 334
+      }
+    },
+    "asset": "illustration-CAR244-side",
+    "sha256": "e57d360c70d196e30693ae58f498269c69a729b51c45547f98a6389f0e13786b",
+    "reference": "https://www.dodge.com/durango.html"
+  },
+  {
+    "id": "CAR245",
+    "tool": "Built-in GPT Image",
+    "purpose": "Catalogue illustration; independent credited GLB used for 3D and model-derived sprites for gameplay.",
+    "prompt": "Create a high quality transparent 3 by 3 sprite atlas of the exact nine production cars in the first reference, in exactly that row and column order. Rows are white Citroën C5 Aircross with black and contrasting trim, red Dodge Durango SRT with dark hood, white Dodge Ram 3500 heavy-duty crew cab pickup; gold Fiat 147 three-door hatchback, white Fiat Bravo hatchback, light blue Fiat Idea MPV; silver European Ford Fusion small five-door hatchback, red Ford Escort XR3 1986 three-door hatchback, blue Hyundai Creta. Match precise model and era, lengths, silhouettes, axle positions, door and window seams, door handles, grilles, headlights, mirrors, wheels and bumpers. Uniform 90 degree orthographic full side profile, all cars face RIGHT, horizontal tires. Use the second reference's tactile painted metal scale-model aesthetic, upper left daylight, readable trim and gloss but restrained, weather-free. Three equal columns and three equal rows. Each full car sits centered INSIDE its own invisible equal rectangular cell with 9% transparent margins, evenly aligned, no cropping, no touching the next cell. The entire background must be transparent. No text, borders, guides, pavement, shadows, text or extra objects. Wide landscape canvas.",
+    "generatedFile": "exec-f620304a-1a3e-4fe6-a5f3-8a14af5efa0f.png",
+    "sheetSha256": "432ba4ea7306893acaad00af99d600a0180c8caecfe737844ee14001811ce03b",
+    "atlasFrame": {
+      "index": 2,
+      "columns": 3,
+      "rows": 3,
+      "bounds": {
+        "left": 1046,
+        "top": 0,
+        "width": 523,
+        "height": 334
+      }
+    },
+    "asset": "illustration-CAR245-side",
+    "sha256": "e523ba3a05f0875c7f3baaa47d37240c59df0e5ed72880d4bbaada19b1d92c12",
+    "reference": "https://www.ramtrucks.com/ram-3500.html"
+  },
+  {
+    "id": "CAR246",
+    "tool": "Built-in GPT Image",
+    "purpose": "Catalogue illustration; independent credited GLB used for 3D and model-derived sprites for gameplay.",
+    "prompt": "Create a high quality transparent 3 by 3 sprite atlas of the exact nine production cars in the first reference, in exactly that row and column order. Rows are white Citroën C5 Aircross with black and contrasting trim, red Dodge Durango SRT with dark hood, white Dodge Ram 3500 heavy-duty crew cab pickup; gold Fiat 147 three-door hatchback, white Fiat Bravo hatchback, light blue Fiat Idea MPV; silver European Ford Fusion small five-door hatchback, red Ford Escort XR3 1986 three-door hatchback, blue Hyundai Creta. Match precise model and era, lengths, silhouettes, axle positions, door and window seams, door handles, grilles, headlights, mirrors, wheels and bumpers. Uniform 90 degree orthographic full side profile, all cars face RIGHT, horizontal tires. Use the second reference's tactile painted metal scale-model aesthetic, upper left daylight, readable trim and gloss but restrained, weather-free. Three equal columns and three equal rows. Each full car sits centered INSIDE its own invisible equal rectangular cell with 9% transparent margins, evenly aligned, no cropping, no touching the next cell. The entire background must be transparent. No text, borders, guides, pavement, shadows, text or extra objects. Wide landscape canvas.",
+    "generatedFile": "exec-f620304a-1a3e-4fe6-a5f3-8a14af5efa0f.png",
+    "sheetSha256": "432ba4ea7306893acaad00af99d600a0180c8caecfe737844ee14001811ce03b",
+    "atlasFrame": {
+      "index": 3,
+      "columns": 3,
+      "rows": 3,
+      "bounds": {
+        "left": 0,
+        "top": 334,
+        "width": 523,
+        "height": 334
+      },
+      "flipHorizontal": true
+    },
+    "asset": "illustration-CAR246-side",
+    "sha256": "b7fe21686e8cbb42aadb71e0b0d262b5f468b062c1ebdbc8894a6f4d63e7d586",
+    "reference": "https://www.media.stellantis.com/br-pt/fiat"
+  },
+  {
+    "id": "CAR247",
+    "tool": "Built-in GPT Image",
+    "purpose": "Catalogue illustration; independent credited GLB used for 3D and model-derived sprites for gameplay.",
+    "prompt": "Create a high quality transparent 3 by 3 sprite atlas of the exact nine production cars in the first reference, in exactly that row and column order. Rows are white Citroën C5 Aircross with black and contrasting trim, red Dodge Durango SRT with dark hood, white Dodge Ram 3500 heavy-duty crew cab pickup; gold Fiat 147 three-door hatchback, white Fiat Bravo hatchback, light blue Fiat Idea MPV; silver European Ford Fusion small five-door hatchback, red Ford Escort XR3 1986 three-door hatchback, blue Hyundai Creta. Match precise model and era, lengths, silhouettes, axle positions, door and window seams, door handles, grilles, headlights, mirrors, wheels and bumpers. Uniform 90 degree orthographic full side profile, all cars face RIGHT, horizontal tires. Use the second reference's tactile painted metal scale-model aesthetic, upper left daylight, readable trim and gloss but restrained, weather-free. Three equal columns and three equal rows. Each full car sits centered INSIDE its own invisible equal rectangular cell with 9% transparent margins, evenly aligned, no cropping, no touching the next cell. The entire background must be transparent. No text, borders, guides, pavement, shadows, text or extra objects. Wide landscape canvas.",
+    "generatedFile": "exec-f620304a-1a3e-4fe6-a5f3-8a14af5efa0f.png",
+    "sheetSha256": "432ba4ea7306893acaad00af99d600a0180c8caecfe737844ee14001811ce03b",
+    "atlasFrame": {
+      "index": 4,
+      "columns": 3,
+      "rows": 3,
+      "bounds": {
+        "left": 523,
+        "top": 334,
+        "width": 523,
+        "height": 334
+      }
+    },
+    "asset": "illustration-CAR247-side",
+    "sha256": "4e395c3abb30c4614b2e2afbd4e9fa66a4d970e21e8cb258bca0e08208f56ce7",
+    "reference": "https://www.media.stellantis.com/em-en/fiat"
+  },
+  {
+    "id": "CAR248",
+    "tool": "Built-in GPT Image",
+    "purpose": "Catalogue illustration; independent credited GLB used for 3D and model-derived sprites for gameplay.",
+    "prompt": "Create a high quality transparent 3 by 3 sprite atlas of the exact nine production cars in the first reference, in exactly that row and column order. Rows are white Citroën C5 Aircross with black and contrasting trim, red Dodge Durango SRT with dark hood, white Dodge Ram 3500 heavy-duty crew cab pickup; gold Fiat 147 three-door hatchback, white Fiat Bravo hatchback, light blue Fiat Idea MPV; silver European Ford Fusion small five-door hatchback, red Ford Escort XR3 1986 three-door hatchback, blue Hyundai Creta. Match precise model and era, lengths, silhouettes, axle positions, door and window seams, door handles, grilles, headlights, mirrors, wheels and bumpers. Uniform 90 degree orthographic full side profile, all cars face RIGHT, horizontal tires. Use the second reference's tactile painted metal scale-model aesthetic, upper left daylight, readable trim and gloss but restrained, weather-free. Three equal columns and three equal rows. Each full car sits centered INSIDE its own invisible equal rectangular cell with 9% transparent margins, evenly aligned, no cropping, no touching the next cell. The entire background must be transparent. No text, borders, guides, pavement, shadows, text or extra objects. Wide landscape canvas.",
+    "generatedFile": "exec-f620304a-1a3e-4fe6-a5f3-8a14af5efa0f.png",
+    "sheetSha256": "432ba4ea7306893acaad00af99d600a0180c8caecfe737844ee14001811ce03b",
+    "atlasFrame": {
+      "index": 5,
+      "columns": 3,
+      "rows": 3,
+      "bounds": {
+        "left": 1046,
+        "top": 334,
+        "width": 523,
+        "height": 334
+      }
+    },
+    "asset": "illustration-CAR248-side",
+    "sha256": "01a34587828b6661de9dc53253e78d8e881eccb0bfce8002a414d71955127b0f",
+    "reference": "https://www.media.stellantis.com/em-en/fiat"
+  },
+  {
+    "id": "CAR250",
+    "tool": "Built-in GPT Image",
+    "purpose": "Catalogue illustration; independent credited GLB used for 3D and model-derived sprites for gameplay.",
+    "prompt": "Create a high quality transparent 3 by 3 sprite atlas of the exact nine production cars in the first reference, in exactly that row and column order. Rows are white Citroën C5 Aircross with black and contrasting trim, red Dodge Durango SRT with dark hood, white Dodge Ram 3500 heavy-duty crew cab pickup; gold Fiat 147 three-door hatchback, white Fiat Bravo hatchback, light blue Fiat Idea MPV; silver European Ford Fusion small five-door hatchback, red Ford Escort XR3 1986 three-door hatchback, blue Hyundai Creta. Match precise model and era, lengths, silhouettes, axle positions, door and window seams, door handles, grilles, headlights, mirrors, wheels and bumpers. Uniform 90 degree orthographic full side profile, all cars face RIGHT, horizontal tires. Use the second reference's tactile painted metal scale-model aesthetic, upper left daylight, readable trim and gloss but restrained, weather-free. Three equal columns and three equal rows. Each full car sits centered INSIDE its own invisible equal rectangular cell with 9% transparent margins, evenly aligned, no cropping, no touching the next cell. The entire background must be transparent. No text, borders, guides, pavement, shadows, text or extra objects. Wide landscape canvas.",
+    "generatedFile": "exec-f620304a-1a3e-4fe6-a5f3-8a14af5efa0f.png",
+    "sheetSha256": "432ba4ea7306893acaad00af99d600a0180c8caecfe737844ee14001811ce03b",
+    "atlasFrame": {
+      "index": 7,
+      "columns": 3,
+      "rows": 3,
+      "bounds": {
+        "left": 523,
+        "top": 668,
+        "width": 523,
+        "height": 334
+      }
+    },
+    "asset": "illustration-CAR250-side",
+    "sha256": "b2f4927a1ac34dbd97a6bb0963c33a59b3e107a002e6f614b6afff6c86d1a778",
+    "reference": "https://www.fordheritagevault.com/"
+  },
+  {
+    "id": "CAR251",
+    "tool": "Built-in GPT Image",
+    "purpose": "Catalogue illustration; independent credited GLB used for 3D and model-derived sprites for gameplay.",
+    "prompt": "Create a high quality transparent 3 by 3 sprite atlas of the exact nine production cars in the first reference, in exactly that row and column order. Rows are white Citroën C5 Aircross with black and contrasting trim, red Dodge Durango SRT with dark hood, white Dodge Ram 3500 heavy-duty crew cab pickup; gold Fiat 147 three-door hatchback, white Fiat Bravo hatchback, light blue Fiat Idea MPV; silver European Ford Fusion small five-door hatchback, red Ford Escort XR3 1986 three-door hatchback, blue Hyundai Creta. Match precise model and era, lengths, silhouettes, axle positions, door and window seams, door handles, grilles, headlights, mirrors, wheels and bumpers. Uniform 90 degree orthographic full side profile, all cars face RIGHT, horizontal tires. Use the second reference's tactile painted metal scale-model aesthetic, upper left daylight, readable trim and gloss but restrained, weather-free. Three equal columns and three equal rows. Each full car sits centered INSIDE its own invisible equal rectangular cell with 9% transparent margins, evenly aligned, no cropping, no touching the next cell. The entire background must be transparent. No text, borders, guides, pavement, shadows, text or extra objects. Wide landscape canvas.",
+    "generatedFile": "exec-f620304a-1a3e-4fe6-a5f3-8a14af5efa0f.png",
+    "sheetSha256": "432ba4ea7306893acaad00af99d600a0180c8caecfe737844ee14001811ce03b",
+    "atlasFrame": {
+      "index": 8,
+      "columns": 3,
+      "rows": 3,
+      "bounds": {
+        "left": 1046,
+        "top": 668,
+        "width": 523,
+        "height": 334
+      },
+      "flipHorizontal": true
+    },
+    "asset": "illustration-CAR251-side",
+    "sha256": "03dfb6b61ee923b31d904a96fa0a36800db897c9aab67fb0055768c0d0245013",
+    "reference": "https://www.hyundai.com/in/en/find-a-car/creta/highlights"
+  },
+  {
+    "id": "CAR253",
+    "tool": "Built-in GPT Image",
+    "purpose": "Catalogue illustration; independent credited GLB used for 3D and model-derived sprites for gameplay.",
+    "prompt": "Create a high quality transparent 3 by 3 sprite atlas of the exact nine production cars in the first reference, in exactly that row and column order. Rows are blue Hyundai Santa Fe SUV, charcoal Kia Picanto small five-door hatchback, black classic Mercedes-Benz 170 S four-door sedan with separate flowing fenders; silver Mercedes-Benz S-Class sedan, yellow Mercedes-AMG SL convertible with top down, Mercedes-Benz Sprinter cargo van; metallic taupe Nissan Cefiro A31 sedan, chocolate Nissan Terra SUV, white first-generation Renault Kangoo Express van. Match precise model and era, lengths, silhouettes, axle positions, door and window seams, door handles, grilles, headlights, mirrors, wheels and bumpers. Uniform 90 degree orthographic full side profile, all cars face RIGHT, horizontal tires. Use the second reference's tactile painted metal scale-model aesthetic, upper left daylight, readable trim and gloss but restrained, weather-free. Three equal columns and three equal rows. Each full car sits centered INSIDE its own invisible equal rectangular cell with 9% transparent margins, evenly aligned, no cropping, no touching the next cell. The entire background must be transparent. No text, borders, guides, pavement, shadows, text or extra objects. Wide landscape canvas.",
+    "generatedFile": "exec-b8706f8c-9abf-4a1b-a9c1-dbadd24437e4.png",
+    "sheetSha256": "0e7d5f00d0dfaf6654828769df9e0b858a1fc954f9be12c48bb2d79b393b566b",
+    "atlasFrame": {
+      "index": 1,
+      "columns": 3,
+      "rows": 3,
+      "bounds": {
+        "left": 523,
+        "top": 0,
+        "width": 523,
+        "height": 334
+      }
+    },
+    "asset": "illustration-CAR253-side",
+    "sha256": "bca44f99ec2bb9c6d59b568609de6a6a5a780bf90eea1c097039f070ade98d4d",
+    "reference": "https://www.kia.com/uk/new-cars/picanto/"
+  },
+  {
+    "id": "CAR254",
+    "tool": "Built-in GPT Image",
+    "purpose": "Catalogue illustration; independent credited GLB used for 3D and model-derived sprites for gameplay.",
+    "prompt": "Create a high quality transparent 3 by 3 sprite atlas of the exact nine production cars in the first reference, in exactly that row and column order. Rows are blue Hyundai Santa Fe SUV, charcoal Kia Picanto small five-door hatchback, black classic Mercedes-Benz 170 S four-door sedan with separate flowing fenders; silver Mercedes-Benz S-Class sedan, yellow Mercedes-AMG SL convertible with top down, Mercedes-Benz Sprinter cargo van; metallic taupe Nissan Cefiro A31 sedan, chocolate Nissan Terra SUV, white first-generation Renault Kangoo Express van. Match precise model and era, lengths, silhouettes, axle positions, door and window seams, door handles, grilles, headlights, mirrors, wheels and bumpers. Uniform 90 degree orthographic full side profile, all cars face RIGHT, horizontal tires. Use the second reference's tactile painted metal scale-model aesthetic, upper left daylight, readable trim and gloss but restrained, weather-free. Three equal columns and three equal rows. Each full car sits centered INSIDE its own invisible equal rectangular cell with 9% transparent margins, evenly aligned, no cropping, no touching the next cell. The entire background must be transparent. No text, borders, guides, pavement, shadows, text or extra objects. Wide landscape canvas.",
+    "generatedFile": "exec-b8706f8c-9abf-4a1b-a9c1-dbadd24437e4.png",
+    "sheetSha256": "0e7d5f00d0dfaf6654828769df9e0b858a1fc954f9be12c48bb2d79b393b566b",
+    "atlasFrame": {
+      "index": 2,
+      "columns": 3,
+      "rows": 3,
+      "bounds": {
+        "left": 1046,
+        "top": 0,
+        "width": 523,
+        "height": 334
+      }
+    },
+    "asset": "illustration-CAR254-side",
+    "sha256": "8c75a1a74803ece8b775e312b7261e1745583e5d7a3853c44dc8e2bb92f53697",
+    "reference": "https://mercedes-benz-publicarchive.com/"
+  },
+  {
+    "id": "CAR255",
+    "tool": "Built-in GPT Image",
+    "purpose": "Catalogue illustration; independent credited GLB used for 3D and model-derived sprites for gameplay.",
+    "prompt": "Create a high quality transparent 3 by 3 sprite atlas of the exact nine production cars in the first reference, in exactly that row and column order. Rows are blue Hyundai Santa Fe SUV, charcoal Kia Picanto small five-door hatchback, black classic Mercedes-Benz 170 S four-door sedan with separate flowing fenders; silver Mercedes-Benz S-Class sedan, yellow Mercedes-AMG SL convertible with top down, Mercedes-Benz Sprinter cargo van; metallic taupe Nissan Cefiro A31 sedan, chocolate Nissan Terra SUV, white first-generation Renault Kangoo Express van. Match precise model and era, lengths, silhouettes, axle positions, door and window seams, door handles, grilles, headlights, mirrors, wheels and bumpers. Uniform 90 degree orthographic full side profile, all cars face RIGHT, horizontal tires. Use the second reference's tactile painted metal scale-model aesthetic, upper left daylight, readable trim and gloss but restrained, weather-free. Three equal columns and three equal rows. Each full car sits centered INSIDE its own invisible equal rectangular cell with 9% transparent margins, evenly aligned, no cropping, no touching the next cell. The entire background must be transparent. No text, borders, guides, pavement, shadows, text or extra objects. Wide landscape canvas.",
+    "generatedFile": "exec-b8706f8c-9abf-4a1b-a9c1-dbadd24437e4.png",
+    "sheetSha256": "0e7d5f00d0dfaf6654828769df9e0b858a1fc954f9be12c48bb2d79b393b566b",
+    "atlasFrame": {
+      "index": 3,
+      "columns": 3,
+      "rows": 3,
+      "bounds": {
+        "left": 0,
+        "top": 334,
+        "width": 523,
+        "height": 334
+      }
+    },
+    "asset": "illustration-CAR255-side",
+    "sha256": "f951ee6a1ea15d96c928f465a130a424f5d9a2bbeb6930c07133f645a3e46146",
+    "reference": "https://www.mbusa.com/en/vehicles/class/s-class/sedan"
+  },
+  {
+    "id": "CAR256",
+    "tool": "Built-in GPT Image",
+    "purpose": "Catalogue illustration; independent credited GLB used for 3D and model-derived sprites for gameplay.",
+    "prompt": "Create a high quality transparent 3 by 3 sprite atlas of the exact nine production cars in the first reference, in exactly that row and column order. Rows are blue Hyundai Santa Fe SUV, charcoal Kia Picanto small five-door hatchback, black classic Mercedes-Benz 170 S four-door sedan with separate flowing fenders; silver Mercedes-Benz S-Class sedan, yellow Mercedes-AMG SL convertible with top down, Mercedes-Benz Sprinter cargo van; metallic taupe Nissan Cefiro A31 sedan, chocolate Nissan Terra SUV, white first-generation Renault Kangoo Express van. Match precise model and era, lengths, silhouettes, axle positions, door and window seams, door handles, grilles, headlights, mirrors, wheels and bumpers. Uniform 90 degree orthographic full side profile, all cars face RIGHT, horizontal tires. Use the second reference's tactile painted metal scale-model aesthetic, upper left daylight, readable trim and gloss but restrained, weather-free. Three equal columns and three equal rows. Each full car sits centered INSIDE its own invisible equal rectangular cell with 9% transparent margins, evenly aligned, no cropping, no touching the next cell. The entire background must be transparent. No text, borders, guides, pavement, shadows, text or extra objects. Wide landscape canvas.",
+    "generatedFile": "exec-b8706f8c-9abf-4a1b-a9c1-dbadd24437e4.png",
+    "sheetSha256": "0e7d5f00d0dfaf6654828769df9e0b858a1fc954f9be12c48bb2d79b393b566b",
+    "atlasFrame": {
+      "index": 4,
+      "columns": 3,
+      "rows": 3,
+      "bounds": {
+        "left": 523,
+        "top": 334,
+        "width": 523,
+        "height": 334
+      }
+    },
+    "asset": "illustration-CAR256-side",
+    "sha256": "a573550c56aee9761bcfb5c5f0279bb0d9aba89516453ff983e21917ea1b346d",
+    "reference": "https://www.mbusa.com/en/vehicles/class/sl/roadster"
+  },
+  {
+    "id": "CAR257",
+    "tool": "Built-in GPT Image",
+    "purpose": "Catalogue illustration; independent credited GLB used for 3D and model-derived sprites for gameplay.",
+    "prompt": "Create a high quality transparent 3 by 3 sprite atlas of the exact nine production cars in the first reference, in exactly that row and column order. Rows are blue Hyundai Santa Fe SUV, charcoal Kia Picanto small five-door hatchback, black classic Mercedes-Benz 170 S four-door sedan with separate flowing fenders; silver Mercedes-Benz S-Class sedan, yellow Mercedes-AMG SL convertible with top down, Mercedes-Benz Sprinter cargo van; metallic taupe Nissan Cefiro A31 sedan, chocolate Nissan Terra SUV, white first-generation Renault Kangoo Express van. Match precise model and era, lengths, silhouettes, axle positions, door and window seams, door handles, grilles, headlights, mirrors, wheels and bumpers. Uniform 90 degree orthographic full side profile, all cars face RIGHT, horizontal tires. Use the second reference's tactile painted metal scale-model aesthetic, upper left daylight, readable trim and gloss but restrained, weather-free. Three equal columns and three equal rows. Each full car sits centered INSIDE its own invisible equal rectangular cell with 9% transparent margins, evenly aligned, no cropping, no touching the next cell. The entire background must be transparent. No text, borders, guides, pavement, shadows, text or extra objects. Wide landscape canvas.",
+    "generatedFile": "exec-b8706f8c-9abf-4a1b-a9c1-dbadd24437e4.png",
+    "sheetSha256": "0e7d5f00d0dfaf6654828769df9e0b858a1fc954f9be12c48bb2d79b393b566b",
+    "atlasFrame": {
+      "index": 5,
+      "columns": 3,
+      "rows": 3,
+      "bounds": {
+        "left": 1046,
+        "top": 334,
+        "width": 523,
+        "height": 334
+      }
+    },
+    "asset": "illustration-CAR257-side",
+    "sha256": "d869ac4e14b31054fd69381d5e7c1a0261a4486d6ca9a77c2dd3e340ed47391b",
+    "reference": "https://www.mbvans.com/en/sprinter/cargo-van"
+  },
+  {
+    "id": "CAR261",
+    "tool": "Built-in GPT Image",
+    "purpose": "Catalogue illustration; independent credited GLB used for 3D and model-derived sprites for gameplay.",
+    "prompt": "Create a high quality transparent 3 by 3 sprite atlas of the exact nine production cars in the first reference, in exactly that row and column order. Rows are metallic green Peugeot 206 hatchback, navy Škoda Karoq SUV, dark teal Škoda Superb liftback; warm gold Dacia Duster compact SUV, white Suzuki S-Cross, silver Toyota Hilux double-cab pickup; bright blue Volvo XC60 Recharge SUV, royal blue VW Polo hatchback, charcoal Volkswagen up! city hatchback. Match precise model and era, lengths, silhouettes, axle positions, door and window seams, door handles, grilles, headlights, mirrors, wheels and bumpers. Uniform 90 degree orthographic full side profile, all cars face RIGHT, horizontal tires. Use the second reference's tactile painted metal scale-model aesthetic, upper left daylight, readable trim and gloss but restrained, weather-free. Three equal columns and three equal rows. Each full car sits centered INSIDE its own invisible equal rectangular cell with 9% transparent margins, evenly aligned, no cropping, no touching the next cell. The entire background must be transparent. No text, borders, guides, pavement, shadows, text or extra objects. Wide landscape canvas.",
+    "generatedFile": "exec-7b84c864-b062-4e2e-9c2b-c2ba89d4d330.png",
+    "sheetSha256": "c0af5ff9293c8fae60d855ddb38a3d1af1459ef93d425b0a75c7c297eaefbf7c",
+    "atlasFrame": {
+      "index": 0,
+      "columns": 3,
+      "rows": 3,
+      "bounds": {
+        "left": 0,
+        "top": 0,
+        "width": 523,
+        "height": 334
+      }
+    },
+    "asset": "illustration-CAR261-side",
+    "sha256": "912f91d7ab8df2ffbc568a2fb639cfa6749e83e6792cdb2b1c9453c8a11acb00",
+    "reference": "https://www.media.stellantis.com/em-en/peugeot/search?search=Peugeot%20206"
+  },
+  {
+    "id": "CAR264",
+    "tool": "Built-in GPT Image",
+    "purpose": "Catalogue illustration; independent credited GLB used for 3D and model-derived sprites for gameplay.",
+    "prompt": "Create a high quality transparent 3 by 3 sprite atlas of the exact nine production cars in the first reference, in exactly that row and column order. Rows are metallic green Peugeot 206 hatchback, navy Škoda Karoq SUV, dark teal Škoda Superb liftback; warm gold Dacia Duster compact SUV, white Suzuki S-Cross, silver Toyota Hilux double-cab pickup; bright blue Volvo XC60 Recharge SUV, royal blue VW Polo hatchback, charcoal Volkswagen up! city hatchback. Match precise model and era, lengths, silhouettes, axle positions, door and window seams, door handles, grilles, headlights, mirrors, wheels and bumpers. Uniform 90 degree orthographic full side profile, all cars face RIGHT, horizontal tires. Use the second reference's tactile painted metal scale-model aesthetic, upper left daylight, readable trim and gloss but restrained, weather-free. Three equal columns and three equal rows. Each full car sits centered INSIDE its own invisible equal rectangular cell with 9% transparent margins, evenly aligned, no cropping, no touching the next cell. The entire background must be transparent. No text, borders, guides, pavement, shadows, text or extra objects. Wide landscape canvas.",
+    "generatedFile": "exec-7b84c864-b062-4e2e-9c2b-c2ba89d4d330.png",
+    "sheetSha256": "c0af5ff9293c8fae60d855ddb38a3d1af1459ef93d425b0a75c7c297eaefbf7c",
+    "atlasFrame": {
+      "index": 3,
+      "columns": 3,
+      "rows": 3,
+      "bounds": {
+        "left": 0,
+        "top": 334,
+        "width": 523,
+        "height": 334
+      }
+    },
+    "asset": "illustration-CAR264-side",
+    "sha256": "e039bd62d25ad40962ce1697f5bd33513e3b70f11c5b17944b91b7f56dd5b70d",
+    "reference": "https://www.dacia.co.uk/vehicles/duster.html"
+  },
+  {
+    "id": "CAR265",
+    "tool": "Built-in GPT Image",
+    "purpose": "Catalogue illustration; independent credited GLB used for 3D and model-derived sprites for gameplay.",
+    "prompt": "Create a high quality transparent 3 by 3 sprite atlas of the exact nine production cars in the first reference, in exactly that row and column order. Rows are metallic green Peugeot 206 hatchback, navy Škoda Karoq SUV, dark teal Škoda Superb liftback; warm gold Dacia Duster compact SUV, white Suzuki S-Cross, silver Toyota Hilux double-cab pickup; bright blue Volvo XC60 Recharge SUV, royal blue VW Polo hatchback, charcoal Volkswagen up! city hatchback. Match precise model and era, lengths, silhouettes, axle positions, door and window seams, door handles, grilles, headlights, mirrors, wheels and bumpers. Uniform 90 degree orthographic full side profile, all cars face RIGHT, horizontal tires. Use the second reference's tactile painted metal scale-model aesthetic, upper left daylight, readable trim and gloss but restrained, weather-free. Three equal columns and three equal rows. Each full car sits centered INSIDE its own invisible equal rectangular cell with 9% transparent margins, evenly aligned, no cropping, no touching the next cell. The entire background must be transparent. No text, borders, guides, pavement, shadows, text or extra objects. Wide landscape canvas.",
+    "generatedFile": "exec-7b84c864-b062-4e2e-9c2b-c2ba89d4d330.png",
+    "sheetSha256": "c0af5ff9293c8fae60d855ddb38a3d1af1459ef93d425b0a75c7c297eaefbf7c",
+    "atlasFrame": {
+      "index": 4,
+      "columns": 3,
+      "rows": 3,
+      "bounds": {
+        "left": 523,
+        "top": 334,
+        "width": 523,
+        "height": 334
+      }
+    },
+    "asset": "illustration-CAR265-side",
+    "sha256": "d17a1ee8b7b76468f1af0c0472f9d3457a67e12fae2ad21c1f70d222f2198bc0",
+    "reference": "https://www.globalsuzuki.com/automobile/lineup/s-cross/"
+  },
+  {
+    "id": "CAR266",
+    "tool": "Built-in GPT Image",
+    "purpose": "Catalogue illustration; independent credited GLB used for 3D and model-derived sprites for gameplay.",
+    "prompt": "Create a high quality transparent 3 by 3 sprite atlas of the exact nine production cars in the first reference, in exactly that row and column order. Rows are metallic green Peugeot 206 hatchback, navy Škoda Karoq SUV, dark teal Škoda Superb liftback; warm gold Dacia Duster compact SUV, white Suzuki S-Cross, silver Toyota Hilux double-cab pickup; bright blue Volvo XC60 Recharge SUV, royal blue VW Polo hatchback, charcoal Volkswagen up! city hatchback. Match precise model and era, lengths, silhouettes, axle positions, door and window seams, door handles, grilles, headlights, mirrors, wheels and bumpers. Uniform 90 degree orthographic full side profile, all cars face RIGHT, horizontal tires. Use the second reference's tactile painted metal scale-model aesthetic, upper left daylight, readable trim and gloss but restrained, weather-free. Three equal columns and three equal rows. Each full car sits centered INSIDE its own invisible equal rectangular cell with 9% transparent margins, evenly aligned, no cropping, no touching the next cell. The entire background must be transparent. No text, borders, guides, pavement, shadows, text or extra objects. Wide landscape canvas.",
+    "generatedFile": "exec-7b84c864-b062-4e2e-9c2b-c2ba89d4d330.png",
+    "sheetSha256": "c0af5ff9293c8fae60d855ddb38a3d1af1459ef93d425b0a75c7c297eaefbf7c",
+    "atlasFrame": {
+      "index": 5,
+      "columns": 3,
+      "rows": 3,
+      "bounds": {
+        "left": 1046,
+        "top": 334,
+        "width": 523,
+        "height": 334
+      }
+    },
+    "asset": "illustration-CAR266-side",
+    "sha256": "38c46a94034ebf349102fa89699dac825e789f79e3dec50afda0f977cf1dac22",
+    "reference": "https://www.toyota.co.uk/new-cars/hilux"
+  },
+  {
+    "id": "CAR269",
+    "tool": "Built-in GPT Image",
+    "purpose": "Catalogue illustration; independent credited GLB used for 3D and model-derived sprites for gameplay.",
+    "prompt": "Create a high quality transparent 3 by 3 sprite atlas of the exact nine production cars in the first reference, in exactly that row and column order. Rows are metallic green Peugeot 206 hatchback, navy Škoda Karoq SUV, dark teal Škoda Superb liftback; warm gold Dacia Duster compact SUV, white Suzuki S-Cross, silver Toyota Hilux double-cab pickup; bright blue Volvo XC60 Recharge SUV, royal blue VW Polo hatchback, charcoal Volkswagen up! city hatchback. Match precise model and era, lengths, silhouettes, axle positions, door and window seams, door handles, grilles, headlights, mirrors, wheels and bumpers. Uniform 90 degree orthographic full side profile, all cars face RIGHT, horizontal tires. Use the second reference's tactile painted metal scale-model aesthetic, upper left daylight, readable trim and gloss but restrained, weather-free. Three equal columns and three equal rows. Each full car sits centered INSIDE its own invisible equal rectangular cell with 9% transparent margins, evenly aligned, no cropping, no touching the next cell. The entire background must be transparent. No text, borders, guides, pavement, shadows, text or extra objects. Wide landscape canvas.",
+    "generatedFile": "exec-7b84c864-b062-4e2e-9c2b-c2ba89d4d330.png",
+    "sheetSha256": "c0af5ff9293c8fae60d855ddb38a3d1af1459ef93d425b0a75c7c297eaefbf7c",
+    "atlasFrame": {
+      "index": 8,
+      "columns": 3,
+      "rows": 3,
+      "bounds": {
+        "left": 1046,
+        "top": 668,
+        "width": 523,
+        "height": 334
+      }
+    },
+    "asset": "illustration-CAR269-side",
+    "sha256": "8935851b6ce19b5e3dff45c86d6c02b062e309cf9315c8ca7e85453eab40e056",
+    "reference": "https://www.volkswagen.co.uk/en/used-cars/browse-by-model/up.html"
+  },
+  {
+    "id": "CAR267",
+    "tool": "Built-in GPT Image",
+    "purpose": "Catalogue illustration; independent credited GLB used for 3D and model-derived sprites for gameplay.",
+    "prompt": "Create a high quality transparent 3 by 3 sprite atlas of the exact nine production cars in the first reference, in exactly that row and column order. Rows are metallic green Peugeot 206 hatchback, navy Škoda Karoq SUV, dark teal Škoda Superb liftback; warm gold Dacia Duster compact SUV, white Suzuki S-Cross, silver Toyota Hilux double-cab pickup; bright blue Volvo XC60 Recharge SUV, royal blue VW Polo hatchback, charcoal Volkswagen up! city hatchback. Match precise model and era, lengths, silhouettes, axle positions, door and window seams, door handles, grilles, headlights, mirrors, wheels and bumpers. Uniform 90 degree orthographic full side profile, all cars face RIGHT, horizontal tires. Use the second reference's tactile painted metal scale-model aesthetic, upper left daylight, readable trim and gloss but restrained, weather-free. Three equal columns and three equal rows. Each full car sits centered INSIDE its own invisible equal rectangular cell with 9% transparent margins, evenly aligned, no cropping, no touching the next cell. The entire background must be transparent. No text, borders, guides, pavement, shadows, text or extra objects. Wide landscape canvas.",
+    "generatedFile": "exec-7b84c864-b062-4e2e-9c2b-c2ba89d4d330.png",
+    "sheetSha256": "c0af5ff9293c8fae60d855ddb38a3d1af1459ef93d425b0a75c7c297eaefbf7c",
+    "atlasFrame": {
+      "index": 6,
+      "columns": 3,
+      "rows": 3,
+      "bounds": {
+        "left": 0,
+        "top": 668,
+        "width": 523,
+        "height": 334
+      },
+      "flipHorizontal": true
+    },
+    "asset": "illustration-CAR267-side",
+    "sha256": "a07e7b1034791c2753a821c8f23347dca45895ed76f396d4c8f82d2fdbf5fcfb",
+    "reference": "https://www.volvocars.com/us/cars/xc60/"
+  },
+  {
+    "id": "CAR270",
+    "tool": "Built-in GPT Image",
+    "purpose": "Catalogue illustration; independent credited GLB used for 3D and model-derived sprites for gameplay.",
+    "prompt": "Generate a transparent side-profile vehicle sprite atlas arranged in 3 columns and 3 rows. Match the exact nine silhouettes in attached first image, same order. Row 1: white Toyota Fortuner second-gen 2016, white 2003 Volvo S60 R with clean solid paint, beige 1980s Ford Corcel II two-door coupe. Row 2: deep espresso Chevrolet Spin MPV, royal blue Renault Clio Williams first-generation hatchback with golden rims, silver Peugeot 405 GLX four-door sedan. Row 3: white factory Peugeot 406 facelift without props or racing accessories, taupe Nissan Frontier four-door pickup with open bed, deep jade Honda City 2017 sedan. Render all cars nose RIGHT in full perpendicular side profile. Preserve wheel diameter, wheelbase, side window placement, front and rear door seams, handles, hatch seams and headlight/taillight shapes. Use the second reference's clean scale-model metallic finish and soft lighting. Equal cells, 10% blank space around each car, transparent alpha everywhere outside each outline. No text, no ground plane, no shadows, no boxes, no additional objects. Wide landscape sheet.",
+    "generatedFile": "exec-fb422b41-cb91-4b59-9a49-cb2c2edf1c6e.png",
+    "sheetSha256": "ce22a0b5641291468760c18464e5e5e679a13655236ace0fd4f4d8a38594d476",
+    "atlasFrame": {
+      "index": 0,
+      "columns": 3,
+      "rows": 3,
+      "bounds": {
+        "left": 0,
+        "top": 0,
+        "width": 523,
+        "height": 334
+      }
+    },
+    "asset": "illustration-CAR270-side",
+    "sha256": "ed803ccdc2d4c38b5e8c19b62bf4248194475c3372704691267e8cf42f579e4f",
+    "reference": "https://www.toyota.com.au/fortuner"
+  },
+  {
+    "id": "CAR272",
+    "tool": "Built-in GPT Image",
+    "purpose": "Catalogue illustration; independent credited GLB used for 3D and model-derived sprites for gameplay.",
+    "prompt": "Generate a transparent side-profile vehicle sprite atlas arranged in 3 columns and 3 rows. Match the exact nine silhouettes in attached first image, same order. Row 1: white Toyota Fortuner second-gen 2016, white 2003 Volvo S60 R with clean solid paint, beige 1980s Ford Corcel II two-door coupe. Row 2: deep espresso Chevrolet Spin MPV, royal blue Renault Clio Williams first-generation hatchback with golden rims, silver Peugeot 405 GLX four-door sedan. Row 3: white factory Peugeot 406 facelift without props or racing accessories, taupe Nissan Frontier four-door pickup with open bed, deep jade Honda City 2017 sedan. Render all cars nose RIGHT in full perpendicular side profile. Preserve wheel diameter, wheelbase, side window placement, front and rear door seams, handles, hatch seams and headlight/taillight shapes. Use the second reference's clean scale-model metallic finish and soft lighting. Equal cells, 10% blank space around each car, transparent alpha everywhere outside each outline. No text, no ground plane, no shadows, no boxes, no additional objects. Wide landscape sheet.",
+    "generatedFile": "exec-fb422b41-cb91-4b59-9a49-cb2c2edf1c6e.png",
+    "sheetSha256": "ce22a0b5641291468760c18464e5e5e679a13655236ace0fd4f4d8a38594d476",
+    "atlasFrame": {
+      "index": 2,
+      "columns": 3,
+      "rows": 3,
+      "bounds": {
+        "left": 1046,
+        "top": 0,
+        "width": 523,
+        "height": 334
+      }
+    },
+    "asset": "illustration-CAR272-side",
+    "sha256": "223b7d4156b99fbe5d130e7e134a5954086f15eda70262ccc7f6cd18c09d9fd7",
+    "reference": "https://www.ford.com.br/"
+  },
+  {
+    "id": "CAR273",
+    "tool": "Built-in GPT Image",
+    "purpose": "Catalogue illustration; independent credited GLB used for 3D and model-derived sprites for gameplay.",
+    "prompt": "Generate a transparent side-profile vehicle sprite atlas arranged in 3 columns and 3 rows. Match the exact nine silhouettes in attached first image, same order. Row 1: white Toyota Fortuner second-gen 2016, white 2003 Volvo S60 R with clean solid paint, beige 1980s Ford Corcel II two-door coupe. Row 2: deep espresso Chevrolet Spin MPV, royal blue Renault Clio Williams first-generation hatchback with golden rims, silver Peugeot 405 GLX four-door sedan. Row 3: white factory Peugeot 406 facelift without props or racing accessories, taupe Nissan Frontier four-door pickup with open bed, deep jade Honda City 2017 sedan. Render all cars nose RIGHT in full perpendicular side profile. Preserve wheel diameter, wheelbase, side window placement, front and rear door seams, handles, hatch seams and headlight/taillight shapes. Use the second reference's clean scale-model metallic finish and soft lighting. Equal cells, 10% blank space around each car, transparent alpha everywhere outside each outline. No text, no ground plane, no shadows, no boxes, no additional objects. Wide landscape sheet.",
+    "generatedFile": "exec-fb422b41-cb91-4b59-9a49-cb2c2edf1c6e.png",
+    "sheetSha256": "ce22a0b5641291468760c18464e5e5e679a13655236ace0fd4f4d8a38594d476",
+    "atlasFrame": {
+      "index": 3,
+      "columns": 3,
+      "rows": 3,
+      "bounds": {
+        "left": 0,
+        "top": 334,
+        "width": 523,
+        "height": 334
+      }
+    },
+    "asset": "illustration-CAR273-side",
+    "sha256": "1ef1b201577556f243aa0a3d3a7d8d981080a0a81fc149206dd3a42b314150b7",
+    "reference": "https://www.chevrolet.com.br/suvs/novo-spin"
+  },
+  {
+    "id": "CAR274",
+    "tool": "Built-in GPT Image",
+    "purpose": "Catalogue illustration; independent credited GLB used for 3D and model-derived sprites for gameplay.",
+    "prompt": "Generate a transparent side-profile vehicle sprite atlas arranged in 3 columns and 3 rows. Match the exact nine silhouettes in attached first image, same order. Row 1: white Toyota Fortuner second-gen 2016, white 2003 Volvo S60 R with clean solid paint, beige 1980s Ford Corcel II two-door coupe. Row 2: deep espresso Chevrolet Spin MPV, royal blue Renault Clio Williams first-generation hatchback with golden rims, silver Peugeot 405 GLX four-door sedan. Row 3: white factory Peugeot 406 facelift without props or racing accessories, taupe Nissan Frontier four-door pickup with open bed, deep jade Honda City 2017 sedan. Render all cars nose RIGHT in full perpendicular side profile. Preserve wheel diameter, wheelbase, side window placement, front and rear door seams, handles, hatch seams and headlight/taillight shapes. Use the second reference's clean scale-model metallic finish and soft lighting. Equal cells, 10% blank space around each car, transparent alpha everywhere outside each outline. No text, no ground plane, no shadows, no boxes, no additional objects. Wide landscape sheet.",
+    "generatedFile": "exec-fb422b41-cb91-4b59-9a49-cb2c2edf1c6e.png",
+    "sheetSha256": "ce22a0b5641291468760c18464e5e5e679a13655236ace0fd4f4d8a38594d476",
+    "atlasFrame": {
+      "index": 4,
+      "columns": 3,
+      "rows": 3,
+      "bounds": {
+        "left": 523,
+        "top": 334,
+        "width": 523,
+        "height": 334
+      }
+    },
+    "asset": "illustration-CAR274-side",
+    "sha256": "2ec483b352a7ca524bd67bda1c10a9390c87f24c9abbf8c98b75fdfada1ad72a",
+    "reference": "https://www.renault.co.uk/hybrid-cars/clio.html"
+  },
+  {
+    "id": "CAR275",
+    "tool": "Built-in GPT Image",
+    "purpose": "Catalogue illustration; independent credited GLB used for 3D and model-derived sprites for gameplay.",
+    "prompt": "Generate a transparent side-profile vehicle sprite atlas arranged in 3 columns and 3 rows. Match the exact nine silhouettes in attached first image, same order. Row 1: white Toyota Fortuner second-gen 2016, white 2003 Volvo S60 R with clean solid paint, beige 1980s Ford Corcel II two-door coupe. Row 2: deep espresso Chevrolet Spin MPV, royal blue Renault Clio Williams first-generation hatchback with golden rims, silver Peugeot 405 GLX four-door sedan. Row 3: white factory Peugeot 406 facelift without props or racing accessories, taupe Nissan Frontier four-door pickup with open bed, deep jade Honda City 2017 sedan. Render all cars nose RIGHT in full perpendicular side profile. Preserve wheel diameter, wheelbase, side window placement, front and rear door seams, handles, hatch seams and headlight/taillight shapes. Use the second reference's clean scale-model metallic finish and soft lighting. Equal cells, 10% blank space around each car, transparent alpha everywhere outside each outline. No text, no ground plane, no shadows, no boxes, no additional objects. Wide landscape sheet.",
+    "generatedFile": "exec-fb422b41-cb91-4b59-9a49-cb2c2edf1c6e.png",
+    "sheetSha256": "ce22a0b5641291468760c18464e5e5e679a13655236ace0fd4f4d8a38594d476",
+    "atlasFrame": {
+      "index": 5,
+      "columns": 3,
+      "rows": 3,
+      "bounds": {
+        "left": 1046,
+        "top": 334,
+        "width": 523,
+        "height": 334
+      }
+    },
+    "asset": "illustration-CAR275-side",
+    "sha256": "d931fbe6f658c668352e5b41c5a56c6e0d3471d736fb7dd687c90b004bb4e04a",
+    "reference": "https://www.media.stellantis.com/em-en/peugeot/search?search=Peugeot%20405"
+  },
+  {
+    "id": "CAR277",
+    "tool": "Built-in GPT Image",
+    "purpose": "Catalogue illustration; independent credited GLB used for 3D and model-derived sprites for gameplay.",
+    "prompt": "Generate a transparent side-profile vehicle sprite atlas arranged in 3 columns and 3 rows. Match the exact nine silhouettes in attached first image, same order. Row 1: white Toyota Fortuner second-gen 2016, white 2003 Volvo S60 R with clean solid paint, beige 1980s Ford Corcel II two-door coupe. Row 2: deep espresso Chevrolet Spin MPV, royal blue Renault Clio Williams first-generation hatchback with golden rims, silver Peugeot 405 GLX four-door sedan. Row 3: white factory Peugeot 406 facelift without props or racing accessories, taupe Nissan Frontier four-door pickup with open bed, deep jade Honda City 2017 sedan. Render all cars nose RIGHT in full perpendicular side profile. Preserve wheel diameter, wheelbase, side window placement, front and rear door seams, handles, hatch seams and headlight/taillight shapes. Use the second reference's clean scale-model metallic finish and soft lighting. Equal cells, 10% blank space around each car, transparent alpha everywhere outside each outline. No text, no ground plane, no shadows, no boxes, no additional objects. Wide landscape sheet.",
+    "generatedFile": "exec-fb422b41-cb91-4b59-9a49-cb2c2edf1c6e.png",
+    "sheetSha256": "ce22a0b5641291468760c18464e5e5e679a13655236ace0fd4f4d8a38594d476",
+    "atlasFrame": {
+      "index": 7,
+      "columns": 3,
+      "rows": 3,
+      "bounds": {
+        "left": 523,
+        "top": 668,
+        "width": 523,
+        "height": 334
+      }
+    },
+    "asset": "illustration-CAR277-side",
+    "sha256": "d05507f5a62e4e421a389c166ceeeedb4729b485844f56d13f7aa140a17eaf75",
+    "reference": "https://www.nissanusa.com/vehicles/trucks/frontier.html"
+  },
+  {
+    "id": "CAR278",
+    "tool": "Built-in GPT Image",
+    "purpose": "Catalogue illustration; independent credited GLB used for 3D and model-derived sprites for gameplay.",
+    "prompt": "Generate a transparent side-profile vehicle sprite atlas arranged in 3 columns and 3 rows. Match the exact nine silhouettes in attached first image, same order. Row 1: white Toyota Fortuner second-gen 2016, white 2003 Volvo S60 R with clean solid paint, beige 1980s Ford Corcel II two-door coupe. Row 2: deep espresso Chevrolet Spin MPV, royal blue Renault Clio Williams first-generation hatchback with golden rims, silver Peugeot 405 GLX four-door sedan. Row 3: white factory Peugeot 406 facelift without props or racing accessories, taupe Nissan Frontier four-door pickup with open bed, deep jade Honda City 2017 sedan. Render all cars nose RIGHT in full perpendicular side profile. Preserve wheel diameter, wheelbase, side window placement, front and rear door seams, handles, hatch seams and headlight/taillight shapes. Use the second reference's clean scale-model metallic finish and soft lighting. Equal cells, 10% blank space around each car, transparent alpha everywhere outside each outline. No text, no ground plane, no shadows, no boxes, no additional objects. Wide landscape sheet.",
+    "generatedFile": "exec-fb422b41-cb91-4b59-9a49-cb2c2edf1c6e.png",
+    "sheetSha256": "ce22a0b5641291468760c18464e5e5e679a13655236ace0fd4f4d8a38594d476",
+    "atlasFrame": {
+      "index": 8,
+      "columns": 3,
+      "rows": 3,
+      "bounds": {
+        "left": 1046,
+        "top": 668,
+        "width": 523,
+        "height": 334
+      }
+    },
+    "asset": "illustration-CAR278-side",
+    "sha256": "238835d7e09284307c711739f88cac451c9bf4f14ee9beffa7e16aa38bb9e8b5",
+    "reference": "https://www.honda.co.th/city"
   }
 ]

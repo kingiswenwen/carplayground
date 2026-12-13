@@ -389,5 +389,267 @@
       "Body_Color"
     ],
     "mode": "body"
+  },
+  "CAR225": {
+    "materials": [
+      "varnish"
+    ],
+    "mode": "body"
+  },
+  "CAR228": {
+    "materials": [
+      "hHyundai_ElantraNRewardRecycled_2022Paint_Material1"
+    ],
+    "mode": "body"
+  },
+  "CAR230": {
+    "materials": [
+      "Standard03FF55"
+    ],
+    "mode": "masked",
+    "source": [
+      0.27,
+      0.64,
+      0.92
+    ]
+  },
+  "CAR231": {
+    "materials": [
+      "CGphong5SG1"
+    ],
+    "mode": "body"
+  },
+  "CAR232": {
+    "materials": [
+      "B4W_carpaint"
+    ],
+    "mode": "body"
+  },
+  "CAR233": {
+    "materials": [
+      "primary.002"
+    ],
+    "mode": "body"
+  },
+  "CAR234": {
+    "materials": [
+      "hull.001"
+    ],
+    "mode": "masked",
+    "source": [
+      0.11,
+      0.18,
+      0.3
+    ],
+    "separateWheelMaterial": true
+  },
+  "CAR235": {
+    "materials": [
+      "Meshpart2Mtl"
+    ],
+    "mode": "body"
+  },
+  "CAR236": {
+    "materials": [
+      "Carpaint_Pearl_Orange"
+    ],
+    "mode": "body"
+  },
+  "CAR237": {
+    "materials": [
+      "body"
+    ],
+    "mode": "body"
+  },
+  "CAR238": {
+    "materials": [
+      "Material_1"
+    ],
+    "mode": "body"
+  },
+  "CAR239": {
+    "materials": [
+      "carpaint"
+    ],
+    "mode": "body"
+  },
+  "CAR240": {
+    "materials": [
+      "cruzoESCUROO_CHOQUE_CRUZES18"
+    ],
+    "mode": "body"
+  },
+  "CAR241": {
+    "materials": [
+      "UpCar_M1"
+    ],
+    "mode": "body",
+    "separateWheelMaterial": true
+  },
+  "CAR242": {
+    "materials": [
+      "Paint1Mtl.001"
+    ],
+    "mode": "body"
+  },
+  "CAR244": {
+    "materials": [
+      "Meshpart12Mtl"
+    ],
+    "mode": "body"
+  },
+  "CAR245": {
+    "materials": [
+      "1___Default"
+    ],
+    "mode": "body"
+  },
+  "CAR246": {
+    "materials": [
+      "Body"
+    ],
+    "mode": "body"
+  },
+  "CAR247": {
+    "materials": [
+      "Carro_Pintura"
+    ],
+    "mode": "body"
+  },
+  "CAR248": {
+    "materials": [
+      "Material_0"
+    ],
+    "mode": "body"
+  },
+  "CAR250": {
+    "materials": [
+      "material"
+    ],
+    "mode": "masked",
+    "source": [
+      0.94,
+      0.23,
+      0.09
+    ]
+  },
+  "CAR251": {
+    "materials": [
+      "carpaint"
+    ],
+    "mode": "body"
+  },
+  "CAR253": {
+    "materials": [
+      "2021_Kia_Picanto_GT-Line_Titanium_Grey"
+    ],
+    "mode": "body"
+  },
+  "CAR254": {
+    "materials": [
+      "body"
+    ],
+    "mode": "body"
+  },
+  "CAR255": {
+    "materials": [
+      "sw221_paint"
+    ],
+    "mode": "body"
+  },
+  "CAR256": {
+    "materials": [
+      "SL63_paint"
+    ],
+    "mode": "body"
+  },
+  "CAR257": {
+    "materials": [
+      "Color_A10"
+    ],
+    "mode": "body"
+  },
+  "CAR261": {
+    "materials": [
+      "Matte__FF828282__env_15_spec"
+    ],
+    "mode": "body"
+  },
+  "CAR264": {
+    "materials": [
+      "metal"
+    ],
+    "mode": "body"
+  },
+  "CAR265": {
+    "materials": [
+      "Material.001"
+    ],
+    "mode": "body"
+  },
+  "CAR266": {
+    "materials": [
+      "vpc_v1_006_carpaint_1"
+    ],
+    "mode": "body"
+  },
+  "CAR267": {
+    "materials": [
+      "Scene_-_Root"
+    ],
+    "mode": "masked",
+    "source": [
+      0.12,
+      0.26,
+      0.82
+    ]
+  },
+  "CAR269": {
+    "materials": [
+      "BodyPaint"
+    ],
+    "mode": "body"
+  },
+  "CAR270": {
+    "materials": [
+      "2021_Toyota_Fortuner_GV_and_Q_Pearl_White_Crystal_Shine"
+    ],
+    "mode": "body"
+  },
+  "CAR272": {
+    "materials": [
+      "material_8"
+    ],
+    "mode": "body"
+  },
+  "CAR273": {
+    "materials": [
+      "0136_Charcoal1"
+    ],
+    "mode": "body"
+  },
+  "CAR274": {
+    "materials": [
+      "jante"
+    ],
+    "mode": "masked"
+  },
+  "CAR275": {
+    "materials": [
+      "1994_405_Body"
+    ],
+    "mode": "body"
+  },
+  "CAR277": {
+    "materials": [
+      "Navara"
+    ],
+    "mode": "body"
+  },
+  "CAR278": {
+    "materials": [
+      "Body"
+    ],
+    "mode": "body"
   }
 }

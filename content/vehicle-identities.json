@@ -712,6 +712,326 @@
       "catalogKey": "bmw/7-series",
       "productionStatus": "production",
       "reference": "https://www.bmwusa.com/vehicles/7-series/sedan/overview.html"
+    },
+    {
+      "id": "CAR225",
+      "brand": "Fiat",
+      "model": "Ducato",
+      "catalogKey": "fiat/ducato",
+      "productionStatus": "production",
+      "reference": "https://www.fiat.com.br/carros/ducato.html"
+    },
+    {
+      "id": "CAR228",
+      "brand": "Hyundai",
+      "model": "伊兰特",
+      "catalogKey": "hyundai/elantra",
+      "productionStatus": "production",
+      "reference": "https://www.hyundaiusa.com/us/en/vehicles/elantra"
+    },
+    {
+      "id": "CAR230",
+      "brand": "Kia",
+      "model": "Soul",
+      "catalogKey": "kia/soul",
+      "productionStatus": "production",
+      "reference": "https://www.kia.ca/en/vehicles/soul"
+    },
+    {
+      "id": "CAR231",
+      "brand": "Chevrolet",
+      "model": "Express",
+      "catalogKey": "chevrolet/express",
+      "productionStatus": "production",
+      "reference": "https://www.chevrolet.com/commercial/express"
+    },
+    {
+      "id": "CAR232",
+      "brand": "Chevrolet",
+      "model": "Blazer",
+      "catalogKey": "chevrolet/blazer",
+      "productionStatus": "production",
+      "reference": "https://www.chevrolet.com/suvs/blazer"
+    },
+    {
+      "id": "CAR233",
+      "brand": "Fiat",
+      "model": "Toro",
+      "catalogKey": "fiat/toro",
+      "productionStatus": "production",
+      "reference": "https://www.fiat.com.br/carros/toro.html"
+    },
+    {
+      "id": "CAR234",
+      "brand": "Audi",
+      "model": "A4 Avant",
+      "catalogKey": "audi/a4",
+      "productionStatus": "production",
+      "reference": "https://www.audi.com/en/search?query=Audi%20A4%20Avant"
+    },
+    {
+      "id": "CAR235",
+      "brand": "Audi",
+      "model": "A8",
+      "catalogKey": "audi/a8",
+      "productionStatus": "production",
+      "reference": "https://www.audi.co.uk/en/models/a8/a8/"
+    },
+    {
+      "id": "CAR236",
+      "brand": "Audi",
+      "model": "Q3 Sportback",
+      "catalogKey": "audi/q3",
+      "productionStatus": "production",
+      "reference": "https://www.audi.co.uk/en/models/q3/q3-sportback/"
+    },
+    {
+      "id": "CAR237",
+      "brand": "BMW",
+      "model": "5 系（E39）",
+      "catalogKey": "bmw/5-series",
+      "productionStatus": "production",
+      "reference": "https://www.bmwgroup-classic.com/en/models/bmw-classics.html"
+    },
+    {
+      "id": "CAR238",
+      "brand": "BMW",
+      "model": "X1",
+      "catalogKey": "bmw/x1",
+      "productionStatus": "production",
+      "reference": "https://www.bmwusa.com/vehicles/x-models/x1/sports-activity-vehicle/overview.html"
+    },
+    {
+      "id": "CAR239",
+      "brand": "Chevrolet",
+      "model": "S10",
+      "catalogKey": "chevrolet/s10",
+      "productionStatus": "production",
+      "reference": "https://www.chevrolet.com.br/picapes/s10"
+    },
+    {
+      "id": "CAR240",
+      "brand": "Chevrolet",
+      "model": "科鲁兹",
+      "catalogKey": "chevrolet/cruze",
+      "productionStatus": "production",
+      "reference": "https://www.chevrolet.com/support/vehicle/manuals-guides"
+    },
+    {
+      "id": "CAR241",
+      "brand": "Chevrolet",
+      "model": "Impala（1967）",
+      "catalogKey": "chevrolet/impala",
+      "productionStatus": "production",
+      "reference": "https://www.gm.com/heritage/archive/vehicle-information-kits"
+    },
+    {
+      "id": "CAR242",
+      "brand": "Chrysler",
+      "model": "PT Cruiser",
+      "catalogKey": "chrysler/pt-cruiser",
+      "productionStatus": "production",
+      "reference": "https://www.media.stellantis.com/em-en/chrysler"
+    },
+    {
+      "id": "CAR244",
+      "brand": "Dodge",
+      "model": "Durango",
+      "catalogKey": "dodge/durango",
+      "productionStatus": "production",
+      "reference": "https://www.dodge.com/durango.html"
+    },
+    {
+      "id": "CAR245",
+      "brand": "Dodge",
+      "model": "Ram 3500",
+      "catalogKey": "dodge/ram-3500",
+      "productionStatus": "production",
+      "reference": "https://www.ramtrucks.com/ram-3500.html"
+    },
+    {
+      "id": "CAR246",
+      "brand": "Fiat",
+      "model": "147",
+      "catalogKey": "fiat/147",
+      "productionStatus": "production",
+      "reference": "https://www.media.stellantis.com/br-pt/fiat"
+    },
+    {
+      "id": "CAR247",
+      "brand": "Fiat",
+      "model": "Bravo",
+      "catalogKey": "fiat/bravo",
+      "productionStatus": "production",
+      "reference": "https://www.media.stellantis.com/em-en/fiat"
+    },
+    {
+      "id": "CAR248",
+      "brand": "Fiat",
+      "model": "Idea",
+      "catalogKey": "fiat/idea",
+      "productionStatus": "production",
+      "reference": "https://www.media.stellantis.com/em-en/fiat"
+    },
+    {
+      "id": "CAR250",
+      "brand": "Ford",
+      "model": "Escort XR3",
+      "catalogKey": "ford/escort",
+      "productionStatus": "production",
+      "reference": "https://www.fordheritagevault.com/"
+    },
+    {
+      "id": "CAR251",
+      "brand": "Hyundai",
+      "model": "Creta",
+      "catalogKey": "hyundai/creta",
+      "productionStatus": "production",
+      "reference": "https://www.hyundai.com/in/en/find-a-car/creta/highlights"
+    },
+    {
+      "id": "CAR253",
+      "brand": "Kia",
+      "model": "Picanto",
+      "catalogKey": "kia/picanto",
+      "productionStatus": "production",
+      "reference": "https://www.kia.com/uk/new-cars/picanto/"
+    },
+    {
+      "id": "CAR254",
+      "brand": "Mercedes-Benz",
+      "model": "170 S",
+      "catalogKey": "mercedes-benz/170-s",
+      "productionStatus": "production",
+      "reference": "https://mercedes-benz-publicarchive.com/"
+    },
+    {
+      "id": "CAR255",
+      "brand": "Mercedes-Benz",
+      "model": "S 级",
+      "catalogKey": "mercedes-benz/s-class",
+      "productionStatus": "production",
+      "reference": "https://www.mbusa.com/en/vehicles/class/s-class/sedan"
+    },
+    {
+      "id": "CAR256",
+      "brand": "Mercedes-Benz",
+      "model": "SL",
+      "catalogKey": "mercedes-benz/sl",
+      "productionStatus": "production",
+      "reference": "https://www.mbusa.com/en/vehicles/class/sl/roadster"
+    },
+    {
+      "id": "CAR257",
+      "brand": "Mercedes-Benz",
+      "model": "Sprinter",
+      "catalogKey": "mercedes-benz/sprinter",
+      "productionStatus": "production",
+      "reference": "https://www.mbvans.com/en/sprinter/cargo-van"
+    },
+    {
+      "id": "CAR261",
+      "brand": "Peugeot",
+      "model": "206",
+      "catalogKey": "peugeot/206",
+      "productionStatus": "production",
+      "reference": "https://www.media.stellantis.com/em-en/peugeot/search?search=Peugeot%20206"
+    },
+    {
+      "id": "CAR264",
+      "brand": "Dacia",
+      "model": "Duster",
+      "catalogKey": "dacia/duster",
+      "productionStatus": "production",
+      "reference": "https://www.dacia.co.uk/vehicles/duster.html"
+    },
+    {
+      "id": "CAR265",
+      "brand": "Suzuki",
+      "model": "S-Cross",
+      "catalogKey": "suzuki/s-cross",
+      "productionStatus": "production",
+      "reference": "https://www.globalsuzuki.com/automobile/lineup/s-cross/"
+    },
+    {
+      "id": "CAR266",
+      "brand": "Toyota",
+      "model": "Hilux",
+      "catalogKey": "toyota/hilux",
+      "productionStatus": "production",
+      "reference": "https://www.toyota.co.uk/new-cars/hilux"
+    },
+    {
+      "id": "CAR267",
+      "brand": "Volvo",
+      "model": "XC60",
+      "catalogKey": "volvo/xc60",
+      "productionStatus": "production",
+      "reference": "https://www.volvocars.com/us/cars/xc60/"
+    },
+    {
+      "id": "CAR269",
+      "brand": "Volkswagen",
+      "model": "up!",
+      "catalogKey": "volkswagen/up",
+      "productionStatus": "production",
+      "reference": "https://www.volkswagen.co.uk/en/used-cars/browse-by-model/up.html"
+    },
+    {
+      "id": "CAR270",
+      "brand": "Toyota",
+      "model": "Fortuner",
+      "catalogKey": "toyota/fortuner",
+      "productionStatus": "production",
+      "reference": "https://www.toyota.com.au/fortuner"
+    },
+    {
+      "id": "CAR272",
+      "brand": "Ford",
+      "model": "Corcel II",
+      "catalogKey": "ford/corcel",
+      "productionStatus": "production",
+      "reference": "https://www.ford.com.br/"
+    },
+    {
+      "id": "CAR273",
+      "brand": "Chevrolet",
+      "model": "Spin",
+      "catalogKey": "chevrolet/spin",
+      "productionStatus": "production",
+      "reference": "https://www.chevrolet.com.br/suvs/novo-spin"
+    },
+    {
+      "id": "CAR274",
+      "brand": "Renault",
+      "model": "Clio",
+      "catalogKey": "renault/clio",
+      "productionStatus": "production",
+      "reference": "https://www.renault.co.uk/hybrid-cars/clio.html"
+    },
+    {
+      "id": "CAR275",
+      "brand": "Peugeot",
+      "model": "405",
+      "catalogKey": "peugeot/405",
+      "productionStatus": "production",
+      "reference": "https://www.media.stellantis.com/em-en/peugeot/search?search=Peugeot%20405"
+    },
+    {
+      "id": "CAR277",
+      "brand": "Nissan",
+      "model": "Frontier",
+      "catalogKey": "nissan/frontier",
+      "productionStatus": "production",
+      "reference": "https://www.nissanusa.com/vehicles/trucks/frontier.html"
+    },
+    {
+      "id": "CAR278",
+      "brand": "Honda",
+      "model": "City",
+      "catalogKey": "honda/city",
+      "productionStatus": "production",
+      "reference": "https://www.honda.co.th/city"
     }
   ],
   "retired": [

@@ -597,6 +597,286 @@
       "phonemes": "ㄅㄠ2ㄇㄚ3, ㄑㄧ1ㄒㄧ4.",
       "sha256": "1719f32467f4979a19e3796a133cce19575cef85dcb7dc65cdf9078efc936e9c",
       "duration": 2.376
+    },
+    "vehicle-name-CAR225": {
+      "carId": "CAR225",
+      "text": "菲亚特 Ducato",
+      "phonemes": "ㄈㄟ1压4ㄊㄜ4 ʤukˈɑTO .",
+      "sha256": "8b5f4c95401742606b9d02623e5ef2541fdcec356b577c2386c45989a59e803a",
+      "duration": 2.688
+    },
+    "vehicle-name-CAR228": {
+      "carId": "CAR228",
+      "text": "现代 伊兰特",
+      "phonemes": "ㄒ言4ㄉㄞ4 ㄧ1ㄌㄢ2ㄊㄜ4.",
+      "sha256": "44af3066627bcd39c7cd60c1c8303948f3e86b7ccfce3993be077c4d304dfdfc",
+      "duration": 2.496
+    },
+    "vehicle-name-CAR230": {
+      "carId": "CAR230",
+      "text": "起亚 Soul",
+      "phonemes": "ㄑㄧ3压4 sˈOl .",
+      "sha256": "ebeb30184601e4a56a2850449f80e28bdd3d5609ece7fd031ce26bb8a181fd9a",
+      "duration": 1.752
+    },
+    "vehicle-name-CAR231": {
+      "carId": "CAR231",
+      "text": "雪佛兰 Express",
+      "phonemes": "ㄒ月3ㄈㄛ2ㄌㄢ2 ɪkspɹˈɛs .",
+      "sha256": "0f890d6d8dfc84f1817419cfff8775e019c68b230b5103a87a54016bcc77476d",
+      "duration": 2.76
+    },
+    "vehicle-name-CAR232": {
+      "carId": "CAR232",
+      "text": "雪佛兰 Blazer",
+      "phonemes": "ㄒ月3ㄈㄛ2ㄌㄢ2 blˈAzəɹ .",
+      "sha256": "0abfa2d9c58f0f184d6dafa1f0ca2508720c5baed38482a3c720cf83dfb23829",
+      "duration": 2.592
+    },
+    "vehicle-name-CAR233": {
+      "carId": "CAR233",
+      "text": "菲亚特 Toro",
+      "phonemes": "ㄈㄟ1压4ㄊㄜ4, tˈɔɹO .",
+      "sha256": "eed804542f62b72831372e14d2d5505fc328521ce344fb8b51d62bee29e871e2",
+      "duration": 2.496
+    },
+    "vehicle-name-CAR234": {
+      "carId": "CAR234",
+      "text": "奥迪 A4 Avant",
+      "phonemes": "ㄠ4ㄉㄧ2, ㄟ5/ㄙㄭ4, ˈævənt .",
+      "sha256": "9004b2a3d14dcc0c91b292de135bb1dfdbfff309544c4dbadf9627a04ef65531",
+      "duration": 2.856
+    },
+    "vehicle-name-CAR235": {
+      "carId": "CAR235",
+      "text": "奥迪 A8",
+      "phonemes": "ㄠ4ㄉㄧ2, ㄟ5/ㄅㄚ1.",
+      "sha256": "2e43cf395113e3e3b34b660446e6611c1f20f33f139d956cba58de061f4b4936",
+      "duration": 2.256
+    },
+    "vehicle-name-CAR236": {
+      "carId": "CAR236",
+      "text": "奥迪 Q3 Sportback",
+      "phonemes": "ㄠ4ㄉㄧ2, kjˈu ㄙㄢ1, spˈɔɹtbæk .",
+      "sha256": "d4b1eeff522d9ac8198ee88ebd16605f229836c77f4ba9c2380971bcae581f16",
+      "duration": 3.24
+    },
+    "vehicle-name-CAR237": {
+      "carId": "CAR237",
+      "text": "宝马 5 系（E39）",
+      "phonemes": "ㄅㄠ2ㄇㄚ3, ㄨ3ㄒㄧ4, ˈi ㄙㄢ1ㄐ又3.",
+      "sha256": "2ddb3988511250efb36cde137705f1b6b2d812028aeb4470fa612610899589aa",
+      "duration": 2.976
+    },
+    "vehicle-name-CAR238": {
+      "carId": "CAR238",
+      "text": "宝马 X1",
+      "phonemes": "ㄅㄠ2ㄇㄚ3 ˈɛks ㄧ1.",
+      "sha256": "83be256af2987f352b0012b6b9489be4356812a40c5e90e39ec0a37ed352e5d1",
+      "duration": 2.28
+    },
+    "vehicle-name-CAR239": {
+      "carId": "CAR239",
+      "text": "雪佛兰 S10",
+      "phonemes": "ㄒ月3ㄈㄛ2ㄌㄢ2, ˈɛs ㄕ十2.",
+      "sha256": "90deea621ff804b5634a84f9d450c7411588a6db74f225e10c5aafa66805aa20",
+      "duration": 2.64
+    },
+    "vehicle-name-CAR240": {
+      "carId": "CAR240",
+      "text": "雪佛兰 科鲁兹",
+      "phonemes": "ㄒ月3ㄈㄛ2ㄌㄢ2 ㄎㄜ1ㄌㄨ3ㄗㄭ1.",
+      "sha256": "bfa0de375ae29a66ace60e136e3fc2fdef46f12640a6dfe014b8944ccdeb57ba",
+      "duration": 2.76
+    },
+    "vehicle-name-CAR241": {
+      "carId": "CAR241",
+      "text": "雪佛兰 Impala（1967）",
+      "phonemes": "ㄒ月3ㄈㄛ2ㄌㄢ2, ɪmpˈælə , ㄧ1ㄐ又3ㄌ又4/ㄑㄧ1ㄎ万3.",
+      "sha256": "71dc78fc5bd0cef2ad3d2f8b41174cb7da158cc5983719709a2bb31e49f2ddb2",
+      "duration": 3.912
+    },
+    "vehicle-name-CAR242": {
+      "carId": "CAR242",
+      "text": "克莱斯勒 PT Cruiser",
+      "phonemes": "ㄎㄜ4ㄌㄞ2ㄙㄭ1ㄌㄜ4, pˈi tˈi kɹˈuzəɹ .",
+      "sha256": "84644368edebb1bfb599876a93a09dbc5816992f35568504f929197f32d98567",
+      "duration": 3.288
+    },
+    "vehicle-name-CAR244": {
+      "carId": "CAR244",
+      "text": "道奇 Durango",
+      "phonemes": "ㄉㄠ4ㄑㄧ2 dəɹˈæŋɡˌO .",
+      "sha256": "568efb600a270ca80fd710f5b83ac7c893784646ea4f531c329f973a3286e961",
+      "duration": 2.52
+    },
+    "vehicle-name-CAR245": {
+      "carId": "CAR245",
+      "text": "道奇 Ram 3500",
+      "phonemes": "ㄉㄠ4ㄑㄧ2, ɹˈæm ㄙㄢ1ㄑ言1ㄨ3.",
+      "sha256": "4cfe47eeeda9a2d0a787d8398d5747789e9528e16cac6c29105378864a308c5f",
+      "duration": 2.952
+    },
+    "vehicle-name-CAR246": {
+      "carId": "CAR246",
+      "text": "菲亚特 147",
+      "phonemes": "ㄈㄟ1压4ㄊㄜ4, ㄧ1ㄙㄭ4ㄑㄧ1.",
+      "sha256": "ab1bc64536d223b23b8d23c1ecc294f9d3dcfb813405b4944a593d0a253d766b",
+      "duration": 2.784
+    },
+    "vehicle-name-CAR247": {
+      "carId": "CAR247",
+      "text": "菲亚特 Bravo",
+      "phonemes": "ㄈㄟ1压4ㄊㄜ4 bɹˈɑvO .",
+      "sha256": "111966ec40ec74bc5690414c0267c762c245fbc7e280ac89665a70a1fd6f35ea",
+      "duration": 2.592
+    },
+    "vehicle-name-CAR248": {
+      "carId": "CAR248",
+      "text": "菲亚特 Idea",
+      "phonemes": "ㄈㄟ1压4ㄊㄜ4 Idˈiə .",
+      "sha256": "b0a32dadb5dcc566f8d31001568da546c1de21230714f1919f2dd432352a012f",
+      "duration": 2.52
+    },
+    "vehicle-name-CAR250": {
+      "carId": "CAR250",
+      "text": "福特 Escort XR3",
+      "phonemes": "ㄈㄨ2ㄊㄜ4, ˈɛskˌɔɹt , ˈɛks ˈɑɹ ㄙㄢ1.",
+      "sha256": "f69dffff0ad87fd3110c25f875105afe28f2a83f14bc000b41660a5b7e45155b",
+      "duration": 3.168
+    },
+    "vehicle-name-CAR251": {
+      "carId": "CAR251",
+      "text": "现代 Creta",
+      "phonemes": "ㄒ言4ㄉㄞ4 kɹˈɛTə .",
+      "sha256": "96adaef5f2faf09526e3b4a3a10a12b42ecd8ae6972d5da2ea25193dce8118b4",
+      "duration": 2.28
+    },
+    "vehicle-name-CAR253": {
+      "carId": "CAR253",
+      "text": "起亚 Picanto",
+      "phonemes": "ㄑㄧ3压4 pɪkˈæntO .",
+      "sha256": "3e67fa1d8a2d5cb78d8e1874f9f5771682ae2325eb9ecc710ac078b0c1a7a8ca",
+      "duration": 2.448
+    },
+    "vehicle-name-CAR254": {
+      "carId": "CAR254",
+      "text": "梅赛德斯·奔驰 170 S",
+      "phonemes": "ㄇㄟ2ㄙㄞ4ㄉㄜ2ㄙㄭ1/ㄅㄣ1ㄔ十2, ㄧ4ㄅㄞ3ㄑㄧ1ㄕ十2 ˈɛs .",
+      "sha256": "b15a84493eac732036811720a52bba5ae88591142bb5d0320bd2a5735372fef6",
+      "duration": 4.128
+    },
+    "vehicle-name-CAR255": {
+      "carId": "CAR255",
+      "text": "梅赛德斯·奔驰 S 级",
+      "phonemes": "ㄇㄟ2ㄙㄞ4ㄉㄜ2ㄙㄭ1/ㄅㄣ1ㄔ十2 ˈɛs ㄐㄧ2.",
+      "sha256": "79b7bec659f26021f0331f250fb08df0eba7eb185facf37f82a6642b5e6837a9",
+      "duration": 3.24
+    },
+    "vehicle-name-CAR256": {
+      "carId": "CAR256",
+      "text": "梅赛德斯·奔驰 SL",
+      "phonemes": "ㄇㄟ2ㄙㄞ4ㄉㄜ2ㄙㄭ1/ㄅㄣ1ㄔ十2 ˌɛsˈɛl .",
+      "sha256": "4ec290aa69f1ee49bc810f118497ff9e5f35444e9d549ac739b2d325010911ac",
+      "duration": 3.288
+    },
+    "vehicle-name-CAR257": {
+      "carId": "CAR257",
+      "text": "梅赛德斯·奔驰 Sprinter",
+      "phonemes": "ㄇㄟ2ㄙㄞ4ㄉㄜ2ㄙㄭ1/ㄅㄣ1ㄔ十2 spɹˈɪntəɹ .",
+      "sha256": "8f82ead2ce396adba72a9e2046a4d7ea46b1b2a42f687b97b8fea91a04d4d163",
+      "duration": 3.312
+    },
+    "vehicle-name-CAR261": {
+      "carId": "CAR261",
+      "text": "标致 206",
+      "phonemes": "ㄅ要1ㄓ十4, ㄦ4/ㄌ应2ㄌ又4.",
+      "sha256": "d6061d9000301661b65549c673b608e1c6606e17842bb900af014394cd588133",
+      "duration": 2.52
+    },
+    "vehicle-name-CAR264": {
+      "carId": "CAR264",
+      "text": "达契亚 Duster",
+      "phonemes": "ㄉㄚ2ㄑㄧ4压4 dˈʌstəɹ .",
+      "sha256": "40b5c3fb416693fca99facbd4bf88a3ec24d7513606b840a846c55c848bbe03d",
+      "duration": 2.448
+    },
+    "vehicle-name-CAR265": {
+      "carId": "CAR265",
+      "text": "铃木 S-Cross",
+      "phonemes": "ㄌ应2ㄇㄨ4 ˈɛskɹˌɔs .",
+      "sha256": "3a3d859a020721e768b290c5b7b642e2a7bd5afd19846cf5c51082749f551559",
+      "duration": 2.376
+    },
+    "vehicle-name-CAR266": {
+      "carId": "CAR266",
+      "text": "丰田 Hilux",
+      "phonemes": "ㄈㄥ1ㄊ言2 hˈɪlʌks .",
+      "sha256": "b87367ca41bae3dcdba295e3fb46262a00999ab3aad2b3fd20425ebbbc47ac86",
+      "duration": 2.376
+    },
+    "vehicle-name-CAR267": {
+      "carId": "CAR267",
+      "text": "沃尔沃 XC60",
+      "phonemes": "我4ㄦ3我4, ˈɛks sˈi ㄌ又4ㄕ十2.",
+      "sha256": "cd9e4aa3150846b794a2b36e80fa307323f4e0cb4ac14bc3ca726c0d6b5e0c02",
+      "duration": 2.928
+    },
+    "vehicle-name-CAR269": {
+      "carId": "CAR269",
+      "text": "大众 up!",
+      "phonemes": "ㄉㄚ4ㄓ中4, ˌʌp .",
+      "sha256": "51d5cc30c8837b28f029d243eb33f70db166228c4cae7fee48fd30dc96696229",
+      "duration": 1.968
+    },
+    "vehicle-name-CAR270": {
+      "carId": "CAR270",
+      "text": "丰田 Fortuner",
+      "phonemes": "ㄈㄥ1ㄊ言2, fˈɔɹʧʊnəɹ .",
+      "sha256": "56da0fdfe77e52325bbc679d784ea4cc6c8acc0caac53e5db4f99b5e70f40a57",
+      "duration": 2.64
+    },
+    "vehicle-name-CAR272": {
+      "carId": "CAR272",
+      "text": "福特 Corcel II",
+      "phonemes": "ㄈㄨ2ㄊㄜ4, kˈɔɹsᵊl ㄦ4ㄉㄞ4.",
+      "sha256": "72a4a77da015480921b61ebdbab1fbaa7f69e7bf2929d32f5b4f40e889651d41",
+      "duration": 2.784
+    },
+    "vehicle-name-CAR273": {
+      "carId": "CAR273",
+      "text": "雪佛兰 Spin",
+      "phonemes": "ㄒ月3ㄈㄛ2ㄌㄢ2 spˈɪn .",
+      "sha256": "d3dfcaba3f6769dc0e9ffd941c1ee6ef290f65c29713aab07694114013f1e5ab",
+      "duration": 2.496
+    },
+    "vehicle-name-CAR274": {
+      "carId": "CAR274",
+      "text": "雷诺 Clio",
+      "phonemes": "ㄌㄟ2ㄋ我4 klˈiO .",
+      "sha256": "fc4a6642047f99119b01b6aa1745395fb332b9c409500c91f188eaef16555186",
+      "duration": 1.8
+    },
+    "vehicle-name-CAR275": {
+      "carId": "CAR275",
+      "text": "标致 405",
+      "phonemes": "ㄅ要1ㄓ十4, ㄙㄭ4ㄌ应2ㄨ3.",
+      "sha256": "ed6fa1b1c131dc4c624673a2fe984388cb34b4db060506ebadfedeb639c1ddcd",
+      "duration": 2.568
+    },
+    "vehicle-name-CAR277": {
+      "carId": "CAR277",
+      "text": "日产 Frontier",
+      "phonemes": "ㄖ十4ㄔㄢ3 fɹˌʌntˈɪɹ .",
+      "sha256": "847467a54d966c382b92d54a3a4d6e432fcc4e84c98395267d9168080d2518c2",
+      "duration": 2.424
+    },
+    "vehicle-name-CAR278": {
+      "carId": "CAR278",
+      "text": "本田 City",
+      "phonemes": "ㄅㄣ3ㄊ言2, sˈɪTi .",
+      "sha256": "1c36aa9253c60e011d687bbb4f0958c7bdfab5755481796ec3d7f9d47be5be9b",
+      "duration": 2.376
     }
   }
 }

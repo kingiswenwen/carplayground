@@ -1,6 +1,6 @@
 # 立体车型来源与许可
 
-89 个独立模型，按真实车型系列去重。模型是作者制作的游戏外观，不是厂商工程数据；图片生成记录另见 catalog-illustrations.json。
+129 个独立模型，按真实车型系列去重。模型是作者制作的游戏外观，不是厂商工程数据；图片生成记录另见 catalog-illustrations.json。
 
 ## CAR01 · 兰博基尼 Revuelto
 
@@ -446,3 +446,203 @@ Authored proportions and textures retained; bounded-error mesh simplification, W
 
 [BMW 7-series (F01)](https://sketchfab.com/3d-models/none-0806c39847ae42e5996917f50527dda0) · [Black Snow](https://sketchfab.com/BlackSnow02) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
 Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls.
+
+## CAR225 · 菲亚特 Ducato
+
+[2014 Fiat Ducato](https://sketchfab.com/3d-models/2014-fiat-ducato-8a651ad182414bb0a8b6c6d8d5bd7c01) · [razor24](https://sketchfab.com/razor24) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression.
+
+## CAR228 · 现代 伊兰特
+
+[2021-2023 Hyundai Elantra N](https://sketchfab.com/3d-models/2021-2023-hyundai-elantra-n-673a4a83715d411ba713c0c270cdf93f) · [Maroi Mister Let Me Think Official 3D Studio](https://sketchfab.com/homicivan53) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression.
+
+## CAR230 · 起亚 Soul
+
+[Kia Soul 2023](https://sketchfab.com/3d-models/kia-soul-2023-a29232f2dcba4424a8d62e5bf1474bc1) · [slowpoly](https://sketchfab.com/slowpoly) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression.
+
+## CAR231 · 雪佛兰 Express
+
+[2003 Chevrolet Express GMC Savana 2500 Cargo Van](https://sketchfab.com/3d-models/2003-chevrolet-express-gmc-savana-2500-cargo-van-ed2a0b37a01e4e51ba5b82c35d4a9dae) · [Ddiaz Design](https://sketchfab.com/ddiaz-design) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression.
+
+## CAR232 · 雪佛兰 Blazer
+
+[2019 Chevrolet Blazer Premier](https://sketchfab.com/3d-models/2019-chevrolet-blazer-premier-1d47b347a3a7455eb3e0b5167fa96959) · [Ddiaz Design](https://sketchfab.com/ddiaz-design) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression.
+
+## CAR233 · 菲亚特 Toro
+
+[Fiat_toro](https://sketchfab.com/3d-models/fiat-toro-824ea9935afc44d0bbf23b911b4dc6f9) · [FreshCanidae1571](https://sketchfab.com/FreshCanidae1571) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression.
+
+## CAR234 · 奥迪 A4 Avant
+
+[Audi A4 B5.5 Avant](https://sketchfab.com/3d-models/audi-a4-b55-avant-2f6aea1435bd4ad093146c019c8e0fb6) · [Tomaso](https://sketchfab.com/Tomasoo) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression.
+
+## CAR235 · 奥迪 A8
+
+[2004 Audi A8 4.2 Quattro (D3)](https://sketchfab.com/3d-models/2004-audi-a8-42-quattro-d3-dcd10d441a574bf79d3a30f94d9750a9) · [DisneyCars](https://sketchfab.com/supercarmodels) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression.
+
+## CAR236 · 奥迪 Q3 Sportback
+
+[AUDI Q3 SPORTBACK](https://sketchfab.com/3d-models/audi-q3-sportback-a0159b9bee094c2d8f9b9d5694c94f45) · [3DCars4U](https://sketchfab.com/3dcarsforyou) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression.
+
+## CAR237 · 宝马 5 系（E39）
+
+[BMW E39 Free](https://sketchfab.com/3d-models/bmw-e39-free-531a5a93da5d493d9918eb36f011c20d) · [Black Snow](https://sketchfab.com/BlackSnow02) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression.
+
+## CAR238 · 宝马 X1
+
+[BMW X1 2013](https://sketchfab.com/3d-models/bmw-x1-2013-302b32456b054dbdb5b72a08aca2bb80) · [Merc_TV](https://sketchfab.com/szymonpasterczyk) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression.
+
+## CAR239 · 雪佛兰 S10
+
+[Chevrolet S10](https://sketchfab.com/3d-models/chevrolet-s10-2c2fcccdd96948aaa655f936aa325f0d) · [Luquita](https://sketchfab.com/speedmodel) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression.
+
+## CAR240 · 雪佛兰 科鲁兹
+
+[2017 Chevrolet Cruze LTZ](https://sketchfab.com/3d-models/2017-chevrolet-cruze-ltz-235872def34f43198c9c2e98ca439109) · [Ddiaz Design](https://sketchfab.com/ddiaz-design) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression.
+
+## CAR241 · 雪佛兰 Impala（1967）
+
+[Chevrolet Impala 1967](https://sketchfab.com/3d-models/chevrolet-impala-1967-bce35ef0c10d41fdb3f7d8c4225144d2) · [Eques_inferno](https://sketchfab.com/Eques_inferno) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression.
+
+## CAR242 · 克莱斯勒 PT Cruiser
+
+[Chrysler PT Cruiser 2003](https://sketchfab.com/3d-models/chrysler-pt-cruiser-2003-c1852ad519a84f638665e4b535db643e) · [Doz3](https://sketchfab.com/Doz3) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression.
+
+## CAR244 · 道奇 Durango
+
+[Dodge Durango SRT 392](https://sketchfab.com/3d-models/dodge-durango-srt-392-ff66f958267b479ebe8fd0780277bcba) · [fvrenbld](https://sketchfab.com/890244234) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression.
+
+## CAR245 · 道奇 Ram 3500
+
+[Dodge Ram 3500](https://sketchfab.com/3d-models/dodge-ram-3500-6cd63c21d1bc46dc84ab09bb67483b8e) · [David_Holiday](https://sketchfab.com/David_Holiday) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression.
+
+## CAR246 · 菲亚特 147
+
+[Fiat_147](https://sketchfab.com/3d-models/fiat-147-6c643d284d144dcb8db46ab11285ec0b) · [lael.eugenio](https://sketchfab.com/lael.eugenio) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression.
+
+## CAR247 · 菲亚特 Bravo
+
+[2011 Fiat Bravo](https://sketchfab.com/3d-models/2011-fiat-bravo-e59c3d9c7eb34afeb9a96ada26110138) · [tonielpro520](https://sketchfab.com/tonielpro520) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression.
+
+## CAR248 · 菲亚特 Idea
+
+[Fiat idea 2005](https://sketchfab.com/3d-models/fiat-idea-2005-f93281a96ac44583822d011a31bf8884) · [Merc_TV](https://sketchfab.com/szymonpasterczyk) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression.
+
+## CAR250 · 福特 Escort XR3
+
+[1986 Ford Escort XR3](https://sketchfab.com/3d-models/1986-ford-escort-xr3-69eb711566834234b5dfbde3c6d4ee0a) · [Ezo](https://sketchfab.com/EzoYEAHH) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression.
+
+## CAR251 · 现代 Creta
+
+[Hyundai Creta](https://sketchfab.com/3d-models/hyundai-creta-3204c8ebbc40450687a692c4c9c1de98) · [Milan_reVel1](https://sketchfab.com/Milan_reVel1) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression.
+
+## CAR253 · 起亚 Picanto
+
+[Kia Picanto Morning GT-Line](https://sketchfab.com/3d-models/kia-picanto-morning-gt-line-b4fd928f3e814ef29900c706bccc344d) · [Nieve5677](https://sketchfab.com/niev) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Restored dark rubber and glass contrast using separate surfaces already present in the source model.
+
+## CAR254 · 梅赛德斯·奔驰 170 S
+
+[mercedes benz 170s (Free Model )](https://sketchfab.com/3d-models/mercedes-benz-170s-free-model-0e105d035e4f47f2b42ca6a430b9960a) · [javadbayat](https://sketchfab.com/javadbayat) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression.
+
+## CAR255 · 梅赛德斯·奔驰 S 级
+
+[Mersedes-Benz S-class W221](https://sketchfab.com/3d-models/mersedes-benz-s-class-w221-6b1c0ad55406406a8cf8177dc0a4f2b9) · [Black Snow](https://sketchfab.com/BlackSnow02) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression.
+
+## CAR256 · 梅赛德斯·奔驰 SL
+
+[Mersedes-Benz SL63 AMG [Free]](https://sketchfab.com/3d-models/mersedes-benz-sl63-amg-free-f7a625e6f5de425e89e84ae2e92cad65) · [Black Snow](https://sketchfab.com/BlackSnow02) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression.
+
+## CAR257 · 梅赛德斯·奔驰 Sprinter
+
+[Mercedes-Benz Sprinter](https://sketchfab.com/3d-models/mercedes-benz-sprinter-152f62800be34652af0545487129ca2e) · [Savelliy 07](https://sketchfab.com/savelliy07) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Restored contrast for the separately labeled glass and dark trim materials lost in the source export. Restored dark rubber and glass contrast using separate surfaces already present in the source model.
+
+## CAR261 · 标致 206
+
+[Peugeot 206](https://sketchfab.com/3d-models/peugeot-206-44ac8a85939f4e3089649d4712275886) · [Mona x Supercars](https://sketchfab.com/Car2022) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression.
+
+## CAR264 · 达契亚 Duster
+
+[2011 Dacia (Renault) Duster](https://sketchfab.com/3d-models/2011-dacia-renault-duster-30bc2e09de66426bb67be72c95fa2476) · [razor24](https://sketchfab.com/razor24) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression.
+
+## CAR265 · 铃木 S-Cross
+
+[Suzuki S Cross - Gris Claro](https://sketchfab.com/3d-models/suzuki-s-cross-gris-claro-dbcb4f3a32254017812904e39b2b2fc0) · [Alucardx24](https://sketchfab.com/leandrobello04) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression.
+
+## CAR266 · 丰田 Hilux
+
+[Toyota Hilux 2007](https://sketchfab.com/3d-models/toyota-hilux-2007-0234ebed01ee4b87affed0e58673247e) · [David_Holiday](https://sketchfab.com/David_Holiday) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression.
+
+## CAR267 · 沃尔沃 XC60
+
+[2023 Volvo XC60 Recharge](https://sketchfab.com/3d-models/2023-volvo-xc60-recharge-c35ef02fd38b48adadc17f117a4a518c) · [Nazh Design ✔](https://sketchfab.com/NazhDesign) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression.
+
+## CAR269 · 大众 up!
+
+[VolksWagen UP!](https://sketchfab.com/3d-models/volkswagen-up-65d0be2f60fe49e6bb7a016efc8e5cb3) · [esprit3d.website](https://sketchfab.com/Shogos_esprit) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression.
+
+## CAR270 · 丰田 Fortuner
+
+[Toyota SW4 Fortuner](https://sketchfab.com/3d-models/toyota-sw4-fortuner-379e4180f137480b9a8578e7da9184e2) · [Nieve5677](https://sketchfab.com/niev) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression.
+
+## CAR272 · 福特 Corcel II
+
+[Ford Corcel II](https://sketchfab.com/3d-models/ford-corcel-ii-68ebd70c5c8b4d0bb4f613343a926361) · [Nieve5677](https://sketchfab.com/niev) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression.
+
+## CAR273 · 雪佛兰 Spin
+
+[Chevrolet Spin](https://sketchfab.com/3d-models/chevrolet-spin-744aa5e8ca3848b4a0060c2dfe6c3d7b) · [Nieve5677](https://sketchfab.com/niev) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression.
+
+## CAR274 · 雷诺 Clio
+
+[Renault Clio Williams](https://sketchfab.com/3d-models/renault-clio-williams-1dad7e4438c74f3b8bac1ab72acd78ed) · [Mona x Supercars](https://sketchfab.com/Car2022) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression.
+
+## CAR275 · 标致 405
+
+[1994 Peugeot 405 GLX (facelift version)](https://sketchfab.com/3d-models/1994-peugeot-405-glx-facelift-version-b9b69099434c45bdb3265417dd720752) · [Mehrdad995](https://sketchfab.com/Mehrdad995GTa) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Removed collision geometry and the baked presentation shadow plane.
+
+## CAR277 · 日产 Frontier
+
+[Nissan Frontier/Navara](https://sketchfab.com/3d-models/nissan-frontiernavara-144b72c190b54463a29e0fe0075824fa) · [David_Holiday](https://sketchfab.com/David_Holiday) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Restored dark rubber and glass contrast using separate surfaces already present in the source model.
+
+## CAR278 · 本田 City
+
+[Honda City 2017](https://sketchfab.com/3d-models/honda-city-2017-75671276d4da476294202a5dc050a99e) · [dewa](https://sketchfab.com/dewa) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression.

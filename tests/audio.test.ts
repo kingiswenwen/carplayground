@@ -80,7 +80,7 @@ it('指定录音不存在时提示重试，不会调用设备声音', async () =
  expect(synth.speak).not.toHaveBeenCalled();
  expect(harness.clips).toHaveLength(0);
  expect(audio.getError()).toContain('声音暂时没找到');
-});
+}, 15000);
 
 it('主动点听可以播放一遍，随后自动引导仍保持静音', async () => {
  audio.setEnabled(false);

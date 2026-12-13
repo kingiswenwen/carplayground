@@ -621,5 +621,285 @@
     "bodyStyle": "四门豪华轿车",
     "fact": "从侧面看看前后两个轮子，中间隔得很远。这个距离有个名字，叫轴距。前后两排座位就在这中间。",
     "source": "https://www.bmwusa.com/vehicles/7-series/sedan/overview.html"
+  },
+  {
+    "id": "CAR225",
+    "catalogKey": "fiat/ducato",
+    "bodyStyle": "厢式货车",
+    "fact": "大货厢从驾驶室后一路延伸到车尾。侧面的长缝是给滑动货门留的。",
+    "source": "https://www.fiat.com.br/carros/ducato.html"
+  },
+  {
+    "id": "CAR228",
+    "catalogKey": "hyundai/elantra",
+    "bodyStyle": "四门轿车",
+    "fact": "找找侧面斜着交会的折线。前后两扇门的缝穿过折线，车门还是分别打开。",
+    "source": "https://www.hyundaiusa.com/us/en/vehicles/elantra"
+  },
+  {
+    "id": "CAR230",
+    "catalogKey": "kia/soul",
+    "bodyStyle": "五门掀背车",
+    "fact": "从侧面看，车顶平平地伸到后窗上方。转到后面找找高高的尾门。",
+    "source": "https://www.kia.ca/en/vehicles/soul"
+  },
+  {
+    "id": "CAR231",
+    "catalogKey": "chevrolet/express",
+    "bodyStyle": "厢式货车",
+    "fact": "驾驶室后面是一整个方方的货厢。车尾的货门可以向两侧打开，宽东西也能搬进去。",
+    "source": "https://www.chevrolet.com/commercial/express"
+  },
+  {
+    "id": "CAR232",
+    "catalogKey": "chevrolet/blazer",
+    "bodyStyle": "家用 SUV",
+    "fact": "转到车头，车灯被分成高低两层。顺着车尾向上找，还能看到后窗上方的小帽檐。",
+    "source": "https://www.chevrolet.com/suvs/blazer"
+  },
+  {
+    "id": "CAR233",
+    "catalogKey": "fiat/toro",
+    "bodyStyle": "皮卡",
+    "fact": "四扇车门后面接着一块货斗。向后看看，斗门的开口比分在两侧的尾灯更宽。",
+    "source": "https://www.fiat.com.br/carros/toro.html"
+  },
+  {
+    "id": "CAR234",
+    "catalogKey": "audi/a4",
+    "bodyStyle": "旅行车",
+    "fact": "侧面有四扇车门，车顶伸到行李厢上方。打开尾门时，后窗也跟着向上抬。",
+    "source": "https://www.audi.com/en/search?query=Audi%20A4%20Avant"
+  },
+  {
+    "id": "CAR235",
+    "catalogKey": "audi/a8",
+    "bodyStyle": "四门豪华轿车",
+    "fact": "从侧面数数，两边一共有四扇车门。后窗下面另有一块行李厢盖，和后窗分开打开。",
+    "source": "https://www.audi.co.uk/en/models/a8/a8/"
+  },
+  {
+    "id": "CAR236",
+    "catalogKey": "audi/q3",
+    "bodyStyle": "紧凑型 SUV",
+    "fact": "从后排往后看，车顶和后窗一起斜下去。车身高高的，尾门又像掀背车一样向上打开。",
+    "source": "https://www.audi.co.uk/en/models/q3/q3-sportback/"
+  },
+  {
+    "id": "CAR237",
+    "catalogKey": "bmw/5-series",
+    "bodyStyle": "四门轿车",
+    "fact": "转到车头，两个进气格栅并排摆在中间。沿着长车头往后看，两排座舱都有自己的侧门。",
+    "source": "https://www.bmwgroup-classic.com/en/models/bmw-classics.html"
+  },
+  {
+    "id": "CAR238",
+    "catalogKey": "bmw/x1",
+    "bodyStyle": "紧凑型 SUV",
+    "fact": "转到侧面，看后车门和车尾之间的小窗。它给后排后面的空间留下了一点光。",
+    "source": "https://www.bmwusa.com/vehicles/x-models/x1/sports-activity-vehicle/overview.html"
+  },
+  {
+    "id": "CAR239",
+    "catalogKey": "chevrolet/s10",
+    "bodyStyle": "皮卡",
+    "fact": "从侧面可以看见驾驶室和货斗相接。货斗上面敞开，能放比较高的东西。",
+    "source": "https://www.chevrolet.com.br/picapes/s10"
+  },
+  {
+    "id": "CAR240",
+    "catalogKey": "chevrolet/cruze",
+    "bodyStyle": "四门轿车",
+    "fact": "侧面数一数门把手。车尾那一段矮下来，行李厢盖可以单独打开。",
+    "source": "https://www.chevrolet.com/support/vehicle/manuals-guides"
+  },
+  {
+    "id": "CAR241",
+    "catalogKey": "chevrolet/impala",
+    "bodyStyle": "双门轿跑车",
+    "fact": "看看长长的车头和车尾。和现代短尾掀背车比一比，它在后窗下面留了很长的行李厢。",
+    "source": "https://www.gm.com/heritage/archive/vehicle-information-kits"
+  },
+  {
+    "id": "CAR242",
+    "catalogKey": "chrysler/pt-cruiser",
+    "bodyStyle": "五门掀背车",
+    "fact": "看两个鼓起的前轮轮拱和圆圆的车顶。车尾的门连着后窗，比看起来还高。",
+    "source": "https://www.media.stellantis.com/em-en/chrysler"
+  },
+  {
+    "id": "CAR244",
+    "catalogKey": "dodge/durango",
+    "bodyStyle": "大型 SUV",
+    "fact": "车尾的灯横着连在一起。从侧面能看出后排车门后还有留给乘客和行李的空间。",
+    "source": "https://www.dodge.com/durango.html"
+  },
+  {
+    "id": "CAR245",
+    "catalogKey": "dodge/ram-3500",
+    "bodyStyle": "皮卡",
+    "fact": "车尾是敞开的货斗。数数后轮，重载皮卡可以在后轴左右各装两条轮胎。",
+    "source": "https://www.ramtrucks.com/ram-3500.html"
+  },
+  {
+    "id": "CAR246",
+    "catalogKey": "fiat/147",
+    "bodyStyle": "三门掀背车",
+    "fact": "车两侧各有一扇长门，尾部还有一扇向上打开的门。第三扇门是给行李用的。",
+    "source": "https://www.media.stellantis.com/br-pt/fiat"
+  },
+  {
+    "id": "CAR247",
+    "catalogKey": "fiat/bravo",
+    "bodyStyle": "五门掀背车",
+    "fact": "在前后侧窗下面找两扇车门的接缝。转到车尾，连着后窗的大门可以往上抬。",
+    "source": "https://www.media.stellantis.com/em-en/fiat"
+  },
+  {
+    "id": "CAR248",
+    "catalogKey": "fiat/idea",
+    "bodyStyle": "多用途乘用车",
+    "fact": "车头短小，座舱却很高。车顶的长架子能在专用支架上托住行李。",
+    "source": "https://www.media.stellantis.com/em-en/fiat"
+  },
+  {
+    "id": "CAR250",
+    "catalogKey": "ford/escort",
+    "bodyStyle": "三门掀背车",
+    "fact": "车身侧面各有一扇长车门。后窗和尾门连起来，打开时能露出很宽的行李口。",
+    "source": "https://www.fordheritagevault.com/"
+  },
+  {
+    "id": "CAR251",
+    "catalogKey": "hyundai/creta",
+    "bodyStyle": "紧凑型 SUV",
+    "fact": "车门下侧和车轮外面有一圈深色包边。沿着包边看看车门是从哪里分开的。",
+    "source": "https://www.hyundai.com/in/en/find-a-car/creta/highlights"
+  },
+  {
+    "id": "CAR253",
+    "catalogKey": "kia/picanto",
+    "bodyStyle": "五门掀背车",
+    "fact": "车身虽短，前排和后排都有自己的车门。车尾贴近后轮，尾门打开就能碰到行李厢。",
+    "source": "https://www.kia.com/uk/new-cars/picanto/"
+  },
+  {
+    "id": "CAR254",
+    "catalogKey": "mercedes-benz/170-s",
+    "bodyStyle": "经典轿车",
+    "fact": "把车转到侧面，看看车轮外面鼓出来的挡泥板。车灯像两个圆眼睛装在早期车头上。",
+    "source": "https://mercedes-benz-publicarchive.com/"
+  },
+  {
+    "id": "CAR255",
+    "catalogKey": "mercedes-benz/s-class",
+    "bodyStyle": "四门豪华轿车",
+    "fact": "从侧面找前后车轮。很长的车身里有两排座位，后排车门也留得宽。",
+    "source": "https://www.mbusa.com/en/vehicles/class/s-class/sedan"
+  },
+  {
+    "id": "CAR256",
+    "catalogKey": "mercedes-benz/sl",
+    "bodyStyle": "双门敞篷车",
+    "fact": "车身两侧各一扇门，座舱上方有可以收起来的车顶。开篷时能直接看到座位。",
+    "source": "https://www.mbusa.com/en/vehicles/class/sl/roadster"
+  },
+  {
+    "id": "CAR257",
+    "catalogKey": "mercedes-benz/sprinter",
+    "bodyStyle": "厢式货车",
+    "fact": "侧面高大的门可以沿车身滑开。车尾还有一对打开的货门，可从两个方向装货。",
+    "source": "https://www.mbvans.com/en/sprinter/cargo-van"
+  },
+  {
+    "id": "CAR261",
+    "catalogKey": "peugeot/206",
+    "bodyStyle": "掀背车",
+    "fact": "看看从车头斜向上挑的灯。沿着车顶继续往后看，车尾短短的，后窗跟着尾门一起抬起。",
+    "source": "https://www.media.stellantis.com/em-en/peugeot/search?search=Peugeot%20206"
+  },
+  {
+    "id": "CAR264",
+    "catalogKey": "dacia/duster",
+    "bodyStyle": "紧凑型 SUV",
+    "fact": "宽宽的轮拱盖住车轮上方。侧面还能找到车门下沿的踏脚位置。",
+    "source": "https://www.dacia.co.uk/vehicles/duster.html"
+  },
+  {
+    "id": "CAR265",
+    "catalogKey": "suzuki/s-cross",
+    "bodyStyle": "紧凑型 SUV",
+    "fact": "看看后门后面那一块小窗。车轮外面的一圈深色护板，也勾勒出轮子的位置。",
+    "source": "https://www.globalsuzuki.com/automobile/lineup/s-cross/"
+  },
+  {
+    "id": "CAR266",
+    "catalogKey": "toyota/hilux",
+    "bodyStyle": "皮卡",
+    "fact": "看看驾驶室和货斗之间的分界。驾驶室有车顶和窗户，货斗专门留给需要从上面搬进去的东西。",
+    "source": "https://www.toyota.co.uk/new-cars/hilux"
+  },
+  {
+    "id": "CAR267",
+    "catalogKey": "volvo/xc60",
+    "bodyStyle": "家用 SUV",
+    "fact": "车头的日间行车灯有一条横着的亮线。转到车尾，红尾灯沿着后窗两侧向上伸。",
+    "source": "https://www.volvocars.com/us/cars/xc60/"
+  },
+  {
+    "id": "CAR269",
+    "catalogKey": "volkswagen/up",
+    "bodyStyle": "小型掀背车",
+    "fact": "看车尾，后窗几乎占了整个尾门。打开带玻璃的尾门，就能直接摸到后排后面的行李。",
+    "source": "https://www.volkswagen.co.uk/en/used-cars/browse-by-model/up.html"
+  },
+  {
+    "id": "CAR270",
+    "catalogKey": "toyota/fortuner",
+    "bodyStyle": "越野 SUV",
+    "fact": "尾部的侧窗在后门后面，车顶一路向后延伸。看看这辆车怎样给后排和行李都留出位置。",
+    "source": "https://www.toyota.com.au/fortuner"
+  },
+  {
+    "id": "CAR272",
+    "catalogKey": "ford/corcel",
+    "bodyStyle": "双门轿跑车",
+    "fact": "前后轮中间有一扇长侧门，后排乘客也从这里上下。尾部向后伸出，给行李留了独立的位置。",
+    "source": "https://www.ford.com.br/"
+  },
+  {
+    "id": "CAR273",
+    "catalogKey": "chevrolet/spin",
+    "bodyStyle": "多用途乘用车",
+    "fact": "车顶往后伸了很长一段，为后排乘客和行李留出空间。",
+    "source": "https://www.chevrolet.com.br/suvs/novo-spin"
+  },
+  {
+    "id": "CAR274",
+    "catalogKey": "renault/clio",
+    "bodyStyle": "掀背车",
+    "fact": "车头短，车尾也收得短。从侧面找车门，从后面找连着后窗的尾门。",
+    "source": "https://www.renault.co.uk/hybrid-cars/clio.html"
+  },
+  {
+    "id": "CAR275",
+    "catalogKey": "peugeot/405",
+    "bodyStyle": "四门轿车",
+    "fact": "车尾单独伸出一只行李厢。找一找行李厢盖和后窗之间的分界线。",
+    "source": "https://www.media.stellantis.com/em-en/peugeot/search?search=Peugeot%20405"
+  },
+  {
+    "id": "CAR277",
+    "catalogKey": "nissan/frontier",
+    "bodyStyle": "皮卡",
+    "fact": "看看车侧的窗户到哪里结束。驾驶室后面是没有车顶的货斗，货斗又配了一扇能向下开的斗门。",
+    "source": "https://www.nissanusa.com/vehicles/trucks/frontier.html"
+  },
+  {
+    "id": "CAR278",
+    "catalogKey": "honda/city",
+    "bodyStyle": "四门轿车",
+    "fact": "前后两扇车门之间有一根立柱。车尾的行李厢盖比后窗低，两个部分可以各做自己的事。",
+    "source": "https://www.honda.co.th/city"
   }
 ]
