@@ -3,6 +3,10 @@ import {Howler} from 'howler';
 import type {HowlOptions} from 'howler';
 
 const harness = vi.hoisted(() => ({clips: [] as {options: HowlOptions; stop: ReturnType<typeof vi.fn>; unload: ReturnType<typeof vi.fn>}[]}));
+// Exercise error handling without making this unit test compile the generated MP3 URL catalogue.
+const voiceUrl = vi.hoisted(() => vi.fn());
+vi.mock('../src/services/voice-catalog', () => ({voiceUrl}));
+
 vi.mock('howler', () => ({
   Howler: {volume: vi.fn(), ctx: {resume: () => Promise.resolve()}},
   Howl: class {
@@ -76,11 +80,12 @@ it('指定录音不存在时提示重试，不会调用设备声音', async () =
  const synth={getVoices:vi.fn(),speak:vi.fn(),cancel:vi.fn()};
  vi.stubGlobal('window',{speechSynthesis:synth});
  await audio.play('parked');
+ expect(voiceUrl).toHaveBeenCalledWith('parked');
  expect(synth.getVoices).not.toHaveBeenCalled();
  expect(synth.speak).not.toHaveBeenCalled();
  expect(harness.clips).toHaveLength(0);
  expect(audio.getError()).toContain('声音暂时没找到');
-}, 15000);
+});
 
 it('主动点听可以播放一遍，随后自动引导仍保持静音', async () => {
  audio.setEnabled(false);

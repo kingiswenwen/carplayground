@@ -7,10 +7,10 @@ import {viewerPaintSelection} from '../src/three/ViewerPaint';
 
 describe('every catalogue car has a matching cover and usable viewer paint surfaces',()=>{
  it('uses registered previews derived from each actual model',()=>{
-  for(const car of content.cars){
-   expect(vehiclePreview(car.id),car.id).toBe(`render-${car.id}-front-left`);
-   expect(content.assets.some(asset=>asset.id===vehiclePreview(car.id)&&asset.kind==='image'),car.id).toBe(true);
-  }
+  const images = new Set(content.assets.filter(asset => asset.kind === 'image').map(asset => asset.id));
+  const expected = content.cars.map(car => `render-${car.id}-front-left`);
+  expect(content.cars.map(car => vehiclePreview(car.id))).toEqual(expected);
+  expect(expected.filter(id => !images.has(id))).toEqual([]);
   expect(vehiclePreview('CAR02')).toBeUndefined();
  });
  it('registers existing body materials for all models without changing gameplay paint eligibility',()=>{

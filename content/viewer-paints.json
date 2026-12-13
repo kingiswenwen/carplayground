@@ -571,7 +571,8 @@
   },
   "CAR261": {
     "materials": [
-      "Matte__FF828282__env_15_spec"
+      "body__prim_env_4_spec",
+      "NO_BUMPERS__spec"
     ],
     "mode": "body"
   },

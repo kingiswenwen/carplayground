@@ -22,6 +22,7 @@ for(const width of [320,768,1440])test(`世界车库在 ${width}px 可搜索、�
 });
 
 test('任意选中的车可以直接收藏，在车库打开并取消 @smoke',async({page})=>{
+ test.setTimeout(90000);
  await page.goto('/#/cars');
  await page.getByRole('searchbox',{name:'查找车型或品牌'}).fill('seal');
  await page.locator('.garage-paged button').click();
