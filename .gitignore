@@ -30,3 +30,9 @@ deployment/*.json
 credentials*.json
 *credentials*.json
 .private/
+
+# Local Xcode state and reproducible offline app data
+xcuserdata/
+DerivedData/
+ios/TownContent/
+ios/Assets.xcassets/AppIcon.appiconset/AppIcon.png
