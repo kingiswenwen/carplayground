@@ -41,3 +41,26 @@ it('preserves the viewing direction of models already fitted along X',()=>{
  expect(new T.Vector3(1,0,0).transformDirection(root.matrixWorld).x).toBeCloseTo(-1);
  disposeModel(root);
 });
+
+it('uses the rendered pose of skinned cabin parts when locating tire shadows',()=>{
+ const root=new T.Group(),size=new T.Vector3(4,2,2);
+ const wheel=new T.Mesh(new T.BoxGeometry(.2,.5,.2));
+ wheel.position.set(-1.5,.25,.8);
+ root.add(wheel);
+ // An exported shift boot can have bind-space vertices below the cabin.
+ const geo=new T.BoxGeometry(.1,.1,.1).translate(-.5,.05,.8);
+ const count=geo.getAttribute('position').count;
+ geo.setAttribute('skinIndex',new T.Uint16BufferAttribute(new Uint16Array(count*4),4));
+ const weights=new Float32Array(count*4);
+ for(let i=0;i<count;i++)weights[i*4]=1;
+ geo.setAttribute('skinWeight',new T.Float32BufferAttribute(weights,4));
+ const boot=new T.SkinnedMesh(geo),bone=new T.Bone();
+ boot.add(bone);boot.bind(new T.Skeleton([bone]));root.add(boot);
+ bone.position.y=1;
+ root.updateMatrixWorld(true);
+ const contacts=tireContacts(root,size);
+ expect(contacts).toHaveLength(1);
+ expect(contacts[0].x).toBeCloseTo(-1.5);
+ expect(contacts[0].y).toBeCloseTo(.8);
+ boot.skeleton.dispose();disposeModel(root);
+});

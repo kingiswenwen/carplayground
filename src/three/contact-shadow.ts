@@ -22,8 +22,12 @@ export function tireContacts(root:T.Object3D,size:T.Vector3){
  root.traverseVisible(node=>{
   if(!(node instanceof T.Mesh))return;
   const positions=node.geometry.getAttribute('position');
+  // Match the pose used by Box3 precise bounds. Static meshes only need the raw buffer.
+  const deformed=node instanceof T.SkinnedMesh||node.geometry.morphAttributes.position?.length;
   for(let i=0;i<positions.count;i++){
-   p.fromBufferAttribute(positions,i).applyMatrix4(node.matrixWorld);
+   if(deformed)node.getVertexPosition(i,p);
+   else p.fromBufferAttribute(positions,i);
+   p.applyMatrix4(node.matrixWorld);
    if(p.y>size.y*.038||Math.abs(p.z)<size.z*.23||Math.abs(p.x)<size.x*.1)continue;
    const box=corners[(p.x>0?2:0)+(p.z>0?1:0)];
    box.min.x=Math.min(box.min.x,p.x);box.min.y=Math.min(box.min.y,p.z);
