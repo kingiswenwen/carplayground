@@ -1,0 +1,59 @@
+name: Prepare iOS Xcode release
+on:
+  push:
+    tags: ['ios-v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    if: github.ref_type == 'tag' && startsWith(github.ref_name, 'ios-v')
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version-file: .nvmrc
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - run: npx tsx ios/prepare.mts
+      - run: ios/check.sh
+      - run: python3 scripts/package-ios.py "$RUNNER_TEMP/ios-release"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: xcode-package
+          path: ${{ runner.temp }}/ios-release
+          if-no-files-found: error
+          retention-days: 3
+          compression-level: 0
+
+  attach:
+    needs: package
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: xcode-package
+          path: bundle
+      - name: Attach to the matching draft only
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        working-directory: bundle
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^ios-v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          sha256sum -c SHA256.txt
+          test "$(gh release view "$TAG" --json isDraft --jq .isDraft)" = true
+          gh release upload "$TAG" CarTown-Xcode.zip SHA256.txt Install.txt iPad.jpg iPhone.jpg
