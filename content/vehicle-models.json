@@ -3471,8 +3471,8 @@
   {
     "id": "CAR270",
     "file": "media/models/car270.glb",
-    "bytes": 747928,
-    "sha256": "79737e68755a254c8b4274e04d028e4b84cec6af3f757e291140844b5ff2455f",
+    "bytes": 747920,
+    "sha256": "5becf548e63ecd71feb26ad7cd5f142b48dac1324a0d5a65737b405081d2ca34",
     "preservePaint": true,
     "color": "#c9c8c5",
     "rotationY": 1.5707963267948966,
@@ -3489,12 +3489,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/toyota-sw4.glb",
       "mirrorSha256": "eb0d9aec762b2edc4405f06c949617d0c52dda90a9e552756f67480ca6810f8f",
-      "modifications": "Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression."
+      "modifications": "Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Restored the dedicated tire material to dark rubber."
     },
     "catalogKey": "toyota/fortuner",
     "playFile": "media/models/play/car270.glb",
-    "playBytes": 335840,
-    "playSha256": "6266b0439c0f8f1dbe3f2e71a2df50340d3535e48bc67661a9448ae7260aab76"
+    "playBytes": 335832,
+    "playSha256": "56b857d7d4a217969a6c3c1c737e028105c442ed087854272302496164aa07a4"
   },
   {
     "id": "CAR272",

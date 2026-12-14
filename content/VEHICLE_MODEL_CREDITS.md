@@ -615,7 +615,7 @@ Preserved body geometry and texture appearance. Removed non-triangle primitives 
 ## CAR270 · 丰田 Fortuner
 
 [Toyota SW4 Fortuner](https://sketchfab.com/3d-models/toyota-sw4-fortuner-379e4180f137480b9a8578e7da9184e2) · [Nieve5677](https://sketchfab.com/niev) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
-Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression.
+Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Restored the dedicated tire material to dark rubber.
 
 ## CAR272 · 福特 Corcel II
 

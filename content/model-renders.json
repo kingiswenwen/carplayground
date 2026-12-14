@@ -10546,13 +10546,13 @@
   {
     "id": "CAR270",
     "recipe": "solid-surfaces-v1",
-    "settingsSha256": "6964e1b14bbc81b37f4b3f128ac58e41e2e250a2eabdb5eca7a348ca19132d48",
+    "settingsSha256": "39a0cd671b391b9a84eb418647ad2072b8d1f6901635508146c539859a336c06",
     "assets": [
       {
         "id": "render-CAR270-side",
         "kind": "image",
         "path": "media/rendered-cars/car270-side.webp",
-        "sha256": "f88c74cfd82d79f7920caa4f01170a1380b9dc628ffc1f3e724328deb10f7b02",
+        "sha256": "d0d86a32e51ec0bc7b937c88466bea9f335233d5c8349d149c551fbd474e7112",
         "status": "approved",
         "width": 1000,
         "height": 450,
@@ -10562,7 +10562,7 @@
         "id": "render-CAR270-top",
         "kind": "image",
         "path": "media/rendered-cars/car270-top.webp",
-        "sha256": "a4bca35471e81877b6495e6c87f516cc6cf1356070b5efae64e714310dcaf010",
+        "sha256": "0f3371827b4ff0ff95b704e45de19e5a8ccf337f31af10ec24d9b35e9ef84e9f",
         "status": "approved",
         "width": 1000,
         "height": 450,
@@ -10572,7 +10572,7 @@
         "id": "render-CAR270-front-left",
         "kind": "image",
         "path": "media/rendered-cars/car270-front-left.webp",
-        "sha256": "78618c23a5c1d3df47ace3e2479162a0379f7d2c9a5be0c7e7cc1a798d46c326",
+        "sha256": "6a942d2941d4e99fd13c48d155db6f68e837f6b4eab83979dc9b8e388f68b260",
         "status": "approved",
         "width": 800,
         "height": 480,
@@ -10582,15 +10582,15 @@
     "origins": [
       {
         "path": "media/rendered-cars/car270-side.webp.json",
-        "sha256": "10d9d498f894a5227a69db6e4268e4131bafc213d36b3cefe1b93e0370c62f78"
+        "sha256": "607460862b09257ed951af48fe1259103abb5464d18e17b1eb87fbe2168b7b53"
       },
       {
         "path": "media/rendered-cars/car270-top.webp.json",
-        "sha256": "0d4955dc78fe61e114c9c8d5513362c14ddf6058b0698eb276d0ab4100921f84"
+        "sha256": "0af309aed3d31851970d85790bc277a1e5aba8f9fd10430956169d3c31d91084"
       },
       {
         "path": "media/rendered-cars/car270-front-left.webp.json",
-        "sha256": "45c3303bfa30d0f9b565ae32d39ad77f539d23210085d8b86a7928b57ff90f48"
+        "sha256": "318341fc264af15e5e9fc5287210dc2d8b88d85dfad3e6031a8ab4c9a612f7db"
       }
     ],
     "wheels": [
@@ -10625,7 +10625,7 @@
       2.0848866164448387
     ],
     "triangles": 110257,
-    "sourceModelSha256": "79737e68755a254c8b4274e04d028e4b84cec6af3f757e291140844b5ff2455f"
+    "sourceModelSha256": "5becf548e63ecd71feb26ad7cd5f142b48dac1324a0d5a65737b405081d2ca34"
   },
   {
     "id": "CAR272",

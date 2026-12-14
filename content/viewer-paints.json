@@ -408,10 +408,11 @@
     ],
     "mode": "masked",
     "source": [
-      0.27,
-      0.64,
-      0.92
-    ]
+      0.13,
+      0.67,
+      1
+    ],
+    "separateWheelMaterial": true
   },
   "CAR231": {
     "materials": [
@@ -437,15 +438,15 @@
     ],
     "mode": "masked",
     "source": [
-      0.11,
       0.18,
-      0.3
+      0.31,
+      0.65
     ],
     "separateWheelMaterial": true
   },
   "CAR235": {
     "materials": [
-      "Meshpart2Mtl"
+      "Meshpart17Mtl"
     ],
     "mode": "body"
   },
@@ -463,7 +464,7 @@
   },
   "CAR238": {
     "materials": [
-      "Material_1"
+      "Material_0"
     ],
     "mode": "body"
   },
@@ -475,7 +476,7 @@
   },
   "CAR240": {
     "materials": [
-      "cruzoESCUROO_CHOQUE_CRUZES18"
+      "cruzoWCCARBODY1"
     ],
     "mode": "body"
   },
@@ -531,7 +532,8 @@
       0.94,
       0.23,
       0.09
-    ]
+    ],
+    "separateWheelMaterial": true
   },
   "CAR251": {
     "materials": [
@@ -565,7 +567,9 @@
   },
   "CAR257": {
     "materials": [
-      "Color_A10"
+      "Color_A01_1",
+      "Color_A10",
+      "Color_A13"
     ],
     "mode": "body"
   },
@@ -578,7 +582,7 @@
   },
   "CAR264": {
     "materials": [
-      "metal"
+      "varnish"
     ],
     "mode": "body"
   },
@@ -603,7 +607,8 @@
       0.12,
       0.26,
       0.82
-    ]
+    ],
+    "separateWheelMaterial": true
   },
   "CAR269": {
     "materials": [
@@ -625,7 +630,13 @@
   },
   "CAR273": {
     "materials": [
-      "0136_Charcoal1"
+      "Color_D20",
+      "Color_D2010",
+      "Color_D204",
+      "Color_D207",
+      "Color_D208",
+      "Color_D203",
+      "Color_D2011"
     ],
     "mode": "body"
   },

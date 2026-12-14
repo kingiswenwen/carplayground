@@ -229,7 +229,10 @@ for (let offset = 0; offset < Math.max(1, paintCars.length); offset += 24) {
   let redPixels=0,bluePixels=0,changed=0;
   for(let i=0;i<r.length;i+=3){if(r[i]+r[i+1]+r[i+2]>45)visible++;if(r[i]>r[i+1]*1.35&&r[i]>r[i+2]*1.15&&r[i]>60)redPixels++;if(b[i+2]>b[i]*1.25&&b[i+2]>b[i+1]*1.05&&b[i+2]>50)bluePixels++;if(Math.abs(r[i]-b[i])+Math.abs(r[i+1]-b[i+1])+Math.abs(r[i+2]-b[i+2])>70)changed++;}
   results.push({id:car.id,red:redPixels,blue:bluePixels,changed,visible});
-  if(redPixels<Math.max(500,visible*.03)||bluePixels<Math.max(500,visible*.03)||changed<Math.max(1500,visible*.05)){failures.push(car.id);await fs.writeFile(info.outputPath(car.id+'-red.png'),red);await fs.writeFile(info.outputPath(car.id+'-blue.png'),blue);}
+  // A painted grille, trim or set of wheels can pass the older 5% check alone.
+  // Require broad body coverage for the new models while retaining the legacy baseline.
+  const coverage=Number(car.id.slice(3))>=225 ? .25 : .05;
+  if(redPixels<Math.max(500,visible*.03)||bluePixels<Math.max(500,visible*.03)||changed<Math.max(1500,visible*coverage)){failures.push(car.id);await fs.writeFile(info.outputPath(car.id+'-red.png'),red);await fs.writeFile(info.outputPath(car.id+'-blue.png'),blue);}
  }
  await info.attach('all-car-paint-pixels',{body:Buffer.from(JSON.stringify(results,null,2)),contentType:'application/json'});
  expect(failures,'Cars must change actual body pixels, not just button state').toEqual([]);
