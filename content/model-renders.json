@@ -7770,5 +7770,3365 @@
     ],
     "triangles": 72907,
     "sourceModelSha256": "994a4ef6e88eaa68f5ab1917d6fa365cff10fdd697e123aa5c1f5c316db09f43"
+  },
+  {
+    "id": "CAR225",
+    "recipe": "solid-surfaces-v1",
+    "settingsSha256": "a739fd7c71d137742860bede1f30bb05c6c82f6d47f69f1f76e600a8abb3b907",
+    "assets": [
+      {
+        "id": "render-CAR225-side",
+        "kind": "image",
+        "path": "media/rendered-cars/car225-side.webp",
+        "sha256": "827a00836c98ac2fb218a258dfcc7ab0e64a348d6fe3b11a126498c09b127d5a",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR225. razor24; CC BY 4.0. https://sketchfab.com/3d-models/2014-fiat-ducato-8a651ad182414bb0a8b6c6d8d5bd7c01"
+      },
+      {
+        "id": "render-CAR225-top",
+        "kind": "image",
+        "path": "media/rendered-cars/car225-top.webp",
+        "sha256": "04be1c3114bd26365b16c9df10cf3ee66a5f0b5f0396bf1743c5723d6b279c61",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR225. razor24; CC BY 4.0. https://sketchfab.com/3d-models/2014-fiat-ducato-8a651ad182414bb0a8b6c6d8d5bd7c01"
+      },
+      {
+        "id": "render-CAR225-front-left",
+        "kind": "image",
+        "path": "media/rendered-cars/car225-front-left.webp",
+        "sha256": "36c1027e3fab0a8cb3e5dbb9ac81dd808069934ff14b8e56a03d1f2f82bad43d",
+        "status": "approved",
+        "width": 800,
+        "height": 480,
+        "source": "Rendered from the independently credited model CAR225. razor24; CC BY 4.0. https://sketchfab.com/3d-models/2014-fiat-ducato-8a651ad182414bb0a8b6c6d8d5bd7c01"
+      }
+    ],
+    "origins": [
+      {
+        "path": "media/rendered-cars/car225-side.webp.json",
+        "sha256": "3f339548c47ce1315584eec2c28d5a0de501a55124ecfb051b3a6939994a4f11"
+      },
+      {
+        "path": "media/rendered-cars/car225-top.webp.json",
+        "sha256": "d2edc661bf90ccce2df31907b7812caeb9cec0fc8896d62381966ede3023555e"
+      },
+      {
+        "path": "media/rendered-cars/car225-front-left.webp.json",
+        "sha256": "3033d93ffbb5e5c2fef0b8c26f78f16603918d58bbbb00fe2e70a01ba266f668"
+      }
+    ],
+    "wheels": [
+      {
+        "x": 0.255,
+        "y": 0.8196444444444445,
+        "r": 0.056159999999999995
+      },
+      {
+        "x": 0.758,
+        "y": 0.7584444444444445,
+        "r": 0.0837
+      }
+    ],
+    "points": {
+      "door": {
+        "x": 0.5,
+        "y": 0.5539760752778303
+      },
+      "light": {
+        "x": 0.8984752018481685,
+        "y": 0.6550064786011427
+      },
+      "wheel": {
+        "x": 0.255,
+        "y": 0.8196444444444445
+      }
+    },
+    "bounds": [
+      4.6499999999999995,
+      2.088236108841754,
+      2.3325191597807753
+    ],
+    "triangles": 36788,
+    "sourceModelSha256": "4a45c558d7806c08f4fb4e3722af8ebb6ed2d457a2f432d8c991ba11f4c762d3"
+  },
+  {
+    "id": "CAR228",
+    "recipe": "solid-surfaces-v1",
+    "settingsSha256": "758d7a0eb6845ac27b730346713fb8e2ebe22e7d7e8822c5011a3d7ee62d84c5",
+    "assets": [
+      {
+        "id": "render-CAR228-side",
+        "kind": "image",
+        "path": "media/rendered-cars/car228-side.webp",
+        "sha256": "b8388ce8ce06152a1ff0af0b8e7122fc4429c67c303428047e94f2104ac56063",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR228. Maroi Mister Let Me Think Official 3D Studio; CC BY 4.0. https://sketchfab.com/3d-models/2021-2023-hyundai-elantra-n-673a4a83715d411ba713c0c270cdf93f"
+      },
+      {
+        "id": "render-CAR228-top",
+        "kind": "image",
+        "path": "media/rendered-cars/car228-top.webp",
+        "sha256": "1b9ad6b754c206c5b9d32fe8b60059ed582b83d6cc9b26ceac86e994e5f38dc2",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR228. Maroi Mister Let Me Think Official 3D Studio; CC BY 4.0. https://sketchfab.com/3d-models/2021-2023-hyundai-elantra-n-673a4a83715d411ba713c0c270cdf93f"
+      },
+      {
+        "id": "render-CAR228-front-left",
+        "kind": "image",
+        "path": "media/rendered-cars/car228-front-left.webp",
+        "sha256": "7ee4497511a2a39a4d2be3bc3b5b7e26fbf30047f8341dae0e307ee44f616b1e",
+        "status": "approved",
+        "width": 800,
+        "height": 480,
+        "source": "Rendered from the independently credited model CAR228. Maroi Mister Let Me Think Official 3D Studio; CC BY 4.0. https://sketchfab.com/3d-models/2021-2023-hyundai-elantra-n-673a4a83715d411ba713c0c270cdf93f"
+      }
+    ],
+    "origins": [
+      {
+        "path": "media/rendered-cars/car228-side.webp.json",
+        "sha256": "c78466acf6bbfb3ae2e9853794ca369ec703fffed4f43853ff965c2b0b2f27d5"
+      },
+      {
+        "path": "media/rendered-cars/car228-top.webp.json",
+        "sha256": "eee36ffc36a0efe1c8048e67b7e8e55e286c30cc77090096bf10cfce41d12f0d"
+      },
+      {
+        "path": "media/rendered-cars/car228-front-left.webp.json",
+        "sha256": "ba3c38b72d2797326364072fe8370b1d6c081ad46f42c214fa8892a7ad8e6dbf"
+      }
+    ],
+    "wheels": [
+      {
+        "x": 0.2495,
+        "y": 0.7148444444444445,
+        "r": 0.05232
+      },
+      {
+        "x": 0.778,
+        "y": 0.680711111111111,
+        "r": 0.06767999999999999
+      }
+    ],
+    "points": {
+      "door": {
+        "x": 0.5,
+        "y": 0.5491183296993336
+      },
+      "light": {
+        "x": 0.9318181818181818,
+        "y": 0.6214065721031371
+      },
+      "wheel": {
+        "x": 0.2495,
+        "y": 0.7148444444444445
+      }
+    },
+    "bounds": [
+      4.65,
+      1.4149621186630332,
+      2.128002049220778
+    ],
+    "triangles": 102862,
+    "sourceModelSha256": "4a9a8adcf97644692cc2dde57ebfa7ae7f1109d1767233ffcad16f7cee52e6f9"
+  },
+  {
+    "id": "CAR230",
+    "recipe": "solid-surfaces-v1",
+    "settingsSha256": "c2c64b17da210beeee84452043454da4568db237955571e7aaa8a5e10fd74c70",
+    "assets": [
+      {
+        "id": "render-CAR230-side",
+        "kind": "image",
+        "path": "media/rendered-cars/car230-side.webp",
+        "sha256": "3ab591efebbd324ce9b236a43939592ee3c96903e4c73ec0c21d30143b259844",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR230. slowpoly; CC BY 4.0. https://sketchfab.com/3d-models/kia-soul-2023-a29232f2dcba4424a8d62e5bf1474bc1"
+      },
+      {
+        "id": "render-CAR230-top",
+        "kind": "image",
+        "path": "media/rendered-cars/car230-top.webp",
+        "sha256": "fc0c5948136189256437daad6f497dd11e000a5862aa241645ec4eddfce3b038",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR230. slowpoly; CC BY 4.0. https://sketchfab.com/3d-models/kia-soul-2023-a29232f2dcba4424a8d62e5bf1474bc1"
+      },
+      {
+        "id": "render-CAR230-front-left",
+        "kind": "image",
+        "path": "media/rendered-cars/car230-front-left.webp",
+        "sha256": "e6fa9f82224037ad400e38a05803b1a093b760fc5f4ed9092ed035045940d1ef",
+        "status": "approved",
+        "width": 800,
+        "height": 480,
+        "source": "Rendered from the independently credited model CAR230. slowpoly; CC BY 4.0. https://sketchfab.com/3d-models/kia-soul-2023-a29232f2dcba4424a8d62e5bf1474bc1"
+      }
+    ],
+    "origins": [
+      {
+        "path": "media/rendered-cars/car230-side.webp.json",
+        "sha256": "65696d8c28c87088ab6349967fb6ea82984e4fa0ae67203e6db7ed341cf01b77"
+      },
+      {
+        "path": "media/rendered-cars/car230-top.webp.json",
+        "sha256": "882271701e8e4d9f266e355acf6d0b3866d4145f54149bb02aab711c7e3f9428"
+      },
+      {
+        "path": "media/rendered-cars/car230-front-left.webp.json",
+        "sha256": "613c90ed4eb85628ad17fb4e8e380b9ac66bc34a23804418f9e71029218cf77d"
+      }
+    ],
+    "wheels": [
+      {
+        "x": 0.197,
+        "y": 0.7617777777777778,
+        "r": 0.06720000000000001
+      },
+      {
+        "x": 0.7665,
+        "y": 0.7628444444444444,
+        "r": 0.06672
+      }
+    ],
+    "points": {
+      "door": {
+        "x": 0.5,
+        "y": 0.5536386194659851
+      },
+      "light": {
+        "x": 0.9318181818181818,
+        "y": 0.6449375996443619
+      },
+      "wheel": {
+        "x": 0.197,
+        "y": 0.7617777777777778
+      }
+    },
+    "bounds": [
+      4.65,
+      1.7581362346263014,
+      2.217360454115421
+    ],
+    "triangles": 1142,
+    "sourceModelSha256": "f0ccdfcb61d8710950cfeb60fc60937875166a1385a8a2ed50fe1996acf084ed"
+  },
+  {
+    "id": "CAR231",
+    "recipe": "solid-surfaces-v1",
+    "settingsSha256": "2fe63e16e2c49c7c57e19b1309141c0c717b7b5f7a2949cbac7957779157ad6e",
+    "assets": [
+      {
+        "id": "render-CAR231-side",
+        "kind": "image",
+        "path": "media/rendered-cars/car231-side.webp",
+        "sha256": "29a5cf2cfbf914c0fa2a9d587fe7d5c1c305f4a1ce316b3ae6bf9c5deff58cd9",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR231. Ddiaz Design; CC BY 4.0. https://sketchfab.com/3d-models/2003-chevrolet-express-gmc-savana-2500-cargo-van-ed2a0b37a01e4e51ba5b82c35d4a9dae"
+      },
+      {
+        "id": "render-CAR231-top",
+        "kind": "image",
+        "path": "media/rendered-cars/car231-top.webp",
+        "sha256": "e3bde6b57e18acdd546095dc3872769a5a359fa13a24011e38a3b7c5cd34ffd0",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR231. Ddiaz Design; CC BY 4.0. https://sketchfab.com/3d-models/2003-chevrolet-express-gmc-savana-2500-cargo-van-ed2a0b37a01e4e51ba5b82c35d4a9dae"
+      },
+      {
+        "id": "render-CAR231-front-left",
+        "kind": "image",
+        "path": "media/rendered-cars/car231-front-left.webp",
+        "sha256": "a82d8cf9fe7bb9b08242d76f5d6dfba4adaebe8e654b815e571f4821b617c941",
+        "status": "approved",
+        "width": 800,
+        "height": 480,
+        "source": "Rendered from the independently credited model CAR231. Ddiaz Design; CC BY 4.0. https://sketchfab.com/3d-models/2003-chevrolet-express-gmc-savana-2500-cargo-van-ed2a0b37a01e4e51ba5b82c35d4a9dae"
+      }
+    ],
+    "origins": [
+      {
+        "path": "media/rendered-cars/car231-side.webp.json",
+        "sha256": "50c5823545405afe007dba88ab3e2c31fc28034e98223eb96d6cde1d6ee8bf3c"
+      },
+      {
+        "path": "media/rendered-cars/car231-top.webp.json",
+        "sha256": "fbfde73d2a7c43c15b689dbcfdc3244448caf7b885fac47b2e75f32320f0e714"
+      },
+      {
+        "path": "media/rendered-cars/car231-front-left.webp.json",
+        "sha256": "50be546be79effd658e33c4b214e952ec702964d47d4108eac63bc4f9df6cdbd"
+      }
+    ],
+    "wheels": [
+      {
+        "x": 0.2415,
+        "y": 0.7487999999999999,
+        "r": 0.05904
+      },
+      {
+        "x": 0.7965,
+        "y": 0.7530666666666667,
+        "r": 0.05712
+      }
+    ],
+    "points": {
+      "door": {
+        "x": 0.5,
+        "y": 0.5484528275327903
+      },
+      "light": {
+        "x": 0.9318181818181818,
+        "y": 0.63417582703607
+      },
+      "wheel": {
+        "x": 0.2415,
+        "y": 0.7487999999999999
+      }
+    },
+    "bounds": [
+      4.65,
+      1.6441778399602902,
+      1.974976348155156
+    ],
+    "triangles": 17498,
+    "sourceModelSha256": "124a221a311bca312f545b5cbcd20fa31f5397f07e7acc4a9f843dcaa03b3e6f"
+  },
+  {
+    "id": "CAR232",
+    "recipe": "solid-surfaces-v1",
+    "settingsSha256": "65beda80074214b6fc3388ef185dace7bfd1aa390ba5d9dd98cae7cffa0334f2",
+    "assets": [
+      {
+        "id": "render-CAR232-side",
+        "kind": "image",
+        "path": "media/rendered-cars/car232-side.webp",
+        "sha256": "b22edd5e5682d312e27ec89b7c47ee6a6e8c7a97d92b2a33f820d326383d5706",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR232. Ddiaz Design; CC BY 4.0. https://sketchfab.com/3d-models/2019-chevrolet-blazer-premier-1d47b347a3a7455eb3e0b5167fa96959"
+      },
+      {
+        "id": "render-CAR232-top",
+        "kind": "image",
+        "path": "media/rendered-cars/car232-top.webp",
+        "sha256": "20daed312bff28c8f5ae764c6a448e52cfa1d44b8ae201fcc64243e6680d8447",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR232. Ddiaz Design; CC BY 4.0. https://sketchfab.com/3d-models/2019-chevrolet-blazer-premier-1d47b347a3a7455eb3e0b5167fa96959"
+      },
+      {
+        "id": "render-CAR232-front-left",
+        "kind": "image",
+        "path": "media/rendered-cars/car232-front-left.webp",
+        "sha256": "ebd13d0a5c1622b5a558b151ef985b0917cdeb67faa6546fd6e13588a92402d2",
+        "status": "approved",
+        "width": 800,
+        "height": 480,
+        "source": "Rendered from the independently credited model CAR232. Ddiaz Design; CC BY 4.0. https://sketchfab.com/3d-models/2019-chevrolet-blazer-premier-1d47b347a3a7455eb3e0b5167fa96959"
+      }
+    ],
+    "origins": [
+      {
+        "path": "media/rendered-cars/car232-side.webp.json",
+        "sha256": "96d72c357d7665aa489c8a9042292494b798a47bf2ce26ae3105e66f33923ed8"
+      },
+      {
+        "path": "media/rendered-cars/car232-top.webp.json",
+        "sha256": "f37c95bf916d7f37f10caa2e97eb301ce3013261a1848622d72261a6584a92ad"
+      },
+      {
+        "path": "media/rendered-cars/car232-front-left.webp.json",
+        "sha256": "9a58d3681a37c4d5d0e0b3cf02c895faf5486e86692eecb75e08a48baced5245"
+      }
+    ],
+    "wheels": [
+      {
+        "x": 0.229,
+        "y": 0.7283555555555555,
+        "r": 0.06624
+      },
+      {
+        "x": 0.7635,
+        "y": 0.7305777777777778,
+        "r": 0.06624
+      }
+    ],
+    "points": {
+      "door": {
+        "x": 0.5,
+        "y": 0.5501803900811137
+      },
+      "light": {
+        "x": 0.9318181818181818,
+        "y": 0.6334565582849331
+      },
+      "wheel": {
+        "x": 0.229,
+        "y": 0.7283555555555555
+      }
+    },
+    "bounds": [
+      4.6499999999999995,
+      1.607967665982218,
+      2.09280946854279
+    ],
+    "triangles": 109701,
+    "sourceModelSha256": "f1d93885a777502706160a619a0d43315253a3c31b662164ceaf2685645aaf2f"
+  },
+  {
+    "id": "CAR233",
+    "recipe": "solid-surfaces-v1",
+    "settingsSha256": "d51c5ce1949ebd0770744fc64ca96b45b9c21d1e73e6830e40726e505e2326c4",
+    "assets": [
+      {
+        "id": "render-CAR233-side",
+        "kind": "image",
+        "path": "media/rendered-cars/car233-side.webp",
+        "sha256": "cf1673a1c179aa9dbf560c172f08f2be9873e103ab53e533e272d651c8c398ce",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR233. FreshCanidae1571; CC BY 4.0. https://sketchfab.com/3d-models/fiat-toro-824ea9935afc44d0bbf23b911b4dc6f9"
+      },
+      {
+        "id": "render-CAR233-top",
+        "kind": "image",
+        "path": "media/rendered-cars/car233-top.webp",
+        "sha256": "d8d8ff15b5a9d99edec3907830b14757bdf5f4aa24337391297bf420e8100dea",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR233. FreshCanidae1571; CC BY 4.0. https://sketchfab.com/3d-models/fiat-toro-824ea9935afc44d0bbf23b911b4dc6f9"
+      },
+      {
+        "id": "render-CAR233-front-left",
+        "kind": "image",
+        "path": "media/rendered-cars/car233-front-left.webp",
+        "sha256": "9f4db345b4cf58089b7071cb8c4b6fee65ff0e8e2796e5e85cf18f8ae9af8fc6",
+        "status": "approved",
+        "width": 800,
+        "height": 480,
+        "source": "Rendered from the independently credited model CAR233. FreshCanidae1571; CC BY 4.0. https://sketchfab.com/3d-models/fiat-toro-824ea9935afc44d0bbf23b911b4dc6f9"
+      }
+    ],
+    "origins": [
+      {
+        "path": "media/rendered-cars/car233-side.webp.json",
+        "sha256": "4ff7cef02ec30b7a79097195da896450f98a7159ae718ac54c5cb97ec8a3549d"
+      },
+      {
+        "path": "media/rendered-cars/car233-top.webp.json",
+        "sha256": "c23637cdc61cf37cd078110e7f5bac7ccd84318f6a54b6ca6f0111cb3f518528"
+      },
+      {
+        "path": "media/rendered-cars/car233-front-left.webp.json",
+        "sha256": "03b2105c7203d16e7454c7f554a2c9d3fc8f757f6676046cf9437b5a5b3926d9"
+      }
+    ],
+    "wheels": [
+      {
+        "x": 0.2325,
+        "y": 0.7578666666666667,
+        "r": 0.06096
+      },
+      {
+        "x": 0.7865,
+        "y": 0.7578666666666667,
+        "r": 0.06096
+      }
+    ],
+    "points": {
+      "door": {
+        "x": 0.5,
+        "y": 0.5494476933658046
+      },
+      "light": {
+        "x": 0.9318181818181818,
+        "y": 0.6382801265704812
+      },
+      "wheel": {
+        "x": 0.2325,
+        "y": 0.7578666666666667
+      }
+    },
+    "bounds": [
+      4.65,
+      1.701188698504113,
+      2.003902132079114
+    ],
+    "triangles": 102051,
+    "sourceModelSha256": "634b990ab6a65d38109dd84d4d5fad0740859b735d34e52959209ba3b9a03270"
+  },
+  {
+    "id": "CAR234",
+    "recipe": "solid-surfaces-v1",
+    "settingsSha256": "2c828d95dae1cefd71c22fe36d0ba9f7baa7203b6f4ae5b8142d9ae079512b22",
+    "assets": [
+      {
+        "id": "render-CAR234-side",
+        "kind": "image",
+        "path": "media/rendered-cars/car234-side.webp",
+        "sha256": "51c9f5b67548a6f339e5c7c30aaff1fd21bc522218e649b577ab6851777761db",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR234. Tomaso; CC BY 4.0. https://sketchfab.com/3d-models/audi-a4-b55-avant-2f6aea1435bd4ad093146c019c8e0fb6"
+      },
+      {
+        "id": "render-CAR234-top",
+        "kind": "image",
+        "path": "media/rendered-cars/car234-top.webp",
+        "sha256": "c964a853ef815df06f25cea1b23972137ba85335c4f62f12e01019882d680bd4",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR234. Tomaso; CC BY 4.0. https://sketchfab.com/3d-models/audi-a4-b55-avant-2f6aea1435bd4ad093146c019c8e0fb6"
+      },
+      {
+        "id": "render-CAR234-front-left",
+        "kind": "image",
+        "path": "media/rendered-cars/car234-front-left.webp",
+        "sha256": "4aa3af145b6076ce589062350a1feb74b68748b78ce67dd0842bf5ca97c63a15",
+        "status": "approved",
+        "width": 800,
+        "height": 480,
+        "source": "Rendered from the independently credited model CAR234. Tomaso; CC BY 4.0. https://sketchfab.com/3d-models/audi-a4-b55-avant-2f6aea1435bd4ad093146c019c8e0fb6"
+      }
+    ],
+    "origins": [
+      {
+        "path": "media/rendered-cars/car234-side.webp.json",
+        "sha256": "f9e3089d6ec07255d1d45692dce92334a57caf3f26d1eab02e033f042e406d85"
+      },
+      {
+        "path": "media/rendered-cars/car234-top.webp.json",
+        "sha256": "e7d53133b1f1103593fb56f7414e97b28049c4c2d5f8b3889803e11d4747ef1b"
+      },
+      {
+        "path": "media/rendered-cars/car234-front-left.webp.json",
+        "sha256": "f731aef4c543df28d5466ee0070cfdb7be44c41b6d9c5f89cf692a7d2374746f"
+      }
+    ],
+    "wheels": [
+      {
+        "x": 0.2395,
+        "y": 0.7753777777777778,
+        "r": 0.05808
+      },
+      {
+        "x": 0.7705,
+        "y": 0.7753777777777778,
+        "r": 0.05808
+      }
+    ],
+    "points": {
+      "door": {
+        "x": 0.5,
+        "y": 0.5481316891437779
+      },
+      "light": {
+        "x": 0.9318181818181818,
+        "y": 0.6397418669452704
+      },
+      "wheel": {
+        "x": 0.2395,
+        "y": 0.7753777777777778
+      }
+    },
+    "bounds": [
+      4.65,
+      1.7445196139237158,
+      1.9062669138912627
+    ],
+    "triangles": 13756,
+    "sourceModelSha256": "6e1fa1c454cdc65c4e578af239d27876a024166f33a57f074a027b4c4627e50a"
+  },
+  {
+    "id": "CAR235",
+    "recipe": "solid-surfaces-v1",
+    "settingsSha256": "789487235924180ca837ab5579ef4a1537864cdfe64dc42a860bb9622cb3575c",
+    "assets": [
+      {
+        "id": "render-CAR235-side",
+        "kind": "image",
+        "path": "media/rendered-cars/car235-side.webp",
+        "sha256": "f34a9f7d87744856ae3cdeddf6097d1c8fe769874d560944a7a79485c53f6b9b",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR235. DisneyCars; CC BY 4.0. https://sketchfab.com/3d-models/2004-audi-a8-42-quattro-d3-dcd10d441a574bf79d3a30f94d9750a9"
+      },
+      {
+        "id": "render-CAR235-top",
+        "kind": "image",
+        "path": "media/rendered-cars/car235-top.webp",
+        "sha256": "ea623ce45461e0bb6b2861b497bcced557f7c33c9704b3098ca2b100e4d507bf",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR235. DisneyCars; CC BY 4.0. https://sketchfab.com/3d-models/2004-audi-a8-42-quattro-d3-dcd10d441a574bf79d3a30f94d9750a9"
+      },
+      {
+        "id": "render-CAR235-front-left",
+        "kind": "image",
+        "path": "media/rendered-cars/car235-front-left.webp",
+        "sha256": "5d152e6945f48c0223137d52e53e267c4f7ce953c69935908ef6a350cb110c2d",
+        "status": "approved",
+        "width": 800,
+        "height": 480,
+        "source": "Rendered from the independently credited model CAR235. DisneyCars; CC BY 4.0. https://sketchfab.com/3d-models/2004-audi-a8-42-quattro-d3-dcd10d441a574bf79d3a30f94d9750a9"
+      }
+    ],
+    "origins": [
+      {
+        "path": "media/rendered-cars/car235-side.webp.json",
+        "sha256": "8c509153b188afaaff0895f89e40ca35191c5e89155ab9ca1aa966f2cfd65967"
+      },
+      {
+        "path": "media/rendered-cars/car235-top.webp.json",
+        "sha256": "c0c90cc6f5fe7024a1d6f1c4657b266b215fbcbfb9c5d5566e22a359fede3c40"
+      },
+      {
+        "path": "media/rendered-cars/car235-front-left.webp.json",
+        "sha256": "ead243342e2bd5472f0fec51930dd2be20c7f33399181689432eb6a8c395211c"
+      }
+    ],
+    "wheels": [
+      {
+        "x": 0.2455,
+        "y": 0.6882666666666667,
+        "r": 0.05328
+      },
+      {
+        "x": 0.7825,
+        "y": 0.6893333333333334,
+        "r": 0.0528
+      }
+    ],
+    "points": {
+      "door": {
+        "x": 0.5,
+        "y": 0.5430968433163457
+      },
+      "light": {
+        "x": 0.9318181818181819,
+        "y": 0.6097751286259836
+      },
+      "wheel": {
+        "x": 0.2455,
+        "y": 0.6882666666666667
+      }
+    },
+    "bounds": [
+      4.650000000000002,
+      1.2975380811993245,
+      1.83910813281898
+    ],
+    "triangles": 21391,
+    "sourceModelSha256": "37b075c36e88a2aa9dd2d28a737fc41f2f264313116ee71350ce85619994f76a"
+  },
+  {
+    "id": "CAR236",
+    "recipe": "solid-surfaces-v1",
+    "settingsSha256": "9bd4382a43ab17ce03a531554ff589de19d4074380ce18bb2680cb5300fe341f",
+    "assets": [
+      {
+        "id": "render-CAR236-side",
+        "kind": "image",
+        "path": "media/rendered-cars/car236-side.webp",
+        "sha256": "733359029730f54329a34c9efd26a683537ee0c35c956cf787f6f114aa06a4b6",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR236. 3DCars4U; CC BY 4.0. https://sketchfab.com/3d-models/audi-q3-sportback-a0159b9bee094c2d8f9b9d5694c94f45"
+      },
+      {
+        "id": "render-CAR236-top",
+        "kind": "image",
+        "path": "media/rendered-cars/car236-top.webp",
+        "sha256": "80ee7c323a76a1003bd2a2a978a187003671fc0739ca10729b3573295f168b06",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR236. 3DCars4U; CC BY 4.0. https://sketchfab.com/3d-models/audi-q3-sportback-a0159b9bee094c2d8f9b9d5694c94f45"
+      },
+      {
+        "id": "render-CAR236-front-left",
+        "kind": "image",
+        "path": "media/rendered-cars/car236-front-left.webp",
+        "sha256": "2ee629704066b12142a7cfa678d1147a5aa35af7a645e82fb09a0d14682c4261",
+        "status": "approved",
+        "width": 800,
+        "height": 480,
+        "source": "Rendered from the independently credited model CAR236. 3DCars4U; CC BY 4.0. https://sketchfab.com/3d-models/audi-q3-sportback-a0159b9bee094c2d8f9b9d5694c94f45"
+      }
+    ],
+    "origins": [
+      {
+        "path": "media/rendered-cars/car236-side.webp.json",
+        "sha256": "2469112e3f0249f53dec42d1fa8b2933b062b7a120a2636297a40aa5fb85eadc"
+      },
+      {
+        "path": "media/rendered-cars/car236-top.webp.json",
+        "sha256": "fbf86a40147a3224a6bdfd7d387873979417c8d113b13181dee347dee4fb4850"
+      },
+      {
+        "path": "media/rendered-cars/car236-front-left.webp.json",
+        "sha256": "303e868ca7c89ba9526d474c6c859ef79c4b1be50967af1d1868cdd5521a2092"
+      }
+    ],
+    "wheels": [
+      {
+        "x": 0.2325,
+        "y": 0.7274666666666667,
+        "r": 0.06864
+      },
+      {
+        "x": 0.7685,
+        "y": 0.7274666666666667,
+        "r": 0.06864
+      }
+    ],
+    "points": {
+      "door": {
+        "x": 0.5,
+        "y": 0.5500103065825654
+      },
+      "light": {
+        "x": 0.9318181818181818,
+        "y": 0.634129910108562
+      },
+      "wheel": {
+        "x": 0.2325,
+        "y": 0.7274666666666667
+      }
+    },
+    "bounds": [
+      4.65,
+      1.62191566344123,
+      2.0760169582692374
+    ],
+    "triangles": 98083,
+    "sourceModelSha256": "4b752c54432ff13c1e4054330c226fcfe582a22bf55c7b1a998f4fe643fe3bfb"
+  },
+  {
+    "id": "CAR237",
+    "recipe": "solid-surfaces-v1",
+    "settingsSha256": "eae8703de1daefb5c3b180f65722c89c986f5c298070f855928e2fa28f792e9c",
+    "assets": [
+      {
+        "id": "render-CAR237-side",
+        "kind": "image",
+        "path": "media/rendered-cars/car237-side.webp",
+        "sha256": "f57fdd8ebd2ea5e03ca1eef06a16574ab069e56806d182c9a8645284f98c05ed",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR237. Black Snow; CC BY 4.0. https://sketchfab.com/3d-models/bmw-e39-free-531a5a93da5d493d9918eb36f011c20d"
+      },
+      {
+        "id": "render-CAR237-top",
+        "kind": "image",
+        "path": "media/rendered-cars/car237-top.webp",
+        "sha256": "37a30a7a81e3c68b50145a6b564740c6eb9296abc099f2bcc76313309e8439b1",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR237. Black Snow; CC BY 4.0. https://sketchfab.com/3d-models/bmw-e39-free-531a5a93da5d493d9918eb36f011c20d"
+      },
+      {
+        "id": "render-CAR237-front-left",
+        "kind": "image",
+        "path": "media/rendered-cars/car237-front-left.webp",
+        "sha256": "1bfe953fc4bdb4d7fabf1ce1ea41a8e6831b54c8122aa01be67d3682baeb9422",
+        "status": "approved",
+        "width": 800,
+        "height": 480,
+        "source": "Rendered from the independently credited model CAR237. Black Snow; CC BY 4.0. https://sketchfab.com/3d-models/bmw-e39-free-531a5a93da5d493d9918eb36f011c20d"
+      }
+    ],
+    "origins": [
+      {
+        "path": "media/rendered-cars/car237-side.webp.json",
+        "sha256": "9b00fd8daab266f1634831332ec0f8189fe79727c65988d44689c60c380ef6e1"
+      },
+      {
+        "path": "media/rendered-cars/car237-top.webp.json",
+        "sha256": "007773b98b5f8b19c880cb0f93b0bc66f672f91449e3aab9cd113c20e6244bd9"
+      },
+      {
+        "path": "media/rendered-cars/car237-front-left.webp.json",
+        "sha256": "8e03c3833c4af7f3b68957034aaf4e00083a10ccc8213c663f752a7968a7ac3b"
+      }
+    ],
+    "wheels": [
+      {
+        "x": 0.252,
+        "y": 0.704,
+        "r": 0.055
+      },
+      {
+        "x": 0.792,
+        "y": 0.703,
+        "r": 0.055
+      }
+    ],
+    "points": {
+      "door": {
+        "x": 0.5,
+        "y": 0.5458347120539281
+      },
+      "light": {
+        "x": 0.9318181818181818,
+        "y": 0.6176233853395702
+      },
+      "wheel": {
+        "x": 0.252,
+        "y": 0.704
+      }
+    },
+    "bounds": [
+      4.65,
+      1.3950367469728633,
+      1.948409381178949
+    ],
+    "triangles": 110954,
+    "sourceModelSha256": "6c24ec7a9713436a540e5e44b59d94fa32fadc41d467dda7cb288d57a26202d4"
+  },
+  {
+    "id": "CAR238",
+    "recipe": "solid-surfaces-v1",
+    "settingsSha256": "322f5c0e9a6a1f471db28019ec2608e9c69c5b5fa4663455ebb6f1ba318b421d",
+    "assets": [
+      {
+        "id": "render-CAR238-side",
+        "kind": "image",
+        "path": "media/rendered-cars/car238-side.webp",
+        "sha256": "1ddb1e66f74c795a5d0230b9f5165f97547d0c7573169e157c6835aa5cd8f559",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR238. Merc_TV; CC BY 4.0. https://sketchfab.com/3d-models/bmw-x1-2013-302b32456b054dbdb5b72a08aca2bb80"
+      },
+      {
+        "id": "render-CAR238-top",
+        "kind": "image",
+        "path": "media/rendered-cars/car238-top.webp",
+        "sha256": "6c193069e93f58fd5e0aacb20dba26aed5b6f1c2dfee9672d785f583e0a8fa05",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR238. Merc_TV; CC BY 4.0. https://sketchfab.com/3d-models/bmw-x1-2013-302b32456b054dbdb5b72a08aca2bb80"
+      },
+      {
+        "id": "render-CAR238-front-left",
+        "kind": "image",
+        "path": "media/rendered-cars/car238-front-left.webp",
+        "sha256": "7c6ed48e6c56e9077d9614b0bfd93932f4575ff6202afe3bfc78eb79a727c9b5",
+        "status": "approved",
+        "width": 800,
+        "height": 480,
+        "source": "Rendered from the independently credited model CAR238. Merc_TV; CC BY 4.0. https://sketchfab.com/3d-models/bmw-x1-2013-302b32456b054dbdb5b72a08aca2bb80"
+      }
+    ],
+    "origins": [
+      {
+        "path": "media/rendered-cars/car238-side.webp.json",
+        "sha256": "34d5a1c7c47d526c7bd850729dc3ed9594fc69781c89865777cb37411172ef14"
+      },
+      {
+        "path": "media/rendered-cars/car238-top.webp.json",
+        "sha256": "aab780b846fb542ab00558b3cb683f92719f9d193800b2e40b963e6e1f254717"
+      },
+      {
+        "path": "media/rendered-cars/car238-front-left.webp.json",
+        "sha256": "144e3470d16d9d32e1362660224152830f8efe8129a352577d3d107fe50413ea"
+      }
+    ],
+    "wheels": [
+      {
+        "x": 0.2275,
+        "y": 0.7511111111111111,
+        "r": 0.06
+      },
+      {
+        "x": 0.79,
+        "y": 0.7500444444444444,
+        "r": 0.06048
+      }
+    ],
+    "points": {
+      "door": {
+        "x": 0.5,
+        "y": 0.5518115579856478
+      },
+      "light": {
+        "x": 0.9318181818181818,
+        "y": 0.6365052084510909
+      },
+      "wheel": {
+        "x": 0.2275,
+        "y": 0.7511111111111111
+      }
+    },
+    "bounds": [
+      4.65,
+      1.6380155836675168,
+      2.171948912015137
+    ],
+    "triangles": 41920,
+    "sourceModelSha256": "21ca13edaef45057cd4b27ec713fea2c6c0efe89a08ace3a09e2e96e8ced59ff"
+  },
+  {
+    "id": "CAR239",
+    "recipe": "solid-surfaces-v1",
+    "settingsSha256": "3c227a9476100c37d4137cac50e27659201f2b8705527f7a62db1f3014c0a793",
+    "assets": [
+      {
+        "id": "render-CAR239-side",
+        "kind": "image",
+        "path": "media/rendered-cars/car239-side.webp",
+        "sha256": "2b793e5767a39b13a362903354cc2f4f2e164e257b1ed2efb93633be75b41e4f",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR239. Luquita; CC BY 4.0. https://sketchfab.com/3d-models/chevrolet-s10-2c2fcccdd96948aaa655f936aa325f0d"
+      },
+      {
+        "id": "render-CAR239-top",
+        "kind": "image",
+        "path": "media/rendered-cars/car239-top.webp",
+        "sha256": "76d864f42711e92c477b394f528c9bf26f0622779ef0928f56b60fc207ef54c6",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR239. Luquita; CC BY 4.0. https://sketchfab.com/3d-models/chevrolet-s10-2c2fcccdd96948aaa655f936aa325f0d"
+      },
+      {
+        "id": "render-CAR239-front-left",
+        "kind": "image",
+        "path": "media/rendered-cars/car239-front-left.webp",
+        "sha256": "9cf80a0dcbe96eca65a5dc9beb2c369c76b5e76769fbcf7496c69c4bdd7d3720",
+        "status": "approved",
+        "width": 800,
+        "height": 480,
+        "source": "Rendered from the independently credited model CAR239. Luquita; CC BY 4.0. https://sketchfab.com/3d-models/chevrolet-s10-2c2fcccdd96948aaa655f936aa325f0d"
+      }
+    ],
+    "origins": [
+      {
+        "path": "media/rendered-cars/car239-side.webp.json",
+        "sha256": "37d3d9b6e12642e171a8f36ac72af9021f86b543576684b34af8ecd1e8b1ab06"
+      },
+      {
+        "path": "media/rendered-cars/car239-top.webp.json",
+        "sha256": "79df319f6bfb88fb148f77fa6d30af9a5513dfeb0916eb60de4b9369e2d29490"
+      },
+      {
+        "path": "media/rendered-cars/car239-front-left.webp.json",
+        "sha256": "ab112b0e139200fff1cf2db28c487855a2d705c5a06299c00bb14586bc2c9fb5"
+      }
+    ],
+    "wheels": [
+      {
+        "x": 0.264,
+        "y": 0.7435555555555556,
+        "r": 0.0624
+      },
+      {
+        "x": 0.789,
+        "y": 0.7435555555555556,
+        "r": 0.0624
+      }
+    ],
+    "points": {
+      "door": {
+        "x": 0.5,
+        "y": 0.5479364375200311
+      },
+      "light": {
+        "x": 0.9318181818181818,
+        "y": 0.6344552662700338
+      },
+      "wheel": {
+        "x": 0.264,
+        "y": 0.7435555555555556
+      }
+    },
+    "bounds": [
+      4.65,
+      1.656111964930738,
+      1.93919933147224
+    ],
+    "triangles": 173323,
+    "sourceModelSha256": "5444a5fe3a27d6fe07b468f0f115dd1847807268013529243431df878b6d70da"
+  },
+  {
+    "id": "CAR240",
+    "recipe": "solid-surfaces-v1",
+    "settingsSha256": "b3885edae1121e64c5f67e003d304d4fc4126d1f37c63f7808e2ac8a1726aced",
+    "assets": [
+      {
+        "id": "render-CAR240-side",
+        "kind": "image",
+        "path": "media/rendered-cars/car240-side.webp",
+        "sha256": "758789f3adc5bb5d35d8f2c6f6296f73da7a3d0e55e15571d9f7b67165ae8454",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR240. Ddiaz Design; CC BY 4.0. https://sketchfab.com/3d-models/2017-chevrolet-cruze-ltz-235872def34f43198c9c2e98ca439109"
+      },
+      {
+        "id": "render-CAR240-top",
+        "kind": "image",
+        "path": "media/rendered-cars/car240-top.webp",
+        "sha256": "235c6d140a8f861e522f07db7e3c2727f5805f9bd487c9a0df5ca5c95dd6311b",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR240. Ddiaz Design; CC BY 4.0. https://sketchfab.com/3d-models/2017-chevrolet-cruze-ltz-235872def34f43198c9c2e98ca439109"
+      },
+      {
+        "id": "render-CAR240-front-left",
+        "kind": "image",
+        "path": "media/rendered-cars/car240-front-left.webp",
+        "sha256": "25f4ae468f30f8963f89962d56397dd2039f98955d776e94e4414a3a8f460abe",
+        "status": "approved",
+        "width": 800,
+        "height": 480,
+        "source": "Rendered from the independently credited model CAR240. Ddiaz Design; CC BY 4.0. https://sketchfab.com/3d-models/2017-chevrolet-cruze-ltz-235872def34f43198c9c2e98ca439109"
+      }
+    ],
+    "origins": [
+      {
+        "path": "media/rendered-cars/car240-side.webp.json",
+        "sha256": "25159a2a1c842fb0bd76b2363730c13802d8f75a5f53fee2fce27a4fb6517550"
+      },
+      {
+        "path": "media/rendered-cars/car240-top.webp.json",
+        "sha256": "c27f7fa30075a06afe96b7b6ec5799a668a4fc0986d8fd09f0a3920732642495"
+      },
+      {
+        "path": "media/rendered-cars/car240-front-left.webp.json",
+        "sha256": "73732975b6b9403cbc8b72f493cb32150803c16eb9eb7e4e518336ca62658137"
+      }
+    ],
+    "wheels": [
+      {
+        "x": 0.2425,
+        "y": 0.7108444444444444,
+        "r": 0.05712
+      },
+      {
+        "x": 0.763,
+        "y": 0.7129777777777778,
+        "r": 0.056159999999999995
+      }
+    ],
+    "points": {
+      "door": {
+        "x": 0.5,
+        "y": 0.5481116934701813
+      },
+      "light": {
+        "x": 0.9318181818181818,
+        "y": 0.6218437172851945
+      },
+      "wheel": {
+        "x": 0.2425,
+        "y": 0.7108444444444444
+      }
+    },
+    "bounds": [
+      4.65,
+      1.436372235826899,
+      2.0591863007662496
+    ],
+    "triangles": 116650,
+    "sourceModelSha256": "6c6fbf808ef30df389b09264d00a77b68c02b9b6e5735d368060a0020869d0fd"
+  },
+  {
+    "id": "CAR241",
+    "recipe": "solid-surfaces-v1",
+    "settingsSha256": "d904cec865ff68279576db687c3ff9d3aa3c01e5b585bd3398ea55a96ab76000",
+    "assets": [
+      {
+        "id": "render-CAR241-side",
+        "kind": "image",
+        "path": "media/rendered-cars/car241-side.webp",
+        "sha256": "9834a176a9f31a8eaf8fdbf65e160f9289541ec122249db466edc1e83fcb12c1",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR241. Eques_inferno; CC BY 4.0. https://sketchfab.com/3d-models/chevrolet-impala-1967-bce35ef0c10d41fdb3f7d8c4225144d2"
+      },
+      {
+        "id": "render-CAR241-top",
+        "kind": "image",
+        "path": "media/rendered-cars/car241-top.webp",
+        "sha256": "5471f8f4ba56c250d45b3f00d5a98f154fc0f3538a8681baa520883860a7fd9c",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR241. Eques_inferno; CC BY 4.0. https://sketchfab.com/3d-models/chevrolet-impala-1967-bce35ef0c10d41fdb3f7d8c4225144d2"
+      },
+      {
+        "id": "render-CAR241-front-left",
+        "kind": "image",
+        "path": "media/rendered-cars/car241-front-left.webp",
+        "sha256": "cd50fe828593c833e568b8d83051f1feba30d41674df4f0ace3ba526d5d857a5",
+        "status": "approved",
+        "width": 800,
+        "height": 480,
+        "source": "Rendered from the independently credited model CAR241. Eques_inferno; CC BY 4.0. https://sketchfab.com/3d-models/chevrolet-impala-1967-bce35ef0c10d41fdb3f7d8c4225144d2"
+      }
+    ],
+    "origins": [
+      {
+        "path": "media/rendered-cars/car241-side.webp.json",
+        "sha256": "da46f2847ada06b1f35e6f8c1428e558eaf24411729e281c963f5fdb9b3c444e"
+      },
+      {
+        "path": "media/rendered-cars/car241-top.webp.json",
+        "sha256": "af23bc097b0b918dae303d8b45e345328044b413d3b57dc8a5e9f7ebe35123f2"
+      },
+      {
+        "path": "media/rendered-cars/car241-front-left.webp.json",
+        "sha256": "a48265a0eb1c446be2fbf46379234b72dc72bc9af4ff33abab08134ae78d3a4e"
+      }
+    ],
+    "wheels": [
+      {
+        "x": 0.286,
+        "y": 0.754,
+        "r": 0.053
+      },
+      {
+        "x": 0.8,
+        "y": 0.748,
+        "r": 0.056
+      }
+    ],
+    "points": {
+      "door": {
+        "x": 0.5,
+        "y": 0.545322055337751
+      },
+      "light": {
+        "x": 0.9318181818181818,
+        "y": 0.6300397636450202
+      },
+      "wheel": {
+        "x": 0.286,
+        "y": 0.754
+      }
+    },
+    "bounds": [
+      4.65,
+      1.6160645757727459,
+      1.808301026819337
+    ],
+    "triangles": 29992,
+    "sourceModelSha256": "e29f0d0ec0887e82f44efd5549c7167dc13d36e9fedb362233229ad8f41e5c66"
+  },
+  {
+    "id": "CAR242",
+    "recipe": "solid-surfaces-v1",
+    "settingsSha256": "db4a47e63ac1fd5873cd1b7136edba6b45912211865e04ded9d34e410021e049",
+    "assets": [
+      {
+        "id": "render-CAR242-side",
+        "kind": "image",
+        "path": "media/rendered-cars/car242-side.webp",
+        "sha256": "87749eda2bcd8d99c2d31d40bc319017eb0eeb2cf8832dc2220d264af0f1d0ba",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR242. Doz3; CC BY 4.0. https://sketchfab.com/3d-models/chrysler-pt-cruiser-2003-c1852ad519a84f638665e4b535db643e"
+      },
+      {
+        "id": "render-CAR242-top",
+        "kind": "image",
+        "path": "media/rendered-cars/car242-top.webp",
+        "sha256": "445da756ef6065e21bd651d950148ff7cef7cf90c2f0b24bf2a00e307a809211",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR242. Doz3; CC BY 4.0. https://sketchfab.com/3d-models/chrysler-pt-cruiser-2003-c1852ad519a84f638665e4b535db643e"
+      },
+      {
+        "id": "render-CAR242-front-left",
+        "kind": "image",
+        "path": "media/rendered-cars/car242-front-left.webp",
+        "sha256": "6be15ae044fa88d1e2bbf240bbc633babfa6b5237a3d32b6ccefdda21c7004fe",
+        "status": "approved",
+        "width": 800,
+        "height": 480,
+        "source": "Rendered from the independently credited model CAR242. Doz3; CC BY 4.0. https://sketchfab.com/3d-models/chrysler-pt-cruiser-2003-c1852ad519a84f638665e4b535db643e"
+      }
+    ],
+    "origins": [
+      {
+        "path": "media/rendered-cars/car242-side.webp.json",
+        "sha256": "5db0f3ca3d93980620db0dfb1b4432af48e7e0496d7103df63104e57ff2ab2ce"
+      },
+      {
+        "path": "media/rendered-cars/car242-top.webp.json",
+        "sha256": "5d2e97e074ac5da29989b3f1721a0bb8040fb0db6d4f235c2513ef3bbb43ceb1"
+      },
+      {
+        "path": "media/rendered-cars/car242-front-left.webp.json",
+        "sha256": "9efc9ca2c098e74c965079fde38dc55a148b9765f7d67d0befc8afe708c61305"
+      }
+    ],
+    "wheels": [
+      {
+        "x": 0.2175,
+        "y": 0.7672888888888888,
+        "r": 0.06672
+      },
+      {
+        "x": 0.7815,
+        "y": 0.7650666666666666,
+        "r": 0.06672
+      }
+    ],
+    "points": {
+      "door": {
+        "x": 0.5,
+        "y": 0.5510760433742167
+      },
+      "light": {
+        "x": 0.9318181818181818,
+        "y": 0.6446511351517131
+      },
+      "wheel": {
+        "x": 0.2175,
+        "y": 0.7672888888888888
+      }
+    },
+    "bounds": [
+      4.6499999999999995,
+      1.7885267360983992,
+      2.054233845227184
+    ],
+    "triangles": 19163,
+    "sourceModelSha256": "a046fd49c08d4b3d94d7ce2f0dc0add610495be95720c279973fc8adec973dc7"
+  },
+  {
+    "id": "CAR244",
+    "recipe": "solid-surfaces-v1",
+    "settingsSha256": "c321dfd12288a6ea7a1455c1bfa1fe70f16b9231852efa0aa7ea0657162f2f96",
+    "assets": [
+      {
+        "id": "render-CAR244-side",
+        "kind": "image",
+        "path": "media/rendered-cars/car244-side.webp",
+        "sha256": "1d844942bb5fb722d42a2d721be66edd63b484cefd3dba1a23ed298f89457899",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR244. fvrenbld; CC BY 4.0. https://sketchfab.com/3d-models/dodge-durango-srt-392-ff66f958267b479ebe8fd0780277bcba"
+      },
+      {
+        "id": "render-CAR244-top",
+        "kind": "image",
+        "path": "media/rendered-cars/car244-top.webp",
+        "sha256": "2dcd327d0a4ece9bba08d55343ee101c29704bf43bedf013dd7aed27cf9ce92d",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR244. fvrenbld; CC BY 4.0. https://sketchfab.com/3d-models/dodge-durango-srt-392-ff66f958267b479ebe8fd0780277bcba"
+      },
+      {
+        "id": "render-CAR244-front-left",
+        "kind": "image",
+        "path": "media/rendered-cars/car244-front-left.webp",
+        "sha256": "2ca1c4cf3a14a2b170b93e36924236459844768b380222e505217296515896ad",
+        "status": "approved",
+        "width": 800,
+        "height": 480,
+        "source": "Rendered from the independently credited model CAR244. fvrenbld; CC BY 4.0. https://sketchfab.com/3d-models/dodge-durango-srt-392-ff66f958267b479ebe8fd0780277bcba"
+      }
+    ],
+    "origins": [
+      {
+        "path": "media/rendered-cars/car244-side.webp.json",
+        "sha256": "8065632e8b4942e11e15961be11e0b78bc9870618a998fcb402be2556cf43575"
+      },
+      {
+        "path": "media/rendered-cars/car244-top.webp.json",
+        "sha256": "c5375bba136cd5590252eb13ce8302b6db6d1b2b942e2b6caf727985bb435136"
+      },
+      {
+        "path": "media/rendered-cars/car244-front-left.webp.json",
+        "sha256": "92e414c13fcb9575d2586cf4bcc3db7259e9bc2a9c0c7929fecc6748064fd16c"
+      }
+    ],
+    "wheels": [
+      {
+        "x": 0.2545,
+        "y": 0.7447111111111111,
+        "r": 0.06287999999999999
+      },
+      {
+        "x": 0.7925,
+        "y": 0.6966222222222223,
+        "r": 0.08352
+      }
+    ],
+    "points": {
+      "door": {
+        "x": 0.5,
+        "y": 0.5483851956207729
+      },
+      "light": {
+        "x": 0.9318181818181819,
+        "y": 0.6349842976408353
+      },
+      "wheel": {
+        "x": 0.2545,
+        "y": 0.7447111111111111
+      }
+    },
+    "bounds": [
+      4.649999999999999,
+      1.6590418539532552,
+      1.963640113443712
+    ],
+    "triangles": 107104,
+    "sourceModelSha256": "4fa508cc3853d66867049557604e813141479e8e5d122cd14944ab44917535bd"
+  },
+  {
+    "id": "CAR245",
+    "recipe": "solid-surfaces-v1",
+    "settingsSha256": "0d64836c9abff31cad7f8c95756f3d034b87d6fe5ff4a4aa3b2dfeff547e2c8a",
+    "assets": [
+      {
+        "id": "render-CAR245-side",
+        "kind": "image",
+        "path": "media/rendered-cars/car245-side.webp",
+        "sha256": "f402d6623421289209576cd322dbaeb4c4b7808487b7d3200b9aa021dee695a4",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR245. David_Holiday; CC BY 4.0. https://sketchfab.com/3d-models/dodge-ram-3500-6cd63c21d1bc46dc84ab09bb67483b8e"
+      },
+      {
+        "id": "render-CAR245-top",
+        "kind": "image",
+        "path": "media/rendered-cars/car245-top.webp",
+        "sha256": "a59d7285681f44ccc083ae57e0539d5cb3f2991e8e234cd9ebef44dbc65b7a07",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR245. David_Holiday; CC BY 4.0. https://sketchfab.com/3d-models/dodge-ram-3500-6cd63c21d1bc46dc84ab09bb67483b8e"
+      },
+      {
+        "id": "render-CAR245-front-left",
+        "kind": "image",
+        "path": "media/rendered-cars/car245-front-left.webp",
+        "sha256": "b5d7065a50241ea2c4ee8bd906b88d856186773edf6bc4101c58bba05a4215d1",
+        "status": "approved",
+        "width": 800,
+        "height": 480,
+        "source": "Rendered from the independently credited model CAR245. David_Holiday; CC BY 4.0. https://sketchfab.com/3d-models/dodge-ram-3500-6cd63c21d1bc46dc84ab09bb67483b8e"
+      }
+    ],
+    "origins": [
+      {
+        "path": "media/rendered-cars/car245-side.webp.json",
+        "sha256": "2b5a836d18a7176c7df78e4a384daa5c0916448e8f65b126ec48c2ee91864d0a"
+      },
+      {
+        "path": "media/rendered-cars/car245-top.webp.json",
+        "sha256": "69d29828f2a04aeca8292ba887a48e21424ab7f202f369b3989aed8bb75746e5"
+      },
+      {
+        "path": "media/rendered-cars/car245-front-left.webp.json",
+        "sha256": "75cb8bc3d11d5af6a883534d397af5e6147d1056bee93b97dbe583f0fa5ef0ba"
+      }
+    ],
+    "wheels": [
+      {
+        "x": 0.222,
+        "y": 0.71,
+        "r": 0.054
+      },
+      {
+        "x": 0.811,
+        "y": 0.706,
+        "r": 0.059
+      }
+    ],
+    "points": {
+      "door": {
+        "x": 0.5,
+        "y": 0.5460017426612972
+      },
+      "light": {
+        "x": 0.9318181818181818,
+        "y": 0.6184938575783662
+      },
+      "wheel": {
+        "x": 0.222,
+        "y": 0.71
+      }
+    },
+    "bounds": [
+      4.65,
+      1.4077341946221473,
+      1.9517029328287607
+    ],
+    "triangles": 15603,
+    "sourceModelSha256": "340cc8cdf2a245e8ad0a6efdf8b38542dd460d17f1b47f0335a5bed7f9b8a3ef"
+  },
+  {
+    "id": "CAR246",
+    "recipe": "solid-surfaces-v1",
+    "settingsSha256": "34ce60fa3787a53df09fb5b0fe26a02a154488e54a353b8a8b2f1a27d8889515",
+    "assets": [
+      {
+        "id": "render-CAR246-side",
+        "kind": "image",
+        "path": "media/rendered-cars/car246-side.webp",
+        "sha256": "1b0ab1a65261f97adb9418c985a29e62f5fafc49d9e34e77b48346b8faba4beb",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR246. lael.eugenio; CC BY 4.0. https://sketchfab.com/3d-models/fiat-147-6c643d284d144dcb8db46ab11285ec0b"
+      },
+      {
+        "id": "render-CAR246-top",
+        "kind": "image",
+        "path": "media/rendered-cars/car246-top.webp",
+        "sha256": "c0a432c21b20e2fc696a003a556dd2ae99afd4afc578bd65c029dcd713e0087d",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR246. lael.eugenio; CC BY 4.0. https://sketchfab.com/3d-models/fiat-147-6c643d284d144dcb8db46ab11285ec0b"
+      },
+      {
+        "id": "render-CAR246-front-left",
+        "kind": "image",
+        "path": "media/rendered-cars/car246-front-left.webp",
+        "sha256": "ad2019c373670eae8ad11d4c7f1b765a4aa8ca79ce5e8c94e2fa34b352129db2",
+        "status": "approved",
+        "width": 800,
+        "height": 480,
+        "source": "Rendered from the independently credited model CAR246. lael.eugenio; CC BY 4.0. https://sketchfab.com/3d-models/fiat-147-6c643d284d144dcb8db46ab11285ec0b"
+      }
+    ],
+    "origins": [
+      {
+        "path": "media/rendered-cars/car246-side.webp.json",
+        "sha256": "0fab503e8bbf2cbd38b3794c9e0702906e442722243bd9ea1706fbc3672882a6"
+      },
+      {
+        "path": "media/rendered-cars/car246-top.webp.json",
+        "sha256": "1df8fd68fd14c0f24e8da5fbcdadb8fa4d5988a04028094b7691f50bbe8a400d"
+      },
+      {
+        "path": "media/rendered-cars/car246-front-left.webp.json",
+        "sha256": "d5f0bd27b90109df4c60822110ee7a935ddfcf97cf31e19105a8bd537cc12363"
+      }
+    ],
+    "wheels": [
+      {
+        "x": 0.24,
+        "y": 0.764,
+        "r": 0.06720000000000001
+      },
+      {
+        "x": 0.7975,
+        "y": 0.764,
+        "r": 0.06720000000000001
+      }
+    ],
+    "points": {
+      "door": {
+        "x": 0.5,
+        "y": 0.5506086555870614
+      },
+      "light": {
+        "x": 0.9318181818181818,
+        "y": 0.643951637293682
+      },
+      "wheel": {
+        "x": 0.24,
+        "y": 0.764
+      }
+    },
+    "bounds": [
+      4.65,
+      1.7829161715694222,
+      2.0300579539921904
+    ],
+    "triangles": 61101,
+    "sourceModelSha256": "89a5f40b7684e7cee19722cf9b0e3b82642af9baa76e4812a611fc50350952fe"
+  },
+  {
+    "id": "CAR247",
+    "recipe": "solid-surfaces-v1",
+    "settingsSha256": "7089791711d7ff9bed798bbe8141d309da1e115434a6110890d50f4127196297",
+    "assets": [
+      {
+        "id": "render-CAR247-side",
+        "kind": "image",
+        "path": "media/rendered-cars/car247-side.webp",
+        "sha256": "662068e4b3b3c4578132b7a2b75944e243bf61c6a912921c3b2867155bc5675f",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR247. tonielpro520; CC BY 4.0. https://sketchfab.com/3d-models/2011-fiat-bravo-e59c3d9c7eb34afeb9a96ada26110138"
+      },
+      {
+        "id": "render-CAR247-top",
+        "kind": "image",
+        "path": "media/rendered-cars/car247-top.webp",
+        "sha256": "69d922e8ed9d7c66d0ae448b07e2a4b5a137628446ba4d22513f5b082ca05516",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR247. tonielpro520; CC BY 4.0. https://sketchfab.com/3d-models/2011-fiat-bravo-e59c3d9c7eb34afeb9a96ada26110138"
+      },
+      {
+        "id": "render-CAR247-front-left",
+        "kind": "image",
+        "path": "media/rendered-cars/car247-front-left.webp",
+        "sha256": "7bbe1ec8e3e1c3c2b52da2c1400113301fab4745bbc471a42f33f29c22f74a73",
+        "status": "approved",
+        "width": 800,
+        "height": 480,
+        "source": "Rendered from the independently credited model CAR247. tonielpro520; CC BY 4.0. https://sketchfab.com/3d-models/2011-fiat-bravo-e59c3d9c7eb34afeb9a96ada26110138"
+      }
+    ],
+    "origins": [
+      {
+        "path": "media/rendered-cars/car247-side.webp.json",
+        "sha256": "53bcbde7627deec6f853779a7a5b87b29548341481207fea52a04dd1cb9fd6f9"
+      },
+      {
+        "path": "media/rendered-cars/car247-top.webp.json",
+        "sha256": "847496c45f23650ab71ee61268b9674d3d03f96b012354c9869e52256619edb4"
+      },
+      {
+        "path": "media/rendered-cars/car247-front-left.webp.json",
+        "sha256": "9e6889b2c68e6bc4af8751cfa678d43210a47380bee6de59d6b76c20148681a4"
+      }
+    ],
+    "wheels": [
+      {
+        "x": 0.208,
+        "y": 0.7648888888888888,
+        "r": 0.0648
+      },
+      {
+        "x": 0.749,
+        "y": 0.7648888888888888,
+        "r": 0.0648
+      }
+    ],
+    "points": {
+      "door": {
+        "x": 0.5,
+        "y": 0.5525935628224315
+      },
+      "light": {
+        "x": 0.9318181818181818,
+        "y": 0.6443994967063461
+      },
+      "wheel": {
+        "x": 0.208,
+        "y": 0.7648888888888888
+      }
+    },
+    "bounds": [
+      4.65,
+      1.763270412911262,
+      2.154464756927525
+    ],
+    "triangles": 95805,
+    "sourceModelSha256": "3b720bd252c81869b38c64c625cb93484b950adadc41001e1d1742e45f2564bb"
+  },
+  {
+    "id": "CAR248",
+    "recipe": "solid-surfaces-v1",
+    "settingsSha256": "c57e52b35b825871a5774255779d6390df677f713c13327a882e1a8b93df6b90",
+    "assets": [
+      {
+        "id": "render-CAR248-side",
+        "kind": "image",
+        "path": "media/rendered-cars/car248-side.webp",
+        "sha256": "c692a98f1a88f646387eb89d177697ff3b7ece593f340eecd3759d3152af17db",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR248. Merc_TV; CC BY 4.0. https://sketchfab.com/3d-models/fiat-idea-2005-f93281a96ac44583822d011a31bf8884"
+      },
+      {
+        "id": "render-CAR248-top",
+        "kind": "image",
+        "path": "media/rendered-cars/car248-top.webp",
+        "sha256": "3367b6d0bb366db16b279f1d08a8e953b1effa7cb3e8b25aaf12ee6f6c69e0f6",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR248. Merc_TV; CC BY 4.0. https://sketchfab.com/3d-models/fiat-idea-2005-f93281a96ac44583822d011a31bf8884"
+      },
+      {
+        "id": "render-CAR248-front-left",
+        "kind": "image",
+        "path": "media/rendered-cars/car248-front-left.webp",
+        "sha256": "e8aedbd2db0436943a8909f96fc35d082c2f006219b56ad455a13c62a1ac0928",
+        "status": "approved",
+        "width": 800,
+        "height": 480,
+        "source": "Rendered from the independently credited model CAR248. Merc_TV; CC BY 4.0. https://sketchfab.com/3d-models/fiat-idea-2005-f93281a96ac44583822d011a31bf8884"
+      }
+    ],
+    "origins": [
+      {
+        "path": "media/rendered-cars/car248-side.webp.json",
+        "sha256": "6c5c093896e726ae2fba13f1dd0e18f478ad7ad984848a3205937ab7b9982a39"
+      },
+      {
+        "path": "media/rendered-cars/car248-top.webp.json",
+        "sha256": "50157805e292bb9ca4906a25e7b42f0f8925a71f2b888744ef7f7c0fe9cd539f"
+      },
+      {
+        "path": "media/rendered-cars/car248-front-left.webp.json",
+        "sha256": "6cf41a7a32647b880e1a90d491ad7b5a1a78d21c0ae00eb2d1a08400f38bf0b3"
+      }
+    ],
+    "wheels": [
+      {
+        "x": 0.2105,
+        "y": 0.7919999999999999,
+        "r": 0.0696
+      },
+      {
+        "x": 0.7575,
+        "y": 0.8048000000000001,
+        "r": 0.06384
+      }
+    ],
+    "points": {
+      "door": {
+        "x": 0.5,
+        "y": 0.5541900689364444
+      },
+      "light": {
+        "x": 0.8960976094760736,
+        "y": 0.6551179336316708
+      },
+      "wheel": {
+        "x": 0.2105,
+        "y": 0.7919999999999999
+      }
+    },
+    "bounds": [
+      4.65,
+      2.0996485513402625,
+      2.3605487228003788
+    ],
+    "triangles": 37505,
+    "sourceModelSha256": "78b22b48417fcdc7d7269068636027427497a0f1352bbaf1e3726802e36da138"
+  },
+  {
+    "id": "CAR250",
+    "recipe": "solid-surfaces-v1",
+    "settingsSha256": "97c0ab07d98e3fde93c7da15f0549cd138a144901e8d4970fc71823cbb76105f",
+    "assets": [
+      {
+        "id": "render-CAR250-side",
+        "kind": "image",
+        "path": "media/rendered-cars/car250-side.webp",
+        "sha256": "69ae65bbc9119a5849c6f89e7bd4b2c1d232626c4377f6e9280455eed510e119",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR250. Ezo; CC BY 4.0. https://sketchfab.com/3d-models/1986-ford-escort-xr3-69eb711566834234b5dfbde3c6d4ee0a"
+      },
+      {
+        "id": "render-CAR250-top",
+        "kind": "image",
+        "path": "media/rendered-cars/car250-top.webp",
+        "sha256": "81620889932849727cc636f8c2e08d9cec32ec802cee61df4f00db67af03c08c",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR250. Ezo; CC BY 4.0. https://sketchfab.com/3d-models/1986-ford-escort-xr3-69eb711566834234b5dfbde3c6d4ee0a"
+      },
+      {
+        "id": "render-CAR250-front-left",
+        "kind": "image",
+        "path": "media/rendered-cars/car250-front-left.webp",
+        "sha256": "5462bc7dc9d4c81e2cefd4a51946711db90448600eb049ac73303d13023fede6",
+        "status": "approved",
+        "width": 800,
+        "height": 480,
+        "source": "Rendered from the independently credited model CAR250. Ezo; CC BY 4.0. https://sketchfab.com/3d-models/1986-ford-escort-xr3-69eb711566834234b5dfbde3c6d4ee0a"
+      }
+    ],
+    "origins": [
+      {
+        "path": "media/rendered-cars/car250-side.webp.json",
+        "sha256": "20ebd28d37a9638213d733922438e8678d42fa621256e49c0833528662d33ce5"
+      },
+      {
+        "path": "media/rendered-cars/car250-top.webp.json",
+        "sha256": "5c958c3ac9cf112d03e280a7a6325462464f131272f7bd037f75e3b8d4b00cc4"
+      },
+      {
+        "path": "media/rendered-cars/car250-front-left.webp.json",
+        "sha256": "a6956e043f7669f73441d9148c32ede4511c3104f7cf52db3b07242dff0f2e84"
+      }
+    ],
+    "wheels": [
+      {
+        "x": 0.25,
+        "y": 0.7656,
+        "r": 0.06048
+      },
+      {
+        "x": 0.7755,
+        "y": 0.7645333333333334,
+        "r": 0.06096
+      }
+    ],
+    "points": {
+      "door": {
+        "x": 0.5,
+        "y": 0.5509883174776851
+      },
+      "light": {
+        "x": 0.9318181818181818,
+        "y": 0.6400953352075934
+      },
+      "wheel": {
+        "x": 0.25,
+        "y": 0.7656
+      }
+    },
+    "bounds": [
+      4.65,
+      1.7112300149183541,
+      2.0878180006758496
+    ],
+    "triangles": 16553,
+    "sourceModelSha256": "5dae424320dca84ae74929b78589f1b3a02fd6764a3f6efe1a89fbb084eba5cf"
+  },
+  {
+    "id": "CAR251",
+    "recipe": "solid-surfaces-v1",
+    "settingsSha256": "7b37482ec52acfff876920e4d90f94d06b5214d9afc53272d379d05238ce565a",
+    "assets": [
+      {
+        "id": "render-CAR251-side",
+        "kind": "image",
+        "path": "media/rendered-cars/car251-side.webp",
+        "sha256": "a4548feecb661ed550fcdc27318a79b5dc2de195d986d63f127c936a808bb7f6",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR251. Milan_reVel1; CC BY 4.0. https://sketchfab.com/3d-models/hyundai-creta-3204c8ebbc40450687a692c4c9c1de98"
+      },
+      {
+        "id": "render-CAR251-top",
+        "kind": "image",
+        "path": "media/rendered-cars/car251-top.webp",
+        "sha256": "1b48177da9a806f18742897e19e00e550e864251e5f8320ef0ee476f7b89b118",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR251. Milan_reVel1; CC BY 4.0. https://sketchfab.com/3d-models/hyundai-creta-3204c8ebbc40450687a692c4c9c1de98"
+      },
+      {
+        "id": "render-CAR251-front-left",
+        "kind": "image",
+        "path": "media/rendered-cars/car251-front-left.webp",
+        "sha256": "1f73e9e0cca45761a8341cabe0f6cb3bc3078ba1d02c81b4e7f7e57c76341956",
+        "status": "approved",
+        "width": 800,
+        "height": 480,
+        "source": "Rendered from the independently credited model CAR251. Milan_reVel1; CC BY 4.0. https://sketchfab.com/3d-models/hyundai-creta-3204c8ebbc40450687a692c4c9c1de98"
+      }
+    ],
+    "origins": [
+      {
+        "path": "media/rendered-cars/car251-side.webp.json",
+        "sha256": "691d97df96c5ece5f2e09624de22d042df9f51aa1eac7129f62cb032dc48fae5"
+      },
+      {
+        "path": "media/rendered-cars/car251-top.webp.json",
+        "sha256": "36419d3fa5a6083e46e72914abb4c808516750b42c0b4e17d34b214868483eb5"
+      },
+      {
+        "path": "media/rendered-cars/car251-front-left.webp.json",
+        "sha256": "faf9fcbd76264b1882f2c8fe685fd4e37f8215a4ac2292eb6b4e69d4577d3880"
+      }
+    ],
+    "wheels": [
+      {
+        "x": 0.224,
+        "y": 0.7640888888888889,
+        "r": 0.06816
+      },
+      {
+        "x": 0.773,
+        "y": 0.7071111111111111,
+        "r": 0.0908
+      }
+    ],
+    "points": {
+      "door": {
+        "x": 0.5,
+        "y": 0.5538543650632247
+      },
+      "light": {
+        "x": 0.9318181818181818,
+        "y": 0.6470889055294943
+      },
+      "wheel": {
+        "x": 0.224,
+        "y": 0.7640888888888889
+      }
+    },
+    "bounds": [
+      4.65,
+      1.7922335892208507,
+      2.2127662515623383
+    ],
+    "triangles": 103648,
+    "sourceModelSha256": "931fe4d6d83d25b0b64ec93ab07f717ef09334a23022e24680be907e3df17e7d"
+  },
+  {
+    "id": "CAR253",
+    "recipe": "solid-surfaces-v1",
+    "settingsSha256": "e31df6427afc4baaa5b1f2eb7b4c4345929e01dc1b5b9200fad277ff48af1b87",
+    "assets": [
+      {
+        "id": "render-CAR253-side",
+        "kind": "image",
+        "path": "media/rendered-cars/car253-side.webp",
+        "sha256": "674fabaf380da211f53f0a87ef7790edba6a22cc66076f29ba77f2251f70314b",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR253. Nieve5677; CC BY 4.0. https://sketchfab.com/3d-models/kia-picanto-morning-gt-line-b4fd928f3e814ef29900c706bccc344d"
+      },
+      {
+        "id": "render-CAR253-top",
+        "kind": "image",
+        "path": "media/rendered-cars/car253-top.webp",
+        "sha256": "5536f37afc9857eb88f8d451c806104ce6cea52d62a3956813865b78b5b69def",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR253. Nieve5677; CC BY 4.0. https://sketchfab.com/3d-models/kia-picanto-morning-gt-line-b4fd928f3e814ef29900c706bccc344d"
+      },
+      {
+        "id": "render-CAR253-front-left",
+        "kind": "image",
+        "path": "media/rendered-cars/car253-front-left.webp",
+        "sha256": "09c11ac34bd98a193e9068d4cd9831954690300ee832c5faa144318271673289",
+        "status": "approved",
+        "width": 800,
+        "height": 480,
+        "source": "Rendered from the independently credited model CAR253. Nieve5677; CC BY 4.0. https://sketchfab.com/3d-models/kia-picanto-morning-gt-line-b4fd928f3e814ef29900c706bccc344d"
+      }
+    ],
+    "origins": [
+      {
+        "path": "media/rendered-cars/car253-side.webp.json",
+        "sha256": "443d2350240b74c4d3d5da5601f1437c7c523fe6d594d73eb1bac496e7abe84b"
+      },
+      {
+        "path": "media/rendered-cars/car253-top.webp.json",
+        "sha256": "eeeebe7bca3557b51e3aac4f79a0b0645f343dfb9a9e905cf19181abe9de9e5b"
+      },
+      {
+        "path": "media/rendered-cars/car253-front-left.webp.json",
+        "sha256": "7b98610575a028f2be46919dc20f6323a2a285be8c834588ffae3fb3ab7eb6b3"
+      }
+    ],
+    "wheels": [
+      {
+        "x": 0.18,
+        "y": 0.7961777777777778,
+        "r": 0.06672
+      },
+      {
+        "x": 0.7785,
+        "y": 0.7769777777777778,
+        "r": 0.07536
+      }
+    ],
+    "points": {
+      "door": {
+        "x": 0.5,
+        "y": 0.5585328181652888
+      },
+      "light": {
+        "x": 0.9252140129536406,
+        "y": 0.6573797821883606
+      },
+      "wheel": {
+        "x": 0.18,
+        "y": 0.7961777777777778
+      }
+    },
+    "bounds": [
+      4.65,
+      1.9346598941206863,
+      2.464108912952199
+    ],
+    "triangles": 112904,
+    "sourceModelSha256": "49bf3c9c942c72e6336017f359b78e6bd57498134573b2627f56f0e7f537e0bd"
+  },
+  {
+    "id": "CAR254",
+    "recipe": "solid-surfaces-v1",
+    "settingsSha256": "6ebd65c7ecfb50a37cce37c898f7f9279b136c7015252b165c1829c27fdde9a3",
+    "assets": [
+      {
+        "id": "render-CAR254-side",
+        "kind": "image",
+        "path": "media/rendered-cars/car254-side.webp",
+        "sha256": "f4b8fcac11c68008513b4f195701729aaf02ee4c4d74cda31eb81b1b9f023a6c",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR254. javadbayat; CC BY 4.0. https://sketchfab.com/3d-models/mercedes-benz-170s-free-model-0e105d035e4f47f2b42ca6a430b9960a"
+      },
+      {
+        "id": "render-CAR254-top",
+        "kind": "image",
+        "path": "media/rendered-cars/car254-top.webp",
+        "sha256": "1edf0ad36c3ac45a1416847a67a3a86f27bbac2cd0f749a9ea7b4d67846085e9",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR254. javadbayat; CC BY 4.0. https://sketchfab.com/3d-models/mercedes-benz-170s-free-model-0e105d035e4f47f2b42ca6a430b9960a"
+      },
+      {
+        "id": "render-CAR254-front-left",
+        "kind": "image",
+        "path": "media/rendered-cars/car254-front-left.webp",
+        "sha256": "c066561e807cc99432fc6a019bc6f7ded91631306a540dcf2c97c0270fde02df",
+        "status": "approved",
+        "width": 800,
+        "height": 480,
+        "source": "Rendered from the independently credited model CAR254. javadbayat; CC BY 4.0. https://sketchfab.com/3d-models/mercedes-benz-170s-free-model-0e105d035e4f47f2b42ca6a430b9960a"
+      }
+    ],
+    "origins": [
+      {
+        "path": "media/rendered-cars/car254-side.webp.json",
+        "sha256": "b957adf08bc2d4d9888514839c0599991f7be62020280bfdaff61b3690c91fca"
+      },
+      {
+        "path": "media/rendered-cars/car254-top.webp.json",
+        "sha256": "8df14c8584a8b53b03ca84799f1560d9f0be7c9494285ffe9b2a0ecba13f4dec"
+      },
+      {
+        "path": "media/rendered-cars/car254-front-left.webp.json",
+        "sha256": "774176dd04ccb9a18f32aee094eb98468224614195aadc38a03a0c5b2b1f6ac7"
+      }
+    ],
+    "wheels": [
+      {
+        "x": 0.2555,
+        "y": 0.7181333333333334,
+        "r": 0.06384
+      },
+      {
+        "x": 0.838,
+        "y": 0.7192,
+        "r": 0.06336
+      }
+    ],
+    "points": {
+      "door": {
+        "x": 0.5,
+        "y": 0.544886802310972
+      },
+      "light": {
+        "x": 0.9318181818181818,
+        "y": 0.6267841715565834
+      },
+      "wheel": {
+        "x": 0.2555,
+        "y": 0.7181333333333334
+      }
+    },
+    "bounds": [
+      4.65,
+      1.5659640930778513,
+      1.8082251571419858
+    ],
+    "triangles": 63317,
+    "sourceModelSha256": "a5435a8e29d71a422dce9e04267fd05c5abb03102d182f715015cb4931697bde"
+  },
+  {
+    "id": "CAR255",
+    "recipe": "solid-surfaces-v1",
+    "settingsSha256": "4fb3ffd75437aacbec1db1521e953401a0804f0105984238a679a59e5194d462",
+    "assets": [
+      {
+        "id": "render-CAR255-side",
+        "kind": "image",
+        "path": "media/rendered-cars/car255-side.webp",
+        "sha256": "f0b56a1aa1961b61cd13940fac61431da7ef1776ba82ba825df4e33af0a7b601",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR255. Black Snow; CC BY 4.0. https://sketchfab.com/3d-models/mersedes-benz-s-class-w221-6b1c0ad55406406a8cf8177dc0a4f2b9"
+      },
+      {
+        "id": "render-CAR255-top",
+        "kind": "image",
+        "path": "media/rendered-cars/car255-top.webp",
+        "sha256": "0be58739bbfea0e7884e4427243beb1265435bf854acd8580425c665328fd05d",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR255. Black Snow; CC BY 4.0. https://sketchfab.com/3d-models/mersedes-benz-s-class-w221-6b1c0ad55406406a8cf8177dc0a4f2b9"
+      },
+      {
+        "id": "render-CAR255-front-left",
+        "kind": "image",
+        "path": "media/rendered-cars/car255-front-left.webp",
+        "sha256": "3700b720098c5e89df476fdacb49ec985b2de16a70db8aecaec2bc869bf8bc1a",
+        "status": "approved",
+        "width": 800,
+        "height": 480,
+        "source": "Rendered from the independently credited model CAR255. Black Snow; CC BY 4.0. https://sketchfab.com/3d-models/mersedes-benz-s-class-w221-6b1c0ad55406406a8cf8177dc0a4f2b9"
+      }
+    ],
+    "origins": [
+      {
+        "path": "media/rendered-cars/car255-side.webp.json",
+        "sha256": "426938f34f774a40702638a3b720e2c5046ea8ffd133048d11f160e9cbac7829"
+      },
+      {
+        "path": "media/rendered-cars/car255-top.webp.json",
+        "sha256": "82a383dc15584556e73a4ddc73cc6a898c5213ab5663d5bd8283bfc553e67e3d"
+      },
+      {
+        "path": "media/rendered-cars/car255-front-left.webp.json",
+        "sha256": "8a49ff983a7dedb20452ba7a16ac33ec517bafd7b3ebefe5051a81f464308363"
+      }
+    ],
+    "wheels": [
+      {
+        "x": 0.25,
+        "y": 0.672,
+        "r": 0.06
+      },
+      {
+        "x": 0.8,
+        "y": 0.675,
+        "r": 0.06
+      }
+    ],
+    "points": {
+      "door": {
+        "x": 0.5,
+        "y": 0.5440362753312794
+      },
+      "light": {
+        "x": 0.9318181818181818,
+        "y": 0.6119897884922292
+      },
+      "wheel": {
+        "x": 0.25,
+        "y": 0.672
+      }
+    },
+    "bounds": [
+      4.65,
+      1.3227506391201969,
+      1.8807330059820675
+    ],
+    "triangles": 177155,
+    "sourceModelSha256": "12356adc0e76275bcdb41414893dbaa167ab876a58b895336238eff59c45ccc0"
+  },
+  {
+    "id": "CAR256",
+    "recipe": "solid-surfaces-v1",
+    "settingsSha256": "ed12e1edaf78a25baedd67743d24cd2a632e97503d6a73de906eeb640e9b68e2",
+    "assets": [
+      {
+        "id": "render-CAR256-side",
+        "kind": "image",
+        "path": "media/rendered-cars/car256-side.webp",
+        "sha256": "c687c6004442cbf8ec74d57a00b128320f1eb8a733a4d92ea133c380c8baaa37",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR256. Black Snow; CC BY 4.0. https://sketchfab.com/3d-models/mersedes-benz-sl63-amg-free-f7a625e6f5de425e89e84ae2e92cad65"
+      },
+      {
+        "id": "render-CAR256-top",
+        "kind": "image",
+        "path": "media/rendered-cars/car256-top.webp",
+        "sha256": "a218d9f689f8a322f604bcacf8d0fd4c54fba62c95bf4e680ac88eb123c99ac7",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR256. Black Snow; CC BY 4.0. https://sketchfab.com/3d-models/mersedes-benz-sl63-amg-free-f7a625e6f5de425e89e84ae2e92cad65"
+      },
+      {
+        "id": "render-CAR256-front-left",
+        "kind": "image",
+        "path": "media/rendered-cars/car256-front-left.webp",
+        "sha256": "dc3001f945013ee436a97e0a9596bff1665592aef46a905bc3561202ae5d6191",
+        "status": "approved",
+        "width": 800,
+        "height": 480,
+        "source": "Rendered from the independently credited model CAR256. Black Snow; CC BY 4.0. https://sketchfab.com/3d-models/mersedes-benz-sl63-amg-free-f7a625e6f5de425e89e84ae2e92cad65"
+      }
+    ],
+    "origins": [
+      {
+        "path": "media/rendered-cars/car256-side.webp.json",
+        "sha256": "28b44f1c76dd72544d4c5e9d40baeb8ed78b80ee37881ca2cad2e6b508f84684"
+      },
+      {
+        "path": "media/rendered-cars/car256-top.webp.json",
+        "sha256": "26b879445640e42f1e6e5571b366b92f791d6dd031c59d15416b9d27de00acd8"
+      },
+      {
+        "path": "media/rendered-cars/car256-front-left.webp.json",
+        "sha256": "6421b9981d605a22ad68bcbd6b2d3783eec9e28af03a01002dcb62fc8dc318f6"
+      }
+    ],
+    "wheels": [
+      {
+        "x": 0.2385,
+        "y": 0.6776888888888889,
+        "r": 0.05904
+      },
+      {
+        "x": 0.761,
+        "y": 0.6744888888888888,
+        "r": 0.06048
+      }
+    ],
+    "points": {
+      "door": {
+        "x": 0.5,
+        "y": 0.5461239516277503
+      },
+      "light": {
+        "x": 0.9318181818181819,
+        "y": 0.6131758072752267
+      },
+      "wheel": {
+        "x": 0.2385,
+        "y": 0.6776888888888889
+      }
+    },
+    "bounds": [
+      4.650000000000002,
+      1.314408187163068,
+      2.0054207664397863
+    ],
+    "triangles": 182089,
+    "sourceModelSha256": "08293aa2f43a87ef70e92b933a956e694e580f15b25613ff55267dd5c2a23b01"
+  },
+  {
+    "id": "CAR257",
+    "recipe": "solid-surfaces-v1",
+    "settingsSha256": "c0971f8bade27112682e90fd052f8033e59488db29ec706821e7139cffe6c3b0",
+    "assets": [
+      {
+        "id": "render-CAR257-side",
+        "kind": "image",
+        "path": "media/rendered-cars/car257-side.webp",
+        "sha256": "f66228dd7a8fab24090582e6a5165f0f7445b09445c572f4f3ba1745d71670f5",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR257. Savelliy 07; CC BY 4.0. https://sketchfab.com/3d-models/mercedes-benz-sprinter-152f62800be34652af0545487129ca2e"
+      },
+      {
+        "id": "render-CAR257-top",
+        "kind": "image",
+        "path": "media/rendered-cars/car257-top.webp",
+        "sha256": "d013b55e4d98ee3eb0fb3d8c12ced6374189b8e87ce06ffec060a8827e8f8bb8",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR257. Savelliy 07; CC BY 4.0. https://sketchfab.com/3d-models/mercedes-benz-sprinter-152f62800be34652af0545487129ca2e"
+      },
+      {
+        "id": "render-CAR257-front-left",
+        "kind": "image",
+        "path": "media/rendered-cars/car257-front-left.webp",
+        "sha256": "bba052367cc728db43c1b8d9d989c276ee1683f7d92053c8358355a074fdd1ff",
+        "status": "approved",
+        "width": 800,
+        "height": 480,
+        "source": "Rendered from the independently credited model CAR257. Savelliy 07; CC BY 4.0. https://sketchfab.com/3d-models/mercedes-benz-sprinter-152f62800be34652af0545487129ca2e"
+      }
+    ],
+    "origins": [
+      {
+        "path": "media/rendered-cars/car257-side.webp.json",
+        "sha256": "6606c1e2d1f8abe3ce689398cd522cb226d90e19339f1457bcb6f2edf07d265b"
+      },
+      {
+        "path": "media/rendered-cars/car257-top.webp.json",
+        "sha256": "a37262a06e9f96d338d971e28fdb8c11fa9bfe102854873f223c33a9d051e36b"
+      },
+      {
+        "path": "media/rendered-cars/car257-front-left.webp.json",
+        "sha256": "2c07093b945d03a0c247d37f075acafa78a9c23f6899f8d7112d4dad6c425247"
+      }
+    ],
+    "wheels": [
+      {
+        "x": 0.243,
+        "y": 0.818,
+        "r": 0.056
+      },
+      {
+        "x": 0.788,
+        "y": 0.817,
+        "r": 0.056
+      }
+    ],
+    "points": {
+      "door": {
+        "x": 0.5,
+        "y": 0.5488018624739063
+      },
+      "light": {
+        "x": 0.9170146780695853,
+        "y": 0.6523115760990988
+      },
+      "wheel": {
+        "x": 0.243,
+        "y": 0.818
+      }
+    },
+    "bounds": [
+      4.65,
+      2.0211729679324146,
+      1.9066353421654447
+    ],
+    "triangles": 93212,
+    "sourceModelSha256": "76b14c1b6427584d9dcbf92f55602a35ed622a4afb9d453af39fb1967c7dcd24"
+  },
+  {
+    "id": "CAR261",
+    "recipe": "solid-surfaces-v1",
+    "settingsSha256": "51f5f0a0f22e550fe3a922ce3ad27f42b8ed8a4a15bd9a95550cbadf7a3a1a47",
+    "assets": [
+      {
+        "id": "render-CAR261-side",
+        "kind": "image",
+        "path": "media/rendered-cars/car261-side.webp",
+        "sha256": "be586535b4316d023eca2b8682dfb45e89b9c4c1958ab35058a38d17d37a505e",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR261. Mona x Supercars; CC BY 4.0. https://sketchfab.com/3d-models/peugeot-206-44ac8a85939f4e3089649d4712275886"
+      },
+      {
+        "id": "render-CAR261-top",
+        "kind": "image",
+        "path": "media/rendered-cars/car261-top.webp",
+        "sha256": "1ea5ead07117cd407a038ebe6fd30c58ca50535448d00e348fbd1d65e30287eb",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR261. Mona x Supercars; CC BY 4.0. https://sketchfab.com/3d-models/peugeot-206-44ac8a85939f4e3089649d4712275886"
+      },
+      {
+        "id": "render-CAR261-front-left",
+        "kind": "image",
+        "path": "media/rendered-cars/car261-front-left.webp",
+        "sha256": "5890d59a70402bbfac82a8c2c486d45d8d2eb12d94fb7764e7915d49376a746d",
+        "status": "approved",
+        "width": 800,
+        "height": 480,
+        "source": "Rendered from the independently credited model CAR261. Mona x Supercars; CC BY 4.0. https://sketchfab.com/3d-models/peugeot-206-44ac8a85939f4e3089649d4712275886"
+      }
+    ],
+    "origins": [
+      {
+        "path": "media/rendered-cars/car261-side.webp.json",
+        "sha256": "81c081dc2643b4ee471afb0e133a6dce15ea37324b80789dba726e9a0d3eea29"
+      },
+      {
+        "path": "media/rendered-cars/car261-top.webp.json",
+        "sha256": "ec2343ad5e9875ca588d40461c2f623a2cfe35f38da353b5d2483afa32c78709"
+      },
+      {
+        "path": "media/rendered-cars/car261-front-left.webp.json",
+        "sha256": "f7e9d95761ff67bd3859e8789b577f528bf386c3156c72df82294887f00d2ab7"
+      }
+    ],
+    "wheels": [
+      {
+        "x": 0.189,
+        "y": 0.7645333333333334,
+        "r": 0.06096
+      },
+      {
+        "x": 0.771,
+        "y": 0.7687999999999999,
+        "r": 0.05904
+      }
+    ],
+    "points": {
+      "door": {
+        "x": 0.5,
+        "y": 0.5553684712690108
+      },
+      "light": {
+        "x": 0.9318181818181818,
+        "y": 0.6441955127439467
+      },
+      "wheel": {
+        "x": 0.189,
+        "y": 0.7645333333333334
+      }
+    },
+    "bounds": [
+      4.65,
+      1.7215012966341294,
+      2.3355381096814134
+    ],
+    "triangles": 92018,
+    "sourceModelSha256": "ad3194de23f0fc6d23801840d3db5c3634b8f1c97bbb50ed3146df6c1f90c7dd"
+  },
+  {
+    "id": "CAR264",
+    "recipe": "solid-surfaces-v1",
+    "settingsSha256": "cc7139669796d03ab90a107c9dd2b38e3383613966a589b0167808d920bd99ab",
+    "assets": [
+      {
+        "id": "render-CAR264-side",
+        "kind": "image",
+        "path": "media/rendered-cars/car264-side.webp",
+        "sha256": "da5e82af3f849ae5665726cb78ef33f85dcaeb94520773d0864eaee6052b39be",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR264. razor24; CC BY 4.0. https://sketchfab.com/3d-models/2011-dacia-renault-duster-30bc2e09de66426bb67be72c95fa2476"
+      },
+      {
+        "id": "render-CAR264-top",
+        "kind": "image",
+        "path": "media/rendered-cars/car264-top.webp",
+        "sha256": "0840bec0ea6c1995cb842dca6ae20a936ac23501baa2767b5b239698c89f1e0f",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR264. razor24; CC BY 4.0. https://sketchfab.com/3d-models/2011-dacia-renault-duster-30bc2e09de66426bb67be72c95fa2476"
+      },
+      {
+        "id": "render-CAR264-front-left",
+        "kind": "image",
+        "path": "media/rendered-cars/car264-front-left.webp",
+        "sha256": "64af42341151be1350b64240b05ea9661be96fc2ff6f381b011b6af9f60d1f2a",
+        "status": "approved",
+        "width": 800,
+        "height": 480,
+        "source": "Rendered from the independently credited model CAR264. razor24; CC BY 4.0. https://sketchfab.com/3d-models/2011-dacia-renault-duster-30bc2e09de66426bb67be72c95fa2476"
+      }
+    ],
+    "origins": [
+      {
+        "path": "media/rendered-cars/car264-side.webp.json",
+        "sha256": "723f591c55644a52558323b8d9b41defd9ab1aef67ee7eb17d7e0246e4a479b4"
+      },
+      {
+        "path": "media/rendered-cars/car264-top.webp.json",
+        "sha256": "5e70b39521fea5115ae9ced3efbea65de3874c0263e87b8342b072c4a0bcb8a2"
+      },
+      {
+        "path": "media/rendered-cars/car264-front-left.webp.json",
+        "sha256": "165c30916a05945a98f42c2eda2d7f47f0f0e4381f5a85a684874548ca7e737a"
+      }
+    ],
+    "wheels": [
+      {
+        "x": 0.217,
+        "y": 0.7718222222222222,
+        "r": 0.06767999999999999
+      },
+      {
+        "x": 0.78,
+        "y": 0.7718222222222222,
+        "r": 0.06767999999999999
+      }
+    ],
+    "points": {
+      "door": {
+        "x": 0.5,
+        "y": 0.5530001900088515
+      },
+      "light": {
+        "x": 0.9318181818181818,
+        "y": 0.6474046242997231
+      },
+      "wheel": {
+        "x": 0.217,
+        "y": 0.7718222222222222
+      }
+    },
+    "bounds": [
+      4.65,
+      1.8094494888906558,
+      2.1548488290061987
+    ],
+    "triangles": 39434,
+    "sourceModelSha256": "db5fb7553e452e3048ddbd0191f8899fc35977613127f5ea3d2c43fc40b76a72"
+  },
+  {
+    "id": "CAR265",
+    "recipe": "solid-surfaces-v1",
+    "settingsSha256": "1681fa9afdf34679c7aa0a0b0df28dedf2c002455a3f20792c57198a55d06aee",
+    "assets": [
+      {
+        "id": "render-CAR265-side",
+        "kind": "image",
+        "path": "media/rendered-cars/car265-side.webp",
+        "sha256": "e676e99aba9f515c653a5228f5029768d06f1084f28d54da5e31b23bb5792c26",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR265. Alucardx24; CC BY 4.0. https://sketchfab.com/3d-models/suzuki-s-cross-gris-claro-dbcb4f3a32254017812904e39b2b2fc0"
+      },
+      {
+        "id": "render-CAR265-top",
+        "kind": "image",
+        "path": "media/rendered-cars/car265-top.webp",
+        "sha256": "bd1e46769851274c9cbd0e60d7564be448c0af701550b0f04a4a0e886af4f356",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR265. Alucardx24; CC BY 4.0. https://sketchfab.com/3d-models/suzuki-s-cross-gris-claro-dbcb4f3a32254017812904e39b2b2fc0"
+      },
+      {
+        "id": "render-CAR265-front-left",
+        "kind": "image",
+        "path": "media/rendered-cars/car265-front-left.webp",
+        "sha256": "7fa2bcc331fc766c931da3175c02f305d07dc5e4dc0068efd3d46b318e80a054",
+        "status": "approved",
+        "width": 800,
+        "height": 480,
+        "source": "Rendered from the independently credited model CAR265. Alucardx24; CC BY 4.0. https://sketchfab.com/3d-models/suzuki-s-cross-gris-claro-dbcb4f3a32254017812904e39b2b2fc0"
+      }
+    ],
+    "origins": [
+      {
+        "path": "media/rendered-cars/car265-side.webp.json",
+        "sha256": "f45ca1666ca6a6f6fdd11219adeb94acf1a618ae59a804e31d1869d1126ff90d"
+      },
+      {
+        "path": "media/rendered-cars/car265-top.webp.json",
+        "sha256": "b47ea0979993c7e89a577b3bf5850dd71dcb57f92df562427faf0556992d1482"
+      },
+      {
+        "path": "media/rendered-cars/car265-front-left.webp.json",
+        "sha256": "2f88ba16f6278d6a6967abe0cae42ff099dfc565ea38a0a8bab7a4e9c262a238"
+      }
+    ],
+    "wheels": [
+      {
+        "x": 0.2125,
+        "y": 0.8037333333333333,
+        "r": 0.06431999999999999
+      },
+      {
+        "x": 0.747,
+        "y": 0.8037333333333333,
+        "r": 0.06431999999999999
+      }
+    ],
+    "points": {
+      "door": {
+        "x": 0.5,
+        "y": 0.553479151286421
+      },
+      "light": {
+        "x": 0.9201031195029771,
+        "y": 0.6547476640222836
+      },
+      "wheel": {
+        "x": 0.2125,
+        "y": 0.8037333333333333
+      }
+    },
+    "bounds": [
+      4.65,
+      1.983185879495352,
+      2.1817207039106847
+    ],
+    "triangles": 113712,
+    "sourceModelSha256": "4b5ea8f6c7120a95fe591a5512604368764bc35cff284e91ac2f78aa7708033a"
+  },
+  {
+    "id": "CAR266",
+    "recipe": "solid-surfaces-v1",
+    "settingsSha256": "cfa3630ece8d5d7a3eea585600f122ff5cd2d200372eea837eca4d6097566872",
+    "assets": [
+      {
+        "id": "render-CAR266-side",
+        "kind": "image",
+        "path": "media/rendered-cars/car266-side.webp",
+        "sha256": "fc5dcdc88aff9b25a1c80a359af0fda9b45749d2d9f61cd613496530be49e9aa",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR266. David_Holiday; CC BY 4.0. https://sketchfab.com/3d-models/toyota-hilux-2007-0234ebed01ee4b87affed0e58673247e"
+      },
+      {
+        "id": "render-CAR266-top",
+        "kind": "image",
+        "path": "media/rendered-cars/car266-top.webp",
+        "sha256": "195319beacebf9a63a7eca9dc64bc3a05dcc4a5434e0599d3e1ee7696f1c9ad0",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR266. David_Holiday; CC BY 4.0. https://sketchfab.com/3d-models/toyota-hilux-2007-0234ebed01ee4b87affed0e58673247e"
+      },
+      {
+        "id": "render-CAR266-front-left",
+        "kind": "image",
+        "path": "media/rendered-cars/car266-front-left.webp",
+        "sha256": "0c60e76436f5821965e5f7ef80545a02bc5492351f4f1c1889ab368e35d5d039",
+        "status": "approved",
+        "width": 800,
+        "height": 480,
+        "source": "Rendered from the independently credited model CAR266. David_Holiday; CC BY 4.0. https://sketchfab.com/3d-models/toyota-hilux-2007-0234ebed01ee4b87affed0e58673247e"
+      }
+    ],
+    "origins": [
+      {
+        "path": "media/rendered-cars/car266-side.webp.json",
+        "sha256": "8c8d8ff56d032e7351d34ecc99670c770f80992e846eb323f698e93aab30b312"
+      },
+      {
+        "path": "media/rendered-cars/car266-top.webp.json",
+        "sha256": "b7460f7c69be74d28d6d485f87cf6d50ee270ec2d3ec253e2676c2f58f1e5f1b"
+      },
+      {
+        "path": "media/rendered-cars/car266-front-left.webp.json",
+        "sha256": "e2801d7ab36551f9c18f22c585a06bdd16de27c27981467177a0f536897711e3"
+      }
+    ],
+    "wheels": [
+      {
+        "x": 0.2735,
+        "y": 0.7620444444444445,
+        "r": 0.05808
+      },
+      {
+        "x": 0.8,
+        "y": 0.7609777777777778,
+        "r": 0.058559999999999994
+      }
+    ],
+    "points": {
+      "door": {
+        "x": 0.5,
+        "y": 0.5494500954098485
+      },
+      "light": {
+        "x": 0.9318181818181818,
+        "y": 0.6374269410816087
+      },
+      "wheel": {
+        "x": 0.2735,
+        "y": 0.7620444444444445
+      }
+    },
+    "bounds": [
+      4.65,
+      1.686453391379755,
+      2.0114084498701894
+    ],
+    "triangles": 257730,
+    "sourceModelSha256": "7fe68b2f0e40aa7baf00f16712d242a446dad5892c3e9a923208774a98456cae"
+  },
+  {
+    "id": "CAR267",
+    "recipe": "solid-surfaces-v1",
+    "settingsSha256": "c59b892bcf99d6bf35e260052906ef050dd90a9cf7f1255eafaf85105e496288",
+    "assets": [
+      {
+        "id": "render-CAR267-side",
+        "kind": "image",
+        "path": "media/rendered-cars/car267-side.webp",
+        "sha256": "b58cc4ef223f3058a568597f7eadc626bbcdfae706cd2e681261544cd23bec47",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR267. Nazh Design ✔; CC BY 4.0. https://sketchfab.com/3d-models/2023-volvo-xc60-recharge-c35ef02fd38b48adadc17f117a4a518c"
+      },
+      {
+        "id": "render-CAR267-top",
+        "kind": "image",
+        "path": "media/rendered-cars/car267-top.webp",
+        "sha256": "e756415d6e14177212d0abba567c3252c15e889d8c70265e362e65109fabb602",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR267. Nazh Design ✔; CC BY 4.0. https://sketchfab.com/3d-models/2023-volvo-xc60-recharge-c35ef02fd38b48adadc17f117a4a518c"
+      },
+      {
+        "id": "render-CAR267-front-left",
+        "kind": "image",
+        "path": "media/rendered-cars/car267-front-left.webp",
+        "sha256": "7a9147e22acd25a797f93612c26f0d1303de6ac06365c16130fb2d3925fa583b",
+        "status": "approved",
+        "width": 800,
+        "height": 480,
+        "source": "Rendered from the independently credited model CAR267. Nazh Design ✔; CC BY 4.0. https://sketchfab.com/3d-models/2023-volvo-xc60-recharge-c35ef02fd38b48adadc17f117a4a518c"
+      }
+    ],
+    "origins": [
+      {
+        "path": "media/rendered-cars/car267-side.webp.json",
+        "sha256": "ab5866aa9ed730c9fd455fdfc3efa6532ec66674310a4dc36aa3bce4c9859ca9"
+      },
+      {
+        "path": "media/rendered-cars/car267-top.webp.json",
+        "sha256": "ec19200e239d9b002436a668ba74d41d2f156cae657d1001d597ccedf07471dd"
+      },
+      {
+        "path": "media/rendered-cars/car267-front-left.webp.json",
+        "sha256": "07a738a2dff425055a91f20708047ac8c2a5f9b69eff0f563149fd4af82b8a61"
+      }
+    ],
+    "wheels": [
+      {
+        "x": 0.228,
+        "y": 0.7354666666666667,
+        "r": 0.07103999999999999
+      },
+      {
+        "x": 0.7865,
+        "y": 0.7408,
+        "r": 0.06864
+      }
+    ],
+    "points": {
+      "door": {
+        "x": 0.5,
+        "y": 0.5507565269341691
+      },
+      "light": {
+        "x": 0.9318181818181818,
+        "y": 0.6387298160363541
+      },
+      "wheel": {
+        "x": 0.228,
+        "y": 0.7354666666666667
+      }
+    },
+    "bounds": [
+      4.65,
+      1.6908946206684545,
+      2.0846049868750693
+    ],
+    "triangles": 94992,
+    "sourceModelSha256": "d17e3f5a4ffa1bc1de1b9622c8ada06284b1e5f2d38b4ce3705d007e79bd6e05"
+  },
+  {
+    "id": "CAR269",
+    "recipe": "solid-surfaces-v1",
+    "settingsSha256": "cd07331bc1a99fa12657a804eff5920700a6bcd8301d9afb8d76b919d1cfa3eb",
+    "assets": [
+      {
+        "id": "render-CAR269-side",
+        "kind": "image",
+        "path": "media/rendered-cars/car269-side.webp",
+        "sha256": "43df45cb10f182f8f7b3017d3acb9e1b4c774577ffa4acadea85ae34c1494653",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR269. esprit3d.website; CC BY 4.0. https://sketchfab.com/3d-models/volkswagen-up-65d0be2f60fe49e6bb7a016efc8e5cb3"
+      },
+      {
+        "id": "render-CAR269-top",
+        "kind": "image",
+        "path": "media/rendered-cars/car269-top.webp",
+        "sha256": "f55d5a7aea5c67f79f053c2c8c390aad4fef1d0cf5078187ca9ed612ef948d68",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR269. esprit3d.website; CC BY 4.0. https://sketchfab.com/3d-models/volkswagen-up-65d0be2f60fe49e6bb7a016efc8e5cb3"
+      },
+      {
+        "id": "render-CAR269-front-left",
+        "kind": "image",
+        "path": "media/rendered-cars/car269-front-left.webp",
+        "sha256": "be76e206dbfe25e23f965e4936000173a737901f0a1b2d2d01e81cfa4c531b3b",
+        "status": "approved",
+        "width": 800,
+        "height": 480,
+        "source": "Rendered from the independently credited model CAR269. esprit3d.website; CC BY 4.0. https://sketchfab.com/3d-models/volkswagen-up-65d0be2f60fe49e6bb7a016efc8e5cb3"
+      }
+    ],
+    "origins": [
+      {
+        "path": "media/rendered-cars/car269-side.webp.json",
+        "sha256": "9c04b2b4690667a8c57ad0ef3810d3e659e283ea315c6ce41ca16c57e6b9ef5f"
+      },
+      {
+        "path": "media/rendered-cars/car269-top.webp.json",
+        "sha256": "dddfd3cb6ff001544606c491fdbdf013edaab2f6f07f9de947ec60b4f8569616"
+      },
+      {
+        "path": "media/rendered-cars/car269-front-left.webp.json",
+        "sha256": "9d83d08f100bbf35ddd153c1c3818c07c2182e2beee239535185680593ce355b"
+      }
+    ],
+    "wheels": [
+      {
+        "x": 0.2325,
+        "y": 0.8176,
+        "r": 0.05808
+      },
+      {
+        "x": 0.75,
+        "y": 0.8005333333333333,
+        "r": 0.06575999999999999
+      }
+    ],
+    "points": {
+      "door": {
+        "x": 0.5,
+        "y": 0.5526029280952284
+      },
+      "light": {
+        "x": 0.8650317874357184,
+        "y": 0.6542912977768708
+      },
+      "wheel": {
+        "x": 0.2325,
+        "y": 0.8176
+      }
+    },
+    "bounds": [
+      4.65,
+      2.2873700268947106,
+      2.4485408338016805
+    ],
+    "triangles": 54090,
+    "sourceModelSha256": "3b2c8de551f64d1b4dddd7440b8dd54872809298d3d42d116f669ca9d3b17c8b"
+  },
+  {
+    "id": "CAR270",
+    "recipe": "solid-surfaces-v1",
+    "settingsSha256": "39a0cd671b391b9a84eb418647ad2072b8d1f6901635508146c539859a336c06",
+    "assets": [
+      {
+        "id": "render-CAR270-side",
+        "kind": "image",
+        "path": "media/rendered-cars/car270-side.webp",
+        "sha256": "d0d86a32e51ec0bc7b937c88466bea9f335233d5c8349d149c551fbd474e7112",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR270. Nieve5677; CC BY 4.0. https://sketchfab.com/3d-models/toyota-sw4-fortuner-379e4180f137480b9a8578e7da9184e2"
+      },
+      {
+        "id": "render-CAR270-top",
+        "kind": "image",
+        "path": "media/rendered-cars/car270-top.webp",
+        "sha256": "0f3371827b4ff0ff95b704e45de19e5a8ccf337f31af10ec24d9b35e9ef84e9f",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR270. Nieve5677; CC BY 4.0. https://sketchfab.com/3d-models/toyota-sw4-fortuner-379e4180f137480b9a8578e7da9184e2"
+      },
+      {
+        "id": "render-CAR270-front-left",
+        "kind": "image",
+        "path": "media/rendered-cars/car270-front-left.webp",
+        "sha256": "6a942d2941d4e99fd13c48d155db6f68e837f6b4eab83979dc9b8e388f68b260",
+        "status": "approved",
+        "width": 800,
+        "height": 480,
+        "source": "Rendered from the independently credited model CAR270. Nieve5677; CC BY 4.0. https://sketchfab.com/3d-models/toyota-sw4-fortuner-379e4180f137480b9a8578e7da9184e2"
+      }
+    ],
+    "origins": [
+      {
+        "path": "media/rendered-cars/car270-side.webp.json",
+        "sha256": "607460862b09257ed951af48fe1259103abb5464d18e17b1eb87fbe2168b7b53"
+      },
+      {
+        "path": "media/rendered-cars/car270-top.webp.json",
+        "sha256": "0af309aed3d31851970d85790bc277a1e5aba8f9fd10430956169d3c31d91084"
+      },
+      {
+        "path": "media/rendered-cars/car270-front-left.webp.json",
+        "sha256": "318341fc264af15e5e9fc5287210dc2d8b88d85dfad3e6031a8ab4c9a612f7db"
+      }
+    ],
+    "wheels": [
+      {
+        "x": 0.248,
+        "y": 0.7614222222222222,
+        "r": 0.06336
+      },
+      {
+        "x": 0.7665,
+        "y": 0.7614222222222222,
+        "r": 0.06336
+      }
+    ],
+    "points": {
+      "door": {
+        "x": 0.5,
+        "y": 0.5511930708036482
+      },
+      "light": {
+        "x": 0.9318181818181818,
+        "y": 0.6419712084701326
+      },
+      "wheel": {
+        "x": 0.248,
+        "y": 0.7614222222222222
+      }
+    },
+    "bounds": [
+      4.6499999999999995,
+      1.7407326180711138,
+      2.0848866164448387
+    ],
+    "triangles": 110257,
+    "sourceModelSha256": "5becf548e63ecd71feb26ad7cd5f142b48dac1324a0d5a65737b405081d2ca34"
+  },
+  {
+    "id": "CAR272",
+    "recipe": "solid-surfaces-v1",
+    "settingsSha256": "772f07beb0f5c7a34044c2b3b08e08895c81a23709a3d8f5af23a8d19b80bd5f",
+    "assets": [
+      {
+        "id": "render-CAR272-side",
+        "kind": "image",
+        "path": "media/rendered-cars/car272-side.webp",
+        "sha256": "fb7fdcfa9e75d724e148207ae76ec46a52b2f71d049ba2f0f92d269032d3f5b4",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR272. Nieve5677; CC BY 4.0. https://sketchfab.com/3d-models/ford-corcel-ii-68ebd70c5c8b4d0bb4f613343a926361"
+      },
+      {
+        "id": "render-CAR272-top",
+        "kind": "image",
+        "path": "media/rendered-cars/car272-top.webp",
+        "sha256": "d576228cd695b92ae875bd679e82a19b954f7ffcf7b99a47fe383998764784df",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR272. Nieve5677; CC BY 4.0. https://sketchfab.com/3d-models/ford-corcel-ii-68ebd70c5c8b4d0bb4f613343a926361"
+      },
+      {
+        "id": "render-CAR272-front-left",
+        "kind": "image",
+        "path": "media/rendered-cars/car272-front-left.webp",
+        "sha256": "40ae9d6fe0f83292ee79617cc365fc6f04a59bd4df7efc7cf6b1c60ac2b29603",
+        "status": "approved",
+        "width": 800,
+        "height": 480,
+        "source": "Rendered from the independently credited model CAR272. Nieve5677; CC BY 4.0. https://sketchfab.com/3d-models/ford-corcel-ii-68ebd70c5c8b4d0bb4f613343a926361"
+      }
+    ],
+    "origins": [
+      {
+        "path": "media/rendered-cars/car272-side.webp.json",
+        "sha256": "b8fde9aee416a816923f70ba8b2c0ae5e416a07285a000a2ccec3568b81684cd"
+      },
+      {
+        "path": "media/rendered-cars/car272-top.webp.json",
+        "sha256": "a5a388933aaa517b9f0d64226d5bd379352960128bc0ae9eae1e326584b6a9ec"
+      },
+      {
+        "path": "media/rendered-cars/car272-front-left.webp.json",
+        "sha256": "5798e9b9016c149fba82e17c8adc1956c0665fe3568276f4e2f6ab082784c54c"
+      }
+    ],
+    "wheels": [
+      {
+        "x": 0.2785,
+        "y": 0.7114666666666667,
+        "r": 0.05184
+      },
+      {
+        "x": 0.771,
+        "y": 0.6645333333333334,
+        "r": 0.07296
+      }
+    ],
+    "points": {
+      "door": {
+        "x": 0.5,
+        "y": 0.5431476756515861
+      },
+      "light": {
+        "x": 0.9318181818181819,
+        "y": 0.6158050093345474
+      },
+      "wheel": {
+        "x": 0.2785,
+        "y": 0.7114666666666667
+      }
+    },
+    "bounds": [
+      4.650000000000002,
+      1.4007449398706744,
+      1.7904391320118145
+    ],
+    "triangles": 17860,
+    "sourceModelSha256": "17920f2716791e5a4af0a2ff42a62d17b2592817fda7c72f898ca8004087d59a"
+  },
+  {
+    "id": "CAR273",
+    "recipe": "solid-surfaces-v1",
+    "settingsSha256": "1995bb7834024c152a714431d2632a4838734ead13a2002b18b2e89296f086eb",
+    "assets": [
+      {
+        "id": "render-CAR273-side",
+        "kind": "image",
+        "path": "media/rendered-cars/car273-side.webp",
+        "sha256": "76d840ef479c67389aa828d9d8bd283bcd0dd87ca88d009ee1e57408f71e730f",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR273. Nieve5677; CC BY 4.0. https://sketchfab.com/3d-models/chevrolet-spin-744aa5e8ca3848b4a0060c2dfe6c3d7b"
+      },
+      {
+        "id": "render-CAR273-top",
+        "kind": "image",
+        "path": "media/rendered-cars/car273-top.webp",
+        "sha256": "5b89ab1145dd74db5cb4273a04c5117717d63c7ac95cf6a3bbcaf9fbd4646227",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR273. Nieve5677; CC BY 4.0. https://sketchfab.com/3d-models/chevrolet-spin-744aa5e8ca3848b4a0060c2dfe6c3d7b"
+      },
+      {
+        "id": "render-CAR273-front-left",
+        "kind": "image",
+        "path": "media/rendered-cars/car273-front-left.webp",
+        "sha256": "c87ed0d7fc0c1a4b49a2bc949cae931af322f4516f1d054ceb061b1211d1773a",
+        "status": "approved",
+        "width": 800,
+        "height": 480,
+        "source": "Rendered from the independently credited model CAR273. Nieve5677; CC BY 4.0. https://sketchfab.com/3d-models/chevrolet-spin-744aa5e8ca3848b4a0060c2dfe6c3d7b"
+      }
+    ],
+    "origins": [
+      {
+        "path": "media/rendered-cars/car273-side.webp.json",
+        "sha256": "fe80c14483110cdb367f1a960ba54a57ac95190c68c1d65f7aa5f5492b64cf26"
+      },
+      {
+        "path": "media/rendered-cars/car273-top.webp.json",
+        "sha256": "aebcb4d8aeb83a2262f5c3f4273a3516b6a9ec848869291b5c110d9b0d76fe4c"
+      },
+      {
+        "path": "media/rendered-cars/car273-front-left.webp.json",
+        "sha256": "864d3dd398cceae794bb3bf099ca5f2bf5e228da5685f9e3e26fdd3a4cb9512c"
+      }
+    ],
+    "wheels": [
+      {
+        "x": 0.217,
+        "y": 0.7727999999999999,
+        "r": 0.06624
+      },
+      {
+        "x": 0.776,
+        "y": 0.7772444444444444,
+        "r": 0.06624
+      }
+    ],
+    "points": {
+      "door": {
+        "x": 0.5,
+        "y": 0.5538524510652245
+      },
+      "light": {
+        "x": 0.9318181818181818,
+        "y": 0.6488141535140919
+      },
+      "wheel": {
+        "x": 0.217,
+        "y": 0.7727999999999999
+      }
+    },
+    "bounds": [
+      4.6499999999999995,
+      1.821989652385421,
+      2.197777729476147
+    ],
+    "triangles": 104665,
+    "sourceModelSha256": "e71689daa110c660ea078259132217e8a778a1b23d34a311cf62922364f32329"
+  },
+  {
+    "id": "CAR274",
+    "recipe": "solid-surfaces-v1",
+    "settingsSha256": "9ac3a509d4f782727955bfa7007a70c7c2f571a1453ce4521fa5d154c70db59d",
+    "assets": [
+      {
+        "id": "render-CAR274-side",
+        "kind": "image",
+        "path": "media/rendered-cars/car274-side.webp",
+        "sha256": "b2d3718e3724b9a853c09e7d3e7791a503b7676ed9e2fc3b655bd39e6ed73d7a",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR274. Mona x Supercars; CC BY 4.0. https://sketchfab.com/3d-models/renault-clio-williams-1dad7e4438c74f3b8bac1ab72acd78ed"
+      },
+      {
+        "id": "render-CAR274-top",
+        "kind": "image",
+        "path": "media/rendered-cars/car274-top.webp",
+        "sha256": "9219a1ed2267ece41920fe00ca08dbe7eb6b6da18cb1762341b7e15865155376",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR274. Mona x Supercars; CC BY 4.0. https://sketchfab.com/3d-models/renault-clio-williams-1dad7e4438c74f3b8bac1ab72acd78ed"
+      },
+      {
+        "id": "render-CAR274-front-left",
+        "kind": "image",
+        "path": "media/rendered-cars/car274-front-left.webp",
+        "sha256": "188d8fda740e969c3a6cd1868adebd07f1b7bc4049ac46f6c2c6125d31d91378",
+        "status": "approved",
+        "width": 800,
+        "height": 480,
+        "source": "Rendered from the independently credited model CAR274. Mona x Supercars; CC BY 4.0. https://sketchfab.com/3d-models/renault-clio-williams-1dad7e4438c74f3b8bac1ab72acd78ed"
+      }
+    ],
+    "origins": [
+      {
+        "path": "media/rendered-cars/car274-side.webp.json",
+        "sha256": "369ccf85c09937658bc4cf1b93b3bad05ca6a103cd0fc94a6db414c8ae552196"
+      },
+      {
+        "path": "media/rendered-cars/car274-top.webp.json",
+        "sha256": "5b31ca8048ba3111c8b5949333268831b7ea39d9215796d80a7b29f14e24e32a"
+      },
+      {
+        "path": "media/rendered-cars/car274-front-left.webp.json",
+        "sha256": "c41769691dc6ef1bc516788334a23f1f1668d14a6c63fc74d366dd48af151a83"
+      }
+    ],
+    "wheels": [
+      {
+        "x": 0.1895,
+        "y": 0.8068444444444444,
+        "r": 0.061919999999999996
+      },
+      {
+        "x": 0.786,
+        "y": 0.8057777777777778,
+        "r": 0.0624
+      }
+    ],
+    "points": {
+      "door": {
+        "x": 0.5,
+        "y": 0.5558672182891081
+      },
+      "light": {
+        "x": 0.9246471896357569,
+        "y": 0.6559914489195164
+      },
+      "wheel": {
+        "x": 0.1895,
+        "y": 0.8068444444444444
+      }
+    },
+    "bounds": [
+      4.65,
+      1.9502820653165513,
+      2.3044009325564283
+    ],
+    "triangles": 95870,
+    "sourceModelSha256": "913c041bdb2ebae9f7bad0ff4a66f149936eb705855e74fefe3e9ffeee45b92c"
+  },
+  {
+    "id": "CAR275",
+    "recipe": "solid-surfaces-v1",
+    "settingsSha256": "2260d84714c4a2a32c61b93665f12be51ca151225a0093abfb5fc2888ba8be0c",
+    "assets": [
+      {
+        "id": "render-CAR275-side",
+        "kind": "image",
+        "path": "media/rendered-cars/car275-side.webp",
+        "sha256": "1af861bc6d749cf52dff30afe82396e35a1adfb9e6bf985e1214ccb7525e21a8",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR275. Mehrdad995; CC BY 4.0. https://sketchfab.com/3d-models/1994-peugeot-405-glx-facelift-version-b9b69099434c45bdb3265417dd720752"
+      },
+      {
+        "id": "render-CAR275-top",
+        "kind": "image",
+        "path": "media/rendered-cars/car275-top.webp",
+        "sha256": "ed7517bcfef7541deafc16359283593ee367504657bd5c77929eef7ccd7b4c25",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR275. Mehrdad995; CC BY 4.0. https://sketchfab.com/3d-models/1994-peugeot-405-glx-facelift-version-b9b69099434c45bdb3265417dd720752"
+      },
+      {
+        "id": "render-CAR275-front-left",
+        "kind": "image",
+        "path": "media/rendered-cars/car275-front-left.webp",
+        "sha256": "e33719ba014cf19a3a700f93c64fa506f406c9d1851d48f3cc2dc4d078118ed5",
+        "status": "approved",
+        "width": 800,
+        "height": 480,
+        "source": "Rendered from the independently credited model CAR275. Mehrdad995; CC BY 4.0. https://sketchfab.com/3d-models/1994-peugeot-405-glx-facelift-version-b9b69099434c45bdb3265417dd720752"
+      }
+    ],
+    "origins": [
+      {
+        "path": "media/rendered-cars/car275-side.webp.json",
+        "sha256": "af5247104ad45318806536c23363df8ebc4b17992f5abd60908b9e2dc7e670b0"
+      },
+      {
+        "path": "media/rendered-cars/car275-top.webp.json",
+        "sha256": "e135da00568239249cdc26642594143044df4c77dd73d217da45a5ed5cd23360"
+      },
+      {
+        "path": "media/rendered-cars/car275-front-left.webp.json",
+        "sha256": "7da6f3c740b4d9f6bb2041b8984fabac6e8a7f19307bca11d17a7b5b20c7359d"
+      }
+    ],
+    "wheels": [
+      {
+        "x": 0.2405,
+        "y": 0.6657777777777778,
+        "r": 0.08639999999999999
+      },
+      {
+        "x": 0.7835,
+        "y": 0.6817777777777778,
+        "r": 0.0792
+      }
+    ],
+    "points": {
+      "door": {
+        "x": 0.5,
+        "y": 0.5500085530195999
+      },
+      "light": {
+        "x": 0.9318181818181818,
+        "y": 0.6285826510114225
+      },
+      "wheel": {
+        "x": 0.2405,
+        "y": 0.6657777777777778
+      }
+    },
+    "bounds": [
+      4.6499999999999995,
+      1.52634881250552,
+      2.123699154762101
+    ],
+    "triangles": 9993,
+    "sourceModelSha256": "5896663a2af9f81d7593702fefb03364e883768c4ae398b724b8b818a102eac8"
+  },
+  {
+    "id": "CAR277",
+    "recipe": "solid-surfaces-v1",
+    "settingsSha256": "73c166e6e0652db7284e5cd3ccc6af8e8dadaef28084f4cadb36297c35c61ccf",
+    "assets": [
+      {
+        "id": "render-CAR277-side",
+        "kind": "image",
+        "path": "media/rendered-cars/car277-side.webp",
+        "sha256": "3c7782f9671ede7debde25727c8ba26476e58c0f860ee3a8814b58a71ae133ad",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR277. David_Holiday; CC BY 4.0. https://sketchfab.com/3d-models/nissan-frontiernavara-144b72c190b54463a29e0fe0075824fa"
+      },
+      {
+        "id": "render-CAR277-top",
+        "kind": "image",
+        "path": "media/rendered-cars/car277-top.webp",
+        "sha256": "bc25acf170100832ce51f7230934e2cb85b1838b28401b75df433b4ed6738729",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR277. David_Holiday; CC BY 4.0. https://sketchfab.com/3d-models/nissan-frontiernavara-144b72c190b54463a29e0fe0075824fa"
+      },
+      {
+        "id": "render-CAR277-front-left",
+        "kind": "image",
+        "path": "media/rendered-cars/car277-front-left.webp",
+        "sha256": "aedcd9c77401a88bc8ac818786c7634d0503de7e72ac50780e0d50dd17d38cbe",
+        "status": "approved",
+        "width": 800,
+        "height": 480,
+        "source": "Rendered from the independently credited model CAR277. David_Holiday; CC BY 4.0. https://sketchfab.com/3d-models/nissan-frontiernavara-144b72c190b54463a29e0fe0075824fa"
+      }
+    ],
+    "origins": [
+      {
+        "path": "media/rendered-cars/car277-side.webp.json",
+        "sha256": "da20e906ca003b6495199fb0aebc4e00f72860a709e25b058f3c456146021673"
+      },
+      {
+        "path": "media/rendered-cars/car277-top.webp.json",
+        "sha256": "b5342e16b7c8aef13aa9d18d693623fe6ba4a41482ef4516159bc55cddaeb558"
+      },
+      {
+        "path": "media/rendered-cars/car277-front-left.webp.json",
+        "sha256": "72003fd82bc897927b3bb3c9db5cad882732bb290f2c95df297558cfae2c97cf"
+      }
+    ],
+    "wheels": [
+      {
+        "x": 0.263,
+        "y": 0.7152888888888889,
+        "r": 0.06912
+      },
+      {
+        "x": 0.788,
+        "y": 0.7152888888888889,
+        "r": 0.06912
+      }
+    ],
+    "points": {
+      "door": {
+        "x": 0.5,
+        "y": 0.544879726456025
+      },
+      "light": {
+        "x": 0.9318181818181818,
+        "y": 0.6281799670781378
+      },
+      "wheel": {
+        "x": 0.263,
+        "y": 0.7152888888888889
+      }
+    },
+    "bounds": [
+      4.65,
+      1.5901141522077054,
+      1.7957416554790964
+    ],
+    "triangles": 93462,
+    "sourceModelSha256": "022d751b1edf4271906f1223ac5f6f8dbaff19c356907949cc172fd5b8d45e82"
+  },
+  {
+    "id": "CAR278",
+    "recipe": "solid-surfaces-v1",
+    "settingsSha256": "887e16d01bedc939936c3b1e88800149a43792cae61599affd082e91a46059be",
+    "assets": [
+      {
+        "id": "render-CAR278-side",
+        "kind": "image",
+        "path": "media/rendered-cars/car278-side.webp",
+        "sha256": "9dca973b56d638871057a4379032a9eac9734ec62eea86235002ef57f9e61f06",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR278. dewa; CC BY 4.0. https://sketchfab.com/3d-models/honda-city-2017-75671276d4da476294202a5dc050a99e"
+      },
+      {
+        "id": "render-CAR278-top",
+        "kind": "image",
+        "path": "media/rendered-cars/car278-top.webp",
+        "sha256": "d4b36bf3be2dc4bb463119bab55425b07efa89aff87d39bd70e94662c4c217fd",
+        "status": "approved",
+        "width": 1000,
+        "height": 450,
+        "source": "Rendered from the independently credited model CAR278. dewa; CC BY 4.0. https://sketchfab.com/3d-models/honda-city-2017-75671276d4da476294202a5dc050a99e"
+      },
+      {
+        "id": "render-CAR278-front-left",
+        "kind": "image",
+        "path": "media/rendered-cars/car278-front-left.webp",
+        "sha256": "32a565a0442546aed6ead6e2a8e85b645ec366598bfe690e1aad5edddcb6a76b",
+        "status": "approved",
+        "width": 800,
+        "height": 480,
+        "source": "Rendered from the independently credited model CAR278. dewa; CC BY 4.0. https://sketchfab.com/3d-models/honda-city-2017-75671276d4da476294202a5dc050a99e"
+      }
+    ],
+    "origins": [
+      {
+        "path": "media/rendered-cars/car278-side.webp.json",
+        "sha256": "cccbb2ef2163b93176995d99f4046ebdcfe2c650a258e07ce6529e0ec7d4bb60"
+      },
+      {
+        "path": "media/rendered-cars/car278-top.webp.json",
+        "sha256": "72d71dcbfd97fdf4c9883fa66bef8ca6245e5538d69075efb8e7bca488b5d88c"
+      },
+      {
+        "path": "media/rendered-cars/car278-front-left.webp.json",
+        "sha256": "aedab838e2f2dd3e58f6f3a032b0a5357e693a82c580e8e3977f7b38bfb171dc"
+      }
+    ],
+    "wheels": [
+      {
+        "x": 0.2285,
+        "y": 0.7340444444444444,
+        "r": 0.05568
+      },
+      {
+        "x": 0.7665,
+        "y": 0.7340444444444444,
+        "r": 0.05568
+      }
+    ],
+    "points": {
+      "door": {
+        "x": 0.5,
+        "y": 0.5464534829637633
+      },
+      "light": {
+        "x": 0.9318181818181818,
+        "y": 0.6258031286747616
+      },
+      "wheel": {
+        "x": 0.2285,
+        "y": 0.7340444444444444
+      }
+    },
+    "bounds": [
+      4.65,
+      1.5274608649964536,
+      1.9179174794616007
+    ],
+    "triangles": 17317,
+    "sourceModelSha256": "5f0ff91d1bde4e80beec3d70113fb99eb5abf88919268a9a5a68a117fc5cf051"
   }
 ]

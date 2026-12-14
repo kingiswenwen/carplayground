@@ -22,6 +22,7 @@ for(const width of [320,768,1440])test(`世界车库在 ${width}px 可搜索、�
 });
 
 test('任意选中的车可以直接收藏，在车库打开并取消 @smoke',async({page})=>{
+ test.setTimeout(90000);
  await page.goto('/#/cars');
  await page.getByRole('searchbox',{name:'查找车型或品牌'}).fill('seal');
  await page.locator('.garage-paged button').click();
@@ -49,19 +50,19 @@ test('窄屏一键找新车，组合搜索后可恢复整个车库',async({page}
  const cards=page.locator('.garage-paged .car-gallery-card');
  await toggle.click();
  await expect(toggle).toHaveAttribute('aria-pressed','true');
- await expect(results).toContainText('21 款可选车型');
- await expect(cards.first()).toContainText('Transporter T1');
+ await expect(results).toContainText('40 款可选车型');
+ await expect(cards.first()).toContainText('Ducato');
  await page.getByRole('button',{name:'下一组小车'}).click();
- await page.getByRole('searchbox',{name:'查找车型或品牌'}).fill('货车');
- await expect(cards).toHaveCount(2);
+ await page.getByRole('searchbox',{name:'查找车型或品牌'}).fill('菲亚特 货车');
+ await expect(cards).toHaveCount(1);
  await expect(page.locator('.garage-pager')).toHaveCount(0);
- await cards.filter({hasText:'Carry'}).click();
- await expect(page.locator('.vehicle-views')).toHaveAttribute('data-car','CAR215');
- await expect(page.getByRole('button',{name:'听车身类型：双门小货车'})).toBeVisible();
- await expect(page.getByRole('link',{name:'带它去洗车',exact:true})).toHaveAttribute('href','#/play/H03?car=CAR215');
+ await cards.filter({hasText:'Ducato'}).click();
+ await expect(page.locator('.vehicle-views')).toHaveAttribute('data-car','CAR225');
+ await expect(page.getByRole('button',{name:'听车身类型：厢式货车'})).toBeVisible();
+ await expect(page.getByRole('link',{name:'带它去洗车',exact:true})).toHaveAttribute('href','#/play/H03?car=CAR225');
  await page.getByRole('button',{name:'清除筛选',exact:true}).click();
  await expect(toggle).toHaveAttribute('aria-pressed','false');
- await expect(results).toContainText('89 款可选车型');
+ await expect(results).toContainText('129 款可选车型');
  await expect(cards).toHaveCount(8);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });

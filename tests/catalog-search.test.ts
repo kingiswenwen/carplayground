@@ -21,10 +21,11 @@ describe('world car catalogue',()=>{
 
 it('keeps the new collection distinct and searchable by body style and local or original names',()=>{
  const latest=content.cars.filter(car=>arrivals.includes(car.id));
- expect(latest).toHaveLength(21);
+ expect(latest).toHaveLength(40);
  expect(arrivals).toHaveLength(latest.length);
+ expect(latest.every(car=>car.brand!=='BYD')).toBe(true);
  for (const [query,model] of [
-  ['电动皮卡','Silverado EV'], ['丰田 camry','凯美瑞'], ['旅行车','V60'],
-  ['铃木 货车','Carry'], ['途观','Tiguan'], ['雅力士','GR Yaris'],
+  ['杜卡托','Ducato'], ['锋范','City'], ['旅行车','A4 Avant'],
+  ['公羊 皮卡','Ram 3500'], ['纳瓦拉','Frontier'], ['起亚 soul','Soul'],
  ]) expect(filterCatalogue(latest,{query}).map(car=>car.model)).toEqual([model]);
 });

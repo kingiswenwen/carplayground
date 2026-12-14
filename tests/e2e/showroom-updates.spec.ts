@@ -202,12 +202,19 @@ test('慢速换车先清除旧帧，快速切换后只显示最后选中的车�
  }finally{release();}
 });
 
-test('全部车型在真实画面中可换红蓝两色并使用对应模型封面',async({page},info)=>{
+const requestedPaintIds = process.env.VIEWER_PAINT_IDS?.split(',');
+const paintCars = requestedPaintIds
+  ? content.cars.filter(car => requestedPaintIds.includes(car.id))
+  : content.cars;
+
+for (let offset = 0; offset < Math.max(1, paintCars.length); offset += 24) {
+ const cars = paintCars.slice(offset, offset + 24);
+ test(`全部车型在真实画面中可换红蓝两色并使用对应模型封面（第 ${offset / 24 + 1} 组）`,async({page},info)=>{
  test.skip(info.project.name!=='chromium','Complete pixel matrix runs once in Chromium.');test.setTimeout(600000);await page.setViewportSize({width:960,height:820});
  await page.goto('/#/cars');const search=page.getByRole('searchbox',{name:'查找车型或品牌'}),canvas=page.locator('.vehicle-webgl');
  const results:{id:string;red:number;blue:number;changed:number;visible:number}[]=[];
  const failures:string[]=[];
- const ids=process.env.VIEWER_PAINT_IDS?.split(',');const cars=ids?content.cars.filter(car=>ids.includes(car.id)):content.cars;expect(cars).toHaveLength(ids?.length||content.cars.length);
+ expect(paintCars).toHaveLength(requestedPaintIds?.length ?? content.cars.length);
  for(const car of cars){
   await search.fill(car.model);
   const tile=page.getByRole('button',{name:`选择 ${car.name}，有独立立体模型`,exact:true});
@@ -222,11 +229,15 @@ test('全部车型在真实画面中可换红蓝两色并使用对应模型封�
   let redPixels=0,bluePixels=0,changed=0;
   for(let i=0;i<r.length;i+=3){if(r[i]+r[i+1]+r[i+2]>45)visible++;if(r[i]>r[i+1]*1.35&&r[i]>r[i+2]*1.15&&r[i]>60)redPixels++;if(b[i+2]>b[i]*1.25&&b[i+2]>b[i+1]*1.05&&b[i+2]>50)bluePixels++;if(Math.abs(r[i]-b[i])+Math.abs(r[i+1]-b[i+1])+Math.abs(r[i+2]-b[i+2])>70)changed++;}
   results.push({id:car.id,red:redPixels,blue:bluePixels,changed,visible});
-  if(redPixels<Math.max(500,visible*.03)||bluePixels<Math.max(500,visible*.03)||changed<Math.max(1500,visible*.05)){failures.push(car.id);await fs.writeFile(info.outputPath(car.id+'-red.png'),red);await fs.writeFile(info.outputPath(car.id+'-blue.png'),blue);}
+  // A painted grille, trim or set of wheels can pass the older 5% check alone.
+  // Require broad body coverage for the new models while retaining the legacy baseline.
+  const coverage=Number(car.id.slice(3))>=225 ? .25 : .05;
+  if(redPixels<Math.max(500,visible*.03)||bluePixels<Math.max(500,visible*.03)||changed<Math.max(1500,visible*coverage)){failures.push(car.id);await fs.writeFile(info.outputPath(car.id+'-red.png'),red);await fs.writeFile(info.outputPath(car.id+'-blue.png'),blue);}
  }
  await info.attach('all-car-paint-pixels',{body:Buffer.from(JSON.stringify(results,null,2)),contentType:'application/json'});
  expect(failures,'Cars must change actual body pixels, not just button state').toEqual([]);
-});
+ });
+}
 
 test('分离车漆和贴图车身能真实显示三种漆面并还原原色',async({page})=>{
  test.setTimeout(90000);await page.setViewportSize({width:960,height:820});

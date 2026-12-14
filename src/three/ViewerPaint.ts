@@ -45,6 +45,9 @@ export class ViewerPaint{
      for(const polygon of polygons){context.beginPath();polygon.forEach(([x,y],index)=>index?context.lineTo(x*256,y*256):context.moveTo(x*256,y*256));context.closePath();context.fill();}
      mask=new T.CanvasTexture(canvas);mask.flipY=original.map.flipY;this.masks.push(mask);
     }
+    // Some models reuse the body texture for emission. Keep lamps and other
+    // unpainted details lit without adding the original hue back into new paint.
+    const sharedEmission = original instanceof T.MeshStandardMaterial && original.map && original.emissiveMap === original.map;
     material.onBeforeCompile=shader=>{
      if(mask)shader.uniforms.viewerPaintMask=new T.Uniform(mask);
      Object.assign(shader.uniforms,{viewerPaintEnabled:this.enabled,viewerPaintColor:this.color,viewerPaintRoughness:this.roughness,viewerPaintMetalness:this.metalness,
@@ -84,8 +87,10 @@ export class ViewerPaint{
      shader.fragmentShader=shader.fragmentShader
       .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=mix(roughnessFactor,viewerPaintRoughness,viewerPaintWeight);')
       .replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\nmetalnessFactor=mix(metalnessFactor,viewerPaintMetalness,viewerPaintWeight);');
+     if(sharedEmission)shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>',
+      '#include <emissivemap_fragment>\ntotalEmissiveRadiance *= 1.0 - viewerPaintWeight;');
     };
-    material.customProgramCacheKey=()=> 'viewer-body-paint-v3'+(mask?'-atlas-mask':'');
+    material.customProgramCacheKey=()=> 'viewer-body-paint-v4'+(mask?'-atlas-mask':'')+(sharedEmission?'-shared-emission':'');
     return material;
    };
    object.material=Array.isArray(object.material)?object.material.map(paint):paint(object.material);
