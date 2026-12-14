@@ -211,11 +211,16 @@ struct Shelf:View {
                 LazyVGrid(columns:[GridItem(.adaptive(minimum:142,maximum:260),spacing:12)],spacing:14) {
                     ForEach(library.toys) { toy in
                         Button { town.stop();open(toy) } label:{
-                            VStack(spacing:5) {
-                                Art(toy.id).frame(maxWidth:.infinity).aspectRatio(1.45,contentMode:.fit)
+                            VStack(spacing:0) {
+                                Color.clear.aspectRatio(1.58,contentMode:.fit)
+                                    .overlay {Art(toy.cover,fill:true)}
+                                    .clipped()
                                 Text(toy.title).font(.headline).minimumScaleFactor(0.75).lineLimit(1)
+                                    .padding(.vertical,12)
                             }
-                            .padding(10).background(Color.panel,in:RoundedRectangle(cornerRadius:24))
+                            .background(Color.panel)
+                            .clipShape(RoundedRectangle(cornerRadius:22))
+                            .shadow(color:.black.opacity(0.07),radius:5,y:3)
                         }
                     }
                 }

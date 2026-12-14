@@ -54,7 +54,7 @@ for car in library.cars {
     precondition(model.contacts.count == 4)
     if model.parts.contains(where:{$0.paint}) {paintCount += 1}
 }
-for toy in library.toys {audio("toy-"+toy.id);checkFile(toy.id+".webp");exercise(toy)}
+for toy in library.toys {audio("toy-"+toy.id);checkFile(toy.cover+".webp");exercise(toy)}
 for book in library.books {
     checkFile(book.cover+".webp")
     for (i,frame) in book.frames.enumerated(){

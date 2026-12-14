@@ -54,7 +54,7 @@ struct Reader:View {
                 if wide {
                     HStack {
                         illustration.frame(width:box.size.width*0.52)
-                        ScrollView {words}
+                        ScrollView {words.frame(minHeight:max(0,box.size.height-32))}
                     }.padding(.horizontal,14)
                 } else {
                     ScrollView {VStack {illustration;words}.padding(14)}

@@ -11,7 +11,7 @@ struct Car: Decodable, Identifiable {
     }
 }
 struct Toy: Decodable, Identifiable, Equatable {
-    let id,station,title,invitation: String
+    let id,station,title,invitation,cover: String
 }
 struct Frame: Decodable { let title,text,art: String }
 struct Branch: Decodable, Identifiable {
@@ -86,7 +86,6 @@ struct Profile: Codable {
     var visited = Set<String>()
     var pictures = [String:[DrawingPoint]]()
     var colors = [String:Int]()
-    var latest: String?
     mutating func normalize(_ library: Library) {
         if !library.cars.contains(where: { $0.id == current }) { current = library.cars[0].id }
         for book in library.books {

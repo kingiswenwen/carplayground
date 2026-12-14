@@ -27,11 +27,19 @@ const cars=content.cars.map(c=>{
  return {id:c.id,name:c.name,brand:c.brand,model:c.model,audio:c.audio,typeAudio,body:info.bodyStyle,
   fact:info.fact,reference:info.source,author,url,license,licenseUrl,modifications,wheels:c.game.wheels};
 });
+// Use the current toy-world illustrations instead of the retired board captures.
+const covers = {
+ creek:'park', H03:'theatre-wash', L02:'rain-rescue', T02:'gift-bridge', T03:'kite-fork', H02:'kite-friend',
+ E01:'market-parking', M01:'market-yield', M02:'market-crossing', M03:'parking', L03:'night-return',
+ E02:'theatre-ride', C02:'gift-birthday', C03:'roll-start', H01:'gift-detour', L01:'seeds-backpack',
+ S03:'rain-home', S01:'roll-compare', P01:'poster-track', S02:'night-beam', C01:'market-opening',
+ A01:'poster-camera', A02:'poster-blank', T01:'roll-choice', T04:'roll-repair', E03:'seeds-crossing',
+ M04:'market-ending', D01:'seeds-cover', D02:'garage-home', D03:'rain-cover'
+};
 const toys=Object.entries(tickets).map(([id,ticket])=>{
  audio.add('toy-'+id);
- const pic=({D01:'E03',D02:'M03',D03:'L02',creek:'T02'})[id]||id;
- images.set(id,'public/media/town/activity-'+pic+'.webp');
- return {id,...ticket};
+ if(!covers[id])throw Error('No art for '+id);
+ return {id,...ticket,cover:covers[id]};
 });
 for(const book of books){
  if(book.frames.length!==4||book.choices.length!==2)throw Error(book.id);
@@ -54,6 +62,7 @@ for(const f of await fs.readdir('public/media/play-icons'))if(f.endsWith('.webp'
 }
 await fs.rm(out,{force:true,recursive:true});
 await fs.mkdir(out,{recursive:true});
+for(const toy of toys)if(!images.has(toy.cover))throw Error(toy.id+' missing illustration');
 for(const [key,file] of images)await fs.copyFile(file,out+'/'+key+'.webp');
 for(const key of audio)for(const voice of ['female','male'] as const){
  const id=voiceAssetId(key,voice);

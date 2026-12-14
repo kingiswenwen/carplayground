@@ -81,12 +81,12 @@ struct Playground:View {
         undo.append(play)
         if undo.count > 36 {undo.removeFirst()}
     }
-    private func act(_ action:PlayState.Action){
+    private func act(_ action:PlayState.Action,checkpoint:Bool = true){
         let before = play
         var next = before
         next.perform(action)
         guard next != before else {return}
-        if !moving {remember()}
+        if checkpoint && !moving {remember()}
         withAnimation(animation){play = next}
         if next.done {
             town.profile.visited.insert(toy.id)
@@ -123,10 +123,8 @@ struct Playground:View {
                 ZStack {
                     if toy.station == "light" {
                         LinearGradient(colors:[Color.indigo,Color.black],startPoint:.top,endPoint:.bottom)
-                    } else {
-                        Art(toy.station == "wash" ? "wash" : toy.station == "garage" ? "parking":"park",fill:true)
-                            .frame(width:w,height:h).clipped()
-                        Color.paper.opacity(0.4)
+                    } else if toy.station != "studio" {
+                        backdrop(w,h)
                     }
                     scene(w,h)
                 }
@@ -156,6 +154,33 @@ struct Playground:View {
         }
     }
 
+    private func backdrop(_ w:CGFloat,_ h:CGFloat)->some View {
+        let isWash = toy.station == "wash"
+        let horizon = h*(isWash ? 0.37:0.32)
+        let place = isWash ? "wash" : toy.station == "garage" ? "parking" : toy.station == "wheels" ? "workshop":"park"
+        let floor = Color(uiColor:UIColor(rgb:isWash ? 0x9CD9D4:0xC6DCAC))
+        return ZStack(alignment:.top) {
+            LinearGradient(colors:[floor,floor,Color.paper],startPoint:.top,endPoint:.bottom)
+            Art(place,fill:true).frame(width:w,height:horizon).clipped()
+                .mask(LinearGradient(stops:[.init(color:.white,location:0.72),.init(color:.clear,location:1)],startPoint:.top,endPoint:.bottom))
+            if isWash {
+                Canvas { ctx,size in
+                    var tiles = Path()
+                    for i in -5...5 {
+                        let delta = CGFloat(i)*w/7
+                        tiles.move(to:CGPoint(x:w/2+delta,y:horizon))
+                        tiles.addLine(to:CGPoint(x:w/2+delta*2,y:h))
+                    }
+                    for n in 0...6 {
+                        let y = horizon+(h-horizon)*pow(CGFloat(n)/6,1.4)
+                        tiles.move(to:CGPoint(x:0,y:y));tiles.addLine(to:CGPoint(x:w,y:y))
+                    }
+                    ctx.stroke(tiles,with:.color(.white.opacity(0.45)),lineWidth:2)
+                }
+            }
+        }.allowsHitTesting(false)
+    }
+
     @ViewBuilder private func scene(_ w:CGFloat,_ h:CGFloat)->some View {
         switch toy.station {
         case "wash":wash(w,h)
@@ -174,8 +199,10 @@ struct Playground:View {
         }.accessibilityLabel(label)
     }
     private func wash(_ w:CGFloat,_ h:CGFloat)->some View {
-        let size = min(w*0.98,h*1.68)
-        let y = h*0.42
+        let size = min(w*0.98,h*1.52)
+        let y = h*0.49
+        let bottom = car.wheels.map{$0.y*0.45+$0.r}.max() ?? 0.36
+        let ground = y+size*(bottom-0.225)
         func point(_ i:Int)->CGPoint{
             CGPoint(x:w*0.5+CGFloat(i%3-1)*size*0.215,y:y+(i<3 ? -1:1)*size*0.075)
         }
@@ -185,6 +212,8 @@ struct Playground:View {
             }
         }
         return ZStack {
+            Ellipse().fill(.black.opacity(0.21)).frame(width:size*0.88,height:size*0.055)
+                .blur(radius:5).position(x:w/2,y:ground)
             Art(car.id+"-side").frame(width:size).position(x:w/2,y:y)
             ForEach(0..<6,id:\.self){i in
                 if !play.clean.contains(i) {
@@ -202,19 +231,23 @@ struct Playground:View {
                     }.accessibilityLabel(play.marks.contains(i) ? "冲掉泡泡":"擦掉泥巴").position(point(i))
                 }
             }
-            if play.done {Art("icon-sparkle").frame(width:90).position(x:w*0.7,y:h*0.22)}
+            if play.done {Art("icon-sparkle").frame(width:min(98,w*0.23)).position(x:w*0.70,y:y-size*0.11).transition(.scale.combined(with:.opacity))}
             HStack(spacing:30) {
                 ForEach(0..<2,id:\.self){i in
-                    tile(i == 0 ? "sponge":"shower",i == 0 ? "拿海绵擦泥巴":"拿花洒冲泡泡",min(76,max(46,h*0.19))){
+                    tile(i == 0 ? "sponge":"shower",i == 0 ? "拿海绵擦泥巴":"拿花洒冲泡泡",min(110,max(50,min(w*0.21,h*0.19)))){
                         tool = i
-                        for j in 0..<6 {act(i == 0 ? .wash(j):.rinse(j))}
+                        let changes = (0..<6).filter {i == 0 ? !play.marks.contains($0) : play.marks.contains($0) && !play.clean.contains($0)}
+                        guard !changes.isEmpty else {return}
+                        remember()
+                        for j in changes {act(i == 0 ? .wash(j):.rinse(j),checkpoint:false)}
                     }
                     .simultaneousGesture(DragGesture(minimumDistance:6,coordinateSpace:.named("mat")).onChanged{ v in
                         if !moving {remember();moving = true}
                         tool = i;drag = v.location;scrub(v.location,i == 1)
                     }.onEnded{_ in drag = nil;moving = false})
                 }
-            }.position(x:w/2,y:h*0.84)
+            }.padding(10).background(.thinMaterial,in:RoundedRectangle(cornerRadius:26))
+                .position(x:w/2,y:h*0.84)
             if let drag {Art(tool == 0 ? "icon-sponge":"icon-shower").frame(width:72).position(drag).allowsHitTesting(false)}
         }
         .contentShape(Rectangle())

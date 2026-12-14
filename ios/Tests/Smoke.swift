@@ -25,6 +25,9 @@ final class CarTownSmoke: XCTestCase {
         press("泡泡洗车房")
         press("拿海绵擦泥巴")
         record("wash")
+        press("撤回")
+        XCTAssertTrue(app.buttons["擦掉泥巴"].firstMatch.waitForExistence(timeout:8))
+        press("拿海绵擦泥巴")
         press("拿花洒冲泡泡")
         press("完成")
         XCUIDevice.shared.orientation = .landscapeLeft
@@ -36,6 +39,8 @@ final class CarTownSmoke: XCTestCase {
         sleep(2)
         record("model")
         model.swipeLeft()
+        press("红色")
+        record("repaint")
         press("收藏")
         press("关闭")
         press("绘本")
@@ -49,5 +54,16 @@ final class CarTownSmoke: XCTestCase {
         press("继续故事")
         XCTAssertTrue(app.buttons["回书架"].waitForExistence(timeout:12))
         record("ending")
+        press("回书架")
+        XCUIDevice.shared.orientation = .portrait
+        press("我的小镇")
+        press("男声")
+        app.terminate()
+        app.launch()
+        press("我的小镇")
+        XCTAssertTrue(app.buttons["男声"].isSelected)
+        press("车库")
+        press("兰博基尼 Revuelto")
+        XCTAssertTrue(app.buttons["取消收藏"].waitForExistence(timeout:15))
     }
 }
