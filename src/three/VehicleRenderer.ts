@@ -21,7 +21,7 @@ export class VehicleRenderer{
  private camera=new T.OrthographicCamera(-3,3,2,-2,.1,60);
  private controls:OrbitControls;
  private observer:ResizeObserver;
- private floor=new T.Mesh(new T.PlaneGeometry(30,30),new T.ShadowMaterial({color:'#30483e',opacity:.23}));
+ private floor=new T.Mesh(new T.PlaneGeometry(30,30),new T.ShadowMaterial({color:'#383632',opacity:.17}));
  private contactShadow=makeContactShadow();
  private environment?:T.WebGLRenderTarget;
  private root?:T.Group;
@@ -58,7 +58,7 @@ export class VehicleRenderer{
   this.scene.environmentIntensity=.6;
   this.scene.add(new T.HemisphereLight('#f5faff','#cfc4ad',1.0));
   const sun=new T.DirectionalLight('#fff8ee',1.45);sun.position.set(3,7,4);sun.castShadow=true;sun.shadow.mapSize.set(512,512);
-  Object.assign(sun.shadow.camera,{left:-4,right:4,top:4,bottom:-4,near:.1,far:20});sun.shadow.normalBias=.012;sun.shadow.bias=-.0001;this.scene.add(sun);
+  Object.assign(sun.shadow.camera,{left:-4,right:4,top:4,bottom:-4,near:.1,far:20});sun.shadow.radius=2;sun.shadow.normalBias=.012;sun.shadow.bias=-.0001;this.scene.add(sun);
   const fill=new T.DirectionalLight('#e0edff',.65);fill.position.set(-4,3,-5);this.scene.add(fill);
   // Back light separates dark roofs and mirrors from the background even
   // on software WebGL where the reflection environment is disabled.
@@ -118,8 +118,11 @@ export class VehicleRenderer{
    for(const name of spec.excludedNodes){const clean=name.replace(/\s/g,'_').replace(/[\[\]\.:\/]/g,'');const object=this.root.getObjectByName(name)||this.root.getObjectByName(clean);if(object){object.removeFromParent();this.removed.push(object);}}
    const surfaces=viewerPaintSelection(spec);
    this.root.traverse(object=>{if(object instanceof T.Mesh){object.receiveShadow=true;
-    const materials=Array.isArray(object.material)?object.material:[object.material];object.castShadow=materials.some(material=>surfaces.materials.includes(material.name)||/tire|tyre|rubber/i.test(material.name));
-    for(const material of Array.isArray(object.material)?object.material:[object.material]){if(!(material instanceof T.MeshStandardMaterial))continue;
+    const materials=Array.isArray(object.material)?object.material:[object.material];
+    // Bumpers and undertrays are often separate from the paint. Include the
+    // solid shell in the one-time shadow pass so it does not cast a hollow outline.
+    object.castShadow=materials.some(material=>material.visible&&!material.transparent&&material.opacity>.9);
+    for(const material of materials){if(!(material instanceof T.MeshStandardMaterial))continue;
      if(spec.paintMaterials.includes(material.name)){
       if(spec.recalculateNormals){const original=object.geometry;object.geometry=toCreasedNormals(original,Math.PI/4);if(original!==object.geometry)original.dispose();}
       if(!spec.preservePaint)material.color.set(spec.color);material.roughness=.36;material.metalness=.42;
