@@ -1,0 +1,26 @@
+name: Build native iPhone and iPad app
+on:
+  push:
+    branches: [dev]
+    paths:
+      - 'ios/**'
+      - '.github/workflows/native-ios.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  simulator:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci
+      - run: npx tsx ios/prepare.mts
+      - run: ios/check.sh
