@@ -19,6 +19,7 @@ struct Books:View {
                                 }
                             }.padding(16)
                         }.background(Color.panel).clipShape(RoundedRectangle(cornerRadius:24))
+                         .accessibilityElement(children:.ignore).accessibilityLabel(book.title)
                     }
                 }
             }.padding(16)

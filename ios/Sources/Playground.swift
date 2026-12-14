@@ -284,7 +284,7 @@ struct Playground:View {
                         Art(car.id+"-side").frame(width:size*(toy.id == "M03" && i == 1 ? 0.68:1),height:min(h*0.19,size*0.45))
                     }
                 }.disabled(parked).accessibilityLabel("小车 \(i+1)")
-                    .position(pick == i && drag != nil ? drag! : CGPoint(x:w*(parked ? 0.76:0.24),y:cy(parked ? slot(i):i)))
+                    .position((pick == i ? drag:nil) ?? CGPoint(x:w*(parked ? 0.76:0.24),y:cy(parked ? slot(i):i)))
                     .simultaneousGesture(DragGesture(coordinateSpace:.named("mat")).onChanged{v in
                         if !parked {pick = i;drag = v.location}
                     }.onEnded{v in
