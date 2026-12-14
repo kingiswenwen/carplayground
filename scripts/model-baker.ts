@@ -2,7 +2,7 @@ import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
-import {fitModel,disposeModel,removeModelNodes} from '../src/three/model';
+import {fitRoadVehicle,disposeModel,removeModelNodes} from '../src/three/model';
 import type {VehicleModelSpec} from '../src/domain/vehicle-models';
 const renderer=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});renderer.setPixelRatio(1);renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;document.body.append(renderer.domElement);
 const scene=new T.Scene();scene.add(new T.HemisphereLight('#e8f6ff','#b8ab91',2.1));
@@ -15,7 +15,7 @@ async function bake(spec:VehicleModelSpec&{absoluteFile?:string}){
  root=(await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(await response.arrayBuffer(),'')).scene;
  root.traverse(object=>{if(object instanceof T.Line||object instanceof T.Points)object.visible=false;});
  removeModelNodes(root,spec.excludedNodes);
- let box=fitModel(root,spec.rotationY);if(box.getSize(new T.Vector3()).z>box.getSize(new T.Vector3()).x)box=fitModel(root,Math.PI/2);
+ const box=fitRoadVehicle(root,spec.rotationY);
  root.traverse(o=>{if(o instanceof T.Mesh){if(!o.geometry.getAttribute('normal'))o.geometry.computeVertexNormals();for(const m of Array.isArray(o.material)?o.material:[o.material]){if(m instanceof T.MeshStandardMaterial&&spec.paintMaterials.includes(m.name)&&!spec.preservePaint){m.color.set(spec.color);m.metalness=.55;m.roughness=.3;}if(m instanceof T.MeshPhysicalMaterial){m.transmission=0;m.clearcoat=0;}}}});
  scene.add(root);const center=box.getCenter(new T.Vector3()),size=box.getSize(new T.Vector3());
  const camera=new T.OrthographicCamera(-3,3,2,-2,.1,60);

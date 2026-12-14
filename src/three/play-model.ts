@@ -5,7 +5,7 @@ import {separateWheelMeshes,isWheelMesh} from './wheel-meshes';
 import {isVehicleLampName} from './part-names';
 import {assetUrl} from '../domain/content';
 import {vehicleModel} from '../domain/vehicle-models';
-import {fitModel,disposeModel,removeModelNodes} from './model';
+import {fitRoadVehicle,disposeModel,removeModelNodes} from './model';
 import {loadModelBytes} from './model-bytes';
 
 export type PlayVehicle={root:T.Group;wheels:T.Object3D[];paint:T.MeshStandardMaterial[];lights:T.MeshStandardMaterial[];bounds:T.Box3};
@@ -16,8 +16,7 @@ export async function loadPlayVehicle(carId:string,signal:AbortSignal):Promise<P
  if(signal.aborted){disposeModel(gltf.scene);throw Error('模型已取消');}
  const root=gltf.scene;
  removeModelNodes(root,spec.excludedNodes);
- let bounds=fitModel(root,spec.rotationY),size=bounds.getSize(new T.Vector3());
- if(size.z>size.x)bounds=fitModel(root,Math.PI/2);
+ const bounds=fitRoadVehicle(root,spec.rotationY);
  separateWheelMeshes(root);
  const wheels:T.Object3D[]=[],paint:T.MeshStandardMaterial[]=[],lights:T.MeshStandardMaterial[]=[];
  root.traverse(object=>{if(!(object instanceof T.Mesh))return;object.castShadow=true;object.receiveShadow=true;

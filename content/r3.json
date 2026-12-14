@@ -4375,7 +4375,7 @@
       "locale": "zh-CN"
     },
     "vehicle-name-CAR119": {
-      "text": "雪佛兰 Camaro (1970)",
+      "text": "雪佛兰 Camaro",
       "locale": "zh-CN"
     },
     "vehicle-name-CAR120": {
@@ -8294,7 +8294,7 @@
       "id": "render-CAR05-side",
       "kind": "image",
       "path": "media/rendered-cars/car05-side.webp",
-      "sha256": "69a8461d57b0934c2284b0c2603c3b44be087de58234cac66b8480570a700025",
+      "sha256": "84b940b1944f8308ae4444567c0056cf59cc05e124851738a6b91c679c40c409",
       "status": "approved",
       "width": 1000,
       "height": 450,
@@ -8304,7 +8304,7 @@
       "id": "render-CAR05-top",
       "kind": "image",
       "path": "media/rendered-cars/car05-top.webp",
-      "sha256": "5b1606558af5109078b9d805e16415af857fc8965098b3554b2c4c8c4c8fbc83",
+      "sha256": "2e4a545c945a2ae897bc115be7a0b29d74d0c7188569dc461c117d4789843bff",
       "status": "approved",
       "width": 1000,
       "height": 450,
@@ -8314,7 +8314,7 @@
       "id": "render-CAR05-front-left",
       "kind": "image",
       "path": "media/rendered-cars/car05-front-left.webp",
-      "sha256": "585f49f9367e5fd649ced30bbbfb087e3dbbdf757761cd4c0e5f186819ee5ed7",
+      "sha256": "50bcdb06c0a5f947c59a8c8e4e5af7af0719a74345c11735df7e791e6f26779a",
       "status": "approved",
       "width": 800,
       "height": 480,
@@ -8446,7 +8446,7 @@
       "id": "render-CAR65-side",
       "kind": "image",
       "path": "media/rendered-cars/car65-side.webp",
-      "sha256": "e6b73b2779ab7aa2bbd17bc8a22700918d1e3545456fea792d6ac0ddfd48d3d8",
+      "sha256": "9673ec9106f4f6fc2b93dc701219c453230bccddf7863dbf0b1fbda7e6a65e99",
       "status": "approved",
       "width": 1000,
       "height": 450,
@@ -8456,7 +8456,7 @@
       "id": "render-CAR65-top",
       "kind": "image",
       "path": "media/rendered-cars/car65-top.webp",
-      "sha256": "8f8f04b2aec3f74ab6f9901fb79a9e22a912b38411b1f41b615ddd1ed6d71dcc",
+      "sha256": "8335f4314c858df5c5e5b76df1cb6795af22b78e84ae90e05df6e9c63ca40837",
       "status": "approved",
       "width": 1000,
       "height": 450,
@@ -8466,7 +8466,7 @@
       "id": "render-CAR65-front-left",
       "kind": "image",
       "path": "media/rendered-cars/car65-front-left.webp",
-      "sha256": "c3530d496ac830659c506cf77f3b2fbd84d86fdbb2b72dfaae7762076d2e9b6a",
+      "sha256": "6eb966960a22cb4c12e169d3806b93b802def9dc41b2134aa9ec0dd02abe54f5",
       "status": "approved",
       "width": 800,
       "height": 480,
@@ -8522,7 +8522,7 @@
       "id": "render-CAR85-side",
       "kind": "image",
       "path": "media/rendered-cars/car85-side.webp",
-      "sha256": "3f48e392c2a10f2ce6d9cc0c2769d21b212fdc055f5c4bf7d30cc0d111219911",
+      "sha256": "0601201bdde055397d03fcc29b4dfd2e5be0ca513d64f6f3a885e6aac957eeac",
       "status": "approved",
       "width": 1000,
       "height": 450,
@@ -8532,7 +8532,7 @@
       "id": "render-CAR85-top",
       "kind": "image",
       "path": "media/rendered-cars/car85-top.webp",
-      "sha256": "13e4dfc489f6eb5c62ff44a673d154870b9f8ab28f8839089d780205bf40b9eb",
+      "sha256": "cf7a11c8573525d4f4769297bc0cc8534761f90d26b17ef93cccb246f41655dc",
       "status": "approved",
       "width": 1000,
       "height": 450,
@@ -8542,7 +8542,7 @@
       "id": "render-CAR85-front-left",
       "kind": "image",
       "path": "media/rendered-cars/car85-front-left.webp",
-      "sha256": "1b213cfda139bb3081f3853e2ccc61120366f3c6007dff565a2d92239b5ed79b",
+      "sha256": "754b5f53181a45bbf0046c4351b1ff20eb9e8d27005e64ce5feb3fad6af8d843",
       "status": "approved",
       "width": 800,
       "height": 480,
@@ -9154,15 +9154,15 @@
       "id": "model-CAR30",
       "kind": "model",
       "path": "media/models/car30.glb",
-      "sha256": "58bcb17ee6109c7f3c326a6b3e435962d2839e80701050e38f365c5b95e3bc8b",
+      "sha256": "e9680bcec301f9f2fd26a1475baadd3a121b1a1c126d8f75beb1a595633a6719",
       "status": "approved",
-      "source": "Aaditya1149; CC BY 4.0; https://sketchfab.com/3d-models/none-dc99c215b2b147ed920101bce39287ca. Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls."
+      "source": "Aaditya1149; CC BY 4.0; https://sketchfab.com/3d-models/none-dc99c215b2b147ed920101bce39287ca. Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Smoothed the i8 body normals and restored dark glazing in place of opaque white glazing."
     },
     {
       "id": "render-CAR30-side",
       "kind": "image",
       "path": "media/rendered-cars/car30-side.webp",
-      "sha256": "018acf755c2a62d7855821895a24722e973640e01e281abc33c529262e740986",
+      "sha256": "f9b62614d601be50b52b445f9c1f3524935356045f9f9780d1aa87415aa7114f",
       "status": "approved",
       "width": 1000,
       "height": 450,
@@ -9172,7 +9172,7 @@
       "id": "render-CAR30-top",
       "kind": "image",
       "path": "media/rendered-cars/car30-top.webp",
-      "sha256": "11d0dec4cc9994b9de68f12bcdc22a0a1266084e5b850837f9d5561c1cc18198",
+      "sha256": "f5c2ba2de96305f4aa3e2681f08852514fcdd03a014b290c2f461479f29eb86b",
       "status": "approved",
       "width": 1000,
       "height": 450,
@@ -9182,7 +9182,7 @@
       "id": "render-CAR30-front-left",
       "kind": "image",
       "path": "media/rendered-cars/car30-front-left.webp",
-      "sha256": "65708bfab8d7a818728b6fbddddf30a2338e65a8d3581986d4fc31128d0c3406",
+      "sha256": "032ab68d9d15ff3c17f92bafa92c287893832e337c837d16a237662d4fb9a069",
       "status": "approved",
       "width": 800,
       "height": 480,
@@ -9560,15 +9560,15 @@
       "id": "model-CAR140",
       "kind": "model",
       "path": "media/models/car140.glb",
-      "sha256": "a322affd82cfa947c3ec6c51d3460d563585e2394cd3949cbd1a1abe0410b04a",
+      "sha256": "e0d80f43d6d0f97b7a6cb082e1a1975e4f202b40a9473c8954336cd983900ac3",
       "status": "approved",
-      "source": "Ferrari 288 GTO; Randomness; CC BY 4.0. https://sketchfab.com/3d-models/none-e83da098149746b5a3ba6f1661645b09. Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls."
+      "source": "Ferrari 288 GTO; Randomness; CC BY 4.0. https://sketchfab.com/3d-models/none-e83da098149746b5a3ba6f1661645b09. Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Restored satin alloy shading on the five-spoke GTO rims."
     },
     {
       "id": "render-CAR140-side",
       "kind": "image",
       "path": "media/rendered-cars/car140-side.webp",
-      "sha256": "dded75f9234033e4be7bf8f8d24b3100373a652cbbc2e8a640647fb797aa4d89",
+      "sha256": "a151e7c5d519a0c1dc387195d87844147e796048924db75e9bcd17a9f9d52ee5",
       "status": "approved",
       "width": 1000,
       "height": 450,
@@ -9578,7 +9578,7 @@
       "id": "render-CAR140-top",
       "kind": "image",
       "path": "media/rendered-cars/car140-top.webp",
-      "sha256": "939639254053395c109d542226916d5ce12dd0547435a5608e83a466577e95c9",
+      "sha256": "991af41bcfa32a9b6829303aaeb539193a42ae86580973cbd36ec5486d1c4965",
       "status": "approved",
       "width": 1000,
       "height": 450,
@@ -9588,7 +9588,7 @@
       "id": "render-CAR140-front-left",
       "kind": "image",
       "path": "media/rendered-cars/car140-front-left.webp",
-      "sha256": "4eaa48e223d59e3faba09e6f7c97cf3e196cb3b5510f982197d6c0f9128aff14",
+      "sha256": "e9595c5f3dfab77e4e8f25ddfd434be34141dc7a35b9cbcac533b437d5ef510f",
       "status": "approved",
       "width": 800,
       "height": 480,
@@ -9788,15 +9788,15 @@
       "id": "model-CAR152",
       "kind": "model",
       "path": "media/models/car152.glb",
-      "sha256": "0851b467f78f5567b39a1944e868ba8005aa426893cd8909ab7f4cfed0625715",
+      "sha256": "f1f23cf723450e42e0882714396d1a7f0579c32949cc5e69524c1b0e6f4f8591",
       "status": "approved",
-      "source": "Mitsubishi Lancer Evolution 6  | www.vecarz.com; vecarz; CC BY 4.0. https://sketchfab.com/3d-models/none-c3d5dcd8ff724bc88c46760d92fc5188. Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls."
+      "source": "Mitsubishi Lancer Evolution 6  | www.vecarz.com; vecarz; CC BY 4.0. https://sketchfab.com/3d-models/none-c3d5dcd8ff724bc88c46760d92fc5188. Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Reduced the green tint of the Lancer glass to retain a view of the interior."
     },
     {
       "id": "render-CAR152-side",
       "kind": "image",
       "path": "media/rendered-cars/car152-side.webp",
-      "sha256": "c899073693915d3617c15760d6c3aea561186b7d65ffa776c783227ee5af45c5",
+      "sha256": "98a1c2c3aba15c5ebe815fdd41a1a0105817ad3e0065038afe3314bc7b5760a6",
       "status": "approved",
       "width": 1000,
       "height": 450,
@@ -9806,7 +9806,7 @@
       "id": "render-CAR152-top",
       "kind": "image",
       "path": "media/rendered-cars/car152-top.webp",
-      "sha256": "61fb27bc9485e9b1699ca9e80801350478d2a0511f1ad49e56ac121a8ff1f908",
+      "sha256": "ca04c4062c6e95674e3848108eaec42a7c03e230d605d24339b14299b343de92",
       "status": "approved",
       "width": 1000,
       "height": 450,
@@ -9816,7 +9816,7 @@
       "id": "render-CAR152-front-left",
       "kind": "image",
       "path": "media/rendered-cars/car152-front-left.webp",
-      "sha256": "a130a5c2d52283a865aa809ec68fa6dd6cc9c9afb0bdda6dad59d4b383c854f9",
+      "sha256": "8cefb544845a25b91af6519130d13d6b1be486f9c75e01565a8ca91fe41c9577",
       "status": "approved",
       "width": 800,
       "height": 480,
@@ -9948,7 +9948,7 @@
       "id": "render-CAR163-side",
       "kind": "image",
       "path": "media/rendered-cars/car163-side.webp",
-      "sha256": "6741087fc20cc71dfb4fbcad6e68a02bed3a186ba6820c1a7a93d862047682a8",
+      "sha256": "98bb6835b2c20822711f5c21d7fe7799bc3a81cd9db5900200f94b28c33f92ae",
       "status": "approved",
       "width": 1000,
       "height": 450,
@@ -9958,7 +9958,7 @@
       "id": "render-CAR163-top",
       "kind": "image",
       "path": "media/rendered-cars/car163-top.webp",
-      "sha256": "4d0ea9f121b915eb235fd81d50cb5173cea0773b2f74573d39a5b5fa00b00de2",
+      "sha256": "1fb40fa4202550cbb00b5b42a6715c7f9216d1acf716d916092cd78671a27afa",
       "status": "approved",
       "width": 1000,
       "height": 450,
@@ -9968,7 +9968,7 @@
       "id": "render-CAR163-front-left",
       "kind": "image",
       "path": "media/rendered-cars/car163-front-left.webp",
-      "sha256": "ccd63020e913b329c031adfa5380170b07c49d821fbf9cd938436cfdc8fb71a7",
+      "sha256": "ddf1a63826dbbc848a5a676bf531a2265b24ecc55dea94e3892984377a5ab21b",
       "status": "approved",
       "width": 800,
       "height": 480,
@@ -10100,7 +10100,7 @@
       "id": "render-CAR171-side",
       "kind": "image",
       "path": "media/rendered-cars/car171-side.webp",
-      "sha256": "0f2ad86ed17d27f3473e79314b04650553ed6ce9771f20504525f6ca61e8af9d",
+      "sha256": "6867f664f24f26335b32b25e618e7a614ae288dc6f36c8eaf55cec7a5b15b17b",
       "status": "approved",
       "width": 1000,
       "height": 450,
@@ -10110,7 +10110,7 @@
       "id": "render-CAR171-top",
       "kind": "image",
       "path": "media/rendered-cars/car171-top.webp",
-      "sha256": "48db899ed4f028d524e3f9bc90472ce928ff0d3d37ace9b9824cb3b93e9dc969",
+      "sha256": "1fa16812d0f98d2be327491663ad69104c546a1ebf735e99354d14e9ff97bf65",
       "status": "approved",
       "width": 1000,
       "height": 450,
@@ -10120,7 +10120,7 @@
       "id": "render-CAR171-front-left",
       "kind": "image",
       "path": "media/rendered-cars/car171-front-left.webp",
-      "sha256": "32f80e564aae34efd903a8c23a71c8622860ba28c4d98d4ff8f330c8536c3d80",
+      "sha256": "b720aeda482e2bf0bae532bce99caf8831a0fa8a709c59f12b982530f1352cc8",
       "status": "approved",
       "width": 800,
       "height": 480,
@@ -10214,7 +10214,7 @@
       "id": "render-CAR174-side",
       "kind": "image",
       "path": "media/rendered-cars/car174-side.webp",
-      "sha256": "35cf3db012aaac0b20e01b59af4398ed63d5171db2dce03570c4df28533e76db",
+      "sha256": "aa9ce07485b0e8332b16588991a6ed898674b713fd99b1b2c43c688407e9c321",
       "status": "approved",
       "width": 1000,
       "height": 450,
@@ -10224,7 +10224,7 @@
       "id": "render-CAR174-top",
       "kind": "image",
       "path": "media/rendered-cars/car174-top.webp",
-      "sha256": "db0d34023439cff3e584c5c56ca8a0a24c59cca2fd500e31cde061081e4214be",
+      "sha256": "ff9f905d7d4da2c52b60533ecfc90e749780124ca85acb5c1e16a9cfba2b60b9",
       "status": "approved",
       "width": 1000,
       "height": 450,
@@ -10234,7 +10234,7 @@
       "id": "render-CAR174-front-left",
       "kind": "image",
       "path": "media/rendered-cars/car174-front-left.webp",
-      "sha256": "b1100bb1db369ad404c3cb4bcb3efd6e56a054f46d8a06badd6174204ef9a096",
+      "sha256": "ee5b1381257514f5c614426c60f4b9cb1cb50ba9fac0fb0d905f445d32d76225",
       "status": "approved",
       "width": 800,
       "height": 480,
@@ -10358,15 +10358,15 @@
       "id": "model-CAR182",
       "kind": "model",
       "path": "media/models/car182.glb",
-      "sha256": "bc027bbb9d54a4b2a486064408667308926e536b79d4ffbe2329764d7c2bcbf8",
+      "sha256": "94976b598c7bfb5d4232a5c2b101199db66662d89a76646979213f81822db578",
       "status": "approved",
-      "source": "2020 BMW X5 M Competition; David_Holiday; CC BY 4.0. https://sketchfab.com/3d-models/9b211d525797457e988c903f67d0b753. Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls."
+      "source": "2020 BMW X5 M Competition; David_Holiday; CC BY 4.0. https://sketchfab.com/3d-models/9b211d525797457e988c903f67d0b753. Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Separated the X5 glazing, pearl paint and wheel finishes."
     },
     {
       "id": "render-CAR182-side",
       "kind": "image",
       "path": "media/rendered-cars/car182-side.webp",
-      "sha256": "1a38ef61f1b88aaab94e750ff41a4bd2fcb0782298d70156e229b7e11bf99b0a",
+      "sha256": "901dc226e0ecee10e03a1e3b08ed6bbf854860c3188d830ca371394914c34555",
       "status": "approved",
       "width": 1000,
       "height": 450,
@@ -10376,7 +10376,7 @@
       "id": "render-CAR182-top",
       "kind": "image",
       "path": "media/rendered-cars/car182-top.webp",
-      "sha256": "65566b1d8b7399df690e0550b615fd76b2edbe223d9b39eb29235f377fb39459",
+      "sha256": "018f92ede3c7725ec4203a7f9a857b4c8cfa0611314161e0eca2c025ca8ace6b",
       "status": "approved",
       "width": 1000,
       "height": 450,
@@ -10386,7 +10386,7 @@
       "id": "render-CAR182-front-left",
       "kind": "image",
       "path": "media/rendered-cars/car182-front-left.webp",
-      "sha256": "bd628d7fbb11faccbfad8bf0d4f8390acd87c4d8d2cd353f77bf8431924e237a",
+      "sha256": "7486d19237435ca193bfd4cb9397c3121623e930730feaf1bcc6286338e52ad9",
       "status": "approved",
       "width": 800,
       "height": 480,
@@ -10556,7 +10556,7 @@
       "id": "render-CAR185-side",
       "kind": "image",
       "path": "media/rendered-cars/car185-side.webp",
-      "sha256": "42bef66db7ba1423bce0d305224629e3d80fac2cf24e51757c76736c8432f295",
+      "sha256": "a883245b82b9e8cbf45a253f4c0174780256346a52b2dabb1863f3ad2ae56c7a",
       "status": "approved",
       "width": 1000,
       "height": 450,
@@ -10566,7 +10566,7 @@
       "id": "render-CAR185-top",
       "kind": "image",
       "path": "media/rendered-cars/car185-top.webp",
-      "sha256": "2a75e5cd9d2f6c2ac8d6b2fa07ae30d8c607cddd8e0874bbfee557c992ef9568",
+      "sha256": "9e71e3415ca258542f05231e1b4a8803a4b87eed40b9ef2fd7d2330219a7fc1d",
       "status": "approved",
       "width": 1000,
       "height": 450,
@@ -10576,7 +10576,7 @@
       "id": "render-CAR185-front-left",
       "kind": "image",
       "path": "media/rendered-cars/car185-front-left.webp",
-      "sha256": "618876724c328717e2357d7a377560e077709460461e45944c1099610bbecf72",
+      "sha256": "b4fc2f5e87a9c272d4dd41589d5c33e0f7f1495a678d0753ef5d4de919cb8fb4",
       "status": "approved",
       "width": 800,
       "height": 480,
@@ -10586,7 +10586,7 @@
       "id": "model-play-CAR140",
       "kind": "model",
       "path": "media/models/play/car140.glb",
-      "sha256": "c38e86afd9cf39dfaa160c3eabc76709709737df1f43d47288b4db42db55ed8d",
+      "sha256": "fdb7f89a1dd515bc2a0c24b24fd4c4abd6ab3b6940996c5c91315de5f0678f05",
       "status": "approved",
       "source": "Gameplay LOD derived from https://sketchfab.com/3d-models/none-e83da098149746b5a3ba6f1661645b09; solid surfaces retained, exporter wire overlays removed, compatible static meshes batched, bounded-error simplification, 512px WebP textures and meshopt compression. CC BY 4.0; Randomness."
     },
@@ -10634,7 +10634,7 @@
       "id": "model-play-CAR152",
       "kind": "model",
       "path": "media/models/play/car152.glb",
-      "sha256": "9e89c15a316ce9ebd94fc41fbe67fef289e31573d2bdab8d79cd3e1a3ad23189",
+      "sha256": "6775d9246e3264211f328d4cd6330c35ac914008c4aacf7867997a6bd24013b3",
       "status": "approved",
       "source": "Gameplay LOD derived from https://sketchfab.com/3d-models/none-c3d5dcd8ff724bc88c46760d92fc5188; solid surfaces retained, exporter wire overlays removed, compatible static meshes batched, bounded-error simplification, 512px WebP textures and meshopt compression. CC BY 4.0; vecarz."
     },
@@ -10754,7 +10754,7 @@
       "id": "model-play-CAR182",
       "kind": "model",
       "path": "media/models/play/car182.glb",
-      "sha256": "2fbb96afb1a5b548830dc65505de61b4e97dfb413c594125adbb6216c155f202",
+      "sha256": "c20cf3cbb58483d56443bb7d937c4951da705d342418b6b9a980278dcdef9687",
       "status": "approved",
       "source": "Gameplay LOD derived from https://sketchfab.com/3d-models/9b211d525797457e988c903f67d0b753; solid surfaces retained, exporter wire overlays removed, compatible static meshes batched, bounded-error simplification, 512px WebP textures and meshopt compression. CC BY 4.0; David_Holiday."
     },
@@ -11176,7 +11176,7 @@
       "id": "model-play-CAR30",
       "kind": "model",
       "path": "media/models/play/car30.glb",
-      "sha256": "0c0b476f341c4de9493e2c81d95f435d005ca83516e9fd1fe99dd782cd34ee02",
+      "sha256": "c2316b4cd2ad3f15383f4bcc9e0033eeca8964d0a2aa1afd9aa13a7d5bef8723",
       "status": "approved",
       "source": "Gameplay LOD derived from https://sketchfab.com/3d-models/none-dc99c215b2b147ed920101bce39287ca; solid surfaces retained, exporter wire overlays removed, compatible static meshes batched, bounded-error simplification, 512px WebP textures and meshopt compression. CC BY 4.0; Aaditya1149."
     },
@@ -13447,8 +13447,8 @@
       "path": "media/vehicle-name-CAR119.mp3",
       "kind": "audio",
       "status": "approved",
-      "sha256": "377f5f42deb4b98c54b37ae97582f6c8aee5a0dda2d5014b8cd1e20fa309fc2f",
-      "duration": 3.264,
+      "sha256": "d09a6792e19f491cc44258b0b1c5402551e25c5ced4a28b8c33d1f65d3728841",
+      "duration": 2.712,
       "source": "Offline Kokoro zf_001 (Apache-2.0); content/vehicle-name-audio.json records the exact model, pronunciation and file."
     },
     {
@@ -14276,15 +14276,15 @@
       "id": "model-CAR214",
       "kind": "model",
       "path": "media/models/car214.glb",
-      "sha256": "4aaf6b657a750c5b505e5cce446f505b66f4bea2cbb723fddee35343072d8c1f",
+      "sha256": "8731812bbcb8243b880479d0254bdc2f4965f103dbcd103115e9882cee7f0ae5",
       "status": "approved",
-      "source": "Subaru Forester 2009; Nieve5677; CC BY 4.0. https://sketchfab.com/3d-models/925112ae29514dcf89ccf2fc7020338e. Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls."
+      "source": "Subaru Forester 2009; Nieve5677; CC BY 4.0. https://sketchfab.com/3d-models/925112ae29514dcf89ccf2fc7020338e. Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Added fitted game glazing to the open Forester window frames and toned the silver wheels."
     },
     {
       "id": "render-CAR214-side",
       "kind": "image",
       "path": "media/rendered-cars/car214-side.webp",
-      "sha256": "562a0e37ebb00dc53b8bf6fcda896ac31b064fcdc7cd10b7d01313b9c5a37bdc",
+      "sha256": "e749b782e4d83a1377145bf50ee1ce2b31e8bced673d68c1d3b815b521824b1e",
       "status": "approved",
       "width": 1000,
       "height": 450,
@@ -14294,7 +14294,7 @@
       "id": "render-CAR214-top",
       "kind": "image",
       "path": "media/rendered-cars/car214-top.webp",
-      "sha256": "8c93cff767a92b441d1b9a4f78f0d293a28732532aec08aed3856a6b56f942c3",
+      "sha256": "c31948c0fa31ce2146b5916abe71c21e5d12edc9744648c5ff304535063c3670",
       "status": "approved",
       "width": 1000,
       "height": 450,
@@ -14304,7 +14304,7 @@
       "id": "render-CAR214-front-left",
       "kind": "image",
       "path": "media/rendered-cars/car214-front-left.webp",
-      "sha256": "735af278179e1ada369d6d73e14cda6b047a065b93d744be4ead7c7c50d86752",
+      "sha256": "0ebe93bdc197537e4faf7b9ce8b95a215caa466ae5320e5b5d31314b2607d094",
       "status": "approved",
       "width": 800,
       "height": 480,
@@ -14984,7 +14984,7 @@
       "id": "model-play-CAR214",
       "kind": "model",
       "path": "media/models/play/car214.glb",
-      "sha256": "b60bb663ec77a353f6c1a47acfa34d0275ef8c37c26f7ddba4b8b54242ae35a7",
+      "sha256": "a9bc5d6e7864caa5ca96b62f0eb4917136e7521a67550665702437bd76740de4",
       "status": "approved",
       "source": "Gameplay LOD derived from https://sketchfab.com/3d-models/925112ae29514dcf89ccf2fc7020338e; solid surfaces retained, exporter wire overlays removed, compatible static meshes batched, bounded-error simplification, 512px WebP textures and meshopt compression. CC BY 4.0; Nieve5677."
     },
@@ -15812,15 +15812,15 @@
       "id": "model-CAR238",
       "kind": "model",
       "path": "media/models/car238.glb",
-      "sha256": "21ca13edaef45057cd4b27ec713fea2c6c0efe89a08ace3a09e2e96e8ced59ff",
+      "sha256": "921e8e245989ae89bb4510af18591fb827d225b76e2610f9fff9255e0f881e44",
       "status": "approved",
-      "source": "BMW X1 2013; Merc_TV; CC BY 4.0. https://sketchfab.com/3d-models/bmw-x1-2013-302b32456b054dbdb5b72a08aca2bb80. Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression."
+      "source": "BMW X1 2013; Merc_TV; CC BY 4.0. https://sketchfab.com/3d-models/bmw-x1-2013-302b32456b054dbdb5b72a08aca2bb80. Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Adjusted X1 glass tint and alloy reflections."
     },
     {
       "id": "render-CAR238-side",
       "kind": "image",
       "path": "media/rendered-cars/car238-side.webp",
-      "sha256": "1ddb1e66f74c795a5d0230b9f5165f97547d0c7573169e157c6835aa5cd8f559",
+      "sha256": "104f8e10966ea03e4eee375ad8b0246563acec5333ff319d5e5842602a82acd5",
       "status": "approved",
       "width": 1000,
       "height": 450,
@@ -15830,7 +15830,7 @@
       "id": "render-CAR238-top",
       "kind": "image",
       "path": "media/rendered-cars/car238-top.webp",
-      "sha256": "6c193069e93f58fd5e0aacb20dba26aed5b6f1c2dfee9672d785f583e0a8fa05",
+      "sha256": "1cb58937dcfb0088c756ec2097ab514e08b84f051efcb7c82ec03b9c6b15d41f",
       "status": "approved",
       "width": 1000,
       "height": 450,
@@ -15840,7 +15840,7 @@
       "id": "render-CAR238-front-left",
       "kind": "image",
       "path": "media/rendered-cars/car238-front-left.webp",
-      "sha256": "7c6ed48e6c56e9077d9614b0bfd93932f4575ff6202afe3bfc78eb79a727c9b5",
+      "sha256": "ff6174f98e017302763c80ed8a8287b8c350f59c19b22c93da70419129845ed1",
       "status": "approved",
       "width": 800,
       "height": 480,
@@ -16876,15 +16876,15 @@
       "id": "model-CAR277",
       "kind": "model",
       "path": "media/models/car277.glb",
-      "sha256": "022d751b1edf4271906f1223ac5f6f8dbaff19c356907949cc172fd5b8d45e82",
+      "sha256": "10e78224eb7959f76f02d468645e91a91b276b05a2f63eed79fb22a5e2700503",
       "status": "approved",
-      "source": "Nissan Frontier/Navara; David_Holiday; CC BY 4.0. https://sketchfab.com/3d-models/nissan-frontiernavara-144b72c190b54463a29e0fe0075824fa. Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Restored dark rubber and glass contrast using separate surfaces already present in the source model."
+      "source": "Nissan Frontier/Navara; David_Holiday; CC BY 4.0. https://sketchfab.com/3d-models/nissan-frontiernavara-144b72c190b54463a29e0fe0075824fa. Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Restored dark rubber and glass contrast using separate surfaces already present in the source model. Separated Frontier glazing, alloy, rubber and step finishes."
     },
     {
       "id": "render-CAR277-side",
       "kind": "image",
       "path": "media/rendered-cars/car277-side.webp",
-      "sha256": "3c7782f9671ede7debde25727c8ba26476e58c0f860ee3a8814b58a71ae133ad",
+      "sha256": "809572a4295e463e2c02239de3ad0233352adac9ccea800f096f5cb77f8e143e",
       "status": "approved",
       "width": 1000,
       "height": 450,
@@ -16894,7 +16894,7 @@
       "id": "render-CAR277-top",
       "kind": "image",
       "path": "media/rendered-cars/car277-top.webp",
-      "sha256": "bc25acf170100832ce51f7230934e2cb85b1838b28401b75df433b4ed6738729",
+      "sha256": "18f79906807f957ae51eb1a6d9982b2d41cebfd36f0c24a6dc138a58c92803bd",
       "status": "approved",
       "width": 1000,
       "height": 450,
@@ -16904,7 +16904,7 @@
       "id": "render-CAR277-front-left",
       "kind": "image",
       "path": "media/rendered-cars/car277-front-left.webp",
-      "sha256": "aedcd9c77401a88bc8ac818786c7634d0503de7e72ac50780e0d50dd17d38cbe",
+      "sha256": "10ea7eaef8d6e9f8cd1b35fe7beee925b624575309ee0027f88fc37cfdf8e421",
       "status": "approved",
       "width": 800,
       "height": 480,
@@ -17432,7 +17432,7 @@
       "id": "model-play-CAR238",
       "kind": "model",
       "path": "media/models/play/car238.glb",
-      "sha256": "75bae029ec6e0fac9ae9f7a5c7dd9b87d8e3b222b9d2f53c77f9714763850c5d",
+      "sha256": "e340538dded88309c8a6d1bb897efcebd4cff1d75db64e70ec9f4329f3b944a4",
       "status": "approved",
       "source": "Gameplay LOD derived from https://sketchfab.com/3d-models/bmw-x1-2013-302b32456b054dbdb5b72a08aca2bb80; solid surfaces retained, exporter wire overlays removed, compatible static meshes batched, bounded-error simplification, 512px WebP textures and meshopt compression. CC BY 4.0; Merc_TV."
     },
@@ -17656,7 +17656,7 @@
       "id": "model-play-CAR277",
       "kind": "model",
       "path": "media/models/play/car277.glb",
-      "sha256": "4090dc73a6fdaea48020071ee2ceb25f4d46039d4a58befc18f1299ea8761457",
+      "sha256": "970d56fe0a0bc22643ad07c180fb29a37564e69de735a6af7d75822eaf11fa29",
       "status": "approved",
       "source": "Gameplay LOD derived from https://sketchfab.com/3d-models/nissan-frontiernavara-144b72c190b54463a29e0fe0075824fa; solid surfaces retained, exporter wire overlays removed, compatible static meshes batched, bounded-error simplification, 512px WebP textures and meshopt compression. CC BY 4.0; David_Holiday."
     },
@@ -18123,14 +18123,14 @@
         {
           "id": "wheel",
           "zh": "车轮",
-          "x": 0.25,
-          "y": 0.77
+          "x": 0.228,
+          "y": 0.6823111111111112
         },
         {
           "id": "door",
           "zh": "车门",
           "x": 0.5,
-          "y": 0.5484251434697985
+          "y": 0.5484251434697986
         },
         {
           "id": "light",
@@ -18144,14 +18144,14 @@
         {
           "id": "wheel",
           "zh": "车轮",
-          "x": 0.25,
-          "y": 0.77
+          "x": 0.228,
+          "y": 0.6823111111111112
         },
         {
           "id": "door",
           "zh": "车门",
           "x": 0.5,
-          "y": 0.5484251434697985
+          "y": 0.5484251434697986
         },
         {
           "id": "light",
@@ -18165,14 +18165,14 @@
         "top": "render-CAR05-top",
         "wheels": [
           {
-            "x": 0.25,
-            "y": 0.77,
-            "r": 0.09
+            "x": 0.228,
+            "y": 0.6823111111111112,
+            "r": 0.048960000000000004
           },
           {
-            "x": 0.75,
-            "y": 0.77,
-            "r": 0.09
+            "x": 0.7605,
+            "y": 0.6855111111111112,
+            "r": 0.04751999999999999
           }
         ]
       },
@@ -18492,7 +18492,7 @@
       "model": "Vantage",
       "edition": "真实量产车型的游戏外观",
       "color": "British racing green",
-      "reference": "https://www.astonmartin.com/en/models/vantage",
+      "reference": "https://www.astonmartin.com/en/models/vantage-coupe",
       "status": "reviewed",
       "image": "play-CAR08-side",
       "audio": "name-CAR08",
@@ -18860,7 +18860,7 @@
       "model": "GT Coupé",
       "edition": "真实量产车型的游戏外观",
       "color": "cherry red",
-      "reference": "https://www.mercedes-amg.com/en/vehicles/gt/coupe.html",
+      "reference": "https://www.mercedes-amg.com/en/gt-coupe",
       "status": "reviewed",
       "image": "play-CAR10-side",
       "audio": "vehicle-name-CAR10",
@@ -19044,7 +19044,7 @@
       "model": "R8 Coupé",
       "edition": "真实量产车型的游戏外观",
       "color": "sky blue",
-      "reference": "https://www.audi-mediacenter.com/en/audi-r8-23",
+      "reference": "https://www.audi.com/en/audi-r8-2006-2024-16376",
       "status": "reviewed",
       "image": "play-CAR11-side",
       "audio": "vehicle-name-CAR11",
@@ -19228,7 +19228,7 @@
       "model": "GR Supra",
       "edition": "真实量产车型的游戏外观",
       "color": "scarlet red",
-      "reference": "https://www.toyota.com/grsupra/",
+      "reference": "https://pressroom.toyota.com/vehicle/2026-toyota-gr-supra/",
       "status": "reviewed",
       "image": "play-CAR14-side",
       "audio": "vehicle-name-CAR14",
@@ -19412,7 +19412,7 @@
       "model": "GR86",
       "edition": "真实量产车型的游戏外观",
       "color": "pearl white",
-      "reference": "https://www.toyota.com/gr86/",
+      "reference": "https://pressroom.toyota.com/vehicle/2026-toyota-gr86/",
       "status": "reviewed",
       "image": "play-CAR15-side",
       "audio": "vehicle-name-CAR15",
@@ -20574,7 +20574,7 @@
       "model": "i8",
       "edition": "真实量产车型的游戏外观",
       "color": "white and cyan accents",
-      "reference": "https://www.press.bmwgroup.com/canada/article/attachment/T0310099EN/453341",
+      "reference": "https://www.press.bmwgroup.com/united-kingdom/article/detail/T0265632EN_GB/bmw-i8-and-i3-showcased-in-the-capital",
       "status": "reviewed",
       "image": "render-CAR30-side",
       "audio": "vehicle-name-CAR30",
@@ -21089,7 +21089,7 @@
       "model": "Centenario LP 770-4",
       "edition": "真实量产车型的游戏外观",
       "color": "#d8b764",
-      "reference": "https://www.lamborghini.com/en-en/history",
+      "reference": "https://www.lamborghini.com/en-en/history/few-off/centenario",
       "status": "reviewed",
       "audio": "vehicle-name-CAR39",
       "observation": "拖动旋转这辆独立建模的跑车，看看前后和两侧。",
@@ -21286,7 +21286,7 @@
       "model": "F40",
       "edition": "真实量产车型的游戏外观",
       "color": "#d8b764",
-      "reference": "https://www.ferrari.com/en-US/corporate/articles/the-new-supercars-exhibition-opens-at-the-enzo-ferrari-museum-in-modena",
+      "reference": "https://www.ferrari.com/en-EN/auto/f40",
       "status": "reviewed",
       "audio": "vehicle-name-CAR43",
       "observation": "拖动旋转这辆独立建模的跑车，看看前后和两侧。",
@@ -21483,7 +21483,7 @@
       "model": "599 GTO",
       "edition": "真实量产车型的游戏外观",
       "color": "#d8b764",
-      "reference": "https://cdn.ferrari.com/cms/network/media/pdf/2023_08_02%20-%20Ferrari%20-%20Q2%202023%20Results%20Presentation.pdf",
+      "reference": "https://www.ferrari.com/en-EN/auto/599-gto",
       "status": "reviewed",
       "audio": "vehicle-name-CAR45",
       "observation": "拖动旋转这辆独立建模的跑车，看看前后和两侧。",
@@ -21902,7 +21902,7 @@
       "model": "Veyron",
       "edition": "真实量产车型的游戏外观",
       "color": "#d8b764",
-      "reference": "https://www.bugatti.com/en/models/veyron",
+      "reference": "https://newsroom.bugatti.com/api/en/press-releases/pdf/bugatti-w16-engine-the-last-of-its-kind",
       "status": "reviewed",
       "audio": "vehicle-name-CAR60",
       "observation": "拖动旋转这辆独立建模的跑车，看看前后和两侧。",
@@ -22132,8 +22132,8 @@
         {
           "id": "wheel",
           "zh": "车轮",
-          "x": 0.23490109410596377,
-          "y": 0.6001490945296446
+          "x": 0.1855,
+          "y": 0.6818666666666667
         },
         {
           "id": "door",
@@ -22152,8 +22152,8 @@
         {
           "id": "wheel",
           "zh": "车轮",
-          "x": 0.23490109410596377,
-          "y": 0.6001490945296446
+          "x": 0.1855,
+          "y": 0.6818666666666667
         },
         {
           "id": "door",
@@ -22213,14 +22213,14 @@
         "top": "render-CAR65-top",
         "wheels": [
           {
-            "x": 0.23490109410596377,
-            "y": 0.6001490945296446,
-            "r": 0.12
+            "x": 0.1855,
+            "y": 0.6818666666666667,
+            "r": 0.04416
           },
           {
-            "x": 0.788850685931006,
-            "y": 0.6055787343045447,
-            "r": 0.12
+            "x": 0.752,
+            "y": 0.6715555555555556,
+            "r": 0.0528
           }
         ]
       },
@@ -22346,7 +22346,7 @@
       "model": "MR2 (W20)",
       "edition": "真实量产车型的游戏外观",
       "color": "#d8b764",
-      "reference": "https://www.toyota-global.com/company/history_of_toyota/75years/data/automotive_business/products_technology/vehicle_lineage_chart/origin/",
+      "reference": "https://global.toyota/en/detail/7838423",
       "status": "reviewed",
       "audio": "vehicle-name-CAR85",
       "observation": "拖动旋转这辆独立建模的跑车，看看前后和两侧。",
@@ -22354,8 +22354,8 @@
         {
           "id": "wheel",
           "zh": "车轮",
-          "x": 0.25,
-          "y": 0.77
+          "x": 0.236,
+          "y": 0.7049777777777778
         },
         {
           "id": "door",
@@ -22374,8 +22374,8 @@
         {
           "id": "wheel",
           "zh": "车轮",
-          "x": 0.25,
-          "y": 0.77
+          "x": 0.236,
+          "y": 0.7049777777777778
         },
         {
           "id": "door",
@@ -22435,14 +22435,14 @@
         "top": "render-CAR85-top",
         "wheels": [
           {
-            "x": 0.25,
-            "y": 0.77,
-            "r": 0.09
+            "x": 0.236,
+            "y": 0.7049777777777778,
+            "r": 0.053759999999999995
           },
           {
-            "x": 0.75,
-            "y": 0.77,
-            "r": 0.09
+            "x": 0.77,
+            "y": 0.704,
+            "r": 0.054
           }
         ]
       },
@@ -22568,7 +22568,7 @@
       "model": "Integra Type R (DB8)",
       "edition": "真实量产车型的游戏外观",
       "color": "#d8b764",
-      "reference": "https://global.honda/jp/SOUNDSITTER/pdf/syasyu.pdf",
+      "reference": "https://www.honda.co.jp/factbook/auto/INTEGRA/19950824/in95-011.html",
       "status": "reviewed",
       "audio": "vehicle-name-CAR98",
       "observation": "拖动旋转这辆独立建模的跑车，看看前后和两侧。",
@@ -22679,7 +22679,7 @@
       "model": "NSX (1990)",
       "edition": "真实量产车型的游戏外观",
       "color": "#d8b764",
-      "reference": "https://global.honda/jp/SOUNDSITTER/pdf/syasyu.pdf",
+      "reference": "https://global.honda/en/heritage/episodes/1990thensx.html",
       "status": "reviewed",
       "audio": "vehicle-name-CAR99",
       "observation": "拖动旋转这辆独立建模的跑车，看看前后和两侧。",
@@ -22901,7 +22901,7 @@
       "model": "M4 CSL",
       "edition": "真实量产车型的游戏外观",
       "color": "#d8b764",
-      "reference": "https://www.bmw-m.com/en/topics/magazine-article-pool/bmw-m4-csl.html",
+      "reference": "https://www.press.bmwgroup.com/global/article/detail/T0386533EN/the-all-new-bmw-m4-csl-the-re-edition-of-a-legend",
       "status": "reviewed",
       "audio": "vehicle-name-CAR105",
       "observation": "拖动旋转这辆独立建模的跑车，看看前后和两侧。",
@@ -23234,7 +23234,7 @@
       "model": "300 SL",
       "edition": "真实量产车型的游戏外观",
       "color": "#d8b764",
-      "reference": "https://www.mercedes-benz.com/en/innovation/milestones/mercedes-benz-300-sl-gullwing/",
+      "reference": "https://media.mercedes-benz.com/en/article/35d4b3c7-87e9-4c0a-a536-7c4964268f72",
       "status": "reviewed",
       "audio": "vehicle-name-CAR113",
       "observation": "拖动旋转这辆独立建模的跑车，看看前后和两侧。",
@@ -23345,7 +23345,7 @@
       "model": "RS5",
       "edition": "真实量产车型的游戏外观",
       "color": "#d8b764",
-      "reference": "https://uploads.audi-mediacenter.com/system/production/uploaded_files/16690/file/b6992f5100845cdcaeeb75349744429acdc83c82/enBasisInfo_Audi_RS_5.pdf?1586349672=&disposition=attachment",
+      "reference": "https://www.audi-press.jp/press-releases/2017/b7rqqm0000005sq8.html",
       "status": "reviewed",
       "audio": "vehicle-name-CAR118",
       "observation": "拖动旋转这辆独立建模的跑车，看看前后和两侧。",
@@ -23450,10 +23450,10 @@
     },
     {
       "id": "CAR119",
-      "name": "雪佛兰 Camaro (1970)",
+      "name": "雪佛兰 Camaro",
       "zhBrand": "雪佛兰",
       "brand": "Chevrolet",
-      "model": "Camaro (1970)",
+      "model": "Camaro",
       "edition": "真实量产车型的游戏外观",
       "color": "#d8b764",
       "reference": "https://www.chevrolet.com/legacy/camaro",
@@ -23912,8 +23912,8 @@
         {
           "id": "wheel",
           "zh": "车轮",
-          "x": 0.25,
-          "y": 0.77
+          "x": 0.2175,
+          "y": 0.6771555555555556
         },
         {
           "id": "door",
@@ -23925,15 +23925,15 @@
           "id": "light",
           "zh": "车灯",
           "x": 0.9318181818181818,
-          "y": 0.6082574140632353
+          "y": 0.6082574140632352
         }
       ],
       "showcaseHotspots": [
         {
           "id": "wheel",
           "zh": "车轮",
-          "x": 0.25,
-          "y": 0.77
+          "x": 0.2175,
+          "y": 0.6771555555555556
         },
         {
           "id": "door",
@@ -23945,7 +23945,7 @@
           "id": "light",
           "zh": "车灯",
           "x": 0.9318181818181818,
-          "y": 0.6082574140632353
+          "y": 0.6082574140632352
         }
       ],
       "game": {
@@ -23953,14 +23953,14 @@
         "top": "render-CAR140-top",
         "wheels": [
           {
-            "x": 0.25,
-            "y": 0.77,
-            "r": 0.09
+            "x": 0.2175,
+            "y": 0.6771555555555556,
+            "r": 0.05328
           },
           {
-            "x": 0.75,
-            "y": 0.77,
-            "r": 0.09
+            "x": 0.7425,
+            "y": 0.6771555555555556,
+            "r": 0.05328
           }
         ]
       },
@@ -25032,8 +25032,8 @@
         {
           "id": "wheel",
           "zh": "车轮",
-          "x": 0.25,
-          "y": 0.77
+          "x": 0.209,
+          "y": 0.74
         },
         {
           "id": "door",
@@ -25044,16 +25044,16 @@
         {
           "id": "light",
           "zh": "车灯",
-          "x": 0.9318181818181819,
-          "y": 0.6354503501646945
+          "x": 0.9318181818181818,
+          "y": 0.6354503501646944
         }
       ],
       "showcaseHotspots": [
         {
           "id": "wheel",
           "zh": "车轮",
-          "x": 0.25,
-          "y": 0.77
+          "x": 0.209,
+          "y": 0.74
         },
         {
           "id": "door",
@@ -25064,8 +25064,8 @@
         {
           "id": "light",
           "zh": "车灯",
-          "x": 0.9318181818181819,
-          "y": 0.6354503501646945
+          "x": 0.9318181818181818,
+          "y": 0.6354503501646944
         }
       ],
       "game": {
@@ -25073,14 +25073,14 @@
         "top": "render-CAR163-top",
         "wheels": [
           {
-            "x": 0.25,
-            "y": 0.77,
-            "r": 0.09
+            "x": 0.209,
+            "y": 0.74,
+            "r": 0.06
           },
           {
-            "x": 0.75,
-            "y": 0.77,
-            "r": 0.09
+            "x": 0.768,
+            "y": 0.7389333333333333,
+            "r": 0.06048
           }
         ]
       },
@@ -25480,8 +25480,8 @@
         {
           "id": "wheel",
           "zh": "车轮",
-          "x": 0.10217819047569976,
-          "y": 0.6310548306792465
+          "x": 0.2475,
+          "y": 0.7126222222222223
         },
         {
           "id": "door",
@@ -25500,8 +25500,8 @@
         {
           "id": "wheel",
           "zh": "车轮",
-          "x": 0.10217819047569976,
-          "y": 0.6310548306792465
+          "x": 0.2475,
+          "y": 0.7126222222222223
         },
         {
           "id": "door",
@@ -25521,14 +25521,14 @@
         "top": "render-CAR171-top",
         "wheels": [
           {
-            "x": 0.10217819047569976,
-            "y": 0.6310548306792465,
-            "r": 0.10992770649715874
+            "x": 0.2475,
+            "y": 0.7126222222222223,
+            "r": 0.05232
           },
           {
-            "x": 0.8819856460927302,
-            "y": 0.5941154040227113,
-            "r": 0.12
+            "x": 0.8015,
+            "y": 0.7136,
+            "r": 0.050879999999999995
           }
         ]
       },
@@ -25694,7 +25694,7 @@
       "productionStatus": "production",
       "edition": "真实量产车型的游戏外观",
       "color": "#d8b764",
-      "reference": "https://www.gm.com/heritage/archive/vehicle-information-kits",
+      "reference": "https://www.gm.com/heritage/collection/buick/1953-buick-skylark",
       "status": "reviewed",
       "audio": "vehicle-name-CAR173",
       "observation": "转动看看真实车型的游戏模型，再带它去洗车、停车和装配。",
@@ -25816,8 +25816,8 @@
         {
           "id": "wheel",
           "zh": "车轮",
-          "x": 0.20511638638590707,
-          "y": 0.7583195911353975
+          "x": 0.2695,
+          "y": 0.7697777777777777
         },
         {
           "id": "door",
@@ -25836,8 +25836,8 @@
         {
           "id": "wheel",
           "zh": "车轮",
-          "x": 0.20511638638590707,
-          "y": 0.7583195911353975
+          "x": 0.2695,
+          "y": 0.7697777777777777
         },
         {
           "id": "door",
@@ -25857,14 +25857,14 @@
         "top": "render-CAR174-top",
         "wheels": [
           {
-            "x": 0.20511638638590707,
-            "y": 0.7583195911353975,
-            "r": 0.12
+            "x": 0.2695,
+            "y": 0.7697777777777777,
+            "r": 0.0696
           },
           {
-            "x": 0.7302270990769253,
-            "y": 0.7043110030992924,
-            "r": 0.12
+            "x": 0.7945,
+            "y": 0.7687111111111111,
+            "r": 0.07008
           }
         ]
       },
@@ -25918,7 +25918,7 @@
       "productionStatus": "production",
       "edition": "真实量产车型的游戏外观",
       "color": "#d8b764",
-      "reference": "https://www.lexus.com/models/ES",
+      "reference": "https://pressroom.lexus.com/vehicle/2025-lexus-es/",
       "status": "reviewed",
       "audio": "vehicle-name-CAR177",
       "observation": "转动看看真实车型的游戏模型，再带它去洗车、停车和装配。",
@@ -26376,8 +26376,8 @@
         {
           "id": "wheel",
           "zh": "车轮",
-          "x": 0.25,
-          "y": 0.77
+          "x": 0.2495,
+          "y": 0.6997333333333333
         },
         {
           "id": "door",
@@ -26396,8 +26396,8 @@
         {
           "id": "wheel",
           "zh": "车轮",
-          "x": 0.25,
-          "y": 0.77
+          "x": 0.2495,
+          "y": 0.6997333333333333
         },
         {
           "id": "door",
@@ -26417,14 +26417,14 @@
         "top": "render-CAR185-top",
         "wheels": [
           {
-            "x": 0.25,
-            "y": 0.77,
-            "r": 0.09
+            "x": 0.2495,
+            "y": 0.6997333333333333,
+            "r": 0.05712
           },
           {
-            "x": 0.75,
-            "y": 0.77,
-            "r": 0.09
+            "x": 0.7385,
+            "y": 0.6997333333333333,
+            "r": 0.05712
           }
         ]
       },
@@ -29726,7 +29726,7 @@
       "productionStatus": "production",
       "edition": "真实量产车型的游戏外观",
       "color": "#ffffff",
-      "reference": "https://www.audi.com/en/search?query=Audi%20A4%20Avant",
+      "reference": "https://www.audi.com/en/audi-a4-avant-25",
       "status": "reviewed",
       "audio": "vehicle-name-CAR234",
       "observation": "转动看看真实车型的游戏模型，再带它去洗车、停车和装配。",
@@ -30398,7 +30398,7 @@
       "productionStatus": "production",
       "edition": "真实量产车型的游戏外观",
       "color": "#1a1a1a",
-      "reference": "https://www.chevrolet.com/support/vehicle/manuals-guides",
+      "reference": "https://www.chevrolet.com/support/vehicle/manuals-guides?model=Cruze&year=2017",
       "status": "reviewed",
       "audio": "vehicle-name-CAR240",
       "observation": "转动看看真实车型的游戏模型，再带它去洗车、停车和装配。",
@@ -30510,7 +30510,7 @@
       "productionStatus": "production",
       "edition": "真实量产车型的游戏外观",
       "color": "#c2c4c1",
-      "reference": "https://www.gm.com/heritage/archive/vehicle-information-kits",
+      "reference": "https://www.gm.com/content/dam/company/no_search/heritage-archive-docs/vehicle-information-kits/chevrolet/1967-Chevrolet.pdf",
       "status": "reviewed",
       "audio": "vehicle-name-CAR241",
       "observation": "转动看看真实车型的游戏模型，再带它去洗车、停车和装配。",
@@ -30622,7 +30622,7 @@
       "productionStatus": "production",
       "edition": "真实量产车型的游戏外观",
       "color": "#828184",
-      "reference": "https://www.media.stellantis.com/em-en/chrysler",
+      "reference": "https://www.chrysler.com/history.html",
       "status": "reviewed",
       "audio": "vehicle-name-CAR242",
       "observation": "转动看看真实车型的游戏模型，再带它去洗车、停车和装配。",
@@ -30958,7 +30958,7 @@
       "productionStatus": "production",
       "edition": "真实量产车型的游戏外观",
       "color": "#e6cc8f",
-      "reference": "https://www.media.stellantis.com/br-pt/fiat",
+      "reference": "https://www.media.stellantis.com/br-pt/fiat/press/fiat-147-50-anos-do-modelo-que-transformou-a-industria-automotiva-brasileira",
       "status": "reviewed",
       "audio": "vehicle-name-CAR246",
       "observation": "转动看看真实车型的游戏模型，再带它去洗车、停车和装配。",
@@ -31070,7 +31070,7 @@
       "productionStatus": "production",
       "edition": "真实量产车型的游戏外观",
       "color": "#fcfcfc",
-      "reference": "https://www.media.stellantis.com/em-en/fiat",
+      "reference": "https://www.media.stellantis.com/uk-en/fiat/press/new-fiat-bravo-in-uk",
       "status": "reviewed",
       "audio": "vehicle-name-CAR247",
       "observation": "转动看看真实车型的游戏模型，再带它去洗车、停车和装配。",
@@ -31182,7 +31182,7 @@
       "productionStatus": "production",
       "edition": "真实量产车型的游戏外观",
       "color": "#c8c8c8",
-      "reference": "https://www.media.stellantis.com/em-en/fiat",
+      "reference": "https://www.media.stellantis.com/uk-en/fiat/press/new-fiat-idea-in-uk",
       "status": "reviewed",
       "audio": "vehicle-name-CAR248",
       "observation": "转动看看真实车型的游戏模型，再带它去洗车、停车和装配。",
@@ -32078,7 +32078,7 @@
       "productionStatus": "production",
       "edition": "真实量产车型的游戏外观",
       "color": "#f7f7f7",
-      "reference": "https://www.media.stellantis.com/em-en/peugeot/search?search=Peugeot%20206",
+      "reference": "https://www.media.stellantis.com/de-de/peugeot/press/peugeot-206-schreibt-geschichte-kleinwagen-bestseller-als-bisher-erfolgreichste-lowenbaureihe",
       "status": "reviewed",
       "audio": "vehicle-name-CAR261",
       "observation": "转动看看真实车型的游戏模型，再带它去洗车、停车和装配。",
@@ -33198,7 +33198,7 @@
       "productionStatus": "production",
       "edition": "真实量产车型的游戏外观",
       "color": "#bebebe",
-      "reference": "https://www.media.stellantis.com/em-en/peugeot/search?search=Peugeot%20405",
+      "reference": "https://www.media.stellantis.com/uk-en/peugeot/press/the-peugeot-405-t16-the-predecessor-of-the-new-508-peugeot-sport-engineered-and-the-greatest-embodiment-of-the-1990-s-sports-saloon",
       "status": "reviewed",
       "audio": "vehicle-name-CAR275",
       "observation": "转动看看真实车型的游戏模型，再带它去洗车、停车和装配。",

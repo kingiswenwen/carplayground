@@ -45,7 +45,7 @@ Authored proportions and textures retained; bounded-error mesh simplification, W
 ## CAR30 · 宝马 i8
 
 [Bmw I8](https://sketchfab.com/3d-models/none-dc99c215b2b147ed920101bce39287ca) · [Aaditya1149](https://sketchfab.com/Aaditya1149) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
-Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls.
+Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Smoothed the i8 body normals and restored dark glazing in place of opaque white glazing.
 
 ## CAR31 · 兰博基尼 Countach
 
@@ -152,7 +152,7 @@ Authored proportions and textures retained; bounded-error mesh simplification, W
 [Audi RS5](https://sketchfab.com/3d-models/none-75d636ab26b1423ca61ffd0fd758fd0a) · [WillisChiejina](https://sketchfab.com/WillisChiejina) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
 Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls.
 
-## CAR119 · 雪佛兰 Camaro (1970)
+## CAR119 · 雪佛兰 Camaro
 
 [1970 Chevrolet Camaro](https://sketchfab.com/3d-models/789b0af67d994306b967facf75ab2e01) · [DisneyCars](https://sketchfab.com/supercarmodels) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
 Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls.
@@ -175,7 +175,7 @@ Authored proportions and textures retained; bounded-error mesh simplification, W
 ## CAR140 · 法拉利 288 GTO
 
 [Ferrari 288 GTO](https://sketchfab.com/3d-models/none-e83da098149746b5a3ba6f1661645b09) · [Randomness](https://sketchfab.com/throwbackthursdaymodels) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
-Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls.
+Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Restored satin alloy shading on the five-spoke GTO rims.
 
 ## CAR141 · 法拉利 Roma
 
@@ -205,7 +205,7 @@ Authored proportions and textures retained; bounded-error mesh simplification, W
 ## CAR152 · 三菱 Lancer Evolution VI
 
 [Mitsubishi Lancer Evolution 6  | www.vecarz.com](https://sketchfab.com/3d-models/none-c3d5dcd8ff724bc88c46760d92fc5188) · [vecarz](https://sketchfab.com/heynic) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
-Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls.
+Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Reduced the green tint of the Lancer glass to retain a view of the interior.
 
 ## CAR158 · 劳斯莱斯 Phantom
 
@@ -280,7 +280,7 @@ Authored proportions and textures retained; bounded-error mesh simplification, W
 ## CAR182 · 宝马 X5 M Competition
 
 [2020 BMW X5 M Competition](https://sketchfab.com/3d-models/9b211d525797457e988c903f67d0b753) · [David_Holiday](https://sketchfab.com/David_Holiday) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
-Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls.
+Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Separated the X5 glazing, pearl paint and wheel finishes.
 
 ## CAR08 · 阿斯顿·马丁 Vantage
 
@@ -395,7 +395,7 @@ Authored proportions and textures retained; bounded-error mesh simplification, W
 ## CAR214 · 斯巴鲁 森林人
 
 [Subaru Forester 2009](https://sketchfab.com/3d-models/925112ae29514dcf89ccf2fc7020338e) · [Nieve5677](https://sketchfab.com/niev) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
-Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls.
+Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Added fitted game glazing to the open Forester window frames and toned the silver wheels.
 
 ## CAR215 · 铃木 Carry
 
@@ -500,7 +500,7 @@ Preserved body geometry and texture appearance. Removed non-triangle primitives 
 ## CAR238 · 宝马 X1
 
 [BMW X1 2013](https://sketchfab.com/3d-models/bmw-x1-2013-302b32456b054dbdb5b72a08aca2bb80) · [Merc_TV](https://sketchfab.com/szymonpasterczyk) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
-Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression.
+Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Adjusted X1 glass tint and alloy reflections.
 
 ## CAR239 · 雪佛兰 S10
 
@@ -640,7 +640,7 @@ Preserved body geometry and texture appearance. Removed non-triangle primitives 
 ## CAR277 · 日产 Frontier
 
 [Nissan Frontier/Navara](https://sketchfab.com/3d-models/nissan-frontiernavara-144b72c190b54463a29e0fe0075824fa) · [David_Holiday](https://sketchfab.com/David_Holiday) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
-Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Restored dark rubber and glass contrast using separate surfaces already present in the source model.
+Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Restored dark rubber and glass contrast using separate surfaces already present in the source model. Separated Frontier glazing, alloy, rubber and step finishes.
 
 ## CAR278 · 本田 City
 

@@ -1,4 +1,5 @@
-import {ViewerPaint} from './ViewerPaint';
+import {makeContactShadow,fitContactShadow} from './contact-shadow';
+import {ViewerPaint,viewerPaintSelection} from './ViewerPaint';
 import * as T from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
@@ -8,28 +9,10 @@ import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {toCreasedNormals} from 'three/addons/utils/BufferGeometryUtils.js';
 import {assetUrl} from '../domain/content';
 import type {VehicleModelSpec} from '../domain/vehicle-models';
-import {disposeModel,fitModel,frameModel} from './model';
+import {disposeModel,fitRoadVehicle,frameModel} from './model';
 import {isVehicleLampName} from './part-names';
 import {paintHex, type ShowroomPaint} from '../domain/showroom-paint';
 import {MIN_VEHICLE_ZOOM, MAX_VEHICLE_ZOOM, VEHICLE_ZOOM_STEP} from '../domain/vehicle-view';
-
-function makeContactShadow(){
- const size=64, pixels=new Uint8Array(size*size*4);
- for(let y=0;y<size;y++)for(let x=0;x<size;x++){
-  const radius=Math.hypot((x+.5)*2/size-1,(y+.5)*2/size-1);
-  const feather=T.MathUtils.clamp((1-radius)/.76,0,1);
-  const index=(y*size+x)*4;
-  pixels[index]=pixels[index+1]=pixels[index+2]=255;
-  pixels[index+3]=Math.round(255*feather*feather);
- }
- const texture=new T.DataTexture(pixels,size,size);
- texture.minFilter=T.LinearFilter;texture.magFilter=T.LinearFilter;texture.needsUpdate=true;
- const shadow=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({
-  color:'#504438',map:texture,transparent:true,opacity:.33,depthWrite:false,toneMapped:false,
- }));
- shadow.rotation.x=-Math.PI/2;shadow.position.y=-.005;shadow.visible=false;
- return shadow;
-}
 
 /** One context and studio per viewer. Changing cars replaces only the vehicle. */
 export class VehicleRenderer{
@@ -38,7 +21,7 @@ export class VehicleRenderer{
  private camera=new T.OrthographicCamera(-3,3,2,-2,.1,60);
  private controls:OrbitControls;
  private observer:ResizeObserver;
- private floor=new T.Mesh(new T.PlaneGeometry(30,30),new T.ShadowMaterial({color:'#30483e',opacity:.23}));
+ private floor=new T.Mesh(new T.PlaneGeometry(30,30),new T.ShadowMaterial({color:'#383632',opacity:.17}));
  private contactShadow=makeContactShadow();
  private environment?:T.WebGLRenderTarget;
  private root?:T.Group;
@@ -75,8 +58,11 @@ export class VehicleRenderer{
   this.scene.environmentIntensity=.6;
   this.scene.add(new T.HemisphereLight('#f5faff','#cfc4ad',1.0));
   const sun=new T.DirectionalLight('#fff8ee',1.45);sun.position.set(3,7,4);sun.castShadow=true;sun.shadow.mapSize.set(512,512);
-  Object.assign(sun.shadow.camera,{left:-4,right:4,top:4,bottom:-4,near:.1,far:20});sun.shadow.normalBias=.012;sun.shadow.bias=-.0001;this.scene.add(sun);
+  Object.assign(sun.shadow.camera,{left:-4,right:4,top:4,bottom:-4,near:.1,far:20});sun.shadow.radius=2;sun.shadow.normalBias=.012;sun.shadow.bias=-.0001;this.scene.add(sun);
   const fill=new T.DirectionalLight('#e0edff',.65);fill.position.set(-4,3,-5);this.scene.add(fill);
+  // Back light separates dark roofs and mirrors from the background even
+  // on software WebGL where the reflection environment is disabled.
+  const rim=new T.DirectionalLight('#edf5ff',.78);rim.position.set(-2,2,-5);this.scene.add(rim);
   this.floor.rotation.x=-Math.PI/2;this.floor.position.y=-.008;this.floor.receiveShadow=true;this.scene.add(this.floor,this.contactShadow);
   canvas.className='vehicle-webgl';canvas.setAttribute('aria-label','立体汽车，拖动或按方向键旋转，双指或按加减键缩放');canvas.setAttribute('role','application');canvas.tabIndex=0;box.append(canvas);
   this.camera.position.set(5,2.5,6);this.controls=new OrbitControls(this.camera,canvas);this.controls.enablePan=false;this.controls.enableDamping=!software&&!this.reduceMotion.matches;this.controls.dampingFactor=.12;this.controls.addEventListener('change',this.invalidate);
@@ -130,24 +116,42 @@ export class VehicleRenderer{
    clearTimeout(this.timer);this.root=gltf.scene;
    this.root.traverse(object=>{if(object instanceof T.Line||object instanceof T.Points)object.visible=false;});
    for(const name of spec.excludedNodes){const clean=name.replace(/\s/g,'_').replace(/[\[\]\.:\/]/g,'');const object=this.root.getObjectByName(name)||this.root.getObjectByName(clean);if(object){object.removeFromParent();this.removed.push(object);}}
+   const surfaces=viewerPaintSelection(spec);
    this.root.traverse(object=>{if(object instanceof T.Mesh){object.receiveShadow=true;
-    const materials=Array.isArray(object.material)?object.material:[object.material];object.castShadow=materials.some(material=>spec.paintMaterials.includes(material.name)||/tire/i.test(material.name));
-    for(const material of Array.isArray(object.material)?object.material:[object.material]){if(!(material instanceof T.MeshStandardMaterial))continue;
+    const materials=Array.isArray(object.material)?object.material:[object.material];
+    // Bumpers and undertrays are often separate from the paint. Include the
+    // solid shell in the one-time shadow pass so it does not cast a hollow outline.
+    object.castShadow=materials.some(material=>material.visible&&!material.transparent&&material.opacity>.9);
+    for(const material of materials){if(!(material instanceof T.MeshStandardMaterial))continue;
      if(spec.paintMaterials.includes(material.name)){
       if(spec.recalculateNormals){const original=object.geometry;object.geometry=toCreasedNormals(original,Math.PI/4);if(original!==object.geometry)original.dispose();}
       if(!spec.preservePaint)material.color.set(spec.color);material.roughness=.36;material.metalness=.42;
      }
+     // Apply a clear paint reflection only to verified body surfaces that
+     // lack authored roughness maps. Shared atlases also contain tires and glass.
+     if(surfaces.mode==='body'&&surfaces.materials.includes(material.name)&&!material.roughnessMap&&!material.metalnessMap){
+      material.roughness=T.MathUtils.clamp(material.roughness,.18,.36);
+      material.metalness=T.MathUtils.clamp(material.metalness,.12,.5);
+     }
      if(spec.lampMaterials.includes(material.name)||isVehicleLampName(material.name))this.lamps.set(material,{color:material.emissive.clone(),intensity:material.emissiveIntensity});
     }
    }});
-   this.bounds=fitModel(this.root,spec.rotationY);this.paint=new ViewerPaint(this.root,spec,this.bounds);this.scene.add(this.root);
+   this.bounds=fitRoadVehicle(this.root,spec.rotationY);this.paint=new ViewerPaint(this.root,spec,this.bounds);this.scene.add(this.root);
    const size=this.bounds.getSize(new T.Vector3());
-   this.contactShadow.scale.set(size.x*1.28,size.z*1.28,1);
-   this.contactShadow.material.opacity=this.software?.36:.21;
-   this.contactShadow.visible=true;
+   fitContactShadow(this.contactShadow,this.root,size,this.software);
    this.controls.target.copy(this.bounds.getCenter(new T.Vector3()));
    this.camera.position.set(5,2.5,6).add(this.controls.target);this.setZoom(1);this.controls.saveState();this.resetView();
-   if(!this.software&&!this.environment){const room=new RoomEnvironment(),pmrem=new T.PMREMGenerator(this.renderer);try{this.environment=pmrem.fromScene(room,.04,.1,100,{size:64});this.scene.environment=this.environment.texture;}finally{room.dispose();pmrem.dispose();}}
+   if(!this.software&&!this.environment){
+    const room=new RoomEnvironment(),pmrem=new T.PMREMGenerator(this.renderer);
+    try{
+     // Long softboxes reflect the shoulder and belt lines as the car turns.
+     const strip=new T.Mesh(new T.BoxGeometry(19,.72,.12),new T.MeshBasicMaterial({color:new T.Color(6,6.4,7)}));
+     strip.position.set(0,7,-12);room.add(strip);
+     const opposite=strip.clone();opposite.position.set(0,10,12);room.add(opposite);
+     this.environment=pmrem.fromScene(room,.04,.1,100,{size:64});
+     this.scene.environment=this.environment.texture;
+    }finally{room.dispose();pmrem.dispose();}
+   }
    this.renderer.shadowMap.needsUpdate=true;this.resize();
   }catch(error){if(this.disposed||epoch!==this.epoch)return;console.warn('车辆模型未能打开',error);this.fail();}
  }

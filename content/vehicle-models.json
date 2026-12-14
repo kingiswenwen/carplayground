@@ -66,7 +66,7 @@
     "bytes": 1277116,
     "sha256": "5a288a8125f9f4d3ef3d01a7da1e57804a3df97edc99550a7e7ccf67eef0d1ba",
     "color": "#d8b764",
-    "rotationY": 0,
+    "rotationY": 3.141592653589793,
     "paintMaterials": [],
     "lampMaterials": [],
     "excludedNodes": [],
@@ -234,8 +234,8 @@
   {
     "id": "CAR30",
     "file": "media/models/car30.glb",
-    "bytes": 306080,
-    "sha256": "58bcb17ee6109c7f3c326a6b3e435962d2839e80701050e38f365c5b95e3bc8b",
+    "bytes": 340564,
+    "sha256": "e9680bcec301f9f2fd26a1475baadd3a121b1a1c126d8f75beb1a595633a6719",
     "preservePaint": true,
     "color": "#d8b764",
     "rotationY": 0,
@@ -251,12 +251,12 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://mirror.traines.eu/sketchfab-backup/dc/dc99c215b2b147ed920101bce39287ca.zip",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls."
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Smoothed the i8 body normals and restored dark glazing in place of opaque white glazing."
     },
     "catalogKey": "bmw/i8",
     "playFile": "media/models/play/car30.glb",
-    "playBytes": 187552,
-    "playSha256": "0c0b476f341c4de9493e2c81d95f435d005ca83516e9fd1fe99dd782cd34ee02"
+    "playBytes": 171544,
+    "playSha256": "c2316b4cd2ad3f15383f4bcc9e0033eeca8964d0a2aa1afd9aa13a7d5bef8723"
   },
   {
     "id": "CAR31",
@@ -509,7 +509,7 @@
     "bytes": 1213816,
     "sha256": "0e4ac6ccf4c485e06329716cd1dc98e28b4177e1b73f88c1f95f158bc33acd4b",
     "color": "#d8b764",
-    "rotationY": 0,
+    "rotationY": 3.141592653589793,
     "paintMaterials": [],
     "lampMaterials": [],
     "excludedNodes": [
@@ -569,7 +569,7 @@
     "bytes": 218616,
     "sha256": "7be7252a49f3df6bdea3454e92b63ebbc20ebf1023a9ce095a0243e8749ff681",
     "color": "#d8b764",
-    "rotationY": 0,
+    "rotationY": 3.141592653589793,
     "paintMaterials": [
       "body_paint"
     ],
@@ -964,11 +964,11 @@
   {
     "id": "CAR140",
     "file": "media/models/car140.glb",
-    "bytes": 920424,
-    "sha256": "a322affd82cfa947c3ec6c51d3460d563585e2394cd3949cbd1a1abe0410b04a",
+    "bytes": 920392,
+    "sha256": "e0d80f43d6d0f97b7a6cb082e1a1975e4f202b40a9473c8954336cd983900ac3",
     "preservePaint": true,
     "color": "#d8b764",
-    "rotationY": 0,
+    "rotationY": 3.141592653589793,
     "paintMaterials": [],
     "lampMaterials": [],
     "excludedNodes": [],
@@ -981,12 +981,12 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/2d18dfd9db96bbf0d9cffa949deaf7f571388cbf/assets/ferrari-288-gto.glb",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls."
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Restored satin alloy shading on the five-spoke GTO rims."
     },
     "catalogKey": "ferrari/288-gto",
     "playFile": "media/models/play/car140.glb",
-    "playBytes": 441528,
-    "playSha256": "c38e86afd9cf39dfaa160c3eabc76709709737df1f43d47288b4db42db55ed8d"
+    "playBytes": 441496,
+    "playSha256": "fdb7f89a1dd515bc2a0c24b24fd4c4abd6ab3b6940996c5c91315de5f0678f05"
   },
   {
     "id": "CAR141",
@@ -1134,8 +1134,8 @@
   {
     "id": "CAR152",
     "file": "media/models/car152.glb",
-    "bytes": 1130508,
-    "sha256": "0851b467f78f5567b39a1944e868ba8005aa426893cd8909ab7f4cfed0625715",
+    "bytes": 1130420,
+    "sha256": "f1f23cf723450e42e0882714396d1a7f0579c32949cc5e69524c1b0e6f4f8591",
     "preservePaint": true,
     "color": "#d8b764",
     "rotationY": 0,
@@ -1151,12 +1151,12 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/2d18dfd9db96bbf0d9cffa949deaf7f571388cbf/assets/mitsubishi-lancer-evolution.glb",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls."
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Reduced the green tint of the Lancer glass to retain a view of the interior."
     },
     "catalogKey": "mitsubishi/lancer-evolution",
     "playFile": "media/models/play/car152.glb",
-    "playBytes": 584616,
-    "playSha256": "9e89c15a316ce9ebd94fc41fbe67fef289e31573d2bdab8d79cd3e1a3ad23189"
+    "playBytes": 584532,
+    "playSha256": "6775d9246e3264211f328d4cd6330c35ac914008c4aacf7867997a6bd24013b3"
   },
   {
     "id": "CAR158",
@@ -1248,7 +1248,7 @@
     "sha256": "2402c9f9631020012344baa560767c9ffe333f62b8326a9cd623e11720241d8f",
     "preservePaint": true,
     "color": "#d8b764",
-    "rotationY": 0,
+    "rotationY": 3.141592653589793,
     "paintMaterials": [
       "Meshesuntitleduniqueid1500011Mtl"
     ],
@@ -1362,7 +1362,7 @@
     "sha256": "2fdd7457d7ef355d1ddcabbf3bd14b82d8758f12c6b775dd6dfa1aa98fbaa20d",
     "preservePaint": true,
     "color": "#d8b764",
-    "rotationY": 0,
+    "rotationY": 3.141592653589793,
     "paintMaterials": [],
     "lampMaterials": [],
     "excludedNodes": [],
@@ -1445,7 +1445,7 @@
     "sha256": "f4149ec0625630b0e90886f6dab26ae9159e46603a37727fedb6806538552a6b",
     "preservePaint": true,
     "color": "#d8b764",
-    "rotationY": 0,
+    "rotationY": 3.141592653589793,
     "paintMaterials": [
       "PaintFl1Mtl"
     ],
@@ -1553,8 +1553,8 @@
   {
     "id": "CAR182",
     "file": "media/models/car182.glb",
-    "bytes": 4732968,
-    "sha256": "bc027bbb9d54a4b2a486064408667308926e536b79d4ffbe2329764d7c2bcbf8",
+    "bytes": 4733012,
+    "sha256": "94976b598c7bfb5d4232a5c2b101199db66662d89a76646979213f81822db578",
     "preservePaint": true,
     "color": "#d8b764",
     "rotationY": 0,
@@ -1572,12 +1572,12 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/2d18dfd9db96bbf0d9cffa949deaf7f571388cbf/assets/bmw-x5.glb",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls."
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Separated the X5 glazing, pearl paint and wheel finishes."
     },
     "catalogKey": "bmw/x5",
     "playFile": "media/models/play/car182.glb",
-    "playBytes": 495304,
-    "playSha256": "2fbb96afb1a5b548830dc65505de61b4e97dfb413c594125adbb6216c155f202"
+    "playBytes": 495348,
+    "playSha256": "c20cf3cbb58483d56443bb7d937c4951da705d342418b6b9a980278dcdef9687"
   },
   {
     "id": "CAR08",
@@ -1696,7 +1696,7 @@
     "sha256": "f7a054cfa0fc51265693e097a0aefa09037b7fbee1dcaab34e692acc64235bf3",
     "preservePaint": true,
     "color": "#d8b764",
-    "rotationY": 0,
+    "rotationY": 3.141592653589793,
     "paintMaterials": [
       "paint"
     ],
@@ -2221,8 +2221,8 @@
   {
     "id": "CAR214",
     "file": "media/models/car214.glb",
-    "bytes": 477744,
-    "sha256": "4aaf6b657a750c5b505e5cce446f505b66f4bea2cbb723fddee35343072d8c1f",
+    "bytes": 483184,
+    "sha256": "8731812bbcb8243b880479d0254bdc2f4965f103dbcd103115e9882cee7f0ae5",
     "preservePaint": true,
     "color": "#2e4978",
     "rotationY": -3.141592653589793,
@@ -2240,13 +2240,13 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/subaru-forester.glb",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls.",
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Added fitted game glazing to the open Forester window frames and toned the silver wheels.",
       "mirrorSha256": "cd2a4af01223070afab9eedb732dd3221e02888e5233aa0236503fe049b9b976"
     },
     "catalogKey": "subaru/forester",
     "playFile": "media/models/play/car214.glb",
-    "playBytes": 250532,
-    "playSha256": "b60bb663ec77a353f6c1a47acfa34d0275ef8c37c26f7ddba4b8b54242ae35a7"
+    "playBytes": 252328,
+    "playSha256": "a9bc5d6e7864caa5ca96b62f0eb4917136e7521a67550665702437bd76740de4"
   },
   {
     "id": "CAR215",
@@ -2827,8 +2827,8 @@
   {
     "id": "CAR238",
     "file": "media/models/car238.glb",
-    "bytes": 342960,
-    "sha256": "21ca13edaef45057cd4b27ec713fea2c6c0efe89a08ace3a09e2e96e8ced59ff",
+    "bytes": 343028,
+    "sha256": "921e8e245989ae89bb4510af18591fb827d225b76e2610f9fff9255e0f881e44",
     "preservePaint": true,
     "color": "#c4c3c2",
     "rotationY": 1.5707963267948966,
@@ -2845,12 +2845,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/bmw-x1.glb",
       "mirrorSha256": "e8285463531538d9ae68816f6bf657fb65b64847f2507aa226b676085345da64",
-      "modifications": "Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression."
+      "modifications": "Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Adjusted X1 glass tint and alloy reflections."
     },
     "catalogKey": "bmw/x1",
     "playFile": "media/models/play/car238.glb",
-    "playBytes": 182972,
-    "playSha256": "75bae029ec6e0fac9ae9f7a5c7dd9b87d8e3b222b9d2f53c77f9714763850c5d"
+    "playBytes": 183036,
+    "playSha256": "e340538dded88309c8a6d1bb897efcebd4cff1d75db64e70ec9f4329f3b944a4"
   },
   {
     "id": "CAR239",
@@ -3611,8 +3611,8 @@
   {
     "id": "CAR277",
     "file": "media/models/car277.glb",
-    "bytes": 668272,
-    "sha256": "022d751b1edf4271906f1223ac5f6f8dbaff19c356907949cc172fd5b8d45e82",
+    "bytes": 667980,
+    "sha256": "10e78224eb7959f76f02d468645e91a91b276b05a2f63eed79fb22a5e2700503",
     "preservePaint": true,
     "color": "#787878",
     "rotationY": 1.5707963267948966,
@@ -3629,12 +3629,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/nissan-frontier.glb",
       "mirrorSha256": "e0776785549f1ce9f0913b4f253a71c37870eda7f17f71077388b59a7e2eae02",
-      "modifications": "Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Restored dark rubber and glass contrast using separate surfaces already present in the source model."
+      "modifications": "Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Restored dark rubber and glass contrast using separate surfaces already present in the source model. Separated Frontier glazing, alloy, rubber and step finishes."
     },
     "catalogKey": "nissan/frontier",
     "playFile": "media/models/play/car277.glb",
-    "playBytes": 424112,
-    "playSha256": "4090dc73a6fdaea48020071ee2ceb25f4d46039d4a58befc18f1299ea8761457"
+    "playBytes": 423820,
+    "playSha256": "970d56fe0a0bc22643ad07c180fb29a37564e69de735a6af7d75822eaf11fa29"
   },
   {
     "id": "CAR278",

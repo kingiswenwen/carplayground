@@ -1547,8 +1547,8 @@
     },
     "vehicle-name-CAR119-male": {
       "voice": "zm_009",
-      "textSha256": "74724b47bc516bac6987a2350c1ca4b873a9f428d3b434815b3fda87bf36f60d",
-      "sha256": "44ef45a03fa68c25bc690284ca2e839bcbfe5cc78aed72ee8fab92a4b4be5530"
+      "textSha256": "1de845c57dc6e8f4ad2e290397d1d69e7ec4497cad2b16936df8b70147a59718",
+      "sha256": "556c0200d8045347b82e0cac537f1eee9f0d424a39de727c959316c9feda0d50"
     },
     "vehicle-name-CAR120-male": {
       "voice": "zm_009",
@@ -4014,16 +4014,6 @@
       "voice": "zm_009",
       "textSha256": "45fb685ade210b6d0dfb36dea602fe784b175d16bcdc5d59f5d393415b5a7c35",
       "sha256": "ee52d6b77b12978f5713a1761c92a765d829964c2175a1d15a14050c649db90c"
-    },
-    "type-7ecf-5178-8f7f-8f66": {
-      "voice": "zf_001",
-      "textSha256": "ff5729d552e4224a17c42aa302ab1b7ac366727977ff2dc22bf38434d018337d",
-      "sha256": "f6f61a4f3bd1e3ca3bb4a7235c8c5a62d9bf91f75dfa56f9248018526cbc40a1"
-    },
-    "type-7ecf-5178-8f7f-8f66-male": {
-      "voice": "zm_009",
-      "textSha256": "ff5729d552e4224a17c42aa302ab1b7ac366727977ff2dc22bf38434d018337d",
-      "sha256": "e4b180e8b0806a90ac72b0790ee41f79522d27354cbae0eb1d9fa057afc94555"
     },
     "vehicle-name-CAR255-male": {
       "voice": "zm_009",

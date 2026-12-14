@@ -305,7 +305,7 @@
     },
     "asset": "illustration-CAR177-side",
     "sha256": "46bd814a8ac5269cae24a2b8e6b4fd5b0f6f8b287b172ef83aa715a802e473ec",
-    "reference": "https://www.lexus.com/models/ES"
+    "reference": "https://pressroom.lexus.com/vehicle/2025-lexus-es/"
   },
   {
     "id": "CAR178",
@@ -523,7 +523,7 @@
     },
     "asset": "illustration-CAR173-side",
     "sha256": "4378403a3fb2a4a443096a244b0c36dd44629dbf8fa3c42baa3a16387bf2240b",
-    "reference": "https://www.gm.com/heritage/archive/vehicle-information-kits"
+    "reference": "https://www.gm.com/heritage/collection/buick/1953-buick-skylark"
   },
   {
     "id": "CAR181",
@@ -1193,7 +1193,7 @@
     },
     "asset": "illustration-CAR234-side",
     "sha256": "3ac53c0e6f740fe9c5e24ef1805cecb65c44e88308419694f51e5ee30513510f",
-    "reference": "https://www.audi.com/en/search?query=Audi%20A4%20Avant"
+    "reference": "https://www.audi.com/en/audi-a4-avant-25"
   },
   {
     "id": "CAR235",
@@ -1327,7 +1327,7 @@
     },
     "asset": "illustration-CAR240-side",
     "sha256": "a5a06a53c9b309099ef17798b872b291830e48e3d4aff186e582c1b001d3f254",
-    "reference": "https://www.chevrolet.com/support/vehicle/manuals-guides"
+    "reference": "https://www.chevrolet.com/support/vehicle/manuals-guides?model=Cruze&year=2017"
   },
   {
     "id": "CAR241",
@@ -1349,7 +1349,7 @@
     },
     "asset": "illustration-CAR241-side",
     "sha256": "9e4cbf9c48b76508ca060dbc6757e5080381de93491126a971950e6f3adb1505",
-    "reference": "https://www.gm.com/heritage/archive/vehicle-information-kits"
+    "reference": "https://www.gm.com/content/dam/company/no_search/heritage-archive-docs/vehicle-information-kits/chevrolet/1967-Chevrolet.pdf"
   },
   {
     "id": "CAR242",
@@ -1372,7 +1372,7 @@
     },
     "asset": "illustration-CAR242-side",
     "sha256": "ad23140b3f61ee6693118f62468fbbe59f80977f0772c678df7e061d79444c13",
-    "reference": "https://www.media.stellantis.com/em-en/chrysler"
+    "reference": "https://www.chrysler.com/history.html"
   },
   {
     "id": "CAR244",
@@ -1439,7 +1439,7 @@
     },
     "asset": "illustration-CAR246-side",
     "sha256": "b7fe21686e8cbb42aadb71e0b0d262b5f468b062c1ebdbc8894a6f4d63e7d586",
-    "reference": "https://www.media.stellantis.com/br-pt/fiat"
+    "reference": "https://www.media.stellantis.com/br-pt/fiat/press/fiat-147-50-anos-do-modelo-que-transformou-a-industria-automotiva-brasileira"
   },
   {
     "id": "CAR247",
@@ -1461,7 +1461,7 @@
     },
     "asset": "illustration-CAR247-side",
     "sha256": "4e395c3abb30c4614b2e2afbd4e9fa66a4d970e21e8cb258bca0e08208f56ce7",
-    "reference": "https://www.media.stellantis.com/em-en/fiat"
+    "reference": "https://www.media.stellantis.com/uk-en/fiat/press/new-fiat-bravo-in-uk"
   },
   {
     "id": "CAR248",
@@ -1483,7 +1483,7 @@
     },
     "asset": "illustration-CAR248-side",
     "sha256": "01a34587828b6661de9dc53253e78d8e881eccb0bfce8002a414d71955127b0f",
-    "reference": "https://www.media.stellantis.com/em-en/fiat"
+    "reference": "https://www.media.stellantis.com/uk-en/fiat/press/new-fiat-idea-in-uk"
   },
   {
     "id": "CAR250",
@@ -1660,7 +1660,7 @@
     },
     "asset": "illustration-CAR261-side",
     "sha256": "912f91d7ab8df2ffbc568a2fb639cfa6749e83e6792cdb2b1c9453c8a11acb00",
-    "reference": "https://www.media.stellantis.com/em-en/peugeot/search?search=Peugeot%20206"
+    "reference": "https://www.media.stellantis.com/de-de/peugeot/press/peugeot-206-schreibt-geschichte-kleinwagen-bestseller-als-bisher-erfolgreichste-lowenbaureihe"
   },
   {
     "id": "CAR264",
@@ -1881,7 +1881,7 @@
     },
     "asset": "illustration-CAR275-side",
     "sha256": "d931fbe6f658c668352e5b41c5a56c6e0d3471d736fb7dd687c90b004bb4e04a",
-    "reference": "https://www.media.stellantis.com/em-en/peugeot/search?search=Peugeot%20405"
+    "reference": "https://www.media.stellantis.com/uk-en/peugeot/press/the-peugeot-405-t16-the-predecessor-of-the-new-508-peugeot-sport-engineered-and-the-greatest-embodiment-of-the-1990-s-sports-saloon"
   },
   {
     "id": "CAR277",
