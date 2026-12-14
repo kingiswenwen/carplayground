@@ -13,7 +13,11 @@ permissions:
 jobs:
   simulator:
     runs-on: macos-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [iPad, iPhone]
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -24,11 +28,11 @@ jobs:
       - run: npm ci
       - run: npx tsx ios/prepare.mts
       - run: ios/check.sh
-      - run: ios/simulators.sh
+      - run: ios/simulators.sh ${{ matrix.device }}
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: simulator-screens
+          name: simulator-screens-${{ matrix.device }}
           path: ${{ runner.temp }}/town-test/shots
           retention-days: 3
           if-no-files-found: ignore

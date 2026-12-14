@@ -5,7 +5,12 @@ cd "$(dirname "$0")"
 out=${RUNNER_TEMP:?}/town-test
 mkdir -p "$out/shots"
 xcrun simctl list devices available -j >"$out/devices.json"
-for kind in iPhone iPad; do
+case "${1:-}" in
+  iPhone|iPad) ;;
+  "") set -- iPad iPhone ;;
+  *) exit 2 ;;
+esac
+for kind in "$@"; do
   udid=$(python3 - "$out/devices.json" "$kind" <<'PY'
 import json,sys
 devices=json.load(open(sys.argv[1]))["devices"]
