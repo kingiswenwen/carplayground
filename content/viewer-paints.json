@@ -619,7 +619,7 @@
   },
   "CAR272": {
     "materials": [
-      "material_8"
+      "Color_D11"
     ],
     "mode": "body"
   },
@@ -631,9 +631,9 @@
   },
   "CAR274": {
     "materials": [
-      "jante"
+      "Carroserie"
     ],
-    "mode": "masked"
+    "mode": "body"
   },
   "CAR275": {
     "materials": [
