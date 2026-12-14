@@ -53,14 +53,14 @@
     "catalogKey": "mercedes-benz/amg-gt",
     "bodyStyle": "双门跑车",
     "fact": "GT Coupé 是 Mercedes-AMG 的双门公路跑车。Coupé 在这个车型名里指双门、固定车顶的车身。",
-    "source": "https://rk.mb-qr.com/en/card/pdf/155/AMG_AMG_GT__Coup%C3%A9_2015_2d_GD_EN_190.3v3.1.pdf/"
+    "source": "https://www.mercedes-amg.com/en/gt-coupe"
   },
   {
     "id": "CAR11",
     "catalogKey": "audi/r8",
     "bodyStyle": "双门跑车",
-    "fact": "R8 Coupé 把发动机放在座椅之后、后轴之前，这种布局叫中置发动机。",
-    "source": "https://www.audi.com/en/media-releases/the-audi-r8-a-captivating-legend-16374"
+    "fact": "这辆 R8 的车轮外面有加宽的轮拱。转到侧面看看，车门后面还有给发动机送风的进气口。",
+    "source": "https://www.audi.com/en/audi-r8-2006-2024-16376"
   },
   {
     "id": "CAR14",
@@ -123,7 +123,7 @@
     "catalogKey": "bmw/i8",
     "bodyStyle": "双门跑车",
     "fact": "i8 使用插电式混合动力系统。它既能用电动机行驶，也能让电动机和汽油发动机一起工作。",
-    "source": "https://www.press.bmwgroup.com/canada/article/attachment/T0310099EN/453341"
+    "source": "https://www.press.bmwgroup.com/united-kingdom/article/detail/T0265632EN_GB/bmw-i8-and-i3-showcased-in-the-capital"
   },
   {
     "id": "CAR31",
@@ -192,7 +192,7 @@
     "id": "CAR65",
     "catalogKey": "koenigsegg/ccx",
     "bodyStyle": "双门跑车",
-    "fact": "CCX 的名字来自 Competition Coupé X。X 是罗马数字十，纪念科尼赛克第一辆原型车诞生十周年。",
+    "fact": "这辆 CCX 把可拆卸的车顶收起来了。转一圈，数一数敞开的座舱里有几个座位。",
     "source": "https://www.koenigsegg.com/model/ccx"
   },
   {
@@ -276,7 +276,7 @@
     "id": "CAR119",
     "catalogKey": "chevrolet/camaro",
     "bodyStyle": "双门轿跑车",
-    "fact": "1970 年的 Camaro 开启了第二代。它拥有低矮的双门车身，是雪佛兰 Camaro 历史上的一次换代。",
+    "fact": "转到侧面看看，长长的车头和短短的车尾之间，每侧只有一扇车门。",
     "source": "https://www.chevrolet.com/legacy/camaro"
   },
   {
@@ -669,7 +669,7 @@
     "catalogKey": "audi/a4",
     "bodyStyle": "旅行车",
     "fact": "侧面有四扇车门，车顶伸到行李厢上方。打开尾门时，后窗也跟着向上抬。",
-    "source": "https://www.audi.com/en/search?query=Audi%20A4%20Avant"
+    "source": "https://www.audi.com/en/audi-a4-avant-25"
   },
   {
     "id": "CAR235",
@@ -711,21 +711,21 @@
     "catalogKey": "chevrolet/cruze",
     "bodyStyle": "四门轿车",
     "fact": "侧面数一数门把手。车尾那一段矮下来，行李厢盖可以单独打开。",
-    "source": "https://www.chevrolet.com/support/vehicle/manuals-guides"
+    "source": "https://www.chevrolet.com/support/vehicle/manuals-guides?model=Cruze&year=2017"
   },
   {
     "id": "CAR241",
     "catalogKey": "chevrolet/impala",
     "bodyStyle": "双门轿跑车",
     "fact": "看看长长的车头和车尾。和现代短尾掀背车比一比，它在后窗下面留了很长的行李厢。",
-    "source": "https://www.gm.com/heritage/archive/vehicle-information-kits"
+    "source": "https://www.gm.com/content/dam/company/no_search/heritage-archive-docs/vehicle-information-kits/chevrolet/1967-Chevrolet.pdf"
   },
   {
     "id": "CAR242",
     "catalogKey": "chrysler/pt-cruiser",
     "bodyStyle": "五门掀背车",
     "fact": "看两个鼓起的前轮轮拱和圆圆的车顶。车尾的门连着后窗，比看起来还高。",
-    "source": "https://www.media.stellantis.com/em-en/chrysler"
+    "source": "https://www.chrysler.com/history.html"
   },
   {
     "id": "CAR244",
@@ -746,28 +746,28 @@
     "catalogKey": "fiat/147",
     "bodyStyle": "三门掀背车",
     "fact": "车两侧各有一扇长门，尾部还有一扇向上打开的门。第三扇门是给行李用的。",
-    "source": "https://www.media.stellantis.com/br-pt/fiat"
+    "source": "https://www.media.stellantis.com/br-pt/fiat/press/fiat-147-50-anos-do-modelo-que-transformou-a-industria-automotiva-brasileira"
   },
   {
     "id": "CAR247",
     "catalogKey": "fiat/bravo",
     "bodyStyle": "五门掀背车",
     "fact": "在前后侧窗下面找两扇车门的接缝。转到车尾，连着后窗的大门可以往上抬。",
-    "source": "https://www.media.stellantis.com/em-en/fiat"
+    "source": "https://www.media.stellantis.com/uk-en/fiat/press/new-fiat-bravo-in-uk"
   },
   {
     "id": "CAR248",
     "catalogKey": "fiat/idea",
     "bodyStyle": "多用途乘用车",
     "fact": "车头短小，座舱却很高。车顶的长架子能在专用支架上托住行李。",
-    "source": "https://www.media.stellantis.com/em-en/fiat"
+    "source": "https://www.media.stellantis.com/uk-en/fiat/press/new-fiat-idea-in-uk"
   },
   {
     "id": "CAR250",
     "catalogKey": "ford/escort",
     "bodyStyle": "三门掀背车",
     "fact": "车身侧面各有一扇长车门。后窗和尾门连起来，打开时能露出很宽的行李口。",
-    "source": "https://www.fordheritagevault.com/"
+    "source": "https://en.wikipedia.org/wiki/Ford_Escort_(Europe)"
   },
   {
     "id": "CAR251",
@@ -786,9 +786,9 @@
   {
     "id": "CAR254",
     "catalogKey": "mercedes-benz/170-s",
-    "bodyStyle": "经典轿车",
-    "fact": "把车转到侧面，看看车轮外面鼓出来的挡泥板。车灯像两个圆眼睛装在早期车头上。",
-    "source": "https://mercedes-benz-publicarchive.com/"
+    "bodyStyle": "双门敞篷车",
+    "fact": "这辆 170 S 的软车顶合上了。转到侧面，找找车顶和车身交接的那条线，再看看鼓起来的挡泥板。",
+    "source": "https://en.wikipedia.org/wiki/Mercedes-Benz_170S"
   },
   {
     "id": "CAR255",
@@ -816,7 +816,7 @@
     "catalogKey": "peugeot/206",
     "bodyStyle": "掀背车",
     "fact": "看看从车头斜向上挑的灯。沿着车顶继续往后看，车尾短短的，后窗跟着尾门一起抬起。",
-    "source": "https://www.media.stellantis.com/em-en/peugeot/search?search=Peugeot%20206"
+    "source": "https://www.media.stellantis.com/de-de/peugeot/press/peugeot-206-schreibt-geschichte-kleinwagen-bestseller-als-bisher-erfolgreichste-lowenbaureihe"
   },
   {
     "id": "CAR264",
@@ -865,7 +865,7 @@
     "catalogKey": "ford/corcel",
     "bodyStyle": "双门轿跑车",
     "fact": "前后轮中间有一扇长侧门，后排乘客也从这里上下。尾部向后伸出，给行李留了独立的位置。",
-    "source": "https://www.ford.com.br/"
+    "source": "https://pt.wikipedia.org/wiki/Ford_Corcel"
   },
   {
     "id": "CAR273",
@@ -886,7 +886,7 @@
     "catalogKey": "peugeot/405",
     "bodyStyle": "四门轿车",
     "fact": "车尾单独伸出一只行李厢。找一找行李厢盖和后窗之间的分界线。",
-    "source": "https://www.media.stellantis.com/em-en/peugeot/search?search=Peugeot%20405"
+    "source": "https://www.media.stellantis.com/uk-en/peugeot/press/the-peugeot-405-t16-the-predecessor-of-the-new-508-peugeot-sport-engineered-and-the-greatest-embodiment-of-the-1990-s-sports-saloon"
   },
   {
     "id": "CAR277",

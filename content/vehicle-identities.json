@@ -47,7 +47,7 @@
       "model": "Vantage",
       "catalogKey": "aston-martin/vantage",
       "productionStatus": "production",
-      "reference": "https://www.astonmartin.com/en/models/vantage"
+      "reference": "https://www.astonmartin.com/en/models/vantage-coupe"
     },
     {
       "id": "CAR09",
@@ -63,7 +63,7 @@
       "model": "GT Coupé",
       "catalogKey": "mercedes-benz/amg-gt",
       "productionStatus": "production",
-      "reference": "https://www.mercedes-amg.com/en/vehicles/gt/coupe.html"
+      "reference": "https://www.mercedes-amg.com/en/gt-coupe"
     },
     {
       "id": "CAR11",
@@ -71,7 +71,7 @@
       "model": "R8 Coupé",
       "catalogKey": "audi/r8",
       "productionStatus": "production",
-      "reference": "https://www.audi-mediacenter.com/en/audi-r8-23"
+      "reference": "https://www.audi.com/en/audi-r8-2006-2024-16376"
     },
     {
       "id": "CAR14",
@@ -79,7 +79,7 @@
       "model": "GR Supra",
       "catalogKey": "toyota/supra",
       "productionStatus": "production",
-      "reference": "https://www.toyota.com/grsupra/"
+      "reference": "https://pressroom.toyota.com/vehicle/2026-toyota-gr-supra/"
     },
     {
       "id": "CAR15",
@@ -87,7 +87,7 @@
       "model": "GR86",
       "catalogKey": "toyota/86",
       "productionStatus": "production",
-      "reference": "https://www.toyota.com/gr86/"
+      "reference": "https://pressroom.toyota.com/vehicle/2026-toyota-gr86/"
     },
     {
       "id": "CAR21",
@@ -143,7 +143,7 @@
       "model": "i8",
       "catalogKey": "bmw/i8",
       "productionStatus": "production",
-      "reference": "https://www.press.bmwgroup.com/canada/article/attachment/T0310099EN/453341"
+      "reference": "https://www.press.bmwgroup.com/united-kingdom/article/detail/T0265632EN_GB/bmw-i8-and-i3-showcased-in-the-capital"
     },
     {
       "id": "CAR31",
@@ -167,7 +167,7 @@
       "model": "Centenario LP 770-4",
       "catalogKey": "lamborghini/centenario",
       "productionStatus": "production",
-      "reference": "https://www.lamborghini.com/en-en/history"
+      "reference": "https://www.lamborghini.com/en-en/history/few-off/centenario"
     },
     {
       "id": "CAR43",
@@ -175,7 +175,7 @@
       "model": "F40",
       "catalogKey": "ferrari/f40",
       "productionStatus": "production",
-      "reference": "https://www.ferrari.com/en-US/corporate/articles/the-new-supercars-exhibition-opens-at-the-enzo-ferrari-museum-in-modena"
+      "reference": "https://www.ferrari.com/en-EN/auto/f40"
     },
     {
       "id": "CAR45",
@@ -183,7 +183,7 @@
       "model": "599 GTO",
       "catalogKey": "ferrari/599-gto",
       "productionStatus": "production",
-      "reference": "https://cdn.ferrari.com/cms/network/media/pdf/2023_08_02%20-%20Ferrari%20-%20Q2%202023%20Results%20Presentation.pdf"
+      "reference": "https://www.ferrari.com/en-EN/auto/599-gto"
     },
     {
       "id": "CAR48",
@@ -207,7 +207,7 @@
       "model": "Veyron",
       "catalogKey": "bugatti/veyron",
       "productionStatus": "production",
-      "reference": "https://www.bugatti.com/en/models/veyron"
+      "reference": "https://newsroom.bugatti.com/api/en/press-releases/pdf/bugatti-w16-engine-the-last-of-its-kind"
     },
     {
       "id": "CAR62",
@@ -239,7 +239,7 @@
       "model": "MR2 (W20)",
       "catalogKey": "toyota/mr2",
       "productionStatus": "production",
-      "reference": "https://www.toyota-global.com/company/history_of_toyota/75years/data/automotive_business/products_technology/vehicle_lineage_chart/origin/"
+      "reference": "https://global.toyota/en/detail/7838423"
     },
     {
       "id": "CAR89",
@@ -255,7 +255,7 @@
       "model": "Integra Type R (DB8)",
       "catalogKey": "honda/integra",
       "productionStatus": "production",
-      "reference": "https://global.honda/jp/SOUNDSITTER/pdf/syasyu.pdf"
+      "reference": "https://www.honda.co.jp/factbook/auto/INTEGRA/19950824/in95-011.html"
     },
     {
       "id": "CAR99",
@@ -263,7 +263,7 @@
       "model": "NSX (1990)",
       "catalogKey": "honda/nsx",
       "productionStatus": "production",
-      "reference": "https://global.honda/jp/SOUNDSITTER/pdf/syasyu.pdf"
+      "reference": "https://global.honda/en/heritage/episodes/1990thensx.html"
     },
     {
       "id": "CAR100",
@@ -279,7 +279,7 @@
       "model": "M4 CSL",
       "catalogKey": "bmw/m4",
       "productionStatus": "production",
-      "reference": "https://www.bmw-m.com/en/topics/magazine-article-pool/bmw-m4-csl.html"
+      "reference": "https://www.press.bmwgroup.com/global/article/detail/T0386533EN/the-all-new-bmw-m4-csl-the-re-edition-of-a-legend"
     },
     {
       "id": "CAR108",
@@ -303,7 +303,7 @@
       "model": "300 SL",
       "catalogKey": "mercedes-benz/300-sl",
       "productionStatus": "production",
-      "reference": "https://www.mercedes-benz.com/en/innovation/milestones/mercedes-benz-300-sl-gullwing/"
+      "reference": "https://media.mercedes-benz.com/en/article/35d4b3c7-87e9-4c0a-a536-7c4964268f72"
     },
     {
       "id": "CAR118",
@@ -311,12 +311,12 @@
       "model": "RS5",
       "catalogKey": "audi/rs5",
       "productionStatus": "production",
-      "reference": "https://uploads.audi-mediacenter.com/system/production/uploaded_files/16690/file/b6992f5100845cdcaeeb75349744429acdc83c82/enBasisInfo_Audi_RS_5.pdf?1586349672=&disposition=attachment"
+      "reference": "https://www.audi-press.jp/press-releases/2017/b7rqqm0000005sq8.html"
     },
     {
       "id": "CAR119",
       "brand": "Chevrolet",
-      "model": "Camaro (1970)",
+      "model": "Camaro",
       "catalogKey": "chevrolet/camaro",
       "productionStatus": "production",
       "reference": "https://www.chevrolet.com/legacy/camaro"
@@ -479,7 +479,7 @@
       "model": "Skylark Convertible (1953)",
       "catalogKey": "buick/skylark",
       "productionStatus": "production",
-      "reference": "https://www.gm.com/heritage/archive/vehicle-information-kits"
+      "reference": "https://www.gm.com/heritage/collection/buick/1953-buick-skylark"
     },
     {
       "id": "CAR174",
@@ -495,7 +495,7 @@
       "model": "ES Hybrid",
       "catalogKey": "lexus/es",
       "productionStatus": "production",
-      "reference": "https://www.lexus.com/models/ES"
+      "reference": "https://pressroom.lexus.com/vehicle/2025-lexus-es/"
     },
     {
       "id": "CAR178",
@@ -767,7 +767,7 @@
       "model": "A4 Avant",
       "catalogKey": "audi/a4",
       "productionStatus": "production",
-      "reference": "https://www.audi.com/en/search?query=Audi%20A4%20Avant"
+      "reference": "https://www.audi.com/en/audi-a4-avant-25"
     },
     {
       "id": "CAR235",
@@ -815,7 +815,7 @@
       "model": "科鲁兹",
       "catalogKey": "chevrolet/cruze",
       "productionStatus": "production",
-      "reference": "https://www.chevrolet.com/support/vehicle/manuals-guides"
+      "reference": "https://www.chevrolet.com/support/vehicle/manuals-guides?model=Cruze&year=2017"
     },
     {
       "id": "CAR241",
@@ -823,7 +823,7 @@
       "model": "Impala（1967）",
       "catalogKey": "chevrolet/impala",
       "productionStatus": "production",
-      "reference": "https://www.gm.com/heritage/archive/vehicle-information-kits"
+      "reference": "https://www.gm.com/content/dam/company/no_search/heritage-archive-docs/vehicle-information-kits/chevrolet/1967-Chevrolet.pdf"
     },
     {
       "id": "CAR242",
@@ -831,7 +831,7 @@
       "model": "PT Cruiser",
       "catalogKey": "chrysler/pt-cruiser",
       "productionStatus": "production",
-      "reference": "https://www.media.stellantis.com/em-en/chrysler"
+      "reference": "https://www.chrysler.com/history.html"
     },
     {
       "id": "CAR244",
@@ -855,7 +855,7 @@
       "model": "147",
       "catalogKey": "fiat/147",
       "productionStatus": "production",
-      "reference": "https://www.media.stellantis.com/br-pt/fiat"
+      "reference": "https://www.media.stellantis.com/br-pt/fiat/press/fiat-147-50-anos-do-modelo-que-transformou-a-industria-automotiva-brasileira"
     },
     {
       "id": "CAR247",
@@ -863,7 +863,7 @@
       "model": "Bravo",
       "catalogKey": "fiat/bravo",
       "productionStatus": "production",
-      "reference": "https://www.media.stellantis.com/em-en/fiat"
+      "reference": "https://www.media.stellantis.com/uk-en/fiat/press/new-fiat-bravo-in-uk"
     },
     {
       "id": "CAR248",
@@ -871,7 +871,7 @@
       "model": "Idea",
       "catalogKey": "fiat/idea",
       "productionStatus": "production",
-      "reference": "https://www.media.stellantis.com/em-en/fiat"
+      "reference": "https://www.media.stellantis.com/uk-en/fiat/press/new-fiat-idea-in-uk"
     },
     {
       "id": "CAR250",
@@ -935,7 +935,7 @@
       "model": "206",
       "catalogKey": "peugeot/206",
       "productionStatus": "production",
-      "reference": "https://www.media.stellantis.com/em-en/peugeot/search?search=Peugeot%20206"
+      "reference": "https://www.media.stellantis.com/de-de/peugeot/press/peugeot-206-schreibt-geschichte-kleinwagen-bestseller-als-bisher-erfolgreichste-lowenbaureihe"
     },
     {
       "id": "CAR264",
@@ -1015,7 +1015,7 @@
       "model": "405",
       "catalogKey": "peugeot/405",
       "productionStatus": "production",
-      "reference": "https://www.media.stellantis.com/em-en/peugeot/search?search=Peugeot%20405"
+      "reference": "https://www.media.stellantis.com/uk-en/peugeot/press/the-peugeot-405-t16-the-predecessor-of-the-new-508-peugeot-sport-engineered-and-the-greatest-embodiment-of-the-1990-s-sports-saloon"
     },
     {
       "id": "CAR277",

@@ -30,3 +30,14 @@ export function frameModel(camera:T.OrthographicCamera,bounds:T.Box3,aspect:numb
 
 /** glTF node names are sanitized by Three during import. */
 export function removeModelNodes(root:T.Object3D,names:string[]){for(const name of names){const clean=name.replace(/\s/g,'_').replace(/[\[\]\.:\/]/g,'');(root.getObjectByName(name)||root.getObjectByName(clean))?.removeFromParent();}}
+
+/** Align longitudinal Z exports with the same X-axis used by the side and front views. */
+export function fitRoadVehicle(root:T.Object3D,rotationY:number){
+ const box=fitModel(root,rotationY),size=box.getSize(new T.Vector3());
+ if(size.z<=size.x)return box;
+ // Rotate the centered model about the studio origin, including any offset
+ // from the author's pivot. A quarter turn keeps the world box axis aligned.
+ const turn=new T.Matrix4().makeRotationY(Math.PI/2);
+ root.applyMatrix4(turn);root.updateMatrixWorld(true);
+ return box.applyMatrix4(turn);
+}

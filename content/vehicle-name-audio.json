@@ -250,10 +250,10 @@
     },
     "vehicle-name-CAR119": {
       "carId": "CAR119",
-      "text": "雪佛兰 Camaro (1970)",
-      "phonemes": "ㄒ月3ㄈㄛ2ㄌㄢ2, kəmˈɛɹO ㄧ1 ㄐ又3 ㄑㄧ1 ㄌ应2",
-      "sha256": "377f5f42deb4b98c54b37ae97582f6c8aee5a0dda2d5014b8cd1e20fa309fc2f",
-      "duration": 3.264
+      "text": "雪佛兰 Camaro",
+      "phonemes": "ㄒ月3ㄈㄛ2ㄌㄢ2, kæmˈæɹO .",
+      "sha256": "d09a6792e19f491cc44258b0b1c5402551e25c5ced4a28b8c33d1f65d3728841",
+      "duration": 2.712
     },
     "vehicle-name-CAR120": {
       "carId": "CAR120",
@@ -547,7 +547,7 @@
       "text": "丰田 GR Yaris",
       "phonemes": "ㄈㄥ1ㄊ言2, ʤˈi ˈɑɹ 压3/ㄌㄧ4ㄕ十4.",
       "sha256": "d17e34084cd98f7dcdc8c5ef17be523ff46c75cf03488a80b1420f1b77aef936",
-      "duration": 3.0
+      "duration": 3
     },
     "vehicle-name-CAR218": {
       "carId": "CAR218",

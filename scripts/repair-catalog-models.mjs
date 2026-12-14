@@ -1,4 +1,5 @@
 /** Reproducible repairs for reviewed exporter defects, retaining each car's body. */
+import {repairs,repairSurfaces} from './catalog-finishes.mjs';
 import fs from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {NodeIO,Accessor} from '@gltf-transform/core';
@@ -10,6 +11,7 @@ await Promise.all([MeshoptDecoder.ready,MeshoptEncoder.ready]);
 const io=new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.decoder':MeshoptDecoder,'meshopt.encoder':MeshoptEncoder});
 const models=JSON.parse(await fs.readFile('content/vehicle-models.json','utf8')),release=JSON.parse(await fs.readFile('content/r3.json','utf8'));
 const operations={
+ ...repairs,
  CAR146:'Remove authored presentation ground, which otherwise reduces the car to a speck.',
  CAR18:'Remove the separate pPlane23 presentation ground; retain the complete BMW M2.',
  CAR155:'Keep the assembled Giulia at the scene origin; remove the second exploded presentation copy.',
@@ -45,7 +47,9 @@ for(const model of models){
   const mesh=doc.createMesh('Original game wheel').addPrimitive(primitive(rubber,tire)).addPrimitive(primitive(rim,alloy));
   for(const x of [-870,870])for(const z of [-1320,1320])scene.addChild(doc.createNode(`game_wheel_${x}_${z}`).setMesh(mesh).setTranslation([x,220,z]));
  }
- await doc.transform(prune(),meshopt({encoder:MeshoptEncoder,level:'medium'}));await io.write(filename,doc);
+ if(repairs[model.id])repairSurfaces(model.id,doc,scene);
+ else await doc.transform(prune(),meshopt({encoder:MeshoptEncoder,level:'medium'}));
+ await io.write(filename,doc);
  const bytes=await fs.readFile(filename);model.bytes=bytes.length;model.sha256=hash(bytes);
  model.source.modifications+=' '+operations[model.id];
  const asset=release.assets.find(a=>a.id==='model-'+model.id);asset.sha256=model.sha256;asset.source+=' '+operations[model.id];
