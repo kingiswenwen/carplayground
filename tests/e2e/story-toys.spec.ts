@@ -1,3 +1,4 @@
+import sharp from 'sharp';
 import {expect, test, type CDPSession, type Locator, type Page} from '@playwright/test';
 import {getStoryBook} from '../../src/domain/story-books';
 
@@ -259,14 +260,31 @@ test('蓝颜料能先蘸，取消一笔会还原轮印，拐弯再穿过红色�
   const fingers = await context.newCDPSession(page);
   const drive = (x: number, y: number, toX: number, toY: number, cancel = false) =>
     drag(fingers, board, board, toX, toY, {dx: x, dy: y, cancel});
+  // A vertical SVG stroke can have a zero-width bounding box. Sample the printed
+  // color on the paper between the car and each puddle, away from both.
+  async function inkPixels(x: number, red: boolean) {
+    const frame = sharp(await board.screenshot()).removeAlpha();
+    const {width, height} = await frame.metadata();
+    const data = await frame.extract({
+      left: Math.round(x * width / 640), top: Math.round(194 * height / 420),
+      width: Math.round(57 * width / 640), height: Math.round(37 * height / 420),
+    }).raw().toBuffer();
+    let pixels = 0;
+    for (let i = 0; i < data.length; i += 3) {
+      if ((red ? data[i] - data[i + 2] : data[i + 2] - data[i]) > 70) pixels++;
+    }
+    return pixels;
+  }
   await drive(100, 254, 475, 281, true);
   await expect(board.locator('[data-ink]')).toHaveCount(0);
   await drive(100, 254, 473, 280);
   await drive(473, 280, 476, 134);
-  await expect(board.locator('[data-ink="1"]').first()).toBeVisible();
+  expect(await inkPixels(448, false)).toBeGreaterThan(8);
   await expect(board.locator('[data-ink="0"]')).toHaveCount(0);
   await expect(finish).toHaveCount(0);
-  await drive(476, 134, 97, 134);
-  await expect(board.locator('[data-ink="0"]').first()).toBeVisible();
+  await drive(476, 134, 211, 134);
+  await expect(finish).toHaveCount(0);
+  await drive(211, 134, 211, 318);
+  expect(await inkPixels(182, true)).toBeGreaterThan(8);
   await checkEnding(ending);
 });
