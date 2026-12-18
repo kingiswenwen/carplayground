@@ -373,5 +373,248 @@
         "cargoNames": {"bag": "种子背包"}
       }
     ]
+  },
+  {
+    "id": "ST10",
+    "title": "河边的回声",
+    "invitation": "河对岸传来三声问好。用桥板回答，还是用车灯找朋友？",
+    "palette": "dusk",
+    "cover": "echo-cover",
+    "activity": "H02",
+    "playLabel": "铺一座会唱歌的桥",
+    "frames": [
+      {
+        "title": "咚，咚，叮！",
+        "text": "小车在河边按了一声喇叭。对岸却传来三声回答。咚，咚，叮！是谁躲在树丛里？",
+        "art": "echo-start"
+      },
+      {
+        "title": "拿什么回答呢",
+        "text": "岸边有三块会唱歌的桥板。树丛里，有三点光在眨眼。小车想弹一段给朋友听，也想照照谁在那儿。",
+        "art": "echo-choice"
+      },
+      {
+        "title": "车轮也会弹琴",
+        "text": "小熊在对岸挥手。三块桥板的声音不一样。你想让车轮先碰哪一块？",
+        "art": "echo-chimes"
+      },
+      {
+        "title": "水面上的小耳朵",
+        "text": "风停了。河里倒映着两只尖耳朵，两只圆耳朵。咦，还有一张扁扁的嘴巴呢。",
+        "art": "echo-end"
+      }
+    ],
+    "choices": [
+      {
+        "id": "chimes",
+        "toy": "chimes",
+        "label": "铺一座会唱歌的桥",
+        "symbol": "plank",
+        "activity": "H02",
+        "playLabel": "铺一座会唱歌的桥",
+        "result": {
+          "title": "车轮也会弹琴",
+          "text": "小熊在对岸挥手。三块桥板的声音不一样。你想让车轮先碰哪一块？",
+          "art": "echo-chimes"
+        },
+        "play": {
+          "intro": "推推车。把彩色木板放到河上，听听它的声音。",
+          "progress": "桥接好啦。推车过桥，让轮子弹一遍。",
+          "success": "小车开到了对岸。小熊也想坐车听一遍。"
+        },
+        "ending": "最后一声落下，小熊从岸边探出头来。它拍了三下肚皮，声音和刚才的桥板一样好听。",
+        "milestones": [
+          {
+            "kind": "moves"
+          }
+        ]
+      },
+      {
+        "id": "lantern",
+        "toy": "lantern",
+        "label": "转动车灯找朋友",
+        "symbol": "lamp",
+        "activity": "S02",
+        "playLabel": "转动车灯找朋友",
+        "result": {
+          "title": "树丛里的亮点",
+          "text": "小车打开了灯。光圈转到哪儿，路牌的小影子就跟着变。那三个亮点会是谁呢？",
+          "art": "echo-lantern"
+        },
+        "play": {
+          "intro": "拨一拨小车的灯，照照树丛里的亮点。",
+          "progress": "有朋友露脸啦。还有谁藏在暗处？",
+          "success": "小熊、小兔和小鸭都露出脸啦。再照照路牌的影子。"
+        },
+        "ending": "光圈里，小熊敲了敲肚皮，小兔跺了跺脚，小鸭轻轻一碰嘴巴。咚，咚，叮！原来是一人一声呀。",
+        "milestones": [
+          {
+            "kind": "trial"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ST11",
+    "title": "泥坑来信",
+    "invitation": "两串泥脚印停在半路。拉车出来，还是用车轮写封回信？",
+    "palette": "aqua",
+    "cover": "letter-cover",
+    "activity": "L02",
+    "playLabel": "用拖钩拉小车",
+    "frames": [
+      {
+        "title": "谁写的信",
+        "text": "小熊在木屋门口看见两行小黑点。它顺着点点走啊走，走到泥坑边。原来是小车写的信，最后两个点还陷在泥里！",
+        "art": "letter-start"
+      },
+      {
+        "title": "小熊会写吗",
+        "text": "小熊读懂了。信上写着，快来帮帮我！拖车带来了长绳，画室也送来了一张纸。怎样告诉小车，朋友来啦？",
+        "art": "letter-choice"
+      },
+      {
+        "title": "绳子弯弯的",
+        "text": "拖车停在木屋旁。它伸出小钩子，想拉住泥坑里的车。两辆车靠得近，绳子就弯弯的。",
+        "art": "letter-winch"
+      },
+      {
+        "title": "写给朋友的信",
+        "text": "小熊把两串小点画在窗上。下回看见这样的信，它一眼就能认出是小车写的。",
+        "art": "letter-end"
+      }
+    ],
+    "choices": [
+      {
+        "id": "winch",
+        "toy": "winch",
+        "label": "用拖钩拉小车",
+        "symbol": "tool",
+        "activity": "L02",
+        "playLabel": "用拖钩拉小车",
+        "result": {
+          "title": "绳子弯弯的",
+          "text": "拖车停在木屋旁。它伸出小钩子，想拉住泥坑里的车。两辆车靠得近，绳子就弯弯的。",
+          "art": "letter-winch"
+        },
+        "play": {
+          "intro": "把拖钩送到小车旁，也可以推拖车过去。",
+          "progress": "扣住啦。往左拉拖车，看看绳子什么时候拉直。",
+          "success": "车轮离开泥坑啦。小熊来迎接你们了。"
+        },
+        "ending": "小车上了干路。小熊在窗上画了两行圆圆的泥点。小熊读出来了，这回写的是，谢谢！",
+        "milestones": [
+          {
+            "kind": "moves"
+          }
+        ]
+      },
+      {
+        "id": "ink",
+        "toy": "ink",
+        "label": "用轮印写回信",
+        "symbol": "palette",
+        "activity": "A02",
+        "playLabel": "用轮印写回信",
+        "result": {
+          "title": "轮子就是笔",
+          "text": "纸上有两小汪颜料。车轮蘸一下，就能写出两行彩色的点点。用两种颜色写封回信吧。",
+          "art": "letter-ink"
+        },
+        "play": {
+          "intro": "推车穿过颜料，再往前开一点，看看车后面。",
+          "progress": "纸上有轮印啦。试试从另一种颜色里开过去。",
+          "success": "两种颜色都印出来啦。还可以给信画一圈花边。"
+        },
+        "ending": "小熊读着红点点和蓝点点。它说，不管先读哪一种颜色，连起来都是，我来陪你啦！",
+        "milestones": [
+          {
+            "kind": "moves"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ST12",
+    "title": "玩具放学啦",
+    "invitation": "小车也放学了。先把车送回家，还是载玩具去野餐？",
+    "palette": "gold",
+    "cover": "school-cover",
+    "activity": "M03",
+    "playLabel": "送两辆车回家",
+    "frames": [
+      {
+        "title": "最后一排座位",
+        "text": "放学了，车窗里还探着一个绿脑袋。小恐龙舍不得下车。它想跟皮球和玩具熊再兜一圈。",
+        "art": "school-start"
+      },
+      {
+        "title": "一趟特别的车",
+        "text": "两座车棚在等放学的车。草地上，小熊也铺好了格子垫。今天，谁来开最后一趟车？",
+        "art": "school-choice"
+      },
+      {
+        "title": "长车的屋檐",
+        "text": "长车顶着一颗星，短车带着一片叶子。车棚也戴着一样的帽子。谁先钻进自己的屋檐下？",
+        "art": "school-sheds"
+      },
+      {
+        "title": "明天见",
+        "text": "风把格子垫的一角掀起来，又轻轻放下。小恐龙也摇摇尾巴，跟小镇说，明天见。",
+        "art": "school-end"
+      }
+    ],
+    "choices": [
+      {
+        "id": "sheds",
+        "toy": "sheds",
+        "label": "送两辆车回家",
+        "symbol": "garage",
+        "activity": "M03",
+        "playLabel": "送两辆车回家",
+        "result": {
+          "title": "长车的屋檐",
+          "text": "长车顶着一颗星，短车带着一片叶子。车棚也戴着一样的帽子。谁先钻进自己的屋檐下？",
+          "art": "school-sheds"
+        },
+        "play": {
+          "intro": "推推车，找找和车顶图案一样的棚子。",
+          "progress": "一辆车到家啦。另一辆的屋檐在哪儿？",
+          "success": "两辆车都到家啦。一高一低，像两顶小帽子。"
+        },
+        "ending": "星星棚下传来一声长长的哈欠。叶子棚下，跟着一声短短的哈欠。嘘，两辆车睡着啦。",
+        "milestones": [
+          {
+            "kind": "moves"
+          }
+        ]
+      },
+      {
+        "id": "guests",
+        "toy": "guests",
+        "label": "载玩具去野餐",
+        "symbol": "dinosaur",
+        "activity": "C03",
+        "playLabel": "载玩具去野餐",
+        "result": {
+          "title": "车顶留了一个座",
+          "text": "绿车的车顶刚好坐一个玩具。小熊站在格子垫旁，伸长脖子等着看，谁会先到呢？",
+          "art": "school-guests"
+        },
+        "play": {
+          "intro": "挑一个玩具放上绿车，也可以先把车推过去。",
+          "progress": "玩具坐稳啦。到了格子垫旁，点一下车让它下车。",
+          "success": "格子垫上有客人啦。还可以再去接一位。"
+        },
+        "ending": "小熊把格子垫的一角折成了枕头。最先到的那位小客人，正好可以躺下来看看云。",
+        "milestones": [
+          {
+            "kind": "moves"
+          }
+        ]
+      }
+    ]
   }
 ]

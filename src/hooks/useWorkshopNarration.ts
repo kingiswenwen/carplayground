@@ -3,7 +3,7 @@ import {audio} from '../services/audio';
 
 // Let the current sentence finish while the player keeps moving. If several
 // steps happen during it, only the latest one still applies.
-export function useWorkshopNarration(clip: string, autoplay: boolean) {
+export function useWorkshopNarration(clip: string, autoplay: boolean, followStage = false) {
   const [listeningId, setListeningId] = useState<string>();
   const playing = useRef<string | undefined>(undefined);
   const pending = useRef<string | undefined>(undefined);
@@ -25,10 +25,17 @@ export function useWorkshopNarration(clip: string, autoplay: boolean) {
 
   useEffect(() => {
     pending.current = undefined;
+    // Undoable scenes can return to an earlier state mid-sentence.
+    if (followStage && playing.current && playing.current !== clip) {
+      generation.current++;
+      playing.current = undefined;
+      setListeningId(undefined);
+      audio.stop();
+    }
     if (!autoplay || stopped.current) return;
     if (playing.current) pending.current = clip;
     else void play(clip, false);
-  }, [clip, autoplay, play]);
+  }, [clip, autoplay, play, followStage]);
 
   useEffect(() => () => {
     generation.current++;

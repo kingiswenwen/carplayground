@@ -1,7 +1,7 @@
 import {useRef, useState} from 'react';
-import {Toy, type PlayProps} from './Stage';
+import {Model, Toy, type PlayProps} from './Stage';
 import {Face, Spark, Van} from './PaperArt';
-import {distance, limit, type Point} from './shelf';
+import {distance, limit, restoreNumber, type Point} from './shelf';
 
 export {Wash} from './WashToy';
 export {Bridge} from './BridgeToy';
@@ -13,23 +13,53 @@ const friends = [
   {x: 325, y: 157},
   {x: 512, y: 227},
 ];
-export function Night({cue, finish, progress}: PlayProps) {
-  const [lamp, setLamp] = useState<Point>({x: 218, y: 295}),
-    [seen, setSeen] = useState<number[]>([]),
-    [shadows, setShadows] = useState<number[]>([]);
+export function Night({cue, finish, progress, draft, carId}: PlayProps) {
+  const initial = draft?.initial;
+  const [lamp, setLamp] = useState<Point>(() => ({
+    x: restoreNumber(initial?.x, 218, 0, 640), y: restoreNumber(initial?.y, 295, 0, 420),
+  }));
+  const [seen, setSeen] = useState<number[]>(() => friends.flatMap((_, i) =>
+    Array.isArray(initial?.seen) && initial.seen.includes(i) ? [i] : []));
+  const [shadows, setShadows] = useState<number[]>(() => Array.isArray(initial?.shadows)
+    ? initial.shadows.slice(-2).map(n => restoreNumber(n, 32, 32, 138)) : []);
   const shadowAt = (p: Point) => limit(142 - distance(p, {x: 382, y: 235}) * 0.38, 32, 138);
-  const found = useRef(new Set<number>());
-  function shine(p: Point) {
+  const found = useRef(new Set(seen));
+  const origin = useRef({lamp, seen, shadows});
+  const lengths = useRef(shadows);
+  function sweep(point: Point) {
+    const p = {x: limit(point.x, 0, 640), y: limit(point.y, 0, 420)};
     setLamp(p);
     const i = friends.findIndex((f) => distance(f, p) < 66);
     if (i < 0 || found.current.has(i)) return;
     found.current.add(i);
-    if (found.current.size === 1) progress?.();
     setSeen([...found.current]);
-    setShadows((old) => [...old.slice(-1), shadowAt(p)]);
-    if (found.current.size === 3) finish('三位朋友都找到了！萤火虫来带路啦。');
-    else cue('找到啦！再照照一闪一闪的地方。', 'bell');
+    lengths.current = [...lengths.current.slice(-1), shadowAt(p)];
+    setShadows(lengths.current);
+    if (found.current.size < 3) cue('找到啦！再照照一闪一闪的地方。', 'bell');
   }
+  function shine(p: Point) {
+    sweep(p);
+    const next = [...found.current];
+    draft?.commit?.({x: p.x, y: p.y, seen: next, shadows: lengths.current});
+    if (next.length === origin.current.seen.length) return;
+    origin.current = {...origin.current, seen: next};
+    if (next.length === 3) finish('三位朋友都找到了！');
+    else progress?.();
+  }
+  const beam = {
+    onMove: draft ? sweep : shine,
+    onDrop: shine,
+    onGrab: () => {origin.current = {lamp, seen, shadows};},
+    onCancel: () => {
+      if (!draft) return;
+      const previous = origin.current;
+      found.current = new Set(previous.seen);
+      lengths.current = previous.shadows;
+      setLamp(previous.lamp);
+      setSeen(previous.seen);
+      setShadows(previous.shadows);
+    },
+  };
   return (
     <>
       <path
@@ -44,8 +74,7 @@ export function Night({cue, finish, progress}: PlayProps) {
         w={640}
         h={305}
         onTap={(pt) => shine(pt ?? friends[0])}
-        onMove={shine}
-        onDrop={shine}
+        {...beam}
       >
         <rect x="-320" y="-153" width="640" height="305" fill="transparent" />
       </Toy>
@@ -72,8 +101,7 @@ export function Night({cue, finish, progress}: PlayProps) {
           label={`照亮第${i + 1}位朋友`}
           hint={!seen.length && i === 0}
           onTap={() => shine(f)}
-          onMove={shine}
-          onDrop={(p) => shine(p)}
+          {...beam}
         >
           <g opacity={seen.includes(i) ? 1 : 0.28}>
             <Face animal={i === 0 ? 'bear' : i === 1 ? 'rabbit' : 'duck'} s={0.96} />
@@ -96,10 +124,9 @@ export function Night({cue, finish, progress}: PlayProps) {
         slide
         hint={!seen.length}
         onTap={() => shine(friends[[0, 1, 2].find((i) => !seen.includes(i)) ?? 0])}
-        onMove={shine}
-        onDrop={shine}
+        {...beam}
       >
-        <Van s={0.82} color="#659692" />
+        {draft ? <Model carId={carId} w={175} /> : <Van s={0.82} color="#659692" />}
         <circle cx="71" cy="6" r="8" fill="#ffe996" />
       </Toy>
     </>

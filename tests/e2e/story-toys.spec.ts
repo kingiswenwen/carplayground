@@ -1,3 +1,4 @@
+import sharp from 'sharp';
 import {expect, test, type CDPSession, type Locator, type Page} from '@playwright/test';
 import {getStoryBook} from '../../src/domain/story-books';
 
@@ -207,3 +208,83 @@ for (const voice of ['female', 'male'] as const) {
     }
   });
 }
+
+// 2026-W51. Follow the shelf links, then use the scene without its text or audio.
+const newRoutes = [
+  ['ST10', 'chimes', ['铺上叶子木板', '铺上星星木板', '铺上太阳木板'], '推车过桥'],
+  ['ST10', 'lantern', ['照亮第3位朋友', '照亮第1位朋友'], '照亮第2位朋友'],
+  ['ST11', 'winch', ['把拖钩送给伙伴'], '拉出泥坑'],
+  ['ST11', 'ink', ['开过蓝颜料'], '开过红颜料'],
+  ['ST12', 'sheds', ['叶子车棚', '送叶子车回家', '星星车棚'], '送星星车回家'],
+  ['ST12', 'guests', ['让皮球上车', '推着小车去野餐'], '让伙伴下车或卸货'],
+] as const;
+
+for (const [bookId, id, first, last] of newRoutes) {
+  test(`${bookId} ${id} 从书架进入，撤回后跳读，接着玩再回到结尾`, async ({page}) => {
+    const book = getStoryBook(bookId)!;
+    const choice = book.choices.find(option => option.id === id)!;
+    const {board, action, finish, checkEnding} = setup(page);
+    await page.goto('/#/explore/studio');
+    await page.locator(`a[href^="#/stories/${bookId}?"]`).tap();
+    await page.getByRole('button', {name: '下一幕'}).tap();
+    await page.getByRole('link', {name: choice.label, exact: true}).tap();
+    await expect(page.locator(`[data-story-toy="${id}"]`)).toBeVisible();
+    expect(page.url()).toContain(`#/play/${choice.activity}?`);
+    await page.addStyleTag({content: '.motor-room-head h1,.motor-kicker,.motor-caption strong{visibility:hidden}'});
+    await expect(board).toBeInViewport({ratio: .98});
+    await expect(finish).toHaveCount(0);
+    for (const label of first) await action(label).tap();
+    await expect(page.locator('.motor-caption')).toHaveAttribute('data-story-stage', 'progress');
+    await action(last).tap();
+    await expect(finish).toBeVisible();
+    await page.getByRole('button', {name: '撤回上一步'}).tap();
+    await expect(finish).toHaveCount(0);
+    await page.getByRole('link', {name: '回到故事', exact: true}).tap();
+    await page.getByRole('button', {name: '先看结尾'}).tap();
+    await expect(page.locator('.storybook-narrative')).toHaveText(book.frames[3].text);
+    await page.getByRole('button', {name: '上一幕', exact: true}).tap();
+    await page.getByRole('link', {name: /一起玩/}).tap();
+    await expect(board).toBeVisible();
+    await page.reload();
+    await expect(page.locator('.motor-caption')).toHaveAttribute('data-story-stage', 'progress');
+    if (id === 'sheds') await action('星星车棚').tap();
+    await action(last).tap();
+    await checkEnding(choice.ending);
+  });
+}
+
+test('蓝颜料能先蘸，取消一笔会还原轮印，拐弯再穿过红色才能写完', async ({page, context, browserName}) => {
+  test.skip(browserName !== 'chromium', 'Uses touch dispatch');
+  const {board, start, finish, checkEnding} = setup(page);
+  const ending = await start('ST11', 'ink');
+  const fingers = await context.newCDPSession(page);
+  const drive = (x: number, y: number, toX: number, toY: number, cancel = false) =>
+    drag(fingers, board, board, toX, toY, {dx: x, dy: y, cancel});
+  // A vertical SVG stroke can have a zero-width bounding box. Sample the printed
+  // color on the paper between the car and each puddle, away from both.
+  async function inkPixels(x: number, red: boolean) {
+    const frame = sharp(await board.screenshot()).removeAlpha();
+    const {width, height} = await frame.metadata();
+    const data = await frame.extract({
+      left: Math.round(x * width / 640), top: Math.round(194 * height / 420),
+      width: Math.round(57 * width / 640), height: Math.round(37 * height / 420),
+    }).raw().toBuffer();
+    let pixels = 0;
+    for (let i = 0; i < data.length; i += 3) {
+      if ((red ? data[i] - data[i + 2] : data[i + 2] - data[i]) > 70) pixels++;
+    }
+    return pixels;
+  }
+  await drive(100, 254, 475, 281, true);
+  await expect(board.locator('[data-ink]')).toHaveCount(0);
+  await drive(100, 254, 473, 280);
+  await drive(473, 280, 476, 134);
+  expect(await inkPixels(448, false)).toBeGreaterThan(8);
+  await expect(board.locator('[data-ink="0"]')).toHaveCount(0);
+  await expect(finish).toHaveCount(0);
+  await drive(476, 134, 211, 134);
+  await expect(finish).toHaveCount(0);
+  await drive(211, 134, 211, 318);
+  expect(await inkPixels(182, true)).toBeGreaterThan(8);
+  await checkEnding(ending);
+});

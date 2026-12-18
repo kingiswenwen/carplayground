@@ -2,7 +2,7 @@ import {useEffect, useRef, useState} from 'react';
 import {boardUnderWheel, bridgeSlots, deck, driveLimit} from './handling';
 import {CreekBank, Face, Flag, Friend, Plank, Stamp, Wheel} from './PaperArt';
 import {at, GestureGuide, Model, Target, Toy, type PlayProps} from './Stage';
-import {limit, nearestSlot, type Point} from './shelf';
+import {limit, restoreNumber, nearestSlot, type Point} from './shelf';
 
 const boards = [
   {name: '太阳', color: '#efaf43', ink: '#a96c29', note: 'low'},
@@ -41,21 +41,28 @@ function RequestBoard({i}: {i: number}) {
   );
 }
 
-export function Bridge({id, carId, gentle, cue, finish, progress, tone}: PlayProps) {
+export function Bridge({id, carId, gentle, cue, finish, progress, tone, draft}: PlayProps) {
   const rotate = id === 'T03';
   // A placed plank retains the child's chosen pattern, not the slot's index.
-  const [slots, setSlots] = useState<(number | null)[]>([null, null, null]);
+  const [slots, setSlots] = useState<(number | null)[]>(() => {
+    const s = draft?.initial.slots;
+    return Array.isArray(s) && s.length === 3 && s.every((n, i) =>
+      n === null || ([0, 1, 2].includes(n) && s.indexOf(n) === i)) ? s : [null, null, null];
+  });
   const [drag, setDrag] = useState<{piece: number; point: Point}>(),
-    [x, setX] = useState(deck.start),
+    [x, setX] = useState(() => restoreNumber(draft?.initial.x, deck.start, deck.start, driveLimit(slots))),
     [facing, face] = useState(1);
   const [waiting, wait] = useState(false),
     [greet, hello] = useState(0),
-    [bear, setBear] = useState<'west' | 'east' | 'riding'>('east');
+    [bear, setBear] = useState<'west' | 'east' | 'riding'>(() => {
+      const side = draft?.initial.bear;
+      return side === 'riding' || side === 'west' ? side : 'east';
+    });
   const [ring, setRing] = useState({key: -1, seq: 0});
-  const position = useRef(deck.start),
+  const position = useRef(x),
     grab = useRef<number | undefined>(undefined),
     frame = useRef<number | undefined>(undefined);
-  const reached = useRef(false),
+  const reached = useRef(draft?.initial.reached === true),
     note = useRef(-1);
   const next = slots.indexOf(null),
     full = next < 0,
@@ -102,6 +109,11 @@ export function Bridge({id, carId, gentle, cue, finish, progress, tone}: PlayPro
   }
   function arrive() {
     const here = position.current;
+    const landed = full && here >= deck.end - 2;
+    const side = bear === 'riding' && (here <= deck.start + 2 || landed)
+      ? here <= deck.start + 2 ? 'west' : 'east' : bear;
+    if (here !== (draft?.initial.x ?? deck.start) || side !== bear)
+      draft?.commit?.({x: here, reached: reached.current || landed, bear: side});
     if (!full && here >= last - 1) {
       wait(true);
       cue(rotate ? '前轮停在缺口边，转一转横着的路块。' : '前轮停在缺口边，放一块木板就能往前开。', 'click');
@@ -160,6 +172,7 @@ export function Bridge({id, carId, gentle, cue, finish, progress, tone}: PlayPro
     const s = [...slots];
     s[slot] = piece;
     setSlots(s);
+    draft?.commit?.({slots: s, x: position.current});
     if (s.every((n) => n !== null)) progress?.();
     setDrag(undefined);
     wait(false);
@@ -177,6 +190,7 @@ export function Bridge({id, carId, gentle, cue, finish, progress, tone}: PlayPro
     hello((n) => n + 1);
     if (full && ((bear === 'east' && x >= deck.end - 30) || (bear === 'west' && x <= deck.start + 30))) {
       setBear('riding');
+      draft?.commit?.({bear: 'riding'});
       cue('小熊上车！载它去对岸吧。', 'pop');
     } else cue('小熊挥挥手：我在这儿等你。', 'bell');
   }

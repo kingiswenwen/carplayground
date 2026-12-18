@@ -3,7 +3,7 @@ import {symbolImage} from '../../visual/play-symbols';
 import type {Mark} from '../../services/storage';
 import {Badge, Dash, GestureGuide, GroundCar, Target, Toy, at, type PlayProps} from './Stage';
 import {Cabin, Face, Friend, Stamp, Van, Wheel} from './PaperArt';
-import {distance, limit, nearestSlot, paintColors, paintShapes, sampleTrip, snap, type Point} from './shelf';
+import {distance, limit, nearestSlot, restoreNumber, paintColors, paintShapes, sampleTrip, snap, type Point} from './shelf';
 
 import {choosePair, type Pick} from './pairing';
 import {usePushRail} from './useToyMotion';
@@ -16,17 +16,26 @@ function Token({i, size = 1}: {i: number; size?: number}) {
     </g>
   );
 }
-export function Garage({id, gentle, cue, finish, progress, round}: PlayProps) {
+export function Garage({id, gentle, cue, finish, progress, round, draft}: PlayProps) {
   const stencil = id === 'M02',
     long = id === 'M03' || id === 'D02';
   const total = stencil ? 3 : 2;
-  const [parked, setParked] = useState<number[]>([]),
+  const [parked, setParked] = useState<number[]>(() => [0, 1].filter(i =>
+    Array.isArray(draft?.initial.parked) && draft.initial.parked.includes(i))),
     [held, hold] = useState<{i: number; p: Point}>(),
     [selected, select] = useState<Pick>(),
-    [rest, setRest] = useState<Record<number, Point>>({});
+    [rest, setRest] = useState<Record<number, Point>>(() => {
+      const saved = draft?.initial.rest;
+      const points: Record<number, Point> = {};
+      if (Array.isArray(saved)) saved.slice(0, 2).forEach((p, i) => {
+        if (p && Number.isFinite(p.x) && Number.isFinite(p.y))
+          points[i] = {x: limit(p.x, 72, 568), y: limit(p.y, 135, 355)};
+      });
+      return points;
+    });
   const grip = useRef<Point>({x: 0, y: 0});
   const stall = (i: number) => ({x: total === 3 ? 119 + i * 201 : 154 + i * 329, y: 218});
-  const home = (i: number) => stall((i + 1 + (round % total)) % total);
+  const home = (i: number) => stall((i + 1 + (draft ? 0 : round % total)) % total);
   const start = (i: number) => ({x: total === 3 ? 108 + i * 207 : 155 + i * 331, y: 326});
   const first = [...Array(total).keys()].find((i) => !parked.includes(i));
   function park(i: number) {
@@ -34,6 +43,7 @@ export function Garage({id, gentle, cue, finish, progress, round}: PlayProps) {
     hold(undefined);
     select(undefined);
     setParked((b) => [...b, i]);
+    draft?.commit?.({parked: [...parked, i]});
     if (parked.length + 1 === total)
       finish(id === 'L03' ? '晚安！两座小房子的灯亮起来了。' : '车车都有自己的位置啦。');
     else {
@@ -118,7 +128,7 @@ export function Garage({id, gentle, cue, finish, progress, round}: PlayProps) {
         return (
           <g
             key={i}
-            className={held?.i === i ? '' : 'toy-moving'}
+            className={held?.i === i || (draft && !done) ? '' : 'toy-moving'}
             style={{transform: `translate(${p.x}px,${p.y}px)`}}
           >
             {done ? (
@@ -148,11 +158,12 @@ export function Garage({id, gentle, cue, finish, progress, round}: PlayProps) {
                   if (snap(pt, home(i), gentle)) park(i);
                   else {
                     setRest((old) => ({...old, [i]: pt}));
+                    draft?.commit?.({rest: [0, 1].map(k => k === i ? pt : rest[k])});
                     select({side: 'car', i});
                     cue('停在这里。想回家，就找同样的图案。');
                   }
                 }}
-                onCancel={() => hold(undefined)}
+                onCancel={() => {hold(undefined); select(undefined);}}
               >
                 <Van color={colors[i]} s={long && i === 0 ? 0.98 : 0.75} />
                 <g transform="translate(-43 -38)">
@@ -215,33 +226,42 @@ function Cargo({name}: {name: string}) {
     );
   return <image href={symbolImage(name)} x="-35" y="-35" width="70" height="70" />;
 }
-export function Picnic({id, gentle, cue, finish, progress, tone}: PlayProps) {
+export function Picnic({id, gentle, cue, finish, progress, tone, draft}: PlayProps) {
   const options = loads[id] ?? loads.H01,
     need = id === 'C03' ? 1 : options.length,
     rain = id === 'S03',
     passenger = id === 'E02' || id === 'L01';
-  const [bag, pack] = useState<number[]>([]),
+  const guests = !!draft && id === 'C03';
+  const [visitors, welcome] = useState<number[]>(() => {
+    const saved = draft?.initial.visitors;
+    return Array.isArray(saved) ? saved.filter((i, n) => [0, 1, 2].includes(i) && saved.indexOf(i) === n) : [];
+  });
+  const [bag, pack] = useState<number[]>(() => {
+    const saved = draft?.initial.guest;
+    return typeof saved === 'number' && [0, 1, 2].includes(saved) ? [saved] : [];
+  }),
     [shelter, cover] = useState(false),
     [delivered, deliver] = useState(false),
     [drag, hold] = useState<{i: number; p: Point}>(),
     [asking, ask] = useState(false);
-  const rail = usePushRail(184),
+  const rail = usePushRail(restoreNumber(draft?.initial.x, 184, 91, 459)),
     end = 459,
     atDoor = rail.x >= end - 18,
     ready = bag.length >= need && (!rain || shelter);
   const max = rain && !shelter ? 246 : end,
     trunk = {x: rail.x - 59, y: 219};
-  const spare = options.findIndex((_, i) => !bag.includes(i));
+  const spare = options.findIndex((_, i) => !bag.includes(i) && !visitors.includes(i));
   const itemAt = (i: number) => ({x: 112 + i * 117, y: 348});
   function request() {
     ask(true);
-    cue(bag.length < need ? '车上还空着呢，带上旅伴或包裹吧。' : '前面下雨啦，给彩纸撑把伞吧。', 'pop');
+    cue(guests ? '给车顶挑一位客人吧。' : bag.length < need ? '车上还空着呢，带上旅伴或包裹吧。' : '前面下雨啦，给彩纸撑把伞吧。', 'pop');
   }
   function load(i: number) {
     if (bag.length >= need || bag.includes(i)) return;
     rail.stop();
     hold(undefined);
     pack((old) => [...old, i]);
+    draft?.commit?.({x: rail.live.current, guest: i});
     if (bag.length + 1 === need && (!rain || shelter)) progress?.();
     ask(false);
     cue(names[options[i]] + (options[i] === 'rabbit' ? '坐到窗边啦！' : '装上车啦！'), 'pop');
@@ -249,6 +269,15 @@ export function Picnic({id, gentle, cue, finish, progress, tone}: PlayProps) {
   function unload() {
     if (!ready || delivered || !atDoor) return;
     rail.stop();
+    if (guests) {
+      const next = [...visitors, ...bag];
+      draft?.commit?.({x: rail.live.current, guest: null, visitors: next});
+      welcome(next);
+      pack([]);
+      if (!visitors.length) finish('第一位客人到了！');
+      else cue('格子垫上又多了一位客人！', 'bell');
+      return;
+    }
     deliver(true);
     finish(
       rain
@@ -261,11 +290,17 @@ export function Picnic({id, gentle, cue, finish, progress, tone}: PlayProps) {
     );
   }
   function arrived() {
+    draft?.commit?.({x: end});
+    if (guests) {
+      cue('到啦！点点车，请玩具下车。', 'roll');
+      return;
+    }
     cue(rain ? '到画室啦，点点车，把彩纸送给朋友。' : passenger ? '到啦！点点朋友，请它下车。' : '到啦！点点车或野餐垫卸货。', 'roll');
   }
   function send() {
-    if (delivered) {
-      rail.go(atDoor ? 184 : end);
+    if (delivered || (guests && !bag.length && visitors.length)) {
+      const x = atDoor ? 184 : end;
+      rail.go(x, () => draft?.commit?.({x}));
       tone?.('roll');
       return;
     }
@@ -294,7 +329,7 @@ export function Picnic({id, gentle, cue, finish, progress, tone}: PlayProps) {
         </>
       )}
       <Cabin x={532} y={221} s={0.85} color={rain ? "#9874b8" : undefined} />
-      <Friend x={548} y={224} s={0.73} wave={delivered} />
+      <Friend x={548} y={224} s={0.73} wave={delivered || visitors.length > 0} />
       <Toy p={{x: 451, y: 329}} w={205} h={100} label={rain ? '给画室送彩纸' : '去野餐垫交给朋友'} onTap={send}>
         <path d="m-82-30 162 2 26 60H-108z" fill="#d99172" stroke="#f6d9a5" strokeWidth="5" />
         <path
@@ -303,8 +338,8 @@ export function Picnic({id, gentle, cue, finish, progress, tone}: PlayProps) {
           stroke="#f2c7a0"
           strokeWidth="4"
         />
-        {delivered &&
-          bag.map((i, k) => (
+        {(delivered || guests) &&
+          (guests ? visitors : bag).map((i, k) => (
             <g key={i} transform={`translate(${-43 + k * 68} -3) scale(.84)`}>
               <Cargo name={options[i]} />
             </g>
@@ -321,14 +356,17 @@ export function Picnic({id, gentle, cue, finish, progress, tone}: PlayProps) {
         onTap={send}
         onMove={(_, d) => {
           const x = rail.move(d.x, 91, max);
-          if (x === max && !ready) ask(true);
+          if (x === max && !ready && !visitors.length) ask(true);
         }}
         onDrop={(_, d) => {
           const x = rail.move(d.x, 91, max);
           if (ready && !delivered && x >= end - 18) {
             rail.put(end);
             arrived();
-          } else if (!ready) request();
+          } else {
+            draft?.commit?.({x});
+            if (!ready && !visitors.length) request();
+          }
         }}
         onCancel={rail.cancel}
       >
@@ -372,7 +410,7 @@ export function Picnic({id, gentle, cue, finish, progress, tone}: PlayProps) {
             <Target p={trunk} w={80} h={57} />
           </g>
           {options.map((name, i) =>
-            bag.includes(i) ? null : (
+            bag.includes(i) || visitors.includes(i) ? null : (
               <Toy
                 key={name}
                 p={drag?.i === i ? drag.p : itemAt(i)}
@@ -411,7 +449,7 @@ export function Picnic({id, gentle, cue, finish, progress, tone}: PlayProps) {
           <Cargo name="umbrella" />
         </Toy>
       )}
-      {!ready && !drag && <GestureGuide from={guideItem} to={trunk} />}
+      {!ready && !drag && spare >= 0 && <GestureGuide from={guideItem} to={trunk} />}
       {ready && !atDoor && !delivered && <GestureGuide from={{x: rail.x, y: 241}} to={{x: end, y: 241}} />}
     </>
   );

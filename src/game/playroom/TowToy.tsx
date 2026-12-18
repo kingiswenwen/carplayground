@@ -1,18 +1,18 @@
 import {useRef, useState} from 'react';
 import {Badge, GestureGuide, Model, Toy, type PlayProps} from './Stage';
 import {Cabin, Friend, Van} from './PaperArt';
-import {distance, limit, type Point} from './shelf';
+import {distance, limit, restoreNumber, type Point} from './shelf';
 import {useToyGlide, usePushRail} from './useToyMotion';
 export const towGeometry = {start: 146, hitch: 292, stuck: 458, dry: 306, cable: 186};
 export const towedX = (lead: number, previous: number) => Math.min(previous, lead + towGeometry.cable);
-export function Tow({carId, cue, finish, progress, gentle, replayRound}: PlayProps) {
+export function Tow({carId, cue, finish, progress, gentle, replayRound, draft}: PlayProps) {
   const g = towGeometry,
-    lead = usePushRail(g.start),
+    lead = usePushRail(restoreNumber(draft?.initial.x, g.start, 88, g.hitch)),
     glide = useToyGlide();
   const [hook, setHook] = useState<Point>(),
-    [connected, latch] = useState(false),
-    [other, setOther] = useState(g.stuck),
-    [released, setReleased] = useState(false),
+    [connected, latch] = useState(draft?.initial.connected === true),
+    [other, setOther] = useState(restoreNumber(draft?.initial.other, g.stuck, 274, g.stuck)),
+    [released, setReleased] = useState(draft?.initial.released === true),
     [calling, call] = useState(false);
   const otherRef = useRef(other),
     originOther = useRef(other);
@@ -22,6 +22,7 @@ export function Tow({carId, cue, finish, progress, gentle, replayRound}: PlayPro
   function connect() {
     setHook(undefined);
     latch(true);
+    draft?.commit?.({connected: true, x: g.hitch});
     progress?.();
     call(false);
     cue('咔！拖钩扣住了。往干路拉一拉。', 'click');
@@ -38,6 +39,7 @@ export function Tow({carId, cue, finish, progress, gentle, replayRound}: PlayPro
     setOther(n);
   }
   function arrive() {
+    draft?.commit?.({x: lead.live.current, other: otherRef.current, released: otherRef.current <= g.dry});
     if (otherRef.current <= g.dry && !released) {
       setReleased(true);
       finish('泥坑空啦！两辆车都回到干路了。');
@@ -62,6 +64,7 @@ export function Tow({carId, cue, finish, progress, gentle, replayRound}: PlayPro
     } else if (lead.live.current >= g.hitch - 17) {
       lead.go(g.hitch, connect);
     } else {
+      draft?.commit?.({x: lead.live.current});
       call(true);
       cue('拖车可以再靠近一点。');
     }
@@ -70,6 +73,7 @@ export function Tow({carId, cue, finish, progress, gentle, replayRound}: PlayPro
     lead.cancel();
     otherRef.current = originOther.current;
     setOther(originOther.current);
+    call(false);
   }
   function rescue() {
     if (released) {

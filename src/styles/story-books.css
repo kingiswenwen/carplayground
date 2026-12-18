@@ -59,6 +59,8 @@
 }
 .town-shell .storybook-link:first-child > .storybook-art { grid-column: auto; aspect-ratio: 1.64; }
 .storybook-link:first-child > .storybook-art > img { object-position: 50% 88%; }
+/* Keep the dinosaur on the roof in the cover crop. */
+.storybook-link[data-book="ST12"] > .storybook-art > img { object-position: 50% 45%; }
 .town-shell .storybook-link > .storybook-book-copy {
   display: flex;
   flex-direction: column;

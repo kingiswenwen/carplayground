@@ -6,7 +6,8 @@ export const storyIdPattern = /^ST(?:0[1-9]|[1-9]\d{1,5})$/;
 export const storyPalettes = ['park', 'gold', 'dusk', 'aqua', 'clay'] as const;
 export const storyPlayStages = ['intro', 'progress', 'success'] as const;
 export type StoryPlayStage = typeof storyPlayStages[number];
-export const storyToyActivities = {wash: 'H03', ride: 'E02', repair: 'T01', compare: 'S01', crossing: 'E03', backpack: 'C02'} as const satisfies Record<string, ActivityId>;
+export const storyToyActivities = {wash: 'H03', ride: 'E02', repair: 'T01', compare: 'S01', crossing: 'E03', backpack: 'C02',
+  chimes: 'H02', lantern: 'S02', winch: 'L02', ink: 'A02', sheds: 'M03', guests: 'C03'} as const satisfies Record<string, ActivityId>;
 export type StoryToy = keyof typeof storyToyActivities;
 export type StoryMilestone =
   | {kind: 'control'; id: string; option: string}
