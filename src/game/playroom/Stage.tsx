@@ -6,7 +6,7 @@ import {Van} from './PaperArt';
 import {gestureSlop} from './handling';
 
 export type Beat = 'pop' | 'splash' | 'roll' | 'bell' | 'click' | 'low' | 'middle' | 'high';
-export type ToyDraft = {initial: Record<string, unknown>; save: (change: Record<string, unknown>) => void};
+export type ToyDraft = {initial: Record<string, unknown>; save: (change: Record<string, unknown>) => void; commit?: (change: Record<string, unknown>) => void};
 export type PlayProps = {
   progress?: () => void;
   draft?: ToyDraft;

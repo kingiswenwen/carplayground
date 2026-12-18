@@ -6,6 +6,9 @@ import type {StoryToy} from '../domain/story-books';
 import {storyPlayLine} from '../domain/voice-lines';
 import {useLearningSession} from '../hooks/useLearningSession';
 import {useWorkshopNarration} from '../hooks/useWorkshopNarration';
+import {Garage, Picnic} from '../game/playroom/TownToys';
+import {InkLetter} from '../game/playroom/InkLetter';
+import {Bridge, Night, Tow} from '../game/playroom/OutdoorToys';
 import {Crossing} from '../game/playroom/CrossingToy';
 import {Sky} from '../game/playroom/PaperArt';
 import {Ramp} from '../game/playroom/RampToy';
@@ -21,13 +24,19 @@ import type {Settings} from '../services/storage';
 import '../styles/story-toys.css';
 
 const scenes = {
+  winch: {station: 'tow', Game: Tow, undoable: true},
+  ink: {station: 'studio', Game: InkLetter, undoable: true},
+  sheds: {station: 'garage', Game: Garage, undoable: true},
+  guests: {station: 'picnic', Game: Picnic, undoable: true},
+  chimes: {station: 'bridge', Game: Bridge, undoable: true},
+  lantern: {station: 'light', Game: Night, undoable: true},
   wash: {station: 'wash', Game: Wash},
   ride: {station: 'light', Game: Ride},
   repair: {station: 'wheels', Game: Wheels},
   compare: {station: 'ramp', Game: Ramp},
   crossing: {station: 'crossing', Game: Crossing},
   backpack: {station: 'picnic', Game: SeedGarden},
-} as const satisfies Record<StoryToy, {station: Station; Game: typeof Wash}>;
+} as const satisfies Record<StoryToy, {station: Station; Game: typeof Wash; undoable?: boolean}>;
 
 type Props = {storyPlay: StoryPlay; toy: StoryToy; carId: string; settings: Settings; backHref: string; backVia?: string; continueHref: string};
 type Stage = 'intro' | 'progress' | 'success';
@@ -57,6 +66,9 @@ function Scene({storyPlay: {book, choice}, toy, carId, settings, backHref, conti
   const info = stationInfo[station];
   const [saved] = useState(() => readDraft(storageKey));
   const persisted = useRef(saved);
+  const history = useRef<Draft[]>([]);
+  const [revision, remount] = useState(0);
+  const [canUndo, setCanUndo] = useState(false);
   const [stage, setStage] = useState(saved.stage);
   const [caption, setCaption] = useState(choice.play[stage]);
   const [hint, setHint] = useState(false);
@@ -65,7 +77,7 @@ function Scene({storyPlay: {book, choice}, toy, carId, settings, backHref, conti
   const active = useRef(false);
   const continueTouch = useRef<{id: number; x: number; y: number} | undefined>(undefined);
   const session = useLearningSession(getActivity(choice.activity)!, settings, carId, false);
-  const narration = useWorkshopNarration(storyPlayLine(book, choice, stage), settings.sound);
+  const narration = useWorkshopNarration(storyPlayLine(book, choice, stage), settings.sound, 'undoable' in scenes[toy]);
   const tone = useToySound(settings.sound);
 
   function stopHint() {
@@ -106,10 +118,32 @@ function Scene({storyPlay: {book, choice}, toy, carId, settings, backHref, conti
     try { localStorage.setItem(storageKey, JSON.stringify(persisted.current)); } catch { /* The active scene still works. */ }
   }
 
+  // Only completed gestures enter history, never pointer moves or narration changes.
+  function commit(change: Record<string, unknown>) {
+    history.current = [...history.current.slice(-19), persisted.current];
+    setCanUndo(true);
+    saveDraft(change);
+  }
+
+  function undo() {
+    const previous = history.current.pop();
+    if (!previous) return;
+    persisted.current = previous;
+    saveDraft({});
+    cleared.current = previous.stage === 'success';
+    rememberStoryPlay(book.id, choice.id, cleared.current);
+    setStage(previous.stage);
+    setCaption(choice.play[previous.stage]);
+    setCanUndo(history.current.length > 0);
+    stopHint();
+    remount(n => n + 1);
+  }
+
   function progress() {
     if (persisted.current.stage !== 'intro') return;
     saveDraft({}, 'progress');
     setStage('progress');
+    setCaption(choice.play.progress);
   }
 
   function finish(message: string) {
@@ -119,6 +153,7 @@ function Scene({storyPlay: {book, choice}, toy, carId, settings, backHref, conti
     stopHint();
     saveDraft({}, 'success');
     setStage('success');
+    setCaption(choice.play.success);
     rememberStoryPlay(book.id, choice.id, true);
     session.finish(`${book.title} · ${message}`);
   }
@@ -136,8 +171,8 @@ function Scene({storyPlay: {book, choice}, toy, carId, settings, backHref, conti
         onPointerCancelCapture={() => {active.current = false; idleHint();}}
         onKeyDownCapture={idleHint}>
         <Sky station={station}/>
-        <Game id={choice.activity} {...{carId, round, cue, finish, progress, tone}} gentle={settings.difficulty === 'gentle'}
-          draft={{initial: saved.values, save: saveDraft}} replayRound={replay}/>
+        <Game key={revision} id={choice.activity} {...{carId, round, cue, finish, progress, tone}} gentle={settings.difficulty === 'gentle'}
+          draft={{initial: persisted.current.values, save: saveDraft, commit: 'undoable' in scenes[toy] ? commit : undefined}} replayRound={replay}/>
       </svg>
       <div className="motor-caption" data-story-stage={stage}>
         <button type="button" className="motor-say" aria-label={narration.listening ? '停止朗读' : '听这一段'}
@@ -145,6 +180,7 @@ function Scene({storyPlay: {book, choice}, toy, carId, settings, backHref, conti
           {narration.listening ? <Pause/> : <Volume2/>}
         </button>
         <strong role="status">{caption}</strong>
+        {canUndo && <button type="button" className="motor-say" aria-label="撤回上一步" onClick={undo}><RotateCcw/></button>}
       </div>
     </div>
     {stage === 'success' && <div className="motor-exits">
