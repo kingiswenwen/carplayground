@@ -77,3 +77,60 @@ for book in library.books {
     }
 }
 print("Passed \(library.cars.count) cars (\(paintCount) paintable), \(library.toys.count) toys, \(library.books.count*2) story paths.")
+
+// A child must fix the distribution, including taking away a leftover apple.
+var picnic = Picnic(.fruit)
+picnic.change(1)
+picnic.share()
+precondition(picnic.prompt == ["few"] && !picnic.readyForNext)
+picnic.next()
+precondition(picnic.step == 0)
+picnic.change(1)
+picnic.share()
+picnic.next()
+precondition(picnic.apples == 2 && picnic.ducks == 3)
+picnic.change(1)
+picnic.share()
+picnic.next()
+picnic.share()
+precondition(picnic.prompt == ["extra"] && !picnic.completed)
+picnic.change(-1)
+picnic.share()
+precondition(picnic.completed)
+picnic.next()
+precondition(picnic.chapter == .balloons && Set(picnic.order).count == 3)
+for step in 0..<3 {
+    let correct = picnic.target!
+    let other = picnic.choices.first { $0 != correct }!
+    let feedback = picnic.choose(other)
+    precondition(picnic.step == step && picnic.reveal && feedback.last == correct.cue)
+    _ = picnic.choose(correct)
+    precondition(picnic.step == step+1)
+}
+picnic.next()
+precondition(picnic.chapter == .hill)
+for first in Picnic.Start.allCases {
+    var hill = Picnic(.hill)
+    _ = hill.parked(first)
+    precondition(hill.parked(first).isEmpty && hill.flags.count == 1)
+    _ = hill.parked(first == .low ? .high:.low)
+    precondition(hill.predicting && !hill.completed)
+    precondition(hill.parked(.low) == ["short"] && !hill.completed)
+    _ = hill.parked(.high)
+    precondition(hill.completed)
+    let path = RampPath(first), coordinates = path.positions()
+    precondition(abs(coordinates.last! - path.end) < 0.0001)
+    precondition(zip(coordinates,coordinates.dropFirst()).allSatisfy { $0 <= $1 })
+}
+precondition(RampPath(.low).end < RampPath.destination && RampPath(.high).end > RampPath.destination)
+let sounds = folder.deletingLastPathComponent().appendingPathComponent("Sounds")
+let lines = try JSONDecoder().decode([String:String].self,from:Data(contentsOf:sounds.appendingPathComponent("lines.json")))
+for name in lines.keys {
+    for prefix in name.hasPrefix("en-") ? [""] : ["serena-","vivian-"] {
+        let clip = try Data(contentsOf:sounds.appendingPathComponent(prefix+name+".m4a"))
+        precondition(clip.count > 1000 && String(data:clip[4..<8],encoding:.ascii) == "ftyp")
+    }
+}
+let oldProfile = try JSONDecoder().decode(Profile.self, from:Data(#"{"current":"CAR01","favorites":["CAR01"],"male":false,"sound":true,"quietMotion":false,"readings":{},"visited":[],"pictures":{},"colors":{"CAR01":123}}"#.utf8))
+precondition(oldProfile.colors["CAR01"] == 123 && oldProfile.favorites.contains("CAR01") && oldProfile.finishes == nil)
+print("Passed sharing, English listening, ramp comparisons, offline voices and profile migration.")

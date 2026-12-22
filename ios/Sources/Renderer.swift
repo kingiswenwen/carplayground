@@ -5,7 +5,10 @@ final class Exhibit {
     let scene = SCNScene()
     let camera = SCNNode()
     let turntable = SCNNode()
-    var paints = [(SCNMaterial,Any?,Any?)]()
+    private(set) var paints = [(SCNMaterial,Any?,Any?,CGFloat,Any?)]()
+    private(set) var originalColor = 0xFFBF24
+    private(set) var modelHeight = 1.0
+    let shadows = SCNNode()
     private var height = 1.0
     private var radius = 3.0
 
@@ -14,9 +17,18 @@ final class Exhibit {
         func slice(_ r:[Int])->Data { data.subdata(in:r[0]..<(r[0]+r[1])) }
         let maps = try model.images.mapValues { range -> UIImage in
             guard let image = UIImage(data:slice(range)) else {throw CocoaError(.fileReadCorruptFile)}
-            return image
+            // Some models embed grayscale or indexed PNGs. Expand these before
+            // SceneKit uploads them, as single-channel sRGB is not universal on Metal.
+            guard let cg = image.cgImage else {throw CocoaError(.fileReadCorruptFile)}
+            if cg.colorSpace?.model == .rgb && cg.bitsPerComponent == 8 {return image}
+            let format = UIGraphicsImageRendererFormat()
+            format.scale = 1
+            format.preferredRange = .standard
+            return UIGraphicsImageRenderer(size:image.size,format:format).image { _ in
+                image.draw(at:.zero)
+            }
         }
-        height = model.size[1]
+        height = model.size[1]; modelHeight = height
         radius = hypot(model.size[0],model.size[2])/2
         scene.rootNode.addChildNode(turntable)
         for part in model.parts {
@@ -46,7 +58,7 @@ final class Exhibit {
             } else {
                 m.diffuse.contents = UIColor(rgb:part.color)
             }
-            if part.paint { paints.append((m,m.diffuse.contents,m.multiply.contents)) }
+            if part.paint { originalColor = part.color; paints.append((m,m.diffuse.contents,m.multiply.contents,m.shininess,m.specular.contents)) }
             mesh.materials = [m]
             turntable.addChildNode(SCNNode(geometry:mesh))
         }
@@ -68,8 +80,9 @@ final class Exhibit {
             node.eulerAngles.x = -.pi/2
             node.position = SCNVector3(Float(x),-0.005,Float(z))
             node.opacity = opacity
-            turntable.addChildNode(node)
+            shadows.addChildNode(node)
         }
+        turntable.addChildNode(shadows)
         shade(0,0,model.size[0]*1.36,model.size[2]*1.65,0.42)
         for contact in model.contacts { shade(contact[0],contact[1],0.78,0.58,0.7) }
         camera.camera = SCNCamera()
@@ -85,7 +98,7 @@ final class Exhibit {
         ambient.type = .ambient;ambient.intensity = 410;fill.light = ambient
         scene.rootNode.addChildNode(fill)
     }
-    func update(aspect:Double,angle:Double,elevation:Double,zoom:Double,color:Int?){
+    func update(aspect:Double,angle:Double,elevation:Double,zoom:Double,color:Int?,finish:PaintFinish){
         SCNTransaction.begin()
         SCNTransaction.disableActions = true
         let center = Float(height/2)
@@ -93,13 +106,27 @@ final class Exhibit {
         camera.look(at:SCNVector3(0,center,0))
         camera.camera?.orthographicScale = max(radius/max(aspect,0.1),height*cos(elevation)/2+radius*sin(elevation))*1.08/zoom
         turntable.eulerAngles.y = Float(angle)
-        for (material,base,multiply) in paints {
+        paint(color, finish)
+        SCNTransaction.commit()
+    }
+    func paint(_ color: Int?, _ finish: PaintFinish) {
+        for (material,base,multiply,shine,specular) in paints {
             if let color {
                 material.diffuse.contents = UIColor(rgb:color)
                 material.multiply.contents = UIColor.white
-            } else {material.diffuse.contents = base; material.multiply.contents = multiply}
+                switch finish {
+                case .matte: material.shininess = 0.08; material.specular.contents = UIColor(white:0.04,alpha:1)
+                case .gloss: material.shininess = 0.62; material.specular.contents = UIColor(white:0.62,alpha:1)
+                case .metallic:
+                    material.shininess = 0.22
+                    material.specular.contents = UIColor(white:0.9,alpha:1)
+                    material.multiply.contents = UIColor(white:0.72,alpha:1)
+                }
+            } else {
+                material.diffuse.contents = base; material.multiply.contents = multiply
+                material.shininess = shine; material.specular.contents = specular
+            }
         }
-        SCNTransaction.commit()
     }
 }
 
@@ -107,6 +134,7 @@ private struct Viewport:UIViewRepresentable {
     let exhibit:Exhibit
     let aspect,angle,elevation,zoom:Double
     let color:Int?
+    let finish:PaintFinish
     func makeUIView(context:Context)->SCNView {
         let view = SCNView(frame:.zero)
         view.backgroundColor = .clear
@@ -116,13 +144,14 @@ private struct Viewport:UIViewRepresentable {
         return view
     }
     func updateUIView(_ view:SCNView,context:Context){
-        exhibit.update(aspect:aspect,angle:angle,elevation:elevation,zoom:zoom,color:color)
+        exhibit.update(aspect:aspect,angle:angle,elevation:elevation,zoom:zoom,color:color,finish:finish)
         view.setNeedsDisplay()
     }
 }
 struct Turntable:View {
     let exhibit:Exhibit
     let color:Int?
+    let finish:PaintFinish
     @State private var angle = -0.71
     @State private var elevation = 0.31
     @State private var zoom = 1.0
@@ -133,7 +162,7 @@ struct Turntable:View {
     var body:some View {
         GeometryReader { box in
             Viewport(exhibit:exhibit,aspect:box.size.width/max(1,box.size.height),angle:angle+pan.width*0.011,
-                     elevation:pitch(pan.height),zoom:magnified(scale),color:color)
+                     elevation:pitch(pan.height),zoom:magnified(scale),color:color,finish:finish)
                 .contentShape(Rectangle())
                 .gesture(DragGesture().updating($pan){v,s,_ in s = v.translation}.onEnded{v in
                     angle += v.translation.width*0.011;elevation = pitch(v.translation.height)

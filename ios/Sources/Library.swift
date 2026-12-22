@@ -76,7 +76,14 @@ struct DrawingPoint: Codable, Equatable {
     let ink: Int
     let stamp: Bool
 }
+enum PaintFinish: String, Codable, CaseIterable {
+    case gloss = "亮面", matte = "哑光", metallic = "金属漆"
+}
+
 struct Profile: Codable {
+    var finishes: [String: PaintFinish]?
+    var spokenHints: Bool?
+    var narrator: String?
     var current = "CAR01"
     var favorites = Set<String>()
     var male = false

@@ -21,7 +21,7 @@ struct Garage:View {
             LazyVGrid(columns:[GridItem(.adaptive(minimum:144,maximum:260),spacing:12)],spacing:12) {
                 ForEach(filtered) { car in
                     Button {
-                        town.profile.current = car.id;town.speak(car.audio);open(car)
+                        town.profile.current = car.id;open(car)
                     } label:{
                         VStack(spacing:6) {
                             Art(car.id+"-front-left").frame(maxWidth:.infinity).aspectRatio(1.65,contentMode:.fit)
@@ -48,7 +48,7 @@ struct GarageDetail:View {
     @State private var failed = false
     @State private var credits = false
     @State private var view = "front-left"
-    private let colors = [0xB52233,0xF07824,0xF9BF36,0x24825C,0x245BBC,0x8154A2,0xEBE6D8]
+
     var body:some View {
         NavigationStack {
             GeometryReader { box in
@@ -89,7 +89,7 @@ struct GarageDetail:View {
     private var model:some View {
         ZStack {
             LinearGradient(colors:[Color.panel,Color.town.opacity(0.13)],startPoint:.top,endPoint:.bottom)
-            if let exhibit {Turntable(exhibit:exhibit,color:town.profile.colors[car.id])}
+            if let exhibit {Turntable(exhibit:exhibit,color:town.profile.colors[car.id],finish:town.profile.finishes?[car.id] ?? .gloss)}
             else {
                 Art(car.id+"-"+view)
                 if failed {
@@ -112,22 +112,15 @@ struct GarageDetail:View {
                 Button{credits.toggle()} label:{Image(systemName:"info.circle").font(.title2).frame(width:44,height:44)}.accessibilityLabel("车型资料和模型来源")
             }
             if let exhibit,!exhibit.paints.isEmpty {
-                LazyVGrid(columns:[GridItem(.adaptive(minimum:44),spacing:4)],spacing:4){
-                    Button {town.profile.colors[car.id] = nil} label:{Image(systemName:"arrow.uturn.backward").frame(width:44,height:44)}.accessibilityLabel("原车颜色")
-                    ForEach(colors.indices,id:\.self) { i in
-                        Button { town.profile.colors[car.id] = colors[i] } label:{
-                            Circle().fill(Color(uiColor:UIColor(rgb:colors[i]))).frame(width:35,height:35)
-                            .overlay{if town.profile.colors[car.id] == colors[i] {Image(systemName:"checkmark").bold().foregroundStyle(.white).shadow(radius:1)}}
-                            .frame(width:44,height:44)
-                        }.accessibilityLabel(["红色","橙色","黄色","绿色","蓝色","紫色","白色"][i])
-                    }
-                }
+                PaintStudio(id:car.id,original:exhibit.originalColor)
+            } else if exhibit != nil {
+                Label("保留原厂涂装",systemImage:"paintbrush").foregroundStyle(.secondary)
             }
             Button {dismiss();drive()} label:{
                 Label("开这辆车去玩",systemImage:"flag.checkered").font(.headline).frame(maxWidth:.infinity,minHeight:38)
             }.buttonStyle(.borderedProminent).controlSize(.large).tint(Color(uiColor:UIColor(rgb:0x346448)))
-            Text(car.fact).frame(maxWidth:.infinity,alignment:.leading)
             if credits {
+                Text(car.fact).frame(maxWidth:.infinity,alignment:.leading)
                 VStack(alignment:.leading,spacing:8) {
                     Text("模型 · "+car.author+" · "+car.license).bold()
                     Text(car.url);Text(car.licenseUrl);Text(car.modifications)

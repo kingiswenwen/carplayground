@@ -34,6 +34,14 @@ final class Town: NSObject, ObservableObject, AVAudioPlayerDelegate {
     @Published private(set) var playing:String?
     @Published var soundFailed = false
     private var player:AVAudioPlayer?
+    let audio = TownAudio()
+    func narrate(_ clips:[String],explicit:Bool = false) {
+        guard profile.sound, explicit || (profile.spokenHints != false && !UIAccessibility.isVoiceOverRunning) else {return}
+        audio.say(clips,voice:profile.narrator ?? "serena")
+    }
+    func effect(_ name:String) {
+        if profile.sound { audio.play(name) }
+    }
     override init() {
         let library = try? Library.read(from:townFolder)
         self.library = library
@@ -44,6 +52,7 @@ final class Town: NSObject, ObservableObject, AVAudioPlayerDelegate {
         super.init()
     }
     func stop() {
+        audio.stop()
         player?.stop(); player = nil; playing = nil
     }
     func speak(_ clip:String, toggle:Bool = false) {
@@ -114,118 +123,37 @@ struct Narrate:View {
     }
 }
 
-enum Area:String,CaseIterable,Identifiable {
-    case play = "游乐场", cars = "车库", books = "绘本", family = "我的小镇"
-    var id:String { rawValue }
-    var icon:String {
-        switch self {
-        case .play:return "flag.checkered"
-        case .cars:return "car.fill"
-        case .books:return "book.fill"
-        case .family:return "house.fill"
-        }
-    }
-}
-
 struct Village:View {
     @EnvironmentObject private var town:Town
-    @Environment(\.horizontalSizeClass) private var width
-    @State private var area = Area.play
-    @State private var game:Toy?
-    @State private var book:Book?
+    @State private var garage = false
+    @State private var family = false
     @State private var car:Car?
     let library:Library
     private var active:Car {library.cars.first{$0.id == town.profile.current} ?? library.cars[0]}
-    var body:some View {
-        Group {
-            if width == .regular {
-                NavigationSplitView {
-                    List(Area.allCases,selection:Binding<Area?>(get:{area},set:{if let a = $0 {area = a}})) { item in
-                        Label(item.rawValue,systemImage:item.icon).font(.headline).padding(.vertical,10).tag(item)
-                    }.navigationTitle("汽车小镇").navigationSplitViewColumnWidth(min:180,ideal:210,max:280)
-                } detail:{ page(area) }
-                .navigationSplitViewStyle(.balanced)
-            } else {
-                TabView(selection:$area) {
-                    ForEach(Area.allCases){ item in
-                        page(item).tabItem {Label(item.rawValue,systemImage:item.icon)}.tag(item)
-                    }
-                }
-            }
-        }
-        .onChange(of:area) { _,_ in town.stop() }
-        .fullScreenCover(item:$game){ toy in Playground(toy:toy,car:active) }
-        .fullScreenCover(item:$book){ story in Reader(book:story,library:library,car:active) }
-        .fullScreenCover(item:$car){ selected in
-            GarageDetail(car:selected) {area = .play}
-        }
-        .alert("这段声音没有播放",isPresented:$town.soundFailed){Button("知道了",role:.cancel){}}
-    }
-    private func page(_ item:Area)->some View {
-        NavigationStack {
-            Group {
-                switch item {
-                case .play: Shelf(library:library,active:active,choose:{area = .cars},open:{game = $0})
-                case .cars: Garage(library:library,open:{car = $0})
-                case .books: Books(library:library,open:{book = $0})
-                case .family: Family(library:library)
-                }
-            }
-            .background(Color.paper.ignoresSafeArea())
-            .navigationTitle(item.rawValue)
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement:.topBarTrailing) {
-                    Button {
-                        town.stop();town.profile.sound.toggle()
-                    } label:{
-                        Image(systemName:town.profile.sound ? "speaker.wave.2.fill":"speaker.slash.fill")
-                            .frame(width:44,height:44)
-                    }.accessibilityLabel(town.profile.sound ? "静音":"开启声音")
-                }
-            }
-        }
-    }
-}
 
-struct Shelf:View {
-    @EnvironmentObject var town:Town
-    let library:Library
-    let active:Car
-    let choose:()->Void
-    let open:(Toy)->Void
     var body:some View {
-        ScrollView {
-            VStack(spacing:18) {
-                Button(action:choose){
-                    HStack {
-                        Art(active.id+"-front-left").frame(width:112,height:75)
-                        VStack(alignment:.leading){
-                            Text(active.name).font(.headline)
-                            Text("换一辆车").font(.subheadline).foregroundStyle(.secondary)
-                        }
-                        Spacer()
-                        Image(systemName:"arrow.triangle.2.circlepath").font(.title2)
-                    }.padding(.horizontal,15).background(Color.panel,in:RoundedRectangle(cornerRadius:25))
+        PicnicView(car:active,garage:{garage = true},settings:{family = true})
+            .id(active.id)
+            .fullScreenCover(isPresented:$garage){
+                NavigationStack {
+                    Garage(library:library,open:{car = $0})
+                        .navigationTitle("车库").navigationBarTitleDisplayMode(.inline)
+                        .background(Color.paper)
+                        .toolbar { ToolbarItem(placement:.cancellationAction) {
+                            Button("回小镇",systemImage:"house.fill"){ garage = false }
+                        }}
                 }
-                LazyVGrid(columns:[GridItem(.adaptive(minimum:142,maximum:260),spacing:12)],spacing:14) {
-                    ForEach(library.toys) { toy in
-                        Button { town.stop();open(toy) } label:{
-                            VStack(spacing:0) {
-                                Color.clear.aspectRatio(1.58,contentMode:.fit)
-                                    .overlay {Art(toy.cover,fill:true)}
-                                    .clipped()
-                                Text(toy.title).font(.headline).minimumScaleFactor(0.75).lineLimit(1)
-                                    .padding(.vertical,12)
-                            }
-                            .background(Color.panel)
-                            .clipShape(RoundedRectangle(cornerRadius:22))
-                            .shadow(color:.black.opacity(0.07),radius:5,y:3)
-                        }
-                    }
+                .fullScreenCover(item:$car) { selected in
+                    GarageDetail(car:selected) { garage = false }
                 }
-            }.padding(14)
-        }
+            }
+            .sheet(isPresented:$family) {
+                NavigationStack {
+                    Family(library:library).background(Color.paper).navigationTitle("我的小镇")
+                        .toolbar { ToolbarItem(placement:.confirmationAction){Button("完成"){family = false}} }
+                }.onDisappear {town.stop()}
+            }
+            .alert("这段声音没有播放",isPresented:$town.soundFailed){Button("知道了",role:.cancel){}}
     }
 }
 
@@ -236,15 +164,25 @@ struct Family:View {
         Form {
             Section("播放") {
                 Toggle("声音",isOn:$town.profile.sound).onChange(of:town.profile.sound){_,_ in town.stop()}
-                Picker("全局音色",selection:$town.profile.male) {
-                    Text("女声").tag(false);Text("男声").tag(true)
+                Toggle("自动讲故事",isOn:Binding(get:{town.profile.spokenHints != false},set:{town.profile.spokenHints = $0;town.stop()}))
+                Picker("故事声音",selection:Binding(get:{town.profile.narrator ?? "serena"},set:{
+                    town.profile.narrator = $0
+                    town.narrate(["welcome"],explicit:true)
+                })) {
+                    Text("轻快 · Serena").tag("serena")
+                    Text("明亮 · Vivian").tag("vivian")
                 }.pickerStyle(.segmented)
-                    .onChange(of:town.profile.male){ _,_ in town.speak(library.cars.first{$0.id==town.profile.current}?.audio ?? library.cars[0].audio) }
+                Button("试听故事和英语",systemImage:"play.circle.fill"){
+                    town.narrate(["welcome","en-blue","blue"],explicit:true)
+                }.disabled(!town.profile.sound)
+                Picker("车名录音",selection:$town.profile.male) {
+                    Text("女声").tag(false);Text("男声").tag(true)
+                }
                 Toggle("减少动态效果",isOn:$town.profile.quietMotion)
             }
             Section("在这台设备上") {
                 LabeledContent("喜欢的车",value:"\(town.profile.favorites.count) 辆")
-                LabeledContent("玩过的活动",value:"\(town.profile.visited.count) 个")
+                LabeledContent("完成过的活动",value:"\(town.profile.visited.count) 个")
                 LabeledContent("读到结尾的绘本",value:"\(town.profile.readings.values.filter{$0.page == 3}.count) 本")
             }
             if !town.profile.pictures.isEmpty {
@@ -259,7 +197,7 @@ struct Family:View {
             }
             Section("关于") {
                 Text("汽车小镇 · \(library.release)").font(.footnote)
-                Text("车型外观为游戏还原。每辆车的模型作者和许可见车库内的资料页。录音使用 Kokoro 82M 中文版。收藏和进度保存在本机。").font(.footnote)
+                Text("车型外观为游戏还原。每辆车的模型作者和许可见车库内的资料页。车名录音使用 Kokoro 82M 中文版。野餐故事和英语由 Qwen3-TTS 在本地合成，使用预置音色。收藏和进度保存在本机。").font(.footnote)
             }
         }.scrollContentBackground(.hidden)
     }
