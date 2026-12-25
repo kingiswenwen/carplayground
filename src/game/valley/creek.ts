@@ -94,7 +94,7 @@ export function bridgeGuest(w: World, car: Motor, initial: boolean) {
   const actor = friend(k, scene),
     shade = k.ao(scene, 5.68, 0.034, -0.82, 1.6, 1.27, 0.61);
   shade.visible = w.id !== 'T03';
-  let ride = initial,
+  let ride = initial && w.state.delivered !== true,
     near = false,
     gettingOn = 0,
     done = w.state.delivered === true;
@@ -118,6 +118,8 @@ export function bridgeGuest(w: World, car: Motor, initial: boolean) {
     if (ride && !done && x < -5.271) {
       gettingOn = t;
       done = true;
+      // A pause or navigation can save the trip during the dismount animation.
+      if (!w.story) w.trip.guest = false;
       w.say('小熊到家了');
       w.cb.ring('snap');
     }
@@ -187,6 +189,7 @@ export async function creek(w: World) {
   if (occupied(guard.car, guard.reach) && floating(guard.boat)) guard.boat = -3.246;
   guard.degree = safeHeight(guard, guard.degree);
   const driver = motorAlongBridge(w, car, guard.car);
+  if (w.state.delivered === true && !w.story) w.trip.guest = false;
   const guest = bridgeGuest(w, car, w.state.bear === true || (!w.story && w.trip.guest));
   let target = guard.degree,
     boatPass = w.read('passes', 0, 0, 100),

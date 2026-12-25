@@ -45,6 +45,14 @@ type Handle = {
 };
 type Use = Handle & {button: HTMLButtonElement; pixel: Screen};
 export type Memory = Record<string, unknown>;
+// Preserve elapsed foreground time on slower devices without making any
+// collision step larger than the original 56 ms bound. Render just once.
+export function advanceFrame(elapsed: number, step: (dt: number) => void) {
+  const maxStep = 0.056;
+  const duration = clamp(elapsed, 0, 4 * maxStep);
+  const count = max(1, Math.ceil(duration / maxStep));
+  for (let i = 0; i < count; i++) step(duration / count);
+}
 export const shortAngle = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
 export class Renderer {
   readonly gpu: T.WebGLRenderer;
@@ -562,6 +570,16 @@ export class World {
     }
     this.invalidate();
   };
+  private advance = (dt: number) => {
+    this.time += dt;
+    for (const todo of this.timers)
+      if (todo.at <= this.time) {
+        this.timers.delete(todo);
+        todo.fn();
+      }
+    for (const tick of this.ticks) tick(this.time, dt);
+    if (!this.grab) this.setCamera(false, dt);
+  };
   private draw = (now: number) => {
     this.handle = 0;
     if (this.disposed || this.asleep || this.paused) return;
@@ -571,17 +589,9 @@ export class World {
       this.wake();
       return;
     }
-    const dt = clamp(elapsed, 0, 0.056);
     this.last = now;
-    this.time += dt;
     try {
-      for (const todo of this.timers)
-        if (todo.at <= this.time) {
-          this.timers.delete(todo);
-          todo.fn();
-        }
-      for (const tick of this.ticks) tick(this.time, dt);
-      if (!this.grab) this.setCamera(false, dt);
+      advanceFrame(elapsed, this.advance);
       this.tickHint();
       if (
         this.needsSave &&
@@ -604,7 +614,7 @@ export class World {
           this.canvas.dataset.ready = 'true';
           this.first = false;
         }
-        if (now - this.activityFrame > 140 || this.grab) {
+        if (this.quiet || now - this.activityFrame > 140 || this.grab) {
           const snap = JSON.stringify(this.data);
           if (snap !== this.statusCache) {
             this.canvas.dataset.sceneState = snap;

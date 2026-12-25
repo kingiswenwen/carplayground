@@ -76,7 +76,8 @@ export async function bridgeJourney(page: Page) {
   await pause(page, '重新玩');
   await scene(page, 'creek');
   await completed(page, false);
-  await state(page, {returned: false, passes: 0, angle: 0});
+  await state(page, {returned: false, aboard: false, passes: 0, angle: 0});
+  await expect(action(page, 'bear')).toBeInViewport();
 }
 
 export async function washJourney(page: Page) {

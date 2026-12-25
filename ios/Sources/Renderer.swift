@@ -190,7 +190,10 @@ final class Exhibit {
         let d = frame.distance
         camera.camera?.fieldOfView = 360 / Double.pi * atan(tan(frame.verticalFOV/2)*aspect/zoom)
         camera.position = SCNVector3(-d*cos(elevation)*sin(angle),center+d*sin(elevation),d*cos(elevation)*cos(angle))
-        camera.look(at: SCNVector3(0,center,0))
+        // Rebuild the camera basis from the orbit angles. Carrying the former
+        // orientation through a pan can otherwise leave roll after a reset.
+        camera.orientation = SCNQuaternion(0, 0, 0, 1)
+        camera.look(at: SCNVector3(0,center,0), up: SCNVector3(0,1,0), localFront: SCNVector3(0,0,-1))
         scene.fogStartDistance = d+2.6
         scene.fogEndDistance = d+10
         paint(color, finish)
@@ -241,15 +244,33 @@ final class Exhibit {
     }
 }
 
+#if targetEnvironment(simulator)
+// A high-density iPad simulator can queue several full-size SceneKit draws
+// per gesture. Bound the backing surface, keeping all geometry and lighting.
+private final class SimulatorTurntable: SCNView {
+    override func didMoveToWindow() {
+        super.didMoveToWindow()
+        guard window != nil else { return }
+        contentScaleFactor = 1
+        preferredFramesPerSecond = 30
+    }
+}
+#endif
+
 private struct Viewport:UIViewRepresentable {
     let exhibit:Exhibit
     let aspect,angle,elevation,zoom:Double
     let color:Int?
     let finish:PaintFinish
     func makeUIView(context:Context)->SCNView {
+        #if targetEnvironment(simulator)
+        let view = SimulatorTurntable(frame:.zero)
+        view.antialiasingMode = .none
+        #else
         let view = SCNView(frame:.zero)
-        view.backgroundColor = .clear
         view.antialiasingMode = .multisampling4X
+        #endif
+        view.backgroundColor = .clear
         view.scene = exhibit.scene;view.pointOfView = exhibit.camera
         view.rendersContinuously = false
         view.isUserInteractionEnabled = false

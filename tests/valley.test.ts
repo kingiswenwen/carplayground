@@ -22,6 +22,7 @@ import {scrub} from '../src/game/valley/stains';
 import {trailClear} from '../src/game/valley/trail';
 import {readDeck} from '../src/game/valley/planks';
 import {makeJump} from '../src/game/valley/ramp';
+import {advanceFrame} from '../src/game/valley/world';
 import {byStation} from '../src/game/valley/atlas';
 import {
   clearValleyProgress,
@@ -38,6 +39,19 @@ import {backupSchema} from '../src/services/backup';
 import {defaultSettings} from '../src/services/storage';
 
 describe('Shared spatial rules', () => {
+  it('preserves ordinary frames and bounds catch-up work after a slow frame', () => {
+    const steps: number[] = [];
+    advanceFrame(1 / 60, (dt) => steps.push(dt));
+    expect(steps).toEqual([1 / 60]);
+    steps.length = 0;
+    advanceFrame(0.2, (dt) => steps.push(dt));
+    expect(steps).toHaveLength(4);
+    expect(steps.reduce((a, b) => a + b, 0)).toBeCloseTo(0.2);
+    expect(Math.max(...steps)).toBeLessThanOrEqual(0.056);
+    steps.length = 0;
+    advanceFrame(60, (dt) => steps.push(dt));
+    expect(steps).toEqual([0.056, 0.056, 0.056, 0.056]);
+  });
   const empty = {car: -5.6, boat: -3.5, degree: 0, reach: 1.99};
   it('keeps both bridge leaves clear during the entire sweep', () => {
     expect(CLEAR).toBe(62);

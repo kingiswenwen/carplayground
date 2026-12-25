@@ -193,7 +193,11 @@ function Visit({
       if (w) {
         w.captureState = undefined;
         saveValue(w.draftKey, null);
-        if (id === 'creek' || id === 'draw') trip.guest = false;
+        if (!w.story && (id === 'creek' || id === 'draw' || id === 'H02' || id === 'T02')) {
+          // The replacement Visit reads storage before the old scene's effect cleanup.
+          trip.guest = false;
+          commit(trip);
+        }
       }
       if (storyPlay) rememberStoryPlay(storyPlay.book.id, storyPlay.choice.id, false);
       restart();

@@ -1,12 +1,16 @@
 import XCTest
+import UIKit
 
 final class CarTownSmoke: XCTestCase {
   private let app = XCUIApplication()
-  private func record(_ name: String) {
-    let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+  @discardableResult
+  private func record(_ name: String) -> XCUIScreenshot {
+    let screen = XCUIScreen.main.screenshot()
+    let shot = XCTAttachment(screenshot: screen)
     shot.name = name
     shot.lifetime = .keepAlways
     add(shot)
+    return screen
   }
 
   @MainActor
@@ -229,11 +233,33 @@ extension CarTownSmoke {
 }
 
 extension CarTownSmoke {
+  // Compare only the model viewport, excluding the clock, controls and keyboard.
+  // Downsampling keeps subpixel antialiasing differences out of the assertion.
   @MainActor
-  func testSurfaceSamples() {
+  private func viewportPixels(_ capture: XCUIScreenshot, frame: CGRect, screen: CGRect) throws -> [UInt8] {
+    let full = try XCTUnwrap(capture.image.cgImage)
+    let scale = CGFloat(full.width) / screen.width
+    let bounds = frame.offsetBy(dx: -screen.minX, dy: -screen.minY)
+      .applying(CGAffineTransform(scaleX: scale, y: scale)).integral
+    let crop = try XCTUnwrap(full.cropping(to: bounds))
+    var pixels = [UInt8](repeating: 0, count: 72 * 48)
+    try pixels.withUnsafeMutableBytes { data in
+      let context = try XCTUnwrap(CGContext(
+        data: data.baseAddress, width: 72, height: 48, bitsPerComponent: 8, bytesPerRow: 72,
+        space: CGColorSpaceCreateDeviceGray(), bitmapInfo: CGImageAlphaInfo.none.rawValue
+      ))
+      context.interpolationQuality = .high
+      context.draw(crop, in: CGRect(x: 0, y: 0, width: 72, height: 48))
+    }
+    return pixels
+  }
+
+  @MainActor
+  func testSurfaceSamples() throws {
     launch()
     press("车库")
     let search = app.searchFields.firstMatch
+    let screen = app.frame
     for (id,name) in [("CAR178","福特 Bronco"),("CAR234","奥迪 A4 Avant"),
                       ("CAR254","梅赛德斯·奔驰 170 S"),("CAR11","奥迪 R8 Coupé")] {
       if !search.isHittable { app.swipeDown() }
@@ -249,7 +275,9 @@ extension CarTownSmoke {
       ).firstMatch
       XCTAssertTrue(model.waitForExistence(timeout: 20))
       sleep(1)
-      record(id)
+      let frame = model.frame
+      let initial = try viewportPixels(record(id), frame: frame, screen: screen)
+      XCTAssertGreaterThan(Int(initial.max()!) - Int(initial.min()!), 60, id)
       if id == "CAR234" {
         XCTAssertTrue(app.staticTexts["保留原厂涂装"].exists)
       } else {
@@ -257,7 +285,9 @@ extension CarTownSmoke {
         model.pinch(withScale:1.3,velocity:1)
         model.doubleTap()
         sleep(1)
-        record(id + "-reset")
+        let reset = try viewportPixels(record(id + "-reset"), frame: frame, screen: screen)
+        let total = zip(initial, reset).reduce(0) { $0 + abs(Int($1.0) - Int($1.1)) }
+        XCTAssertLessThan(Double(total) / Double(initial.count), 12, "\(id) 复位后应恢复原车模视角")
       }
       press("关闭")
     }
