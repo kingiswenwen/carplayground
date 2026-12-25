@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import {verifyModelParts} from './model-delivery.mjs';
+import {verifyModelParts, verifyByteParts} from './model-delivery.mjs';
 
 export const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 export const mimeType = filename => ({'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.webp':'image/webp','.woff':'font/woff','.mp3':'audio/mpeg','.png':'image/png','.svg':'image/svg+xml','.glb':'model/gltf-binary'}[path.extname(filename)] || 'application/octet-stream');
@@ -65,7 +65,23 @@ export async function verifyPackage(packageDirectory) {
   const contentIds=releases.map(r=>r.contentReleaseId);
   for(const id of [...appIds,...contentIds])if(!/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$/.test(id))throw Error('版本编号无效');
   if(new Set(appIds).size!==appIds.length)throw Error('保留版本编号重复');
+  const byPath=new Map(manifest.files.map(file=>[file.path,file]));
+  const sceneFiles = new Set();
+  for (const release of releases) {
+    for (const [name, expected] of Object.entries(release.sceneParts ?? {})) {
+      if (!/^assets\/valley\/(?:pickup-[\w-]{8}\.glb|surfaces-[\w-]{8}\.webp)$/.test(name)
+        || !Number.isSafeInteger(expected?.bytes) || !/^[a-f0-9]{64}$/.test(expected.sha256))
+        throw Error('Invalid scene asset reference');
+      const target = `releases/${release.appReleaseId}/${name}`;
+      if (byPath.has(target)) throw Error('Duplicate whole scene asset');
+      const index = target + '.parts.json';
+      const parts = await verifyByteParts(site, index, expected, byPath);
+      sceneFiles.add(index);
+      for (const part of parts) sceneFiles.add(part);
+    }
+  }
   for(const filename of names){
+    if (sceneFiles.has(filename)) continue;
     const allowed=filename==='index.html'||appIds.some(id=>filename===`releases/${id}/index.html`||(filename.startsWith(`releases/${id}/assets/`)&&/\.(js|css)$/.test(filename)))||contentIds.some(id=>filename===`content/${id}/manifest.json`||(filename.startsWith(`media/${id}/`)&&/\.(webp|mp3|glb|woff)$/.test(filename))||(filename.startsWith(`media/${id}/rendered-cars/`)&&/^car\d{2,3}-[\w-]+\.webp\.json$/.test(path.posix.basename(filename))&&names.includes(filename.slice(0,-5))));
     const modelPart=contentIds.some(id=>filename.startsWith(`media/${id}/models/`)&&/^(?:(?:car\d{2,3}|street)\.glb\.(?:parts\.json|part-\d{3}\.bin))$/.test(path.posix.basename(filename)));
     const storyMedia=appIds.some(id=>{
@@ -96,7 +112,6 @@ export async function verifyPackage(packageDirectory) {
   if(manifest.totalBytes!==manifest.files.reduce((sum,file)=>sum+file.bytes,0))throw Error('发布总字节数不一致');
   if(!names.includes('index.html'))throw Error('缺少入口或内容清单');
   const index=await fs.readFile(path.join(site,'index.html'),'utf8');
-  const byPath=new Map(manifest.files.map(file=>[file.path,file]));
   for(const release of releases){
     if (release.waived !== undefined) {
       if (!Array.isArray(release.waived) || new Set(release.waived.map(item => item.id)).size !== release.waived.length || release.waived.some(item => item.status !== 'waived' || (release.outstanding || []).some(pending => pending.id === item.id))) throw Error('设备豁免快照无效或与未完成条件冲突');

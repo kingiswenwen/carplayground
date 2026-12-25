@@ -33,7 +33,13 @@ for(const sibling of await fs.readdir(outputRoot,{withFileTypes:true}))if(siblin
   if(prior.contentReleaseId===content.id&&prior.contentFingerprint!==contentFingerprint)throw Error('相同内容版本已有不同内容；请先创建新 contentReleaseId');
 }
 const npm=process.platform==='win32'?'npm.cmd':'npm';
-execFileSync(npm,['run','build','--','--base',`/releases/${id}/`],{cwd:root,stdio:'inherit',env:{...process.env,VITE_MEDIA_BASE_URL:`/media/${content.id}/`,VITE_APP_RELEASE_ID:id,VITE_MODEL_PARTS:'1'}});
+// These imports are emitted by Vite into the app release, outside content.assets.
+const valleyDelivery = {};
+for (const name of ['pickup.glb', 'surfaces.webp']) {
+  const source = await fs.readFile(path.join(root, 'src/game/valley/assets', name));
+  if (source.length > 512 * 1024) valleyDelivery[name] = {bytes: source.length, sha256: sha256(source)};
+}
+execFileSync(npm,['run','build','--','--base',`/releases/${id}/`],{cwd:root,stdio:'inherit',env:{...process.env,VITE_MEDIA_BASE_URL:`/media/${content.id}/`,VITE_APP_RELEASE_ID:id,VITE_MODEL_PARTS:'1',VITE_VALLEY_DELIVERY:JSON.stringify(valleyDelivery)}});
 const temporary=path.join(outputRoot,`.preparing-${id}-${process.pid}`);
 await fs.mkdir(temporary,{recursive:false});
 try {
@@ -41,6 +47,17 @@ try {
   const release=path.join(site,'releases',id);
   await fs.mkdir(release,{recursive:true});
   await fs.cp(path.join(root,'dist/assets'),path.join(release,'assets'),{recursive:true,errorOnExist:true,force:false});
+  const sceneParts = {};
+  const emitted = await fs.readdir(path.join(release,'assets/valley'));
+  for (const [name, integrity] of Object.entries(valleyDelivery)) {
+    const matches = emitted.filter(file => file.replace(/-[\w-]{8}(?=\.)/, '') === name);
+    if (matches.length !== 1) throw Error('Missing or duplicate scene asset: ' + name);
+    const rel = 'assets/valley/' + matches[0];
+    const target = path.join(release, rel);
+    await writeModelParts(target, target, integrity.sha256);
+    await fs.unlink(target);
+    sceneParts[rel] = integrity;
+  }
   await fs.copyFile(path.join(root,'dist/index.html'),path.join(release,'index.html'));
   await fs.copyFile(path.join(root,'dist/index.html'),path.join(site,'index.html'));
   await fs.mkdir(path.join(site,'content',content.id),{recursive:true});
@@ -61,6 +78,7 @@ try {
   const files=[];
   for(const filename of await listFiles(site)) {const bytes=await fs.readFile(path.join(site,filename));files.push({path:filename,bytes:bytes.length,sha256:sha256(bytes),headers:headersFor(filename)});}
   const manifest={formatVersion:1,kind,appReleaseId:id,appVersion:pkg.version,contentReleaseId:content.id,contentFingerprint,sourceCommit:commit,sourceDirty:dirty,createdAt:new Date().toISOString(),outstanding,waived,files,totalBytes:files.reduce((sum,f)=>sum+f.bytes,0),promotion:{lastObject:'index.html',keepPreviousVersions:2,deleteOldObjects:false}};
+  manifest.sceneParts = sceneParts;
   await fs.writeFile(path.join(temporary,'manifest.json'),JSON.stringify(manifest,null,2)+'\n');
   await verifyPackage(temporary);
   await fs.rename(temporary,destination);

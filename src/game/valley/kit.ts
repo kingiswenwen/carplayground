@@ -5,6 +5,7 @@ import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import skyUrl from './assets/horizon.webp';
 import patchesUrl from './assets/surfaces.webp';
 import coachUrl from './assets/pickup.glb?url';
+import {loadModelBytes} from '../../three/model-bytes';
 
 export const PI = Math.PI,
   TAU = 2 * PI;
@@ -43,20 +44,40 @@ export function tile(
 }
 
 let files: Promise<[HTMLImageElement, HTMLImageElement, ArrayBuffer]> | undefined;
+// The CDN build pins the full-file hashes. Offline apps keep native asset URLs.
+const delivery: Record<string, {bytes: number; sha256: string}> = JSON.parse(
+  import.meta.env.VITE_VALLEY_DELIVERY || '{}',
+);
+
+async function sceneBytes(name: string, url: string) {
+  if (delivery[name]) return loadModelBytes(url, delivery[name], new AbortController().signal, true);
+  const response = await fetch(url);
+  if (!response.ok) throw Error(name);
+  return response.arrayBuffer();
+}
+
 async function picture(src: string) {
   const img = new Image();
   img.src = src;
   await img.decode();
   return img;
 }
+async function surfacePicture() {
+  if (!delivery['surfaces.webp']) return picture(patchesUrl);
+  const bytes = await sceneBytes('surfaces.webp', patchesUrl);
+  const src = URL.createObjectURL(new Blob([bytes], {type: 'image/webp'}));
+  try {
+    return await picture(src);
+  } finally {
+    URL.revokeObjectURL(src);
+  }
+}
+
 export async function workshop() {
   const pending = (files ??= Promise.all([
     picture(skyUrl),
-    picture(patchesUrl),
-    fetch(coachUrl).then((r) => {
-      if (!r.ok) throw Error('pickup');
-      return r.arrayBuffer();
-    }),
+    surfacePicture(),
+    sceneBytes('pickup.glb', coachUrl),
   ]));
   try {
     const [sky, atlas, glb] = await pending;
