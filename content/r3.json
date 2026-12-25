@@ -1,5 +1,5 @@
 {
-  "id": "r41-model-review-0.20.0",
+  "id": "r42-miniature-0.20.0",
   "schemaVersion": 2,
   "appVersion": "0.20.0",
   "car": {
@@ -17667,6 +17667,84 @@
       "sha256": "2ce87291102182ae8e01d6f2ebcc89212fa430bd0247d8a1009818007c3e8179",
       "status": "approved",
       "source": "Gameplay LOD derived from https://sketchfab.com/3d-models/honda-city-2017-75671276d4da476294202a5dc050a99e; solid surfaces retained, exporter wire overlays removed, compatible static meshes batched, bounded-error simplification, 512px WebP textures and meshopt compression. CC BY 4.0; dewa."
+    },
+    {
+      "id": "town-miniature",
+      "kind": "model",
+      "path": "media/models/street.glb",
+      "sha256": "51e3dcebaaed82af933d505eb99744164eeb9eeca1a5e00088b8f5358c7a1f62",
+      "status": "approved",
+      "source": "CarPlayground · 原创微缩街区，Blender 程序化建模与静态遮蔽烘焙。见 tools/blender/town.py。"
+    },
+    {
+      "id": "diorama-showroom",
+      "kind": "image",
+      "path": "media/town/diorama-showroom.webp",
+      "sha256": "fd3bdebebfb87073b2e36d451c31cc9c8aef6d50cc54ae60f26e5bc85e2947ba",
+      "status": "approved",
+      "width": 864,
+      "height": 576,
+      "source": "CarPlayground · 原创微缩地点模型，本地 Blender 渲染。见 tools/blender/districts.py。"
+    },
+    {
+      "id": "diorama-parking",
+      "kind": "image",
+      "path": "media/town/diorama-parking.webp",
+      "sha256": "b6a40e0e96e8422d679213d12b7b164216f67a90cdb7c859328edca80af47095",
+      "status": "approved",
+      "width": 864,
+      "height": 576,
+      "source": "CarPlayground · 原创微缩地点模型，本地 Blender 渲染。见 tools/blender/districts.py。"
+    },
+    {
+      "id": "diorama-workshop",
+      "kind": "image",
+      "path": "media/town/diorama-workshop.webp",
+      "sha256": "0cd6060ec370d026dc31fed46581e1598bb9a3a068bade94dda79841c91ff462",
+      "status": "approved",
+      "width": 864,
+      "height": 576,
+      "source": "CarPlayground · 原创微缩地点模型，本地 Blender 渲染。见 tools/blender/districts.py。"
+    },
+    {
+      "id": "diorama-wash",
+      "kind": "image",
+      "path": "media/town/diorama-wash.webp",
+      "sha256": "497aade5fe3bf5a92099d2334f7392a754ac2cc1278c4430e653580944fc8081",
+      "status": "approved",
+      "width": 864,
+      "height": 576,
+      "source": "CarPlayground · 原创微缩地点模型，本地 Blender 渲染。见 tools/blender/districts.py。"
+    },
+    {
+      "id": "diorama-park",
+      "kind": "image",
+      "path": "media/town/diorama-park.webp",
+      "sha256": "8ff5df531bdf78e5141a3a1f72ee1b461bdd3a210104eb205856c9048d84bd8e",
+      "status": "approved",
+      "width": 864,
+      "height": 576,
+      "source": "CarPlayground · 原创微缩地点模型，本地 Blender 渲染。见 tools/blender/districts.py。"
+    },
+    {
+      "id": "diorama-studio",
+      "kind": "image",
+      "path": "media/town/diorama-studio.webp",
+      "sha256": "19b47575d533962d28989ac3b65e3ce4fdfdfd07cb760ac54cc8b04ad3f71e27",
+      "status": "approved",
+      "width": 864,
+      "height": 576,
+      "source": "CarPlayground · 原创微缩地点模型，本地 Blender 渲染。见 tools/blender/districts.py。"
+    },
+    {
+      "id": "diorama-creek",
+      "kind": "image",
+      "path": "media/town/diorama-creek.webp",
+      "sha256": "d835f5d63e56b79ae3642facd0e8f520e374e1f4d245c14339b5a1d1f58d986a",
+      "status": "approved",
+      "width": 864,
+      "height": 576,
+      "source": "CarPlayground · 原创微缩地点模型，本地 Blender 渲染。见 tools/blender/districts.py。"
     }
   ],
   "scenes": [

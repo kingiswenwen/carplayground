@@ -1,0 +1,701 @@
+import {Lens} from './lens';
+import * as T from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import type {Mark} from '../../services/storage';
+import {Kit, PI, clamp, cos, damp, max, min, vec} from './kit';
+import type {XYZ} from './kit';
+import {commit, loadValue, saveValue, type DriveState, type LocationId} from './trip';
+import {field} from './meadow';
+
+export type Screen = {x: number; y: number};
+export type Pose = [distance: number, yaw: number, elevation: number, tx: number, ty: number, tz: number];
+export interface Callbacks {
+  done: (note: string) => void;
+  say: (note: string) => void;
+  go: (id: LocationId) => void;
+  save: (a: Mark[], proof?: string) => Promise<boolean>;
+  dirty: () => void;
+  ring: (id: string) => void;
+  pause: () => void;
+  error: () => void;
+}
+export type Gesture = {
+  p: Screen;
+  first: Screen;
+  old: Screen;
+  t: number;
+  drag: boolean;
+  point: (height?: number) => T.Vector3;
+  was: (height?: number) => T.Vector3;
+};
+type Handle = {
+  label: string;
+  id: string;
+  object: T.Object3D;
+  local?: XYZ;
+  enabled?: () => boolean;
+  priority?: number;
+  hit?: (p: Screen) => boolean;
+  radius?: number;
+  down?: (e: Gesture) => void;
+  move?: (e: Gesture) => void;
+  up?: (e: Gesture, cancelled: boolean) => void;
+  tap?: () => void;
+  key?: (key: string) => void;
+};
+type Use = Handle & {button: HTMLButtonElement; pixel: Screen};
+export type Memory = Record<string, unknown>;
+export const shortAngle = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
+export class Renderer {
+  readonly gpu: T.WebGLRenderer;
+  readonly env: T.WebGLRenderTarget;
+  readonly weak: boolean;
+  readonly portable = window.matchMedia('(pointer:coarse)').matches || navigator.maxTouchPoints > 1;
+  readonly lens?: Lens;
+  constructor(canvas: HTMLCanvasElement) {
+    const gpu = (this.gpu = new T.WebGLRenderer({
+      canvas,
+      antialias: true,
+      alpha: false,
+      powerPreference: 'high-performance',
+      preserveDrawingBuffer: false,
+      stencil: false,
+    }));
+    const gl = gpu.getContext(),
+      debug = gl.getExtension('WEBGL_debug_renderer_info');
+    this.weak =
+      !!debug &&
+      /swiftshader|llvmpipe|software|emulator/i.test(gl.getParameter(debug.UNMASKED_RENDERER_WEBGL));
+    gpu.outputColorSpace = T.SRGBColorSpace;
+    gpu.toneMapping = T.NeutralToneMapping;
+    gpu.toneMappingExposure = 1.02;
+    gpu.shadowMap.enabled = true;
+    gpu.shadowMap.type = T.PCFShadowMap;
+    gpu.shadowMap.autoUpdate = false;
+    if (!this.weak && gpu.extensions.get('EXT_color_buffer_float')) this.lens = new Lens(gpu);
+    const studio = new RoomEnvironment();
+    const edge = new T.Mesh(
+      new T.BoxGeometry(22, 0.87, 0.13),
+      new T.MeshBasicMaterial({color: new T.Color(6, 6.3, 7)}),
+    );
+    edge.position.set(0, 7, -11);
+    studio.add(edge);
+    const pm = new T.PMREMGenerator(gpu);
+    this.env = pm.fromScene(studio, 0.045, 0.1, 100, {size: 128});
+    pm.dispose();
+    studio.dispose();
+  }
+  dispose() {
+    this.lens?.dispose();
+    this.env.dispose();
+    this.gpu.dispose();
+  }
+}
+export class World {
+  readonly scene = new T.Scene();
+  readonly camera = new T.PerspectiveCamera(39, 1, 0.091, 190);
+  readonly ray = new T.Raycaster();
+  readonly stopSignal = new AbortController();
+  readonly quiet = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  readonly canvas: HTMLCanvasElement;
+  readonly data: Memory = {};
+  readonly gpu: T.WebGLRenderer;
+  readonly draftKey: string;
+  readonly state: Memory;
+  readonly events = new Map<string, Use>();
+  readonly ticks: ((t: number, dt: number) => void)[] = [];
+  readonly beforeDraw = new Set<() => void>();
+  readonly hooks: (() => void)[] = [];
+  readonly timers = new Set<{at: number; fn: () => void}>();
+  private dirtyShadow = true;
+  private updated = true;
+  private last = 0;
+  private handle = 0;
+  private resizeObserver?: ResizeObserver;
+  private capture?: {id: number; target?: Handle; e: Gesture};
+  private camGoal?: Pose;
+  private camCurrent?: Pose;
+  private lastHint = -42;
+  private tip?: T.Group;
+  private tipId = '';
+  private changedAt = 0;
+  aperture = 1;
+  private count = 0;
+  private first = true;
+  private slowed = 0;
+  private fast = 0;
+  private quality = 1;
+  private statusCache = '';
+  private savedAt = 0;
+  private needsSave = false;
+  private activityFrame = 0;
+  private asleep = false;
+  paused = false;
+  disposed = false;
+  finished = false;
+  time = 0;
+  width = 1;
+  height = 1;
+  gestureAt = -20;
+  grab = false;
+  floorTap?: (p: Screen) => void;
+  emptyDown?: Handle;
+  hint?: () => string | undefined;
+  cameraPose: () => Pose = () => [17, 0, 0.43, 0, 0.58, 0];
+  hintHook?: () => void;
+  captureState?: () => Memory;
+  onResize?: () => void;
+  constructor(
+    readonly r: Renderer,
+    readonly k: Kit,
+    readonly id: LocationId,
+    readonly trip: DriveState,
+    readonly controls: HTMLDivElement,
+    readonly cb: Callbacks,
+    readonly gentle: boolean,
+    readonly story: string,
+  ) {
+    this.gpu = r.gpu;
+    this.canvas = r.gpu.domElement;
+    this.draftKey = 'places/' + id + '/' + (story || 'town') + '/' + trip.model;
+    const v = loadValue<Memory>(this.draftKey, {});
+    this.state = typeof v === 'object' && !Array.isArray(v) ? v : {};
+    this.scene.environment = r.env.texture;
+    this.scene.environmentIntensity = 0.44;
+    const night = id === 'S02' || id === 'L03';
+    field(k, this.scene, night);
+    k.sun.castShadow = true;
+    k.sun.shadow.mapSize.setScalar(r.weak || r.portable ? 1024 : 2048);
+    Object.assign(k.sun.shadow.camera, {left: -11.4, right: 11.4, top: 10, bottom: -10, near: 0.2, far: 55});
+    k.sun.shadow.normalBias = 0.012;
+    k.sun.shadow.bias = -0.00017;
+    k.sun.shadow.radius = 3.125;
+    if (night) {
+      this.scene.environmentIntensity = 0.057;
+      k.ambient.color.set(0x88baef);
+      k.ambient.groundColor.set(0xad94a8);
+      k.sun.color.set(0x6293de);
+      k.sun.intensity = 0.493;
+      k.ambient.intensity = 0.293;
+      k.fill.intensity = 0.133;
+      k.fill.color.set(0x97c8ff);
+    }
+    this.resize();
+  }
+  get aspect() {
+    return this.width / this.height;
+  }
+  get portrait() {
+    return this.aspect < 0.88;
+  }
+  get idle() {
+    return this.time - this.gestureAt;
+  }
+  read = (name: string, d: number, lo = -100, hi = 100) => {
+    const q = this.state[name];
+    return typeof q === 'number' && Number.isFinite(q) ? clamp(q, lo, hi) : d;
+  };
+  update = (fn: (t: number, dt: number) => void) => this.ticks.push(fn);
+  later = (s: number, fn: () => void) => {
+    this.timers.add({at: this.time + s, fn});
+  };
+  invalidate = (shadow = false) => {
+    this.updated = true;
+    if (shadow) this.dirtyShadow = true;
+  };
+  moved = () => {
+    this.invalidate(true);
+    this.needsSave = true;
+    this.changedAt = this.time;
+  };
+  interact = () => {
+    this.gestureAt = this.time;
+    this.invalidate();
+    if (this.tip) this.tip.visible = false;
+  };
+  save = () => {
+    if (this.disposed) return;
+    if (this.captureState) saveValue(this.draftKey, this.captureState());
+    commit(this.trip);
+    this.savedAt = this.time;
+    this.needsSave = false;
+  };
+  done = (message: string) => {
+    this.moved();
+    if (this.finished) return;
+    this.finished = true;
+    this.cb.done(message);
+    this.cb.ring('snap');
+    this.save();
+  };
+  say = (text: string) => this.cb.say(text);
+  go = (to: LocationId) => {
+    this.save();
+    this.cb.go(to);
+  };
+  fit = (p: Pose, ratio = 1.53, maxScale = 2.55): Pose =>
+    [p[0] * clamp(ratio / this.aspect, 1, maxScale), ...p.slice(1)] as Pose;
+  aim = (p: Pose, instant = false) => {
+    this.camGoal = p;
+    if (!this.camCurrent || this.quiet || instant) this.camCurrent = [...p];
+  };
+  setCamera = (snap = false, dt = 0.1) => {
+    this.aim(this.cameraPose(), snap);
+    const q = this.camCurrent!,
+      goal = this.camGoal!;
+    if (!snap && !this.quiet)
+      for (let i = 0; i < 6; i++) {
+        const diff = i === 1 ? shortAngle(goal[i] - q[i]) : goal[i] - q[i];
+        if (Math.abs(diff) > 0.0001) {
+          q[i] = damp(q[i], q[i] + diff, 5.9, dt);
+          this.invalidate();
+        } else q[i] = goal[i];
+      }
+    const [d, yaw, elev, x, y, z] = q;
+    if (this.scene.fog instanceof T.Fog) {
+      const night = this.id === 'S02' || this.id === 'L03';
+      this.scene.fog.near = d + (night ? -1 : 2.67);
+      this.scene.fog.far = d + (night ? 28 : 68);
+    }
+    this.camera.position.setFromSphericalCoords(d, PI / 2 - elev, yaw).add(vec(x, y, z));
+    this.camera.lookAt(x, y, z);
+    this.camera.updateMatrixWorld();
+  };
+  worldToScreen = (v: T.Vector3): Screen => {
+    const q = v.clone().project(this.camera);
+    return {x: (q.x + 1) * 0.5 * this.width, y: (1 - q.y) * 0.5 * this.height};
+  };
+  screen = (o: T.Object3D, local: XYZ = [0, 0, 0]) => this.worldToScreen(o.localToWorld(vec(...local)));
+  cast = (p: Screen) => {
+    this.ray.setFromCamera(
+      new T.Vector2((2 * p.x) / this.width - 1, 1 - (2 * p.y) / this.height),
+      this.camera,
+    );
+    return this.ray;
+  };
+  ground = (p: Screen, y = 0) => {
+    const ray = this.cast(p).ray;
+    return ray.at(Math.max(0.001, (y - ray.origin.y) / Math.min(-0.018, ray.direction.y)), vec());
+  };
+  axis = (p: Screen, a: T.Vector3, b: T.Vector3) => {
+    const av = this.worldToScreen(a),
+      bv = this.worldToScreen(b);
+    const x = bv.x - av.x,
+      y = bv.y - av.y;
+    const f = clamp(((p.x - av.x) * x + (p.y - av.y) * y) / Math.max(x * x + y * y, 1), 0, 1);
+    const za = -a.clone().applyMatrix4(this.camera.matrixWorldInverse).z,
+      zb = -b.clone().applyMatrix4(this.camera.matrixWorldInverse).z;
+    return (f * za) / (f * za + (1 - f) * zb);
+  };
+  bind = (input: Handle) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.action = input.id;
+    button.setAttribute('aria-label', input.label);
+    const use: Use = {...input, button, pixel: {x: 0, y: 0}};
+    button.onclick = () => {
+      if (!this.paused && !button.disabled) {
+        this.interact();
+        use.tap?.();
+        this.moved();
+      }
+    };
+    button.onkeydown = (e) => {
+      if (e.key.startsWith('Arrow') || e.key === 'Home' || e.key === 'End') {
+        if (use.key) {
+          e.preventDefault();
+          this.interact();
+          use.key(e.key);
+          this.moved();
+        }
+      }
+    };
+    this.controls.append(button);
+    this.events.set(input.id, use);
+    return use;
+  };
+  private active = (h: Use) => {
+    if (h.enabled && !h.enabled()) return false;
+    let o: T.Object3D | null = h.object;
+    while (o) {
+      if (!o.visible) return false;
+      if (o === this.scene) return true;
+      o = o.parent;
+    }
+    return false;
+  };
+  private sync = () => {
+    for (const a of this.events.values()) {
+      if (!this.active(a)) {
+        if (!a.button.hidden) a.button.hidden = true;
+        continue;
+      }
+      const pos = this.screen(a.object, a.local);
+      a.button.hidden = false;
+      const radius = max(this.gentle ? 29 : 24, a.radius || 0);
+      const {x, y} = pos;
+      if (Math.abs(pos.x - a.pixel.x) + Math.abs(pos.y - a.pixel.y) > 0.28 || !a.button.style.width) {
+        a.button.style.cssText =
+          'width:' +
+          radius * 2 +
+          'px;height:' +
+          radius * 2 +
+          'px;transform:translate3d(' +
+          Math.round(x - radius) +
+          'px,' +
+          Math.round(y - radius) +
+          'px,0)';
+        a.pixel = pos;
+      }
+    }
+  };
+  private pick = (p: Screen) => {
+    this.scene.updateMatrixWorld();
+    const hits: {u: Use; rank: number}[] = [];
+    for (const u of this.events.values()) {
+      if (!this.active(u)) continue;
+      const c = this.screen(u.object, u.local);
+      const dist = Math.hypot(c.x - p.x, c.y - p.y);
+      const exact = u.hit
+        ? u.hit(p)
+        : this.cast(p)
+            .intersectObject(u.object, true)
+            .some((h) => {
+              let o: T.Object3D | null = h.object;
+              while (o && o !== u.object) {
+                if (!o.visible || o.userData.ignoreHit) return false;
+                o = o.parent;
+              }
+              return true;
+            });
+      const size = u.radius === 0 ? 0 : max(this.gentle ? 29 : 23, u.radius || 0);
+      if (exact || dist < size)
+        hits.push({u, rank: (u.priority || 0) * 200 + (exact ? 90 : 0) - min(dist, 173) * 0.475});
+    }
+    return hits.sort((a, b) => b.rank - a.rank)[0]?.u;
+  };
+  private point = (e: PointerEvent) => {
+    const r = this.canvas.getBoundingClientRect();
+    return {x: e.clientX - r.x, y: e.clientY - r.y};
+  };
+  private down = (ev: PointerEvent) => {
+    if (this.paused || this.capture || ev.button !== 0 || !ev.isPrimary) return;
+    ev.preventDefault();
+    this.interact();
+    const p = this.point(ev);
+    const target = this.pick(p) ?? this.emptyDown;
+    const state: Gesture = {
+      p,
+      first: p,
+      old: p,
+      t: this.time,
+      drag: false,
+      point: (h = 0) => this.ground(state.p, h),
+      was: (h = 0) => this.ground(state.first, h),
+    };
+    this.capture = {id: ev.pointerId, target, e: state};
+    this.grab = true;
+    this.canvas.setPointerCapture(ev.pointerId);
+    this.canvas.dataset.holding = target?.id || 'road';
+    target?.down?.(state);
+  };
+  private move = (ev: PointerEvent) => {
+    const c = this.capture;
+    if (!c || c.id !== ev.pointerId) return;
+    const p = this.point(ev),
+      g = c.e;
+    g.old = g.p;
+    g.p = p;
+    g.drag ||= Math.hypot(p.x - g.first.x, p.y - g.first.y) > 5;
+    if (g.drag) c.target?.move?.(g);
+    this.interact();
+  };
+  private up = (ev: PointerEvent) => {
+    if (this.capture?.id !== ev.pointerId) return;
+    if (ev.type === 'pointerup') {
+      this.move(ev);
+      this.release(false);
+    } else this.release(true);
+  };
+  release = (cancel: boolean) => {
+    const c = this.capture;
+    if (!c) return;
+    this.capture = undefined;
+    this.grab = false;
+    delete this.canvas.dataset.holding;
+    if (this.canvas.hasPointerCapture(c.id)) this.canvas.releasePointerCapture(c.id);
+    c.target?.up?.(c.e, cancel);
+    if (!cancel && !c.e.drag) {
+      if (c.target) c.target.tap?.();
+      else this.floorTap?.(c.e.p);
+    }
+    this.interact();
+    this.moved();
+  };
+  private resize = () => {
+    const w = max(1, this.canvas.clientWidth),
+      h = max(1, this.canvas.clientHeight);
+    if (this.width === w && this.height === h && !this.first) return;
+    this.release(true);
+    this.width = w;
+    this.height = h;
+    this.camera.aspect = w / h;
+    this.camera.updateProjectionMatrix();
+    this.resolution();
+    this.onResize?.();
+    if (!this.first) this.setCamera(true);
+    this.invalidate(true);
+  };
+  private resolution = () => {
+    const {width: w, height: h} = this;
+    const dpr =
+      min(
+        devicePixelRatio || 1,
+        this.r.weak ? 1 : 2,
+        Math.sqrt((this.r.weak ? 780000 : this.r.portable ? 1290000 : 2290000) / (w * h)),
+      ) * this.quality;
+    this.gpu.setPixelRatio(dpr);
+    this.gpu.setSize(w, h, false);
+  };
+  start() {
+    this.canvas.dataset.place = this.id;
+    this.canvas.dataset.model = this.trip.model;
+    const opts = {signal: this.stopSignal.signal};
+    this.canvas.addEventListener('pointerdown', this.down, opts);
+    this.canvas.addEventListener('pointermove', this.move, opts);
+    for (const evt of ['pointerup', 'pointercancel', 'lostpointercapture'] as const)
+      this.canvas.addEventListener(evt, this.up, opts);
+    this.canvas.addEventListener('contextmenu', (e) => e.preventDefault(), opts);
+    this.canvas.addEventListener(
+      'webglcontextlost',
+      (ev) => {
+        ev.preventDefault();
+        this.save();
+        this.cb.error();
+      },
+      opts,
+    );
+    document.addEventListener('visibilitychange', this.visibility, opts);
+    window.addEventListener('pagehide', this.save, opts);
+    this.resizeObserver = new ResizeObserver(this.resize);
+    this.resizeObserver.observe(this.canvas);
+    this.setCamera(true);
+    this.last = performance.now();
+    this.handle = requestAnimationFrame(this.draw);
+  }
+  private visibility = () => {
+    if (document.hidden) {
+      this.release(true);
+      this.save();
+      this.asleep = true;
+    } else {
+      this.asleep = false;
+      this.last = performance.now();
+      this.invalidate(true);
+      this.wake();
+    }
+  };
+  private wake() {
+    if (!this.handle && !this.disposed && !this.paused && !this.asleep)
+      this.handle = requestAnimationFrame(this.draw);
+  }
+  pause = (on: boolean) => {
+    this.paused = on;
+    if (on) {
+      this.release(true);
+      this.save();
+    } else {
+      this.interact();
+      this.last = performance.now();
+      this.wake();
+    }
+  };
+  private tickHint = () => {
+    const target = this.hint?.();
+    if (this.grab || !target || this.idle < 4 || this.time < 3.9 || this.events.get(target)?.button.hidden) {
+      if (this.tip) this.tip.visible = false;
+      return;
+    }
+    if (this.time - this.lastHint > 7.2 || target !== this.tipId) {
+      this.lastHint = this.time;
+      this.tipId = target;
+      this.hintHook?.();
+    }
+    const q = this.time - this.lastHint;
+    const obj = this.events.get(target);
+    if (!obj || !this.active(obj) || q > 1.9) {
+      if (this.tip) this.tip.visible = false;
+      return;
+    }
+    if (!this.tip) {
+      const g = (this.tip = new T.Group());
+      this.scene.add(g);
+      for (let i = 0; i < 3; i++) {
+        const spark = new T.Mesh(
+          new T.OctahedronGeometry(1, 0),
+          new T.MeshBasicMaterial({
+            color: i === 2 ? 0xffbb1f : 0xfffbdf,
+            toneMapped: false,
+            depthTest: false,
+            transparent: true,
+          }),
+        );
+        spark.renderOrder = 900 + i;
+        g.add(spark);
+      }
+    }
+    const g = this.tip;
+    g.visible = true;
+    g.position.copy(obj.object.localToWorld(vec(...(obj.local || [0, 0, 0]))));
+    g.quaternion.copy(this.camera.quaternion);
+    const scale =
+      (g.position.distanceTo(this.camera.position) * Math.tan((this.camera.fov * PI) / 360) * 2) /
+      this.height;
+    g.scale.setScalar(scale);
+    for (let i = 0; i < 3; i++) {
+      const m = g.children[i] as T.Mesh<T.OctahedronGeometry, T.MeshBasicMaterial>,
+        a = i * 2.4 + 0.42;
+      const s = (this.quiet ? 0.91 : 0.74 + 0.22 * cos(q * 10 + i * 1.7)) * sin01(q / 1.91);
+      m.position.set(Math.cos(a) * 27, Math.sin(a) * 22 + 18, 1);
+      m.scale.set(6 * s, 11 * s, 4 * s);
+      m.material.opacity = clamp(s * 1.7, 0, 1);
+    }
+    this.invalidate();
+  };
+  private draw = (now: number) => {
+    this.handle = 0;
+    if (this.disposed || this.asleep || this.paused) return;
+    const elapsed = (now - this.last) * 0.001;
+    const slow = !this.grab && this.time - this.changedAt > 0.9 && this.idle > 1.25;
+    if (!this.first && slow && !this.updated && elapsed < (this.quiet ? 0.078 : 0.03)) {
+      this.wake();
+      return;
+    }
+    const dt = clamp(elapsed, 0, 0.056);
+    this.last = now;
+    this.time += dt;
+    try {
+      for (const todo of this.timers)
+        if (todo.at <= this.time) {
+          this.timers.delete(todo);
+          todo.fn();
+        }
+      for (const tick of this.ticks) tick(this.time, dt);
+      if (!this.grab) this.setCamera(false, dt);
+      this.tickHint();
+      if (
+        this.needsSave &&
+        !this.grab &&
+        (this.time - this.changedAt > 0.22 || this.time - this.savedAt > 2.2)
+      )
+        this.save();
+      if (this.updated || this.first || !this.quiet) {
+        for (const fn of this.beforeDraw) fn();
+        const gpu = this.gpu;
+        gpu.shadowMap.needsUpdate = this.first || this.dirtyShadow;
+        const info =
+          this.r.lens && this.quality > 0.73
+            ? this.r.lens.render(this.scene, this.camera, this.camCurrent![0], this.aperture)
+            : (gpu.render(this.scene, this.camera), gpu.info.render);
+        this.dirtyShadow = this.updated = false;
+        this.sync();
+        this.canvas.dataset.viewport = this.width + 'x' + this.height;
+        if (this.first) {
+          this.canvas.dataset.ready = 'true';
+          this.first = false;
+        }
+        if (now - this.activityFrame > 140 || this.grab) {
+          const snap = JSON.stringify(this.data);
+          if (snap !== this.statusCache) {
+            this.canvas.dataset.sceneState = snap;
+            this.statusCache = snap;
+          }
+          this.activityFrame = now;
+        }
+        this.count++;
+        if (this.count % 30 === 0) {
+          this.canvas.dataset.triangles = String(info.triangles);
+          this.canvas.dataset.calls = String(info.calls);
+        }
+        if (!slow && this.count > 40 && elapsed < 0.16) {
+          this.slowed = elapsed > 0.038 ? this.slowed + 1 : max(0, this.slowed - 1);
+          this.fast = elapsed < 0.021 ? this.fast + 1 : 0;
+          if (this.slowed > 18 && this.quality > 0.67) {
+            this.quality *= 0.87;
+            this.slowed = 0;
+            this.resolution();
+          }
+          if (this.fast > 245 && this.quality < 0.999) {
+            this.quality = min(1, this.quality * 1.085);
+            this.fast = 0;
+            this.resolution();
+          }
+        }
+      }
+      this.wake();
+    } catch (error) {
+      console.error('Scene update', error);
+      this.cb.error();
+    }
+  };
+  dispose() {
+    if (this.disposed) return;
+    this.release(true);
+    if (!this.first) this.save();
+    this.disposed = true;
+    this.stopSignal.abort();
+    this.resizeObserver?.disconnect();
+    cancelAnimationFrame(this.handle);
+    for (const fn of this.hooks) fn();
+    this.controls.replaceChildren();
+    this.events.clear();
+    this.timers.clear();
+    this.beforeDraw.clear();
+    this.k.sun.shadow.dispose();
+    this.k.dispose(this.scene);
+    this.scene.clear();
+    this.gpu.renderLists.dispose();
+    delete this.canvas.dataset.ready;
+  }
+}
+function sin01(t: number) {
+  return Math.sin(PI * clamp(t, 0, 1));
+}
+
+// Keep one context between rooms. Route navigation unmounts a React subtree
+// before the next model has decoded. Releasing the old scene immediately but
+// deferring destruction of its WebGL context prevents overlapping GPU surfaces.
+let parked: Renderer | undefined;
+let idle: ReturnType<typeof setTimeout> | undefined;
+function destroy(engine: Renderer) {
+  engine.dispose();
+  engine.gpu.forceContextLoss();
+}
+export function acquireRenderer(host: HTMLDivElement, title: string) {
+  clearTimeout(idle);
+  if (parked?.gpu.getContext().isContextLost()) {
+    destroy(parked);
+    parked = undefined;
+  }
+  const r = parked ?? new Renderer(document.createElement('canvas'));
+  parked = undefined;
+  const dom = r.gpu.domElement;
+  for (const key of Object.keys(dom.dataset)) delete dom.dataset[key];
+  dom.className = 'valley-play';
+  dom.setAttribute('role', 'img');
+  dom.setAttribute('aria-label', title);
+  host.replaceChildren(dom);
+  return r;
+}
+export function releaseRenderer(engine: Renderer) {
+  engine.gpu.domElement.remove();
+  if (parked && parked !== engine) destroy(parked);
+  parked = engine;
+  clearTimeout(idle);
+  idle = setTimeout(() => {
+    if (parked === engine) {
+      parked = undefined;
+      destroy(engine);
+    }
+  }, 3750);
+}

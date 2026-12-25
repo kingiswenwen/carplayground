@@ -32,8 +32,12 @@ final class PicnicScene {
       sun.maximumShadowDistance = 43
       sun.shadowBias = 0.014
     }
-    w.backdrop(exhibit.scene, parent: town)
-    for i in 0..<4 { town.place(w.roadside(i, pond: false), 0, 0, -Double(i) * 16) }
+    w.backdrop(exhibit.scene, parent: town, road: exhibit.street == nil)
+    if let street = exhibit.street {
+      town.addChildNode(street.root)
+    } else {
+      for i in 0..<4 { town.place(w.roadside(i, pond: false), 0, 0, -Double(i) * 16) }
+    }
     for side in [-1.0, 1.0] {
       let duck = town.place(guest(Int(side + 1)), side * 2.4, 0, -3.3)
       duck.resize(0.91)
@@ -138,7 +142,8 @@ final class PicnicScene {
     // Rebuild the camera basis on rotation instead of inheriting the last roll angle.
     camera.orientation = SCNQuaternion(0,0,0,1)
     if home {
-      camera.position = SCNVector3(0, 3.1, max(6.9, 6.4 / aspect))
+      let clearance = exhibit.street == nil ? 6.4 : 7.15
+      camera.position = SCNVector3(0, 3.1, max(6.9, clearance / aspect))
       camera.camera?.fieldOfView = 49
       camera.look(at: SCNVector3(0, 1.16, 0), up: SCNVector3(0,1,0), localFront: SCNVector3(0,0,-1))
     } else {
@@ -148,9 +153,34 @@ final class PicnicScene {
         22 * cos(pitch) * sin(turn), center + 22 * sin(pitch), 22 * cos(pitch) * cos(turn))
       camera.look(at: SCNVector3(0, center, 0), up: SCNVector3(0,1,0), localFront: SCNVector3(0,0,-1))
     }
+    exhibit.street?.turn(home && !reduce)
     if shown == story { return }
     let old = shown
     shown = story
+    if old == nil || (old?.chapter == nil) != home {
+      exhibit.showStreet(home)
+      if exhibit.street != nil {
+        exhibit.scene.fogStartDistance = home ? 16 : 32
+        exhibit.scene.fogEndDistance = home ? 75 : 92
+        let lamps = exhibit.scene.rootNode.childNodes.filter { $0.light != nil }
+        if let key = lamps.first, let light = key.light {
+          key.position = home ? SCNVector3(-12,20,8) : SCNVector3(4,7,5)
+          key.look(at:SCNVector3Zero)
+          light.automaticallyAdjustsShadowProjection = !home
+          light.orthographicScale = home ? 12 : 19
+          light.zNear = home ? 0.1 : 1
+          light.zFar = home ? 55 : 100
+          light.shadowColor = UIColor(red:0.11,green:0.17,blue:0.25,alpha:home ? 0.65 : 0.35)
+          light.shadowRadius = home ? 5 : 3
+          light.intensity = home ? 940 : 720
+        }
+        for node in lamps.dropFirst() {
+          guard let lamp = node.light else {continue}
+          if lamp.type == .ambient {lamp.intensity = home ? 210 : 410}
+          else {lamp.intensity = home ? 250 : 420}
+        }
+      }
+    }
     town.isHidden = !home
     meadow.isHidden = home
     stage.childNodes.forEach { $0.removeFromParentNode() }

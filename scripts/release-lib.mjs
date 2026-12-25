@@ -67,7 +67,7 @@ export async function verifyPackage(packageDirectory) {
   if(new Set(appIds).size!==appIds.length)throw Error('保留版本编号重复');
   for(const filename of names){
     const allowed=filename==='index.html'||appIds.some(id=>filename===`releases/${id}/index.html`||(filename.startsWith(`releases/${id}/assets/`)&&/\.(js|css)$/.test(filename)))||contentIds.some(id=>filename===`content/${id}/manifest.json`||(filename.startsWith(`media/${id}/`)&&/\.(webp|mp3|glb|woff)$/.test(filename))||(filename.startsWith(`media/${id}/rendered-cars/`)&&/^car\d{2,3}-[\w-]+\.webp\.json$/.test(path.posix.basename(filename))&&names.includes(filename.slice(0,-5))));
-    const modelPart=contentIds.some(id=>filename.startsWith(`media/${id}/models/`)&&/^(?:car\d{2,3}\.glb\.(?:parts\.json|part-\d{3}\.bin))$/.test(path.posix.basename(filename)));
+    const modelPart=contentIds.some(id=>filename.startsWith(`media/${id}/models/`)&&/^(?:(?:car\d{2,3}|street)\.glb\.(?:parts\.json|part-\d{3}\.bin))$/.test(path.posix.basename(filename)));
     const storyMedia=appIds.some(id=>{
       const prefix=`releases/${id}/assets/story-books/`;
       return filename.startsWith(prefix) && /^(?:[a-z][a-z0-9-]*-[\w-]{8}\.webp|reader-ST(?:0[1-9]|[1-9]\d{1,5})-(?:[0-3]|[a-z][a-z0-9-]{0,15})-[\w-]{8}\.mp3)$/.test(filename.slice(prefix.length));
@@ -80,7 +80,11 @@ export async function verifyPackage(packageDirectory) {
       const prefix=`releases/${id}/assets/town/`;
       return filename.startsWith(prefix) && /^creek-(?:field|mobile)-[\w-]{8}\.webp$/.test(filename.slice(prefix.length));
     });
-    if(!allowed&&!modelPart&&!storyMedia&&!voiceMedia&&!townArt)throw Error(`发布包包含非网页交付文件：${filename}`);
+    const valleyMedia=appIds.some(id=>{
+      const prefix=`releases/${id}/assets/valley/`;
+      return filename.startsWith(prefix) && /^(?:(?:horizon|surfaces)-[\w-]{8}\.webp|pickup-[\w-]{8}\.glb|toys-[\w-]{8}\.mp3)$/.test(filename.slice(prefix.length));
+    });
+    if(!allowed&&!modelPart&&!storyMedia&&!voiceMedia&&!townArt&&!valleyMedia)throw Error(`发布包包含非网页交付文件：${filename}`);
   }
   for(const file of manifest.files) {
     const bytes=await fs.readFile(path.join(site,file.path));

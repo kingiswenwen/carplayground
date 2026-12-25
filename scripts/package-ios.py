@@ -15,12 +15,14 @@ project = root / 'ios'
 tracked = subprocess.check_output(['git', 'ls-files', '-z', '--', 'ios'], cwd=root)
 files = [root / name.decode() for name in tracked.split(b'\0') if name]
 files = [p for p in files if p.suffix in {'.swift', '.pbxproj', '.xcscheme', '.xcprivacy'}
-         or p.name in {'check.sh', 'Contents.json', 'README.md'}]
+         or p.name in {'check.sh', 'Contents.json', 'README.md'}
+         or p == project / 'Assets.xcassets/TownIcon.appiconset/AppIcon.png'
+         or (p.parent == project / 'Sounds' and (p.suffix in {'.m4a', '.wav'} or p.name == 'lines.json'))]
 files.append(project / 'Assets.xcassets/AppIcon.appiconset/AppIcon.png')
 media = project / 'TownContent'
-for pattern in ('*.webp', '*.mp3', 'CAR*.json', 'CAR*.bin', 'library.json'):
+for pattern in ('*.webp', '*.mp3', 'CAR*.json', 'CAR*.bin', 'street.json', 'street.bin', 'library.json'):
     files.extend(media.glob(pattern))
-if not (media / 'library.json').is_file() or not any(media.glob('CAR*.bin')):
+if not all((media / name).is_file() for name in ('library.json','street.json','street.bin')) or not any(media.glob('CAR*.bin')):
     raise SystemExit('Run npx tsx ios/prepare.mts before packaging')
 archive = out / 'CarTown-Xcode.zip'
 with ZipFile(archive, 'w') as bundle:

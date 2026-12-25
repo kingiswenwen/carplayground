@@ -134,3 +134,36 @@ for name in lines.keys {
 let oldProfile = try JSONDecoder().decode(Profile.self, from:Data(#"{"current":"CAR01","favorites":["CAR01"],"male":false,"sound":true,"quietMotion":false,"readings":{},"visited":[],"pictures":{},"colors":{"CAR01":123}}"#.utf8))
 precondition(oldProfile.colors["CAR01"] == 123 && oldProfile.favorites.contains("CAR01") && oldProfile.finishes == nil)
 print("Passed sharing, English listening, ramp comparisons, offline voices and profile migration.")
+
+// Legacy libraries remain readable. For the new format verify every shared
+// placement, index and texture reference, not just the first car in the garage.
+if FileManager.default.fileExists(atPath:folder.appendingPathComponent("street.json").path) {
+    let (street,bytes) = try StreetData.load(from:folder)
+    let keys = Set(street.layout.map { $0.part })
+    precondition(keys == Set(street.parts.keys))
+    precondition(["home","wash","shop","sails","loop","tree","mud"].allSatisfy(keys.contains))
+    precondition(street.layout.filter { $0.role == "rotor" }.count == 1)
+    for mesh in street.parts.values {
+        let offset = mesh.indices[0]
+        let vertices = mesh.vertices[1] / 48
+        for index in stride(from:offset,to:offset+mesh.indices[1],by:2) {
+            precondition((Int(bytes[index]) + Int(bytes[index + 1]) * 256) < vertices)
+        }
+    }
+    let total = street.layout.reduce(0) { $0 + street.parts[$1.part]!.indices[1] / 6 }
+    precondition(total <= 100_000)
+    var normals = 0, packed = 0, transforms = 0
+    for car in library.cars {
+        let (model,_) = try ModelData.load(car.id,from:folder)
+        if model.parts.contains(where:{$0.normalMap != nil}) { normals += 1 }
+        if model.parts.contains(where:{$0.surfaceMap != nil}) { packed += 1 }
+        if model.parts.contains(where:{$0.extraUV != nil}) { transforms += 1 }
+        for part in model.parts {
+            precondition((0...1).contains(part.roughness ?? -1))
+            precondition((0...1).contains(part.metalness ?? -1))
+            precondition((part.normalMap == nil) == (part.tangents == nil))
+        }
+    }
+    precondition(normals >= 53 && packed >= 31 && transforms >= 11)
+    print("Street: \(keys.count) meshes, \(street.layout.count) placements, \(total) triangles. Vehicle maps: \(normals) normal, \(packed) packed, \(transforms) additional UV.")
+}

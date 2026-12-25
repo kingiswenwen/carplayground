@@ -1,0 +1,429 @@
+import * as T from 'three';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
+import skyUrl from './assets/horizon.webp';
+import patchesUrl from './assets/surfaces.webp';
+import coachUrl from './assets/pickup.glb?url';
+
+export const PI = Math.PI,
+  TAU = 2 * PI;
+export const {sin, cos, abs, min, max, sqrt, atan2, exp, hypot} = Math;
+export const {clamp, lerp, smoothstep, damp} = T.MathUtils;
+export const vec = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z);
+export type Paint = number | T.Material;
+export type XYZ = [number, number, number];
+export const ease = (t: number) => t * t * (3 - 2 * t);
+export function dice(seed: number) {
+  return () => {
+    seed = (seed * 16807) % 2147483647;
+    return seed / 2147483647;
+  };
+}
+export function group(parent: T.Object3D, x = 0, y = 0, z = 0) {
+  const n = new T.Group();
+  n.position.set(x, y, z);
+  parent.add(n);
+  return n;
+}
+export function tile(
+  w: number,
+  h: number,
+  draw: (c: CanvasRenderingContext2D, w: number, h: number) => void,
+) {
+  const a = document.createElement('canvas');
+  a.width = w;
+  a.height = h;
+  draw(a.getContext('2d')!, w, h);
+  const map = new T.CanvasTexture(a);
+  map.colorSpace = T.SRGBColorSpace;
+  map.wrapS = map.wrapT = T.RepeatWrapping;
+  map.anisotropy = 4;
+  return map;
+}
+
+let files: Promise<[HTMLImageElement, HTMLImageElement, ArrayBuffer]> | undefined;
+async function picture(src: string) {
+  const img = new Image();
+  img.src = src;
+  await img.decode();
+  return img;
+}
+export async function workshop() {
+  const pending = (files ??= Promise.all([
+    picture(skyUrl),
+    picture(patchesUrl),
+    fetch(coachUrl).then((r) => {
+      if (!r.ok) throw Error('pickup');
+      return r.arrayBuffer();
+    }),
+  ]));
+  try {
+    const [sky, atlas, glb] = await pending;
+    const model = (await new GLTFLoader().parseAsync(glb.slice(0), '')).scene;
+    return new Kit(sky, atlas, model);
+  } catch (e) {
+    if (files === pending) files = undefined;
+    throw e;
+  }
+}
+
+export class Kit {
+  readonly sun = new T.DirectionalLight(0xfff1d1, 3.08);
+  readonly fill = new T.DirectionalLight(0xf0f7ff, 0.63);
+  readonly ambient = new T.HemisphereLight(0xe7f3ff, 0xffdda9, 0.89);
+  readonly groundShadow = tile(96, 96, (c, w) => {
+    const g = c.createRadialGradient(48, 48, 2, 48, 48, 47);
+    g.addColorStop(0, 'rgba(27,17,14,1)');
+    g.addColorStop(0.55, 'rgba(30,25,20,.57)');
+    g.addColorStop(1, 'rgba(42,26,15,0)');
+    c.fillStyle = g;
+    c.fillRect(0, 0, w, w);
+  });
+  readonly haloMap = tile(64, 64, (c, w) => {
+    const g = c.createRadialGradient(32, 32, 0, 32, 32, 32);
+    g.addColorStop(0, '#fff');
+    g.addColorStop(0.3, '#ffffff88');
+    g.addColorStop(1, '#ffffff00');
+    c.fillStyle = g;
+    c.fillRect(0, 0, w, w);
+  });
+  readonly sky: T.Texture;
+  readonly grass: T.Texture;
+  readonly grit: T.Texture;
+  readonly grain: T.Texture;
+  readonly granite: T.Texture;
+  readonly planks: T.MeshStandardMaterial;
+  readonly stone: T.MeshStandardMaterial;
+  readonly cast = new Map<string, T.BufferGeometry>();
+  readonly finishes = new Map<number | string, T.Material>();
+  readonly flats = new T.MeshStandardMaterial({vertexColors: true, roughness: 0.79});
+  readonly ready = new Set<T.Material | T.BufferGeometry | T.Texture>();
+  readonly cleanups = new Set<() => void>();
+  readonly random = dice(91723);
+  constructor(
+    sky: HTMLImageElement,
+    atlas: HTMLImageElement,
+    readonly pickup: T.Group,
+  ) {
+    this.sky = new T.Texture(sky);
+    this.sky.colorSpace = T.SRGBColorSpace;
+    this.sky.needsUpdate = true;
+    this.sky.wrapS = T.MirroredRepeatWrapping;
+    const patch = (x: number, y: number) => {
+      const a = atlas.width / 2,
+        b = atlas.height / 2;
+      const map = tile(512, 512, (c) =>
+        c.drawImage(atlas, x * a + 4, y * b + 4, a - 8, b - 8, 0, 0, 512, 512),
+      );
+      map.wrapS = map.wrapT = T.MirroredRepeatWrapping;
+      return map;
+    };
+    this.grass = patch(0, 0);
+    this.grit = patch(1, 0);
+    this.grain = patch(0, 1);
+    this.granite = patch(1, 1);
+    this.planks = this.timber(0xfff3d8);
+    this.stone = this.rock(0xe4eddc);
+    for (const m of [
+      this.sky,
+      this.grass,
+      this.grit,
+      this.grain,
+      this.granite,
+      this.haloMap,
+      this.groundShadow,
+      this.flats,
+    ])
+      this.ready.add(m);
+    this.pickup.traverse((o) => {
+      if (!(o instanceof T.Mesh)) return;
+      o.castShadow = o.receiveShadow = true;
+      const m = o.material as T.MeshStandardMaterial;
+      if (m.name === 'Glass') {
+        m.color.set(0x538090);
+        m.metalness = 0.35;
+        m.transparent = true;
+        m.opacity = 0.63;
+        m.depthWrite = false;
+      }
+      if (m.name === 'Lens') {
+        m.emissive.set(0xffca6c);
+        m.emissiveIntensity = 0.19;
+      }
+      if (m.name === 'Birch' || m.name === 'Oak') {
+        if (!o.geometry.attributes.uv) {
+          const p = o.geometry.attributes.position,
+            n = o.geometry.attributes.normal;
+          const uvs = [];
+          for (let i = 0; i < p.count; i++)
+            uvs.push(
+              abs(n.getX(i)) > 0.68 ? p.getZ(i) * 0.57 : p.getX(i) * 0.57,
+              abs(n.getY(i)) > 0.68 ? p.getZ(i) : p.getY(i),
+            );
+          o.geometry.setAttribute('uv', new T.Float32BufferAttribute(uvs, 2));
+        }
+        m.map = this.grain;
+        m.color.set(m.name === 'Birch' ? 0xfff8e4 : 0xbf905f);
+      }
+    });
+  }
+  keep = <A extends T.Material | T.Texture | T.BufferGeometry>(x: A) => {
+    this.ready.add(x);
+    return x;
+  };
+  define = (key: string, fn: () => T.BufferGeometry) => {
+    if (!this.cast.has(key)) this.cast.set(key, this.keep(fn()));
+    return this.cast.get(key)!;
+  };
+  surface = (tone: Paint) => {
+    if (typeof tone !== 'number') return tone;
+    if (!this.finishes.has(tone))
+      this.finishes.set(tone, this.keep(new T.MeshStandardMaterial({color: tone, roughness: 0.79})));
+    return this.finishes.get(tone)!;
+  };
+  finish = (color: number, r = 0.36, m = 0.13) => {
+    const key = [color, r, m].join(':');
+    if (!this.finishes.has(key))
+      this.finishes.set(key, this.keep(new T.MeshStandardMaterial({color, roughness: r, metalness: m})));
+    return this.finishes.get(key) as T.MeshStandardMaterial;
+  };
+  timber = (color = 0xfff5eb, r = 0.61) => {
+    const key = 'wood' + color + r;
+    if (!this.finishes.has(key))
+      this.finishes.set(
+        key,
+        this.keep(
+          new T.MeshStandardMaterial({
+            color,
+            roughness: r,
+            map: this.grain,
+            bumpMap: this.grain,
+            bumpScale: 0.011,
+          }),
+        ),
+      );
+    return this.finishes.get(key) as T.MeshStandardMaterial;
+  };
+  rock = (color: number) => {
+    const key = 'stone' + color;
+    if (!this.finishes.has(key))
+      this.finishes.set(
+        key,
+        this.keep(
+          new T.MeshStandardMaterial({
+            color,
+            roughness: 0.93,
+            map: this.granite,
+            bumpMap: this.granite,
+            bumpScale: 0.016,
+          }),
+        ),
+      );
+    return this.finishes.get(key) as T.MeshStandardMaterial;
+  };
+  put = (g: T.Object3D, geo: T.BufferGeometry, c: Paint, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0) => {
+    const n = new T.Mesh(geo, this.surface(c));
+    n.position.set(x, y, z);
+    n.rotation.set(rx, ry, rz);
+    n.castShadow = n.receiveShadow = true;
+    g.add(n);
+    return n;
+  };
+  box = (
+    g: T.Object3D,
+    x: number,
+    y: number,
+    z: number,
+    w: number,
+    h: number,
+    d: number,
+    m: Paint,
+    r = 0.04,
+    rx = 0,
+    ry = 0,
+    rz = 0,
+    steps = 2,
+  ) => {
+    const key = 'b' + [w, h, d, r, steps].join();
+    const geo = this.define(key, () =>
+      r
+        ? new RoundedBoxGeometry(w, h, d, steps, Math.min(r, 0.49 * w, 0.49 * h, 0.49 * d))
+        : new T.BoxGeometry(w, h, d),
+    );
+    return this.put(g, geo, m, x, y, z, rx, ry, rz);
+  };
+  ball = (
+    g: T.Object3D,
+    x: number,
+    y: number,
+    z: number,
+    w: number,
+    h: number,
+    d: number,
+    m: Paint,
+    detail = true,
+  ) => {
+    const geo = this.define(detail ? 'sphere' : 'stone', () =>
+      detail ? new T.SphereGeometry(1, 20, 14) : new T.IcosahedronGeometry(1, 1),
+    );
+    const mesh = this.put(g, geo, m, x, y, z);
+    mesh.scale.set(w, h, d);
+    return mesh;
+  };
+  cyl = (
+    g: T.Object3D,
+    x: number,
+    y: number,
+    z: number,
+    r: number,
+    h: number,
+    m: Paint,
+    rx = 0,
+    ry = 0,
+    rz = 0,
+    rt = r,
+    n = 28,
+  ) => {
+    const geo = this.define('c' + [r, h, rt, n].join(), () => new T.CylinderGeometry(rt, r, h, n));
+    return this.put(g, geo, m, x, y, z, rx, ry, rz);
+  };
+  ring = (g: T.Object3D, x: number, y: number, z: number, r: number, t: number, m: Paint, rx = 0, ry = 0) => {
+    return this.put(
+      g,
+      this.define('r' + [r, t].join(), () => new T.TorusGeometry(r, t, 9, 36)),
+      m,
+      x,
+      y,
+      z,
+      rx,
+      ry,
+    );
+  };
+  pipe = (g: T.Object3D, ps: XYZ[], r: number, m: Paint) => {
+    const curve = new T.CatmullRomCurve3(ps.map((p) => vec(...p)));
+    return this.put(g, new T.TubeGeometry(curve, max(8, ps.length * 4), r, 8, false), m);
+  };
+  ao = (g: T.Object3D, x: number, y: number, z: number, w: number, d: number, a = 0.48) => {
+    if (!this.finishes.has('ao' + a))
+      this.finishes.set(
+        'ao' + a,
+        this.keep(
+          new T.MeshBasicMaterial({
+            map: this.groundShadow,
+            transparent: true,
+            opacity: a,
+            depthWrite: false,
+            polygonOffset: true,
+            polygonOffsetUnits: -1,
+            polygonOffsetFactor: -1,
+          }),
+        ),
+      );
+    const mesh = this.put(
+      g,
+      this.define('pl', () => new T.PlaneGeometry()),
+      this.finishes.get('ao' + a)!,
+      x,
+      y,
+      z,
+      -PI / 2,
+    );
+    mesh.scale.set(w, d, 1);
+    mesh.castShadow = mesh.receiveShadow = false;
+    return mesh;
+  };
+  halo = (g: T.Object3D, x: number, y: number, z: number, w: number, color: number, a = 0.53) => {
+    const m = new T.SpriteMaterial({
+      map: this.haloMap,
+      opacity: a,
+      color,
+      transparent: true,
+      depthWrite: false,
+      blending: T.AdditiveBlending,
+    });
+    const item = new T.Sprite(m);
+    item.position.set(x, y, z);
+    item.scale.setScalar(w);
+    g.add(item);
+    return item;
+  };
+  // Batch only rigid siblings. The assembly local origin (steering hinge, winch, etc.) never moves.
+  bake = (root: T.Group) => {
+    root.updateWorldMatrix(true, true);
+    const inv = root.matrixWorld.clone().invert(),
+      groups = new Map<T.Material, T.Mesh[]>();
+    root.traverse((o) => {
+      if (!(o instanceof T.Mesh) || o instanceof T.InstancedMesh || Array.isArray(o.material) || !o.visible)
+        return;
+      const m = o.material as T.Material;
+      if (m.transparent && !(m instanceof T.MeshBasicMaterial && m.map === this.groundShadow)) return;
+      const key =
+        m instanceof T.MeshStandardMaterial && !m.map && m.roughness === 0.79 && !m.vertexColors
+          ? this.flats
+          : m;
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key)!.push(o);
+    });
+    for (const [m, entries] of groups) {
+      if (entries.length < 2) continue;
+      const batch = entries.map((o) => {
+        const geom = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone();
+        geom.applyMatrix4(new T.Matrix4().multiplyMatrices(inv, o.matrixWorld));
+        if (m === this.flats && !geom.attributes.color) {
+          const count = geom.attributes.position.count,
+            col = new Float32Array(count * 3);
+          const c = (o.material as T.MeshStandardMaterial).color;
+          for (let j = 0; j < count; j++) {
+            col[j * 3] = c.r;
+            col[j * 3 + 1] = c.g;
+            col[j * 3 + 2] = c.b;
+          }
+          geom.setAttribute('color', new T.BufferAttribute(col, 3));
+        }
+        if (!geom.attributes.uv)
+          geom.setAttribute(
+            'uv',
+            new T.BufferAttribute(new Float32Array(geom.attributes.position.count * 2), 2),
+          );
+        return geom;
+      });
+      const geo = mergeGeometries(batch);
+      if (geo) {
+        for (const e of entries) {
+          e.removeFromParent();
+          if (!this.ready.has(e.geometry)) e.geometry.dispose();
+        }
+        const mesh = this.put(root, geo, m);
+        mesh.castShadow = entries.some((e) => e.castShadow);
+        mesh.receiveShadow = entries.some((e) => e.receiveShadow);
+      }
+      batch.forEach((q) => q.dispose());
+    }
+  };
+  dispose(scene: T.Object3D) {
+    for (const root of [scene, this.pickup])
+      root.traverse((o) => {
+        if (!(o instanceof T.Mesh || o instanceof T.Sprite || o instanceof T.Points || o instanceof T.Line))
+          return;
+        if (o instanceof T.InstancedMesh) o.dispose();
+        this.ready.add(o.geometry);
+        for (const m of Array.isArray(o.material) ? o.material : [o.material]) {
+          this.ready.add(m);
+          for (const item of Object.values(m)) if (item instanceof T.Texture) this.ready.add(item);
+        }
+      });
+    for (const o of this.ready) o.dispose();
+    for (const fn of this.cleanups) fn();
+    this.ready.clear();
+    this.cleanups.clear();
+    this.cast.clear();
+    this.finishes.clear();
+  }
+}
+export const ivory = 0xffedce,
+  scarlet = 0xda3c25,
+  fir = 0x116958,
+  lagoon = 0x16888c,
+  gold = 0xffac1e,
+  coal = 0x242325;

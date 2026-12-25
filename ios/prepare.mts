@@ -6,6 +6,7 @@ import sharp from 'sharp';
 import {tickets} from '../src/game/playroom/shelf.ts';
 import {voiceAssetId,vehicleTypeLine} from '../src/domain/voice-lines.ts';
 import {exportCar} from './scene.mts';
+import {exportStreet} from './street.mts';
 
 const read = async name => JSON.parse(await fs.readFile('content/'+name+'.json','utf8'));
 const content = await read('r3'), books = await read('story-books');
@@ -77,4 +78,5 @@ for(const spec of models){
  if(createHash('sha256').update(bytes).digest('hex')!==spec.sha256)throw Error(spec.id);
  await exportCar(spec,paints[spec.id],bytes,out+'/'+spec.id);
 }
+await exportStreet(out);
 console.log('Finished offline library');

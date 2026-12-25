@@ -1,0 +1,235 @@
+import {readFileSync} from 'node:fs';
+import {describe, expect, it, vi, afterEach} from 'vitest';
+import {NodeIO} from '@gltf-transform/core';
+import {KHRMaterialsClearcoat} from '@gltf-transform/extensions';
+import {tickets, type ToyId, jumpDistance} from '../src/game/playroom/shelf';
+import {townPlaces} from '../src/domain/town';
+import {storyBooks} from '../src/domain/story-books';
+import {
+  opening,
+  JOINT,
+  ARM,
+  CLEAR,
+  safeCar,
+  safeBoat,
+  safeHeight,
+  boardInUse,
+  continuousDeck,
+  floating,
+} from '../src/game/valley/traffic';
+import {parkingStop, road, sill, touching, touchesWall} from '../src/game/valley/parking-lot';
+import {scrub} from '../src/game/valley/stains';
+import {trailClear} from '../src/game/valley/trail';
+import {readDeck} from '../src/game/valley/planks';
+import {makeJump} from '../src/game/valley/ramp';
+import {byStation} from '../src/game/valley/atlas';
+import {
+  clearValleyProgress,
+  commit,
+  factoryPaint,
+  href,
+  key,
+  readTrip,
+  routeToValley,
+  savePaint,
+} from '../src/game/valley/trip';
+import {paintColor} from '../src/domain/showroom-paint';
+import {backupSchema} from '../src/services/backup';
+import {defaultSettings} from '../src/services/storage';
+
+describe('Shared spatial rules', () => {
+  const empty = {car: -5.6, boat: -3.5, degree: 0, reach: 1.99};
+  it('keeps both bridge leaves clear during the entire sweep', () => {
+    expect(CLEAR).toBe(62);
+    expect(JOINT * 2 - ARM * 2).toBeCloseTo(0.05);
+    for (let i = 0; i <= 720; i++) expect(opening(i / 10)).toBeGreaterThan(0.014);
+    expect(opening(CLEAR)).toBeGreaterThan(2.51);
+  });
+  it('interlocks the car, boat and handwheel in both directions', () => {
+    for (const dir of [-1, 1]) {
+      for (let theta = 0; theta <= 72; theta++) {
+        const s = {...empty, car: 5.6 * dir, boat: 3.5 * dir, degree: theta};
+        expect(safeHeight(s, theta)).toBe(theta);
+        expect(safeCar(s, -dir * 5.69) * dir).toBeCloseTo(theta === 0 ? -5.69 : 5.04);
+        expect(safeBoat(s, -dir * 3.5) * dir).toBeCloseTo(theta < CLEAR ? 2.796 : -3.5);
+      }
+      for (const car of [0, 2.9 * dir, 4.86 * dir]) {
+        const s = {...empty, car};
+        expect(safeHeight(s, 72)).toBe(0);
+        expect(safeBoat(s, 4)).toBeLessThan(-2.71);
+      }
+      const s = {...empty, boat: 2.61 * dir, degree: 72};
+      expect(floating(s.boat)).toBe(true);
+      expect(safeHeight(s, 0)).toBe(CLEAR);
+      expect(safeHeight({...s, boat: dir * 2.79}, 0)).toBe(0);
+    }
+  });
+  it('prevents jumping a gap when moving fast, also on the return drive', () => {
+    for (const sign of [1, -1]) {
+      const start = -sign * 5.69,
+        goal = -start;
+      for (let bits = 0; bits < 8; bits++) {
+        const board = [0, 1, 2].map((i) => (bits & (1 << i) ? i : -1));
+        const gap = (sign === 1 ? board : board.slice().reverse()).indexOf(-1);
+        const result = continuousDeck(board, start, goal, 1.01);
+        const expected = gap < 0 ? goal : sign * (-JOINT + (gap * 2 * JOINT) / 3 - 1.055);
+        expect(result).toBeCloseTo(expected);
+        expect(continuousDeck(board, result, goal, 1.01)).toBeCloseTo(expected);
+      }
+    }
+  });
+  it('does not restore duplicate or unknown planks and never removes a loaded plank', () => {
+    expect(readDeck(['0', 1, 1])).toEqual([-1, 1, -1]);
+    expect(readDeck([0, 2, 1, 4])).toEqual([0, 2, 1]);
+    expect(readDeck({})).toEqual([-1, -1, -1]);
+    expect(boardInUse(0, -1.91, 1.79)).toBe(true);
+    expect(boardInUse(2, -1.91, 1.79)).toBe(false);
+  });
+  it('will not clean dry dirt or count any spot twice', () => {
+    expect(scrub(0, false)).toBe(1);
+    expect(scrub(1, false)).toBe(1);
+    expect(scrub(0, true)).toBe(2);
+    expect(scrub(1, true)).toBe(2);
+    expect(scrub(2, true)).toBe(2);
+    expect(scrub(2, false)).toBe(3);
+    expect(scrub(3, true)).toBe(3);
+    expect(scrub(3, false)).toBe(3);
+  });
+  it('preserves the two road materials and the pull response for every travel amount', () => {
+    for (let force = 0; force <= 125; force++) {
+      const a = makeJump(force, false),
+        b = makeJump(force, true);
+      expect(a.landing).toBeGreaterThan(b.landing);
+      expect(a.landing).toBeCloseTo(-1.78 + 0.0201 * jumpDistance(force, false));
+      if (force) expect(a.landing).toBeGreaterThan(makeJump(force - 1, false).landing);
+    }
+  });
+  it('can enter the rinse arch but cannot drive over the flower bed or its pillars', () => {
+    expect(trailClear(-0.7, -0.26, 1)).toBe(false);
+    const x = 7.119 * Math.cos(0.538),
+      z = 4.985 * Math.sin(0.538);
+    expect(trailClear(x, z, 0.762)).toBe(true);
+    expect(trailClear(x + Math.sin(0.762) * 1.926, z + Math.cos(0.762) * 1.926, 0.762)).toBe(false);
+  });
+});
+describe('Garage swept paths', () => {
+  it('follows both driveways without a collision, for the pickup and bus', () => {
+    const partner = {length: 3.94 * 0.854, width: 2.165 * 0.854};
+    for (const large of [true, false]) {
+      const dimensions = [
+        large ? {length: 5.21 * 0.795, width: 2.165 * 0.795} : {length: 4.18 * 0.825, width: 2.24 * 0.825},
+        partner,
+      ];
+      for (const i of [0, 1])
+        for (const j of [0, 1]) {
+          const stop = parkingStop(large ? 1.328 : 1.04, 0.405, large ? 6.15 : 5.248);
+          const path = road(i, j, stop),
+            parked = road(1 - i, 1 - i, stop);
+          expect(path.at(path.length).z).toBeCloseTo(stop);
+          expect(path.at(path.length).yaw).toBeCloseTo(Math.PI / 2);
+          const waiting = {...parked.at(0), ...dimensions[1 - i]};
+          let clear = true;
+          for (let d = 0; d < path.length; d += 0.024) {
+            const q = {...path.at(d), ...dimensions[i]};
+            clear &&= !touchesWall(q) && !touching(q, waiting);
+          }
+          expect(clear).toBe(true);
+        }
+    }
+  });
+  it('leaves the front axle touching the near side of the wheel stop', () => {
+    const z = parkingStop(1.1, 0.42, 5.248),
+      delta = z - 1.1 - (sill - 5.248 + 0.964 + 0.155);
+    expect(Math.hypot(delta, 0.42 - 0.24)).toBeCloseTo(0.42);
+    expect(
+      touching({x: -2, z: 0, yaw: 0, width: 2, length: 4}, {x: 0, z: 1, yaw: 0.8, width: 2, length: 3}),
+    ).toBe(true);
+  });
+});
+describe('Content, resource and storage contracts', () => {
+  afterEach(() => vi.unstubAllGlobals());
+  it('offers the entire existing set once on the map, including story branches', () => {
+    const ids = (Object.keys(tickets) as ToyId[]).sort();
+    expect(ids.length).toBe(30);
+    expect(Object.values(byStation).flat().sort()).toEqual(ids);
+    for (const [name, ids] of Object.entries(byStation))
+      for (const id of ids) expect(tickets[id].station).toBe(name);
+    for (const id of ids) expect(routeToValley(href(id, 'pickup').slice(1).split('?')[0])).toBe(id);
+    for (const x of townPlaces) expect(routeToValley('/explore/' + x.id)).toBe('atlas');
+    for (const x of storyBooks.flatMap((b) => b.choices)) expect(ids).toContain(x.activity);
+    expect(routeToValley('/play/dispatch')).toBe('D01');
+    expect(routeToValley('/play/__proto__')).toBeUndefined();
+    expect(routeToValley('/parent')).toBeUndefined();
+  });
+  it('loads three independent articulated assemblies from the original Blender source', async () => {
+    const glb = await new NodeIO()
+      .registerExtensions([KHRMaterialsClearcoat])
+      .readBinary(readFileSync('src/game/valley/assets/pickup.glb'));
+    const nodes = glb.getRoot().listNodes();
+    expect(nodes.map((n) => n.getName()).sort()).toEqual(['bed', 'shell', 'wheel']);
+    expect(glb.getRoot().listTextures()).toHaveLength(0);
+    const mesh = nodes.find((n) => n.getName() === 'wheel')!.getMesh()!;
+    const extent = mesh.listPrimitives().map((p) => p.getAttribute('POSITION')!.getMax([])[1]);
+    expect(Math.max(...extent)).toBeCloseTo(0.486, 2);
+  });
+  it('keeps paint with the chosen car, and an explicit reset touches only valley data', () => {
+    const db = new Map<string, string>();
+    vi.stubGlobal('localStorage', {
+      get length() {
+        return db.size;
+      },
+      key: (i: number) => Array.from(db.keys())[i],
+      getItem: (key: string) => db.get(key) ?? null,
+      setItem: (key: string, v: string) => db.set(key, v),
+      removeItem: (key: string) => db.delete(key),
+    });
+    db.set('unrelated', 'hello');
+    const coat = {...paintColor('#3798e8'), finish: 'gloss' as const};
+    savePaint('CAR01', coat);
+    const ride = readTrip('CAR01');
+    ride.mud = 1;
+    commit(ride);
+    expect(readTrip().color).toBe(0x3798e8);
+    expect(readTrip('pickup').color).toBe(0xffb119);
+    expect(readTrip().mud).toBe(1);
+    expect(readTrip('pickup').mud).toBe(0);
+    db.set(key + '/coat/CAR03', '{"finish":"bad"}');
+    expect(factoryPaint('CAR03')).toBeNull();
+    clearValleyProgress();
+    expect(Array.from(db.entries())).toEqual([['unrelated', 'hello']]);
+  });
+  it('round-trips drawings and limits saved print types to local images', () => {
+    const base = {
+      formatVersion: 1,
+      exportedAt: new Date().toISOString(),
+      profile: {id: 'default', nickname: ''},
+      settings: defaultSettings,
+      favorites: [],
+      recent: [],
+      sessions: [],
+      storyProgress: [],
+      observations: [],
+    };
+    const creation = {
+      kind: 'poster',
+      version: 1,
+      caption: 'photo',
+      carId: 'CAR01',
+      id: 'local-print',
+      background: '#ffeecc',
+      marks: [],
+      createdAt: base.exportedAt,
+    };
+    expect(backupSchema.safeParse({...base, creations: [creation]}).success).toBe(true);
+    expect(
+      backupSchema.safeParse({...base, creations: [{...creation, proof: 'https://invalid.test/unsafe.svg'}]})
+        .success,
+    ).toBe(false);
+    expect(
+      backupSchema.safeParse({
+        ...base,
+        creations: [{...creation, proof: 'data:image/jpeg;base64,/9j/AA==', truck: true}],
+      }).success,
+    ).toBe(true);
+  });
+});

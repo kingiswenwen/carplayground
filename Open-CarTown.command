@@ -30,7 +30,7 @@ version=ios-v1.0.1
 sha=f1d22df382afc49c2997260d62bf6d887880bc304692ee8b5b544a14bba56805
 url="https://github.com/kingiswenwen/carplayground/releases/download/$version/CarTown-Xcode.zip"
 inputs=(content public/media src/assets src/game/playroom/shelf.ts src/domain/voice-lines.ts
-  src/three/model.ts src/three/contact-shadow.ts ios/prepare.mts ios/scene.mts
+  src/three/model.ts src/three/contact-shadow.ts src/three/vehicle-surface.ts src/three/texture-budget.ts ios/prepare.mts ios/scene.mts ios/street.mts
   package.json package-lock.json .nvmrc)
 # Use the pinned release only for the same input tree, including shallow clones.
 matches_release() {

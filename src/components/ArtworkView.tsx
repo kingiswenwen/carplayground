@@ -17,6 +17,11 @@ function ArtworkMark({mark}:{mark:Mark}){
     style={{...style,width:'5.33%',aspectRatio:'1',objectFit:'contain'}}/>;
 }
 export function ArtworkView({creation}:{creation:Creation}){
+ if(creation.proof?.startsWith('data:image/jpeg;base64,/9j/'))return (
+  <div className={'artwork '+creation.kind} style={{background:creation.background,aspectRatio:'1152/652'}}>
+   <img alt={creation.caption} src={creation.proof} style={{width:'100%',height:'100%',objectFit:'contain'}}/>
+  </div>
+ );
  const car=getDisplayCar(creation.carId);
  return <div className={`artwork ${creation.kind}`} style={{background:creation.background}}>
   {creation.kind==='poster'&&<>

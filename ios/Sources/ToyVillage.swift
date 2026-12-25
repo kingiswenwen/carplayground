@@ -147,7 +147,7 @@ final class ToyVillage {
     return n
   }
 
-  func backdrop(_ scene: SCNScene, parent root:SCNNode) {
+  func backdrop(_ scene: SCNScene, parent root:SCNNode, road: Bool) {
     scene.background.contents = UIGraphicsImageRenderer(size: CGSize(width: 16, height: 512)).image
     { r in
       let colors =
@@ -165,8 +165,8 @@ final class ToyVillage {
     scene.fogColor = UIColor(rgb: 0xD0F5F1)
     scene.fogStartDistance = 32
     scene.fogEndDistance = 92
-    root.place(block(180, 0.35, 180, grass, 0), 0, -0.18, -51)
-    root.place(block(10.3, 0.12, 120, 0x667D92, 0), 0, -0.055, -36)
+    root.place(block(180, 0.35, 180, grass, 0), 0, road ? -0.18 : -0.35, -51)
+    if road { root.place(block(10.3, 0.12, 120, 0x667D92, 0), 0, -0.055, -36) }
     let far = SCNNode()
     for i in -6...6 {
       let x = Double(i) * 9

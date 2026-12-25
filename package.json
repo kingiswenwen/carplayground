@@ -10,6 +10,8 @@
     "dev": "vite --host 127.0.0.1 --port 5173",
     "dev-nolog": "npm run dev",
     "typecheck": "tsc --noEmit",
+    "town:signs": "tsx scripts/build-districts.mts",
+    "town:build": "tsx scripts/build-miniature.mts",
     "check:public": "python3 scripts/check-public-source.py",
     "validate": "tsx scripts/validate-content.ts",
     "test": "vitest run",

@@ -111,6 +111,13 @@ struct ModelData: Decodable {
         let wide,paint: Bool
         let texture: String?
         let opacity,shine: Double
+        // v1 offline libraries have only diffuse texture and gloss.
+        let roughness,metalness,normalScale: Double?
+        let normalMap,surfaceMap: String?
+        let normalUV,surfaceUV: Int?
+        let tint: Bool?
+        let extraUV: [[Int]]?
+        let tangents: [Int]?
     }
     let parts:[Part], images:[String:[Int]], size:[Double], contacts:[[Double]]
     static func load(_ id:String, from directory:URL) throws -> (ModelData,Data) {
@@ -123,10 +130,52 @@ struct ModelData: Decodable {
         guard model.size.count == 3, !model.parts.isEmpty,
               model.contacts.allSatisfy({$0.count == 2}),model.images.values.allSatisfy(valid),
               model.parts.allSatisfy({p in
-                  [8,12].contains(p.floats) && valid(p.vertices) && valid(p.indices)
-                  && p.vertices[1] % (4*p.floats) == 0 && p.indices[1] % (p.wide ? 12:6) == 0
-                  && (p.texture.map{model.images[$0] != nil} ?? true)
+                  guard [8,12].contains(p.floats), valid(p.vertices), valid(p.indices),
+                        p.vertices[1] % (4*p.floats) == 0, p.indices[1] % (p.wide ? 12:6) == 0
+                  else { return false }
+                  let n = p.vertices[1] / (4*p.floats)
+                  let uv = p.extraUV ?? []
+                  return uv.count <= 2 && uv.allSatisfy { valid($0) && $0[1] == n*8 }
+                    && [p.normalUV,p.surfaceUV].compactMap { $0 }.allSatisfy { (0...uv.count).contains($0) }
+                    && [p.texture,p.normalMap,p.surfaceMap].compactMap { $0 }.allSatisfy { model.images[$0] != nil }
+                    && (p.tangents.map { valid($0) && $0[1] == n*4 } ?? (p.normalMap == nil))
               }) else {throw CocoaError(.fileReadCorruptFile)}
         return (model,blob)
+    }
+}
+
+/// Optional in early offline libraries. Ill-formed scenery falls back to the
+/// procedural village without affecting the selected vehicle or story.
+struct StreetData: Decodable {
+    struct Part: Decodable {
+        let vertices, indices: [Int]
+        let roughness, metalness: Double
+        let textured: Bool
+    }
+    struct Placement: Decodable {
+        let part, role: String
+        let position, rotation, scale: [Float]
+    }
+    let parts: [String:Part]
+    let layout: [Placement]
+    let atlas: [Int]
+    let sha256: String
+
+    static func load(from folder: URL) throws -> (StreetData,Data) {
+        let header = try Data(contentsOf:folder.appendingPathComponent("street.json"))
+        let street = try JSONDecoder().decode(StreetData.self,from:header)
+        let data = try Data(contentsOf:folder.appendingPathComponent("street.bin"),options:.mappedIfSafe)
+        func valid(_ r: [Int]) -> Bool {
+            r.count == 2 && r[0] >= 0 && r[1] > 0 && r[0] <= data.count-r[1]
+        }
+        guard valid(street.atlas), street.sha256.count == 64,
+              street.layout.contains(where: { $0.role == "rotor" }),
+              street.layout.allSatisfy({ p in
+                p.position.count == 3 && p.rotation.count == 4 && p.scale.count == 3
+                  && street.parts[p.part] != nil
+              }), street.parts.values.allSatisfy({ p in
+                valid(p.vertices) && valid(p.indices) && p.vertices[1] % 48 == 0 && p.indices[1] % 6 == 0
+              }) else { throw CocoaError(.fileReadCorruptFile) }
+        return (street,data)
     }
 }

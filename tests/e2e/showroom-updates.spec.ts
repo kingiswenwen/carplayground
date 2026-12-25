@@ -91,7 +91,7 @@ test.describe('触屏立体展台',()=>{
   const visibleCarPixels=async()=>{
    const pixels=await sharp(await vehiclePixels(canvas)).removeAlpha().raw().toBuffer();
    let count=0;
-   for(let i=0;i<pixels.length;i+=3)if(pixels[i]+pixels[i+1]+pixels[i+2]>50)count++;
+   for(let i=0;i<pixels.length;i+=3)if(Math.min(pixels[i],pixels[i+1],pixels[i+2])<184)count++;
    return count;
   };
   const initialPixels=await visibleCarPixels();
@@ -227,7 +227,16 @@ for (let offset = 0; offset < Math.max(1, paintCars.length); offset += 24) {
   const r=await sharp(red).removeAlpha().raw().toBuffer(),b=await sharp(blue).removeAlpha().raw().toBuffer();
   let visible=0;
   let redPixels=0,bluePixels=0,changed=0;
-  for(let i=0;i<r.length;i+=3){if(r[i]+r[i+1]+r[i+2]>45)visible++;if(r[i]>r[i+1]*1.35&&r[i]>r[i+2]*1.15&&r[i]>60)redPixels++;if(b[i+2]>b[i]*1.25&&b[i+2]>b[i+1]*1.05&&b[i+2]>50)bluePixels++;if(Math.abs(r[i]-b[i])+Math.abs(r[i+1]-b[i+1])+Math.abs(r[i+2]-b[i+2])>70)changed++;}
+  // The exhibit is opaque now. Ignore the light cream plinth and sage
+  // sweep, never dark trim or tires. Include any pixel that changes color.
+  for(let i=0;i<r.length;i+=3){
+   const delta=Math.abs(r[i]-b[i])+Math.abs(r[i+1]-b[i+1])+Math.abs(r[i+2]-b[i+2]);
+   if(Math.min(r[i],r[i+1],r[i+2],b[i],b[i+1],b[i+2])>=184&&delta<=70)continue;
+   visible++;
+   if(r[i]>r[i+1]*1.35&&r[i]>r[i+2]*1.15&&r[i]>60)redPixels++;
+   if(b[i+2]>b[i]*1.25&&b[i+2]>b[i+1]*1.05&&b[i+2]>50)bluePixels++;
+   if(delta>70)changed++;
+  }
   results.push({id:car.id,red:redPixels,blue:bluePixels,changed,visible});
   // A painted grille, trim or set of wheels can pass the older 5% check alone.
   // Require broad body coverage for the new models while retaining the legacy baseline.

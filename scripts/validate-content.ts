@@ -107,7 +107,13 @@ console.log(`内容 ${content.id} 验证通过：${content.cars.length} 款车�
 const models=JSON.parse(await fs.readFile('content/vehicle-models.json','utf8')) as {id:string;catalogKey:string;file:string;sha256:string;bytes:number;playFile?:string;playBytes?:number;playSha256?:string;source:{url:string;author:string;license:string;licenseUrl:string;modifications:string}}[];
 if(models.length!==content.cars.length||content.cars.some(c=>!models.some(m=>m.id===c.id))||new Set(models.map(m=>m.id)).size!==models.length)throw Error('车型模型记录缺失或重复');
 for(const [label,values]of [['车型模型系列',models.map(m=>m.catalogKey)],['模型文件',models.map(m=>m.file)],['模型内容',models.map(m=>m.sha256)],['模型来源',models.map(m=>m.source.url)]] as const)if(new Set(values).size!==values.length)throw Error(label+'重复');
-if(content.assets.filter(a=>a.kind==='model'&&!a.id.startsWith('model-play-')).length!==models.length)throw Error('模型清单与素材登记不一致');
+const miniature=JSON.parse(await fs.readFile('content/miniature-town.json','utf8'));
+const street=content.assets.find(a=>a.id==='town-miniature'&&a.kind==='model');
+if(!street||street.path!=='media/models/street.glb'||miniature.path!==street.path||miniature.sha256!==street.sha256||
+   miniature.bytes!==(await fs.stat(path.join('public',street.path))).size||miniature.triangles>100000||
+   !miniature.instances.sails||!miniature.instances.wash||!miniature.instances.mud)
+  throw Error('微缩街区的模型、面数或素材记录不一致');
+if(content.assets.filter(a=>a.kind==='model'&&a!==street&&!a.id.startsWith('model-play-')).length!==models.length)throw Error('模型清单与素材登记不一致');
 for(const model of models){
  if(!content.cars.some(c=>c.id===model.id&&c.catalogKey===model.catalogKey)||!/^media\/models\/car\d{2,3}\.glb$/.test(model.file)||!model.source.author||!model.source.url.startsWith('https://sketchfab.com/3d-models/')||!['CC BY 4.0','CC BY-SA 4.0','CC0 1.0'].includes(model.source.license)||!model.source.licenseUrl.startsWith('https://creativecommons.org/')||!model.source.modifications)throw Error('车型模型来源与署名不完整 '+model.id);
  const b=await fs.readFile(path.join('public',model.file));if(b.toString('utf8',0,4)!=='glTF'||b.readUInt32LE(4)!==2||b.readUInt32LE(8)!==b.length||b.length!==model.bytes||createHash('sha256').update(b).digest('hex')!==model.sha256)throw Error('模型文件损坏 '+model.id);

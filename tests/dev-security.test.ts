@@ -1,12 +1,14 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { mkdtempSync, mkdirSync, writeFileSync, symlinkSync, rmSync } from 'node:fs';
+import { realpathSync, mkdtempSync, mkdirSync, writeFileSync, symlinkSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import http from 'node:http';
 import { createServer, preview, type ViteDevServer, type PreviewServer } from 'vite';
 import { decodeRequestPath, devSecurity, isAllowedRequest, privateWatchIgnored } from '../scripts/dev-security';
 
-const root = mkdtempSync(path.join(tmpdir(), 'carplayground-security-'));
+// Match Vite's canonical /@fs/ root on macOS, where /var is a symlink.
+const fixturePrefix = path.join(realpathSync(tmpdir()), 'carplayground-security-');
+const root = mkdtempSync(fixturePrefix);
 function fixture(relative: string, text = '/* synthetic fixture */') {
   const file = path.join(root, relative); mkdirSync(path.dirname(file), { recursive: true }); writeFileSync(file, text);
 }
@@ -44,7 +46,7 @@ beforeAll(() => {
 });
 afterAll(() => {
   // root is the exact mkdtemp directory created above, not user/project data.
-  if (!root.startsWith(path.join(tmpdir(), 'carplayground-security-'))) throw Error('Unexpected fixture root');
+  if (!root.startsWith(fixturePrefix)) throw Error('Unexpected fixture root');
   rmSync(root, { recursive: true, force: true });
 });
 

@@ -80,7 +80,7 @@ struct GarageDetail:View {
         }
         .task(id:car.id){
             let key = car.id
-            let result = await Task.detached(priority:.userInitiated){try? Exhibit(id:key)}.value
+            let result = await Task.detached(priority:.userInitiated){try? Exhibit(id:key,setting:.studio)}.value
             guard !Task.isCancelled else {return}
             exhibit = result; failed = result == nil
         }

@@ -9,7 +9,9 @@ import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {toCreasedNormals} from 'three/addons/utils/BufferGeometryUtils.js';
 import {assetUrl} from '../domain/content';
 import type {VehicleModelSpec} from '../domain/vehicle-models';
-import {disposeModel,fitRoadVehicle,frameModel} from './model';
+import {disposeModel,fitRoadVehicle} from './model';
+import {frameStudio,studioFloor,budgetStudioTextures} from './studio';
+import {isWindow,vehicleSurface} from './vehicle-surface';
 import {isVehicleLampName} from './part-names';
 import {paintHex, type ShowroomPaint} from '../domain/showroom-paint';
 import {MIN_VEHICLE_ZOOM, MAX_VEHICLE_ZOOM, VEHICLE_ZOOM_STEP} from '../domain/vehicle-view';
@@ -18,12 +20,14 @@ import {MIN_VEHICLE_ZOOM, MAX_VEHICLE_ZOOM, VEHICLE_ZOOM_STEP} from '../domain/v
 export class VehicleRenderer{
  private renderer:T.WebGLRenderer;
  private scene=new T.Scene();
- private camera=new T.OrthographicCamera(-3,3,2,-2,.1,60);
+ private camera=new T.PerspectiveCamera(36,1,.05,120);
+ private orbit=new T.PerspectiveCamera();
  private controls:OrbitControls;
  private observer:ResizeObserver;
- private floor=new T.Mesh(new T.PlaneGeometry(30,30),new T.ShadowMaterial({color:'#383632',opacity:.17}));
+ private floor=studioFloor();
  private contactShadow=makeContactShadow();
  private environment?:T.WebGLRenderTarget;
+ private skipEnvironment=false;
  private root?:T.Group;
  private removed:T.Object3D[]=[];
  private bounds?:T.Box3;
@@ -53,20 +57,20 @@ export class VehicleRenderer{
   const software=!!debug&&/swiftshader|llvmpipe|software/i.test(gl.getParameter(debug.UNMASKED_RENDERER_WEBGL));
   // Keep the real mesh and authored textures. Software GPUs use a lighter
   // studio and input-driven frames instead of spending seconds on inertia.
-  this.software=software;canvas.dataset.quality=software?'simple':'full';renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=.96;
+  this.software=software;canvas.dataset.quality=software?'simple':'full';renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.NeutralToneMapping;renderer.toneMappingExposure=1.09;
   renderer.shadowMap.enabled=!software;renderer.shadowMap.type=T.PCFShadowMap;renderer.shadowMap.autoUpdate=false;
-  this.scene.environmentIntensity=.6;
-  this.scene.add(new T.HemisphereLight('#f5faff','#cfc4ad',1.0));
-  const sun=new T.DirectionalLight('#fff8ee',1.45);sun.position.set(3,7,4);sun.castShadow=true;sun.shadow.mapSize.set(512,512);
-  Object.assign(sun.shadow.camera,{left:-4,right:4,top:4,bottom:-4,near:.1,far:20});sun.shadow.radius=2;sun.shadow.normalBias=.012;sun.shadow.bias=-.0001;this.scene.add(sun);
-  const fill=new T.DirectionalLight('#e0edff',.65);fill.position.set(-4,3,-5);this.scene.add(fill);
-  // Back light separates dark roofs and mirrors from the background even
-  // on software WebGL where the reflection environment is disabled.
-  const rim=new T.DirectionalLight('#edf5ff',.78);rim.position.set(-2,2,-5);this.scene.add(rim);
-  this.floor.rotation.x=-Math.PI/2;this.floor.position.y=-.008;this.floor.receiveShadow=true;this.scene.add(this.floor,this.contactShadow);
+  this.scene.background=new T.Color('#faf5e9');
+  this.scene.fog=new T.Fog('#faf5e9',10,20);
+  this.scene.environmentIntensity=.42;
+  this.scene.add(new T.HemisphereLight('#eff6ff','#e4ccaa',software?.92:.5));
+  const sun=new T.DirectionalLight('#fff5e0',2.35);sun.position.set(-2.5,6,4);sun.castShadow=!software;sun.shadow.mapSize.set(1024,1024);
+  Object.assign(sun.shadow.camera,{left:-4,right:4,top:4,bottom:-4,near:.1,far:22});
+  sun.shadow.radius=8;sun.shadow.normalBias=.01;sun.shadow.bias=-.00012;this.scene.add(sun);
+  const fill=new T.DirectionalLight('#e1edff',software?.85:.42);fill.position.set(5,2,-4);this.scene.add(fill);
+  this.scene.add(this.floor,this.contactShadow);
   canvas.className='vehicle-webgl';canvas.setAttribute('aria-label','立体汽车，拖动或按方向键旋转，双指或按加减键缩放');canvas.setAttribute('role','application');canvas.tabIndex=0;box.append(canvas);
-  this.camera.position.set(5,2.5,6);this.controls=new OrbitControls(this.camera,canvas);this.controls.enablePan=false;this.controls.enableDamping=!software&&!this.reduceMotion.matches;this.controls.dampingFactor=.12;this.controls.addEventListener('change',this.invalidate);
-  this.controls.minZoom=MIN_VEHICLE_ZOOM/100;this.controls.maxZoom=MAX_VEHICLE_ZOOM/100;
+  this.orbit.position.set(5,1.52,6).normalize();this.controls=new OrbitControls(this.orbit,canvas);this.controls.enablePan=false;this.controls.enableDamping=!software&&!this.reduceMotion.matches;this.controls.dampingFactor=.12;this.controls.addEventListener('change',this.invalidate);
+  this.controls.minDistance=100/MAX_VEHICLE_ZOOM;this.controls.maxDistance=100/MIN_VEHICLE_ZOOM;
   this.controls.minPolarAngle=.12;this.controls.maxPolarAngle=Math.PI*.48;this.controls.rotateSpeed=.65;
   // OrbitControls sets touch-action:none on connect. Let vertical swipes
   // scroll out of the exhibit while the canvas owns horizontal rotation.
@@ -113,10 +117,12 @@ export class VehicleRenderer{
    const bytes=await loadModelBytes(assetUrl('model-'+spec.id),spec,abort.signal);if(this.disposed||epoch!==this.epoch)return;
    const gltf=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(bytes,'');
    if(this.disposed||epoch!==this.epoch){disposeModel(gltf.scene);return;}
+   await budgetStudioTextures(gltf.scene,abort.signal);
+   if(this.disposed||epoch!==this.epoch){disposeModel(gltf.scene);return;}
    clearTimeout(this.timer);this.root=gltf.scene;
    this.root.traverse(object=>{if(object instanceof T.Line||object instanceof T.Points)object.visible=false;});
    for(const name of spec.excludedNodes){const clean=name.replace(/\s/g,'_').replace(/[\[\]\.:\/]/g,'');const object=this.root.getObjectByName(name)||this.root.getObjectByName(clean);if(object){object.removeFromParent();this.removed.push(object);}}
-   const surfaces=viewerPaintSelection(spec);
+   const surfaces=viewerPaintSelection(spec),tinted=new Set<T.Material>();
    this.root.traverse(object=>{if(object instanceof T.Mesh){object.receiveShadow=true;
     const materials=Array.isArray(object.material)?object.material:[object.material];
     // Bumpers and undertrays are often separate from the paint. Include the
@@ -125,23 +131,25 @@ export class VehicleRenderer{
     for(const material of materials){if(!(material instanceof T.MeshStandardMaterial))continue;
      if(spec.paintMaterials.includes(material.name)){
       if(spec.recalculateNormals){const original=object.geometry;object.geometry=toCreasedNormals(original,Math.PI/4);if(original!==object.geometry)original.dispose();}
-      if(!spec.preservePaint)material.color.set(spec.color);material.roughness=.36;material.metalness=.42;
+      if(!spec.preservePaint)material.color.set(spec.color);
      }
-     // Apply a clear paint reflection only to verified body surfaces that
-     // lack authored roughness maps. Shared atlases also contain tires and glass.
-     if(surfaces.mode==='body'&&surfaces.materials.includes(material.name)&&!material.roughnessMap&&!material.metalnessMap){
-      material.roughness=T.MathUtils.clamp(material.roughness,.18,.36);
-      material.metalness=T.MathUtils.clamp(material.metalness,.12,.5);
+     const selected=surfaces.materials.includes(material.name);
+     if(!selected&&material.transparent&&!material.map&&isWindow(material.name)){
+      if(!tinted.has(material))material.color.multiply(new T.Color(.24,.36,.48));
+      tinted.add(material);
      }
+     Object.assign(material,vehicleSurface(material.name,selected&&surfaces.mode==='body',
+      selected&&surfaces.mode==='masked',material.roughness,material.metalness,
+      !!(material.roughnessMap||material.metalnessMap)));
      if(spec.lampMaterials.includes(material.name)||isVehicleLampName(material.name))this.lamps.set(material,{color:material.emissive.clone(),intensity:material.emissiveIntensity});
     }
    }});
-   this.bounds=fitRoadVehicle(this.root,spec.rotationY);this.paint=new ViewerPaint(this.root,spec,this.bounds);this.scene.add(this.root);
+   this.bounds=fitRoadVehicle(this.root,spec.rotationY);this.paint=new ViewerPaint(this.root,spec,this.bounds,!this.software);this.scene.add(this.root);
    const size=this.bounds.getSize(new T.Vector3());
    fitContactShadow(this.contactShadow,this.root,size,this.software);
-   this.controls.target.copy(this.bounds.getCenter(new T.Vector3()));
-   this.camera.position.set(5,2.5,6).add(this.controls.target);this.setZoom(1);this.controls.saveState();this.resetView();
-   if(!this.software&&!this.environment){
+   this.controls.target.set(0,0,0);
+   this.orbit.position.set(5,1.52,6).normalize();this.controls.saveState();this.resetView();
+   if(!this.software&&!this.environment&&!this.skipEnvironment){
     const room=new RoomEnvironment(),pmrem=new T.PMREMGenerator(this.renderer);
     try{
      // Long softboxes reflect the shoulder and belt lines as the car turns.
@@ -150,6 +158,10 @@ export class VehicleRenderer{
      const opposite=strip.clone();opposite.position.set(0,10,12);room.add(opposite);
      this.environment=pmrem.fromScene(room,.04,.1,100,{size:64});
      this.scene.environment=this.environment.texture;
+    }catch{
+     this.skipEnvironment=true;
+     // A missing reflection map should not hide a valid car.
+     this.scene.add(new T.HemisphereLight(0xf0f6ff,0xeadbd0,.44));
     }finally{room.dispose();pmrem.dispose();}
    }
    this.renderer.shadowMap.needsUpdate=true;this.resize();
@@ -164,10 +176,10 @@ export class VehicleRenderer{
   canvas.dataset.paint=key;canvas.dataset.finish=finish;this.invalidate();
  }
  private setZoom(zoom:number){
-  this.camera.zoom=T.MathUtils.clamp(zoom,this.controls.minZoom,this.controls.maxZoom);
-  this.camera.updateProjectionMatrix();this.invalidate();
+  this.orbit.position.setLength(T.MathUtils.clamp(1/zoom,this.controls.minDistance,this.controls.maxDistance));
+  this.invalidate();
  }
- adjustZoom(percent:number){if(this.bounds)this.setZoom(this.camera.zoom+percent/100);}
+ adjustZoom(percent:number){if(this.bounds)this.setZoom(1/this.orbit.position.length()+percent/100);}
  resetView(){
   if(!this.bounds)return;
   const damping=this.controls.enableDamping;
@@ -178,7 +190,7 @@ export class VehicleRenderer{
   event.stopImmediatePropagation();
   if(!event.ctrlKey&&!event.metaKey)return;
   event.preventDefault();
-  if(this.bounds)this.setZoom(this.camera.zoom*Math.exp(-event.deltaY*(event.deltaMode===1?.06:.009)));
+  if(this.bounds)this.setZoom(1/this.orbit.position.length()*Math.exp(-event.deltaY*(event.deltaMode===1?.06:.009)));
  };
  private touchStart=(event:TouchEvent)=>{
   if(event.targetTouches.length>1){
@@ -196,7 +208,7 @@ export class VehicleRenderer{
   if(!axis.direction&&Math.max(dx,dy)>=6)axis.direction=dx>dy?'horizontal':'vertical';
   if(axis.direction==='horizontal'&&event.cancelable)event.preventDefault();
  };
- private gestureStart=(event:Event)=>{event.preventDefault();this.trackpadZoom=this.camera.zoom;};
+ private gestureStart=(event:Event)=>{event.preventDefault();this.trackpadZoom=1/this.orbit.position.length();};
  private gestureChange=(event:Event)=>{
   event.preventDefault();
   const scale=(event as Event&{scale?:number}).scale;
@@ -219,9 +231,9 @@ export class VehicleRenderer{
    return;
   }
   if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(event.key))return;event.preventDefault();
-  const sphere=new T.Spherical().setFromVector3(this.camera.position.clone().sub(this.controls.target));sphere.theta+=event.key==='ArrowLeft'?.25:event.key==='ArrowRight'?-.25:0;
+  const sphere=new T.Spherical().setFromVector3(this.orbit.position);sphere.theta+=event.key==='ArrowLeft'?.25:event.key==='ArrowRight'?-.25:0;
   sphere.phi=T.MathUtils.clamp(sphere.phi+(event.key==='ArrowUp'?-.15:event.key==='ArrowDown'?.15:0),.12,Math.PI*.48);
-  this.camera.position.copy(this.controls.target).add(new T.Vector3().setFromSpherical(sphere));this.controls.update();this.invalidate();
+  this.orbit.position.setFromSpherical(sphere);this.controls.update();this.invalidate();
  };
  private lost=(event:Event)=>{event.preventDefault();this.fail();};
  private render=()=>{
@@ -232,9 +244,10 @@ export class VehicleRenderer{
    settling=changed&&this.controls.enableDamping;
    if(changed||this.needsRender){
     // Elevation can change during a drag. Refit without changing the user's zoom.
-    frameModel(this.camera,this.bounds,this.aspect);
+    const distance=frameStudio(this.camera,this.orbit,this.bounds,this.aspect);
+    if(this.scene.fog instanceof T.Fog){this.scene.fog.near=distance+2.6;this.scene.fog.far=distance+12;}
     try{this.renderer.render(this.scene,this.camera);}catch{this.fail();return;}
-    const canvas=this.renderer.domElement,zoom=Math.round(this.camera.zoom*100);canvas.dataset.yaw=String(Math.atan2(this.camera.position.z-this.controls.target.z,this.camera.position.x-this.controls.target.x));canvas.dataset.zoom=String(zoom);canvas.dataset.car=this.carId;canvas.dataset.ready='true';canvas.dataset.source='reviewed-gltf';canvas.style.visibility='';this.needsRender=false;
+    const canvas=this.renderer.domElement,zoom=Math.round(this.camera.zoom*100);canvas.dataset.yaw=String(Math.atan2(this.orbit.position.z,this.orbit.position.x));canvas.dataset.zoom=String(zoom);canvas.dataset.car=this.carId;canvas.dataset.ready='true';canvas.dataset.source='reviewed-gltf';canvas.style.visibility='';this.needsRender=false;
     if(zoom!==this.reportedZoom){this.reportedZoom=zoom;this.onZoom(zoom);}
     if(this.first){this.first=false;this.onReady(this.carId);}
    }
@@ -247,6 +260,7 @@ export class VehicleRenderer{
   this.reduceMotion.removeEventListener('change',this.updateMotion);document.removeEventListener('visibilitychange',this.invalidate);
   const canvas=this.renderer.domElement;canvas.removeEventListener('pointerdown',this.start);canvas.removeEventListener('pointerup',this.end,true);canvas.removeEventListener('pointercancel',this.cancel);canvas.removeEventListener('lostpointercapture',this.cancel);canvas.removeEventListener('keydown',this.key);canvas.removeEventListener('webglcontextlost',this.lost);
   canvas.removeEventListener('wheel',this.wheel,true);canvas.removeEventListener('touchstart',this.touchStart);canvas.removeEventListener('touchmove',this.touchMove);canvas.removeEventListener('gesturestart',this.gestureStart);canvas.removeEventListener('gesturechange',this.gestureChange);
-  this.environment?.dispose();this.floor.geometry.dispose();this.floor.material.dispose();disposeModel(this.contactShadow);canvas.remove();this.renderer.dispose();this.renderer.forceContextLoss();
+  this.scene.traverse(node=>{if(node instanceof T.DirectionalLight)node.dispose();});
+  this.environment?.dispose();disposeModel(this.floor);disposeModel(this.contactShadow);canvas.remove();this.renderer.dispose();this.renderer.forceContextLoss();
  }
 }

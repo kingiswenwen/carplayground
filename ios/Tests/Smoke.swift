@@ -168,3 +168,98 @@ final class CarTownSmoke: XCTestCase {
     press("开这辆车去玩")
   }
 }
+
+// Stable, original-paint views for comparing camera and lighting changes.
+// Run on a fresh simulator so saved paint and motion settings are reproducible.
+extension CarTownSmoke {
+  @MainActor
+  func testExhibitViews() {
+    launch()
+    press("我的小镇")
+    let quiet = app.switches["减少动态效果"].firstMatch
+    let changeMotion = quiet.exists && quiet.value as? String == "0"
+    if changeMotion { quiet.tap() }
+    press("完成")
+    press("车库")
+    press("兰博基尼 Revuelto")
+    press("开这辆车去玩")
+    XCTAssertTrue(app.buttons["分苹果"].waitForExistence(timeout: 30))
+    sleep(1)
+    record("home")
+    XCUIDevice.shared.orientation = .landscapeLeft
+    sleep(1)
+    record("home-wide")
+    XCUIDevice.shared.orientation = .portrait
+    press("车库")
+    for (name, key) in [("兰博基尼 Revuelto", "CAR01"), ("保时捷 911 GT3 RS", "CAR03")] {
+      press(name)
+      let model = app.descendants(matching: .any).matching(
+        NSPredicate(format: "label BEGINSWITH '立体汽车'")
+      ).firstMatch
+      XCTAssertTrue(model.waitForExistence(timeout: 30))
+      sleep(1)
+      record(key)
+      XCUIDevice.shared.orientation = .landscapeLeft
+      sleep(1)
+      record(key + "-wide")
+      XCUIDevice.shared.orientation = .portrait
+      press("关闭")
+    }
+    press("兰博基尼 Revuelto")
+    press("开这辆车去玩")
+    press("我的小镇")
+    if changeMotion { quiet.tap() }
+    press("完成")
+  }
+}
+
+extension CarTownSmoke {
+  @MainActor
+  func testFirstInteractiveFrame() {
+    let options = XCTMeasureOptions()
+    options.iterationCount = 4
+    let metric = XCTApplicationLaunchMetric(waitUntilResponsive: true)
+    measure(metrics:[metric],options:options) {
+      app.launchArguments = ["-AppleLanguages","(zh-Hans)","-AppleLocale","zh_CN"]
+      app.launch()
+      XCTAssertTrue(app.buttons["分苹果"].waitForExistence(timeout: 30))
+      app.terminate()
+    }
+  }
+}
+
+extension CarTownSmoke {
+  @MainActor
+  func testSurfaceSamples() {
+    launch()
+    press("车库")
+    let search = app.searchFields.firstMatch
+    for (id,name) in [("CAR178","福特 Bronco"),("CAR234","奥迪 A4 Avant"),
+                      ("CAR254","梅赛德斯·奔驰 170 S"),("CAR11","奥迪 R8 Coupé")] {
+      if !search.isHittable { app.swipeDown() }
+      XCTAssertTrue(search.waitForExistence(timeout:8))
+      search.tap()
+      if let text = search.value as? String, text.hasPrefix("CAR") {
+        search.typeText(String(repeating:XCUIKeyboardKey.delete.rawValue,count:text.count))
+      }
+      search.typeText(id)
+      press(name)
+      let model = app.descendants(matching: .any).matching(
+        NSPredicate(format:"label BEGINSWITH '立体汽车'")
+      ).firstMatch
+      XCTAssertTrue(model.waitForExistence(timeout: 20))
+      sleep(1)
+      record(id)
+      if id == "CAR234" {
+        XCTAssertTrue(app.staticTexts["保留原厂涂装"].exists)
+      } else {
+        model.swipeLeft()
+        model.pinch(withScale:1.3,velocity:1)
+        model.doubleTap()
+        sleep(1)
+        record(id + "-reset")
+      }
+      press("关闭")
+    }
+  }
+}

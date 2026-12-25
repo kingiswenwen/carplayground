@@ -14,15 +14,25 @@ async function listenerCounter(page:Page){
 // do not collect this diagnostic; their interaction regressions run separately.
 for(const [kind,rounds] of [['play',20],['viewer',10]] as const)test(`${kind} 反复进入退出不残留文档或窗口监听器 @lifecycle-chromium`,async({page})=>{
  test.setTimeout(180000);
- await page.goto('/#/explore');await expect(page.locator('div.motor-world')).toBeVisible();
+ const valley = (place: 'fork' | 'M01') =>
+  page.locator(`.valley[data-ready="true"] canvas.valley-play[data-place="${place}"][data-ready="true"]`);
+ await page.goto('/#/explore');
+ await expect(valley('fork')).toBeVisible({timeout:45000});
  const counter=await listenerCounter(page);let baseline:Awaited<ReturnType<typeof counter.counts>>|undefined;
  try{
   for(let round=1;round<=rounds;round++){
    await page.evaluate(route=>{location.hash=route;},kind==='play'?'/play/M01?car=CAR01&view=3d':'/cars/CAR01');
-   if (kind==='play') await expect(page.locator('.motor-stage')).toBeVisible();
-   else await expect(page.locator('canvas.vehicle-webgl')).toHaveAttribute('data-ready','true',{timeout:45000});
-   await page.getByRole('link',{name:'汽车小镇首页',exact:true}).click();
-   await expect(page.locator('div.motor-world')).toBeVisible();await expect(page.locator('canvas')).toHaveCount(0);
+   if (kind==='play') {
+    await expect(valley('M01')).toBeVisible({timeout:45000});
+    await page.getByRole('button',{name:'暂停',exact:true}).click();
+    await page.getByRole('link',{name:'回到小镇',exact:true}).click();
+   } else {
+    await expect(page.locator('canvas.vehicle-webgl')).toHaveAttribute('data-ready','true',{timeout:45000});
+    await page.getByRole('link',{name:'汽车小镇首页',exact:true}).click();
+   }
+   await expect(valley('fork')).toBeVisible({timeout:45000});
+   await expect(page.locator('canvas')).toHaveCount(1);
+   await expect(page.locator('canvas.vehicle-webgl')).toHaveCount(0);
    // Warm once: app-global handlers may be installed on the first real gesture.
    if(!baseline)baseline=await counter.counts();
    else await expect.poll(()=>counter.counts(),{message:`${kind} round ${round} must release its own handlers`}).toEqual(baseline);

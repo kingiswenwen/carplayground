@@ -36,3 +36,6 @@ xcuserdata/
 DerivedData/
 ios/TownContent/
 ios/Assets.xcassets/AppIcon.appiconset/AppIcon.png
+
+# Rebuild the offline valley wrapper payload from the current web app.
+platforms/ipad/Site/
