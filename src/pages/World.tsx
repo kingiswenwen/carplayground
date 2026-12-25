@@ -1,5 +1,5 @@
 import {ActivityLinks} from '../components/ActivityLinks';
-import {PlaySymbol} from '../components/PlaySymbol';
+import {Diorama} from '../components/Diorama';
 import {TownStories} from '../components/Town';
 import {activeCar} from '../domain/active-car';
 import {getTownPlace, townPlaces} from '../domain/town';
@@ -12,7 +12,7 @@ function Districts() {
     <nav className="motor-districts" aria-label="选择小镇地点">
       {townPlaces.map((p) => (
         <a key={p.id} href={`#/explore/${p.id}`}>
-          <PlaySymbol name={p.symbol} />
+          <Diorama id={p.id} lazy />
           {p.name}
           <span aria-hidden="true">›</span>
         </a>
@@ -25,7 +25,7 @@ export function World({sceneId, sound}: {sceneId?: string; sound: boolean}) {
   if (place)
     return (
       <div className="motor-world" data-town-place={place.id}>
-        <header className="motor-room-head">
+        <header className="motor-room-head district-head">
           <a className="motor-round" aria-label="回到小镇" data-town-back href="#/explore">
             ←
           </a>
@@ -34,7 +34,9 @@ export function World({sceneId, sound}: {sceneId?: string; sound: boolean}) {
               <i /> 小车俱乐部 · TOWN GUIDE
             </div>
             <h1>{place.name}</h1>
+            <p>{place.invitation}</p>
           </div>
+          <Diorama id={place.id} />
         </header>
         <ActivityLinks ids={place.activities} />
         {place.id === 'parking' && (

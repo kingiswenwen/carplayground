@@ -1,0 +1,481 @@
+import * as T from 'three';
+import {World, type Gesture, type Pose} from './world';
+import {group, clamp, vec, sin, PI, max, min, abs, ivory, fir, gold, TAU, ease, damp} from './kit';
+import {parcel, parasol, errands, labels, type Parcel} from './cargo';
+import {friend, badge} from './friends';
+import {player, bump} from './motor';
+import {patio, cottage} from './buildings';
+import {clearMotion} from './routines';
+import {originalToy} from './trip';
+function nursery(w: World) {
+  const {k, scene} = w;
+  const {box, cyl, ball} = k;
+  const root = group(scene),
+    g = group(root);
+  const can = parcel(k, g, 'water').root,
+    seeds = group(g, -0.266, 0.193, 3.182);
+  can.position.set(1.159, 0.106, 3.219);
+  k.pipe(
+    can,
+    [
+      [-0.2, 0.441, 0],
+      [-0.576, 0.662, 0],
+      [-0.7, 0.935, 0],
+    ],
+    0.073,
+    k.finish(0x177b9a),
+  );
+  box(seeds, 0, 0.328, 0, 0.863, 0.907, 0.308, ivory, 0.065);
+  badge(k, seeds, 0, 0.352, 0.194, 'leaf', fir, 0.653);
+  const canHome = can.position.clone(),
+    seedHome = seeds.position.clone();
+  const seedMask = Math.floor(w.read('seeds', 0, 0, 3)),
+    waterMask = Math.floor(w.read('wet', 0, 0, 3));
+  let seeded = seedMask,
+    watered = waterMask,
+    place = -1,
+    down = -1,
+    wetAt = -1;
+  const boxes = [0, 1].map((i) => {
+    const bed = group(root, 2.648 + i * 1.933, 0.056, 3.394);
+    box(bed, 0, 0.209, 0, 1.753, 0.423, 1.74, k.timber(0xca8854), 0.094);
+    const top = box(bed, 0, 0.427, 0, 1.587, 0.109, 1.539, 0xa76a48);
+    const beans = group(bed),
+      plant = group(bed);
+    for (let j = 0; j < 7; j++)
+      ball(beans, 0.481 * Math.cos(j * 2.33), 0.511, 0.46 * sin(j * 2.335), 0.067, 0.039, 0.112, 0xffcf77);
+    for (let j = 0; j < 3; j++) {
+      const s = group(plant, (j - 1) * 0.481, 0.435, j === 1 ? -0.326 : 0.271);
+      cyl(s, 0, 0.354, 0, 0.036, 0.847, 0x578929);
+      for (const n of [-1, 1])
+        ball(s, n * 0.141, 0.623, 0, 0.121, 0.259, 0.105, 0x6aac31).rotation.z = -n * 0.91;
+      for (let a = 0; a < 6; a++)
+        ball(
+          s,
+          0.154 * Math.cos((TAU * a) / 6),
+          0.862 + 0.137 * sin((TAU * a) / 6),
+          0,
+          0.116,
+          0.122,
+          0.062,
+          i ? 0xff8460 : 0xfdf4da,
+        );
+      ball(s, 0, 0.89, 0.069, 0.105, 0.109, 0.054, gold);
+    }
+    return {bed, top, beans, plant};
+  });
+  const stream = Array.from({length: 12}, () => ball(root, 0, 0, 0, 0.043, 0.109, 0.043, 0x73cdf7));
+  function plant(i: number, type: number) {
+    if (i < 0) return;
+    place = i;
+    const mask = 1 << i;
+    if (type === 0) seeded |= mask;
+    else {
+      watered |= mask;
+      wetAt = w.time;
+    }
+    if ((watered & seeded) !== 0) w.done('种子喝到了水，花开了');
+    else w.say(type === 0 ? '种子落进土里了' : '土变湿了');
+    w.cb.ring(type ? 'water' : 'wood');
+    w.moved();
+  }
+  const act = (type: number) => {
+    const data = type ? watered : seeded;
+    const match = place >= 0 && (data & (1 << place)) === 0 ? place : data & 1 ? 1 : 0;
+    plant(match, type);
+  };
+  boxes.forEach(({bed}, i) =>
+    w.bind({
+      object: bed,
+      id: 'garden' + i,
+      label: '选择第' + (i + 1) + '块土',
+      local: [0, 0.46, 0],
+      tap: () => {
+        place = i;
+        w.cb.ring('tap');
+      },
+    }),
+  );
+  for (const [i, item] of [seeds, can].entries()) {
+    w.bind({
+      id: i ? 'water' : 'seeds',
+      label: i ? '给种子浇水' : '播种',
+      object: item,
+      local: [0, 0.628, 0],
+      radius: 31,
+      priority: 3,
+      down: () => {
+        down = i;
+      },
+      move: (e) => item.position.copy(e.point(0.741)),
+      up: (e, c) => {
+        down = -1;
+        if (!e.drag || c) return;
+        const q = e.point(0.488);
+        const target = boxes.findIndex(
+          (b) => Math.hypot(b.bed.position.x - q.x, b.bed.position.z - q.z) < 1.126,
+        );
+        if (target >= 0) plant(target, i);
+      },
+      tap: () => act(i),
+    });
+  }
+  root.visible = false;
+  w.update((t, dt) => {
+    if (!root.visible) return;
+    for (const [i, {bed, top, beans, plant}] of boxes.entries()) {
+      const mask = 1 << i;
+      top.material = k.surface(watered & mask ? 0x563326 : 0x925431);
+      bed.position.y = i === place ? 0.125 : 0.046;
+      beans.visible = !!(seeded & mask);
+      const size = damp(plant.scale.y, seeded & watered & mask ? 1 : 0.004, 6, dt);
+      plant.scale.setScalar(size);
+      plant.visible = size > 0.061 && !!(seeded & watered & mask);
+    }
+    if (down !== 0) seeds.position.lerp(seedHome, 0.36);
+    const raining = wetAt > 0 && t - wetAt < 0.86;
+    const v = boxes[max(place, 0)].bed.position;
+    if (down !== 1) {
+      can.position.lerp(raining ? v.clone().add(vec(0.817, 1.63, 0)) : canHome, 0.313);
+      can.rotation.z = damp(can.rotation.z, raining ? 0.772 : 0, 16, dt);
+    }
+    stream.forEach((o, i) => {
+      o.visible = raining;
+      if (raining)
+        o.position
+          .copy(v)
+          .add(
+            vec(
+              -0.216 + 0.211 * sin(4.61 * i),
+              1.679 - ((t * 2.59 + i * 0.615) % 1.161),
+              0.178 * sin(2.175 * i),
+            ),
+          );
+    });
+    Object.assign(w.data, {watered, seeded});
+  });
+  return {
+    show: () => {
+      root.visible = true;
+    },
+    state: () => ({seeds: seeded, wet: watered}),
+    hint: () => (!seeded ? 'seeds' : !(watered & seeded) ? 'water' : undefined),
+  };
+}
+
+export async function picnic(w: World) {
+  const {scene, k} = w,
+    {box} = k;
+  const rain = w.id === 'S03',
+    ride = w.story.startsWith('ST07') && w.id === 'E02',
+    plants = w.story.startsWith('ST09') && w.id === 'C02';
+  const list: Parcel[] = plants ? ['bag'] : errands[w.id];
+  const need = w.id === 'C03' ? 1 : list.length;
+  const visitors = w.story.startsWith('ST12') && w.id === 'C03';
+  const car = await player(w, 1);
+  const road = (x: number, z: number) => Math.min(abs(z) - 1.896, max(abs(x) - 5.918, abs(z - 2.62) - 1.666));
+  patio(w, road, true);
+  const lodge = cottage(k, scene, 4.743, -4.292, ride);
+  lodge.rotation.y = -0.27;
+  const shelter = parasol(k, scene);
+  shelter.visible = rain;
+  const rainGeo = new T.BufferGeometry(),
+    lines = new Float32Array(951);
+  for (let i = 0; i < lines.length; i += 3) {
+    lines[i] = k.random() * 8.004;
+    lines[i + 1] = 7 * k.random();
+    lines[i + 2] = k.random() * 9 - 4.5;
+  }
+  rainGeo.setAttribute('position', new T.BufferAttribute(lines, 3));
+  const drizzle = new T.Points(
+    rainGeo,
+    new T.PointsMaterial({color: 0x97ceee, size: 0.063, transparent: true, opacity: 0.811}),
+  );
+  scene.add(drizzle);
+  drizzle.visible = rain;
+  const rug = group(scene, 3.648, 0.024, 3.051);
+  box(rug, 0, 0.019, 0, 4.473, 0.061, 2.124, 0xd45434, 0.023);
+  for (let j = -5; j <= 5; j++) box(rug, 0.389 * j, 0.056, 0, 0.056, 0.013, 2.1, 0xfeceb2, 0.002);
+  for (let j = -2; j <= 2; j++) box(rug, 0, 0.059, 0.413 * j, 4.46, 0.011, 0.047, ivory, 0.002);
+  k.bake(rug);
+  const host = friend(k, scene);
+  host.root.position.set(5.715, 0.054, -1.295);
+  host.root.rotation.y = -0.571;
+  k.ao(scene, 5.715, 0.073, -1.295, 1.728, 1.297, 0.77);
+  if (w.id === 'C03') host.root.visible = false;
+  const start = -3.174,
+    end = 3.724;
+  const rack = group(car.body);
+  const toy = w.trip.model === originalToy;
+  if (!toy) {
+    box(rack, -0.364, car.roof / car.group.scale.x + 0.066, 0, 1.798, 0.122, 1.636, k.timber(), 0.039);
+    for (const s of [-1, 1])
+      box(rack, -0.364, car.roof / car.group.scale.x + 0.206, s * 0.772, 1.79, 0.139, 0.09, 0x475257);
+  }
+  const tray = group(scene, -3.292, 0, 3.011);
+  const size = max(1.983, list.length * 1.634 + 0.216);
+  box(tray, 0, 0.094, 0, size, 0.179, 1.589, k.timber(), 0.083);
+  for (const s of [-1, 1]) box(tray, 0, 0.178, 0.758 * s, size, 0.14, 0.072, k.timber(0xb17032));
+  k.bake(tray);
+  const bed = plants ? nursery(w) : undefined;
+  let x = w.read('x', start, start, end),
+    goal = x,
+    covered = w.state.covered === true,
+    lit = w.state.lit === true,
+    held = -1,
+    offset = 0,
+    carried = -1;
+  const raw = w.state.slots;
+  const packages = list.map((name, i) => {
+    const gift = parcel(k, scene, name);
+    const home = vec(-3.292 + (i - (list.length - 1) / 2) * 1.599, 0.202, 3.01);
+    const state = Array.isArray(raw) && [1, 2].includes(raw[i]) ? Number(raw[i]) : 0;
+    const station = vec(2.428 + 1.174 * i, 0.112, 3.079);
+    gift.root.position.copy(home);
+    const shadow = k.ao(scene, home.x, 0.21, home.z, 1.283, 1.039, 0.586);
+    return {...gift, home, state, station, shadow, from: home.clone(), at: -1};
+  });
+  const onboard = () => packages.filter((a) => a.state === 1).length;
+  const total = () => packages.filter((a) => a.state === 2).length;
+  const arrived = () => x > end - 0.267;
+  const ready = () => onboard() >= need && (!rain || covered);
+  const seat = (i: number) => {
+    const a = toy
+      ? vec(-1.339, 1.149, (i - (list.length - 1) / 2) * 0.649)
+      : vec(-0.319, car.roof / car.group.scale.x + 0.126, 0);
+    if (need === 1) a.z = 0;
+    return car.body.localToWorld(a);
+  };
+  function select(i: number, state: number) {
+    const pack = packages[i];
+    if (pack.state === state) return;
+    pack.from.copy(pack.root.position);
+    pack.at = w.time;
+    pack.state = state;
+    w.moved();
+  }
+  function load(i: number) {
+    if (packages[i].state !== 0 || onboard() >= need) return;
+    goal = x;
+    select(i, 1);
+    w.cb.ring('wood');
+    w.say(labels[list[i]] + '坐稳了');
+  }
+  const unload = () => {
+    if (!arrived() || !ready()) return;
+    for (let i = 0; i < packages.length; i++) if (packages[i].state === 1) select(i, 2);
+    if (plants) {
+      bed?.show();
+      w.say('种子到了，拿起小袋子');
+    } else w.done(rain ? '彩纸没有淋湿' : ride ? '小兔到了剧场' : '把乘客和包裹送到了');
+    w.cb.ring('snap');
+  };
+  if (plants && total()) bed?.show();
+  const toggle = () => {
+    if (!onboard()) {
+      bump(w, car);
+      w.say('先把要带的东西装上车');
+      return;
+    }
+    if (covered) return;
+    covered = true;
+    w.moved();
+    w.cb.ring('spring');
+  };
+  const limit = () => (!ready() ? start : ride && !lit ? 0.017 : end);
+  const go = () => {
+    if (arrived() && onboard()) {
+      unload();
+      return;
+    }
+    if (visitors && arrived() && total() === 1 && packages.some((a) => !a.state)) {
+      goal = start;
+      w.moved();
+      return;
+    }
+    if (!ready()) {
+      bump(w, car);
+      w.say(rain && onboard() ? '给纸撑把小伞' : '先把想带的东西放上车');
+      if (rain && onboard()) toggle();
+      return;
+    }
+    if (ride && x > -0.19 && !lit) {
+      lit = true;
+      car.light(true);
+      w.cb.ring('tap');
+    }
+    goal = limit();
+    w.cb.ring('roll');
+    w.moved();
+  };
+  const offsetOf = (p: Gesture['p']) => start + (end - start) * w.axis(p, vec(start, 0, 0), vec(end, 0, 0));
+  car.place(x, 0);
+  w.bind({
+    id: 'car',
+    label: '推车到对岸的野餐垫',
+    object: car.group,
+    local: [0.263, 0.983, 0],
+    priority: 1,
+    down: (e) => {
+      goal = x;
+      offset = x - offsetOf(e.first);
+    },
+    move: (e) => {
+      if (ready()) {
+        x = goal = clamp(offsetOf(e.p) + offset, start, limit());
+        w.moved();
+      }
+    },
+    up: (e, c) => {
+      if (!c && e.drag && ready() && x > end - 0.616) goal = end;
+    },
+    tap: go,
+    key: (key) => {
+      if (key === 'ArrowLeft') goal = start;
+      else go();
+    },
+  });
+  w.bind({
+    id: 'mat',
+    label: '把乘客或货物放下',
+    object: rug,
+    priority: 1,
+    tap: () => (arrived() ? unload() : go()),
+  });
+  if (ride)
+    w.bind({
+      id: 'lamp',
+      label: '点亮车灯',
+      object: car.body,
+      local: [car.length / 2, 0.947, 0.48],
+      priority: 4,
+      radius: 27,
+      hit: () => false,
+      tap: () => {
+        lit = !lit;
+        car.light(lit);
+        w.moved();
+      },
+    });
+  if (rain)
+    w.bind({
+      id: 'umbrella',
+      enabled: () => !covered,
+      label: '给纸撑开雨伞',
+      object: shelter,
+      local: [0, 2.013, 0],
+      priority: 3,
+      tap: toggle,
+    });
+  packages.forEach(({root}, i) =>
+    w.bind({
+      id: 'cargo' + i,
+      label: '拿起或放下' + labels[list[i]],
+      object: root,
+      local: [0, 0.62, 0],
+      priority: 3,
+      enabled: () => packages[i].state !== 2,
+      down: () => {
+        goal = x;
+        held = i;
+        carried = packages[i].state;
+      },
+      move: (e) => {
+        const p = e.point(0.969);
+        root.position.set(clamp(p.x, -6.861, 5.98), 1.013, clamp(p.z, -1.583, 4.421));
+        w.invalidate(true);
+      },
+      up: (e, c) => {
+        held = -1;
+        if (c || !e.drag) return;
+        const q = w.worldToScreen(seat(i)),
+          distance = Math.hypot(q.x - e.p.x, q.y - e.p.y);
+        const t = w.ground(e.p, 0.132);
+        if (carried === 1 && t.x > 1.135 && t.z > 1.381) {
+          unload();
+          return;
+        }
+        if (carried === 1 && t.x < -0.451 && t.z > 1.599) {
+          select(i, 0);
+          return;
+        }
+        if (
+          carried === 0 &&
+          (distance < min(148, max(54, w.width * 0.112)) || (Math.abs(t.x - x) < 2.232 && abs(t.z) < 1.941))
+        )
+          load(i);
+      },
+      tap: () => (packages[i].state === 0 ? load(i) : arrived() ? unload() : go()),
+    }),
+  );
+  const lamp = group(car.group, 1.831, 0.946, 0.511);
+  const glare = k.halo(lamp, 0.136, 0, 0.011, 2.261, 0xffea71);
+  const glow = new T.PointLight(0xffdd85, 0, 6);
+  lamp.add(glow);
+  const matPos = vec(2.124, 0.093, 2.937);
+  const dry = vec(-1.242, 0.108, 3.275);
+  const canopy = vec();
+  w.hint = () => {
+    if (plants && total()) return bed?.hint();
+    if (total() >= need && !visitors) return;
+    const next = packages.findIndex((a) => a.state === 0);
+    if (onboard() < need && next >= 0) return 'cargo' + next;
+    if (rain && !covered) return 'umbrella';
+    if (ride && !lit && x > -0.256) return 'lamp';
+    return arrived() ? 'mat' : 'car';
+  };
+  w.captureState = () => ({x, slots: packages.map((p) => p.state), covered, lit, ...bed?.state()});
+  w.cameraPose = (): Pose =>
+    w.portrait
+      ? [clamp(12.561 / w.aspect, 20.141, 32.57), -1.445, 1.037, -0.32, 0.634, 1.336]
+      : w.fit([16.976, 0.113, 0.509, 0.286 + x * 0.088, 1.051, 0.784], 1.494);
+  w.update((t, dt) => {
+    const prev = x;
+    x = clearMotion(x, goal, dt * 4.079);
+    if (x !== prev) w.moved();
+    car.place(x, 0, 0, 0.009);
+    car.light(lit, x === goal);
+    glare.visible = lit;
+    glow.intensity = lit ? 7.421 : 0;
+    if (rain) {
+      const attr = rainGeo.attributes.position;
+      for (let j = 0; j < attr.count; j++) attr.setY(j, (attr.getY(j) + 7 - dt * 6.67) % 7);
+      attr.needsUpdate = true;
+      if (covered && total()) canopy.copy(matPos);
+      else if (covered) canopy.copy(seat(0));
+      else canopy.copy(dry);
+      shelter.position.copy(canopy);
+      shelter.scale.setScalar(covered ? 0.882 : 0.674);
+    }
+    host.animate(t, arrived(), false, w.quiet);
+    packages.forEach((p, i) => {
+      if (held === i) return;
+      const pos = p.state === 0 ? p.home : p.state === 1 ? seat(i) : p.station;
+      const f = clamp((t - p.at) / 0.474, 0, 1);
+      p.root.position.lerpVectors(p.from, pos, ease(f));
+      if (f < 1) {
+        p.root.position.y += sin(f * PI) * 0.886;
+        w.invalidate(true);
+      }
+      const sz = p.state === 1 ? (need === 1 ? 0.743 : 0.572) : 1;
+      p.root.scale.setScalar(damp(p.root.scale.x, sz, 13, dt));
+      p.shadow.visible = p.state !== 1 && f >= 1;
+      p.shadow.position.set(pos.x, p.state === 0 ? 0.203 : 0.116, pos.z);
+      p.breathe?.(t, p.state === 2, false, w.quiet);
+      if (plants && p.state === 2) {
+        p.root.visible = false;
+        p.shadow.visible = false;
+        rug.visible = false;
+      }
+    });
+    Object.assign(w.data, {
+      cargo: packages.map((p) => p.state),
+      x: +x.toFixed(2),
+      ready: ready(),
+      arrived: arrived(),
+      covered,
+      lit,
+      delivered: total(),
+    });
+  });
+}

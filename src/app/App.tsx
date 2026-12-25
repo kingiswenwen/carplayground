@@ -1,3 +1,4 @@
+import {routeToValley} from '../game/valley/trip';
 import { RouteArrival, useTownNavigation, type TownLeaveGuard } from '../hooks/useTownNavigation';
 import {activityPlace,townIds} from '../domain/town';
 import {dispatchRoute} from '../domain/dispatch-route';
@@ -10,6 +11,7 @@ import { ParentGate } from '../components/ParentGate';
 import{lazy,Suspense,useCallback,useEffect,useRef,useState,useSyncExternalStore,type CSSProperties}from'react';import{Users,Volume2,VolumeX}from'../components/TownIcons';import{getActivity,getCar,selectableCarIds,historicalCarIds}from'../domain/content';import{audio}from'../services/audio';import{db,defaultSettings,safely,storageStatus,type Settings}from'../services/storage';
 import {symbolPreview} from '../visual/play-symbols';
 import {isToy} from '../game/playroom/shelf';
+const Valley=lazy(()=>import('../game/valley/Valley').then(m=>({default:m.Valley})));
 const StoryToys=lazy(()=>import('../pages/StoryToys').then(m=>({default:m.StoryToys})));
 const Playroom=lazy(()=>import('../pages/Playroom').then(m=>({default:m.Playroom})));
 const World=lazy(()=>import('../pages/World').then(m=>({default:m.World})));
@@ -69,6 +71,18 @@ export default function App(){const[parentGate,setParentGate]=useState(false);co
  const creek=path==='/explore/creek';
  const backLabel=backStory?'回到故事':fromCars?'回到选车':from==='/garage'?'回车库':undefined;
  const activeNav=(path==='/garage'||detailCar&&from==='/garage')?'garage':parts[1]==='explore'||parts[1]==='play'||parts[1]==='stories'?'explore':parts[1]==='cars'||path==='/welcome'?'cars':undefined;const stopHold=()=>clearTimeout(holdTimer.current);
+ // A query before the hash selects the compatibility UI for this tab's navigation.
+ // The hash-local flag still limits the switch to one scene.
+ const classic=new URLSearchParams(location.search).get('classic')==='1'||params.has('classic');
+ const valley=routeToValley(path);
+ if (valley && !classic) {
+  return <PageRecovery key={route}><Suspense fallback={<div role="status" aria-label="正在出发" style={{position:'fixed',inset:0,background:'#1a5244'}}/>}>
+   {loaded&&<Valley id={valley} route={route} settings={settings} change={updateSettings}
+    selected={params.get('car')} sourceCar={requestedCar?.id??'CAR01'} backHref={backHref}
+    backLabel={backLabel} backVia={backStoryVia}
+    continueHref={continueStory} storyPlay={storyPlay} beforeLeave={beforeLeave}/>}
+  </Suspense></PageRecovery>;
+ }
  return <div className={`app-shell child-shell town-shell ${path==='/parent'?'adult-route':''}`} style={controlArtwork}><header className="site-header child-dock">
  <a className="brand picture-home" href="#/explore" aria-label="汽车小镇首页"><PlaySymbol name="car"/><span className="town-brand-name">汽车小镇</span></a>
  <nav className="main-nav" aria-label="主要导航">{[{id:'explore',href:'#/explore',title:'去探索',picture:'world'},{id:'cars',href:'#/cars',title:'看车',picture:'cars'},{id:'garage',href:'#/garage',title:'我的车库',picture:'garage'}].map(item=><a key={item.id} href={item.href} className={activeNav===item.id?'active':''} aria-label={item.title} aria-current={activeNav===item.id?'page':undefined}><PlayPicture id={item.picture}/><span className="town-nav-label">{item.title}</span></a>)}</nav>

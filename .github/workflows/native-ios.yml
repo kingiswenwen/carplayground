@@ -1,9 +1,18 @@
-name: Build native iPhone and iPad app
+name: Check the 3D town on iPhone and iPad
 on:
   push:
     branches: [dev]
     paths:
       - 'ios/**'
+      - 'src/**'
+      - 'public/media/**'
+      - 'content/**'
+      - 'index.html'
+      - 'vite.config.ts'
+      - 'scripts/startup-imports.ts'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'Open-CarTown.command'
       - '.github/workflows/native-ios.yml'
   workflow_dispatch:
 
@@ -13,11 +22,9 @@ permissions:
 jobs:
   simulator:
     runs-on: macos-latest
-    timeout-minutes: 40
-    strategy:
-      fail-fast: false
-      matrix:
-        device: [iPad, iPhone]
+    # The two simulators use the same loopback port. Run them consecutively
+    # on a single host, reusing the identical built game and Xcode cache.
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -28,11 +35,12 @@ jobs:
       - run: npm ci
       - run: npx tsx ios/prepare.mts
       - run: ios/check.sh
-      - run: ios/simulators.sh ${{ matrix.device }}
+      - name: Play the 3D town on iPad and iPhone
+        run: ios/simulators.sh
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: always()
+        if: failure()
         with:
-          name: simulator-screens-${{ matrix.device }}
+          name: valley-simulator-screens
           path: ${{ runner.temp }}/town-test/shots
           retention-days: 3
           if-no-files-found: ignore

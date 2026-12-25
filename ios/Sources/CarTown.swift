@@ -1,266 +1,207 @@
+import Network
 import SwiftUI
-import AVFoundation
+import UniformTypeIdentifiers
+import WebKit
 
-let townFolder = Bundle.main.bundleURL.appendingPathComponent("TownContent",isDirectory:true)
+// Serve bundled files only on device loopback. This gives ES modules, WebGL
+// textures, IndexedDB and SubtleCrypto one stable local origin without a CDN.
+final class LocalSite {
+  private let queue = DispatchQueue(label: "dev.cartown.play")
+  static let port: UInt16 = 56243
+  static let host = "127.0.0.1"
+  static let origin = "http://\(host):\(port)"
+  private var listener: NWListener?
+  private let root = Bundle.main.bundleURL.appendingPathComponent("Site", isDirectory: true)
+
+  func start(_ handler: @escaping (Bool) -> Void) {
+    do {
+      let options = NWParameters.tcp
+      options.requiredLocalEndpoint = .hostPort(
+        host: .ipv4(.loopback), port: NWEndpoint.Port(rawValue: Self.port)!)
+      let socket = try NWListener(using: options)
+      socket.newConnectionHandler = { [weak self] request in
+        guard let self else {
+          request.cancel()
+          return
+        }
+        request.start(queue: self.queue)
+        self.read(request, Data())
+      }
+      socket.stateUpdateHandler = { state in
+        switch state {
+        case .ready: DispatchQueue.main.async { handler(true) }
+        case .failed: DispatchQueue.main.async { handler(false) }
+        default: break
+        }
+      }
+      listener = socket
+      socket.start(queue: queue)
+    } catch { handler(false) }
+  }
+
+  func stop() {
+    listener?.cancel()
+    listener = nil
+  }
+
+  private func read(_ conn: NWConnection, _ partial: Data) {
+    conn.receive(minimumIncompleteLength: 1, maximumLength: 16384) {
+      [weak self] data, _, ended, error in
+      guard let self, let data, error == nil, partial.count + data.count < 32768 else {
+        conn.cancel()
+        return
+      }
+      let bytes = partial + data
+      guard let text = String(data: bytes, encoding: .utf8), text.contains("\r\n\r\n") else {
+        if ended { conn.cancel() } else { self.read(conn, bytes) }
+        return
+      }
+      self.respond(conn, text.components(separatedBy: "\r\n"))
+    }
+  }
+  private func respond(_ conn: NWConnection, _ lines: [String]) {
+    func send(
+      _ status: String, _ mime: String, _ data: Data, _ extra: String = "", head: Bool = false
+    ) {
+      let header =
+        "HTTP/1.1 \(status)\r\nContent-Length: \(data.count)\r\nContent-Type: \(mime)\r\nAccept-Ranges: bytes\r\nCache-Control: no-cache\r\nX-Content-Type-Options: nosniff\r\n\(extra)Connection: close\r\n\r\n"
+      var bytes = Data(header.utf8)
+      if !head { bytes.append(data) }
+      conn.send(content: bytes, completion: .contentProcessed { _ in conn.cancel() })
+    }
+    let request = lines[0].split(separator: " ")
+    let host = "host: \(Self.host):\(Self.port)"
+    guard request.count == 3, request[0] == "GET" || request[0] == "HEAD",
+      lines.contains(where: { $0.lowercased() == host }),
+      let path = String(request[1]).split(separator: "?").first?.removingPercentEncoding,
+      path == "/index.html" || path.hasPrefix("/assets/") || path.hasPrefix("/media/"),
+      !path.contains(".."), !path.contains("\\"), !path.contains("%"), !path.contains("\0")
+    else {
+      send("404 Not Found", "text/plain", Data())
+      return
+    }
+    let item = root.appendingPathComponent(String(path.dropFirst()))
+    let types = [
+      "js": "text/javascript", "css": "text/css", "html": "text/html", "mp3": "audio/mpeg",
+      "woff": "font/woff", "glb": "model/gltf-binary", "json": "application/json",
+      "webp": "image/webp",
+      "svg": "image/svg+xml", "png": "image/png", "wasm": "application/wasm",
+    ]
+    guard let type = types[item.pathExtension],
+      let data = try? Data(contentsOf: item, options: .mappedIfSafe)
+    else {
+      send("404 Not Found", "text/plain", Data())
+      return
+    }
+    if let range = lines.first(where: { $0.lowercased().hasPrefix("range: bytes=") }) {
+      let parts = range.dropFirst("range: bytes=".count).split(
+        separator: "-", omittingEmptySubsequences: false)
+      guard parts.count == 2, let low = Int(parts[0]), low >= 0, low < data.count else {
+        send("416 Range Not Satisfiable", "text/plain", Data())
+        return
+      }
+      let high = min(Int(parts[1]) ?? (data.count - 1), data.count - 1)
+      guard high >= low else {
+        send("416 Range Not Satisfiable", "text/plain", Data())
+        return
+      }
+      send(
+        "206 Partial Content", type, data.subdata(in: low..<(high + 1)),
+        "Content-Range: bytes \(low)-\(high)/\(data.count)\r\n", head: request[0] == "HEAD")
+    } else {
+      send("200 OK", type, data, head: request[0] == "HEAD")
+    }
+  }
+}
+
+struct PlaygroundSurface: UIViewRepresentable {
+  final class Coordinator: NSObject, WKNavigationDelegate {
+    let site = LocalSite()
+    private var lastRecovery: Date?
+    private var recoveryCount = 0
+    func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
+      let now = Date()
+      if let lastRecovery, now.timeIntervalSince(lastRecovery) < 60 {
+        recoveryCount += 1
+      } else {
+        recoveryCount = 0
+      }
+      lastRecovery = now
+      let home = URL(string: LocalSite.origin + "/index.html#/explore")!
+      let url = webView.url.flatMap { u in
+        u.host == LocalSite.host && u.port == Int(LocalSite.port) && u.scheme == "http" ? u : nil
+      } ?? home
+      // Recover the latest local route once. A second failure goes home and
+      // further attempts require a tap, avoiding an unattended restart loop.
+      guard recoveryCount < 2 else {
+        let button = UIButton(type: .system)
+        button.setTitle("重新打开汽车小镇", for: .normal)
+        button.addAction(UIAction { [weak webView, weak button, weak self] _ in
+          self?.recoveryCount = 0
+          button?.removeFromSuperview()
+          webView?.load(URLRequest(url: home))
+        }, for: .touchUpInside)
+        button.sizeToFit()
+        button.center = CGPoint(x:webView.bounds.midX, y:webView.bounds.midY)
+        webView.addSubview(button)
+        return
+      }
+      let next = recoveryCount == 0 ? url : home
+      DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { [weak webView] in
+        guard let webView, webView.window != nil else { return }
+        webView.load(URLRequest(url: next))
+      }
+    }
+    func webView(
+      _ webView: WKWebView, decidePolicyFor action: WKNavigationAction,
+      decisionHandler: @escaping (WKNavigationActionPolicy) -> Void
+    ) {
+      let url = action.request.url
+      decisionHandler(
+        url?.host == LocalSite.host && url?.port == Int(LocalSite.port) && url?.scheme == "http"
+          ? .allow : .cancel)
+    }
+  }
+
+  func makeCoordinator() -> Coordinator { Coordinator() }
+  func makeUIView(context: Context) -> WKWebView {
+    let config = WKWebViewConfiguration()
+    config.allowsInlineMediaPlayback = true
+    let game = WKWebView(frame: .zero, configuration: config)
+    game.navigationDelegate = context.coordinator
+    game.scrollView.bounces = false
+    game.scrollView.contentInsetAdjustmentBehavior = .never
+    game.allowsBackForwardNavigationGestures = false
+    context.coordinator.site.start { [weak game] ready in
+      guard ready else {
+        let label = UILabel()
+        label.text = "暂时无法打开本地小镇，关闭应用后再打开。"
+        label.sizeToFit()
+        label.center = game?.center ?? .zero
+        game?.addSubview(label)
+        return
+      }
+      let url = URL(string: LocalSite.origin + "/index.html#/explore")!
+      game?.load(URLRequest(url: url))
+    }
+    return game
+  }
+  func updateUIView(_ view: WKWebView, context: Context) {}
+  static func dismantleUIView(_ view: WKWebView, coordinator: Coordinator) {
+    view.stopLoading()
+    coordinator.site.stop()
+  }
+}
 
 @main
 struct CarTown: App {
-    @Environment(\.scenePhase) private var phase
-    @StateObject private var town = Town()
-    var body:some Scene {
-        WindowGroup {
-            Group {
-                if let library = town.library {
-                    Village(library:library)
-                } else {
-                    ContentUnavailableView("没找到小镇素材", systemImage:"shippingbox",
-                        description:Text("请解压完整工程，确认 TownContent 文件夹和 Xcode 工程放在一起。"))
-                }
-            }
-            .environmentObject(town)
-            .tint(Color.town)
-            .onChange(of:phase) { _,new in if new != .active { town.stop() } }
-        }
+  var body: some Scene {
+    WindowGroup {
+      PlaygroundSurface()
+        .ignoresSafeArea(.container, edges: [.top, .bottom])
+        .statusBarHidden(true)
+        .persistentSystemOverlays(.hidden)
+        .background(Color(red: 0.086, green: 0.306, blue: 0.272))
     }
-}
-
-@MainActor
-final class Town: NSObject, ObservableObject, AVAudioPlayerDelegate {
-    let library:Library?
-    private let key = "CarTown.profile.1"
-    @Published var profile:Profile {
-        didSet { if let data = try? JSONEncoder().encode(profile) { UserDefaults.standard.set(data,forKey:key) } }
-    }
-    @Published private(set) var playing:String?
-    @Published var soundFailed = false
-    private var player:AVAudioPlayer?
-    override init() {
-        let library = try? Library.read(from:townFolder)
-        self.library = library
-        var profile = UserDefaults.standard.data(forKey:"CarTown.profile.1")
-            .flatMap {try? JSONDecoder().decode(Profile.self,from:$0)} ?? Profile()
-        if let library {profile.normalize(library)}
-        self.profile = profile
-        super.init()
-    }
-    func stop() {
-        player?.stop(); player = nil; playing = nil
-    }
-    func speak(_ clip:String, toggle:Bool = false) {
-        let cancel = toggle && playing == clip
-        stop()
-        guard !cancel,profile.sound else{return}
-        let url = townFolder.appendingPathComponent(clip+(profile.male ? "-male" : "-female")+".mp3")
-        do {
-            let next = try AVAudioPlayer(contentsOf:url)
-            next.delegate = self
-            guard next.play() else {soundFailed = true;return}
-            player = next; playing = clip
-        } catch { soundFailed = true }
-    }
-    nonisolated func audioPlayerDidFinishPlaying(_ sender:AVAudioPlayer,successfully flag:Bool) {
-        Task { @MainActor in if self.player === sender { self.stop() } }
-    }
-}
-
-extension Color {
-    static let town = Color(uiColor:UIColor { traits in
-        traits.userInterfaceStyle == .dark ? UIColor(rgb:0xA7DCB1) : UIColor(rgb:0x326148)
-    })
-    static let paper = Color(uiColor:UIColor { traits in
-        traits.userInterfaceStyle == .dark ? UIColor(rgb:0x14241F) : UIColor(rgb:0xFAF5E9)
-    })
-    static let panel = Color(uiColor:UIColor { traits in
-        traits.userInterfaceStyle == .dark ? UIColor(rgb:0x253A32) : UIColor(rgb:0xFFFEF8)
-    })
-}
-extension UIColor {
-    convenience init(rgb:Int) {
-        self.init(red:CGFloat((rgb>>16)&255)/255,green:CGFloat((rgb>>8)&255)/255,blue:CGFloat(rgb&255)/255,alpha:1)
-    }
-}
-
-struct Art:View {
-    private static let cache:NSCache<NSString,UIImage> = {
-        let c = NSCache<NSString,UIImage>();c.totalCostLimit = 48*1024*1024;return c
-    }()
-    let name:String
-    let fill:Bool
-    init(_ name:String,fill:Bool = false){self.name = name;self.fill = fill}
-    var body:some View {
-        let file = townFolder.appendingPathComponent(name+".webp")
-        let image = Self.cache.object(forKey:name as NSString) ?? Self.load(file,name)
-        Image(uiImage:image).resizable().aspectRatio(contentMode:fill ? .fill : .fit).accessibilityHidden(true)
-    }
-    private static func load(_ file:URL,_ key:String)->UIImage {
-        guard let image = UIImage(contentsOfFile:file.path) else{return UIImage()}
-        cache.setObject(image,forKey:key as NSString,cost:Int(image.size.width*image.size.height*4))
-        return image
-    }
-}
-
-struct Narrate:View {
-    @EnvironmentObject private var town:Town
-    let clip:String
-    var label = "听一听"
-    var body:some View {
-        if town.profile.sound {
-            Button { town.speak(clip,toggle:true) } label:{
-                Image(systemName:town.playing == clip ? "stop.fill":"speaker.wave.2.fill")
-                    .frame(width:46,height:46).background(.thinMaterial,in:Circle())
-                    .contentTransition(.symbolEffect(.replace))
-            }.accessibilityLabel(town.playing == clip ? "停止朗读":label)
-        }
-    }
-}
-
-enum Area:String,CaseIterable,Identifiable {
-    case play = "游乐场", cars = "车库", books = "绘本", family = "我的小镇"
-    var id:String { rawValue }
-    var icon:String {
-        switch self {
-        case .play:return "flag.checkered"
-        case .cars:return "car.fill"
-        case .books:return "book.fill"
-        case .family:return "house.fill"
-        }
-    }
-}
-
-struct Village:View {
-    @EnvironmentObject private var town:Town
-    @Environment(\.horizontalSizeClass) private var width
-    @State private var area = Area.play
-    @State private var game:Toy?
-    @State private var book:Book?
-    @State private var car:Car?
-    let library:Library
-    private var active:Car {library.cars.first{$0.id == town.profile.current} ?? library.cars[0]}
-    var body:some View {
-        Group {
-            if width == .regular {
-                NavigationSplitView {
-                    List(Area.allCases,selection:Binding<Area?>(get:{area},set:{if let a = $0 {area = a}})) { item in
-                        Label(item.rawValue,systemImage:item.icon).font(.headline).padding(.vertical,10).tag(item)
-                    }.navigationTitle("汽车小镇").navigationSplitViewColumnWidth(min:180,ideal:210,max:280)
-                } detail:{ page(area) }
-                .navigationSplitViewStyle(.balanced)
-            } else {
-                TabView(selection:$area) {
-                    ForEach(Area.allCases){ item in
-                        page(item).tabItem {Label(item.rawValue,systemImage:item.icon)}.tag(item)
-                    }
-                }
-            }
-        }
-        .onChange(of:area) { _,_ in town.stop() }
-        .fullScreenCover(item:$game){ toy in Playground(toy:toy,car:active) }
-        .fullScreenCover(item:$book){ story in Reader(book:story,library:library,car:active) }
-        .fullScreenCover(item:$car){ selected in
-            GarageDetail(car:selected) {area = .play}
-        }
-        .alert("这段声音没有播放",isPresented:$town.soundFailed){Button("知道了",role:.cancel){}}
-    }
-    private func page(_ item:Area)->some View {
-        NavigationStack {
-            Group {
-                switch item {
-                case .play: Shelf(library:library,active:active,choose:{area = .cars},open:{game = $0})
-                case .cars: Garage(library:library,open:{car = $0})
-                case .books: Books(library:library,open:{book = $0})
-                case .family: Family(library:library)
-                }
-            }
-            .background(Color.paper.ignoresSafeArea())
-            .navigationTitle(item.rawValue)
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement:.topBarTrailing) {
-                    Button {
-                        town.stop();town.profile.sound.toggle()
-                    } label:{
-                        Image(systemName:town.profile.sound ? "speaker.wave.2.fill":"speaker.slash.fill")
-                            .frame(width:44,height:44)
-                    }.accessibilityLabel(town.profile.sound ? "静音":"开启声音")
-                }
-            }
-        }
-    }
-}
-
-struct Shelf:View {
-    @EnvironmentObject var town:Town
-    let library:Library
-    let active:Car
-    let choose:()->Void
-    let open:(Toy)->Void
-    var body:some View {
-        ScrollView {
-            VStack(spacing:18) {
-                Button(action:choose){
-                    HStack {
-                        Art(active.id+"-front-left").frame(width:112,height:75)
-                        VStack(alignment:.leading){
-                            Text(active.name).font(.headline)
-                            Text("换一辆车").font(.subheadline).foregroundStyle(.secondary)
-                        }
-                        Spacer()
-                        Image(systemName:"arrow.triangle.2.circlepath").font(.title2)
-                    }.padding(.horizontal,15).background(Color.panel,in:RoundedRectangle(cornerRadius:25))
-                }
-                LazyVGrid(columns:[GridItem(.adaptive(minimum:142,maximum:260),spacing:12)],spacing:14) {
-                    ForEach(library.toys) { toy in
-                        Button { town.stop();open(toy) } label:{
-                            VStack(spacing:0) {
-                                Color.clear.aspectRatio(1.58,contentMode:.fit)
-                                    .overlay {Art(toy.cover,fill:true)}
-                                    .clipped()
-                                Text(toy.title).font(.headline).minimumScaleFactor(0.75).lineLimit(1)
-                                    .padding(.vertical,12)
-                            }
-                            .background(Color.panel)
-                            .clipShape(RoundedRectangle(cornerRadius:22))
-                            .shadow(color:.black.opacity(0.07),radius:5,y:3)
-                        }
-                    }
-                }
-            }.padding(14)
-        }
-    }
-}
-
-struct Family:View {
-    @EnvironmentObject var town:Town
-    let library:Library
-    var body:some View {
-        Form {
-            Section("播放") {
-                Toggle("声音",isOn:$town.profile.sound).onChange(of:town.profile.sound){_,_ in town.stop()}
-                Picker("全局音色",selection:$town.profile.male) {
-                    Text("女声").tag(false);Text("男声").tag(true)
-                }.pickerStyle(.segmented)
-                    .onChange(of:town.profile.male){ _,_ in town.speak(library.cars.first{$0.id==town.profile.current}?.audio ?? library.cars[0].audio) }
-                Toggle("减少动态效果",isOn:$town.profile.quietMotion)
-            }
-            Section("在这台设备上") {
-                LabeledContent("喜欢的车",value:"\(town.profile.favorites.count) 辆")
-                LabeledContent("玩过的活动",value:"\(town.profile.visited.count) 个")
-                LabeledContent("读到结尾的绘本",value:"\(town.profile.readings.values.filter{$0.page == 3}.count) 本")
-            }
-            if !town.profile.pictures.isEmpty {
-                Section("我的画 · 每辆车保留最近一幅") {
-                    ForEach(library.cars){ car in
-                        if let strokes = town.profile.pictures[car.id] {
-                            Painting(car:car,points:strokes).aspectRatio(1.6,contentMode:.fit)
-                            Text(car.name)
-                        }
-                    }
-                }
-            }
-            Section("关于") {
-                Text("汽车小镇 · \(library.release)").font(.footnote)
-                Text("车型外观为游戏还原。每辆车的模型作者和许可见车库内的资料页。录音使用 Kokoro 82M 中文版。收藏和进度保存在本机。").font(.footnote)
-            }
-        }.scrollContentBackground(.hidden)
-    }
+  }
 }

@@ -1,0 +1,357 @@
+import {carry} from './journey';
+import * as T from 'three';
+import {PI, group, vec, sin, abs, clamp, damp, ivory, gold, lagoon, scarlet, max} from './kit';
+import {World, type Gesture} from './world';
+import {badge} from './friends';
+import {boardInUse, continuousDeck, JOINT} from './traffic';
+import {player, bump} from './motor';
+import {bridgeGuest, motorAlongBridge, shoreCamera} from './creek';
+import {riverBank} from './water';
+type Cell = {
+  root: T.Group;
+  home: T.Vector3;
+  temp: T.Vector3;
+  occupied: boolean;
+  against: number;
+  align: number;
+};
+export function readDeck(raw: unknown) {
+  const result = [-1, -1, -1];
+  if (Array.isArray(raw))
+    for (let j = 0; j < 3; j++) {
+      const item = raw[j];
+      if (Number.isInteger(item) && item >= 0 && item < 3 && !result.includes(item)) result[j] = item;
+    }
+  return result;
+}
+export async function planks(w: World) {
+  const {k, scene} = w,
+    {box, cyl, ring, finish, timber} = k;
+  const pivot = w.id === 'T03';
+  riverBank(w);
+  const car = await player(w, pivot ? 0.758 : 0.861);
+  const guest = bridgeGuest(w, car, w.state.bear === true);
+  guest.actor.root.visible = !pivot;
+  carry(w, car);
+  if (w.id === 'T02' && w.trip.model === 'pickup') {
+    const gift = group(car.body, -1.316, 1.414, 0);
+    box(gift, 0, 0, 0, 0.864, 0.744, 0.896, scarlet, 0.085);
+    box(gift, 0, 0.337, 0, 0.944, 0.179, 0.979, gold);
+    for (const r of [-1, 1]) ring(gift, r * 0.126, 0.492, 0, 0.127, 0.036, ivory);
+  }
+  const s = group(scene);
+  const metal = finish(0xafaba5, 0.34, 0.69);
+  const segment = (JOINT * 2) / 3,
+    span = pivot ? 0.675 : 0.962;
+  const deck = readDeck(w.state.slots);
+  for (const z of [-span, span]) {
+    box(s, 0, -0.392, z, 6.208, 0.342, 0.232, timber(0xb57945), 0.042);
+    box(s, 0, -0.257, z, 6.172, 0.074, 0.262, timber(), 0.022);
+    for (const x of [-2.715, 2.715]) {
+      cyl(s, x, -0.73, z, 0.147, 1.038, timber(0x845931));
+      cyl(s, x, -0.834, z, 0.179, 0.117, metal);
+      box(s, x * 0.83, -0.751, z, 0.187, 1.314, 0.201, timber(0xcf925a), 0.025, 0, 0, x > 0 ? 0.751 : -0.751);
+    }
+    for (const x of [-1.31, -0.631, 0.631, 1.308]) cyl(s, x, -0.214, z, 0.061, 0.026, metal);
+  }
+  const centers = [-segment, 0, segment].map((x) => vec(x, 0, 0));
+  const planks: Cell[] = [],
+    sockets: T.Group[] = [];
+  const bits = [gold, scarlet, lagoon];
+  if (!pivot) {
+    for (const z of [2.182, 4.672]) {
+      box(s, -3.059, 0.045, z, 6.407, 0.236, 0.217, timber(0xab7047), 0.04);
+      for (const x of [-0.112, -2.422, -5.837]) {
+        cyl(s, x, -0.596, z, 0.138, 1.248, timber(0xbd7542));
+        cyl(s, x, -0.166, z, 0.15, 0.11, metal);
+      }
+    }
+    for (let j = 0; j < 13; j++)
+      box(
+        s,
+        -5.99 + j * 0.489,
+        0.193,
+        3.436,
+        0.471,
+        0.1,
+        2.756,
+        timber(j % 2 ? 0xdbad79 : 0xcc985d),
+        0.032,
+        0,
+        0,
+        0,
+        1,
+      );
+  } else {
+    const kite = group(scene, 5.483, 2.194, -1.552);
+    kite.rotation.order = 'YXZ';
+    w.update((t) => {
+      kite.rotation.y = w.portrait ? -1.35 : -0.42;
+      kite.rotation.x = w.portrait ? -0.973 : -0.234;
+      kite.rotation.z = w.quiet ? 0 : 0.079 * sin(t * 2.2);
+    });
+    box(kite, 0, 0.184, 0, 1.315, 1.324, 0.086, scarlet, 0.041, 0, 0, PI / 4);
+    box(kite, 0, 0.185, 0.056, 1.813, 0.058, 0.036, timber());
+    box(kite, 0, 0.185, 0.056, 0.058, 1.813, 0.036, timber());
+    badge(k, kite, 0, 0.214, 0.123, 'star', ivory, 0.71);
+    k.pipe(
+      kite,
+      [
+        [0, -0.692, 0],
+        [0.155, -0.835, 0],
+        [0.266, -1.237, 0],
+      ],
+      0.017,
+      ivory,
+    );
+  }
+  k.bake(s);
+  for (let i = 0; i < 3; i++) {
+    const root = group(scene),
+      t = group(root),
+      socket = group(scene, ...(centers[i].toArray() as [number, number, number]));
+    const width = pivot ? 1.852 : 2.574,
+      material = finish(bits[i], 0.464, 0.063);
+    box(t, 0, -0.132, 0, 1.892, 0.183, width, timber(), 0.069);
+    box(t, 0, -0.045, 0, 1.878, 0.116, width, material, 0.048);
+    if (!pivot) {
+      badge(k, t, 0, 0.023, 0, (['sun', 'star', 'leaf'] as const)[i], ivory, 1.287).rotation.x = -PI / 2;
+    } else {
+      for (let x of [-0.629, 0, 0.629]) box(t, x, 0.021, 0, 0.424, 0.016, 0.071, ivory, 0.006);
+      for (let z of [-0.718, 0.718]) box(t, 0, 0.021, z, 1.867, 0.044, 0.059, ivory, 0.017);
+      cyl(s, centers[i].x, -0.754, 0, 0.201, 1.047, metal);
+    }
+    for (let x of [-0.764, 0.764]) for (let z of [-span, span]) cyl(t, x, 0.017, z, 0.037, 0.013, metal);
+    k.bake(t);
+    const home = vec(-5.154 + i * 2.103, 0.48, 3.42),
+      idx = deck.indexOf(i);
+    root.position.copy(idx >= 0 ? centers[idx] : pivot ? centers[i] : home);
+    root.rotation.y = pivot && idx < 0 ? PI / 2 : 0;
+    planks.push({
+      root,
+      home,
+      temp: root.position.clone(),
+      occupied: idx >= 0,
+      against: -10,
+      align: root.rotation.y,
+    });
+    for (let x of [-0.789, 0.789])
+      for (let z of [-span, span]) {
+        const band = ring(socket, x, -0.206, z, 0.109, 0.024, 0xffe78b, PI / 2);
+        band.castShadow = false;
+      }
+    sockets.push(socket);
+  }
+  const driver = motorAlongBridge(w, car, w.read('x', -5.601, -5.69, 5.69));
+  let moving = -1,
+    held = -1,
+    from = -1,
+    focus = -1,
+    travel = 0,
+    selectedTime = -1,
+    completed = false;
+  const locked = (i: number) => boardInUse(i, driver.step.x, car.length * 0.5 - 0.114);
+  const light = (i: number) => {
+    planks[i].against = w.time;
+    w.cb.ring('tap');
+  };
+  function freeAt(x: number, z: number) {
+    if (Math.abs(z) > 1.938) return -1;
+    const index = clamp(Math.floor((x + JOINT) / segment), 0, 2);
+    return deck[index] === -1 || index === from ? index : -1;
+  }
+  function place(i: number, index: number) {
+    const old = deck.indexOf(i);
+    if (old >= 0 && locked(old)) {
+      light(i);
+      w.say('轮子还在这块板上');
+      return;
+    }
+    if (index !== -1 && deck[index] !== -1 && index !== old) return;
+    if (old !== -1) deck[old] = -1;
+    if (index >= 0) deck[index] = i;
+    const tile = planks[i];
+    tile.occupied = index >= 0;
+    tile.temp.copy(tile.occupied ? centers[index] : pivot ? centers[i] : tile.home);
+    tile.align = pivot && index < 0 ? PI / 2 : 0;
+    moving = i;
+    selectedTime = w.time;
+    w.cb.ring('wood');
+    w.say(deck.includes(-1) ? '看看还有哪处缺口' : '路接通了');
+    w.moved();
+  }
+  function activate(i: number) {
+    const old = deck.indexOf(i);
+    if (moving >= 0) return;
+    if (pivot) {
+      place(i, old === -1 ? i : -1);
+      return;
+    }
+    if (old >= 0) {
+      light(i);
+      return;
+    }
+    const free = deck.indexOf(-1);
+    if (free >= 0) place(i, free);
+  }
+  const hold = (i: number) => {
+    if (moving >= 0) return;
+    const prev = deck.indexOf(i);
+    if (prev >= 0 && locked(prev)) {
+      light(i);
+      return;
+    }
+    from = prev;
+    held = i;
+    driver.step.auto = false;
+    focus = -1;
+  };
+  const move = (i: number, e: Gesture) => {
+    if (i !== held || pivot) return;
+    const p = e.point(0.16);
+    focus = freeAt(p.x, p.z);
+    const v = planks[i].root;
+    v.position.set(clamp(p.x, -6.414, 6.072), 0.958, clamp(p.z, -1.857, 4.695));
+    v.rotation.set(0.096, -0.088, -0.067);
+    w.invalidate(true);
+  };
+  const release = (i: number, e: Gesture, cancel: boolean) => {
+    if (held !== i) return;
+    if (e.drag && !pivot) {
+      const p = e.point(0.137);
+      const drop = freeAt(p.x, p.z);
+      let slot = drop;
+      if (cancel) slot = from;
+      else if (from >= 0 && slot < 0 && p.z < 2.187) slot = from;
+      if (!cancel && focus === -1 && from < 0 && drop === -1) w.cb.ring('stop');
+      place(i, slot);
+    } else if (pivot && e.drag && !cancel) activate(i);
+    held = -1;
+    focus = -1;
+    from = -1;
+  };
+  planks.forEach(({root}, i) => {
+    w.bind({
+      id: 'board' + i,
+      label: pivot ? '旋转第' + (i + 1) + '个路块' : '拿起' + ['太阳', '星星', '叶子'][i] + '木板',
+      object: root,
+      priority: 2,
+      down: () => hold(i),
+      move: (e) => move(i, e),
+      up: (e, c) => release(i, e, c),
+      tap: () => activate(i),
+      key: (key) => {
+        if (key === 'ArrowDown') place(i, -1);
+        else if (key === 'ArrowLeft') place(i, 0);
+        else if (key === 'ArrowRight') place(i, 2);
+        else activate(i);
+      },
+    });
+  });
+  const pass = (goal?: number) => {
+    if (moving >= 0 || guest.boarding) return;
+    if (!pivot && guest.near && !guest.riding && !guest.delivered && !goal) {
+      guest.mount();
+      return;
+    }
+    const x = driver.step.x,
+      end = goal ?? (x > 5.1 || guest.riding ? -5.69 : 5.69);
+    const edge = continuousDeck(deck, x, end, car.axle);
+    if (abs(edge - x) < 0.04) {
+      w.say('前轮停在空槽前');
+      bump(w, car);
+      w.cb.ring('stop');
+      return;
+    }
+    driver.push(end);
+    w.cb.ring('roll');
+  };
+  w.bind({
+    id: 'car',
+    label: '推车试桥',
+    object: car.group,
+    local: [0, 1.08, 0],
+    priority: 4,
+    down: driver.hold,
+    move: driver.move,
+    up: driver.lift,
+    tap: () => pass(),
+    key: (key) => pass(key === 'ArrowLeft' ? -5.69 : 5.69),
+  });
+  if (!pivot)
+    w.bind({
+      id: 'bear',
+      label: '邀请小熊上车',
+      object: guest.actor.root,
+      local: [0, 1.071, 0],
+      priority: 3,
+      enabled: () => !guest.delivered && !guest.riding,
+      tap: () => {
+        if (!guest.mount()) pass(5.689);
+      },
+    });
+  w.floorTap = (p) => {
+    const q = w.ground(p);
+    if (abs(q.x) > 3.16 && abs(q.z) < 2.1) pass(q.x > 0 ? 5.69 : -5.69);
+  };
+  w.cameraPose = () => {
+    const p = shoreCamera(w, driver.step.x, travel, true);
+    if (!w.portrait) {
+      p[2] = 0.665 - 0.163 * travel;
+      p[0] = max(p[0], 16.13);
+      p[5] = 1.216 - 0.807 * travel;
+      p[1] = -0.091 + travel * 0.214;
+    }
+    return p;
+  };
+  w.captureState = () => ({
+    slots: deck,
+    x: driver.step.x,
+    bear: guest.riding && !guest.delivered,
+    delivered: guest.delivered,
+  });
+  w.hint = () => {
+    const i = planks.findIndex((c) => !c.occupied);
+    return i >= 0 ? 'board' + i : guest.near && !guest.riding && !pivot ? 'bear' : 'car';
+  };
+  w.update((t, dt) => {
+    travel = driver.tick(dt, (x) => continuousDeck(deck, driver.step.x, x, car.axle));
+    if (!pivot) guest.tick(t, driver.step.x, dt);
+    if (!completed && driver.step.x > 5.128) {
+      w.done(pivot ? '路接好了，找到了风筝' : '桥面连通，小车过河了');
+      completed = true;
+    }
+    const elapsed = clamp((t - selectedTime) / (w.quiet ? 0.048 : 0.344), 0, 1);
+    for (let i = 0; i < 3; i++) {
+      const tile = planks[i],
+        g = tile.root;
+      sockets[i].visible = !pivot && focus === i;
+      if (i !== held) {
+        if (i === moving) {
+          g.position.lerp(tile.temp, 1 - Math.exp(-dt * 16));
+          g.position.y = tile.temp.y + sin(elapsed * PI) * (pivot ? 0.716 : 0.866);
+          g.rotation.x = damp(g.rotation.x, 0, 21, dt);
+          g.rotation.z = damp(g.rotation.z, 0, 21, dt);
+          g.rotation.y = damp(g.rotation.y, tile.align, 16, dt);
+          if (elapsed === 1) {
+            moving = -1;
+            g.position.copy(tile.temp);
+            g.rotation.set(0, tile.align, 0);
+          }
+          w.invalidate(true);
+        } else if (t - tile.against < 0.287 && !w.quiet) {
+          g.position.y = tile.temp.y + 0.046 * abs(sin(((t - tile.against) * PI) / 0.288));
+          w.invalidate();
+        } else g.position.y = tile.temp.y;
+      }
+    }
+    Object.assign(w.data, {
+      slots: [...deck],
+      car: +driver.step.x.toFixed(3),
+      occupied: deck.map((v, j) => v >= 0 && locked(j)),
+      riding: guest.riding,
+      placing: moving,
+      done: completed,
+    });
+  });
+}

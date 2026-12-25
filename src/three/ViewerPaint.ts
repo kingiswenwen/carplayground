@@ -22,8 +22,9 @@ export class ViewerPaint{
  private roughness=new T.Uniform(finishes.gloss.roughness);
  private metalness=new T.Uniform(finishes.gloss.metalness);
  private masks:T.CanvasTexture[]=[];
+ private coats=new Map<T.MeshPhysicalMaterial,number>();
  readonly materialCount:number;
- constructor(root:T.Group,spec:VehicleModelSpec,bounds:T.Box3){
+ constructor(root:T.Group,spec:VehicleModelSpec,bounds:T.Box3,clearcoat=false){
   const rule=viewerPaintSelection(spec),source=new T.Color(...((rule.source||[1,1,1]) as [number,number,number])).convertSRGBToLinear();
   const hi=Math.max(source.r,source.g,source.b),lo=Math.min(source.r,source.g,source.b);
   const sourceHue=new T.Vector3(source.r,source.g,source.b).divideScalar(hi||1);
@@ -35,7 +36,17 @@ export class ViewerPaint{
    const paint=(original:T.Material)=>{
     if(!(original instanceof T.MeshStandardMaterial||original instanceof T.MeshBasicMaterial)||!rule.materials.includes(original.name))return original;
     let material=clones.get(original);if(material)return material;
-    material=original.clone();clones.set(original,material);
+    if(clearcoat&&!masked&&original instanceof T.MeshStandardMaterial&&
+       !(original instanceof T.MeshPhysicalMaterial)&&!original.roughnessMap&&!original.metalnessMap){
+     const body=new T.MeshPhysicalMaterial();
+     // Standard.copy resets defines. Preserve the physical shader flags.
+     const physical=body.defines;
+     T.MeshStandardMaterial.prototype.copy.call(body,original);
+     body.defines=physical;
+     body.clearcoat=.45;body.clearcoatRoughness=.18;material=body;
+    }else material=original.clone();
+    if(!masked&&material instanceof T.MeshPhysicalMaterial&&material.clearcoat>0)this.coats.set(material,material.clearcoat);
+    clones.set(original,material);
     // Photogrammetry can bake gray glass and gray paint into the same atlas.
     // Registered UV polygons protect that glass without replacing the source map.
     const polygons=rule.protectedUV?.[original.name];let mask:T.CanvasTexture|undefined;
@@ -100,6 +111,9 @@ export class ViewerPaint{
  dispose(){for(const mask of this.masks)mask.dispose();this.masks=[];}
  setPaint(color:string|null,finish:PaintFinish){
   this.enabled.value=color?1:0;
+  this.coats.forEach((base,body)=>{
+   body.clearcoat=color&&finish==='matte'?0:base;
+  });
   if(color)this.color.value.set(color);
   this.roughness.value=finishes[finish].roughness;
   this.metalness.value=finishes[finish].metalness;

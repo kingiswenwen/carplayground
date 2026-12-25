@@ -1,0 +1,283 @@
+import {type Gesture, type Pose, World} from './world';
+import {group, clamp, cos, sin, PI, TAU, vec, ease, ivory, abs, max, min} from './kit';
+import {player, pickup, bump} from './motor';
+import {badge} from './friends';
+import {patio} from './buildings';
+import {originalToy} from './trip';
+
+export async function workshopGame(w: World) {
+  const {k, scene} = w,
+    {cyl, box, ring, finish} = k;
+  const big = w.id === 'T04',
+    s = big ? 1.257 : 1.369;
+  let car = await player(w, s);
+  // If a source car has a single body mesh with no safely detachable wheels,
+  // keep it parked by the shop and use the open-axle teaching vehicle.
+  const stock = () => car.tires.filter((a) => a.position.z > 0).sort((a, b) => a.position.x - b.position.x);
+  if (stock().length !== 2 || (big && w.trip.model !== originalToy)) {
+    car.place(-6.296, -5.248, 0.727);
+    car.group.scale.multiplyScalar(0.711);
+    car = pickup(k, scene, big ? 0xf39121 : 0x158793, s);
+  }
+  const slots = stock();
+  const kit = group(scene),
+    rail = group(scene),
+    bench = group(scene);
+  const teal = finish(0x20746e, 0.378, 0.24),
+    red = finish(0xc84626, 0.377, 0.315),
+    steel = finish(0x5e6d76, 0.35, 0.57);
+  const silver = finish(0xd5d7d5, 0.25, 0.68),
+    gold = finish(0xf5b835, 0.27, 0.264);
+  patio(w, (x, z) => max(abs(z) - 5.071, abs(x) - 8), true);
+  box(kit, -1.278, 0.025, 0.211, 10.574, 0.054, 4.466, k.rock(0xbbc0bf), 0.022);
+  for (const x of [-4.019, 1.294]) {
+    box(kit, x, 1.779, -2.259, 0.406, 3.581, 0.411, teal, 0.067);
+    box(kit, x, 0.157, -2.259, 0.764, 0.271, 0.794, steel, 0.054);
+    box(kit, x, 3.51, -2.259, 0.507, 0.206, 0.55, gold, 0.033);
+    cyl(kit, x, 1.92, -2.011, 0.057, 2.917, silver);
+  }
+  box(kit, -1.356, 2.162, -4.073, 6.118, 3.994, 0.38, k.timber(), 0.069);
+  for (let j = 0; j < 4; j++) {
+    const x = -3.664 + j * 1.581;
+    box(kit, x, 2.764, -3.794, 1.393, 1.913, 0.167, k.timber(0xc7956d));
+    const wrench = group(kit, x, 2.682, -3.609);
+    wrench.rotation.z = j % 2 ? 0.185 : -0.255;
+    if (j % 2 === 0) {
+      ring(wrench, 0, 0.606, 0, 0.218, 0.071, silver);
+      box(wrench, 0, -0.125, 0, 0.181, 1.083, 0.12, silver);
+      ring(wrench, 0, -0.591, 0, 0.125, 0.067, silver);
+    } else {
+      box(wrench, 0, -0.381, 0, 0.255, 0.707, 0.17, red, 0.084);
+      cyl(wrench, 0, 0.353, 0, 0.061, 0.916, silver);
+    }
+  }
+  box(bench, -1.313, 0.736, -3.656, 6.142, 1.372, 0.954, teal);
+  box(bench, -1.313, 1.495, -3.604, 6.362, 0.129, 1.114, k.timber());
+  for (let j = 0; j < 7; j++) box(bench, -3.756 + j * 0.823, 1.128, -3.134, 0.453, 0.094, 0.11, silver);
+  for (let z of [-0.488, 0.488]) {
+    box(rail, 0, 0, z, 4.926, 0.214, 0.336, steel);
+    for (let j = -6; j <= 6; j++)
+      box(rail, j * 0.359, 0.012, z + 0.16, 0.156, 0.152, 0.045, gold, 0.011, 0, 0, 0.33);
+  }
+  const gate = group(kit, 2.648, 0, 0);
+  for (const side of [-1, 1]) {
+    box(gate, 0, 1.95, side * 1.936, 0.236, 3.974, 0.264, red);
+    for (let j = 0; j < 5; j++) box(gate, 0, 0.433 + j * 0.804, side * 1.936, 0.265, 0.319, 0.289, ivory);
+  }
+  box(gate, 0, 3.964, 0, 0.341, 0.207, 4.195, k.timber());
+  if (big) for (const x of [1.767, 2.551, 3.315]) box(kit, x, 0.116, 0, 0.568, 0.271, 3.51, teal, 0.104);
+  const center = -1.242,
+    raised = 1.119,
+    end = 5.641,
+    offset = big ? 0.219 : 0;
+  const pin = finish(0x435358, 0.28, 0.53);
+  let level = raised,
+    finished = w.state.ran === true,
+    test = false,
+    start = 0,
+    pulled = -1;
+  let x = finished ? end : center;
+  const wheelSize = big ? 1.297 : 1;
+  for (const t of car.tires) {
+    t.scale.setScalar(wheelSize);
+    if (big) t.position.y -= 0.116;
+  }
+  const baseHeight = 0.073 + offset + (big ? 0.144 : 0);
+  const seated = Array.isArray(w.state.mounted) ? w.state.mounted : [];
+  const used = [-1, -1];
+  for (let j = 0; j < 2; j++)
+    if ((seated[j] === 0 || seated[j] === 1) && !used.includes(seated[j])) used[j] = seated[j];
+  if (finished) {
+    used[0] = 0;
+    used[1] = 1;
+  }
+  if (used.every((v) => v >= 0)) level = baseHeight;
+  car.place(x, 0, 0, level);
+  const hubs = slots.map((wheel, i) => {
+    const p = wheel.position.clone(),
+      hub = group(car.group, p.x, p.y, p.z);
+    cyl(hub, 0, 0, -0.034, 0.219, 0.382, pin, PI / 2);
+    cyl(hub, 0, 0, 0.094, 0.146, 0.318, silver, PI / 2);
+    ring(hub, 0, 0, 0.192, 0.153, 0.045, gold);
+    for (let j = 0; j < 5; j++)
+      cyl(
+        hub,
+        0.178 * cos((j * TAU) / 5),
+        0.178 * sin((j * TAU) / 5),
+        0.173,
+        0.026,
+        0.089,
+        silver,
+        PI / 2,
+        0,
+        0,
+        0.026,
+        8,
+      );
+    k.bake(hub);
+    wheel.visible = used[i] !== -1;
+    hub.visible = !wheel.visible;
+    return hub;
+  });
+  const arms = [-1, 1].map(() => box(scene, 0, 0.355, 0, 1, 0.149, 0.158, red, 0.043));
+  const tires = slots.map((axle, i) => {
+    const g = group(scene),
+      t = group(g);
+    t.add(axle.children[0].clone());
+    t.scale.setScalar(wheelSize * car.group.scale.x);
+    g.visible = !used.includes(i);
+    return {g, t, rest: vec(), shadow: k.ao(scene, 0, 0.07, 0, 1.713, 1.08, 0.79), install: -1};
+  });
+  const positions = () =>
+    tires.forEach(({rest, g, shadow}, i) => {
+      rest.set(center + (i ? 1 : -1) * (big ? 2.16 : 1.849), car.radius * wheelSize + 0.045, 3.137);
+      g.position.copy(rest);
+      shadow.position.set(rest.x, 0.058, rest.z);
+    });
+  positions();
+  w.onResize = positions;
+  const lower = () => used.every((i) => i >= 0);
+  function mount(i: number, j: number) {
+    if (j < 0 || used.includes(i) || used[j] >= 0) return;
+    used[j] = i;
+    tires[i].install = w.time;
+    w.say('卡到轮轴上了');
+    w.moved();
+    w.cb.ring('snap');
+  }
+  const animate = (i: number, e: Gesture) => {
+    const v = w.cast(e.p).ray;
+    const item = tires[i],
+      depth = hubs[0].getWorldPosition(vec()).z + 0.179;
+    const point = v.at((depth - v.origin.z) / v.direction.z, vec());
+    if (w.portrait) point.copy(e.point(1.28));
+    item.g.position.set(clamp(point.x, -5.8, 3.7), clamp(point.y, 0.534, 3.852), point.z);
+    item.t.rotation.z = (e.first.x - e.p.x) / 69;
+    w.invalidate(true);
+  };
+  for (let i = 0; i < 2; i++) {
+    const tire = tires[i];
+    w.bind({
+      id: 'tire' + i,
+      label: '装上第' + (i + 1) + '只轮胎',
+      object: tire.g,
+      priority: 3,
+      radius: 37,
+      enabled: () => !used.includes(i),
+      down: () => {
+        pulled = i;
+      },
+      move: (e) => animate(i, e),
+      up: (e, c) => {
+        pulled = -1;
+        if (e.drag && !c) {
+          const chosen = hubs
+            .map((h, j) => {
+              const q = w.screen(h);
+              return {j, d: Math.hypot(q.x - e.p.x, q.y - e.p.y)};
+            })
+            .sort((a, b) => a.d - b.d)[0];
+          if (chosen.d < max(38, min(81, w.width * 0.121))) mount(i, chosen.j);
+        }
+        if (!used.includes(i)) tire.g.position.copy(tire.rest);
+      },
+      tap: () => mount(i, used.indexOf(-1)),
+    });
+    w.bind({
+      id: 'axle' + i,
+      label: i ? '前轮轴' : '后轮轴',
+      object: hubs[i],
+      priority: 2,
+      enabled: () => used[i] < 0,
+      tap: () => mount(used.includes(0) ? 1 : 0, i),
+    });
+  }
+  const run = () => {
+    if (!lower()) {
+      w.say('给空着的轴装上轮胎');
+      bump(w, car);
+      return;
+    }
+    if (test) return;
+    if (finished) {
+      x = center;
+      finished = false;
+      car.place(center, 0, 0, baseHeight);
+    }
+    start = w.time;
+    test = true;
+    w.cb.ring('roll');
+  };
+  w.bind({
+    id: 'test',
+    label: '推车试跑',
+    object: car.group,
+    local: [0, 1.271, 0],
+    tap: run,
+    up: (e, c) => {
+      if (e.drag && !c) run();
+    },
+  });
+  w.hint = () => (lower() ? (finished ? undefined : 'test') : 'tire' + (used.includes(0) ? 1 : 0));
+  w.captureState = () => ({mounted: used, ran: finished});
+  const marker = badge(k, kit, 2.808, 2.145, -1.958, 'star', ivory, 0.78);
+  marker.rotation.y = -0.29;
+  k.bake(bench);
+  k.bake(kit);
+  k.bake(rail);
+  w.cameraPose = (): Pose => {
+    const f = (x - center) / (end - center);
+    if (w.portrait)
+      return [clamp(13.227 / w.aspect, 16.381, 31.69), -0.119, 0.701, center + f * 5.25, 1.116, 0.858];
+    return w.fit([15.249, 0.226 - f * 0.314, 0.335, center + 0.846 + f * 3.493, 1.282, 0.609], 1.523);
+  };
+  w.update((t, dt) => {
+    let busy = false;
+    tires.forEach(({g, shadow, install}, i) => {
+      const index = used.indexOf(i);
+      shadow.visible = index < 0 && pulled !== i;
+      if (index < 0 || !g.visible) return;
+      const a = clamp((t - install) / 0.29, 0, 1);
+      g.position.lerp(hubs[index].getWorldPosition(vec()), ease(a));
+      busy = true;
+      if (a === 1) {
+        slots[index].visible = true;
+        g.visible = false;
+        hubs[index].visible = false;
+      }
+      w.invalidate(true);
+    });
+    if (lower() && !busy && level > baseHeight) {
+      level = max(baseHeight, level - dt * 1.89);
+      w.moved();
+    }
+    if (test && level > baseHeight) start = t;
+    if (test && level === baseHeight) {
+      const f = clamp((t - start) / 1.61, 0, 1);
+      x = center + (end - center) * ease(f);
+      if (f === 1) {
+        test = false;
+        finished = true;
+        w.done('轮胎装好，试车通过');
+        bump(w, car);
+      }
+      w.moved();
+    }
+    let bounce = 0;
+    if (big && test)
+      for (let u of [-car.axle, car.axle])
+        for (const q of [1.767, 2.551, 3.315])
+          bounce = max(bounce, clamp(1 - abs(x + u - q) / 0.821, 0, 1) * 0.187);
+    car.place(x, 0, 0, level + bounce);
+    car.contact.visible = level < baseHeight + 0.076;
+    rail.position.set(center, level + 0.153, 0);
+    if (lower() && level <= baseHeight + 0.16) rail.visible = false;
+    arms.forEach((a, i) => {
+      a.position.set(center, level * 0.5 + 0.06, -0.781);
+      a.rotation.z = (i ? -1 : 1) * Math.atan2(level, 2.27);
+      a.scale.x = Math.hypot(2.27, level);
+      a.visible = rail.visible;
+    });
+    Object.assign(w.data, {mounted: [...used], ran: finished, x: +x.toFixed(2), lift: +level.toFixed(2)});
+  });
+}

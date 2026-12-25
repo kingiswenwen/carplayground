@@ -47,7 +47,7 @@ export function fitContactShadow(shadow:ReturnType<typeof makeContactShadow>,roo
  for(let j=0;j<height;j++)for(let i=0;i<width;i++){
   const x=((i+.5)/width-.5)*spread,z=(.5-(j+.5)/height)*spread;
   const falloff=(x/.58)**4+(z/.57)**4;
-  let alpha=(software?.36:.24)*(1-T.MathUtils.smoothstep(falloff,0,1))**2;
+  let alpha=(software?.44:.36)*(1-T.MathUtils.smoothstep(falloff,0,1))**2;
   for(const contact of contacts){
    const dx=(x-contact.x/size.x)/.058,dz=(z-contact.y/size.z)/.105;
    alpha+=.63*Math.exp(-(dx*dx+dz*dz)*1.5);

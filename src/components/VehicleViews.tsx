@@ -1,3 +1,4 @@
+import {factoryPaint, savePaint} from '../game/valley/trip';
 import {lazy, Suspense, useLayoutEffect, useRef, useState, type ReactNode} from 'react';
 import {getCar} from '../domain/content';
 import {vehicleModel} from '../domain/vehicle-models';
@@ -14,7 +15,7 @@ export function VehicleViews({carId, title, titleAccessory, children}:{carId:str
   const spec = vehicleModel(carId);
   const [readyCar,setReadyCar] = useState('');
   const [failedCar,setFailedCar] = useState('');
-  const [paint,setPaint] = useState<ShowroomPaint|null>(null);
+  const [paint,setPaint] = useState<ShowroomPaint|null>(()=>factoryPaint(carId));
   const [attempt,setAttempt] = useState(0);
   const [zoom,setZoom]=useState(100);
   const view=useRef<VehicleViewActions>(null);
@@ -26,7 +27,7 @@ export function VehicleViews({carId, title, titleAccessory, children}:{carId:str
   useLayoutEffect(() => {
     setReadyCar('');
     setFailedCar('');
-    setPaint(null);
+    setPaint(factoryPaint(carId));
     setAttempt(0);
     setZoom(100);
   }, [carId]);
@@ -72,7 +73,7 @@ export function VehicleViews({carId, title, titleAccessory, children}:{carId:str
       {title&&<div className="vehicle-console-heading"><h2 className="vehicle-name">{title}</h2>{titleAccessory}</div>}
       <div className="vehicle-actions">{children}</div>
       {!failed&&(ready
-        ? <VehiclePaintControls key={carId} paint={paint} original={original} change={setPaint}/>
+        ? <VehiclePaintControls key={carId} paint={paint} original={original} change={value=>{setPaint(value);savePaint(carId,value)}}/>
         : <div className="vehicle-paint-placeholder" aria-hidden="true"/>)}
     </div>
   </div>;

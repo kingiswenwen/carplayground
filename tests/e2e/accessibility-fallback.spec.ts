@@ -1,4 +1,16 @@
-import {test, expect} from '@playwright/test';
+import {test, expect, type Page} from '@playwright/test';
+
+// Start-up and network recovery run on a phone-sized software WebGL surface.
+// Keep the retry assertions fast and allow the first rendered frame its own budget.
+test.use({viewport: {width: 390, height: 700}, reducedMotion: 'reduce'});
+test.setTimeout(90000);
+
+async function expectTownReady(page: Page) {
+  const entrance = page.locator('.valley[data-ready=true] canvas[data-place=fork][data-ready=true]');
+  await expect(entrance).toBeVisible({timeout: 60000});
+  await expect(entrance).toBeInViewport({ratio: 0.98});
+  await expect(page.getByRole('button', {name: '打开路边小镇地图，去别的地方', exact: true})).toBeAttached();
+}
 
 test('@smoke 首次加载只显示小车，不闪出浏览器说明或重试提示', async ({page}) => {
   let release!: () => void;
@@ -13,7 +25,7 @@ test('@smoke 首次加载只显示小车，不闪出浏览器说明或重试提�
     await expect(page.locator('#entry-retry')).toBeHidden();
     await expect.poll(() => page.locator('body').innerText()).toBe('');
   } finally { release(); }
-  await expect(page.getByRole('link', {name: '泡泡洗车屋', exact: true})).toBeVisible();
+  await expectTownReady(page);
   await expect(page.locator('#entry-loading')).toHaveCount(0);
 });
 
@@ -44,6 +56,6 @@ test(`@smoke 入口脚本网络失败后可在原地址重试 ${entry}`, async (
   await expect(page.locator('#entry-loading')).toBeHidden();
   unavailable = false;
   await page.getByRole('link', {name: '重新打开汽车小镇', exact: true}).click();
-  await expect(page.getByRole('link', {name: '泡泡洗车屋', exact: true})).toBeVisible();
+  await expectTownReady(page);
 });
 }

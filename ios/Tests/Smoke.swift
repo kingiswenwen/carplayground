@@ -1,69 +1,134 @@
 import XCTest
 
-final class CarTownSmoke: XCTestCase {
+@MainActor
+final class GameCheck: XCTestCase {
     private let app = XCUIApplication()
-    private func record(_ name:String){
-        let shot = XCTAttachment(screenshot:XCUIScreen.main.screenshot())
-        shot.name = name
-        shot.lifetime = .keepAlways
-        add(shot)
+    private let pause = "暂停"
+    private let bridge = "开到溪边，让船过桥"
+    private let parking = "开到双门车库停车"
+    private let map = "打开路边小镇地图，去别的地方"
+
+    private func shot(_ name: String) {
+        let proof = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        proof.name = name
+        proof.lifetime = .keepAlways
+        add(proof)
     }
 
-    @MainActor
-    func testTown() throws {
-        continueAfterFailure = false
-        app.launchArguments = ["-AppleLanguages","(zh-Hans)","-AppleLocale","zh_CN"]
-        app.launch()
-        XCUIDevice.shared.orientation = .portrait
-        func press(_ name:String) {
-            let match = app.descendants(matching:.any).matching(NSPredicate(format:"label == %@",name)).firstMatch
-            XCTAssertTrue(match.waitForExistence(timeout:14),name)
-            match.tap()
+    private func find(_ title: String, timeout: TimeInterval = 60) throws -> XCUIElement {
+        let element = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label == %@", title)).firstMatch
+        guard element.waitForExistence(timeout: timeout) else {
+            shot("missing-" + title)
+            XCTFail("没有找到当前场景的控件或结果 " + title)
+            throw NSError(domain: "GameCheck", code: 1)
         }
-        XCTAssertTrue(app.buttons["泡泡洗车房"].waitForExistence(timeout:30))
-        record("town")
-        press("泡泡洗车房")
-        press("拿海绵擦泥巴")
-        record("wash")
-        press("撤回")
-        XCTAssertTrue(app.buttons["擦掉泥巴"].firstMatch.waitForExistence(timeout:8))
-        press("拿海绵擦泥巴")
-        press("拿花洒冲泡泡")
-        press("完成")
-        XCUIDevice.shared.orientation = .landscapeLeft
-        press("车库")
-        record("cars")
-        press("兰博基尼 Revuelto")
-        let model = app.descendants(matching:.any).matching(NSPredicate(format:"label BEGINSWITH '立体汽车'")).firstMatch
-        XCTAssertTrue(model.waitForExistence(timeout:30))
-        sleep(2)
-        record("model")
-        model.swipeLeft()
-        press("红色")
-        record("repaint")
-        press("收藏")
-        press("关闭")
-        press("绘本")
-        press("追上那只风筝")
-        press("下一幕")
-        press("跟着红飘带")
-        record("story")
-        press("把断开的路接好")
-        press("转动路块")
-        press("推车出发")
-        press("继续故事")
-        XCTAssertTrue(app.buttons["回书架"].waitForExistence(timeout:12))
-        record("ending")
-        press("回书架")
+        return element
+    }
+
+    // These accessibility targets track the projected scene geometry.
+    // Tap the real WKWebView coordinate so the game's hit test is exercised.
+    private func tap(_ title: String) throws {
+        let target = try find(title)
+        let rect = target.frame
+        let point = CGPoint(x: rect.midX, y: rect.midY)
+        XCTAssertTrue(app.frame.contains(point), title)
+        let origin = app.coordinate(withNormalizedOffset: .zero)
+        origin.withOffset(CGVector(dx: point.x, dy: point.y)).tap()
+    }
+
+    private func launch() throws {
+        continueAfterFailure = false
+        app.launchArguments = ["-AppleLanguages", "(zh-Hans)", "-AppleLocale", "zh_CN"]
         XCUIDevice.shared.orientation = .portrait
-        press("我的小镇")
-        press("男声")
-        app.terminate()
         app.launch()
-        press("我的小镇")
-        XCTAssertTrue(app.buttons["男声"].isSelected)
-        press("车库")
-        press("兰博基尼 Revuelto")
-        XCTAssertTrue(app.buttons["取消收藏"].waitForExistence(timeout:15))
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 30))
+        _ = try find(bridge, timeout: 90)
+        _ = try find(parking)
+        _ = try find(map)
+        shot("valley-home")
+    }
+
+    private func replay(_ control: String) throws {
+        _ = try find(control)
+        try tap(pause)
+        try tap("重新玩")
+        _ = try find(control)
+    }
+
+    private func expectCount(_ count: Int) throws {
+        let number = String(count)
+        let text = app.staticTexts.matching(NSPredicate(format: "label == %@ OR label == %@", number, number + " 款可选车型")).firstMatch
+        if !text.waitForExistence(timeout: 12) {
+            print(app.debugDescription.suffix(10000))
+            XCTFail("车型数与预期不符，预期为 " + number)
+        }
+    }
+
+    func testVehicleCatalogue() throws {
+        try launch()
+        try tap(pause)
+        try tap("挑一辆车")
+        try tap("车型图鉴与搜索")
+        let picker = try find("换辆车")
+        picker.tap()
+        try expectCount(129)
+        try find("只看新车").tap()
+        try expectCount(40)
+        try find("清除筛选").tap()
+        try expectCount(129)
+        shot("catalogue-restored")
+    }
+
+    func testBridgeAndPassenger() throws {
+        try launch()
+        let wheel = "转动红轮，开桥或合桥"
+        let car = "推车过桥或接小熊回家"
+        try tap(bridge)
+        try replay(wheel)
+        try tap(wheel)
+        _ = try find("船过去了，桥可以放下了")
+        try tap(wheel)
+        sleep(1)
+        try tap(car)
+        _ = try find("小车通过了开合桥")
+        try tap("邀请小熊上车")
+        _ = try find("小熊已经上车，可以回家了")
+        shot("bear-on-board")
+        try tap(car)
+        _ = try find("小熊到家了")
+        try replay(wheel)
+        _ = try find("邀请小熊上车")
+        shot("bridge-replayed")
+    }
+
+    func testHandWashAndParking() throws {
+        try launch()
+        try tap(map)
+        try tap("泡泡洗车房")
+        let sponge = "海绵，擦出泡沫"
+        let shower = "花洒，冲洗车身"
+        try replay(sponge)
+        for _ in 0..<4 { try tap(sponge); sleep(1) }
+        _ = try find("揉出泡沫了")
+        shot("lathered")
+        XCUIDevice.shared.orientation = .landscapeLeft
+        defer { XCUIDevice.shared.orientation = .portrait }
+        try tap("旋转洗车台")
+        sleep(1)
+        for _ in 0..<4 { try tap(shower); sleep(1) }
+        _ = try find("海绵擦过的十二处都冲干净了")
+        shot("clean")
+        try tap(pause)
+        try tap("回到小镇")
+        try tap(parking)
+        try replay("驾驶星星车")
+        try tap("驾驶星星车")
+        try tap("星星车棚")
+        _ = try find("前轮抵到挡轮块了")
+        try tap("叶子车棚")
+        try tap("驾驶叶子车")
+        _ = try find("两辆车都已入库")
+        shot("parked")
     }
 }

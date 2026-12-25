@@ -30,7 +30,7 @@ test.describe('溪谷触摸', () => {
   test.use({viewport:{width:320,height:720}, hasTouch:true, reducedMotion:'reduce'});
   test('新车第一次点泥坑只走一趟，停在手指下不会触发第二次点击',async({page})=>{
     await page.addInitScript(() => localStorage.setItem('carplayground-active-car-v1', 'CAR217'));
-    await page.goto('/#/explore');
+    await page.goto('/?classic=1#/explore');
     const mat = page.locator('.mat-field');
     await expect(mat.locator('.mat-car image')).toHaveAttribute('href',/car217/i);
     await toyButton(page,'开进泥坑').tap();
@@ -46,7 +46,7 @@ test.describe('溪谷触摸', () => {
     const button = (name:string) => toyButton(page,name);
     const move = async (name:string,to:{x:number;y:number}, cancel=false) =>
       drag(touch,await centre(button(name).locator('.toy-focus')),to,cancel);
-    await page.goto('/#/explore');
+    await page.goto('/?classic=1#/explore');
     const mat=page.locator('.mat-field');
     const car=button('推小车自由兜风');
     const original=await car.getAttribute('transform');
@@ -83,7 +83,7 @@ test.describe('溪谷触摸', () => {
 });
 
 test('用键盘任意顺序铺板，轮子在第一处缺口前停下，完成后可以来回开 @smoke',async({page})=>{
-  await page.goto('/#/explore/creek');
+  await page.goto('/?classic=1#/explore/creek');
   const key = (label:string) => toyButton(page,label).press('Enter');
   const car = toyButton(page,'推车过桥');
   await key('铺上叶子木板');
@@ -102,7 +102,7 @@ test('用键盘任意顺序铺板，轮子在第一处缺口前停下，完成�
 
 test('桥板拖偏后回到手边，落在中间时不会越过尚未铺好的第一块', async ({page}) => {
   await page.emulateMedia({reducedMotion:'reduce'});
-  await page.goto('/#/explore/creek');
+  await page.goto('/?classic=1#/explore/creek');
   const plank = toyButton(page,'铺上叶子木板');
   const stage = page.locator('.motor-stage');
   for(const y of [90,260]){
@@ -122,7 +122,7 @@ test('桥板拖偏后回到手边，落在中间时不会越过尚未铺好的�
 test('溪谷沿用家长选择的全站男声，第一句介绍搭桥和接小熊',async({page})=>{
   await page.goto('/#/parent');
   await page.getByRole('combobox', {name: '全站音色'}).selectOption('male');
-  await page.goto('/#/explore/creek');
+  await page.goto('/?classic=1#/explore/creek');
   await expect(page.locator('.motor-caption')).toContainText('搭桥，开车去接小熊');
   const clip = page.waitForResponse(response => /toy-creek-male(?:-[\w-]+)?\.mp3$/.test(new URL(response.url()).pathname));
   await toyButton(page,'听玩法').click();

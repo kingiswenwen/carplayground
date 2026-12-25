@@ -7,6 +7,10 @@ export async function exportArtwork(creation:Creation){
  const ctx=canvas.getContext('2d');if(!ctx)throw Error('这台浏览器暂时不能导出图片，作品仍保存在车库。');
  ctx.fillStyle=creation.background;ctx.fillRect(0,0,1200,800);
  const car=getDisplayCar(creation.carId);
+ if(creation.proof?.startsWith('data:image/jpeg;base64,/9j/')){
+  const image=new Image();image.src=creation.proof;await image.decode();
+  ctx.drawImage(image,0,30,1200,680)
+ }else{
  if(creation.kind==='poster'){
   if(car){
    const image=new Image();image.crossOrigin='anonymous';image.src=assetUrl(car.game?.side||car.displayImage||car.image);await image.decode();
@@ -32,12 +36,13 @@ export async function exportArtwork(creation:Creation){
    ctx.drawImage(image,mark.x*1200-61,mark.y*800-61,122,122);ctx.restore();
   }else paintMark(ctx,mark,1200,800);
  }
+ }
  const source=car?sources.find(s=>s.id===car.id):undefined,modelCredit=car?(vehicleModel(car.id)?.source||car.modelCredit):undefined,generated=!!car?.game;
  const rendered=car&&content.assets.find(a=>a.id===(car.game?.side||car.displayImage||car.image))?.source?.startsWith('Rendered from');
  ctx.textAlign='left';ctx.fillStyle='#394637';ctx.font='12px sans-serif';
- ctx.fillText(creation.kind==='poster'&&!car?'CarPlayground · 原作品文字与图案':creation.kind==='poster'&&rendered?`3D reference: ${modelCredit?.author||'See source credits'} · ${modelCredit?.license||'See source license'} · game rendering / resize`:creation.kind==='poster'&&generated?'CarPlayground · Original GPT-generated game car; stylized interpretation':creation.kind==='poster'?`Photo reference: ${source?.author||'Calreyn88'} · ${source?.license||'CC BY 4.0'} · GPT Image cutout / composed; derivative retains source license`:'CarPlayground · 自由轮印创作',18,760,1160);
- if(creation.kind==='poster'&&rendered&&modelCredit)ctx.fillText(modelCredit.url,18,781,1160);
- if(creation.kind==='poster'&&car&&!generated)ctx.fillText(source?.page||'https://commons.wikimedia.org/wiki/File:2023_Lamborghini_Revuelto_1.jpg',18,781,1160);
+ ctx.fillText(creation.truck?'汽车小镇 · 原创小车作品':creation.kind==='poster'&&creation.proof&&modelCredit?`3D model: ${modelCredit.author} · ${modelCredit.license} · game rendering / resize`:creation.kind==='poster'&&!car?'CarPlayground · 原作品文字与图案':creation.kind==='poster'&&rendered?`3D reference: ${modelCredit?.author||'See source credits'} · ${modelCredit?.license||'See source license'} · game rendering / resize`:creation.kind==='poster'&&generated?'CarPlayground · Original GPT-generated game car; stylized interpretation':creation.kind==='poster'?`Photo reference: ${source?.author||'Calreyn88'} · ${source?.license||'CC BY 4.0'} · GPT Image cutout / composed; derivative retains source license`:'CarPlayground · 自由轮印创作',18,760,1160);
+ if(!creation.truck&&creation.kind==='poster'&&(rendered||creation.proof)&&modelCredit)ctx.fillText(modelCredit.url,18,781,1160);
+ if(!creation.truck&&!creation.proof&&creation.kind==='poster'&&car&&!generated)ctx.fillText(source?.page||'https://commons.wikimedia.org/wiki/File:2023_Lamborghini_Revuelto_1.jpg',18,781,1160);
  const blob=await new Promise<Blob>((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('图片没有生成，请再试一次。')),'image/png'));
  download(blob,`carplayground-${creation.kind}-${creation.id.slice(-8)}.png`);
 }

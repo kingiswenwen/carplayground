@@ -1,7 +1,7 @@
 import type {Locator} from '@playwright/test';
 
 export function vehiclePixels(canvas:Locator){
-  // Compare the model's rendered pixels without counting the showroom art.
+  // Exclude HTML overlays. The actual plinth and vehicle now share one canvas.
   return canvas.screenshot({style:`
     .vehicle-views, .vehicle-webgl { background: #000 !important; }
     .vehicle-scenery, .vehicle-views::before,

@@ -7,6 +7,7 @@ import type { Connect, Plugin } from 'vite';
 const contentFiles = new Set([
   'r3.json', 'story-books.json', 'vehicle-identities.json', 'retired-car-previews.json',
   'vehicle-models.json', 'vehicle-profiles.json', 'photo-sources.json', 'photo-view-sources.json',
+  'miniature-town.json',
   'viewer-paints.json', // Public, model-material selections for the viewer only.
 ]);
 const moduleExtension = /\.(?:[cm]?js|[cm]?ts|jsx|tsx|css|wasm)$/i;
@@ -53,6 +54,7 @@ function allowedRelative(relative: string, preview: boolean): boolean {
   if (/^src\/assets\/story-books\/[\w-]+\.(?:webp|mp3)$/.test(relative)) return true;
   if (/^src\/assets\/town\/creek-(?:field|mobile)\.webp$/.test(relative)) return true;
   if (/^src\/assets\/voices\/[\w-]+\.mp3$/.test(relative)) return true;
+  if (/^src\/game\/valley\/assets\/[a-z0-9-]+\.(?:webp|glb|mp3)$/.test(relative)) return true;
   if (relative.startsWith('src/')) return moduleExtension.test(relative);
   if (relative.startsWith('content/')) return contentFiles.has(relative.slice(8));
   if (dependency) return dependencyExtension.test(relative);

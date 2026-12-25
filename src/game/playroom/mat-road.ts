@@ -74,3 +74,6 @@ export function travelMat(s: MatState, trip: ReturnType<typeof planMatTrip>, bef
   }
   return state;
 }
+
+// Authoring uses the exact same road samples as tap-to-travel.
+export const matRoadPoints: readonly Readonly<Point>[] = ring;
