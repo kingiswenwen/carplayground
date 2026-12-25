@@ -8,11 +8,12 @@ import {finishToy} from './workshop-helpers';
 test('图标失效仍显示内置画面，地点和玩法可用', async ({page}) => {
   const errors:string[] = [];
   page.on('pageerror', error => errors.push(error.message));
+  await page.route('**/town/diorama-*.webp',route=>route.fulfill({status:503}));
   await page.route('**/play-icons/*.webp', route => route.fulfill({status:503}));
-  await page.goto('/#/explore');
+  await page.goto('/?classic=1#/explore');
   await expect(page.locator('.motor-districts .play-symbol img').first()).toHaveAttribute('src', /^data:image[/]webp;base64,/);
   await expect(page.locator('.motor-districts a')).toHaveCount(6);
-  await page.goto('/#/play/A02');
+  await page.goto('/?classic=1#/play/A02');
   await page.emulateMedia({reducedMotion:'reduce'});
   await finishToy(page, 'A02');
   expect(errors).toEqual([]);

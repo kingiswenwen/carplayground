@@ -13,12 +13,12 @@ test('发布包模型分块损坏时可重试并恢复原模型 @smoke',async({p
 test('儿童页面保留图像入口与直接操作，短标签不替代物体 @smoke',async({page})=>{
  test.setTimeout(90000);await page.setViewportSize({width:390,height:844});
  for(const route of ['/explore','/cars','/cars/CAR01','/garage','/stories/ST01','/play/H03']){
-  await page.goto('/#'+route);
+  await page.goto('/?classic=1#'+route);
   await expect(page.locator('.motor-world,.picture-showroom,.picture-detail,.picture-garage,.picture-story,.motor-room').first()).toBeVisible();
   await expect(page.locator('h1')).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  }
- await page.goto('/#/explore');await page.getByRole('link',{name:'泡泡洗车屋',exact:true}).click();
+ await page.goto('/?classic=1#/explore');await page.getByRole('link',{name:'泡泡洗车屋',exact:true}).click();
  await expect(page.locator('[data-town-place=wash]')).toBeVisible();
  await page.getByRole('link',{name:'泡泡洗车房',exact:true}).click();
  await expect(page.locator('.motor-room')).toHaveAttribute('data-toy','H03');

@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 test('手机返回小镇后保持原街区的位置和键盘焦点', async ({page}) => {
   await page.setViewportSize({width: 390, height: 470});
-  await page.goto('/#/explore');
+  await page.goto('/?classic=1#/explore');
   await page.evaluate(() => document.fonts.ready);
   const place = page.getByRole('navigation', { name: '选择小镇地点' })
     .getByRole('link', { name: '故事画室' });
@@ -20,7 +20,7 @@ test('手机返回小镇后保持原街区的位置和键盘焦点', async ({pag
 });
 
 test('从洗车返回看车时保留筛选', async ({page}) => {
-  await page.goto('/#/cars');
+  await page.goto('/?classic=1#/cars');
   const search = page.getByRole('searchbox', { name: '查找车型或品牌' });
   await search.fill('保时捷');
   await page.getByRole('link', { name: '带它去洗车' }).click();
@@ -31,7 +31,7 @@ test('从洗车返回看车时保留筛选', async ({page}) => {
 
 test('故事返回到原来的活动入口，等异步故事完成后恢复焦点', async ({page}) => {
   await page.setViewportSize({width: 390, height: 650});
-  await page.goto('/#/stories/ST01?step=2');
+  await page.goto('/?classic=1#/stories/ST01?step=2');
   const invitation = page.getByRole('link', { name: /一起玩/ });
   await invitation.focus();
   await invitation.press('Enter');
@@ -42,7 +42,7 @@ test('故事返回到原来的活动入口，等异步故事完成后恢复焦�
 });
 
 test('从故事画室进入玩法，沿途返回仍停在原来的书上', async ({page}) => {
-  await page.goto('/#/explore/studio');
+  await page.goto('/?classic=1#/explore/studio');
   const book = page.getByRole('link', {name: '追上那只风筝', exact: true});
   await book.click();
   await page.getByRole('button', {name: '下一幕', exact: true}).click();
@@ -57,7 +57,7 @@ test('从故事画室进入玩法，沿途返回仍停在原来的书上', async
 });
 
 test('玩法刷新后回到出发时的故事幕，保留故事画室入口', async ({page}) => {
-  await page.goto('/#/stories/ST01?step=1&origin=studio');
+  await page.goto('/?classic=1#/stories/ST01?step=1&origin=studio');
   await expect(page.locator('.picture-story')).toHaveAttribute('data-save', 'saved');
   await page.getByRole('button', {name: '先往下看', exact: true}).click();
   await expect(page.locator('.picture-story')).toHaveAttribute('data-frame', '2');
@@ -76,7 +76,7 @@ test('三个故事的两种选择都带到不同试玩，刷新后仍记得选�
     ['ST03', '用车灯照弯道', 'S02', '用轮印画记号', 'A02'],
   ];
   for (const [story, left, leftMission, right, rightMission] of branches) {
-    await page.goto(`/#/stories/${story}?step=1`);
+    await page.goto(`/?classic=1#/stories/${story}?step=1`);
     await page.getByRole('link', {name: left, exact: true}).click();
     await expect(page.locator('.motor-room')).toHaveAttribute('data-toy', leftMission);
     await page.getByRole('link', {name: '回到故事', exact: true}).click();

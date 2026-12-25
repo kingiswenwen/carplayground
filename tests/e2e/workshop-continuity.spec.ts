@@ -18,7 +18,7 @@ async function failWrites(page: Page, store: string) {
 test('初次建档失败可恢复，下一站保留同一辆车和上一站结果 @smoke', async ({page}) => {
   await failWrites(page, 'sessions');
   await page.emulateMedia({reducedMotion: 'reduce'});
-  await page.goto('/#/play/A01?car=CAR03');
+  await page.goto('/?classic=1#/play/A01?car=CAR03');
   await finishToy(page, 'A01');
   const retry = page.getByRole('button', {name: '重试保存本次记录', exact: true});
   await expect(retry).toBeVisible();
@@ -40,7 +40,7 @@ test('初次建档失败可恢复，下一站保留同一辆车和上一站结�
 
 test('家长观察写入失败保留文字，保存后可以继续原题 @smoke', async ({page}) => {
   await failWrites(page, 'observations');
-  await page.goto('/#/play/C01');
+  await page.goto('/?classic=1#/play/C01');
   await page.getByText('家长陪玩笔记', {exact: true}).click();
   const input = page.getByRole('textbox', {name: '记下孩子的发现'});
   await input.fill('转弯时需要多一点地方');
@@ -57,7 +57,7 @@ test('家长观察写入失败保留文字，保存后可以继续原题 @smoke'
 test('作品写入失败、重试、打开车库并导出原来的海报 @smoke', async ({page}) => {
   await failWrites(page, 'creations');
   await page.emulateMedia({reducedMotion: 'reduce'});
-  await page.goto('/#/play/A01?car=CAR03');
+  await page.goto('/?classic=1#/play/A01?car=CAR03');
   await toyButton(page,'在纸上印图案').click();
   await toyButton(page,'拍照存进车库').click();
   const retry = toyButton(page, '重试保存作品');
@@ -78,7 +78,7 @@ test('作品写入失败、重试、打开车库并导出原来的海报 @smoke'
 
 test('儿童从故事完成试玩回到下一幕，刷新后继续故事 @smoke', async ({page}) => {
   await page.emulateMedia({reducedMotion: 'reduce'});
-  await page.goto('/#/stories/ST01?step=1&origin=studio');
+  await page.goto('/?classic=1#/stories/ST01?step=1&origin=studio');
   await page.getByRole('link', {name: '跟着红飘带', exact: true}).click();
   const book = getStoryBook('ST01')!;
   const choice = getStoryChoice(book, 'ribbon')!;
@@ -97,7 +97,7 @@ test('儿童从故事完成试玩回到下一幕，刷新后继续故事 @smoke'
 test('转动设备保留停靠位置，鸭子过街后再推车 @smoke', async ({page}) => {
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.setViewportSize({width:320,height:720});
-  await page.goto('/#/play/dispatch');
+  await page.goto('/?classic=1#/play/dispatch');
   const car = toyButton(page,'推小车过路口');
   await car.click();
   for (const viewport of [{width:720,height:320},{width:320,height:720}]) {
@@ -112,7 +112,7 @@ test('转动设备保留停靠位置，鸭子过街后再推车 @smoke', async (
 });
 
 test('两个轮胎都装好才能试跑，重玩可以换顺序 @smoke', async ({page}) => {
-  await page.goto('/#/play/T04?car=CAR03');
+  await page.goto('/?classic=1#/play/T04?car=CAR03');
   const run = toyButton(page,'让小车试跑');
   await toyButton(page,'装上第1个轮胎').click();
   await expect(run).toHaveCount(0);
@@ -124,7 +124,7 @@ test('两个轮胎都装好才能试跑，重玩可以换顺序 @smoke', async (
 
 test('轮印画室保留离开前的手绘曲线，再保存只更新同一张画', async ({page}) => {
   await page.emulateMedia({reducedMotion: 'reduce'});
-  await page.goto('/#/play/A02?car=CAR03');
+  await page.goto('/?classic=1#/play/A02?car=CAR03');
   const track = page.locator('.motor-stage');
   const paper = await track.boundingBox();
   if (!paper) throw new Error('画纸需要可见');
@@ -161,7 +161,7 @@ test.describe('手机拖动', () => {
 
   test('真实触控拖车跟手，取消后停在原处，再拖可以继续 @smoke', async ({page, browserName}) => {
     test.skip(browserName !== 'chromium', 'Uses Chromium native touch events');
-    await page.goto('/#/play/M01');
+    await page.goto('/?classic=1#/play/M01');
     const board = page.locator('.motor-stage');
     const vehicle = toyButton(page,'送星星车回家').locator('..');
     const car = await vehicle.locator('.toy-focus').boundingBox();

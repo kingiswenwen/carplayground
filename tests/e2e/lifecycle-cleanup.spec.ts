@@ -13,7 +13,11 @@ async function listenerCounter(page:Page){
 // CDP is Chromium-only. The standard Firefox/WebKit smoke filters intentionally
 // do not collect this diagnostic; their interaction regressions run separately.
 for(const [kind,rounds] of [['play',20],['viewer',10]] as const)test(`${kind} 反复进入退出不残留文档或窗口监听器 @lifecycle-chromium`,async({page})=>{
- test.setTimeout(180000);
+ // Keep every round and the first-frame checks, but bound the render surface
+ // when the browser is running on a software WebGL device.
+ test.setTimeout(60000 + rounds * 45000);
+ await page.setViewportSize({width:390,height:700});
+ await page.emulateMedia({reducedMotion:'reduce'});
  const valley = (place: 'fork' | 'M01') =>
   page.locator(`.valley[data-ready="true"] canvas.valley-play[data-place="${place}"][data-ready="true"]`);
  await page.goto('/#/explore');

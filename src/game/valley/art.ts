@@ -296,7 +296,10 @@ export async function art(w: World) {
   function keyMove(key: string) {
     const dx = key === 'ArrowRight' ? 0.495 : key === 'ArrowLeft' ? -0.495 : 0,
       dz = key === 'ArrowUp' ? -0.495 : key === 'ArrowDown' ? 0.495 : 0;
-    const v = worktop.worldToLocal(car.group.position.clone().add(vec(dx, 0, dz)));
+    // The mesh is updated on the next frame. Start from the last input so
+    // repeated keys accumulate even when several arrive before that frame.
+    const current = worktop.localToWorld(vec(x, thickness, z));
+    const v = worktop.worldToLocal(current.add(vec(dx, 0, dz)));
     paintTo(vec(clamp(v.x, -5.123, 5.123), thickness, clamp(v.z, -2.61, 2.61)), true);
   }
   w.bind({

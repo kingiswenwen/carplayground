@@ -8,7 +8,7 @@ for (const book of storyBooks) {
     test(`${book.id} ${choice.label} 的旁白跟着玩具推进，回到分支结尾`, async ({page}) => {
       await page.setViewportSize({width: 320, height: 720});
       await page.emulateMedia({reducedMotion: 'reduce'});
-      await page.goto(`/#/stories/${book.id}?step=1&origin=studio`);
+      await page.goto(`/?classic=1#/stories/${book.id}?step=1&origin=studio`);
       await page.getByRole('link', {name: choice.label, exact: true}).click();
       const caption = page.locator('.motor-caption');
       await expect(caption).toHaveAttribute('data-story-stage', 'intro');
@@ -66,7 +66,7 @@ test('只打开带结尾参数的链接，故事不会把未做的事情算作�
 test('从共享的非默认试玩返回后，仍然打开对应故事分支', async ({page}) => {
   const book = storyBooks[2];
   const choice = book.choices[0];
-  await page.goto(`/#/play/${choice.activity}?story=${book.id}&step=2&choice=${choice.id}`);
+  await page.goto(`/?classic=1#/play/${choice.activity}?story=${book.id}&step=2&choice=${choice.id}`);
   await page.getByRole('link', {name: '回到故事', exact: true}).click();
   await expect(page.locator('.storybook-page h2')).toHaveText(choice.result.title);
   await expect(page.getByRole('link', {name: /一起玩/})).toHaveAttribute('href', new RegExp(`/play/${choice.activity}\\?`));
@@ -74,7 +74,7 @@ test('从共享的非默认试玩返回后，仍然打开对应故事分支', as
 
 test('地图预览最近的故事，画室完整书架自动列出新增绘本', async ({page}) => {
   await page.setViewportSize({width: 390, height: 844});
-  await page.goto('/#/explore');
+  await page.goto('/?classic=1#/explore');
   const shelf = page.getByRole('region', {name: '小镇故事'});
   await expect(shelf.locator('.town-story-book')).toHaveCount(Math.min(3, storyBooks.length));
   await shelf.getByRole('link', {name: '全部故事', exact: true}).click();
@@ -92,7 +92,7 @@ test('地图预览最近的故事，画室完整书架自动列出新增绘本',
 test('先装彩纸时小车停在雨棚下，撑伞后才继续，卸下彩纸才算送到', async ({page}) => {
   await page.setViewportSize({width: 320, height: 720});
   await page.emulateMedia({reducedMotion: 'reduce'});
-  await page.goto('/#/stories/ST04?step=1');
+  await page.goto('/?classic=1#/stories/ST04?step=1');
   const branch = storyBooks[3].choices[0];
   await page.getByRole('link', {name: branch.label, exact: true}).click();
   const caption = page.locator('.motor-caption');

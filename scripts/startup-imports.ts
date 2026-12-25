@@ -30,7 +30,8 @@ export function startupImports():Plugin {
    }
    const startup=`const routes=${JSON.stringify(routes)};
 const path=(location.hash.slice(1).split('?')[0]||'/explore').replace(/\\/+$/,'')||'/explore';
-const route=(path.startsWith('/explore')||path.startsWith('/play/'))&&!new URLSearchParams(location.hash.split('?')[1]).has('classic')?'Valley':path==='/welcome'||path.startsWith('/cars')||path==='/garage'?'Browse':path.startsWith('/play/')&&new URLSearchParams(location.hash.split('?')[1]).has('story')?'':path.startsWith('/play/')||path==='/explore/creek'?'Playroom':path.startsWith('/explore')?'World':path.startsWith('/stories/')?'Stories':path==='/parent'?'Parent':'';
+const classic=new URLSearchParams(location.search).get('classic')==='1'||new URLSearchParams(location.hash.split('?')[1]).has('classic');
+const route=(path.startsWith('/explore')||path.startsWith('/play/'))&&!classic?'Valley':path==='/welcome'||path.startsWith('/cars')||path==='/garage'?'Browse':path.startsWith('/play/')&&new URLSearchParams(location.hash.split('?')[1]).has('story')?'':path.startsWith('/play/')||path==='/explore/creek'?'Playroom':path.startsWith('/explore')?'World':path.startsWith('/stories/')?'Stories':path==='/parent'?'Parent':'';
 for(const url of routes[route]||[])import(url).catch(()=>{});`;
    // Run before the entry module, while keeping the encoding declaration first.
    return html.replace(/(<meta\s+charset=["'][^"']+["']\s*\/?>)/i,tag=>`${tag}\n<script type="module">${startup}</script>`);

@@ -27,7 +27,7 @@ test('静音故事可主动听当前幕，从第一幕从头听也会重新播�
 });
 
 test('家长试听可以停止，退出入口回到原按钮，试听保持原静音设置',async({page})=>{
- await page.goto('/#/explore');
+ await page.goto('/?classic=1#/explore');
  const gate=page.getByRole('button',{name:/家长设置/});
  await gate.click();
  await page.getByRole('dialog',{name:'请家长来看看'}).press('Escape');
@@ -46,7 +46,7 @@ test('家长试听可以停止，退出入口回到原按钮，试听保持原�
 });
 
 test('独立游戏使用固定录音，静音时能主动听完并继续操作', async ({page}) => {
-  await page.goto('/#/play/H01?car=CAR01');
+  await page.goto('/?classic=1#/play/H01?car=CAR01');
   const guide = page.getByRole('button', {name: '听玩法', exact: true});
   await expect(guide).toBeVisible();
   const recording = page.waitForRequest(request => /toy-H01(?:-[\w-]+)?\.mp3$/.test(new URL(request.url()).pathname));
@@ -60,7 +60,7 @@ test('独立游戏使用固定录音，静音时能主动听完并继续操作',
 
 test('故事玩具可以边听边操作，旁白等当前一句播完再更新', async ({page}) => {
   await page.emulateMedia({reducedMotion: 'reduce'});
-  await page.goto('/#/stories/ST03?step=1');
+  await page.goto('/?classic=1#/stories/ST03?step=1');
   const sound = page.getByRole('button', {name: '开启声音', exact: true});
   await sound.click();
   const intro = page.waitForRequest(request => /scene-ST03-beam-intro(?:-[\w-]+)?\.mp3$/.test(new URL(request.url()).pathname));
@@ -92,7 +92,7 @@ test('全站男声设置刷新后贯穿绘本、游戏、车型与车名，切�
   };
   await page.goto('/#/stories/ST01');
   await verifyPlayback('听这一幕', /reader-ST01-0-male(?:-[\w-]+)?\.mp3$/);
-  await page.goto('/#/play/H01?car=CAR01');
+  await page.goto('/?classic=1#/play/H01?car=CAR01');
   await verifyPlayback('听玩法', /toy-H01-male(?:-[\w-]{8})?\.mp3$/);
   await page.goto('/#/cars/CAR165');
   await verifyPlayback('听车身类型：小型掀背车', /type-5c0f-578b-6380-80cc-8f66-male(?:-[\w-]+)?\.mp3$/);

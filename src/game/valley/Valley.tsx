@@ -12,7 +12,7 @@ import {atlas} from './atlas';
 import {fork} from './fork';
 import {wash} from './wash';
 import {tow} from './tow';
-import {lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type RefObject} from 'react';
+import {useEffect, useLayoutEffect, useRef, useState, type RefObject} from 'react';
 import {
   Pause,
   Play,
@@ -55,12 +55,19 @@ type Props = {
   selected?: string | null;
   sourceCar: string;
   backHref: string;
+  backLabel?: string;
+  backVia?: string;
   continueHref?: string;
   storyPlay?: StoryPlay;
   beforeLeave: RefObject<TownLeaveGuard | null>;
 };
-const Library = lazy(() => import('../../pages/World').then((m) => ({default: m.World})));
-const Fallback = lazy(() => import('../../pages/Playroom').then((m) => ({default: m.Playroom})));
+function openCompatiblePage() {
+  // Keep the chosen mode through story, garage and activity links without
+  // leaving a device-wide preference behind for subsequent visits.
+  const url = new URL(window.location.href);
+  url.searchParams.set('classic', '1');
+  window.location.replace(url.href);
+}
 
 function Journal({
   result,
@@ -133,6 +140,8 @@ function Visit({
   selected,
   sourceCar,
   backHref,
+  backLabel,
+  backVia,
   storyPlay,
   continueHref,
   beforeLeave,
@@ -143,8 +152,7 @@ function Visit({
     keys = useRef<HTMLDivElement>(null);
   const instance = useRef<World | null>(null);
   const [ready, setReady] = useState(false),
-    [error, setError] = useState(false),
-    [classic, setClassic] = useState(false);
+    [error, setError] = useState(false);
   const [paused, setPaused] = useState(false),
     [family, setFamily] = useState(false),
     [note, say] = useState('');
@@ -195,16 +203,13 @@ function Visit({
   };
   useLayoutEffect(() => {
     const prev = document.documentElement.style.overflow;
-    if (!classic) {
-      document.documentElement.style.overflow = 'hidden';
-      window.scrollTo(0, 0);
-    }
+    document.documentElement.style.overflow = 'hidden';
+    window.scrollTo(0, 0);
     return () => {
       document.documentElement.style.overflow = prev;
     };
-  }, [classic]);
+  }, []);
   useEffect(() => {
-    if (classic) return;
     beforeLeave.current = {
       request: (proceed, stay) => {
         if (!leavingDirty.current) return false;
@@ -221,9 +226,9 @@ function Visit({
       document.removeEventListener('keydown', onkey);
       beforeLeave.current = null;
     };
-  }, [beforeLeave, classic, leave, family]);
+  }, [beforeLeave, leave, family]);
   useEffect(() => {
-    if (classic || error) return;
+    if (error) return;
     let live = true,
       r: Renderer | undefined,
       w: World | undefined;
@@ -326,7 +331,7 @@ function Visit({
       if (r) releaseRenderer(r);
       instance.current = null;
     };
-  }, [classic, error]);
+  }, [error]);
   useLayoutEffect(() => {
     const hold = paused || !!leave;
     instance.current?.pause(hold);
@@ -334,24 +339,6 @@ function Visit({
     if (hold && !d?.open) d?.showModal();
     if (!hold && d?.open) d.close();
   }, [paused, leave, ready]);
-  if (classic)
-    return (
-      <Suspense>
-        {isToy(id) ? (
-          <Fallback
-            id={id}
-            carId={sourceCar}
-            settings={settings}
-            backHref={backHref}
-            storyPlay={storyPlay}
-            continueHref={continueHref}
-            leaveGuard={beforeLeave}
-          />
-        ) : (
-          <Library sound={settings.sound} />
-        )}
-      </Suspense>
-    );
   const cancelLeave = () => {
     leave?.stay();
     confirmLeave(undefined);
@@ -466,7 +453,9 @@ function Visit({
             <a
               className="valley-disc"
               href={back}
-              aria-label={storyPlay ? '回到故事' : '回到小镇'}
+              data-town-back
+              data-town-back-via={backVia}
+              aria-label={backLabel ?? '回到小镇'}
               onClick={() => setPaused(false)}
             >
               {storyPlay ? <BookOpen /> : <House />}
@@ -540,7 +529,7 @@ function Visit({
           <TriangleAlert />
           <p>立体场景没能打开。</p>
           <button onClick={restart}>再试一次</button>
-          <button onClick={() => setClassic(true)}>使用兼容模式</button>
+          <button onClick={openCompatiblePage}>使用兼容模式</button>
         </div>
       )}
     </main>

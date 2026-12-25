@@ -13,7 +13,8 @@ test('@smoke 首次加载只显示小车，不闪出浏览器说明或重试提�
     await expect(page.locator('#entry-retry')).toBeHidden();
     await expect.poll(() => page.locator('body').innerText()).toBe('');
   } finally { release(); }
-  await expect(page.getByRole('link', {name: '泡泡洗车屋', exact: true})).toBeVisible();
+  await expect(page.locator('.valley[data-ready=true] canvas[data-place=fork]')).toBeVisible({timeout: 30000});
+  await expect(page.getByRole('button', {name: '打开路边小镇地图，去别的地方', exact: true})).toBeAttached();
   await expect(page.locator('#entry-loading')).toHaveCount(0);
 });
 
@@ -44,6 +45,7 @@ test(`@smoke 入口脚本网络失败后可在原地址重试 ${entry}`, async (
   await expect(page.locator('#entry-loading')).toBeHidden();
   unavailable = false;
   await page.getByRole('link', {name: '重新打开汽车小镇', exact: true}).click();
-  await expect(page.getByRole('link', {name: '泡泡洗车屋', exact: true})).toBeVisible();
+  await expect(page.locator('.valley[data-ready=true] canvas[data-place=fork]')).toBeVisible({timeout: 30000});
+  await expect(page.getByRole('button', {name: '打开路边小镇地图，去别的地方', exact: true})).toBeAttached();
 });
 }

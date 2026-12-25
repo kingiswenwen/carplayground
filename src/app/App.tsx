@@ -71,11 +71,15 @@ export default function App(){const[parentGate,setParentGate]=useState(false);co
  const creek=path==='/explore/creek';
  const backLabel=backStory?'回到故事':fromCars?'回到选车':from==='/garage'?'回车库':undefined;
  const activeNav=(path==='/garage'||detailCar&&from==='/garage')?'garage':parts[1]==='explore'||parts[1]==='play'||parts[1]==='stories'?'explore':parts[1]==='cars'||path==='/welcome'?'cars':undefined;const stopHold=()=>clearTimeout(holdTimer.current);
+ // A query before the hash selects the compatibility UI for this tab's navigation.
+ // The hash-local flag still limits the switch to one scene.
+ const classic=new URLSearchParams(location.search).get('classic')==='1'||params.has('classic');
  const valley=routeToValley(path);
- if (valley && !params.has('classic')) {
+ if (valley && !classic) {
   return <PageRecovery key={route}><Suspense fallback={<div role="status" aria-label="正在出发" style={{position:'fixed',inset:0,background:'#1a5244'}}/>}>
    {loaded&&<Valley id={valley} route={route} settings={settings} change={updateSettings}
     selected={params.get('car')} sourceCar={requestedCar?.id??'CAR01'} backHref={backHref}
+    backLabel={backLabel} backVia={backStoryVia}
     continueHref={continueStory} storyPlay={storyPlay} beforeLeave={beforeLeave}/>}
   </Suspense></PageRecovery>;
  }

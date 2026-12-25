@@ -12,7 +12,7 @@ function setup(page: Page) {
   async function start(bookId: string, choiceId: string) {
     const book = getStoryBook(bookId)!;
     const choice = book.choices.find(item => item.id === choiceId)!;
-    await page.goto(`/#/stories/${bookId}?step=1&origin=studio`);
+    await page.goto(`/?classic=1#/stories/${bookId}?step=1&origin=studio`);
     await page.getByRole('link', {name: choice.label, exact: true}).tap();
     await expect(board).toBeInViewport({ratio: .98});
     await page.addStyleTag({content: '.motor-room-head h1,.motor-kicker,.motor-caption strong{color:transparent!important}'});
@@ -195,7 +195,7 @@ for (const voice of ['female', 'male'] as const) {
     for (const id of ['ST07', 'ST08', 'ST09']) {
       const book = getStoryBook(id)!;
       for (const choice of book.choices) {
-        await page.goto(`/#/stories/${id}?step=1&origin=studio`);
+        await page.goto(`/?classic=1#/stories/${id}?step=1&origin=studio`);
         await page.getByRole('link', {name: choice.label, exact: true}).tap();
         const suffix = voice === 'male' ? '-male' : '';
         const pattern = new RegExp(`/scene-${id}-${choice.id}-intro${suffix}(?:-[\\w-]{8})?\\.mp3$`);
@@ -224,7 +224,7 @@ for (const [bookId, id, first, last] of newRoutes) {
     const book = getStoryBook(bookId)!;
     const choice = book.choices.find(option => option.id === id)!;
     const {board, action, finish, checkEnding} = setup(page);
-    await page.goto('/#/explore/studio');
+    await page.goto('/?classic=1#/explore/studio');
     await page.locator(`a[href^="#/stories/${bookId}?"]`).tap();
     await page.getByRole('button', {name: '下一幕'}).tap();
     await page.getByRole('link', {name: choice.label, exact: true}).tap();
