@@ -31,11 +31,12 @@ credentials*.json
 *credentials*.json
 .private/
 
-# Local Xcode state and reproducible offline app data
+# Rebuild the shared 3D game's offline files from source.
 xcuserdata/
 DerivedData/
+ios/Site/
+ios/.build-site-*/
+# Leftovers from older local builds must never enter the index.
 ios/TownContent/
 ios/Assets.xcassets/AppIcon.appiconset/AppIcon.png
-
-# Rebuild the offline valley wrapper payload from the current web app.
 platforms/ipad/Site/

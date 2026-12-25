@@ -56,4 +56,4 @@ jobs:
           [[ "$TAG" =~ ^ios-v[0-9]+\.[0-9]+\.[0-9]+$ ]]
           sha256sum -c SHA256.txt
           test "$(gh release view "$TAG" --json isDraft --jq .isDraft)" = true
-          gh release upload "$TAG" CarTown-Xcode.zip SHA256.txt Install.txt iPad.jpg iPhone.jpg
+          gh release upload "$TAG" CarTown-Xcode.zip SHA256.txt

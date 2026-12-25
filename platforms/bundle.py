@@ -49,6 +49,42 @@ def archive(file, folder, candidates):
             raise RuntimeError("Damaged archive")
 
 
+def stage_ios(destination: Path, game: Path, *, preview: bool = False) -> None:
+    """Both distributions use the same app, icons, UI tests and offline game."""
+    project = APP / "ios"
+    files = list(payload(game))
+    if not any(name.startswith("assets/valley/pickup-") for _, name in files):
+        raise RuntimeError("Build the 3D town first")
+    if 'src="./assets/' not in (game / "index.html").read_text(encoding="utf-8"):
+        raise RuntimeError("Expected a local web build, not a hosted release")
+    destination.mkdir(parents=True, exist_ok=False)
+    for name in (
+        "Sources/CarTown.swift", "Tests/Smoke.swift", "PrivacyInfo.xcprivacy",
+        "Assets.xcassets/Contents.json",
+        "Assets.xcassets/TownIcon.appiconset/Contents.json",
+        "Assets.xcassets/TownIcon.appiconset/AppIcon.png",
+        "CarTown.xcodeproj/project.pbxproj",
+        "CarTown.xcodeproj/xcshareddata/xcschemes/CarTown.xcscheme",
+    ):
+        source = project / name
+        if not source.is_file() or source.is_symlink():
+            raise RuntimeError("Missing iOS source " + name)
+        # Preserve the independent preview install and the tester's existing scheme.
+        target = destination / (name.replace("CarTown", "CarTownTry") if preview else name)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        if preview and source.suffix in {".pbxproj", ".xcscheme"}:
+            spec = source.read_text(encoding="utf-8")
+            spec = spec.replace("cn.wynsunny.CarTown.home$(DEVELOPMENT_TEAM)", "dev.cartown.valley.local")
+            spec = spec.replace("cn.wynsunny.CarTownUITests", "dev.cartown.valley.local.tests")
+            target.write_text(spec.replace("CarTown", "CarTownTry"), encoding="utf-8")
+        else:
+            shutil.copy2(source, target)
+    for source, name in files:
+        target = destination / "Site" / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source, target)
+
+
 def verify(reference, folder, simulator_site=None):
     actual = {k: digest(p) for p, k in payload(reference)}
     if "index.html" not in actual or not any(k.startswith("assets/valley/pickup-") for k in actual):
@@ -88,14 +124,12 @@ def main():
         ap.error("Run npm run build")
     target.mkdir(exist_ok=False, parents=True)
     work = target / "local-work"
-    site = work / "ipad" / "Site"
-    for name in ("web", "ipad"):
-        shutil.copytree(BASE / name, work / name, ignore=shutil.ignore_patterns("Site", "xcuserdata", "project.xcworkspace", ".DS_Store"))
+    stage_ios(work / "ipad", dist, preview=True)
+    shutil.copytree(BASE / "web", work / "web", ignore=shutil.ignore_patterns("dist", "__pycache__", ".DS_Store"))
     for source, key in payload(dist):
-        for root in [site, work / "web" / "dist"]:
-            dest = root / key
-            dest.parent.mkdir(exist_ok=True, parents=True)
-            shutil.copy2(source, dest)
+        dest = work / "web" / "dist" / key
+        dest.parent.mkdir(exist_ok=True, parents=True)
+        shutil.copy2(source, dest)
     signed = a.apk
     if signed is None:
         subprocess.run(["bash", str(BASE / "android" / "build.sh"), str(dist), str(work / "apk")], check=True)

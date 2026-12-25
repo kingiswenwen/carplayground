@@ -1,295 +1,134 @@
 import XCTest
-import UIKit
 
-final class CarTownSmoke: XCTestCase {
-  private let app = XCUIApplication()
-  @discardableResult
-  private func record(_ name: String) -> XCUIScreenshot {
-    let screen = XCUIScreen.main.screenshot()
-    let shot = XCTAttachment(screenshot: screen)
-    shot.name = name
-    shot.lifetime = .keepAlways
-    add(shot)
-    return screen
-  }
+@MainActor
+final class GameCheck: XCTestCase {
+    private let app = XCUIApplication()
+    private let pause = "暂停"
+    private let bridge = "开到溪边，让船过桥"
+    private let parking = "开到双门车库停车"
+    private let map = "打开路边小镇地图，去别的地方"
 
-  @MainActor
-  private func press(_ name: String) {
-    let target = app.buttons[name].firstMatch
-    XCTAssertTrue(target.waitForExistence(timeout: 15), name)
-    target.tap()
-  }
-
-  @MainActor
-  private func launch() {
-    continueAfterFailure = false
-    app.launchArguments = ["-AppleLanguages", "(zh-Hans)", "-AppleLocale", "zh_CN"]
-    app.launch()
-    XCUIDevice.shared.orientation = .portrait
-    XCTAssertTrue(app.buttons["分苹果"].waitForExistence(timeout: 30))
-  }
-
-  @MainActor
-  func testPicnic() {
-    launch()
-    record("welcome")
-    press("分苹果")
-    record("fruit")
-    press("点小车拿苹果")
-    press("点盘子分苹果")
-    XCTAssertTrue(app.staticTexts["还有空盘子"].waitForExistence(timeout: 4))
-    record("few")
-    press("添一个")
-    press("分给小鸭")
-    press("下一幕")
-    press("添一个")
-    press("分给小鸭")
-    sleep(1)
-    record("add")
-    press("下一幕")
-    press("分给小鸭")
-    XCTAssertTrue(app.staticTexts["篮子里还有哦"].waitForExistence(timeout: 4))
-    record("extra")
-    press("送回苹果")
-    press("分给小鸭")
-    sleep(1)
-    record("subtract")
-    press("下一幕")
-    let tints = ["Red": "红色气球", "Blue": "蓝色气球", "Yellow": "黄色气球"]
-    for i in 0..<3 {
-      let label = app.staticTexts.matching(NSPredicate(format: "label IN %@", Array(tints.keys)))
-        .firstMatch
-      XCTAssertTrue(label.waitForExistence(timeout: 6))
-      guard let correct = tints[label.label] else { return XCTFail("Missing color cue") }
-      if i == 0 {
-        record("listen")
-        press(correct == "红色气球" ? "蓝色气球" : "红色气球")
-        record("hint")
-      }
-      press(correct)
-      sleep(1)
+    private func shot(_ name: String) {
+        let proof = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        proof.name = name
+        proof.lifetime = .keepAlways
+        add(proof)
     }
-    record("decorated")
-    press("下一幕")
-    sleep(1)
-    record("portrait")
-    XCUIDevice.shared.orientation = .landscapeLeft
-    record("hill")
-    press("低处出发")
-    XCTAssertTrue(app.staticTexts["再试试高处"].waitForExistence(timeout: 7))
-    record("low")
-    press("高处出发")
-    XCTAssertTrue(app.staticTexts["哪边滑得远？"].waitForExistence(timeout: 8))
-    record("compare")
-    press("低处出发")
-    sleep(3)
-    XCTAssertFalse(app.buttons["回到首页"].exists)
-    press("高处出发")
-    XCTAssertTrue(app.buttons["回到首页"].waitForExistence(timeout: 8))
-    record("birthday")
-    press("回到首页")
-    XCUIDevice.shared.orientation = .portrait
-  }
 
-  @MainActor
-  func testRampRotation() {
-    launch()
-    press("送蛋糕")
-    sleep(1)
-    record("portrait")
-    XCUIDevice.shared.orientation = .landscapeLeft
-    sleep(1)
-    record("hill")
-    press("高处出发")
-    XCTAssertTrue(app.staticTexts["再试试低处"].waitForExistence(timeout:8))
-    press("低处出发")
-    XCTAssertTrue(app.staticTexts["哪边滑得远？"].waitForExistence(timeout:8))
-    record("compare")
-    XCUIDevice.shared.orientation = .portrait
-    press("高处出发")
-    XCTAssertTrue(app.buttons["回到首页"].waitForExistence(timeout:8))
-    record("birthday")
-    press("回到首页")
-  }
-
-  @MainActor
-  func testControls() {
-    launch()
-    press("我的小镇")
-    press("明亮 · Vivian")
-    press("试听故事和英语")
-    press("轻快 · Serena")
-    record("voices")
-    press("完成")
-    press("送蛋糕")
-    press("静音")
-    press("高处出发")
-    press("回小镇")
-    press("找气球")
-    press("开启声音")
-    press("回小镇")
-    press("车库")
-    press("保时捷 911 GT3 RS")
-    press("开这辆车去玩")
-    XCTAssertTrue(app.buttons["找气球"].waitForExistence(timeout: 15))
-    record("car2")
-    press("车库")
-    press("兰博基尼 Revuelto")
-    press("开这辆车去玩")
-  }
-
-  @MainActor
-  func testGarage() {
-    launch()
-    press("车库")
-    press("兰博基尼 Revuelto")
-    let model = app.descendants(matching: .any).matching(
-      NSPredicate(format: "label BEGINSWITH '立体汽车'")
-    ).firstMatch
-    XCTAssertTrue(model.waitForExistence(timeout: 30))
-    model.swipeLeft()
-    press("红色")
-    record("palette")
-    let hue = app.descendants(matching: .any).matching(NSPredicate(format: "label == '色相'"))
-      .firstMatch
-    XCTAssertTrue(hue.exists)
-    hue.coordinate(withNormalizedOffset: CGVector(dx: 0.56, dy: 0.5)).tap()
-    press("金属漆")
-    record("paint")
-    if !app.buttons["取消收藏"].exists { press("收藏") }
-    press("开这辆车去玩")
-    XCTAssertTrue(app.buttons["分苹果"].waitForExistence(timeout: 12))
-    record("custom")
-    app.terminate()
-    launch()
-    press("车库")
-    press("兰博基尼 Revuelto")
-    XCTAssertTrue(app.buttons["取消收藏"].waitForExistence(timeout: 12))
-    XCTAssertTrue(app.buttons["金属漆"].waitForExistence(timeout: 12))
-    XCTAssertTrue(app.buttons["金属漆"].isSelected)
-    press("原车颜色")
-    press("取消收藏")
-    press("开这辆车去玩")
-  }
-}
-
-// Stable, original-paint views for comparing camera and lighting changes.
-// Run on a fresh simulator so saved paint and motion settings are reproducible.
-extension CarTownSmoke {
-  @MainActor
-  func testExhibitViews() {
-    launch()
-    press("我的小镇")
-    let quiet = app.switches["减少动态效果"].firstMatch
-    let changeMotion = quiet.exists && quiet.value as? String == "0"
-    if changeMotion { quiet.tap() }
-    press("完成")
-    press("车库")
-    press("兰博基尼 Revuelto")
-    press("开这辆车去玩")
-    XCTAssertTrue(app.buttons["分苹果"].waitForExistence(timeout: 30))
-    sleep(1)
-    record("home")
-    XCUIDevice.shared.orientation = .landscapeLeft
-    sleep(1)
-    record("home-wide")
-    XCUIDevice.shared.orientation = .portrait
-    press("车库")
-    for (name, key) in [("兰博基尼 Revuelto", "CAR01"), ("保时捷 911 GT3 RS", "CAR03")] {
-      press(name)
-      let model = app.descendants(matching: .any).matching(
-        NSPredicate(format: "label BEGINSWITH '立体汽车'")
-      ).firstMatch
-      XCTAssertTrue(model.waitForExistence(timeout: 30))
-      sleep(1)
-      record(key)
-      XCUIDevice.shared.orientation = .landscapeLeft
-      sleep(1)
-      record(key + "-wide")
-      XCUIDevice.shared.orientation = .portrait
-      press("关闭")
+    private func find(_ title: String, timeout: TimeInterval = 60) throws -> XCUIElement {
+        let element = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label == %@", title)).firstMatch
+        guard element.waitForExistence(timeout: timeout) else {
+            shot("missing-" + title)
+            XCTFail("没有找到当前场景的控件或结果 " + title)
+            throw NSError(domain: "GameCheck", code: 1)
+        }
+        return element
     }
-    press("兰博基尼 Revuelto")
-    press("开这辆车去玩")
-    press("我的小镇")
-    if changeMotion { quiet.tap() }
-    press("完成")
-  }
-}
 
-extension CarTownSmoke {
-  @MainActor
-  func testFirstInteractiveFrame() {
-    let options = XCTMeasureOptions()
-    options.iterationCount = 4
-    let metric = XCTApplicationLaunchMetric(waitUntilResponsive: true)
-    measure(metrics:[metric],options:options) {
-      app.launchArguments = ["-AppleLanguages","(zh-Hans)","-AppleLocale","zh_CN"]
-      app.launch()
-      XCTAssertTrue(app.buttons["分苹果"].waitForExistence(timeout: 30))
-      app.terminate()
+    // These accessibility targets track the projected scene geometry.
+    // Tap the real WKWebView coordinate so the game's hit test is exercised.
+    private func tap(_ title: String) throws {
+        let target = try find(title)
+        let rect = target.frame
+        let point = CGPoint(x: rect.midX, y: rect.midY)
+        XCTAssertTrue(app.frame.contains(point), title)
+        let origin = app.coordinate(withNormalizedOffset: .zero)
+        origin.withOffset(CGVector(dx: point.x, dy: point.y)).tap()
     }
-  }
-}
 
-extension CarTownSmoke {
-  // Compare only the model viewport, excluding the clock, controls and keyboard.
-  // Downsampling keeps subpixel antialiasing differences out of the assertion.
-  @MainActor
-  private func viewportPixels(_ capture: XCUIScreenshot, frame: CGRect, screen: CGRect) throws -> [UInt8] {
-    let full = try XCTUnwrap(capture.image.cgImage)
-    let scale = CGFloat(full.width) / screen.width
-    let bounds = frame.offsetBy(dx: -screen.minX, dy: -screen.minY)
-      .applying(CGAffineTransform(scaleX: scale, y: scale)).integral
-    let crop = try XCTUnwrap(full.cropping(to: bounds))
-    var pixels = [UInt8](repeating: 0, count: 72 * 48)
-    try pixels.withUnsafeMutableBytes { data in
-      let context = try XCTUnwrap(CGContext(
-        data: data.baseAddress, width: 72, height: 48, bitsPerComponent: 8, bytesPerRow: 72,
-        space: CGColorSpaceCreateDeviceGray(), bitmapInfo: CGImageAlphaInfo.none.rawValue
-      ))
-      context.interpolationQuality = .high
-      context.draw(crop, in: CGRect(x: 0, y: 0, width: 72, height: 48))
+    private func launch() throws {
+        continueAfterFailure = false
+        app.launchArguments = ["-AppleLanguages", "(zh-Hans)", "-AppleLocale", "zh_CN"]
+        XCUIDevice.shared.orientation = .portrait
+        app.launch()
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 30))
+        _ = try find(bridge, timeout: 90)
+        _ = try find(parking)
+        _ = try find(map)
+        shot("valley-home")
     }
-    return pixels
-  }
 
-  @MainActor
-  func testSurfaceSamples() throws {
-    launch()
-    press("车库")
-    let search = app.searchFields.firstMatch
-    let screen = app.frame
-    for (id,name) in [("CAR178","福特 Bronco"),("CAR234","奥迪 A4 Avant"),
-                      ("CAR254","梅赛德斯·奔驰 170 S"),("CAR11","奥迪 R8 Coupé")] {
-      if !search.isHittable { app.swipeDown() }
-      XCTAssertTrue(search.waitForExistence(timeout:8))
-      search.tap()
-      if let text = search.value as? String, text.hasPrefix("CAR") {
-        search.typeText(String(repeating:XCUIKeyboardKey.delete.rawValue,count:text.count))
-      }
-      search.typeText(id)
-      press(name)
-      let model = app.descendants(matching: .any).matching(
-        NSPredicate(format:"label BEGINSWITH '立体汽车'")
-      ).firstMatch
-      XCTAssertTrue(model.waitForExistence(timeout: 20))
-      sleep(1)
-      let frame = model.frame
-      let initial = try viewportPixels(record(id), frame: frame, screen: screen)
-      XCTAssertGreaterThan(Int(initial.max()!) - Int(initial.min()!), 60, id)
-      if id == "CAR234" {
-        XCTAssertTrue(app.staticTexts["保留原厂涂装"].exists)
-      } else {
-        model.swipeLeft()
-        model.pinch(withScale:1.3,velocity:1)
-        model.doubleTap()
+    private func replay(_ control: String) throws {
+        _ = try find(control)
+        try tap(pause)
+        try tap("重新玩")
+        _ = try find(control)
+    }
+
+    private func expectCount(_ count: Int) throws {
+        let number = String(count)
+        let text = app.staticTexts.matching(NSPredicate(format: "label == %@ OR label == %@", number, number + " 款可选车型")).firstMatch
+        if !text.waitForExistence(timeout: 12) {
+            print(app.debugDescription.suffix(10000))
+            XCTFail("车型数与预期不符，预期为 " + number)
+        }
+    }
+
+    func testVehicleCatalogue() throws {
+        try launch()
+        try tap(pause)
+        try tap("挑一辆车")
+        try tap("车型图鉴与搜索")
+        let picker = try find("换辆车")
+        picker.tap()
+        try expectCount(129)
+        try find("只看新车").tap()
+        try expectCount(40)
+        try find("清除筛选").tap()
+        try expectCount(129)
+        shot("catalogue-restored")
+    }
+
+    func testBridgeAndPassenger() throws {
+        try launch()
+        let wheel = "转动红轮，开桥或合桥"
+        let car = "推车过桥或接小熊回家"
+        try tap(bridge)
+        try replay(wheel)
+        try tap(wheel)
+        _ = try find("船过去了，桥可以放下了")
+        try tap(wheel)
         sleep(1)
-        let reset = try viewportPixels(record(id + "-reset"), frame: frame, screen: screen)
-        let total = zip(initial, reset).reduce(0) { $0 + abs(Int($1.0) - Int($1.1)) }
-        XCTAssertLessThan(Double(total) / Double(initial.count), 12, "\(id) 复位后应恢复原车模视角")
-      }
-      press("关闭")
+        try tap(car)
+        _ = try find("小车通过了开合桥")
+        try tap("邀请小熊上车")
+        _ = try find("小熊已经上车，可以回家了")
+        shot("bear-on-board")
+        try tap(car)
+        _ = try find("小熊到家了")
+        try replay(wheel)
+        _ = try find("邀请小熊上车")
+        shot("bridge-replayed")
     }
-  }
+
+    func testHandWashAndParking() throws {
+        try launch()
+        try tap(map)
+        try tap("泡泡洗车房")
+        let sponge = "海绵，擦出泡沫"
+        let shower = "花洒，冲洗车身"
+        try replay(sponge)
+        for _ in 0..<4 { try tap(sponge); sleep(1) }
+        _ = try find("揉出泡沫了")
+        shot("lathered")
+        XCUIDevice.shared.orientation = .landscapeLeft
+        defer { XCUIDevice.shared.orientation = .portrait }
+        try tap("旋转洗车台")
+        sleep(1)
+        for _ in 0..<4 { try tap(shower); sleep(1) }
+        _ = try find("海绵擦过的十二处都冲干净了")
+        shot("clean")
+        try tap(pause)
+        try tap("回到小镇")
+        try tap(parking)
+        try replay("驾驶星星车")
+        try tap("驾驶星星车")
+        try tap("星星车棚")
+        _ = try find("前轮抵到挡轮块了")
+        try tap("叶子车棚")
+        try tap("驾驶叶子车")
+        _ = try find("两辆车都已入库")
+        shot("parked")
+    }
 }
