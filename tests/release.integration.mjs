@@ -4,6 +4,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { execFileSync, spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { gzipSync } from 'node:zlib';
 import { sha256, verifyPackage, verifySourceTree } from '../scripts/release-lib.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const books=JSON.parse(await fs.readFile(path.join(root,'content/story-books.json'),'utf8'));
@@ -97,6 +98,24 @@ test('large models ship in bounded parts that reconstruct the source hash',async
   assert.equal(sha256(Buffer.concat(parts)),asset.sha256);assert.equal(info.bytes,Buffer.concat(parts).length);
   assert.ok(!manifest.files.some(f=>f.path==='media/'+content.id+'/'+asset.path.replace(/^media\//,'')));
  }
+});
+test('CDN scene assets reconstruct exactly and every upload fits the 512 KiB limit', async () => {
+  const manifest = await verifyPackage(first);
+  for (const file of manifest.files) {
+    if (file.bytes <= 512 * 1024) continue;
+    assert.match(file.path, /\.(?:js|json|css|html)$/);
+    const bytes = await fs.readFile(path.join(first, 'site', file.path));
+    assert.ok(gzipSync(bytes, {level: 6}).length <= 512 * 1024, file.path);
+  }
+  for (const name of ['pickup.glb', 'surfaces.webp']) {
+    const bytes = await fs.readFile(path.join(root, 'src/game/valley/assets', name));
+    const rel = Object.keys(manifest.sceneParts).find(key => path.basename(key).replace(/-[\w-]{8}(?=\.)/, '') === name);
+    assert.ok(rel, name);
+    const stem = path.join(first, 'site', 'releases', manifest.appReleaseId, rel);
+    const index = JSON.parse(await fs.readFile(stem + '.parts.json', 'utf8'));
+    const chunks = await Promise.all(index.parts.map(part => fs.readFile(path.join(path.dirname(stem), part.path))));
+    assert.deepEqual(Buffer.concat(chunks), bytes);
+  }
 });
 test('模型渲染来源侧车随图片交付，孤立的来源文件不能混入发布包',async()=>{
  const manifest=await verifyPackage(first),origins=manifest.files.filter(file=>file.path.endsWith('.webp.json'));
