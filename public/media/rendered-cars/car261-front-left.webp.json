@@ -1,6 +1,6 @@
 {
   "prompt": "Origin: programmatic Three.js model render. Rendered from the independently credited model CAR261. Mona x Supercars; CC BY 4.0. https://sketchfab.com/3d-models/peugeot-206-44ac8a85939f4e3089649d4712275886",
-  "createdAt": "2026-12-26T07:11:16.397Z",
-  "renderer": "CarTown VehicleRenderer.miniature",
-  "modelSha256": "ad3194de23f0fc6d23801840d3db5c3634b8f1c97bbb50ed3146df6c1f90c7dd"
+  "createdAt": "2026-12-26T11:39:02.463Z",
+  "renderer": "CarTown frameMiniature",
+  "modelSha256": "7a1667bb5433bf1faa9f2af513d13897cc4dac93a2b3977229a74673a13850d4"
 }

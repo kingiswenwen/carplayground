@@ -8,7 +8,7 @@ for(const width of [320,768,1440])test(`世界车库在 ${width}px 可搜索、�
  await expect(page.locator('.garage-count')).toContainText(`${vehicleModels.length} 款立体车`);
  expect(await query.evaluate(el=>parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(16);
  await page.getByRole('combobox',{name:'按品牌发源地筛选'}).click();await page.getByRole('option',{name:'中国',exact:true}).click();
- await expect(cards).toHaveCount(2);await expect(page.locator('.garage-pager')).toHaveCount(0);await query.fill('seal');await expect(cards).toHaveCount(1);
+ await expect(cards).toHaveCount(8);await expect(page.locator('.garage-pager')).toHaveCount(1);await query.fill('seal');await expect(cards).toHaveCount(1);
  await expect(cards.getByRole('img',{name:/同车型独立立体模型渲染图/})).toHaveAttribute('src',/rendered-cars\/car160-front-left\.webp/);
  await cards.first().click();await expect(page.locator('.vehicle-webgl[data-car=CAR160]')).toHaveAttribute('data-ready','true',{timeout:45000});
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
@@ -50,19 +50,44 @@ test('窄屏一键找新车，组合搜索后可恢复整个车库',async({page}
  const cards=page.locator('.garage-paged .car-gallery-card');
  await toggle.click();
  await expect(toggle).toHaveAttribute('aria-pressed','true');
- await expect(results).toContainText('40 款可选车型');
- await expect(cards.first()).toContainText('Ducato');
+ await expect(results).toContainText('71 款可选车型');
+ await expect(cards.first()).toContainText('SU7');
  await page.getByRole('button',{name:'下一组小车'}).click();
- await page.getByRole('searchbox',{name:'查找车型或品牌'}).fill('菲亚特 货车');
+ await page.getByRole('searchbox',{name:'查找车型或品牌'}).fill('小米SU7');
  await expect(cards).toHaveCount(1);
  await expect(page.locator('.garage-pager')).toHaveCount(0);
- await cards.filter({hasText:'Ducato'}).click();
- await expect(page.locator('.vehicle-views')).toHaveAttribute('data-car','CAR225');
- await expect(page.getByRole('button',{name:'听车身类型：厢式货车'})).toBeVisible();
- await expect(page.getByRole('link',{name:'带它去洗车',exact:true})).toHaveAttribute('href','#/play/H03?car=CAR225');
+ await cards.filter({hasText:'SU7'}).click();
+ await expect(page.locator('.vehicle-views')).toHaveAttribute('data-car','CAR282');
+ await expect(page.getByRole('button',{name:'听车身类型：四门电动轿车'})).toBeVisible();
+ await expect(page.getByRole('link',{name:'带它去洗车',exact:true})).toHaveAttribute('href','#/play/H03?car=CAR282');
  await page.getByRole('button',{name:'清除筛选',exact:true}).click();
  await expect(toggle).toHaveAttribute('aria-pressed','false');
- await expect(results).toContainText('129 款可选车型');
+ await expect(results).toContainText('200 款可选车型');
  await expect(cards).toHaveCount(8);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+});
+
+test.describe('平板选车', () => {
+ test.use({hasTouch:true, reducedMotion:'reduce'});
+ test('横竖屏都能看完整组车和快捷入口，新增车可以直接开去洗车', async({page})=>{
+  test.setTimeout(120000);
+  await page.setViewportSize({width:1180,height:820});
+  await page.goto('/#/cars');
+  const open = page.getByRole('button',{name:'换辆车',exact:true});
+  await open.tap();
+  await page.getByRole('button',{name:'只看新车',exact:true}).tap();
+  const deck = page.locator('.collection-deck');
+  const first = deck.getByRole('button',{name:'选择 小米 SU7，有独立立体模型'});
+  for(const [width,height] of [[1180,820],[820,1180],[1024,768],[768,1024]]){
+   await page.setViewportSize({width,height});
+   await deck.evaluate(el=>el.scrollIntoView({block:'start',behavior:'instant'}));
+   await expect(first).toBeInViewport({ratio:1});
+   await expect(deck.locator('.car-gallery-card').last()).toBeInViewport({ratio:1});
+   await expect(deck.locator('.trip-choices')).toBeInViewport({ratio:1});
+  }
+  await first.tap();
+  await expect(page.locator('canvas.vehicle-webgl[data-ready=true]')).toHaveAttribute('data-car','CAR282',{timeout:45000});
+  await page.getByRole('link',{name:'带它去洗车'}).tap();
+  await expect(page.locator('canvas.valley-play[data-ready=true]')).toHaveAttribute('data-model','CAR282',{timeout:60000});
+ });
 });

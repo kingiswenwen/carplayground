@@ -5,7 +5,7 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {loadModelBytes} from './model-bytes';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
-import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {deliveryAngle, frameMiniature, showroomEnvironment} from './coachwork';
 import {toCreasedNormals} from 'three/addons/utils/BufferGeometryUtils.js';
 import {assetUrl} from '../domain/content';
 import {vehicleModel} from '../domain/vehicle-models';
@@ -14,7 +14,7 @@ import {workshop, type Kit} from '../game/valley/kit';
 import {pavilion} from '../game/valley/pavilion';
 import {disposeModel, fitRoadVehicle} from './model';
 import {studioFloor, budgetStudioTextures} from './studio';
-import {isWindow, vehicleSurface} from './vehicle-surface';
+import {vehicleSurface} from './vehicle-surface';
 import {isVehicleLampName} from './part-names';
 import {paintHex, type ShowroomPaint} from '../domain/showroom-paint';
 import {paintedPreview, compactPreview, updatePreview} from '../domain/paint-preview';
@@ -81,16 +81,16 @@ export class VehicleRenderer {
     canvas.dataset.quality = software ? 'simple' : 'full';
     renderer.outputColorSpace = T.SRGBColorSpace;
     renderer.toneMapping = T.NeutralToneMapping;
-    renderer.toneMappingExposure = 1.09;
+    renderer.toneMappingExposure = 1.014;
     renderer.shadowMap.enabled = !software;
     renderer.shadowMap.type = T.PCFShadowMap;
     renderer.shadowMap.autoUpdate = false;
     this.scene.background = new T.Color('#8ad9f3');
     this.scene.fog = new T.Fog('#b9e7fa', 15, 40);
-    this.scene.environmentIntensity = 0.53;
-    this.scene.add(new T.HemisphereLight('#eff6ff', '#e4ccaa', software ? 0.92 : 0.5));
-    const sun = new T.DirectionalLight('#fff5e0', 2.35);
-    sun.position.set(-3.862, 7.2, 4.87);
+    this.scene.environmentIntensity = 0.69;
+    this.scene.add(new T.HemisphereLight('#eff6ff', '#e4ccaa', software ? 1.13 : 0.617));
+    const sun = new T.DirectionalLight('#fff3e0', 2.288);
+    sun.position.set(-3.35, 7.46, 4.95);
     sun.castShadow = !software;
     sun.shadow.mapSize.set(1536, 1536);
     Object.assign(sun.shadow.camera, {left: -4, right: 4, top: 4, bottom: -4, near: 0.1, far: 22});
@@ -98,7 +98,7 @@ export class VehicleRenderer {
     sun.shadow.normalBias = 0.01;
     sun.shadow.bias = -0.00012;
     this.scene.add(sun);
-    const fill = new T.DirectionalLight('#e1edff', software ? 0.91 : 1.06);
+    const fill = new T.DirectionalLight('#d3eaff', software ? 0.99 : 1.189);
     fill.position.set(5, 2, -4);
     this.scene.add(fill);
     this.platform.add(this.contactShadow);
@@ -252,8 +252,7 @@ export class VehicleRenderer {
           this.removed.push(object);
         }
       }
-      const surfaces = viewerPaintSelection(spec),
-        tinted = new Set<T.Material>();
+      const surfaces = viewerPaintSelection(spec);
       this.root.traverse((object) => {
         if (object instanceof T.Mesh) {
           object.receiveShadow = true;
@@ -274,10 +273,6 @@ export class VehicleRenderer {
               if (!spec.preservePaint) material.color.set(spec.color);
             }
             const selected = surfaces.materials.includes(material.name);
-            if (!selected && material.transparent && !material.map && isWindow(material.name)) {
-              if (!tinted.has(material)) material.color.multiply(new T.Color(0.24, 0.36, 0.48));
-              tinted.add(material);
-            }
             Object.assign(
               material,
               vehicleSurface(
@@ -305,38 +300,23 @@ export class VehicleRenderer {
       const size = this.bounds.getSize(new T.Vector3());
       fitContactShadow(this.contactShadow, this.root, size, this.software);
       this.controls.target.set(0, 0, 0);
-      // Hold the orbit while comparing silhouettes on the same turntable.
+      // Use the model's own starting angle until the player takes control.
+      // Preserve a deliberate viewing angle and zoom when comparing two cars.
+      const home = this.controls.position0;
+      const moved = this.orbit.position.angleTo(home) > 0.0001;
+      const {yaw, pitch} = deliveryAngle(size);
+      home.setFromSphericalCoords(1, Math.PI / 2 - pitch, yaw);
+      if (!moved) this.orbit.position.setFromSphericalCoords(this.orbit.position.length(), Math.PI / 2 - pitch, yaw);
       this.reportedZoom = Number.NaN;
       this.controls.update();
       if (!this.software && !this.environment && !this.skipEnvironment) {
-        const room = new RoomEnvironment(),
-          pmrem = new T.PMREMGenerator(this.renderer);
         try {
-          // Long softboxes reflect the shoulder and belt lines as the car turns.
-          const strip = new T.Mesh(
-            new T.BoxGeometry(19, 0.72, 0.12),
-            new T.MeshBasicMaterial({color: new T.Color(6, 6.4, 7)}),
-          );
-          strip.position.set(0, 7, -12);
-          room.add(strip);
-          const opposite = strip.clone();
-          opposite.position.set(0, 10, 12);
-          room.add(opposite);
-          const band = new T.Mesh(
-            new T.BoxGeometry(0.12, 1.73, 17),
-            new T.MeshBasicMaterial({color: new T.Color(4.21, 4.43, 5.3)}),
-          );
-          band.position.set(-9.4, 4.91, 0);
-          room.add(band);
-          this.environment = pmrem.fromScene(room, 0.04, 0.1, 100, {size: 128});
+          this.environment = showroomEnvironment(this.renderer, 128);
           this.scene.environment = this.environment.texture;
         } catch {
           this.skipEnvironment = true;
           // A missing reflection map should not hide a valid car.
           this.scene.add(new T.HemisphereLight(0xf0f6ff, 0xeadbd0, 0.44));
-        } finally {
-          room.dispose();
-          pmrem.dispose();
         }
       }
       this.entered = this.reduceMotion.matches || this.software ? 0 : performance.now();
@@ -408,20 +388,11 @@ export class VehicleRenderer {
       hall = this.hall?.visible;
     try {
       const size = this.bounds.getSize(new T.Vector3());
-      const pitch = 0.241,
-        d = 11.23,
-        y = size.y * 0.43;
-      const half = Math.max((2.795 * h) / w, size.y * 0.535 + 0.636);
-      camera.zoom = 1;
-      camera.aspect = w / h;
-      camera.fov = T.MathUtils.radToDeg(2 * Math.atan(half / d));
-      camera.position.set(0, y + d * Math.sin(pitch), d * Math.cos(pitch));
-      camera.lookAt(0, y, 0);
-      camera.updateProjectionMatrix();
+      const angle = frameMiniature(camera, size, w / h);
       this.scene.background = null;
       this.floor.visible = false;
       if (this.hall) this.hall.visible = false;
-      this.platform.rotation.y = -0.596;
+      this.platform.rotation.y = -angle;
       this.paint?.align(this.platform);
       gpu.setViewport(0, 0, w / dpi, h / dpi);
       gpu.shadowMap.needsUpdate = true;
@@ -630,7 +601,7 @@ export class VehicleRenderer {
         }
         const canvas = this.renderer.domElement,
           zoom = Math.round(this.camera.zoom * 100);
-        canvas.dataset.yaw = String(Math.atan2(this.orbit.position.z, this.orbit.position.x));
+        canvas.dataset.yaw = Math.atan2(this.orbit.position.z, this.orbit.position.x).toFixed(6);
         canvas.dataset.zoom = String(zoom);
         canvas.dataset.car = this.carId;
         canvas.dataset.ready = 'true';

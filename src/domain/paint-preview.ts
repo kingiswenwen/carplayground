@@ -1,9 +1,13 @@
 import {factoryPaint, loadValue, saveValue} from '../game/valley/trip';
+import {vehicleModel} from './vehicle-models';
 import {paintHex} from './showroom-paint';
 
 // Cache only the changed livery. The paint recipe remains authoritative, so an
 // old snapshot (even one from a previous app version) cannot change the car.
 const bucket = (id: string) => 'badge/v1/' + id;
+// Keep saved paint recipes when a mesh is replaced. A flat thumbnail from
+// a previous mesh must never cover the newly delivered vehicle.
+const revision = (id: string) => vehicleModel(id)?.sha256 ?? 'town-pickup';
 const subscriptions = new Set<() => void>();
 const maxSize = 16128;
 export function watchPreviews(update: () => void) {
@@ -26,13 +30,13 @@ function safe(value: unknown): value is string {
 export function paintedPreview(id: string) {
   const tag = signature(id);
   if (!tag) return;
-  const row = loadValue<{tag: string; image: string} | null>(bucket(id), null);
-  return row?.tag === tag && safe(row.image) ? row.image : undefined;
+  const row = loadValue<{tag: string; image: string; model?: string} | null>(bucket(id), null);
+  return row?.tag === tag && row.model === revision(id) && safe(row.image) ? row.image : undefined;
 }
 export function updatePreview(id: string, tag: string, image?: string) {
   if (signature(id) !== tag) return;
   if (tag && !safe(image)) return;
-  saveValue(bucket(id), tag ? {tag, image} : null);
+  saveValue(bucket(id), tag ? {tag, image, model: revision(id)} : null);
   subscriptions.forEach((update) => update());
 }
 

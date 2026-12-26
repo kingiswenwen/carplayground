@@ -1,6 +1,6 @@
 {
   "prompt": "Origin: programmatic Three.js model render. Rendered from the independently credited model CAR225. razor24; CC BY 4.0. https://sketchfab.com/3d-models/2014-fiat-ducato-8a651ad182414bb0a8b6c6d8d5bd7c01",
-  "createdAt": "2026-12-26T07:11:10.607Z",
-  "renderer": "CarTown VehicleRenderer.miniature",
-  "modelSha256": "4a45c558d7806c08f4fb4e3722af8ebb6ed2d457a2f432d8c991ba11f4c762d3"
+  "createdAt": "2026-12-26T11:38:53.821Z",
+  "renderer": "CarTown frameMiniature",
+  "modelSha256": "a56bf05ed7d2db8ff520aa9273d174efe7bb55dd7f52bf786df68b413f77f02f"
 }

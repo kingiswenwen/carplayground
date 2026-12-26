@@ -1,9 +1,9 @@
 import {test,expect} from '@playwright/test';
 
 const removed=['CAR02','CAR04','CAR16','CAR17','CAR20','CAR25','CAR19','CAR162','CAR190','CAR193','CAR42','CAR166','CAR176','CAR78'];
-test('选车目录保留129款，下架车型不再出现在搜索结果',async({page})=>{
+test('选车目录保留200款，下架车型不再出现在搜索结果',async({page})=>{
  await page.goto('/#/cars');
- await expect(page.locator('.garage-count')).toContainText('129 款立体车');
+ await expect(page.locator('.garage-count')).toContainText('200 款立体车');
  await expect(page.locator('.garage-reference-switch')).toHaveCount(0);
  const search=page.getByRole('searchbox',{name:'查找车型或品牌'});
  for(const name of ['296 GTB','750S','MX-5 RF','F8 Tributo','Alpine A110','Nissan Z','Huracán','Karmann Ghia','Macan','Levante','Portofino','Peugeot 205','RS3 Sportback','Skyline GT-R']){

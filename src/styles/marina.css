@@ -1284,3 +1284,47 @@ body:has(.motor-show)
     max-width: calc(100% - var(--side) * 2);
   }
 }
+/* Keep the eight cars and the activity buttons together on a tablet.
+   Legacy gallery padding must not shrink the draggable canvas. */
+.motor-show .garage-paged .model-bay {
+  padding: 0;
+}
+@media (orientation: landscape) and (min-width: 941px) {
+  .motor-show .collection-deck {
+    gap: clamp(8px, calc(4svh - 24px), 14px);
+  }
+  .motor-show .collection-deck .trip-choices {
+    margin-top: 2px;
+  }
+  .motor-show .garage-paged .car-image {
+    height: clamp(98px, min(12vw, calc(50svh - 263px)), 192px);
+  }
+}
+@media (orientation: portrait) and (min-width: 724px) {
+  .motor-show .collection-deck {
+    gap: clamp(10px, calc(3svh - 21px), 16px);
+  }
+  .motor-show .garage-paged,
+  .motor-show .collection-deck .family-track,
+  .motor-show .collection-deck .trip-choices {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .motor-show .collection-deck .garage-filters {
+    grid-template-columns: 1.45fr 1fr 1fr;
+  }
+  .motor-show .collection-deck .garage-search {
+    grid-column: auto;
+  }
+  .motor-show .garage-paged .car-gallery-card {
+    grid-column: span 2;
+  }
+  .motor-show .garage-paged .car-gallery-card:nth-child(3n + 1):nth-last-child(2) {
+    grid-column: 2 / span 2;
+  }
+  .motor-show .garage-paged .car-gallery-card:nth-child(3n + 1):last-child {
+    grid-column: 3 / span 2;
+  }
+  .motor-show .garage-paged .car-image {
+    height: clamp(123px, min(20vw, calc(33.33svh - 200px)), 203px);
+  }
+}

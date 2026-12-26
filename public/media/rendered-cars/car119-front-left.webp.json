@@ -1,6 +1,6 @@
 {
   "prompt": "Origin: programmatic Three.js model render. Rendered from the independently credited model CAR119. DisneyCars; CC BY 4.0. https://sketchfab.com/3d-models/789b0af67d994306b967facf75ab2e01",
-  "createdAt": "2026-12-26T07:10:49.638Z",
-  "renderer": "CarTown VehicleRenderer.miniature",
-  "modelSha256": "4020ed8617096c16acc921489d211399d0686905a36a742733571a3d621b8b3d"
+  "createdAt": "2026-12-26T11:38:35.259Z",
+  "renderer": "CarTown frameMiniature",
+  "modelSha256": "d2507eef0a39f198722e286ea5d309235b19726823f230daa707943136e993d1"
 }

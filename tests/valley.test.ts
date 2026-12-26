@@ -220,6 +220,12 @@ describe('Content, resource and storage contracts', () => {
     const coat = {...paintColor('#3798e8'), finish: 'gloss' as const};
     savePaint('CAR01', coat);
     const image = 'data:image/webp;base64,UklGRjIAAAA=';
+    const stale = {tag: '#3798e8/gloss', image};
+    db.set(key + '/badge/v1/CAR01', JSON.stringify(stale));
+    expect(paintedPreview('CAR01')).toBeUndefined();
+    db.set(key + '/badge/v1/CAR01', JSON.stringify({...stale, model: 'earlier-mesh'}));
+    expect(paintedPreview('CAR01')).toBeUndefined();
+    expect(factoryPaint('CAR01')).toEqual(coat);
     updatePreview('CAR01', '#3798e8/gloss', image);
     expect(paintedPreview('CAR01')).toBe(image);
     expect(paintedPreview('CAR03')).toBeUndefined();

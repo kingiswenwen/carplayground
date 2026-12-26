@@ -1,4 +1,6 @@
 {
   "prompt": "Origin: programmatic Three.js model render. Rendered from the independently credited model CAR274. Mona x Supercars; CC BY 4.0. https://sketchfab.com/3d-models/renault-clio-williams-1dad7e4438c74f3b8bac1ab72acd78ed",
-  "createdAt": "2026-12-13T12:45:08.883Z"
+  "createdAt": "2026-12-26T11:39:04.723Z",
+  "renderer": "CarTown Three.js / top",
+  "modelSha256": "fe8073f9d5d1bb93157a3cb819f5298f8606bcc43a2e8f5c48764e5e9770fc9b"
 }

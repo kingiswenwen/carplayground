@@ -1,6 +1,6 @@
 {
   "prompt": "Origin: programmatic Three.js model render. Rendered from the independently credited model CAR32. SDC PERFORMANCE™️; CC BY 4.0. https://sketchfab.com/3d-models/none-784e4656aca649cca55d6b18740a19b2",
-  "createdAt": "2026-12-26T07:10:38.791Z",
-  "renderer": "CarTown VehicleRenderer.miniature",
-  "modelSha256": "4b3999620a36ed5bb8f5ebba2a38c6c972ca508446bb25aebf92263e6b5b18ac"
+  "createdAt": "2026-12-26T11:38:27.997Z",
+  "renderer": "CarTown frameMiniature",
+  "modelSha256": "7c08834ca137383e124b63b3f0bd2b733dc5c24e998e430129983551bf8d13cd"
 }

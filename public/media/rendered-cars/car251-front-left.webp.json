@@ -1,6 +1,6 @@
 {
   "prompt": "Origin: programmatic Three.js model render. Rendered from the independently credited model CAR251. Milan_reVel1; CC BY 4.0. https://sketchfab.com/3d-models/hyundai-creta-3204c8ebbc40450687a692c4c9c1de98",
-  "createdAt": "2026-12-26T07:11:14.631Z",
-  "renderer": "CarTown VehicleRenderer.miniature",
-  "modelSha256": "931fe4d6d83d25b0b64ec93ab07f717ef09334a23022e24680be907e3df17e7d"
+  "createdAt": "2026-12-26T11:39:00.364Z",
+  "renderer": "CarTown frameMiniature",
+  "modelSha256": "38a0b6b2618384693326688853f406b0469afbe2cb6e207702d16c46fa935ffa"
 }

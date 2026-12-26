@@ -73,14 +73,14 @@ function triangleCount(node: T.Object3D) {
   return n;
 }
 
-it('keeps every triangle and the parked silhouette when articulating all 129 road models', async () => {
+it('keeps every triangle and the parked silhouette when articulating all 200 road models', async () => {
   // This geometry check needs neither a browser nor a GPU. Skip only image
   // decoding. The registered compressed geometry and its transforms are real.
   vi.stubGlobal('self', globalThis);
   vi.stubGlobal('createImageBitmap', async () => ({width: 1, height: 1, close() {}}));
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
   try {
-    expect(vehicleModels).toHaveLength(129);
+    expect(vehicleModels).toHaveLength(200);
     for (const spec of vehicleModels) {
       const bytes = await readFile('public/' + (spec.playFile ?? spec.file));
       const {scene: root} = await loader.parseAsync(Uint8Array.from(bytes).buffer, '');

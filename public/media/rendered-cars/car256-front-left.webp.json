@@ -1,6 +1,6 @@
 {
   "prompt": "Origin: programmatic Three.js model render. Rendered from the independently credited model CAR256. Black Snow; CC BY 4.0. https://sketchfab.com/3d-models/mersedes-benz-sl63-amg-free-f7a625e6f5de425e89e84ae2e92cad65",
-  "createdAt": "2026-12-26T07:11:16.241Z",
-  "renderer": "CarTown VehicleRenderer.miniature",
-  "modelSha256": "08293aa2f43a87ef70e92b933a956e694e580f15b25613ff55267dd5c2a23b01"
+  "createdAt": "2026-12-26T11:39:02.308Z",
+  "renderer": "CarTown frameMiniature",
+  "modelSha256": "f668d395e41ca892a50ad2e315c65878e43c26e6e24ad5c3340c6b5fb9e7b42a"
 }

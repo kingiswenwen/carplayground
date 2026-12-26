@@ -1,4 +1,6 @@
 {
   "prompt": "Origin: programmatic Three.js model render. Rendered from the independently credited model CAR267. Nazh Design ✔; CC BY 4.0. https://sketchfab.com/3d-models/2023-volvo-xc60-recharge-c35ef02fd38b48adadc17f117a4a518c",
-  "createdAt": "2026-12-13T12:52:25.439Z"
+  "createdAt": "2026-12-26T11:39:03.581Z",
+  "renderer": "CarTown Three.js / side",
+  "modelSha256": "df786ee225e6052e634ee4d64ff968bde757db74e53068efc19619d3c57f9fcb"
 }

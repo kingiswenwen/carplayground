@@ -901,5 +901,502 @@
     "bodyStyle": "四门轿车",
     "fact": "前后两扇车门之间有一根立柱。车尾的行李厢盖比后窗低，两个部分可以各做自己的事。",
     "source": "https://www.honda.co.th/city"
+  },
+  {
+    "id": "CAR279",
+    "catalogKey": "wuling/hongguang-mini-ev",
+    "bodyStyle": "小型电动掀背车",
+    "fact": "车轮离车头和车尾都很近。沿着奶白色的车顶往下找，轮盖上还能看到四片同色的花瓣。",
+    "source": "https://www.sgmw.com.cn/carDetail?id=13"
+  },
+  {
+    "id": "CAR280",
+    "catalogKey": "baojun/yep",
+    "bodyStyle": "紧凑型 SUV",
+    "fact": "车轮上面有一圈向外鼓起的黑色轮眉。转到背后，可以看到方方的尾门和两对竖灯。",
+    "source": "https://www.sgmw.com.cn/carDetail?id=2"
+  },
+  {
+    "id": "CAR281",
+    "catalogKey": "byd/seagull",
+    "bodyStyle": "小型电动掀背车",
+    "fact": "从前轮上方沿着车门往后看，窗边和车身的线条向上扬起，尾窗上方还有一片小尾翼。",
+    "source": "https://prod2.byd.com/cn/ocean-home/models/haiou/haiou-zhijia"
+  },
+  {
+    "id": "CAR282",
+    "catalogKey": "xiaomi/su7",
+    "bodyStyle": "四门电动轿车",
+    "fact": "前灯外侧高，靠近车头中间的一端细而低。转到侧面，车顶向后滑下去，接到短短的行李厢上。",
+    "source": "https://s1.xiaomiev.com/activity-outer-assets/0328/env/SU7%E5%8F%82%E6%95%B0%E9%85%8D%E7%BD%AE%E8%A1%A8328.pdf#page=1"
+  },
+  {
+    "id": "CAR283",
+    "catalogKey": "li-auto/mega",
+    "bodyStyle": "多用途乘用车",
+    "fact": "前挡风玻璃和车顶连成一条长弧线。找到车身侧面靠得很近的两只门把手，后面那扇门沿着车身滑开。",
+    "source": "https://ir.lixiang.com/zh-hans/news-releases/news-release-details/li-auto-inc-hosts-2024-spring-launch-event"
+  },
+  {
+    "id": "CAR284",
+    "catalogKey": "yangwang/u8",
+    "bodyStyle": "大型 SUV",
+    "fact": "从正后方看，尾门上背着一只八边形的备胎罩。备胎随车身走，只有下面四个轮子在地面上滚动。",
+    "source": "https://www.yangwangauto.com/en-kw/specs/u8"
+  },
+  {
+    "id": "CAR285",
+    "catalogKey": "tank/300",
+    "bodyStyle": "越野 SUV",
+    "fact": "圆形大灯旁边是横着的进气格栅。车轮上方留着一段空间，遇到不平的路，车轮可以上下活动。",
+    "source": "https://www.tanksuv.com/carparam-300.html"
+  },
+  {
+    "id": "CAR286",
+    "catalogKey": "ora/good-cat",
+    "bodyStyle": "小型电动掀背车",
+    "fact": "两只圆灯长在前轮上方的弧面上。试着转到车尾，看看后窗和车顶在哪里相接。",
+    "source": "https://www.oraev.com/configure/haomao/"
+  },
+  {
+    "id": "CAR287",
+    "catalogKey": "hongqi/h9",
+    "bodyStyle": "四门豪华轿车",
+    "fact": "车头排着一列细长的竖条，正中间有一条红色装饰。沿着它往上看，能一直找到发动机盖。",
+    "source": "https://www.hongqi-auto.com/pages/cartype/cartype_h9.html"
+  },
+  {
+    "id": "CAR288",
+    "catalogKey": "nio/et5",
+    "bodyStyle": "旅行车",
+    "fact": "后排座椅上方的车顶一直伸向车尾。行李厢的开口连着大块后窗，长一点的行李也能装进去。",
+    "source": "https://www-cdn.eu.nio.com/officialsite/2023/07/21/a1b78036-341a-4049-a048-ea8fb5842a16/NIO_ET5%20Touring_DE_Preisliste_202306.pdf#page=41"
+  },
+  {
+    "id": "CAR289",
+    "catalogKey": "xpeng/p7",
+    "bodyStyle": "四门电动轿车",
+    "fact": "车头的灯分成上下两层。上面是横向的细灯带，下面的灯藏在前脸两侧。",
+    "source": "https://www.xpeng.com/ae/p7.html"
+  },
+  {
+    "id": "CAR290",
+    "catalogKey": "zeekr/001",
+    "bodyStyle": "旅行车",
+    "fact": "从侧面能看到长车顶慢慢向后收窄。前轮上方有窄窄的灯，下面还藏着另一组灯。",
+    "source": "https://www.zeekrlife.com/global/posts/goodbye-dull-evs-the-zeekr-001-has-arrived"
+  },
+  {
+    "id": "CAR291",
+    "catalogKey": "mg/cyberster",
+    "bodyStyle": "双座敞篷车",
+    "fact": "转到斜上方数一数，敞开的座舱里有两个座椅。座椅后面各有一个拱起的保护架。",
+    "source": "https://cdn.mgmotor.eu/files/MG-Cyberster-Brochure-2025_compressed.pdf#page=20"
+  },
+  {
+    "id": "CAR292",
+    "catalogKey": "smart/fortwo",
+    "bodyStyle": "小型掀背车",
+    "fact": "小车只有一排座椅。车门后面有一条弯弯的车身骨架，从车顶绕到后轮前方。",
+    "source": "https://media.smart.com/en-GB/261351-25-years-of-smart-the-iconic-car-brand-reinvents-itself-with-a-clear-commitment-to-sustainable-mobility/"
+  },
+  {
+    "id": "CAR293",
+    "catalogKey": "tesla/cybertruck",
+    "bodyStyle": "四门电动皮卡",
+    "fact": "车顶最高点在前后轮之间。顺着车顶往后看，斜边一直延伸到货斗两侧，车窗也跟着变窄。",
+    "source": "https://www.tesla.com/ownersmanual/cybertruck/en_us/GUID-12A976DD-EB60-431B-AFF1-5A37E95006DB.html"
+  },
+  {
+    "id": "CAR294",
+    "catalogKey": "volkswagen/id-buzz",
+    "bodyStyle": "多用途乘用车",
+    "fact": "车头很短，挡风玻璃很大。沿着两种车漆交界的地方找一找，车头中间的颜色向下收成一个尖。",
+    "source": "https://www.volkswagen-newsroom.com/en/the-new-id-buzz-and-id-buzz-cargo-international-media-drive-15144/exterior-t1-bulli-dna-reinterpreted-for-the-future-15150"
+  },
+  {
+    "id": "CAR295",
+    "catalogKey": "jeep/wrangler",
+    "bodyStyle": "越野 SUV",
+    "fact": "前脸有两只圆灯和七个竖着的格栅孔。轮胎外面罩着厚厚的轮眉，尾门上还有一只备胎。",
+    "source": "https://www.jeep.com/wrangler/specs.towing.html"
+  },
+  {
+    "id": "CAR296",
+    "catalogKey": "ford/f-150",
+    "bodyStyle": "皮卡",
+    "fact": "驾驶室后面是敞开的货斗。轮胎上方的两个鼓包占了一点货斗空间，可以从上面看清楚。",
+    "source": "https://www.fromtheroad.ford.com/content/dam/fordmediasite/us/en/library/2024/specs/2024-Ford-F-150-Technical-Specs.pdf#page=4"
+  },
+  {
+    "id": "CAR297",
+    "catalogKey": "toyota/land-cruiser",
+    "bodyStyle": "越野 SUV",
+    "fact": "车头的发动机盖又平又长。转到尾部，可以看到背在车门上的备胎和左右分开的后门。",
+    "source": "https://global.toyota/en/newsroom/toyota/40139890.html"
+  },
+  {
+    "id": "CAR298",
+    "catalogKey": "delorean/dmc-12",
+    "bodyStyle": "双门跑车",
+    "fact": "低低的车头和斜斜的后窗组成了楔形。车门的铰链在车顶，打开时像一对展开的翅膀。",
+    "source": "https://support.delorean.com/kb/a11/delorean-model-years.aspx"
+  },
+  {
+    "id": "CAR299",
+    "catalogKey": "mazda/mazda3",
+    "bodyStyle": "五门掀背车",
+    "fact": "车尾两侧的车身立柱很宽。转动车身时，车门下半部的弧面会把光线反射到不同方向。",
+    "source": "https://news.mazdausa.com/2019-01-23-2019-mazda3-leading-mazda-into-a-bold-new-era"
+  },
+  {
+    "id": "CAR300",
+    "catalogKey": "volkswagen/beetle",
+    "bodyStyle": "双门轿车",
+    "fact": "前后四个轮子各有一个鼓鼓的挡泥板。顺着车顶的弧线往后看，圆圆的尾盖里放着发动机。",
+    "source": "https://www.volkswagen-newsroom.com/en/vehicle-data-beetle-kaefer-1500-profile-19600"
+  },
+  {
+    "id": "CAR301",
+    "catalogKey": "citroen/2cv",
+    "bodyStyle": "四门轿车",
+    "fact": "两只大灯分别架在发动机盖两边。车顶有一大片可以卷起来的软篷，后轮上方的车身遮住了一部分轮胎。",
+    "source": "https://www.media.stellantis.com/em-en/citroen/press/historic-iconic-and-popular-the-2-cv-celebrates-its-75th-birthday"
+  },
+  {
+    "id": "CAR302",
+    "catalogKey": "bmw/i3",
+    "bodyStyle": "五门掀背车",
+    "fact": "黑色车顶和后窗连在一起。走到侧面看，后排窗户下缘有一个向下的台阶。",
+    "source": "https://www.press.bmwgroup.com/global/article/attachment/T0148284EN/276971#page=40"
+  },
+  {
+    "id": "CAR303",
+    "catalogKey": "rolls-royce/spectre",
+    "bodyStyle": "双门轿跑车",
+    "fact": "这辆双门车有很长的发动机盖。上方窄窄的行车灯和下方主灯分开，夹在中间的是竖条格栅。",
+    "source": "https://www.press.rolls-roycemotorcars.com/rolls-royce-motor-cars-pressclub/article/detail/T0455491EN/rolls-royce-spectre%3A-crafted-to-become-a-future-classic"
+  },
+  {
+    "id": "CAR304",
+    "catalogKey": "toyota/alphard",
+    "bodyStyle": "多用途乘用车",
+    "fact": "前脸的大格栅一直延伸到两侧的灯组。转到车身侧面，看看后排滑门的把手在哪里。",
+    "source": "https://global.toyota/en/newsroom/toyota/39287317.html"
+  },
+  {
+    "id": "CAR305",
+    "catalogKey": "audi/a3",
+    "bodyStyle": "三门掀背车",
+    "fact": "车尾的门从后窗上方一直开到保险杠附近。两边各有一扇乘客车门，算上尾门正好三扇。",
+    "source": "https://www.audi.com/en/media-releases/30-years-of-the-audi-a3-three-decades-of-vorsprung-in-the-premium-compact-segment-18368"
+  },
+  {
+    "id": "CAR306",
+    "catalogKey": "bmw/x7",
+    "bodyStyle": "大型 SUV",
+    "fact": "车头正中间是两个并排的高格栅。车顶从前排一直延伸到车尾，最后一块侧窗后面才是尾灯。",
+    "source": "https://www.bmwusa.com/vehicles/m-series/x7-m60i/bmw-x7-m60i-technical-data.html/x7-m60i.bmw"
+  },
+  {
+    "id": "CAR307",
+    "catalogKey": "chery/tiggo-8",
+    "bodyStyle": "家用 SUV",
+    "fact": "沿着前灯往中间找，能看到一张大格栅。把车转到后面，两侧红灯之间还有横着的灯带。",
+    "source": "https://www.cheryinternational.com/pc/news/news1/20220304/detail-806.shtml"
+  },
+  {
+    "id": "CAR308",
+    "catalogKey": "chevrolet/malibu",
+    "bodyStyle": "双门轿跑车",
+    "fact": "这辆老款迈锐宝的发动机盖很长，车身两侧各有一扇长门。后轮上方的车身折线一直通到车尾。",
+    "source": "https://over-drive-magazine.com/document/1965-chevrolet-chevelle-brochure/"
+  },
+  {
+    "id": "CAR309",
+    "catalogKey": "chevrolet/caprice",
+    "bodyStyle": "旅行车",
+    "fact": "这辆旅行车把车顶一直延伸到行李厢上方。再抬头看看，车顶架上还带着旅行用的行李。",
+    "source": "https://www.stationwagon.com/gallery/1986_Chevy_Caprice.html"
+  },
+  {
+    "id": "CAR310",
+    "catalogKey": "chevrolet/damas",
+    "bodyStyle": "厢式货车",
+    "fact": "驾驶位在前轮附近，所以挡风玻璃下方只有短短的车头。后面的车身很方，能留出更多车内空间。",
+    "source": "https://chevrolet.uz/damas"
+  },
+  {
+    "id": "CAR311",
+    "catalogKey": "chevrolet/monza",
+    "bodyStyle": "四门轿车",
+    "fact": "这辆老轿车的车头窄而平。前灯和转向灯挨在一起，车门中间还有一道横向的深色防擦条。",
+    "source": "https://quatrorodas.abril.com.br/carros-classicos/classicos-monza-hatch-iniciou-a-melhor-fase-da-chevrolet-no-brasil/"
+  },
+  {
+    "id": "CAR312",
+    "catalogKey": "chevrolet/onix",
+    "bodyStyle": "四门轿车",
+    "fact": "从侧面看，后窗下方还留着一个短行李厢。车顶上方细细的天线也能转到侧面找一找。",
+    "source": "https://www.chevrolet.com.br/carros/novo-onix-plus"
+  },
+  {
+    "id": "CAR313",
+    "catalogKey": "citroen/c3-picasso",
+    "bodyStyle": "多用途乘用车",
+    "fact": "前挡风玻璃旁边的小窗能让驾驶员看得更开。车顶行李架跟着车身走，后面的尾灯竖在窗户旁边。",
+    "source": "https://www.media.stellantis.com/br-pt/citroen/press/citroen-produzidos-no-brasil-conheca-os-modelos-citroen-que-levaram-o-nome-do-renomado-artista-picasso"
+  },
+  {
+    "id": "CAR314",
+    "catalogKey": "citroen/xsara-picasso",
+    "bodyStyle": "多用途乘用车",
+    "fact": "车头像一段圆弧，挡风玻璃顺着这段弧线接到车顶。换到侧面，可以数数车窗被几根立柱隔开。",
+    "source": "https://www.media.stellantis.com/em-en/citroen/press/citroen-grand-c4-spacetourer-bows-out-ending-a-saga-of-almost-30-years-of-innovative-multi-purpose-vehicles"
+  },
+  {
+    "id": "CAR315",
+    "catalogKey": "dodge/journey",
+    "bodyStyle": "家用 SUV",
+    "fact": "车顶架上有横杆，能用来固定行李。找一找车尾的深色车窗，看看它离后轮有多远。",
+    "source": "https://www.dodge.com/journey.html"
+  },
+  {
+    "id": "CAR316",
+    "catalogKey": "fiat/linea",
+    "bodyStyle": "四门轿车",
+    "fact": "从上面看，前灯贴着发动机盖的边缘往后伸。车尾有独立的行李厢，后窗和厢盖分成两块。",
+    "source": "https://www.media.stellantis.com/em-en/fiat/press/fiat-linea-world-premiere"
+  },
+  {
+    "id": "CAR317",
+    "catalogKey": "fiat/punto",
+    "bodyStyle": "小型掀背车",
+    "fact": "先转到车尾，沿着后窗两边找竖起来的灯。车身侧面的防擦条横着装，和尾灯的方向正好不同。",
+    "source": "https://www.media.stellantis.com/em-en/heritage-hub-Italy/press/heritage-celebrates-the-30th-anniversary-of-the-legendary-fiat-punto"
+  },
+  {
+    "id": "CAR318",
+    "catalogKey": "fiat/tipo",
+    "bodyStyle": "四门轿车",
+    "fact": "车灯靠近中间格栅的一端很窄。顺着前轮上方的线往后看，能找到两扇车门和行李厢。",
+    "source": "https://www.media.stellantis.com/it-it/fiat/press/fiat-tipo-born-to-be-a-sedan"
+  },
+  {
+    "id": "CAR319",
+    "catalogKey": "ford/fiesta",
+    "bodyStyle": "小型掀背车",
+    "fact": "车尾的灯从后窗旁边向上伸。把车转到侧面，还可以看到车门下方细长的防擦条。",
+    "source": "https://www.ford.co.uk/cars/fiesta"
+  },
+  {
+    "id": "CAR320",
+    "catalogKey": "ford/focus",
+    "bodyStyle": "四门轿车",
+    "fact": "这是一辆三厢福克斯，车顶后面接着后窗，后窗下面还有一段行李厢盖。看看它比车顶低多少。",
+    "source": "https://www.ford.com/cars/focus/"
+  },
+  {
+    "id": "CAR321",
+    "catalogKey": "ford/landau",
+    "bodyStyle": "四门豪华轿车",
+    "fact": "这辆老福特的车顶和车身用了两种颜色。前后保险杠都很宽，转动车身时能看到它们反光。",
+    "source": "https://quatrorodas.abril.com.br/carros-classicos/grandes-brasileiros-ford-galaxie-ltd/"
+  },
+  {
+    "id": "CAR322",
+    "catalogKey": "ford/model-t",
+    "bodyStyle": "经典轿车",
+    "fact": "细细的辐条从轮心伸向轮圈。两侧的挡泥板顺着轮胎弯下来，中间连着一块上车用的踏板。",
+    "source": "https://corporate.ford.com/articles/history/the-model-t/"
+  },
+  {
+    "id": "CAR323",
+    "catalogKey": "honda/hr-v",
+    "bodyStyle": "紧凑型 SUV",
+    "fact": "前面的格栅是多边形，细长的前灯沿着两侧向外伸。后排门把手藏在侧窗附近。",
+    "source": "https://global.honda/en/design/award/2022hrvvezel/"
+  },
+  {
+    "id": "CAR324",
+    "catalogKey": "honda/wr-v",
+    "bodyStyle": "紧凑型 SUV",
+    "fact": "车头下方有深色护板，轮拱边也有同色保护条。顺着它往后看，能看到车尾的短尾翼。",
+    "source": "https://global.honda/en/newsroom/news/2023/4231221eng-wr-v.html"
+  },
+  {
+    "id": "CAR325",
+    "catalogKey": "hyundai/azera",
+    "bodyStyle": "四门轿车",
+    "fact": "车头中间的进气格栅有一圈亮边。绕到侧面，后门的小三角窗和大车窗挨在一起。",
+    "source": "https://www.hyundai.com/kr/ko/brand/heritage/model/grandeur-history/2005-grandeur-tg"
+  },
+  {
+    "id": "CAR326",
+    "catalogKey": "hyundai/hb20",
+    "bodyStyle": "五门掀背车",
+    "fact": "后窗和尾门连成一整块。转到车尾，可以看到尾门开口两边各有一组车灯。",
+    "source": "https://www.hyundai.com.br/veiculos/novo-hyundai-hb20.html"
+  },
+  {
+    "id": "CAR327",
+    "catalogKey": "jac/j3",
+    "bodyStyle": "五门掀背车",
+    "fact": "圆弧形车顶和短车尾连在一起，后排乘客也有自己的车门。试着从车头数到车尾。",
+    "source": "https://quatrorodas.abril.com.br/melhor-compra/guia-de-usados-jac-j3/"
+  },
+  {
+    "id": "CAR328",
+    "catalogKey": "jaguar/xj",
+    "bodyStyle": "四门豪华轿车",
+    "fact": "这辆捷豹的车头有成对的圆灯。转到侧面，低低的车顶两头各连着一段长长的车身。",
+    "source": "https://www.jaguarheritage.com/uploads/RG001O-Jaguar-and-Daimler-XJ-Series-XJ40-X300-v.2-31-03-2020.pdf#page=1"
+  },
+  {
+    "id": "CAR329",
+    "catalogKey": "jeep/liberty",
+    "bodyStyle": "越野 SUV",
+    "fact": "车头有一排细长的进气孔。转到车尾，能看到一只比尾灯大得多的备用轮胎。",
+    "source": "https://www.jeep.com/history/2000s.html"
+  },
+  {
+    "id": "CAR330",
+    "catalogKey": "lada/2107",
+    "bodyStyle": "四门轿车",
+    "fact": "车灯、车窗和尾灯都有方方的边角。转到车头，看看两盏灯中间的格栅是什么形状。",
+    "source": "https://autoreview.ru/news/vaz-2107-snyat-s-proizvodstva"
+  },
+  {
+    "id": "CAR331",
+    "catalogKey": "land-rover/defender",
+    "bodyStyle": "越野 SUV",
+    "fact": "车顶的大行李架有好几根横杆。沿着后门向下看，能找到放在车身外面的备用轮胎。",
+    "source": "https://www.landrover.com/explore-land-rover/land-rover-classic/defender-works-v8-trophy.html"
+  },
+  {
+    "id": "CAR332",
+    "catalogKey": "land-rover/range-rover-sport",
+    "bodyStyle": "高性能 SUV",
+    "fact": "前轮后面有深色的侧面装饰。车尾上方的小尾翼从车顶末端伸出去，挡住了一点后窗。",
+    "source": "https://www.rangerover.com/en-us/range-rover-sport-frequently-asked-questions.html"
+  },
+  {
+    "id": "CAR333",
+    "catalogKey": "land-rover/range-rover-velar",
+    "bodyStyle": "家用 SUV",
+    "fact": "车头的细灯和格栅排成一条线。转到侧面，黑色立柱让几块深色车窗看起来像连在一起。",
+    "source": "https://www.rangerover.com/en-gb/range-rover-velar/curated-gallery.html"
+  },
+  {
+    "id": "CAR334",
+    "catalogKey": "lincoln/continental-mark-v",
+    "bodyStyle": "双门轿跑车",
+    "fact": "从侧面看，这辆车的发动机盖很长。转到车尾，行李厢盖上还有一道像备胎一样的圆弧。",
+    "source": "https://www.lincoln-continental-club.eu/user/pages/05.about-lincoln/05.publications/03.sales-brochures/02.continental-and-mark/1977_Lincoln_Continental_Town_Car_and_Mark_Brochure.pdf#page=10"
+  },
+  {
+    "id": "CAR335",
+    "catalogKey": "mini/countryman",
+    "bodyStyle": "紧凑型 SUV",
+    "fact": "看看大灯圆圆的外框，再找下面的两只小灯。车顶和车身用了不同的颜色。",
+    "source": "https://www.press.bmwgroup.com/global/article/attachment/T0270526EN/384623#page=1"
+  },
+  {
+    "id": "CAR336",
+    "catalogKey": "mitsubishi/l200",
+    "bodyStyle": "皮卡",
+    "fact": "驾驶室后面是可以从上面装东西的货斗。驾驶室和货斗之间有一道很窄的缝。",
+    "source": "https://www.mitsubishi-motors.com/en/newsroom/newsrelease/2018/20180918_1.html"
+  },
+  {
+    "id": "CAR337",
+    "catalogKey": "mitsubishi/pajero",
+    "bodyStyle": "越野 SUV",
+    "fact": "这辆短车身的帕杰罗尾门上有一只备胎。沿着车身下边找，还能看到两边的踏板。",
+    "source": "https://www.mitsubishi-motors.com/en/company/history/car/"
+  },
+  {
+    "id": "CAR338",
+    "catalogKey": "nissan/sentra",
+    "bodyStyle": "四门轿车",
+    "fact": "发动机盖前端有一块带亮边的格栅。两边的车灯向上扬起，灯尾贴近前轮上方。",
+    "source": "https://usa.nissannews.com/en-US/releases/us-2014-nissan-sentra-press-kit"
+  },
+  {
+    "id": "CAR339",
+    "catalogKey": "nissan/tiida",
+    "bodyStyle": "五门掀背车",
+    "fact": "从车顶向后看，尾门下方没有长长的行李厢。打开掀背车的尾门，后窗也会跟着升起来。",
+    "source": "https://global.nissannews.com/en/releases/080128-01-e"
+  },
+  {
+    "id": "CAR340",
+    "catalogKey": "pontiac/bonneville",
+    "bodyStyle": "双门轿跑车",
+    "fact": "浅色饰板从车身中间一直延伸到尾部。转到后面，能看到两侧凸起的尾翼和圆形尾灯。",
+    "source": "https://over-drive-magazine.com/wp-content/uploads/2023/04/1958-Pontiac-Full-Line-Brochure-1-28C.pdf#page=4"
+  },
+  {
+    "id": "CAR341",
+    "catalogKey": "renault/9",
+    "bodyStyle": "四门轿车",
+    "fact": "前后窗户都接近平直，车身两侧各有两扇门。深色的横条能帮车门挡住一些轻轻的碰擦。",
+    "source": "https://www.projekt-renault.de/images/pdf/bs_renault_jubilaeumsbroschuere_2021.pdf#page=14"
+  },
+  {
+    "id": "CAR342",
+    "catalogKey": "renault/logan",
+    "bodyStyle": "四门轿车",
+    "fact": "沿着车顶往后看，后窗向下斜，行李厢盖又向后伸。车尾两侧的灯立在行李厢开口旁边。",
+    "source": "https://media.dacia.com/all-new-sandero-stepway-and-logan-dacia-redefines-the-essentiel-contemporary-car/?lang=eng"
+  },
+  {
+    "id": "CAR343",
+    "catalogKey": "renault/twingo",
+    "bodyStyle": "三门掀背车",
+    "fact": "把车头转向自己，两只圆灯像一对小眼睛。车身两侧各有一扇长门，后面还带着一扇掀背门。",
+    "source": "https://theoriginals.renault.com/es/twingo"
+  },
+  {
+    "id": "CAR344",
+    "catalogKey": "toyota/corolla-cross",
+    "bodyStyle": "紧凑型 SUV",
+    "fact": "轮胎周围的深色轮眉顺着车身下沿连在一起。转到正面看看前格栅的宽度和车灯的长度。",
+    "source": "https://global.toyota/en/newsroom/toyota/35872105.html"
+  },
+  {
+    "id": "CAR345",
+    "catalogKey": "volkswagen/apollo",
+    "bodyStyle": "双门轿车",
+    "fact": "这辆轿车左右各有一扇长门。沿着车身的黑色防擦条看过去，可以找到方形的后灯。",
+    "source": "https://quatrorodas.abril.com.br/carros-classicos/grandes-brasileiros-volkswagen-apollo-gls/"
+  },
+  {
+    "id": "CAR346",
+    "catalogKey": "volkswagen/saveiro",
+    "bodyStyle": "皮卡",
+    "fact": "把车转到斜上方，能看到后面的货斗。货斗前缘有一道护架，和驾驶室的后窗挨在一起。",
+    "source": "https://www.vw.com.br/pt/carros/Saveiro.html"
+  },
+  {
+    "id": "CAR347",
+    "catalogKey": "volvo/pv654",
+    "bodyStyle": "经典轿车",
+    "fact": "驾驶室前面是又窄又高的格栅。转到侧面，能看到备用轮胎靠在前轮后方，车轮上有许多细辐条。",
+    "source": "https://www.volvocars.com/us/cars/legacy-models/pv653-9/"
+  },
+  {
+    "id": "CAR348",
+    "catalogKey": "volvo/s60",
+    "bodyStyle": "四门运动轿车",
+    "fact": "仔细看格栅，有一道斜线从中间穿过。车头两侧的大灯和格栅差不多高。",
+    "source": "https://www.volvocars.com/us/media/press-releases/D92212316ABE527E/"
+  },
+  {
+    "id": "CAR349",
+    "catalogKey": "volvo/v40",
+    "bodyStyle": "旅行车",
+    "fact": "车顶后半段延伸到了后轮后面。车尾的门又高又宽，放大件行李时开口更方便。",
+    "source": "https://www.volvocars.com/us/cars/legacy-models/v40-generation-1//"
   }
 ]

@@ -1,6 +1,6 @@
 {
   "prompt": "Origin: programmatic Three.js model render. Rendered from the independently credited model CAR245. David_Holiday; CC BY 4.0. https://sketchfab.com/3d-models/dodge-ram-3500-6cd63c21d1bc46dc84ab09bb67483b8e",
-  "createdAt": "2026-12-26T07:11:13.302Z",
-  "renderer": "CarTown VehicleRenderer.miniature",
-  "modelSha256": "340cc8cdf2a245e8ad0a6efdf8b38542dd460d17f1b47f0335a5bed7f9b8a3ef"
+  "createdAt": "2026-12-26T11:38:58.968Z",
+  "renderer": "CarTown frameMiniature",
+  "modelSha256": "66fcc29c283669aefa452d1a21830aee105bac0c98efbb4daf7a1a9bd6face82"
 }

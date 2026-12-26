@@ -1,6 +1,6 @@
 {
   "prompt": "Origin: programmatic Three.js model render. Rendered from the independently credited model CAR244. fvrenbld; CC BY 4.0. https://sketchfab.com/3d-models/dodge-durango-srt-392-ff66f958267b479ebe8fd0780277bcba",
-  "createdAt": "2026-12-26T07:11:13.228Z",
-  "renderer": "CarTown VehicleRenderer.miniature",
-  "modelSha256": "4fa508cc3853d66867049557604e813141479e8e5d122cd14944ab44917535bd"
+  "createdAt": "2026-12-26T11:38:58.641Z",
+  "renderer": "CarTown frameMiniature",
+  "modelSha256": "e867422dd696aaa66d49822a22412c3457a44da2b1a6c09786bab2563f19e2dc"
 }

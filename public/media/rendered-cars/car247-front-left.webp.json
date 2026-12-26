@@ -1,6 +1,6 @@
 {
   "prompt": "Origin: programmatic Three.js model render. Rendered from the independently credited model CAR247. tonielpro520; CC BY 4.0. https://sketchfab.com/3d-models/2011-fiat-bravo-e59c3d9c7eb34afeb9a96ada26110138",
-  "createdAt": "2026-12-26T07:11:13.458Z",
-  "renderer": "CarTown VehicleRenderer.miniature",
-  "modelSha256": "3b720bd252c81869b38c64c625cb93484b950adadc41001e1d1742e45f2564bb"
+  "createdAt": "2026-12-26T11:38:59.468Z",
+  "renderer": "CarTown frameMiniature",
+  "modelSha256": "9e8b7830023776ef5a1f7403e12f03ce76fa6c0bb1c21841b4d3f5d54bfd6ba9"
 }

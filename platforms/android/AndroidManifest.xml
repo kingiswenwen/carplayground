@@ -1,5 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-  package="dev.cartown.valley" android:versionName="1.2-local" android:versionCode="3">
+  package="dev.cartown.valley" android:versionName="1.3-local" android:versionCode="4">
   <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="37"/>
   <application android:hardwareAccelerated="true" android:allowBackup="false"
     android:icon="@drawable/town" android:usesCleartextTraffic="false"

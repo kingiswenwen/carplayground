@@ -1,6 +1,6 @@
 {
   "prompt": "Origin: programmatic Three.js model render. Rendered from the independently credited model CAR152. vecarz; CC BY 4.0. https://sketchfab.com/3d-models/none-c3d5dcd8ff724bc88c46760d92fc5188",
-  "createdAt": "2026-12-26T07:10:57.948Z",
-  "renderer": "CarTown VehicleRenderer.miniature",
-  "modelSha256": "f1f23cf723450e42e0882714396d1a7f0579c32949cc5e69524c1b0e6f4f8591"
+  "createdAt": "2026-12-26T11:38:39.435Z",
+  "renderer": "CarTown frameMiniature",
+  "modelSha256": "3733d840767ef3558f8f1cf4aabf36ebb886658fe58d45d8a819101dc9d6f335"
 }

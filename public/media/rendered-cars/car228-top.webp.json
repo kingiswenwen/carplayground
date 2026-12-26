@@ -1,4 +1,6 @@
 {
   "prompt": "Origin: programmatic Three.js model render. Rendered from the independently credited model CAR228. Maroi Mister Let Me Think Official 3D Studio; CC BY 4.0. https://sketchfab.com/3d-models/2021-2023-hyundai-elantra-n-673a4a83715d411ba713c0c270cdf93f",
-  "createdAt": "2026-12-13T12:39:46.325Z"
+  "createdAt": "2026-12-26T11:38:54.513Z",
+  "renderer": "CarTown Three.js / top",
+  "modelSha256": "13a098d0edf69596c6f3d2d2d201bd571f2d51059ec445f9f50c0c3091b53079"
 }

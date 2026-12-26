@@ -66,8 +66,8 @@ export function displayPose(
   const c = Math.cos(pitch),
     s = Math.sin(pitch);
   const height = (c * size.y) / 2 + s * radius;
-  const halfView = Math.max((radius * 1.19) / aspect, Math.max(2.443, height * 1.657));
-  const distance = Math.max(8.738, Math.min(13.14, halfView * 3.01));
+  const halfView = Math.max((radius * 1.19) / aspect, Math.max(2.179, height * 1.519));
+  const distance = Math.max(10.58, Math.min(14.1, halfView * 3.34));
   const y = c * size.y * 0.43 - halfView * (aspect < 0.91 ? 0.061 : 0.031);
   camera.fov = T.MathUtils.radToDeg(2 * Math.atan(halfView / distance));
   camera.aspect = aspect;

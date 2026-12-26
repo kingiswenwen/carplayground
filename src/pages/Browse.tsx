@@ -502,7 +502,7 @@ export function Showroom({
               }}
             >
               <ModelBay id={c.id} />
-              <span className="garage-car-name">{c.model}</span>
+              <span className="garage-car-name">{brand === 'all' && c.model.length <= 4 ? c.name : c.model}</span>
               {favorites.includes(c.id) && <Heart aria-hidden="true" />}
             </button>
           ))}

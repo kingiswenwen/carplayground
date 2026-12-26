@@ -1,6 +1,6 @@
 {
   "prompt": "Origin: programmatic Three.js model render. Rendered from the independently credited model CAR125. Jiaxing; CC BY 4.0. https://sketchfab.com/3d-models/0eaa7a16796540f29461ddae05ecdeb3",
-  "createdAt": "2026-12-26T07:10:49.818Z",
-  "renderer": "CarTown VehicleRenderer.miniature",
-  "modelSha256": "65df4578129bfb4d1859c7f07a1d5fb1a6b24c0dc9f2daccf7b9a2835f5d485a"
+  "createdAt": "2026-12-26T11:38:35.664Z",
+  "renderer": "CarTown frameMiniature",
+  "modelSha256": "742af36954707fc60341de5abc7494ef5dfe81616b69fa814cad96baf3ca76f0"
 }

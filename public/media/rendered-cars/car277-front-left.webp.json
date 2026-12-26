@@ -1,6 +1,6 @@
 {
   "prompt": "Origin: programmatic Three.js model render. Rendered from the independently credited model CAR277. David_Holiday; CC BY 4.0. https://sketchfab.com/3d-models/nissan-frontiernavara-144b72c190b54463a29e0fe0075824fa",
-  "createdAt": "2026-12-26T07:11:17.522Z",
-  "renderer": "CarTown VehicleRenderer.miniature",
-  "modelSha256": "10e78224eb7959f76f02d468645e91a91b276b05a2f63eed79fb22a5e2700503"
+  "createdAt": "2026-12-26T11:39:05.169Z",
+  "renderer": "CarTown frameMiniature",
+  "modelSha256": "796db112b94c1ead83134729b7727de2a20e21fd3b403c7c51cbbffe05a51e6c"
 }

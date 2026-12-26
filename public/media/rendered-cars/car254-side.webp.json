@@ -1,4 +1,6 @@
 {
   "prompt": "Origin: programmatic Three.js model render. Rendered from the independently credited model CAR254. javadbayat; CC BY 4.0. https://sketchfab.com/3d-models/mercedes-benz-170s-free-model-0e105d035e4f47f2b42ca6a430b9960a",
-  "createdAt": "2026-12-13T12:43:08.066Z"
+  "createdAt": "2026-12-26T11:39:01.101Z",
+  "renderer": "CarTown Three.js / side",
+  "modelSha256": "b583c886696096ce7fa34b8843c67d31ea78b67a652fbf197d2a8225f5900587"
 }

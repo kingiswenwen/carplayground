@@ -1,6 +1,6 @@
 {
   "prompt": "Origin: programmatic Three.js model render. Rendered from the independently credited model CAR235. DisneyCars; CC BY 4.0. https://sketchfab.com/3d-models/2004-audi-a8-42-quattro-d3-dcd10d441a574bf79d3a30f94d9750a9",
-  "createdAt": "2026-12-26T07:11:12.092Z",
-  "renderer": "CarTown VehicleRenderer.miniature",
-  "modelSha256": "37b075c36e88a2aa9dd2d28a737fc41f2f264313116ee71350ce85619994f76a"
+  "createdAt": "2026-12-26T11:38:56.305Z",
+  "renderer": "CarTown frameMiniature",
+  "modelSha256": "75dec24c40364a554a95f8710664b6e386a9b3b482edd126ca327ae6bc930f63"
 }

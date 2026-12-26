@@ -6,12 +6,13 @@ export function ModelBay({id}: {id: string}) {
   const paint = useLivery(id);
   const canvas = useRef<HTMLCanvasElement>(null);
   const link = useRef<ReturnType<typeof registerBay> | null>(null);
-  const angle = useRef(0.596);
+  const angle = useRef(0);
   const activate = useRef<() => void>(() => {});
   const gesture = useRef<{id: number; start: number; origin: number; moved: boolean} | null>(null);
   useEffect(() => {
     const surface = canvas.current!;
     // Never reveal an older rotating frame when a newly painted car returns.
+    angle.current = 0;
     delete surface.dataset.car;
     delete surface.dataset.yaw;
     surface.width = 0;

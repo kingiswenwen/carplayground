@@ -1,6 +1,6 @@
 {
   "prompt": "Origin: programmatic Three.js model render. Rendered from the independently credited model CAR236. 3DCars4U; CC BY 4.0. https://sketchfab.com/3d-models/audi-q3-sportback-a0159b9bee094c2d8f9b9d5694c94f45",
-  "createdAt": "2026-12-26T07:11:12.196Z",
-  "renderer": "CarTown VehicleRenderer.miniature",
-  "modelSha256": "4b752c54432ff13c1e4054330c226fcfe582a22bf55c7b1a998f4fe643fe3bfb"
+  "createdAt": "2026-12-26T11:38:56.498Z",
+  "renderer": "CarTown frameMiniature",
+  "modelSha256": "0f769cbccb1c0f7666af076b256236d176305d405b7351ab3180a575df31eb98"
 }

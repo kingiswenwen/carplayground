@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {deliveryAngle, showroomEnvironment} from './coachwork';
 import {loadPlayVehicle} from './play-model';
 import {makeContactShadow, fitContactShadow} from './contact-shadow';
 import {budgetStudioTextures} from './studio';
@@ -34,25 +34,22 @@ class Rack {
   constructor() {
     const r = this.gpu;
     r.toneMapping = T.NeutralToneMapping;
-    r.toneMappingExposure = 1.04;
+    r.toneMappingExposure = 1.014;
     const gl = r.getContext(),
       info = gl.getExtension('WEBGL_debug_renderer_info');
     const weak = info && /swiftshader|llvmpipe|software/i.test(gl.getParameter(info.UNMASKED_RENDERER_WEBGL));
-    const key = new T.DirectionalLight(0xfff8dc, 2.68),
-      rim = new T.DirectionalLight(0xdef8ff, 1.73);
-    key.position.set(4, 6, 3);
-    rim.position.set(-2, 3, -4);
-    this.scene.add(new T.HemisphereLight(0xffffff, 0xffddb5, weak ? 1.64 : 0.831), key, rim, this.stage);
+    const key = new T.DirectionalLight(0xfff3e0, 2.288),
+      rim = new T.DirectionalLight(0xd3eaff, 1.189);
+    key.position.set(-3.35, 7.46, 4.95);
+    rim.position.set(5, 2, -4);
+    this.scene.add(new T.HemisphereLight(0xeff6ff, 0xe4ccaa, weak ? 1.13 : 0.617), key, rim, this.stage);
     if (!weak) {
-      const room = new RoomEnvironment(),
-        pm = new T.PMREMGenerator(r);
       try {
-        this.environment = pm.fromScene(room, 0.047, 0.1, 70, {size: 32});
+        this.environment = showroomEnvironment(r, 64);
         this.scene.environment = this.environment.texture;
-        this.scene.environmentIntensity = 0.47;
-      } finally {
-        pm.dispose();
-        room.dispose();
+        this.scene.environmentIntensity = 0.66;
+      } catch {
+        this.scene.add(new T.HemisphereLight(0xf0f6ff, 0xeadbd0, 0.44));
       }
     }
     const parts = [
@@ -144,14 +141,15 @@ class Rack {
         height = Math.ceil(surface.clientHeight * scale);
       const ctx = surface.getContext('2d');
       if (!width || !height || !ctx) continue;
-      const yaw = spot.angle,
-        d = 11.23;
+      const angle = deliveryAngle(model.size);
+      const yaw = angle.yaw + spot.angle,
+        d = 11.86;
       const ratio = width / height;
       // Match the idle miniature's 3:2 plinth even in a wide iPad bay.
       // Allow extra headroom for delivery trucks and vans.
       const half = Math.max(3.31 / (0.95 * ratio), 2.207, model.size.y * 0.51 + 1.12);
       const h = 0.385 + Math.max(0, model.size.y - 1.36) * 0.414;
-      const pitch = 0.195;
+      const pitch = angle.pitch;
       const camera = this.camera;
       camera.aspect = ratio;
       camera.fov = T.MathUtils.radToDeg(2 * Math.atan(half / d));

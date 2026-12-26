@@ -3,7 +3,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {separateWheelMeshes, isWheelMesh} from './wheel-meshes';
 import {isVehicleLampName} from './part-names';
-import {vehicleSurface, isWindow} from './vehicle-surface';
+import {vehicleSurface} from './vehicle-surface';
 import {viewerPaintSelection} from './ViewerPaint';
 import {toCreasedNormals} from 'three/addons/utils/BufferGeometryUtils.js';
 import {assetUrl} from '../domain/content';
@@ -75,8 +75,6 @@ export async function loadPlayVehicle(
       }
       if (!tuned.has(material)) {
         const selected = surfaces.materials.includes(material.name);
-        if (!selected && material.transparent && !material.map && isWindow(material.name))
-          material.color.multiply(new T.Color(0.24, 0.36, 0.48));
         Object.assign(
           material,
           vehicleSurface(
@@ -88,7 +86,7 @@ export async function loadPlayVehicle(
             !!(material.roughnessMap || material.metalnessMap),
           ),
         );
-        if (selected && surfaces.mode === 'body') material.envMapIntensity = 1.27;
+        if (selected && surfaces.mode === 'body') material.envMapIntensity = 1.16;
         tuned.add(material);
       }
       if (spec.lampMaterials.includes(material.name) || isVehicleLampName(material.name))

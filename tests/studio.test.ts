@@ -4,6 +4,8 @@ import {vehicleTextureScale} from '../src/three/texture-budget';
 import {it, expect} from 'vitest';
 import * as T from 'three';
 import {frameStudio} from '../src/three/studio';
+import {deliveryAngle, frameMiniature} from '../src/three/coachwork';
+import {displayPose} from '../src/three/motor-show';
 import {vehicleSurface} from '../src/three/vehicle-surface';
 
 it('fits a whole orbit without zoom pulsing as the camera turns', () => {
@@ -89,4 +91,30 @@ it('preserves the physical shader for clearcoat and restores it after a matte re
   original.dispose();
   body.dispose();
   mesh.geometry.dispose();
+});
+
+it('keeps a tall city car and a low coupe in frame with a consistent angle from shelf to turntable', () => {
+  const low = new T.Vector3(4.65, 1.12, 2.12);
+  const tall = new T.Vector3(4.65, 2.66, 3.32);
+  expect(deliveryAngle(low).pitch).toBeLessThan(deliveryAngle(tall).pitch);
+  expect(deliveryAngle(low).yaw).toBeGreaterThan(deliveryAngle(tall).yaw);
+  for (const size of [low,tall]) {
+    const camera = new T.PerspectiveCamera();
+    const {pitch,yaw} = deliveryAngle(size);
+    expect(frameMiniature(camera, size, 5 / 3)).toBeCloseTo(yaw);
+    camera.updateMatrixWorld();
+    expect(Math.atan2(camera.position.y - size.y * 0.438, camera.position.z)).toBeCloseTo(pitch);
+    const orbit = new T.PerspectiveCamera();
+    orbit.position.setFromSphericalCoords(1, Math.PI / 2 - pitch, yaw);
+    const half = size.clone().multiplyScalar(0.5);
+    const bounds = new T.Box3(new T.Vector3(-half.x,0,-half.z),new T.Vector3(half.x,size.y,half.z));
+    for (const aspect of [0.46, 1, 1.44, 2.15]) {
+      displayPose(camera, orbit, bounds, aspect);
+      for (const x of [-half.x,half.x]) for (const y of [0,size.y]) for (const z of [-half.z,half.z]) {
+        const corner = new T.Vector3(x,y,z).applyAxisAngle(new T.Vector3(0,1,0),-yaw).project(camera);
+        expect(Math.abs(corner.x)).toBeLessThan(1);
+        expect(Math.abs(corner.y)).toBeLessThan(1);
+      }
+    }
+  }
 });

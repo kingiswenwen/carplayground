@@ -1,6 +1,6 @@
 {
   "prompt": "Origin: programmatic Three.js model render. Rendered from the independently credited model CAR246. lael.eugenio; CC BY 4.0. https://sketchfab.com/3d-models/fiat-147-6c643d284d144dcb8db46ab11285ec0b",
-  "createdAt": "2026-12-26T07:11:13.371Z",
-  "renderer": "CarTown VehicleRenderer.miniature",
-  "modelSha256": "89a5f40b7684e7cee19722cf9b0e3b82642af9baa76e4812a611fc50350952fe"
+  "createdAt": "2026-12-26T11:38:59.094Z",
+  "renderer": "CarTown frameMiniature",
+  "modelSha256": "2b41c3ff162579c046524539559890499e1e6781e321e4b678bf580872fa6da3"
 }

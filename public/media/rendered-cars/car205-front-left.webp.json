@@ -1,6 +1,6 @@
 {
   "prompt": "Origin: programmatic Three.js model render. Rendered from the independently credited model CAR205. Ddiaz Design; CC BY 4.0. https://sketchfab.com/3d-models/73a1f1a86dc54b97b1f658daf070460c",
-  "createdAt": "2026-12-26T07:11:06.736Z",
-  "renderer": "CarTown VehicleRenderer.miniature",
-  "modelSha256": "3918d7ebf514e0c890d5536df66c7299cb29b8aad42d205c6ba82af6523968f2"
+  "createdAt": "2026-12-26T11:38:48.574Z",
+  "renderer": "CarTown frameMiniature",
+  "modelSha256": "4e7667e6f17ff104c61d75bb0ece6ffc92469178aa850e6b7dd874bc1afaec3b"
 }

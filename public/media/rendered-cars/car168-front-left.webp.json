@@ -1,6 +1,6 @@
 {
   "prompt": "Origin: programmatic Three.js model render. Rendered from the independently credited model CAR168. MAC ULT ARTS; CC BY 4.0. https://sketchfab.com/3d-models/08296bc950364621b6174a3078bb19e0",
-  "createdAt": "2026-12-26T07:10:59.260Z",
-  "renderer": "CarTown VehicleRenderer.miniature",
-  "modelSha256": "0d8419fc10ac19ddaa834184b2a19ae1a77051ea8f7447b84bd2afe37b67d0db"
+  "createdAt": "2026-12-26T11:38:41.321Z",
+  "renderer": "CarTown frameMiniature",
+  "modelSha256": "2121dbc164162e2c4c674602131dca4a79d586c96048c9a09b547d343c508c1a"
 }

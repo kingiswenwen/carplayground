@@ -1,4 +1,6 @@
 {
   "prompt": "Origin: programmatic Three.js model render. Rendered from the independently credited model CAR233. FreshCanidae1571; CC BY 4.0. https://sketchfab.com/3d-models/fiat-toro-824ea9935afc44d0bbf23b911b4dc6f9",
-  "createdAt": "2026-12-13T12:41:09.893Z"
+  "createdAt": "2026-12-26T11:38:55.752Z",
+  "renderer": "CarTown Three.js / top",
+  "modelSha256": "ad7685784cc184e2be81d55c73b9bbacf7c2a9870a39783ab127986ee108c3c3"
 }

@@ -13,7 +13,7 @@ describe('every catalogue car has a matching cover and usable viewer paint surfa
   expect(expected.filter(id => !images.has(id))).toEqual([]);
   expect(vehiclePreview('CAR02')).toBeUndefined();
  });
- it('registers existing body materials for all models without changing gameplay paint eligibility',()=>{
+ it('uses independent body materials or a registered mask wherever paint shares an atlas',()=>{
   for(const spec of vehicleModels){
    const bytes=fs.readFileSync('public/'+spec.file),gltf=JSON.parse(bytes.subarray(20,20+bytes.readUInt32LE(12)).toString());
    const names=new Set(gltf.materials.map((material:{name:string})=>material.name));
@@ -27,6 +27,8 @@ describe('every catalogue car has a matching cover and usable viewer paint surfa
     for(const polygon of polygons){expect(polygon.length,spec.id).toBeGreaterThanOrEqual(3);for(const point of polygon){expect(point).toHaveLength(2);for(const coordinate of point){expect(coordinate).toBeGreaterThanOrEqual(0);expect(coordinate).toBeLessThanOrEqual(1);}}}
    }
   }
-  expect(vehicleModels.filter(spec=>!spec.paintMaterials.length)).toHaveLength(76);
+  const masked = vehicleModels.filter(spec=>!spec.paintMaterials.length);
+  expect(masked.map(model=>model.id)).toEqual(['CAR217','CAR234','CAR250']);
+  for (const spec of masked) expect(viewerPaintSelection(spec).mode).toBe('masked');
  });
 });

@@ -1,6 +1,6 @@
 {
   "prompt": "Origin: programmatic Three.js model render. Rendered from the independently credited model CAR231. Ddiaz Design; CC BY 4.0. https://sketchfab.com/3d-models/2003-chevrolet-express-gmc-savana-2500-cargo-van-ed2a0b37a01e4e51ba5b82c35d4a9dae",
-  "createdAt": "2026-12-26T07:11:11.125Z",
-  "renderer": "CarTown VehicleRenderer.miniature",
-  "modelSha256": "124a221a311bca312f545b5cbcd20fa31f5397f07e7acc4a9f843dcaa03b3e6f"
+  "createdAt": "2026-12-26T11:38:54.895Z",
+  "renderer": "CarTown frameMiniature",
+  "modelSha256": "42c5547fb4a926bc0772eb3ae6e9bfc3f9c73d0bf9cda7ba17226208e20568fb"
 }

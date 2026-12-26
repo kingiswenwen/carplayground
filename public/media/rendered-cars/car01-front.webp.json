@@ -1,4 +1,6 @@
 {
   "prompt": "Origin: programmatic Three.js model render. Rendered from the independently credited model CAR01. ALIEEEN; CC BY 4.0. https://sketchfab.com/3d-models/free-lamborghini-revuelto-cf52245eb68f48daa909c7ad2a8deaa3",
-  "createdAt": "2026-10-26T11:52:59.731Z"
+  "createdAt": "2026-12-26T11:38:01.323Z",
+  "renderer": "CarTown Three.js / front",
+  "modelSha256": "a4da000a688ae14aeef533b31860a815da18ed7361bc661b3239050d9707a9fe"
 }

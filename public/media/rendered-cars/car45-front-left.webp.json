@@ -1,6 +1,6 @@
 {
   "prompt": "Origin: programmatic Three.js model render. Rendered from the independently credited model CAR45. Black Snow; CC BY 4.0. https://sketchfab.com/3d-models/none-14b4f6d9f84d4e30be52a2158685d3ff",
-  "createdAt": "2026-12-26T07:10:41.100Z",
-  "renderer": "CarTown VehicleRenderer.miniature",
-  "modelSha256": "72979719a64e6bf1b3c5080a1c33e9c4a47a01b0c8e2808e6b30595e53ab8119"
+  "createdAt": "2026-12-26T11:38:29.740Z",
+  "renderer": "CarTown frameMiniature",
+  "modelSha256": "b28b1accf7902a807143f9b4c2614fcce4cfc74e326212a209d02fd12ff947c0"
 }

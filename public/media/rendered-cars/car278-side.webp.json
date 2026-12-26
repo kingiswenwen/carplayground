@@ -1,4 +1,6 @@
 {
   "prompt": "Origin: programmatic Three.js model render. Rendered from the independently credited model CAR278. dewa; CC BY 4.0. https://sketchfab.com/3d-models/honda-city-2017-75671276d4da476294202a5dc050a99e",
-  "createdAt": "2026-12-13T12:45:47.866Z"
+  "createdAt": "2026-12-26T11:39:05.414Z",
+  "renderer": "CarTown Three.js / side",
+  "modelSha256": "66cd655f4899e1468341b0f8f871bbdf85082aaec184f24a32ab71063a659822"
 }

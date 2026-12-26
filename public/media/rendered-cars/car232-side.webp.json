@@ -1,4 +1,6 @@
 {
   "prompt": "Origin: programmatic Three.js model render. Rendered from the independently credited model CAR232. Ddiaz Design; CC BY 4.0. https://sketchfab.com/3d-models/2019-chevrolet-blazer-premier-1d47b347a3a7455eb3e0b5167fa96959",
-  "createdAt": "2026-12-13T12:40:51.669Z"
+  "createdAt": "2026-12-26T11:38:55.333Z",
+  "renderer": "CarTown Three.js / side",
+  "modelSha256": "1224a202ca91f30a2f136a37f105ee4a5da083640a197978387b808d9340c817"
 }

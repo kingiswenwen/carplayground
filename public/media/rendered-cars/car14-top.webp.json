@@ -1,4 +1,6 @@
 {
   "prompt": "Origin: programmatic Three.js model render. Rendered from the independently credited model CAR14. Mpgs.studio3DModels; CC BY 4.0. https://sketchfab.com/3d-models/toyota-supra-3d-model-free-41b83cfb912b4eab9af19a802bcf5ffc",
-  "createdAt": "2026-11-01T01:59:29.631Z"
+  "createdAt": "2026-12-26T11:38:24.551Z",
+  "renderer": "CarTown Three.js / top",
+  "modelSha256": "41aa77af034a08ce4fcfc0d54e93c7841c71de599f9e70a66148ca3192a98b6c"
 }

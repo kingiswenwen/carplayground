@@ -1,6 +1,6 @@
 {
   "prompt": "Origin: programmatic Three.js model render. Rendered from the independently credited model CAR22. Ddiaz Design; CC BY 4.0. https://sketchfab.com/3d-models/2023-mclaren-artura-d393abd807f04d62b96b1bd82119b5d4",
-  "createdAt": "2026-12-26T07:11:05.996Z",
-  "renderer": "CarTown VehicleRenderer.miniature",
-  "modelSha256": "c7842abb94f5b7314a5057c0d4884e182a96d994204ce9f3fb792d16392f0c49"
+  "createdAt": "2026-12-26T11:38:25.953Z",
+  "renderer": "CarTown frameMiniature",
+  "modelSha256": "ff7c1a63fba94bc6a1ad887bbdcdfcdb33426f3ee4d351a8f88add336eca549a"
 }

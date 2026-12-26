@@ -1,6 +1,6 @@
 {
   "prompt": "Origin: programmatic Three.js model render. Rendered from the independently credited model CAR135. everhard; CC BY 4.0. https://sketchfab.com/3d-models/none-192ee303d279425b974ccfe4eb3edfff",
-  "createdAt": "2026-12-26T07:13:26.030Z",
-  "renderer": "CarTown VehicleRenderer.miniature",
-  "modelSha256": "5d2b16cf7df4e812a57141d736fdcbf6888eb70324d9925a8a14c1f3f98b23b6"
+  "createdAt": "2026-12-26T11:38:36.224Z",
+  "renderer": "CarTown frameMiniature",
+  "modelSha256": "0704cd058584a5ddea9475df1a74210d99c51035c7ef134c0490015edf732b1f"
 }
