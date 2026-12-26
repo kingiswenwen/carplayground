@@ -260,7 +260,11 @@ export async function wash(w: World) {
     w.invalidate(true);
   }
   let pendingPass = 0;
+  // One visit can use four sponge strokes and four rinses. Continue from
+  // the actual surface state when each stroke finishes, even on slow frames.
+  const queuedTools: number[] = [];
   const release = () => {
+    queuedTools.length = 0;
     pendingPass++;
     held = -1;
     dragging = false;
@@ -273,6 +277,7 @@ export async function wash(w: World) {
     w.moved();
   };
   const take = (tool: number) => {
+    queuedTools.length = 0;
     pendingPass++;
     selected = held = last = tool;
     moving = true;
@@ -316,22 +321,39 @@ export async function wash(w: World) {
       if (pass === pendingPass && held === -1) direct(next[0], tool, next);
     });
   };
+  const continueWashing = () => {
+    while (toolTarget < 0 && queuedTools.length && !w.finished) choose(queuedTools.shift()!);
+    if (w.finished) queuedTools.length = 0;
+  };
   for (let i = 0; i < 2; i++) {
     tools[i].position.copy(fromHook(i));
+    stands[i].position.copy(fromHook(i));
     w.bind({
       id: i ? 'shower' : 'sponge',
       label: i ? '花洒，冲洗车身' : '海绵，擦出泡沫',
-      object: tools[i],
+      // The dock stays reachable while the tool crosses the body. The moving
+      // tool itself remains draggable, and taking it over cancels queued taps.
+      object: stands[i],
+      hit: (p) => w.cast(p).intersectObject(tools[i], true).length > 0,
       radius: 32,
       priority: 4,
-      down: () => take(i),
-      move: (e) => scrubAt(e.p),
-      up: (e, c) => {
-        release();
-        if (!e.drag && !c) choose(i);
+      down: () => {
+        if (toolTarget < 0) take(i);
+      },
+      move: (e) => {
+        if (held !== i) {
+          if (!e.drag) return;
+          take(i);
+        }
+        scrubAt(e.p);
+      },
+      up: () => {
+        if (held === i) release();
       },
       tap: () => {
-        if (!moving && toolTarget < 0) choose(i);
+        if (held !== -1 || w.finished || queuedTools.length >= 7) return;
+        queuedTools.push(i);
+        continueWashing();
       },
     });
   }
@@ -439,8 +461,11 @@ export async function wash(w: World) {
       : w.fit([12.731, 0.412, 0.255, -0.061, 2.064, 0], 1.502);
   };
   w.onResize = () => {
-    release();
-    tools.forEach((tool, i) => tool.position.copy(fromHook(i)));
+    if (toolTarget < 0) release();
+    tools.forEach((tool, i) => {
+      stands[i].position.copy(fromHook(i));
+      if (!moving || i !== last) tool.position.copy(fromHook(i));
+    });
   };
   refresh();
   if (clean() === 12) w.cb.coach('washFinish');
@@ -476,6 +501,7 @@ export async function wash(w: World) {
       liveContact = false;
       touched = false;
       moving = false;
+      continueWashing();
     }
     tools.forEach((tool, i) => {
       const home = fromHook(i);

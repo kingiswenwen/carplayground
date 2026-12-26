@@ -550,3 +550,22 @@ test('开场三枚按钮只收到触摸按下、松开，也能各进入一次�
     await expect(page).toHaveURL(/#\/explore\?car=CAR282$/);
   }
 });
+
+test('在工具架上连续轻触四次，海绵和花洒都按顺序处理四块车身', async ({page}) => {
+  test.setTimeout(300000);
+  await page.goto('/#/play/H03?car=CAR230');
+  await scene(page, 'H03');
+  // Keep tapping the same physical hook while the tool travels over the car.
+  const fourTaps = async (id: string) => {
+    const at = await pointAt(page, id);
+    for (let n = 0; n < 4; n++) await page.mouse.click(at.x, at.y);
+  };
+  await fourTaps('sponge');
+  await state(page, {foam: 12, clean: 0});
+  await page.setViewportSize({width: 760, height: 400});
+  await expect(page.locator('.valley-play')).toHaveAttribute('data-viewport', '760x400', {timeout: 60000});
+  await tap(page, 'turn');
+  await fourTaps('shower');
+  await state(page, {foam: 0, clean: 12});
+  await completed(page);
+});

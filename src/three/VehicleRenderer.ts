@@ -10,7 +10,7 @@ import {toCreasedNormals} from 'three/addons/utils/BufferGeometryUtils.js';
 import {assetUrl} from '../domain/content';
 import {vehicleModel} from '../domain/vehicle-models';
 import {displayPose, studioModel, turntablePickup} from './motor-show';
-import {workshop, type Kit} from '../game/valley/kit';
+import {showroomKit, type Kit} from '../game/valley/kit';
 import {pavilion} from '../game/valley/pavilion';
 import {factoryPaint, originalToy} from '../game/valley/trip';
 import {disposeModel, fitRoadVehicle} from './model';
@@ -110,19 +110,23 @@ export class VehicleRenderer {
     this.scene.add(fill);
     this.platform.add(this.contactShadow);
     this.scene.add(this.floor, this.platform);
-    void workshop()
-      .then((kit) => {
-        if (this.disposed) {
-          kit.dispose(kit.pickup);
-          return;
-        }
-        this.kit = kit;
-        this.hall = pavilion(kit);
-        this.hall.visible = !this.portrait;
-        this.scene.add(this.hall);
-        this.invalidate();
-      })
-      .catch((error) => console.warn('展台陈列未能加载', error));
+    // After a graphics reset, rebuild the car and its lit turntable first.
+    // Do not allocate a second scene full of props while memory is tight.
+    if (!recovery) {
+      void showroomKit()
+        .then((kit) => {
+          if (this.disposed) {
+            kit.dispose(kit.pickup);
+            return;
+          }
+          this.kit = kit;
+          this.hall = pavilion(kit);
+          this.hall.visible = !this.portrait;
+          this.scene.add(this.hall);
+          this.invalidate();
+        })
+        .catch((error) => console.warn('展台陈列未能加载', error));
+    }
     canvas.className = 'vehicle-webgl';
     canvas.setAttribute('aria-label', '立体汽车，拖动或按方向键旋转，双指或按加减键缩放');
     canvas.setAttribute('role', 'application');

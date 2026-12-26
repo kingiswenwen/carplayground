@@ -95,6 +95,13 @@ const parse = async (bytes: ArrayBuffer) => (await new GLTFLoader().parseAsync(b
 export async function readPickup() {
   return parse((await materials())[2]);
 }
+
+// The showroom brings its own car. The scenery only needs the harbour and
+// textures, so do not decode or retain an extra copy of the pickup here.
+export async function showroomKit() {
+  const [sky, atlas, , harbour] = await materials();
+  return new Kit(sky, atlas, new T.Group(), await parse(harbour), new T.Group());
+}
 let depot: Promise<ArrayBuffer> | undefined;
 async function busParts() {
   const pending = (depot ??= sceneBytes('transit.glb', transitUrl));
