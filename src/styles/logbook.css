@@ -1,6 +1,6 @@
 .seafront .storybook-reader {
   --leaf: clamp(18px, 2.05vw, 32px);
-  width: min(100%, 1260px, 160svh);
+  width: min(100%, 1580px, 190svh);
   margin: 0 auto;
   padding: var(--roof) max(var(--side), 2.2vw) max(29px, env(safe-area-inset-bottom));
 }
@@ -459,5 +459,21 @@
 @media (min-width: 785px) and (max-width: 968px) {
   .seafront .storybook-reader[data-edition='painted'] {
     padding-top: calc(var(--roof) + var(--coin) + 20px);
+  }
+}
+
+/* Let the open book use the desk while keeping each hotspot on the square artwork. */
+@media (min-width: 1050px) and (orientation: landscape) {
+  .seafront .storybook-reader[data-edition='painted'] {
+    max-width: none;
+    width: min(94vw, 1580px, 181svh);
+    --leaf: clamp(14px, 2.2svh, 26px);
+  }
+  .seafront .storybook-reader[data-edition='painted'] .reader-picture {
+    width: min(100%, max(325px, calc(100svh - 350px)));
+    justify-self: center;
+  }
+  .seafront .storybook-reader[data-edition='painted'] .storybook-narrative {
+    font-size: clamp(21px, 1.7vw, 30px);
   }
 }

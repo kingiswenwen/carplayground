@@ -215,7 +215,12 @@ export async function fork(w: World) {
     if (!w.quiet) balloon.position.y = 3.416 + 0.178 * sin(t * 0.774);
   });
   const sign = guidepost(w, signX, signZ);
-  sign.scale.setScalar(1.093);
+  const frameJunction = () => {
+    sign.scale.setScalar(w.portrait ? 1.38 : 1.093);
+    car.group.scale.setScalar(w.aspect < 0.6 ? 1.08 : 0.952);
+  };
+  frameJunction();
+  w.onResize = frameJunction;
   for (let i = 0; i < 18; i++) {
     const a = (i * TAU) / 18;
     garden.stone(signX + 0.981 * cos(a), 0.124, signZ + 0.761 * sin(a), 0.196 + k.random() * 0.144);
@@ -275,8 +280,8 @@ export async function fork(w: World) {
     label: '打开路边小镇地图，去别的地方',
     object: sign,
     local: [0, 1.571, 0],
-    priority: 2,
-    radius: 32,
+    priority: 13,
+    radius: 46,
     tap: () => w.go('atlas'),
   });
   function guide(e: Gesture) {
@@ -348,7 +353,7 @@ export async function fork(w: World) {
     const p = car.group.position;
     if (w.portrait)
       return [
-        clamp(22.06 / w.aspect, 26.21, 58.2) - 3.83 * glide,
+        clamp(23.7 / w.aspect, 26.21, 62.5) - 3.83 * glide,
         0.035,
         0.712 - 0.098 * glide,
         p.x * 0.243,

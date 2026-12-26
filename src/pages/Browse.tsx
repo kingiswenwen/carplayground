@@ -223,7 +223,6 @@ const defaultCatalogue = {
   brand: 'all',
   origin: 'all',
   query: '',
-  page: 0,
   shape: '',
   chosen: '',
   newOnly: false,
@@ -263,7 +262,7 @@ export function Showroom({
 }: ShowroomProps) {
   const [catalogue, setCatalogue] = useState<CatalogueState>(readCatalogue);
   const latestCatalogue = useRef(catalogue);
-  const {brand, origin, query, page, newOnly = false, shape = ''} = catalogue;
+  const {brand, origin, query, newOnly = false, shape = ''} = catalogue;
   const updateCatalogue = (patch: Partial<CatalogueState>) => {
     const next = {...latestCatalogue.current, ...patch};
     latestCatalogue.current = next;
@@ -317,7 +316,20 @@ export function Showroom({
     });
     return () => cancelAnimationFrame(frame);
   }, [id]);
-  const available = content.cars.filter((c) => !!vehicleModel(c.id));
+  // Keep the belt stable while swiping. Refresh recent cars on the next visit.
+  const [recent, setRecent] = useState<string[]>([]);
+  useEffect(() => {
+    void safely(() => db.recent.toArray(), [], 'recent:read').then((rows) =>
+      setRecent(rows.sort((a, b) => b.at.localeCompare(a.at)).slice(0, 8).map(row => row.carId)),
+    );
+  }, []);
+  const preferred = new Set([
+    ...favorites, ...recent,
+    'CAR279', 'CAR222', 'CAR206', 'CAR220', 'CAR192', 'CAR266', 'CAR218', 'CAR160',
+  ]);
+  const ranks = new Map([...preferred].map((key, index) => [key, index]));
+  const rank = (key: string) => ranks.get(key) ?? preferred.size;
+  const available = content.cars.filter((c) => !!vehicleModel(c.id)).sort((a, b) => rank(a.id) - rank(b.id));
   const selection = newOnly ? arrivals.flatMap((key) => available.filter((c) => c.id === key)) : available;
   const brands = [
     ...new Set(
@@ -335,8 +347,6 @@ export function Showroom({
   const filtered = filterCatalogue(selection, {brand, origin, query}).filter(
     (c) => !shape || vehicleProfiles.find((profile) => profile.id === c.id)?.bodyStyle.includes(shape),
   );
-  const pages = Math.max(1, Math.ceil(filtered.length / 8)),
-    current = Math.max(0, Math.min(page, pages - 1));
   const clearFilters = () => updateCatalogue({...defaultCatalogue, chosen: id});
   const choose = (choice: string) => {
     if (choice === id) return;
@@ -350,6 +360,7 @@ export function Showroom({
     audio.stop();
     if (next) {
       rememberCar(choice);
+      void safely(() => db.recent.put({carId: choice, at: new Date().toISOString()}), undefined, 'recent:' + choice);
       void audio.play(vehicleClip(next.audio, useNarrator));
     } else void audio.play('talk-townTruck');
   };
@@ -438,7 +449,7 @@ export function Showroom({
             type="button"
             className="arrivals-toggle"
             aria-pressed={newOnly}
-            onClick={() => updateCatalogue({newOnly: !newOnly, page: 0})}
+            onClick={() => updateCatalogue({newOnly: !newOnly})}
           >
             {newOnly ? <Check /> : <Sparkles />}只看新车
           </button>
@@ -448,15 +459,15 @@ export function Showroom({
             className="garage-search"
             label="查找车型或品牌"
             clearLabel="清空车型搜索"
-            placeholder="找品牌、车型或车身类型"
+            placeholder="家长搜索品牌或车型"
             value={query}
-            change={(value) => updateCatalogue({query: value, page: 0})}
+            change={(value) => updateCatalogue({query: value})}
           />
           <CatalogueSelect
             label="品牌"
             name="按汽车品牌筛选"
             value={brand}
-            onChange={(value) => updateCatalogue({brand: value, page: 0})}
+            onChange={(value) => updateCatalogue({brand: value})}
             options={[
               {value: 'all', label: '全部品牌'},
               ...brands.map((b) => ({
@@ -470,7 +481,7 @@ export function Showroom({
             label="品牌发源地"
             name="按品牌发源地筛选"
             value={origin}
-            onChange={(value) => updateCatalogue({origin: value, page: 0})}
+            onChange={(value) => updateCatalogue({origin: value})}
             options={[
               {value: 'all', label: '世界各地'},
               ...countries.map((country) => ({value: country, label: country})),
@@ -478,12 +489,12 @@ export function Showroom({
           />
         </div>
         <div className="family-track">
-          {['跑车', '敞篷', 'SUV', '皮卡', '货车', '电动'].map((model) => (
+          {['货车', '皮卡', 'SUV', '电动', '敞篷', '跑车'].map((model) => (
             <button
               type="button"
               key={model}
               aria-pressed={shape === model}
-              onClick={() => updateCatalogue({shape: shape === model ? '' : model, page: 0})}
+              onClick={() => updateCatalogue({shape: shape === model ? '' : model})}
             >
               {model}
             </button>
@@ -497,48 +508,30 @@ export function Showroom({
             </button>
           )}
         </div>
-        <div className="garage-paged" aria-label="选择小车">
-          {filtered.slice(current * 8, current * 8 + 8).map((c) => (
-            <button
-              key={c.id}
-              className={`car-gallery-card ${c.id === id ? 'selected' : ''}`}
-              aria-label={`选择 ${c.name}，有独立立体模型`}
-              aria-pressed={c.id === id}
-              onClick={(e) => {
-                if (c.id !== id) choose(c.id);
-                else if (e.detail > 0) closePicker();
-              }}
-            >
-              <ModelBay id={c.id} />
-              <span className="garage-car-name">{brand === 'all' && c.model.length <= 4 ? c.name : c.model}</span>
-              {favorites.includes(c.id) && <Heart aria-hidden="true" />}
-            </button>
+        <div className="garage-paged" key={JSON.stringify([query, origin, brand, shape, newOnly])} aria-label="选择小车">
+          {filtered.map((c) => (
+            <div className="fleet-item" key={c.id}>
+              <button
+                className={`car-gallery-card ${c.id === id ? 'selected' : ''}`}
+                aria-label={`选择 ${c.name}，有独立立体模型`}
+                aria-pressed={c.id === id}
+                onClick={(e) => {
+                  if (c.id !== id) choose(c.id);
+                  else if (e.detail > 0) closePicker();
+                }}
+              >
+                <ModelBay id={c.id} />
+                <span className="garage-car-name">{c.name}</span>
+                {favorites.includes(c.id) && <Heart aria-hidden="true" />}
+              </button>
+              <button className="fleet-listen" aria-label={'听车名 ' + c.name}
+                onClick={() => void audio.playRequested(vehicleClip(c.audio, useNarrator))}>
+                <Volume2 size={18} />
+              </button>
+            </div>
           ))}
         </div>
         {!filtered.length && <p className="garage-empty">没有找到这辆车，可以换个名字，或清除筛选再看看。</p>}
-        {pages > 1 && (
-          <div className="garage-pager">
-            <button
-              className="wheel-key"
-              aria-label="上一组小车"
-              disabled={current === 0}
-              onClick={() => updateCatalogue({page: current - 1})}
-            >
-              <ArrowLeft />
-            </button>
-            <span aria-live="polite">
-              {current + 1} / {pages}
-            </span>
-            <button
-              className="wheel-key"
-              aria-label="下一组小车"
-              disabled={current === pages - 1}
-              onClick={() => updateCatalogue({page: current + 1})}
-            >
-              <ArrowRight />
-            </button>
-          </div>
-        )}
         <nav className="trip-choices" aria-label="带着这辆车去玩">
           <button
             aria-label="换回黄色皮卡"

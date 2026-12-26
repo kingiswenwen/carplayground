@@ -14,7 +14,7 @@ export function startupImports():Plugin {
    base=config.base;
    // Pin the native and web launch marks to a single original 3D render.
    const source=path.join(config.root,'ios/Assets.xcassets/TownIcon.appiconset/AppIcon.png');
-   const bytes=await sharp(source).resize(154,154).webp({quality:87}).toBuffer();
+   const bytes=await sharp(source).resize(480,480).webp({quality:87}).toBuffer();
    entryArt='data:image/webp;base64,'+bytes.toString('base64');
   },
   transformIndexHtml:{order:'post',handler(source,context){

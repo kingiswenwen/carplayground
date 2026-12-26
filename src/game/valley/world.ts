@@ -656,7 +656,9 @@ export class World {
   };
   private tickHint = () => {
     const target = this.hint?.();
-    if (this.grab || !target || this.idle < 4 || this.time < 3.9 || this.events.get(target)?.button.hidden) {
+    const immediate = (this.id === 'creek' || this.id === 'draw') && target === 'wheel';
+    const waiting = !immediate && (this.idle < 4 || this.time < 3.9);
+    if (this.grab || !target || waiting || this.events.get(target)?.button.hidden) {
       if (this.tip) this.tip.visible = false;
       return;
     }

@@ -191,6 +191,13 @@ export default function App() {
   const motors = path === '/explore/motors';
   const showcase = motors || path === '/welcome' || path === '/cars' || !!detailCar;
   const valley = routeToValley(path);
+  const soundNotice = (
+    <div className="audio-notice" role="status">
+      <Mute size={18} /> {audioError}
+      {!settings.sound && <button onClick={() => updateSettings({sound: true})}>开启声音</button>}
+      <button aria-label="关掉声音提示" onClick={() => audio.stop()}>×</button>
+    </div>
+  );
   const immersive = showcase || path === '/garage' || parts[1] === 'stories' || path === '/parent';
   useEffect(()=>{
     if(classic || !loaded || !settings.sound)return;
@@ -225,6 +232,7 @@ export default function App() {
             />
           )}
         </Suspense>
+        {audioError && soundNotice}
       </PageRecovery>
     );
   }
@@ -395,12 +403,7 @@ export default function App() {
           </Suspense>
         </PageRecovery>
       </main>
-      {audioError && (
-        <div className="audio-notice" role="status">
-          <Mute />
-          <span>{audioError}</span>
-        </div>
-      )}
+      {audioError && soundNotice}
       {parentGate && <ParentGate close={() => setParentGate(false)} />}
     </div>
   );

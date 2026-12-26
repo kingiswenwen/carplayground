@@ -18,7 +18,7 @@ export function VoicePicker({settings, change, hideSound}: VoiceProps & {hideSou
       audio.stop();
       return;
     }
-    change({narrator: speaker});
+    change({narrator: speaker, sound: true});
     sampling(speaker);
     try {
       await audio.playRequested('talk-preview');
@@ -34,7 +34,7 @@ export function VoicePicker({settings, change, hideSound}: VoiceProps & {hideSou
           key={speaker}
           aria-pressed={current === speaker}
           aria-label={nameOf[speaker]}
-          title={'试听' + nameOf[speaker]}
+          title={(settings.sound ? '试听' : '开启声音并试听') + nameOf[speaker]}
           onClick={() => void preview(speaker)}
         >
           {sample === speaker ? <Pause size={17} /> : <Volume2 size={17} />}
@@ -43,8 +43,8 @@ export function VoicePicker({settings, change, hideSound}: VoiceProps & {hideSou
       ))}
       {!hideSound && <button className="voices-sound"
         type="button"
-        aria-label={settings.sound ? '关闭自动讲述和音效' : '开启自动讲述和音效'}
-        title="自动讲述和音效"
+        aria-label={settings.sound ? '关闭声音' : '开启声音'}
+        title="朗读和音效"
         aria-pressed={settings.sound}
         onClick={() => {
           audio.stop();

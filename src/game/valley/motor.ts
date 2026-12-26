@@ -67,7 +67,7 @@ function rolling(k: Kit, parent: T.Object3D, model: Setup, scale: number): Motor
   const roll = (ds: number, steer = 0) => {
     for (let i = 0; i < tires.length; i++) {
       if (tires[i].position.x > 0) tires[i].rotation.y = steer;
-      wheels[i].rotation.z -= ds / (scale * radius * Math.max(0.12, tireScale(i)));
+      wheels[i].rotation.z -= ds / (root.scale.x * radius * Math.max(0.12, tireScale(i)));
     }
   };
   let initialized = false;

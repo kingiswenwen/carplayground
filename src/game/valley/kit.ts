@@ -106,6 +106,13 @@ async function busParts() {
   }
 }
 let scaleModels: Promise<ArrayBuffer> | undefined;
+export function preloadMap() {
+  if (!(window.matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 1)) return busParts();
+  const pending = (scaleModels ??= sceneBytes('island-cars.glb', miniaturesUrl));
+  return pending.catch(() => {
+    if (scaleModels === pending) scaleModels = undefined;
+  });
+}
 async function islandFleet() {
   const bytes = (scaleModels ??= sceneBytes('island-cars.glb', miniaturesUrl));
   try {
@@ -147,6 +154,7 @@ export class Kit {
   readonly fill = new T.DirectionalLight(0xf0f7ff, 0.63);
   readonly ambient = new T.HemisphereLight(0xe7f3ff, 0xffdda9, 0.89);
   readonly groundShadow = tile(96, 96, (c, w) => {
+    if (typeof c.createRadialGradient !== 'function') return;
     const g = c.createRadialGradient(48, 48, 2, 48, 48, 47);
     g.addColorStop(0, 'rgba(27,17,14,1)');
     g.addColorStop(0.55, 'rgba(30,25,20,.57)');
@@ -155,6 +163,7 @@ export class Kit {
     c.fillRect(0, 0, w, w);
   });
   readonly haloMap = tile(64, 64, (c, w) => {
+    if (typeof c.createRadialGradient !== 'function') return;
     const g = c.createRadialGradient(32, 32, 0, 32, 32, 32);
     g.addColorStop(0, '#fff');
     g.addColorStop(0.3, '#ffffff88');

@@ -17,6 +17,7 @@ function resolveVoice(id: string) {
 }
 
 let enabled = false;
+let previewing = false;
 let voice: Voice = 'female';
 let narrator: Narrator = narratorFor({voice});
 let current: Howl | undefined;
@@ -36,14 +37,17 @@ async function playSequence(
   onStart?: (i: number) => void,
 ) {
   audio.stop();
-  if ((!enabled && !requested) || document.hidden) return;
+  if (!enabled || document.hidden) {
+    if (requested && !enabled) report('声音已关，请先开启声音');
+    return;
+  }
   const token = generation;
   if (requested) {
     Howler.volume(1);
     void Howler.ctx?.resume().catch(() => {});
   }
   for (const [index, id] of ids.entries()) {
-    if (token !== generation || (!enabled && !requested)) return;
+    if (token !== generation || !enabled) return;
     let url: string | undefined;
     try {
       const clip = resolveVoice(id);
@@ -117,6 +121,7 @@ export const audio = {
   },
   setEnabled(value: boolean, unlock = false) {
     enabled = value;
+    if (value && error) report('');
     if (!value) {
       this.stop();
       return;
@@ -131,6 +136,7 @@ export const audio = {
     });
   },
   stop() {
+    previewing = false;
     generation++;
     // Howler queues stop during loading; unloading need not emit onstop.
     // Settle our queue explicitly before destroying the pending clip.
@@ -143,6 +149,7 @@ export const audio = {
     report('');
   },
   prepareRequested() {
+    if (!enabled) return;
     const token = generation;
     Howler.volume(1);
     void Howler.ctx?.resume().catch(() => {
@@ -150,10 +157,18 @@ export const audio = {
     });
   },
   play(...ids: string[]) {
+    if (previewing) return Promise.resolve();
     return playSequence(ids);
   },
   playRequested(...ids: string[]) {
-    return playSequence(ids, true);
+    const pending = playSequence(ids, true);
+    if (ids[0] !== 'talk-preview') return pending;
+    // An automatic story effect may run while the selected voice bundle is loading.
+    const token = generation;
+    previewing = true;
+    return pending.finally(() => {
+      if (token === generation) previewing = false;
+    });
   },
   readPages(ids: string[], onStart: (i: number) => void) {
     return playSequence(ids, true, undefined, onStart);

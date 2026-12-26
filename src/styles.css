@@ -46,3 +46,15 @@
 
 .parent-page-title p,.parent-page-title .eyebrow{color:#50624b}
 .release-identity{overflow-wrap:anywhere}
+
+body .audio-notice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 100;
+  background: #103950;
+  color: #fff5d9;
+  padding: 8px 12px;
+  box-shadow: 0 4px 18px #10283850;
+}
+.audio-notice button { border: none; border-radius: 16px; min-height: 40px; padding: 0 12px; background: #ffe198; color: #103950; white-space: nowrap; }

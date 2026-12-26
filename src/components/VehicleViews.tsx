@@ -346,7 +346,7 @@ export function VehicleViews({carId, children, choose, order, openPicker}: Viewe
       )}
       <div className="control-rail">
         <button
-          className="wheel-key showroom-picker-shortcut"
+          className="wheel-key showroom-picker-shortcut" data-caption="选车"
           type="button"
           onClick={openPicker}
           aria-controls="showroom-picker"
@@ -355,7 +355,7 @@ export function VehicleViews({carId, children, choose, order, openPicker}: Viewe
           <Layers />
           <span>{order.length - 1}</span>
         </button>
-        <button type="button" className="wheel-key surprise" aria-label="抽一辆惊喜车" onClick={surpriseMe}>
+        <button type="button" className="wheel-key surprise" data-caption="惊喜" aria-label="抽一辆惊喜车" onClick={surpriseMe}>
           <Token key={surprise} kind="dice" />
         </button>
         {!palette || failed ? (
@@ -386,7 +386,7 @@ export function VehicleViews({carId, children, choose, order, openPicker}: Viewe
         )}
         <button
           type="button"
-          className="wheel-key brush-key"
+          className="wheel-key brush-key" data-caption={palette ? '选车带' : '调色'}
           disabled={!ready}
           aria-pressed={palette}
           aria-label={palette ? '回到选车带' : '打开车漆盒'}
@@ -394,7 +394,7 @@ export function VehicleViews({carId, children, choose, order, openPicker}: Viewe
         >
           {palette ? <CarFront /> : <Paintbrush />}
         </button>
-        <a className="wheel-key road-key" href={href('fork', carId)} aria-label="开这辆车出发">
+        <a className="wheel-key road-key" data-caption="出发" href={href('fork', carId)} aria-label="开这辆车出发">
           <Token kind="go" />
         </a>
       </div>

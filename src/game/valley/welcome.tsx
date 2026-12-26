@@ -3,7 +3,7 @@ import {Settings, Volume2, VolumeX} from 'lucide-react';
 import {Insignia, Token} from './Insignia';
 import {overlook, quay} from './coast';
 import {friend} from './friends';
-import {max, min, cos} from './kit';
+import {max, min, cos, preloadMap} from './kit';
 import {bump, player} from './motor';
 import {href, originalToy} from './trip';
 import type {World} from './world';
@@ -79,7 +79,7 @@ export function WelcomeControls({
     if (network?.saveData || network?.effectiveType?.includes('2g')) return;
     const prepare = () => {
       if (document.hidden) return;
-      void Promise.allSettled([import('../../pages/Browse'), import('../../three/VehicleStage')]);
+      void Promise.allSettled([preloadMap(), import('../../pages/Browse'), import('../../three/VehicleStage')]);
     };
     if (typeof requestIdleCallback === 'function') {
       const id = requestIdleCallback(prepare);
@@ -100,6 +100,7 @@ export function WelcomeControls({
       <button
         className="valley-disc harbour-end"
         aria-label={sound ? '关闭声音' : '开启声音'}
+        data-caption={sound ? '声音开' : '声音关 · 点此开启'}
         aria-pressed={sound}
         onClick={toggle}
       >
@@ -110,18 +111,18 @@ export function WelcomeControls({
         <span>讲故事</span>
       </a>
       <nav className="departure" aria-label="汽车小镇">
-        <button type="button" className="token-button" onClick={() => open('motors')} aria-label="挑一辆车">
+        <button type="button" className="token-button" data-caption="选车" onClick={() => open('motors')} aria-label="挑一辆车">
           <Token kind="cars" />
         </button>
         <button
           type="button"
-          className="token-button depart"
+          className="token-button depart" data-caption="出发"
           onClick={() => open('fork')}
           aria-label="出发去小镇"
         >
           <Token kind="go" />
         </button>
-        <button type="button" className="token-button" onClick={() => open('atlas')} aria-label="小镇地图">
+        <button type="button" className="token-button" data-caption="地图" onClick={() => open('atlas')} aria-label="小镇地图">
           <Token kind="map" />
         </button>
       </nav>

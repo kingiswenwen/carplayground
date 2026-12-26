@@ -165,6 +165,12 @@ struct PlaygroundSurface: UIViewRepresentable {
 
     private func loading() {
       guard let surface else { return }
+      let backdrop = UIImageView(image: UIImage(named: "LaunchTown"))
+      backdrop.frame = surface.bounds
+      backdrop.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+      backdrop.contentMode = .scaleAspectFill
+      backdrop.clipsToBounds = true
+      surface.addSubview(backdrop)
       let spinner = UIActivityIndicatorView(style: .large)
       spinner.color = .white
       spinner.center = CGPoint(x: surface.bounds.midX, y: surface.bounds.midY)
@@ -249,7 +255,7 @@ struct PlaygroundSurface: UIViewRepresentable {
       guard webView === game else { return }
       retry?.cancel()
       retry = nil
-      surface?.subviews.filter { $0 is UIActivityIndicatorView }.forEach {
+      surface?.subviews.filter { $0 is UIActivityIndicatorView || $0 is UIImageView }.forEach {
         $0.removeFromSuperview()
       }
     }

@@ -1,3 +1,4 @@
+import {lines} from '../../domain/discovery';
 import {clue} from '../../domain/experiments';
 import {carry} from './journey';
 
@@ -254,6 +255,7 @@ export async function creek(w: World) {
     w.moved();
   };
   const flip = () => {
+    w.say('');
     if (motorBlocked()) {
       block('先把小车推到岸上');
       return;
@@ -278,6 +280,7 @@ export async function creek(w: World) {
     dx = 0;
   }
   function turn(e: Gesture) {
+    if (!arc) w.say('');
     const a = angle(e.p);
     arc += shortAngle(a - lastAngle);
     lastAngle = a;
@@ -311,7 +314,7 @@ export async function creek(w: World) {
     id: 'wheel',
     label: '转动红轮，开桥或合桥',
     object: wheel,
-    radius: 39,
+    radius: 46,
     priority: 4,
     down: (e) => down(e),
     move: turn,
@@ -401,7 +404,14 @@ export async function creek(w: World) {
   });
   w.floorTap = (p) => {
     const v = w.ground(p);
-    if (abs(v.z) < 2.7 && abs(v.x) > 2.86) drive(v.x > 0 ? 5.69 : -5.69);
+    if (abs(v.z) < 2.7 && abs(v.x) > 2.86) return drive(v.x > 0 ? 5.69 : -5.69);
+    if (motorBlocked()) block('车还在桥上，先推车靠岸');
+    else if (floating(guard.boat)) block('船还在桥下，等船尾过去');
+    else if (guard.degree > 0) block('桥还翘着，点红轮放平');
+    else if (!boatPass && !answered) {
+      w.say(lines.wheelMiss);
+      w.cb.ring('stop');
+    }
   };
   w.hint = () =>
     guest.near && !guest.riding && !guest.delivered

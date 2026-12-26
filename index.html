@@ -12,6 +12,26 @@
       .entry-loading[hidden] { display: none; }
       .entry-retry { padding: 32px; font-family: "PingFang SC", "Microsoft YaHei", sans-serif; line-height: 1.8; color: #294b3d; }
       .entry-retry a { color: inherit; }
+      body { margin: 0; background: #125770; }
+      #root :is(.entry-loading,.town-loading) {
+        position: fixed; inset: 0; overflow: hidden; display: grid; place-items: center;
+        background: radial-gradient(circle at 75% 18%, #fff6b5 0 6vmin, transparent 6.2vmin),
+          radial-gradient(ellipse 85% 57% at 80% 112%, #448f79 99%, transparent 100%),
+          radial-gradient(ellipse 120% 56% at 10% 105%, #80c59b 99%, transparent 100%),
+          linear-gradient(#269ed0, #fff0c5 74%);
+      }
+      #root .entry-loading[hidden] { display:none }
+      #root :is(.entry-loading,.town-loading) .entry-mark {
+        width: min(40vw, 37vh, 320px); height: auto; aspect-ratio: 1;
+        animation: rolling 1s ease-in-out infinite alternate;
+      }
+      #root :is(.entry-loading,.town-loading)::after {
+        content: '汽车小镇　·　准备出发'; position:absolute; top: 76%;
+        font: bold clamp(17px,3vmin,28px) system-ui; color: white;
+        text-shadow: 0 2px 4px #15475b;
+      }
+      @keyframes rolling { to { transform: translateY(-9px) rotate(3deg) } }
+      @media (prefers-reduced-motion: reduce) { #root :is(.entry-loading,.town-loading) .entry-mark { animation:none } }
     </style>
     <script>
       // Keep recovery out of the normal loading screen; show it only if the entry module fails.

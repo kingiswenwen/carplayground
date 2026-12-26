@@ -1284,7 +1284,7 @@ body:has(.motor-show)
     max-width: calc(100% - var(--side) * 2);
   }
 }
-/* Keep the eight cars and the activity buttons together on a tablet.
+/* Keep three columns in the portrait tablet catalogue.
    Legacy gallery padding must not shrink the draggable canvas. */
 .motor-show .garage-paged .model-bay {
   padding: 0;
@@ -1315,16 +1315,47 @@ body:has(.motor-show)
   .motor-show .collection-deck .garage-search {
     grid-column: auto;
   }
-  .motor-show .garage-paged .car-gallery-card {
-    grid-column: span 2;
-  }
-  .motor-show .garage-paged .car-gallery-card:nth-child(3n + 1):nth-last-child(2) {
-    grid-column: 2 / span 2;
-  }
-  .motor-show .garage-paged .car-gallery-card:nth-child(3n + 1):last-child {
-    grid-column: 3 / span 2;
-  }
+  .motor-show .garage-paged .fleet-item { grid-column: span 2; }
   .motor-show .garage-paged .car-image {
     height: clamp(123px, min(20vw, calc(33.33svh - 200px)), 203px);
   }
+}
+
+.motor-show .collection-deck .garage-paged {
+  max-height: max(340px, 58svh);
+  overflow-y: auto;
+  padding: 10px 10px 20px;
+  scroll-padding: 10px;
+  grid-auto-flow: row;
+}
+.fleet-item { position: relative; min-width: 0; display: grid; }
+.motor-show .fleet-item .garage-car-name {
+  white-space: normal;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  padding-inline: 3px;
+}
+.fleet-listen {
+  position: absolute;
+  inset: 5px auto auto 5px;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 2px solid #fff2c9;
+  border-radius: 50%;
+  background: #104961ed;
+  color: white;
+}
+.seafront .control-rail > [data-caption] { position: relative; overflow: visible; }
+.control-rail > [data-caption]::after {
+  content: attr(data-caption);
+  position: absolute;
+  bottom: calc(100% + 5px);
+  font: bold 12px/1.5 system-ui;
+  color: #fff8da;
+  background: #12465be8;
+  border-radius: 12px;
+  padding: 0 7px;
+  white-space: nowrap;
 }

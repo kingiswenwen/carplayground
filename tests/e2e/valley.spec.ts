@@ -107,10 +107,10 @@ test('从静止开场选车、换漆、拍照，全程使用同一展台和作�
   const surface = page.locator('canvas.vehicle-webgl');
   const before = await surface.elementHandle();
   await page.getByRole('button', {name: '下一辆车', exact: true}).click();
-  await expect(exhibit).toHaveAttribute('data-car', 'CAR01', {timeout: 60000});
+  await expect(exhibit).toHaveAttribute('data-car', 'CAR279', {timeout: 60000});
   expect(await surface.evaluate((c, first) => c === first, before)).toBe(true);
   await page.getByRole('button', {name: '抽一辆惊喜车'}).click();
-  await expect(exhibit).toHaveAttribute('data-car', /^CAR(?!01$)\d+$/, {timeout: 60000});
+  await expect(exhibit).toHaveAttribute('data-car', /^CAR(?!279$)\d+$/, {timeout: 60000});
   const choice = await exhibit.getAttribute('data-car');
   await page.getByRole('button', {name: '打开车漆盒'}).click();
   await page.getByRole('button', {name: '立体车试红色', exact: true}).click();
@@ -282,11 +282,11 @@ test.describe('触屏车库', () => {
     const shown = (id: string) => expect(current).toHaveAttribute('data-car', id, {timeout: 45000});
     await shown('pickup');
     await next.tap();
-    await shown('CAR01');
+    await shown('CAR279');
     await next.tap();
-    await shown('CAR03');
+    await shown('CAR222');
     await prev.tap();
-    await shown('CAR01');
+    await shown('CAR279');
     const point = (await next.boundingBox())!;
     const touch = {
       pointerType: 'touch',
@@ -298,13 +298,13 @@ test.describe('触屏车库', () => {
     };
     await next.dispatchEvent('pointerdown', touch);
     await next.dispatchEvent('pointerup', {...touch, clientX: point.x - 84});
-    await shown('CAR01');
+    await shown('CAR279');
     await next.press('Enter');
-    await shown('CAR03');
+    await shown('CAR222');
     // A touch can deliver just the pointer pair, with no mouse event.
     await next.dispatchEvent('pointerdown', touch);
     await next.dispatchEvent('pointerup', touch);
-    await shown('CAR05');
+    await shown('CAR206');
   });
   test('车架和车带预览随真实漆面切换，重新打开和还原原色也一致', async ({page}) => {
     test.setTimeout(170000);
