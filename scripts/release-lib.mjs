@@ -69,7 +69,7 @@ export async function verifyPackage(packageDirectory) {
   const sceneFiles = new Set();
   for (const release of releases) {
     for (const [name, expected] of Object.entries(release.sceneParts ?? {})) {
-      if (!/^assets\/valley\/(?:pickup-[\w-]{8}\.glb|surfaces-[\w-]{8}\.webp)$/.test(name)
+      if (!/^assets\/valley\/(?:(?:pickup|harbour|transit)-[\w-]{8}\.glb|surfaces-[\w-]{8}\.webp)$/.test(name)
         || !Number.isSafeInteger(expected?.bytes) || !/^[a-f0-9]{64}$/.test(expected.sha256))
         throw Error('Invalid scene asset reference');
       const target = `releases/${release.appReleaseId}/${name}`;
@@ -98,7 +98,7 @@ export async function verifyPackage(packageDirectory) {
     });
     const valleyMedia=appIds.some(id=>{
       const prefix=`releases/${id}/assets/valley/`;
-      return filename.startsWith(prefix) && /^(?:(?:horizon|surfaces)-[\w-]{8}\.webp|pickup-[\w-]{8}\.glb|toys-[\w-]{8}\.mp3)$/.test(filename.slice(prefix.length));
+      return filename.startsWith(prefix) && /^(?:(?:horizon|surfaces)-[\w-]{8}\.webp|(?:pickup|harbour|transit)-[\w-]{8}\.glb|toys-[\w-]{8}\.mp3)$/.test(filename.slice(prefix.length));
     });
     if(!allowed&&!modelPart&&!storyMedia&&!voiceMedia&&!townArt&&!valleyMedia)throw Error(`发布包包含非网页交付文件：${filename}`);
   }

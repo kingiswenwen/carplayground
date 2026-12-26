@@ -1,5 +1,6 @@
 import {carry} from './journey';
 
+import {riverQuay} from './riverside';
 import {drawbridge} from './drawbridge';
 import {riverBank} from './water';
 import {friend} from './friends';
@@ -91,7 +92,7 @@ export function motorAlongBridge(w: World, car: Motor, x: number) {
 }
 export function bridgeGuest(w: World, car: Motor, initial: boolean) {
   const {k, scene} = w;
-  const actor = friend(k, scene),
+  const actor = friend(k, scene, 'bear', w.id === 'H02' ? 'engineer' : 'hiker'),
     shade = k.ao(scene, 5.68, 0.034, -0.82, 1.6, 1.27, 0.61);
   shade.visible = w.id !== 'T03';
   let ride = initial && w.state.delivered !== true,
@@ -177,6 +178,7 @@ export async function creek(w: World) {
   const {k, scene} = w;
   riverBank(w);
   const bridge = drawbridge(k, scene);
+  const signal = riverQuay(w);
   const car = await player(w, 0.917);
   const {arms, tug, wheel} = bridge;
   carry(w, car);
@@ -407,6 +409,7 @@ export async function creek(w: World) {
     }
     if (guard.degree >= CLEAR && old < CLEAR) w.cb.ring('boat');
     const wiggle = shake > 0 && t - shake < 0.28 ? sin((t - shake) * 46) * 0.054 : 0;
+    signal(guard.degree, t);
     const rad = (guard.degree * PI) / 180;
     arms[0].rotation.z = rad;
     arms[1].rotation.z = -rad;

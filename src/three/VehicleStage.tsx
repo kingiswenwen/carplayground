@@ -1,8 +1,8 @@
 import {useEffect, useImperativeHandle, useLayoutEffect, useRef, useState, type Ref} from 'react';
 import {CarThumbnail} from '../components/CarImage';
-import {CircleDashed} from '../components/TownIcons';
+import {LoaderCircle as CircleDashed} from 'lucide-react';
 import {getCar} from '../domain/content';
-import {vehicleModel} from '../domain/vehicle-models';
+import {studioModel} from './motor-show';
 import {vehiclePreview} from '../domain/vehicle-preview';
 import {VehicleRenderer} from './VehicleRenderer';
 import type {ShowroomPaint} from '../domain/showroom-paint';
@@ -21,6 +21,7 @@ export function VehicleStage({carId, paint, actionsRef, onUnavailable, onReady, 
   callbacks.current={carId,onUnavailable,onReady,onZoom};
   useImperativeHandle(actionsRef,()=>({
     adjustZoom:percent=>stage.current?.adjustZoom(percent),resetView:()=>stage.current?.resetView(),
+    photoMode:on=>stage.current?.photoMode(on), capture:()=>stage.current?.capture(),
   }),[]);
 
   // OrbitControls needs the canvas to stay attached until its listeners are removed.
@@ -37,8 +38,8 @@ export function VehicleStage({carId, paint, actionsRef, onUnavailable, onReady, 
   }, []);
   useLayoutEffect(() => {
     setReadyCar('');
-    const spec=vehicleModel(carId);
-    if(spec&&stage.current)void stage.current.load(spec);
+    const spec=studioModel(carId);
+    if(spec&&stage.current)void stage.current.load(carId);
     else setUnavailable(true);
   }, [carId]);
   useLayoutEffect(() => {
@@ -47,10 +48,10 @@ export function VehicleStage({carId, paint, actionsRef, onUnavailable, onReady, 
   // The parent first resets its selection, then processes a synchronous WebGL failure.
   useEffect(() => {if(unavailable)callbacks.current.onUnavailable();}, [unavailable]);
 
-  const car=getCar(carId)!;
+  const car=getCar(carId);
   return <div className="vehicle-stage" data-ready={ready}>
     <div className="vehicle-model-surface" ref={host}/>
-    {!ready&&<CarThumbnail className="vehicle-poster" imageId={vehiclePreview(carId)||car.game!.side}/>}
+    {!ready&&car&&<CarThumbnail className="vehicle-poster" imageId={vehiclePreview(carId)||car.game!.side}/>}
     {!ready&&<span className="stage-loading" aria-hidden="true"><CircleDashed/></span>}
   </div>;
 }

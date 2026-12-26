@@ -115,81 +115,210 @@ final class LocalSite {
 }
 
 struct PlaygroundSurface: UIViewRepresentable {
+  // Keep recovery controls outside WebKit. A failed process cannot paint
+  // its own reload screen, and may not accept another load on the old view.
+  @MainActor
   final class Coordinator: NSObject, WKNavigationDelegate {
-    let site = LocalSite()
-    private var lastRecovery: Date?
-    private var recoveryCount = 0
-    func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
-      let now = Date()
-      if let lastRecovery, now.timeIntervalSince(lastRecovery) < 60 {
-        recoveryCount += 1
-      } else {
-        recoveryCount = 0
-      }
-      lastRecovery = now
-      let home = URL(string: LocalSite.origin + "/index.html#/explore")!
-      let url = webView.url.flatMap { u in
-        u.host == LocalSite.host && u.port == Int(LocalSite.port) && u.scheme == "http" ? u : nil
-      } ?? home
-      // Recover the latest local route once. A second failure goes home and
-      // further attempts require a tap, avoiding an unattended restart loop.
-      guard recoveryCount < 2 else {
-        let button = UIButton(type: .system)
-        button.setTitle("重新打开汽车小镇", for: .normal)
-        button.addAction(UIAction { [weak webView, weak button, weak self] _ in
-          self?.recoveryCount = 0
-          button?.removeFromSuperview()
-          webView?.load(URLRequest(url: home))
-        }, for: .touchUpInside)
-        button.sizeToFit()
-        button.center = CGPoint(x:webView.bounds.midX, y:webView.bounds.midY)
-        webView.addSubview(button)
-        return
-      }
-      let next = recoveryCount == 0 ? url : home
-      DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { [weak webView] in
-        guard let webView, webView.window != nil else { return }
-        webView.load(URLRequest(url: next))
+    private let site = LocalSite()
+    private let home = URL(string: LocalSite.origin + "/index.html#/explore")!
+    private weak var surface: UIView?
+    private weak var game: WKWebView?
+    private var retry: DispatchWorkItem?
+    private var lastFailure: Date?
+    private var failures = 0
+    private var generation = 0
+    private var ready = false
+    private var lastLocation: URL?
+    private var routeObserver: NSKeyValueObservation?
+
+    private func local(_ url: URL?) -> Bool {
+      url?.host == LocalSite.host && url?.port == Int(LocalSite.port) && url?.scheme == "http"
+    }
+
+    func attach(_ root: UIView) {
+      surface = root
+      startServer()
+    }
+
+    private func startServer() {
+      discard()
+      loading()
+      let current = generation
+      site.start { [weak self] started in
+        guard let self, current == self.generation, self.surface != nil else { return }
+        self.ready = started
+        if started { self.show(self.home) } else { self.offerRetry() }
       }
     }
+
+    private func discard() {
+      generation += 1
+      retry?.cancel()
+      retry = nil
+      routeObserver?.invalidate()
+      routeObserver = nil
+      game?.navigationDelegate = nil
+      game?.stopLoading()
+      game = nil
+      surface?.subviews.forEach { $0.removeFromSuperview() }
+    }
+
+    private func loading() {
+      guard let surface else { return }
+      let spinner = UIActivityIndicatorView(style: .large)
+      spinner.color = .white
+      spinner.center = CGPoint(x: surface.bounds.midX, y: surface.bounds.midY)
+      spinner.autoresizingMask = [
+        .flexibleTopMargin, .flexibleBottomMargin, .flexibleLeftMargin, .flexibleRightMargin,
+      ]
+      surface.addSubview(spinner)
+      spinner.startAnimating()
+    }
+
+    private func offerRetry() {
+      guard let surface else { return }
+      discard()
+      var style = UIButton.Configuration.filled()
+      style.title = "重新打开汽车小镇"
+      style.image = UIImage(systemName: "arrow.clockwise")
+      style.imagePadding = 10
+      style.cornerStyle = .capsule
+      style.contentInsets = NSDirectionalEdgeInsets(top: 15, leading: 24, bottom: 15, trailing: 24)
+      style.baseBackgroundColor = UIColor(red: 1, green: 0.84, blue: 0.41, alpha: 1)
+      style.baseForegroundColor = UIColor(red: 0.09, green: 0.19, blue: 0.27, alpha: 1)
+      let button = UIButton(
+        configuration: style,
+        primaryAction: UIAction { [weak self] _ in
+          guard let self else { return }
+          self.lastFailure = nil
+          self.failures = 0
+          if self.ready {
+            self.show(self.home)
+          } else {
+            self.site.stop()
+            self.startServer()
+          }
+        })
+      button.sizeToFit()
+      button.center = CGPoint(x: surface.bounds.midX, y: surface.bounds.midY)
+      button.autoresizingMask = [
+        .flexibleTopMargin, .flexibleBottomMargin, .flexibleLeftMargin, .flexibleRightMargin,
+      ]
+      surface.addSubview(button)
+    }
+
+    private func show(_ url: URL) {
+      guard let surface, ready else { return }
+      discard()
+      loading()
+      let config = WKWebViewConfiguration()
+      config.allowsInlineMediaPlayback = true
+      let view = WKWebView(frame: surface.bounds, configuration: config)
+      view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+      view.isOpaque = false
+      view.backgroundColor = .clear
+      view.navigationDelegate = self
+      view.scrollView.bounces = false
+      view.scrollView.contentInsetAdjustmentBehavior = .never
+      view.allowsBackForwardNavigationGestures = false
+      game = view
+      lastLocation = url
+      routeObserver = view.observe(\.url, options: [.new]) { [weak self, weak view] _, change in
+        guard let location = change.newValue ?? nil else { return }
+        DispatchQueue.main.async {
+          guard let self, view === self.game, self.local(location), location.path == "/index.html"
+          else { return }
+          self.lastLocation = location
+        }
+      }
+      surface.addSubview(view)
+      view.load(URLRequest(url: url))
+
+      let current = generation
+      let deadline = DispatchWorkItem { [weak self] in
+        guard let self, self.generation == current else { return }
+        // A replacement process that cannot start does not always deliver
+        // didFail. Route a stalled load through the same bounded recovery.
+        self.recover()
+      }
+      retry = deadline
+      DispatchQueue.main.asyncAfter(deadline: .now() + 16, execute: deadline)
+    }
+
+    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+      guard webView === game else { return }
+      retry?.cancel()
+      retry = nil
+      surface?.subviews.filter { $0 is UIActivityIndicatorView }.forEach {
+        $0.removeFromSuperview()
+      }
+    }
+
+    func webView(
+      _ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!,
+      withError error: Error
+    ) {
+      if game === webView, (error as NSError).code != NSURLErrorCancelled { recover() }
+    }
+
+    func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
+      if game === webView, (error as NSError).code != NSURLErrorCancelled { recover() }
+    }
+
+    func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
+      guard webView === game else { return }
+      recover()
+    }
+    private func recover() {
+      let now = Date()
+      failures = lastFailure.map { now.timeIntervalSince($0) < 60 ? failures + 1 : 0 } ?? 0
+      lastFailure = now
+      // Preserve the interrupted room for both a process failure and a
+      // failed relaunch. The final automatic attempt opens the quiet title.
+      let next = failures < 2 ? lastLocation ?? home : home
+      guard failures < 3 else {
+        offerRetry()
+        return
+      }
+      discard()
+      loading()
+      let current = generation
+      let recover = DispatchWorkItem { [weak self] in
+        guard let self, self.generation == current else { return }
+        self.show(next)
+      }
+      retry = recover
+      DispatchQueue.main.asyncAfter(
+        deadline: .now() + [2.0, 4.0, 6.0][failures], execute: recover)
+    }
+
     func webView(
       _ webView: WKWebView, decidePolicyFor action: WKNavigationAction,
       decisionHandler: @escaping (WKNavigationActionPolicy) -> Void
     ) {
-      let url = action.request.url
-      decisionHandler(
-        url?.host == LocalSite.host && url?.port == Int(LocalSite.port) && url?.scheme == "http"
-          ? .allow : .cancel)
+      decisionHandler(local(action.request.url) ? .allow : .cancel)
+    }
+
+    func stop() {
+      discard()
+      surface = nil
+      site.stop()
     }
   }
 
   func makeCoordinator() -> Coordinator { Coordinator() }
-  func makeUIView(context: Context) -> WKWebView {
-    let config = WKWebViewConfiguration()
-    config.allowsInlineMediaPlayback = true
-    let game = WKWebView(frame: .zero, configuration: config)
-    game.navigationDelegate = context.coordinator
-    game.scrollView.bounces = false
-    game.scrollView.contentInsetAdjustmentBehavior = .never
-    game.allowsBackForwardNavigationGestures = false
-    context.coordinator.site.start { [weak game] ready in
-      guard ready else {
-        let label = UILabel()
-        label.text = "暂时无法打开本地小镇，关闭应用后再打开。"
-        label.sizeToFit()
-        label.center = game?.center ?? .zero
-        game?.addSubview(label)
-        return
-      }
-      let url = URL(string: LocalSite.origin + "/index.html#/explore")!
-      game?.load(URLRequest(url: url))
-    }
-    return game
+
+  func makeUIView(context: Context) -> UIView {
+    let root = UIView()
+    root.backgroundColor = UIColor(red: 0.065, green: 0.326, blue: 0.431, alpha: 1)
+    context.coordinator.attach(root)
+    return root
   }
-  func updateUIView(_ view: WKWebView, context: Context) {}
-  static func dismantleUIView(_ view: WKWebView, coordinator: Coordinator) {
-    view.stopLoading()
-    coordinator.site.stop()
+
+  func updateUIView(_ view: UIView, context: Context) {}
+
+  static func dismantleUIView(_ view: UIView, coordinator: Coordinator) {
+    coordinator.stop()
   }
 }
 
@@ -201,7 +330,7 @@ struct CarTown: App {
         .ignoresSafeArea(.container, edges: [.top, .bottom])
         .statusBarHidden(true)
         .persistentSystemOverlays(.hidden)
-        .background(Color(red: 0.086, green: 0.306, blue: 0.272))
+        .background(Color(red: 0.065, green: 0.326, blue: 0.431))
     }
   }
 }

@@ -1,10 +1,10 @@
 import * as T from 'three';
-import {World, type Pose} from './world';
-import {group, cos, sin, TAU, PI, ivory, lagoon, scarlet, gold, fir, max, min} from './kit';
+import {World} from './world';
+import {group, cos, sin, PI, ivory, lagoon, scarlet, gold, fir} from './kit';
 import {badge, flag, friend} from './friends';
 import {pickup, coach} from './motor';
 import {cabin, cottage} from './buildings';
-import {Garden, landscape} from './meadow';
+import {harbourMap, island} from './islands';
 import {sponge, sprayer} from './bay';
 import {hook} from './rope';
 import {href, type LocationId} from './trip';
@@ -58,7 +58,13 @@ const spoken = (id: Place) =>
         : id === 'back'
           ? '回到小镇地图'
           : '开车出发';
-function miniature(w: World, host: T.Group, id: Place, idx: number, overview: boolean) {
+export function miniature(
+  w: Pick<World, 'k' | 'update' | 'quiet'>,
+  host: T.Group,
+  id: Place,
+  idx: number,
+  overview: boolean,
+) {
   const {k} = w,
     {box, ball, cyl, pipe, finish, ring} = k;
   const g = group(host);
@@ -274,6 +280,7 @@ function miniature(w: World, host: T.Group, id: Place, idx: number, overview: bo
       if (!w.quiet) a.rotation.z += dt * 0.447;
     });
   }
+  if (id !== 'trail') k.bake(g, true);
   if (!overview && isToy(id)) g.rotation.y += 0.07 * sin(idx * 2.739);
   return g;
 }
@@ -291,51 +298,50 @@ export async function atlas(w: World) {
       : overview;
   const n = list.length;
   const {k, scene} = w;
-  const garden = new Garden(k, scene);
-  const lawn = landscape(k, scene, () => 1);
   const little = group(scene);
   const entries = list.map((id, i) => {
     const base = group(little),
       rig = group(base);
-    k.cyl(base, 0, 0.028, 0, 1.928, 0.096, k.timber(), 0, 0, 0, 1.883, 38);
-    k.cyl(
-      base,
-      0,
-      0.087,
-      0,
-      1.806,
-      0.079,
-      id === 'S02' ? 0x344764 : i % 3 === 0 ? 0xbdc46c : 0xe3bb7f,
-      0,
-      0,
-      0,
-      1.806,
-      38,
-    );
-    k.ao(base, 0, 0.136, 0, 4.41, 3.18, 0.631);
+    island(k, base, id, i, books);
     const model = books ? group(rig) : miniature(w, rig, id, i, !detail);
     if (books) {
       const b = storyBooks[i];
       const cover = covers['../../assets/story-books/' + b.cover + '.webp'];
-      const front = group(model, 0, 0.73, 0);
-      front.rotation.x = -0.982;
-      k.box(front, 0, 0, 0, 3.28, 2.342, 0.23, i % 2 === 0 ? scarlet : fir, 0.071);
-      k.box(front, 0, 0, 0.09, 3.142, 2.278, 0.191, ivory, 0.066);
+      const front = group(model, 0, 1.177, 0);
+      front.rotation.x = -0.529;
+      const fabric = [scarlet, fir, 0x175796, 0xdd7520][i % 4];
+      k.box(front, 0, 0, -0.132, 3.31, 2.536, 0.142, fabric, 0.061);
+      for (let j = 0; j < 4; j++)
+        k.box(
+          front,
+          0,
+          0.021,
+          0.075 * j - 0.031,
+          3.175,
+          2.371,
+          0.076,
+          j % 2 ? 0xffdfac : ivory,
+          0.034,
+          0,
+          0,
+          0,
+          1,
+        );
+      k.box(front, 0, 0, 0.28, 3.335, 2.536, 0.123, fabric, 0.055);
+      k.box(front, -1.575, 0, 0.042, 0.314, 2.569, 0.696, fabric, 0.143);
+      for (const t of [-1, 1]) k.box(front, -1.576, t * 0.83, 0.056, 0.323, 0.077, 0.709, gold, 0.031);
+      k.box(front, 0.831, -1.247, 0.143, 0.273, 0.695, 0.052, 0xde3b21, 0.023);
+      k.box(front, 0, 0, 0.322, 2.909, 2.283, 0.067, 0xffcc74, 0.033);
+      front.rotation.y = 0.178;
+      k.bake(front, true);
       if (cover) {
         const map = new T.TextureLoader().load(cover, () => w.invalidate());
         map.colorSpace = T.SRGBColorSpace;
         const paint = new T.MeshBasicMaterial({map, toneMapped: false});
-        k.put(front, new T.PlaneGeometry(3.117, 2.194), paint, 0, 0, 0.198);
+        k.put(front, new T.PlaneGeometry(2.761, 2.154), paint, 0, 0, 0.359);
       }
     }
-    for (let j = 0; j < 4 && !books; j++) {
-      const a = 3.6 + j * 0.897;
-      const x = 1.7 * cos(a),
-        z = 1.582 * sin(a);
-      k.ball(base, x, 0.182, z, 0.273, 0.219, 0.236, j % 2 ? 0x77922a : 0x53883b, false);
-      if (j % 2) k.ball(base, x, 0.378, z, 0.094, 0.091, 0.11, i % 2 === 0 ? 0xffcf26 : 0xfff5d7, false);
-    }
-    rig.position.y = 0.139;
+    rig.position.y = books ? 0.058 : 0.069;
     const trigger = () => {
       if (books) {
         window.location.hash = '/stories/' + storyBooks[i].id + '?origin=studio';
@@ -364,55 +370,7 @@ export async function atlas(w: World) {
     });
     return {id, base, rig, model};
   });
-  const roads = group(scene);
-  const cement = k.rock(0xffdea5);
-  const links = Array.from({length: n - 1}, () => k.box(roads, 0, 0.005, 0, 1, 0.069, 0.832, cement, 0.031));
-  for (let i = 0; i < 54; i++) {
-    const a = (TAU * i) / 54;
-    const x = cos(a) * 14.522,
-      z = sin(a) * 15.875;
-    garden.pine(x, 0, z, 2.956 + k.random() * 4.826, true);
-  }
-  garden.finish();
-  let cols = 4,
-    rows = 3;
-  function align() {
-    cols = detail ? (n <= 3 ? (w.portrait ? 1 : 3) : w.portrait ? 2 : Math.ceil(n / 2)) : w.portrait ? 3 : 4;
-    rows = Math.ceil(n / cols);
-    entries.forEach(({base}, i) => {
-      const r = Math.floor(i / cols),
-        slots = min(n - r * cols, cols),
-        c = i % cols;
-      base.position.set(
-        (c - (slots - 1) * 0.5) * 4.58 + 0.292 * sin(r * PI + 0.45),
-        0.052,
-        (r - (rows - 1) * 0.5) * (w.portrait ? 5.824 : 4.536),
-      );
-      base.rotation.y = 0.087 * cos(i * 4.29);
-    });
-    links.forEach((link, i) => {
-      const a = entries[i].base.position,
-        b = entries[i + 1].base.position;
-      const c = (i + 1) % cols === 0 && i + cols < n ? entries[i + cols].base.position : b;
-      link.position.lerpVectors(a, c, 0.5);
-      link.position.y = 0.018;
-      link.scale.x = a.distanceTo(c) + 0.12;
-      link.rotation.y = Math.atan2(a.z - c.z, c.x - a.x);
-    });
-    lawn.receiveShadow = true;
-  }
-  align();
-  w.onResize = align;
-  w.cameraPose = (): Pose => {
-    const dist = max((cols * 4.95) / 0.657 / w.aspect, (rows * (w.portrait ? 5.98 : 5.068)) / 0.694);
-    return [max(dist, detail ? 11.94 : 19.681), 0.017, 1.008, 0, 0.661, 0.643];
-  };
+  harbourMap(w, entries, detail, books);
   w.hint = () => (books ? undefined : 'visit-' + entries[Math.floor(w.time / 8) % n].id);
-  w.update((t) => {
-    if (w.quiet) return;
-    entries.forEach(({model}, i) => {
-      model.rotation.y = 0.08 * sin(t * 0.616 + i * 2.31);
-    });
-  });
   Object.assign(w.data, {area: books ? 'shelf' : (district?.id ?? station ?? 'town'), places: list});
 }

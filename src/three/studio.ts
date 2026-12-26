@@ -53,13 +53,13 @@ export function studioFloor() {
   const floor = new T.Group();
   const base = new T.Mesh(
     new T.PlaneGeometry(200, 200),
-    new T.MeshStandardMaterial({color: 0xc9d9cd, roughness: 0.97}),
+    new T.MeshStandardMaterial({color: 0x337989, roughness: 0.492}),
   );
   base.rotation.x = -Math.PI / 2;
-  base.position.y = -0.17;
-  base.receiveShadow = true;
+  base.position.set(0,-0.17,94.25);
+  base.receiveShadow=false;
   floor.add(base);
-  const surface = new T.MeshStandardMaterial({color: 0xfff3d9, roughness: 0.7});
+  const surface = new T.MeshStandardMaterial({color: 0xffe3ad, roughness: 0.538});
   surface.onBeforeCompile = (shader) => {
     shader.vertexShader =
       'varying vec2 studioPoint;\n' +
@@ -124,7 +124,7 @@ export function studioFloor() {
 // Resize only oversized sets before their first upload. A glTF image reused
 // by different materials stays shared. An unavailable resize path keeps the
 // original vehicle rather than interrupting the exhibit.
-export async function budgetStudioTextures(root: T.Group, signal: AbortSignal) {
+export async function budgetStudioTextures(root: T.Group, signal: AbortSignal, maxPixels=Infinity) {
   if (typeof createImageBitmap !== 'function' || typeof ImageBitmap === 'undefined') return;
   const images = new Map<ImageBitmap, Set<T.Texture['source']>>();
   root.traverseVisible((node) => {
@@ -140,7 +140,7 @@ export async function budgetStudioTextures(root: T.Group, signal: AbortSignal) {
   });
   let pixels = 0;
   for (const img of images.keys()) pixels += img.width * img.height;
-  const scale = vehicleTextureScale(pixels, false);
+  const scale = Math.min(vehicleTextureScale(pixels, false),Math.sqrt(maxPixels/Math.max(1,pixels)));
   if (scale === 1) return;
   await Promise.all(
     [...images].map(async ([image, sources]) => {

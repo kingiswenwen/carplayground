@@ -1,3 +1,4 @@
+import {street} from './trackside';
 import {carry} from './journey';
 import * as T from 'three';
 import {World, type Pose} from './world';
@@ -12,6 +13,7 @@ export async function crossing(w: World) {
     {box, cyl, ball, finish} = k,
     parade = w.id === 'M04',
     n = parade ? 3 : 1;
+  street(w);
   const first = await player(w, 0.914);
   carry(w, first);
   const fleet = [first];
@@ -48,7 +50,7 @@ export async function crossing(w: World) {
   garden.sow(
     road,
     () => 0,
-    (x, z) => abs(z) > 2.783 && abs(x) > 1.941,
+    (x, z) => (z < -4.586 || z > 2.823) && abs(x) > 2.002,
     12,
     8,
   );
@@ -193,8 +195,11 @@ export async function crossing(w: World) {
   });
   w.cameraPose = (): Pose =>
     w.portrait
-      ? [clamp(18.944 / w.aspect, 21.119, 48.012), -0.188, 0.962, 0.039, 1.063, 0]
-      : w.fit([18.427, 0.163, 0.562, -0.19, 0.833, 0.825], 1.446);
+      ? [clamp(23.756 / w.aspect, 26.617, 57.162), -0.312, 0.721, -0.138, 1.261, 0.593]
+      : w.fit(
+          [18.974, 0.219 - clamp((x + 5) / 11, 0, 1) * 0.398, 0.472, -0.135 + x * 0.051, 1.135, 0.219],
+          1.446,
+        );
   w.hint = () => (count === n ? undefined : clear ? 'signal' : 'duck0');
   w.captureState = () => ({x, flock: walk, runs: count});
   w.update((time, dt) => {
@@ -210,7 +215,7 @@ export async function crossing(w: World) {
     }
     ducklings.forEach(({toy, shadow, order}, i) => {
       const p = ease(clamp(walk * 1.263 - order * 0.131, 0, 1));
-      const a = sin(i * 4.33 + 0.268) * 0.503;
+      const a = (i - 1) * 0.843 + 0.045 * sin(time * 2.69 + i);
       const z = -3.21 - i * 0.258 + p * (6.695 + i * 0.289);
       const h = z >= -2.155 && z <= 2.161 ? 0.123 : 0.043;
       toy.root.position.set(a, h, z);

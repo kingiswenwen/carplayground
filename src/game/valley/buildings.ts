@@ -24,6 +24,7 @@ export function seal(
   k.bake(g);
   return g;
 }
+const absentFromTrack = (x: number, z: number) => z > 2.092 || z < -2.93 || Math.abs(x) > 9.98;
 export function patio(
   w: World,
   route: Path = (x, z) => Math.max(Math.abs(x) - 7.05, Math.abs(z) - 9.94),
@@ -61,6 +62,8 @@ export function patio(
     route,
     () => 0,
     (x, z) =>
+      (!['S01', 'P01'].includes(w.id) || absentFromTrack(x, z)) &&
+      (!['E01', 'M01', 'M03', 'D02', 'L03'].includes(w.id) || route(x, z) > 0.04) &&
       ((w.id !== 'S01' && w.id !== 'P01') || x < -0.51 || x > 5.15 || z < 1.87 || z > 4.13) &&
       (route(x, z) < -0.31 || route(x, z) > 0.04),
     11,
@@ -233,6 +236,49 @@ export function cabin(
   for (let i = 0; i < 12; i++) {
     const a = group(door);
     box(a, 0, 0, 0, width - 0.359, strip - 0.005, 0.132, i % 2 === 0 ? oak : pine, 0.037, 0, 0, 0, 1);
+    if (i >= 7 && i <= 9) {
+      // Each window is split at the roll-up joints, so the slats follow
+      // the ceiling track independently and the glass never floats.
+      for (let t = -1; t <= 1; t++) {
+        const col = t * 1.116;
+        box(a, col, 0, 0.063, 0.98, strip - 0.008, 0.047, trim, 0.013, 0, 0, 0, 1);
+        box(
+          a,
+          col,
+          0,
+          0.087,
+          0.847,
+          strip - (i === 8 ? 0.014 : 0.062),
+          0.036,
+          finish(i === 9 ? 0x649baa : 0x20506a, 0.16, 0.348),
+          0.012,
+          0,
+          0,
+          0,
+          1,
+        );
+        box(
+          a,
+          col - 0.254 + 0.106 * (i - 8),
+          0,
+          0.108,
+          0.044,
+          strip - 0.064,
+          0.011,
+          0x96cfd1,
+          0.004,
+          0,
+          0,
+          -0.419,
+          1,
+        );
+      }
+    }
+    if (i === 2 || i === 3) {
+      for (const s of [-1, 1])
+        for (let j = 0; j < 4; j++)
+          box(a, s * 0.982, -0.076 + j * 0.051, 0.082, 0.71, 0.027, 0.035, trim, 0.011, 0, 0, 0, 1);
+    }
     for (let s of [-1, 1]) cyl(a, s * (w - 0.375), 0, 0.083, 0.034, 0.043, m, PI / 2, 0, 0, 0.034, 12);
     if (i === 0) {
       box(a, 0, 0.051, 0.081, 0.716, 0.08, 0.053, m);
@@ -245,6 +291,38 @@ export function cabin(
   box(seals, 0, 0, 0, 0.977, 0.231, 0.124, trim, 0.057);
   box(seals, 0, 0, 0.089, 0.679, 0.124, 0.086, bolt, 0.039);
   for (const s of [-1, 1]) cyl(seals, s * 0.41, 0, 0.079, 0.037, 0.062, bolt, PI / 2, 0, 0, 0.037, 12);
+  for (const s of [-1, 1]) {
+    box(shell, s * (w - 0.193), 1.914, 0.151, 0.077, 2.771, 0.132, trim, 0.033);
+    for (const y of [0.638, 2.726]) {
+      box(shell, s * w, y, 0.218, 0.462, 0.132, 0.083, bolt, 0.024);
+      cyl(shell, s * w, y, 0.283, 0.051, 0.058, m, PI / 2, 0, 0, 0.051, 8);
+    }
+    for (let j = 0; j < 3; j++)
+      box(
+        shell,
+        s * (1.096 + j * 0.25),
+        3.883 - 0.099 * j,
+        0.327,
+        0.127,
+        0.267,
+        0.161,
+        trim,
+        0.042,
+        0,
+        0,
+        -s * 0.418,
+        1,
+      );
+    const win = group(shell, s * (w + 0.194), 1.767, -D * 0.478);
+    win.rotation.y = (s * PI) / 2;
+    box(win, 0, 0, 0, 2.087, 1.553, 0.149, beech, 0.071);
+    for (const x of [-1, 0, 1]) {
+      box(win, x * 0.612, 0, 0.073, 0.534, 1.329, 0.111, finish(0x327191, 0.179, 0.397), 0.05);
+      box(win, x * 0.612, 0.104, 0.132, 0.54, 0.074, 0.054, ivory, 0.018);
+    }
+    box(win, 0, -0.777, 0.086, 2.199, 0.193, 0.38, trim, 0.067);
+    box(win, 0, 0.977, 0.199, 2.274, 0.142, 0.77, roof, 0.064, 0.206);
+  }
   const floor = k.ao(wheelStop, 0, 0.044, 0, 3.4, 1.212, 0.62);
   floor.userData.ignoreHit = true;
   k.bake(shell);
@@ -294,6 +372,36 @@ export function cottage(k: Kit, root: T.Object3D, x: number, z: number, red = tr
     2.27,
     -1.495,
   );
+  // Tiles overlap along the slope, including a rounded ridge and framed dormer.
+  for (let s of [-1, 1]) {
+    const edge = group(g, s, 2.846, 0);
+    edge.rotation.z = -s * 0.538;
+    for (let i = -4; i <= 4; i++)
+      k.box(edge, 0, 0.127, i * 0.404, 2.351, 0.099, 0.119, roof, 0.047, 0, 0, 0, 1);
+    k.box(edge, 0, -0.012, 1.87, 2.476, 0.238, 0.151, ivory, 0.039);
+    for (let zz of [-1, 1]) k.box(g, s * 1.837, 1.241, zz * 1.464, 0.113, 2.342, 0.193, ivory, 0.042);
+    k.box(g, s * 1.14, 0.718, 1.612, 1.157, 0.18, 0.333, red ? scarlet : lagoon, 0.043);
+    for (let f = 0; f < 6; f++) {
+      k.ball(g, s * 1.164 + 0.161 * (f - 2.5), 0.861, 1.727, 0.129, 0.11, 0.132, 0x339944, false);
+      k.ball(
+        g,
+        s * 1.164 + 0.161 * (f - 2.5),
+        0.874,
+        0.176 + 1.664,
+        0.054,
+        0.06,
+        0.051,
+        [ivory, 0xffbd26, 0xe44727][f % 3],
+        false,
+      );
+    }
+  }
+  k.cyl(g, 0, 3.463, 0, 0.139, 3.81, roof, PI / 2);
+  k.cyl(g, 0, 2.761, 1.51, 0.349, 0.101, ivory, PI / 2);
+  k.cyl(g, 0, 2.761, 1.57, 0.257, 0.09, 0x2e5368, PI / 2);
+  for (let j = 0; j < 2; j++) k.box(g, 0, 2.76, 1.638, 0.524, 0.054, 0.047, ivory, 0.019, 0, 0, (j * PI) / 2);
+  k.ball(g, 0.301, 1.05, 1.662, 0.062, 0.062, 0.065, k.finish(0xe5a331, 0.211, 0.677));
+  k.box(g, 0, 0.108, 1.697, 1.253, 0.223, 0.469, k.rock(0xffd591), 0.081);
   k.box(g, -1.221, 3.228, -0.64, 0.572, 1.192, 0.503, k.rock(0xd4a387));
   k.box(g, -1.221, 3.827, -0.64, 0.717, 0.181, 0.621, 0x9b3b26);
   k.ao(g, 0, 0.076, 0, 5, 4.54, 0.68);

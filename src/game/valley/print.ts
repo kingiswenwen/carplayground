@@ -14,10 +14,9 @@ export function studioPrint(w: World, worktop: T.Group, car: Motor, art: HTMLCan
   if (!c) return;
   if (tracks) c.drawImage(art, 0, 0, width, height);
   else {
-    const camera = new T.OrthographicCamera(-6.16, 6.16, 3.485, -3.485, 0.2, 32);
-    camera.position.set(0, 15, 0);
-    camera.up.set(-Math.sin(worktop.rotation.y), 0, -Math.cos(worktop.rotation.y));
-    camera.lookAt(0, 0, 0);
+    const camera = new T.OrthographicCamera(-6.427, 6.427, 3.638, -3.638, 0.2, 40);
+    camera.position.copy(worktop.localToWorld(new T.Vector3(0, 15.42, 7.931)));
+    camera.lookAt(0, 0.986, 0);
     const r = w.gpu,
       save = r.getRenderTarget();
     const target = new T.WebGLRenderTarget(width, height, {

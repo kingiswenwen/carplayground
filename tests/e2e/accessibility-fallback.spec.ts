@@ -6,10 +6,12 @@ test.use({viewport: {width: 390, height: 700}, reducedMotion: 'reduce'});
 test.setTimeout(90000);
 
 async function expectTownReady(page: Page) {
-  const entrance = page.locator('.valley[data-ready=true] canvas[data-place=fork][data-ready=true]');
+  const entrance = page.locator('.valley[data-ready=true] canvas[data-place=welcome][data-ready=true]');
   await expect(entrance).toBeVisible({timeout: 60000});
   await expect(entrance).toBeInViewport({ratio: 0.98});
-  await expect(page.getByRole('button', {name: '打开路边小镇地图，去别的地方', exact: true})).toBeAttached();
+  await expect(page.getByRole('button', {name:'出发去小镇',exact:true})).toBeVisible();
+  await expect(page.getByRole('button',{name:'挑一辆车',exact:true})).toBeVisible();
+  await expect(page.locator('[data-action=driver]')).toHaveCount(0);
 }
 
 test('@smoke 首次加载只显示小车，不闪出浏览器说明或重试提示', async ({page}) => {

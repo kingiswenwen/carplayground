@@ -1,7 +1,8 @@
 import {paintHex, type ShowroomPaint} from '../../domain/showroom-paint';
 import {vehicleModel} from '../../domain/vehicle-models';
 import {isToy, type ToyId} from '../playroom/shelf';
-export type LocationId = ToyId | 'fork' | 'atlas' | 'trail' | 'draw' | 'motors';
+export type LocationId = ToyId | 'welcome' | 'fork' | 'atlas' | 'trail' | 'draw';
+export type Destination = LocationId | 'motors';
 export type DriveState = {
   model: string;
   color: number;
@@ -77,11 +78,16 @@ export function readTrip(explicit?: string | null) {
 export function commit(t: DriveState) {
   return saveValue('trip', t);
 }
-export function href(dest: LocationId, model?: string) {
+export function href(dest: Destination, model?: string) {
   const path =
-    dest === 'fork'
+    dest === 'welcome'
       ? '/explore'
-      : dest === 'atlas' || dest === 'trail' || dest === 'motors' || dest === 'draw' || dest === 'creek'
+      : dest === 'fork' ||
+          dest === 'atlas' ||
+          dest === 'trail' ||
+          dest === 'motors' ||
+          dest === 'draw' ||
+          dest === 'creek'
         ? '/explore/' + dest
         : '/play/' + dest;
   return '#' + path + (model ? '?car=' + encodeURIComponent(model) : '');
@@ -91,14 +97,9 @@ export function routeToValley(path: string): LocationId | undefined {
   if (path === '/play/dispatch') return 'D01';
   if (section === 'play' && isToy(activity)) return activity;
   if (section === 'explore') {
-    if (!activity) return 'fork';
-    if (
-      activity === 'motors' ||
-      activity === 'draw' ||
-      activity === 'creek' ||
-      activity === 'trail' ||
-      activity === 'atlas'
-    )
+    if (!activity) return 'welcome';
+    if (activity === 'fork') return 'fork';
+    if (activity === 'draw' || activity === 'creek' || activity === 'trail' || activity === 'atlas')
       return activity;
     if (['parking', 'showroom', 'workshop', 'wash', 'park', 'studio', 'travel'].includes(activity))
       return 'atlas';

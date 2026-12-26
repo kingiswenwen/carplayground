@@ -62,10 +62,11 @@ for(const reducedMotion of ['reduce','no-preference'] as const)test.describe(`ph
 test('预览已在屏幕内时换车不会跳动页面 @smoke',async({page})=>{
  await page.setViewportSize({width:1280,height:1600});
  await page.goto('/#/cars');
- const tile=page.getByRole('button',{name:/选择 .*911 GT3 RS/});
+ const tile=page.locator('.showcase-belt .roller[data-step="1"]');
+ await expect(tile).toHaveAccessibleName(/换成.*911 GT3 RS/);
  await tile.focus();
  const before=await page.evaluate(()=>window.scrollY),box=(await page.locator('.car-roundabout').boundingBox())!;
- expect(box.y).toBeGreaterThanOrEqual(0);expect(box.y+box.height).toBeLessThan(1600);
+ expect(box.y).toBe(0);expect(box.height).toBe(1600);
  await tile.press('Enter');
  await expect(page.locator('.vehicle-views')).toHaveAttribute('data-car','CAR03');
  await expect(tile).toBeFocused();expect(await page.evaluate(()=>window.scrollY)).toBe(before);

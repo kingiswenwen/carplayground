@@ -14,7 +14,11 @@ import java.util.*;
 public final class TownActivity extends Activity {
     private static final String ORIGIN="appassets.androidplatform.net";
     private static final String HOME="https://"+ORIGIN+"/index.html#/explore";
+    private FrameLayout surface;
     private WebView app;
+    private String lastPage = HOME;
+    private long lastFailure;
+    private int failures;
 
     private static boolean local(Uri uri) {
         return "https".equals(uri.getScheme()) && ORIGIN.equals(uri.getAuthority());
@@ -51,22 +55,31 @@ public final class TownActivity extends Activity {
     }
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
-        FrameLayout surface=new FrameLayout(this);
-        surface.setBackgroundColor(0xff154c46);
+        surface=new FrameLayout(this);
+        surface.setBackgroundColor(0xff115470);
         if(Build.VERSION.SDK_INT>=30) {
             android.view.WindowManager.LayoutParams limits=getWindow().getAttributes();
             limits.layoutInDisplayCutoutMode=android.view.WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS;
             getWindow().setAttributes(limits);
             getWindow().setDecorFitsSystemWindows(false);
         }
-        app=new WebView(this);
-        surface.addView(app);
         setContentView(surface);
         immersive();
+        if(Build.VERSION.SDK_INT>=33){
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT,this::back);
+        }
+        open(HOME);
+    }
+
+    private void open(String page) {
+        if (isFinishing() || isDestroyed()) return;
+        surface.removeAllViews();
+        app=new WebView(this);
+        surface.addView(app);
         app.setOverScrollMode(android.view.View.OVER_SCROLL_NEVER);
         app.setHorizontalScrollBarEnabled(false);
         app.setVerticalScrollBarEnabled(false);
-        app.setBackgroundColor(0xff154c46);
+        app.setBackgroundColor(0xff115470);
         WebSettings s=app.getSettings();
         s.setAllowContentAccess(false);
         s.setAllowFileAccess(false);
@@ -81,11 +94,35 @@ public final class TownActivity extends Activity {
             @Override public boolean shouldOverrideUrlLoading(WebView view,WebResourceRequest request) {
                 return !local(request.getUrl());
             }
+            @Override public void doUpdateVisitedHistory(WebView view,String url,boolean reload) {
+                Uri next=Uri.parse(url);
+                if(local(next) && "/index.html".equals(next.getPath())) lastPage=url;
+            }
+            @Override public boolean onRenderProcessGone(WebView view,RenderProcessGoneDetail detail) {
+                if(view!=app)return true;
+                // Never reuse a failed renderer, and never discard local game storage.
+                surface.removeView(view);
+                app=null;
+                view.destroy();
+                long now=android.os.SystemClock.elapsedRealtime();
+                failures=lastFailure==0||now-lastFailure>=60000?0:failures+1;
+                lastFailure=now;
+                FrameLayout.LayoutParams center=new FrameLayout.LayoutParams(
+                    FrameLayout.LayoutParams.WRAP_CONTENT,FrameLayout.LayoutParams.WRAP_CONTENT,
+                    android.view.Gravity.CENTER);
+                if(failures<2){
+                    surface.addView(new android.widget.ProgressBar(TownActivity.this),center);
+                    surface.postDelayed(()->open(failures==0?lastPage:HOME),850);
+                }else{
+                    android.widget.Button retry=new android.widget.Button(TownActivity.this);
+                    retry.setText("重新打开汽车小镇");
+                    retry.setOnClickListener(v->{lastFailure=0;open(HOME);});
+                    surface.addView(retry,center);
+                }
+                return true;
+            }
         });
-        if(Build.VERSION.SDK_INT>=33){
-            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT,this::back);
-        }
-        app.loadUrl(HOME);
+        app.loadUrl(page);
     }
     @SuppressWarnings("deprecation")
     private void immersive() {
@@ -105,11 +142,11 @@ public final class TownActivity extends Activity {
         if(focused)immersive();
     }
     private void back(){
-        if(app.canGoBack())app.goBack();
+        if(app!=null && app.canGoBack())app.goBack();
         else finish();
     }
     @Override public void onBackPressed(){back();}
-    @Override protected void onPause(){app.onPause();super.onPause();}
-    @Override protected void onResume(){super.onResume();app.onResume();}
-    @Override protected void onDestroy(){app.destroy();super.onDestroy();}
+    @Override protected void onPause(){if(app!=null)app.onPause();super.onPause();}
+    @Override protected void onResume(){super.onResume();if(app!=null)app.onResume();}
+    @Override protected void onDestroy(){if(app!=null)app.destroy();super.onDestroy();}
 }

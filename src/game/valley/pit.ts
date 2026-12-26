@@ -1,3 +1,4 @@
+import {service} from './trackside';
 import {type Gesture, type Pose, World} from './world';
 import {group, clamp, cos, sin, PI, TAU, vec, ease, ivory, abs, max, min} from './kit';
 import {player, pickup, bump} from './motor';
@@ -14,12 +15,13 @@ export async function workshopGame(w: World) {
   // If a source car has a single body mesh with no safely detachable wheels,
   // keep it parked by the shop and use the open-axle teaching vehicle.
   const stock = () => car.tires.filter((a) => a.position.z > 0).sort((a, b) => a.position.x - b.position.x);
-  if (stock().length !== 2 || (big && w.trip.model !== originalToy)) {
+  if (stock().length !== 2) {
     car.place(-6.296, -5.248, 0.727);
     car.group.scale.multiplyScalar(0.711);
     car = pickup(k, scene, big ? 0xf39121 : 0x158793, s);
   }
   const slots = stock();
+  const gauge = service(w, big);
   const kit = group(scene),
     rail = group(scene),
     bench = group(scene);
@@ -69,7 +71,7 @@ export async function workshopGame(w: World) {
   const center = -1.242,
     raised = 1.119,
     end = 5.641,
-    offset = big ? 0.219 : 0;
+    offset = big ? 0.128 : 0;
   const pin = finish(0x435358, 0.28, 0.53);
   let level = raised,
     finished = w.state.ran === true,
@@ -77,12 +79,47 @@ export async function workshopGame(w: World) {
     start = 0,
     pulled = -1;
   let x = finished ? end : center;
-  const wheelSize = big ? 1.297 : 1;
+  const wheelSize = big ? clamp(0.795 / car.radius, 1.224, 1.732) : 1;
   for (const t of car.tires) {
     t.scale.setScalar(wheelSize);
-    if (big) t.position.y -= 0.116;
+    if (big) {
+      const outer = Math.sign(t.position.z);
+      t.position.y -= offset / car.group.scale.x;
+      t.position.z = outer * ((car.width / car.group.scale.x) * 0.5 + 0.041);
+      const axle = group(car.group, t.position.x, t.position.y, outer * 0.569);
+      cyl(axle, 0, 0, 0, 0.083, 1.168, steel, PI / 2);
+      if (w.trip.model !== originalToy) {
+        for (let j = 0; j < 5; j++) ring(axle, 0, j * 0.076, 0.199 * outer, 0.107, 0.026, red, PI / 2);
+      }
+    }
   }
-  const baseHeight = 0.073 + offset + (big ? 0.144 : 0);
+  if (big) {
+    // Put hard-wearing blocks on the turning wheel, never on the stationary axle.
+    for (const wheel of car.wheels) {
+      const band = group(wheel);
+      const radius = wheel.parent!.position.y + offset / car.group.scale.x;
+      for (let j = 0; j < 22; j++) {
+        const a = (TAU * j) / 22;
+        box(
+          band,
+          0.982 * radius * sin(a),
+          0.982 * radius * cos(a),
+          0,
+          0.206 * radius,
+          0.039,
+          0.57 * radius,
+          0x161f29,
+          0.011,
+          0.037,
+          0,
+          -a,
+          1,
+        );
+      }
+      k.bake(band);
+    }
+  }
+  const baseHeight = 0.073 + offset + car.radius * (wheelSize - 1);
   const seated = Array.isArray(w.state.mounted) ? w.state.mounted : [];
   const used = [-1, -1];
   for (let j = 0; j < 2; j++)
@@ -132,7 +169,7 @@ export async function workshopGame(w: World) {
     tires.forEach(({rest, g, shadow}, i) => {
       rest.set(center + (i ? 1 : -1) * (big ? 2.16 : 1.849), car.radius * wheelSize + 0.045, 3.137);
       g.position.copy(rest);
-      shadow.position.set(rest.x, 0.058, rest.z);
+      shadow.position.set(rest.x, 0.067, rest.z);
     });
   positions();
   w.onResize = positions;
@@ -229,16 +266,21 @@ export async function workshopGame(w: World) {
     const f = (x - center) / (end - center);
     if (w.portrait)
       return [clamp(13.227 / w.aspect, 16.381, 31.69), -0.119, 0.701, center + f * 5.25, 1.116, 0.858];
-    return w.fit([15.249, 0.226 - f * 0.314, 0.335, center + 0.846 + f * 3.493, 1.282, 0.609], 1.523);
+    return w.fit(
+      [15.318 - f * 1.758, 0.342 - f * 0.652, 0.325 - 0.083 * f, center + 0.524 + f * 4.916, 1.578, 0.609],
+      1.523,
+    );
   };
   w.update((t, dt) => {
     let busy = false;
+    gauge(level, used.filter((x) => x >= 0).length, test, rail.visible);
     tires.forEach(({g, shadow, install}, i) => {
       const index = used.indexOf(i);
       shadow.visible = index < 0 && pulled !== i;
       if (index < 0 || !g.visible) return;
       const a = clamp((t - install) / 0.29, 0, 1);
       g.position.lerp(hubs[index].getWorldPosition(vec()), ease(a));
+      g.rotation.z = w.quiet ? 0 : -1.94 * (1 - a);
       busy = true;
       if (a === 1) {
         slots[index].visible = true;

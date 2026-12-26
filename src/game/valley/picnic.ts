@@ -5,6 +5,7 @@ import {parcel, parasol, errands, labels, type Parcel} from './cargo';
 import {friend, badge} from './friends';
 import {player, bump} from './motor';
 import {patio, cottage} from './buildings';
+import {outing, weather} from './outing';
 import {clearMotion} from './routines';
 import {originalToy} from './trip';
 function nursery(w: World) {
@@ -175,30 +176,41 @@ export async function picnic(w: World) {
   const car = await player(w, 1);
   const road = (x: number, z: number) => Math.min(abs(z) - 1.896, max(abs(x) - 5.918, abs(z - 2.62) - 1.666));
   patio(w, road, true);
-  const lodge = cottage(k, scene, 4.743, -4.292, ride);
-  lodge.rotation.y = -0.27;
+  outing(w);
+  if (!['C03', 'L01'].includes(w.id)) {
+    const lodge = cottage(k, scene, 4.743, -4.292, ride || w.id === 'C02' || w.id === 'H01');
+    lodge.rotation.y = -0.27;
+  }
   const shelter = parasol(k, scene);
   shelter.visible = rain;
-  const rainGeo = new T.BufferGeometry(),
-    lines = new Float32Array(951);
-  for (let i = 0; i < lines.length; i += 3) {
-    lines[i] = k.random() * 8.004;
-    lines[i + 1] = 7 * k.random();
-    lines[i + 2] = k.random() * 9 - 4.5;
-  }
-  rainGeo.setAttribute('position', new T.BufferAttribute(lines, 3));
-  const drizzle = new T.Points(
-    rainGeo,
-    new T.PointsMaterial({color: 0x97ceee, size: 0.063, transparent: true, opacity: 0.811}),
-  );
-  scene.add(drizzle);
-  drizzle.visible = rain;
+  const shower = rain ? weather(w) : undefined;
   const rug = group(scene, 3.648, 0.024, 3.051);
-  box(rug, 0, 0.019, 0, 4.473, 0.061, 2.124, 0xd45434, 0.023);
+  const fabric = k.finish(
+    (
+      {C03: 0x197bb6, C02: 0xde4972, H01: 0xdd4827, S03: 0x217c91, E02: 0xf49525, L01: 0x107464} as Record<
+        string,
+        number
+      >
+    )[w.id],
+    0.871,
+    0.006,
+  );
+  fabric.bumpMap = k.grain;
+  fabric.bumpScale = 0.011;
+  box(rug, 0, 0.019, 0, 4.473, 0.068, 2.124, fabric, 0.031);
+  for (let s of [-1, 1])
+    for (let j = -6; j <= 6; j++)
+      box(rug, 2.286 * s, 0.03, j * 0.153, 0.167, 0.058, 0.084, ivory, 0.023, 0, 0.076 * sin(j), 0, 1);
+  k.ao(rug, 0, 0.015, 0, 5.947, 3.164, 0.537);
   for (let j = -5; j <= 5; j++) box(rug, 0.389 * j, 0.056, 0, 0.056, 0.013, 2.1, 0xfeceb2, 0.002);
   for (let j = -2; j <= 2; j++) box(rug, 0, 0.059, 0.413 * j, 4.46, 0.011, 0.047, ivory, 0.002);
   k.bake(rug);
-  const host = friend(k, scene);
+  const host = friend(
+    k,
+    scene,
+    'bear',
+    w.id === 'C02' ? 'chef' : w.id === 'S03' ? 'rain' : w.id === 'E02' ? 'driver' : 'hiker',
+  );
   host.root.position.set(5.715, 0.054, -1.295);
   host.root.rotation.y = -0.571;
   k.ao(scene, 5.715, 0.073, -1.295, 1.728, 1.297, 0.77);
@@ -215,6 +227,9 @@ export async function picnic(w: World) {
   const tray = group(scene, -3.292, 0, 3.011);
   const size = max(1.983, list.length * 1.634 + 0.216);
   box(tray, 0, 0.094, 0, size, 0.179, 1.589, k.timber(), 0.083);
+  box(tray, 0, 0.148, 0, size - 0.127, 0.081, 1.446, fabric, 0.035);
+  for (let j = 0; j < list.length; j++)
+    k.ring(tray, (j - (list.length - 1) / 2) * 1.599, 0.195, 0, 0.676, 0.025, gold, PI / 2);
   for (const s of [-1, 1]) box(tray, 0, 0.178, 0.758 * s, size, 0.14, 0.072, k.timber(0xb17032));
   k.bake(tray);
   const bed = plants ? nursery(w) : undefined;
@@ -428,7 +443,17 @@ export async function picnic(w: World) {
   w.cameraPose = (): Pose =>
     w.portrait
       ? [clamp(12.561 / w.aspect, 20.141, 32.57), -1.445, 1.037, -0.32, 0.634, 1.336]
-      : w.fit([16.976, 0.113, 0.509, 0.286 + x * 0.088, 1.051, 0.784], 1.494);
+      : w.fit(
+          [
+            17.785 - 0.059 * x,
+            0.06 + x * 0.051,
+            0.416 - 0.03 * sin(x * 0.56),
+            0.248 + x * 0.079,
+            1.348,
+            0.864,
+          ],
+          1.494,
+        );
   w.update((t, dt) => {
     const prev = x;
     x = clearMotion(x, goal, dt * 4.079);
@@ -438,9 +463,7 @@ export async function picnic(w: World) {
     glare.visible = lit;
     glow.intensity = lit ? 7.421 : 0;
     if (rain) {
-      const attr = rainGeo.attributes.position;
-      for (let j = 0; j < attr.count; j++) attr.setY(j, (attr.getY(j) + 7 - dt * 6.67) % 7);
-      attr.needsUpdate = true;
+      shower?.(t, x, covered);
       if (covered && total()) canopy.copy(matPos);
       else if (covered) canopy.copy(seat(0));
       else canopy.copy(dry);

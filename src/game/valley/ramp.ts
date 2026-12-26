@@ -1,3 +1,4 @@
+import {track as racingGround} from './trackside';
 import {carry} from './journey';
 import * as T from 'three';
 import {World, type Gesture, type Pose} from './world';
@@ -20,11 +21,11 @@ export async function ramp(w: World) {
   const car = await player(w, 0.742);
   carry(w, car);
   patio(w, (x, z) => max(abs(z) - 2.839, abs(x) - 10.358), true);
+  const show = racingGround(w);
   const hill = group(scene),
     board = group(hill),
     track = group(scene);
-  const house = cottage(k, scene, 7.283, -7.527);
-  house.rotation.y = -0.477;
+  if (w.id === 'S01') cottage(k, scene, 7.283, -7.527).rotation.y = -0.477;
   const steel = finish(0x808b85, 0.287, 0.478),
     edge = finish(0xffba2c, 0.337, 0.21),
     rib = finish(0x2b6a57);
@@ -122,6 +123,14 @@ export async function ramp(w: World) {
     k.bake(g);
     return g;
   });
+  const pads = group(scene);
+  for (let j = 0; j < 2; j++) {
+    const x = 1.02 + j * 2.67;
+    cyl(pads, x, 0.082, 3.088, 1.256, 0.171, 0x174258, 0, 0, 0, 1.274, 42);
+    k.ring(pads, x, 0.171, 3.088, 1.188, 0.049, 0xffc545, PI / 2);
+    k.ao(pads, x, 0.018, 3.088, 3.287, 2.931, 0.681);
+  }
+  k.bake(pads);
   const marker = [flag(k, scene, 0, -1.873, 0, scarlet), flag(k, scene, 0, -2.537, 0, lagoon)];
   marker.forEach(({g}, i) => badge(k, g, 0.22, 1.651, 0.048, i ? 'leaf' : 'star', ivory, 0.239));
   k.bake(hill);
@@ -141,6 +150,7 @@ export async function ramp(w: World) {
   let grip = 0,
     flight = makeJump(0, false),
     landed = false,
+    touchdown = -5,
     last = 0;
   let springX = -40;
   function surface(s: boolean) {
@@ -242,7 +252,17 @@ export async function ramp(w: World) {
   w.cameraPose = (): Pose =>
     w.portrait
       ? [clamp(18.257 / w.aspect, 21.331, 46), -1.326, 1.017, 0, 0.701, 1.194]
-      : w.fit([17.744, 0.035, 0.427, -0.088, 1.218, 0.44], 1.516);
+      : w.fit(
+          [
+            18.546 - 0.625 * last,
+            -0.137 + 0.103 * last,
+            0.363 - 0.024 * last,
+            -0.13 + last * 0.164,
+            1.232 + last * 0.32,
+            0.343,
+          ],
+          1.516,
+        );
   const homePad = startX - car.length / 2 - 0.026;
   w.update((t, dt) => {
     const elapsed = t - begun;
@@ -279,6 +299,7 @@ export async function ramp(w: World) {
           history = [...history.slice(-1), flight];
           w.cb.ring('tap');
           landed = true;
+          touchdown = t;
           const ok = !w.story || abs(history[0].landing - flight.landing) >= 0.225;
           if (history.length >= 2 && ok) w.done('两面小旗标出了落点');
           else w.say('换个拉距或换块路面再试一次');
@@ -325,6 +346,7 @@ export async function ramp(w: World) {
       }
       springX = spring;
     }
+    show(pull, landed, t - touchdown, flight.landing, sand && !w.quiet);
     car.place(x, 0, 0, y);
     car.group.rotation.z = theta;
     car.contact.visible = lift < 0.011 && theta === 0;

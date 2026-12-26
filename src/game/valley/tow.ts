@@ -1,3 +1,4 @@
+import {recoveryScene} from './trackside';
 import * as T from 'three';
 import {World, type Gesture, type Pose} from './world';
 import {group, PI, cos, sin, vec, abs, clamp, lerp, damp, max, min, ivory, smoothstep} from './kit';
@@ -71,6 +72,7 @@ function crane(w: World, car: Motor) {
 }
 export async function tow(w: World) {
   const {k, scene} = w;
+  const progress = recoveryScene(w);
   const garden = new Garden(k, scene),
     walk = (x: number, z: number) => abs(z) - 2.423 - 0.38 * sin(x * 0.34);
   landscape(k, scene, walk);
@@ -94,7 +96,7 @@ export async function tow(w: World) {
   const rails = group(scene);
   fence(k, rails, [-2.73, 0.02, -3.22], [9, 0.02, -3.22]);
   k.bake(rails);
-  const home = cottage(k, scene, -6.12, -7.8, false);
+  const home = cottage(k, scene, -6.12, -7.8, w.id === 'D03');
   home.scale.setScalar(1.313);
   mudPool(k, scene, 3.943, 0.067, 5.618, 4.13);
   const truck = pickup(k, scene, 0x138b90, 0.899, true);
@@ -104,7 +106,7 @@ export async function tow(w: World) {
     car,
     Array.from({length: 12}, () => 0 as DirtState),
   );
-  const dog = friend(k, scene, 'bear');
+  const dog = friend(k, scene, 'bear', 'engineer');
   dog.root.position.set(6.97, 0.06, -2.012);
   dog.root.rotation.y = -0.735;
   k.ao(scene, 6.97, 0.045, -2.012, 1.64, 1.26);
@@ -222,7 +224,9 @@ export async function tow(w: World) {
     w.cb.ring('crank');
     w.moved();
   };
+  let queuedPull = amount;
   const down = (e: Gesture) => {
+    queuedPull = goal;
     pressed = 2;
     grip = e.point(0.417);
     grabProgress = attached ? amount : lead;
@@ -244,9 +248,14 @@ export async function tow(w: World) {
       if (attached) amount = goal = grabProgress;
       else to = lead = grabProgress;
     }
-    if (e.drag && attached && !cancel) {
-      goal = amount;
-      w.say('松手后可以接着拉');
+    if (attached && !cancel) {
+      // A tap adds another notch to the unfinished pull. A quick drag can
+      // also end before a rendered frame, so apply its last sampled position.
+      if (e.drag) {
+        amount = goal;
+        w.say('松手后可以接着拉');
+      } else goal = Math.max(queuedPull, amount);
+      w.moved();
     }
   };
   w.bind({
@@ -313,7 +322,14 @@ export async function tow(w: World) {
     w.portrait
       ? [clamp(12.49 / w.aspect, 19.21, 31.191), -1.32, 1.027, -0.397, 0.394, -0.07]
       : w.fit(
-          [15.514 + angle * 0.311, 0.072, 0.322 + 0.042 * angle, -0.235 - 1.106 * angle, 0.941, 0.014],
+          [
+            15.514 + angle * 0.311,
+            -0.201 + 0.437 * angle,
+            0.287 + 0.132 * angle,
+            -0.235 - 1.106 * angle,
+            1.105,
+            0.014,
+          ],
           1.438,
         );
   w.update((t, dt) => {
@@ -325,6 +341,7 @@ export async function tow(w: World) {
     if (pressed === 2 && amount > goal && !free) amount = goal;
     if (old !== lead || previous !== amount) w.moved();
     const q = place();
+    progress(t, car.group.position.x, amount, attached);
     if (attached) link.rotation.z = 0.982;
     if (free) {
       sign.position.set(w.portrait ? 0.762 : 1.865, 0.067, w.portrait ? 2.396 : 2.877);

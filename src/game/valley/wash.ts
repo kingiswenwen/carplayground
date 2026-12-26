@@ -1,9 +1,10 @@
 import * as T from 'three';
+import {wetDeck} from './waterworks';
 import {bathhouse, sponge, sprayer} from './bay';
-import {group, PI, TAU, cos, sin, vec, abs, damp, min, max, clamp, ease, ivory} from './kit';
+import {group, PI, TAU, cos, sin, vec, abs, damp, min, max, clamp, ivory} from './kit';
 import {player} from './motor';
 import {makeDirt, type DirtState} from './stains';
-import {type Gesture, World, type Pose, type Screen} from './world';
+import {type Gesture, World, shortAngle, type Pose, type Screen} from './world';
 import {clearMotion} from './routines';
 
 export async function wash(w: World) {
@@ -19,6 +20,7 @@ export async function wash(w: World) {
   });
   if (!stages.some((n) => n !== 3)) stages.fill(0);
   const mud = makeDirt(k, car, stages);
+  wetDeck(w, car, stages);
   const pad = sponge(k, scene),
     head = sprayer(k, scene),
     hose = head.g;
@@ -159,7 +161,7 @@ export async function wash(w: World) {
       w.done('海绵擦过的十二处都冲干净了');
       ending = w.time;
       w.trip.mud = 0;
-      heading = 0;
+      heading = rotation + shortAngle(-0.338 - rotation);
     }
   };
   function dab(i: number, tool: number) {
@@ -181,20 +183,27 @@ export async function wash(w: World) {
     liveContact = true;
     touched = true;
     moving = true;
-    until = w.time + 0.435;
+    until = w.time + 0.514;
     swipe.forEach((idx, n) =>
-      w.later(0.092 + n * 0.059, () => {
+      w.later(0.095 + n * 0.111, () => {
         if (held !== -1 || toolTarget !== i) return;
         spotPoint.copy(car.group.localToWorld(mud.contacts[idx].clone()));
         dab(idx, tool);
       }),
     );
   }
+  // A screen-space assist must never reach through the chassis. A wheel seen
+  // on the other side can only be cleaned by turning the table.
+  const exposed = (idx: number) => {
+    const surface = car.group.localToWorld(mud.contacts[idx].clone());
+    const n = mud.normals[idx].clone().transformDirection(car.group.matrixWorld);
+    return n.dot(w.camera.position.clone().sub(surface).normalize()) > 0.08;
+  };
   const nearest = (q: Screen) => {
     let d = Infinity,
       n = -1;
     for (let i = 0; i < 12; i++) {
-      if (stages[i] === 3 || (selected === 0 && stages[i] === 2)) continue;
+      if (!exposed(i) || stages[i] === 3 || (selected === 0 && stages[i] === 2)) continue;
       const p = w.screen(mud.marks[i].origin);
       const rad = Math.hypot(q.x - p.x, q.y - p.y);
       if (rad < d) {
@@ -239,7 +248,9 @@ export async function wash(w: World) {
     }
     w.invalidate(true);
   }
+  let pendingPass = 0;
   const release = () => {
+    pendingPass++;
     held = -1;
     dragging = false;
     liveContact = false;
@@ -251,6 +262,7 @@ export async function wash(w: World) {
     w.moved();
   };
   const take = (tool: number) => {
+    pendingPass++;
     selected = held = last = tool;
     moving = true;
     touched = false;
@@ -265,10 +277,10 @@ export async function wash(w: World) {
     last = tool;
     // Four short strokes follow the body panels, starting with the visible door.
     const passes = [
-      [4, 5, 6],
-      [7, 8, 9],
-      [10, 11, 3],
       [0, 1, 2],
+      [3, 4, 5],
+      [6, 7, 8],
+      [9, 10, 11],
     ];
     const action =
       tool === 0
@@ -278,12 +290,20 @@ export async function wash(w: World) {
       action.find((a) => a.length) ||
       (tool === 1 ? passes.map((a) => a.filter((i) => stages[i] === 0)).find((a) => a.length) : undefined);
     if (!next) return;
-    if (Math.cos(rotation - 0.27) < 0.296) {
-      rotation = heading = 0;
-      car.group.rotation.y = 0;
+    const panel = Math.floor(next[0] / 3);
+    const turn = shortAngle((-panel * PI) / 2 - rotation);
+    const delay = w.quiet ? 0 : Math.abs(turn) / 5.94;
+    heading = rotation + turn;
+    const pass = ++pendingPass;
+    toolTarget = next[0];
+    if (w.quiet) {
+      rotation = heading;
+      car.group.rotation.y = rotation;
       mud.sync();
     }
-    direct(next[0], tool, next);
+    w.later(delay, () => {
+      if (pass === pendingPass && held === -1) direct(next[0], tool, next);
+    });
   };
   for (let i = 0; i < 2; i++) {
     tools[i].position.copy(fromHook(i));
@@ -300,7 +320,7 @@ export async function wash(w: World) {
         if (!e.drag && !c) choose(i);
       },
       tap: () => {
-        if (!moving) choose(i);
+        if (!moving && toolTarget < 0) choose(i);
       },
     });
   }
@@ -353,7 +373,7 @@ export async function wash(w: World) {
       return;
     }
     const choice = nearest(e.p);
-    if (finger < 0 && choice.n >= 0) {
+    if (finger < 0 && choice.n >= 0 && choice.d < Math.min(w.width, w.height) * 0.185) {
       direct(choice.n, stages[choice.n] === 2 ? 1 : 0);
       return;
     }
@@ -400,13 +420,10 @@ export async function wash(w: World) {
           : 'sponge';
   w.captureState = () => ({rotation: Math.atan2(sin(rotation), cos(rotation)), dirt: [...stages]});
   w.cameraPose = (): Pose => {
-    const reveal = w.quiet ? 1 : ease(clamp(w.time / 1.229, 0, 1));
+    // Keep the tool docks still from the first interactive frame.
     return w.portrait
-      ? [clamp(10.915 / w.aspect, 17.49, 28.41), 0.181, 0.557, 0, 1.408, 0.191]
-      : w.fit(
-          [12.724 - 1.41 * reveal, 0.433 - 0.128 * reveal, 0.34 - 0.064 * reveal, -0.066, 1.935, 0],
-          1.502,
-        );
+      ? [clamp(10.915 / w.aspect, 17.49, 28.41), 0.181, 0.487, 0, 1.668, 0.191]
+      : w.fit([12.731, 0.412, 0.255, -0.061, 2.064, 0], 1.502);
   };
   w.onResize = () => {
     release();
@@ -415,7 +432,7 @@ export async function wash(w: World) {
   refresh();
   w.update((t, dt) => {
     const prior = rotation;
-    rotation = clearMotion(rotation, heading, dt * 1.781);
+    rotation = clearMotion(rotation, heading, dt * (toolTarget >= 0 ? 5.94 : 2.784));
     if (abs(prior - rotation) > 0.00001) {
       w.moved();
       car.group.rotation.y = rotation;
@@ -425,7 +442,13 @@ export async function wash(w: World) {
     mud.sync();
     bay.roof.scale.set(w.portrait ? 0.818 : 1, 1, w.portrait ? 0.701 : 1);
     bay.roof.position.z = w.portrait ? -1.976 : 0;
-    if (!w.quiet) for (let i = 0; i < 2; i++) bay.brushes[i].rotation.y = t * (0.348 + i * 0.21);
+    bay.flow(t, stages, last === 1 && liveContact);
+    if (!w.quiet)
+      for (let i = 0; i < 2; i++) {
+        bay.brushes[i].rotation.y += dt * (i ? 1 : -1) * (liveContact ? 5.02 : 0.724);
+        const progress = clamp((t - ending) / 1.39, 0, 1);
+        bay.brushes[i].position.z = -2.257 + 2.021 * sin(PI * progress);
+      }
     dial.position.copy(floorSpin());
     dial.rotation.y = w.portrait ? 0.23 : 0.145;
     dial.rotation.x = -0.624;
@@ -442,8 +465,11 @@ export async function wash(w: World) {
       const active = moving && i === last,
         doing = active && touched;
       const pos = active ? spotPoint.clone() : home.clone();
-      if (active) pos.add(i ? vec(1.273, 0.541, 0.866) : vec(-0.103, 0.025, 0.298));
-      else if (i === selected) pos.y += 0.136;
+      if (active) {
+        if (i) pos.add(vec(1.264, 0.876, 1.094));
+        else if (doing) pos.addScaledVector(w.camera.position.clone().sub(pos).normalize(), 0.169);
+        else pos.add(vec(0, 0, 0.211));
+      } else if (i === selected) pos.y += 0.136;
       const a = active && held === i ? 1 : 1 - Math.exp(-dt * (active ? 25 : 16));
       if (tool.position.distanceToSquared(pos) > 0.000004) {
         tool.position.lerp(pos, a);
@@ -454,6 +480,12 @@ export async function wash(w: World) {
         i ? 0.088 : 0.312,
         i ? (active ? -0.323 : 0.03) : active ? -0.168 : 0.116,
       );
+      if (i) {
+        if (doing) {
+          const nozzleLocal = tool.worldToLocal(spotPoint.clone()).sub(head.head.position).normalize();
+          head.head.quaternion.setFromUnitVectors(vec(0, 0, 1), nozzleLocal);
+        } else head.head.rotation.set(0, -0.716, 0);
+      }
       const pressure = i ? 1 : doing ? 0.623 : 1;
       const size = (i === selected ? 1.046 : 1) * (w.portrait ? 1.214 : 1);
       tool.scale.set(size, size, size * damp(tool.scale.z / size, pressure, 24, dt));

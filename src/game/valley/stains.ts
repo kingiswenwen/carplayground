@@ -8,32 +8,33 @@ export function scrub(state: DirtState, soap: boolean): DirtState {
   if (soap) return 2;
   return state === 2 ? 3 : 1;
 }
-export const centers = [
-  [0.102, 0.317],
-  [0.178, 0.484],
-  [0.265, 0.213],
-  [0.34, 0.454],
-  [0.443, 0.278],
-  [0.501, 0.485],
-  [0.573, 0.337],
-  [0.664, 0.541],
-  [0.711, 0.224],
-  [0.776, 0.39],
-  [0.857, 0.18],
-  [0.898, 0.484],
-];
-// Sample the actual exposed mesh. A compact sports car and a high truck do not
-// share a screen mask. Positions and brush radius are all stored in chassis space.
+// Chassis fractions and outward ray directions. The order is the order of
+// four assisted strokes around the actual body, not twelve decals on one side.
+export const stations = [
+  [0.191, 0.28, 1, 0, 0, 1],
+  [0.48, 0.445, 1, 0, 0, 1],
+  [0.821, 0.346, 1, 0, 0, 1],
+  [1, 0.375, 0.802, 1, 0, 0],
+  [0.807, 1, 0.529, 0, 1, 0],
+  [1, 0.347, 0.239, 1, 0, 0],
+  [0.821, 0.264, 0, 0, 0, -1],
+  [0.52, 0.417, 0, 0, 0, -1],
+  [0.151, 0.311, 0, 0, 0, -1],
+  [0, 0.371, 0.207, -1, 0, 0],
+  [0.483, 1, 0.365, 0, 1, 0],
+  [0, 0.407, 0.784, -1, 0, 0],
+] as const;
+
 function project(car: Motor, k: Kit) {
   const origin = car.group;
   origin.updateWorldMatrix(true, true);
   const box = new T.Box3();
   const ray = new T.Raycaster();
-  const contacts: T.Vector3[] = [];
-  const actor = [car.body, ...car.tires];
+  const contacts: T.Vector3[] = [],
+    normals: T.Vector3[] = [];
   const inv = origin.matrixWorld.clone().invert();
   const surfaces: T.Mesh[] = [];
-  for (const part of actor)
+  for (const part of [car.body, ...car.tires])
     part.traverse((o) => {
       if (!(o instanceof T.Mesh) || !o.visible || o.userData.ignoreHit) return;
       const mats = Array.isArray(o.material) ? o.material : [o.material];
@@ -44,28 +45,40 @@ function project(car: Motor, k: Kit) {
         o.geometry.boundingBox!.clone().applyMatrix4(new T.Matrix4().multiplyMatrices(inv, o.matrixWorld)),
       );
     });
-  const span = box.getSize(vec());
-  const unit = span.x / 4.23;
-  const probe = (x: number, y: number) => {
-    const p = vec(box.min.x + x * span.x, box.min.y + y * span.y, box.max.z + 0.42);
-    ray.set(origin.localToWorld(p), vec(0, 0, -1).transformDirection(origin.matrixWorld));
-    const out = ray.intersectObjects(surfaces, false)[0];
-    return out ? origin.worldToLocal(out.point.clone()) : null;
-  };
-  for (let i = 0; i < centers.length; i++) {
-    const [x, y] = centers[i];
-    let hit = probe(x, y);
-    for (let j = 1; !hit && j <= 8; j++)
-      hit = probe(0.5 + (x - 0.5) * (1 - 0.053 * j), 0.323 + (y - 0.31) * (1 - 0.118 * j));
-    contacts.push(hit || vec((x - 0.5) * span.x, y * span.y, span.z * 0.431));
+  const span = box.getSize(vec()),
+    unit = span.x / 4.23,
+    centre = box.getCenter(vec());
+  for (const [x, y, z, dx, dy, dz] of stations) {
+    const outward = vec(dx, dy, dz);
+    const anchor = box.min.clone().add(span.clone().multiply(vec(x, y, z)));
+    const direction = outward.clone().negate().transformDirection(origin.matrixWorld);
+    let contact: T.Vector3 | undefined,
+      normal = outward;
+    for (let j = 0; j < 9 && !contact; j++) {
+      const p = anchor
+        .clone()
+        .lerp(centre, j * 0.083)
+        .addScaledVector(outward, span.length());
+      ray.set(origin.localToWorld(p), direction);
+      const h = ray.intersectObjects(surfaces, false)[0];
+      if (!h) continue;
+      contact = origin.worldToLocal(h.point.clone());
+      if (h.normal) {
+        const m = inv.clone().multiply(h.object.matrixWorld);
+        const raw = h.normal.clone().applyNormalMatrix(new T.Matrix3().getNormalMatrix(m));
+        if (raw.dot(outward) > 0.31) normal = raw;
+      }
+    }
+    contacts.push(contact ?? anchor);
+    normals.push(normal);
   }
-  const src = k.granite;
-  return {contacts, unit, surfaces, src};
+  return {contacts, normals, unit, surfaces, src: k.granite};
 }
+
 export function makeDirt(k: Kit, car: Motor, stages: DirtState[]) {
-  const {contacts, unit, surfaces, src} = project(car, k);
+  const {contacts, normals, unit, surfaces, src} = project(car, k);
   const positions = contacts.map(
-    (p, i) => new T.Vector4(p.x, p.y, p.z, unit * (0.232 + (0.091 * (i % 3)) / 2)),
+    (p, i) => new T.Vector4(p.x, p.y, p.z, unit * (0.323 + (0.118 * (i % 3)) / 2)),
   );
   const inverse = new T.Matrix4(),
     stain = new Float32Array(stages);
@@ -111,9 +124,13 @@ export function makeDirt(k: Kit, car: Motor, stages: DirtState[]) {
       if(grimeStatus[i]>2.5)continue;
       vec3 diff=(localBody-patchArea.xyz)/patchArea.w;
       float d=dot(diff, diff*vec3(.812,1.,.722));
-      if(d>3.3)continue;
+      if(d>3.8)continue;
       float layer=grimeStatus[i];
-      float mask=1.-smoothstep(.89,1.18,d-.83*(g-.414)+.193*sin(7.*diff.y+4.*diff.x));
+      float streak=.172*sin(10.*diff.y+5.*diff.x+1.9*diff.z)+.07*cos(17.*diff.x+4.*diff.z);
+      float mask=1.-smoothstep(.867,1.08,d-.98*(g-.42)+streak);
+      float dribble=.105/(.105+abs(sin(6.*diff.x+4.*diff.z+g*.43)));
+      mask=max(mask,(1.-smoothstep(.08,.279,abs(diff.x)-dribble*.087))*smoothstep(.31,1.02,dribble)*step(diff.y,-.423)*(1.-smoothstep(.72,1.317,-diff.y)));
+      mask*=1.-smoothstep(.969,1.562,d)*smoothstep(.176,.472,g)*.467;
       float dust=1.-smoothstep(.052,.254,abs(g-.752)*3.65);
       mask=max(mask,dust*(1.-smoothstep(1.23,3.1,d)));
       if(mask>mudLevel){
@@ -131,7 +148,7 @@ export function makeDirt(k: Kit, car: Motor, stages: DirtState[]) {
         chunk + '\n#include <normal_fragment_begin>',
       );
     };
-    paint.customProgramCacheKey = () => m.customProgramCacheKey() + '-chassis-spots-4';
+    paint.customProgramCacheKey = () => m.customProgramCacheKey() + '-chassis-spots-5';
     used.set(m, paint);
     k.keep(paint);
     k.keep(m);
@@ -147,12 +164,14 @@ export function makeDirt(k: Kit, car: Motor, stages: DirtState[]) {
     dry = k.finish(0x98542b, 0.76);
   const marks = contacts.map((p, i) => {
     const origin = group(f, p.x, p.y, p.z);
+    origin.quaternion.setFromUnitVectors(vec(0, 0, 1), normals[i]);
     const bubbles = group(origin),
       crumbs = group(origin);
-    for (let j = 0; j < 13; j++) {
-      const a = (j * TAU) / 12,
-        r = unit * (0.042 + 0.201 * k.random()),
-        size = unit * (0.024 + k.random() ** 1.73 * 0.099);
+    k.ball(bubbles, 0, 0, unit * 0.03, unit * 0.284, unit * 0.226, unit * 0.099, foam);
+    for (let j = 0; j < 16; j++) {
+      const a = (j * TAU) / 16,
+        r = unit * (0.075 + 0.22 * k.random()),
+        size = unit * (0.046 + k.random() ** 1.44 * 0.125);
       k.ball(
         bubbles,
         r * cos(a),
@@ -163,21 +182,21 @@ export function makeDirt(k: Kit, car: Motor, stages: DirtState[]) {
         size * 0.825,
         j % 4 ? foam : blue,
       );
-      if (j < 4)
+      if (j % 2 === 0)
         k.ball(
           crumbs,
           r * cos(a) * 0.437,
           r * sin(a) * 0.344,
           unit * 0.013,
-          size * 0.421,
-          size * 0.352,
-          size * 0.141,
+          size * 0.435,
+          size * 0.297,
+          size * 0.11,
           j % 3 ? dark : dry,
           false,
         );
     }
-    k.bake(bubbles);
-    k.bake(crumbs);
+    k.bake(bubbles, true);
+    k.bake(crumbs, true);
     function set(s: DirtState) {
       stain[i] = s;
       stages[i] = s;
@@ -213,6 +232,7 @@ export function makeDirt(k: Kit, car: Motor, stages: DirtState[]) {
   return {
     sync,
     contacts,
+    normals,
     surfaces,
     marks,
     apply,

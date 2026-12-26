@@ -1,6 +1,7 @@
 import * as T from 'three';
 import {World, type Pose, type Gesture, type Screen} from './world';
 import {group, PI, cos, sin, vec, abs, damp, max, min, clamp, hypot, TAU, ivory} from './kit';
+import {moonlight} from './outing';
 import {friend, badge} from './friends';
 import {Garden, landscape, treeLine, fence} from './meadow';
 import {player} from './motor';
@@ -17,6 +18,7 @@ export async function night(w: World) {
     light = finish(0xfff2bb, 0.341, 0.147);
   light.emissive.set(0xffc864);
   light.emissiveIntensity = 1.782;
+  moonlight(w);
   const lodge = cottage(k, scene, -6.175, -7.112);
   lodge.rotation.y = 0.347;
   for (const s of [-1, 1]) {
@@ -183,7 +185,7 @@ export async function night(w: World) {
   w.cameraPose = (): Pose =>
     w.portrait
       ? [max(18.84, 17.316 / w.aspect), -0.12, 0.693, 0, 0.981, 1.014]
-      : w.fit([15.758, 0.065, 0.512, 0, 1.066, 0.531], 1.471);
+      : w.fit([16.743, 0.093, 0.409, 0, 1.317, 0.636], 1.471);
   w.update((t, dt) => {
     const d = focus.distanceTo(target);
     if (d > 0.003) {

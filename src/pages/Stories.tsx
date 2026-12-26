@@ -1,9 +1,11 @@
 import '../styles/family.css';
-import {TownHeading} from '../components/Town';
+import {BookModel} from '../components/BookModel';
+import {Token} from '../game/valley/Insignia';
 import {useCallback, useEffect, useLayoutEffect, useRef, useState} from 'react';
-import {ArrowLeft, ArrowRight, Volume2, Pause, RotateCcw, Check} from '../components/TownIcons';
+import {ArrowLeft, ArrowRight, Volume2, Pause, RotateCcw, Check,Play} from 'lucide-react';
 import {StoryArtwork} from '../components/StoryScene';
-import {PlaySymbol} from '../components/PlaySymbol';
+import '../styles/logbook.css';
+import {readTrip,href} from '../game/valley/trip';
 import {activeCar} from '../domain/active-car';
 import {getStoryBook, getStoryChoice, type StoryChoice} from '../domain/story-books';
 import {storyChoiceLine, storyLine, storyPlayLine} from '../domain/voice-lines';
@@ -161,21 +163,25 @@ export function Story({storyId, initialFrame, initialBranch, playedBranch, sound
     if(requested || soundEnabled)void playNarration(clip,requested);
   },[loaded,clip,narration,soundEnabled,playNarration]);
   useEffect(()=>()=>{voiceId.current++;audio.stop();},[]);
-  if (!loaded) return <div className="pictorial-loading story-loading" data-route-pending role="status"><PlaySymbol name="book"/><span>故事正在打开…</span></div>;
-  const playHref = (branch?: StoryChoice) => `#/play/${branch?.activity ?? story.activity}?story=${storyId}&step=2&car=${activeCar()}${backToStudio ? '&origin=studio' : ''}${branch ? `&choice=${branch.id}` : ''}`;
+  if (!loaded) return <div className="pictorial-loading story-loading" data-route-pending role="status"><Token kind="book"/><span>故事正在打开…</span></div>;
+  const classic=new URLSearchParams(location.search).get('classic')==='1';
+  const model=classic?activeCar():readTrip().model;
+  const shelf=classic?'#/explore/studio':href('atlas',model)+'&area=shelf';
+  const playHref = (branch?: StoryChoice) => `#/play/${branch?.activity ?? story.activity}?story=${storyId}&step=2&car=${model}${backToStudio ? '&origin=studio' : ''}${branch ? `&choice=${branch.id}` : ''}`;
   const listen = (id: string) => listening === id ? stopNarration() : void playNarration(id, true);
   return <div className="picture-story storybook-reader" data-frame={frame} data-story={storyId} data-save={saveState} data-choice={choice}>
    <div className="storybook-top">
-    <a className="picture-button" data-town-back href={backToStudio?'#/explore/studio':'#/explore'} aria-label={backToStudio?'回到故事画室':'回到探索'}><ArrowLeft/></a>
-    <TownHeading title={story.title}/>
+    <a className="picture-button wheel-key" data-town-back href={backToStudio?shelf:'#/explore'} aria-label={backToStudio?'回到故事画室':'回到探索'}><ArrowLeft/></a>
+    <h1 className="port-title">{story.title}</h1>
     <div className="storybook-listening">
-     {clip && <button type="button" className="picture-button" aria-label={listening===clip?'停止朗读':'听这一幕'} aria-pressed={listening===clip} onClick={()=>listen(clip)}>{listening===clip?<Pause/>:<Volume2/>}</button>}
-     {clip && <button type="button" className="picture-button" aria-label="从头听" onClick={()=>changeFrame(0,finished,true)}><RotateCcw/></button>}
+     {clip && <button type="button" className="picture-button wheel-key" aria-label={listening===clip?'停止朗读':'听这一幕'} aria-pressed={listening===clip} onClick={()=>listen(clip)}>{listening===clip?<Pause/>:<Volume2/>}</button>}
+     {clip && <button type="button" className="picture-button wheel-key" aria-label="从头听" onClick={()=>changeFrame(0,finished,true)}><RotateCcw/></button>}
     </div>
    </div>
    <article className="storybook-spread">
     <div className="story-picture storybook-picture" key={frame} data-turn={turnDirection.current}>
      <StoryArtwork key={current.art} name={current.art} priority/>
+     <BookModel activity={sceneChoice?.activity??story.activity} step={frame}/>
     </div>
     <div className="storybook-page">
      <h2 ref={heading} tabIndex={-1}>{current.title}</h2>
@@ -186,16 +192,16 @@ export function Story({storyId, initialFrame, initialBranch, playedBranch, sound
         return <div className="storybook-branch" key={option.id}>
           <a className="storybook-choice" href={playHref(option)} aria-current={selected?.id===option.id?'true':undefined}
             onClick={()=>void persist(makeProgress(2,finished,option.id,latestCompletedChoice(option.id,completedChoice)))}>
-            <StoryArtwork name={option.result.art}/><span>{option.label}</span><PlaySymbol name="play"/>
+            <StoryArtwork name={option.result.art}/><span>{option.label}</span><Play fill="currentColor"/>
           </a>
-          <button type="button" className="picture-button" aria-pressed={listening===optionClip}
+          <button type="button" className="picture-button wheel-key" aria-pressed={listening===optionClip}
             aria-label={`${listening===optionClip?'停止听':'听选项'}：${option.label}`} onClick={()=>listen(optionClip)}>
             {listening===optionClip?<Pause/>:<Volume2/>}
           </button>
         </div>;
       })}
      </div>}
-     {frame===2 && <a className="button primary story-activity-link" href={playHref(sceneChoice)}>一起玩 · {sceneChoice?.playLabel ?? story.playLabel}<PlaySymbol name="play"/></a>}
+     {frame===2 && <a className="button primary story-activity-link" href={playHref(sceneChoice)}>一起玩 · {sceneChoice?.playLabel ?? story.playLabel}<Play fill="currentColor"/></a>}
      <div className="storybook-page-actions">
       {frame<3 ? <button className="button story-turn-button" type="button" onClick={()=>changeFrame(frame+1)}>
         {frame===1 ? '先往下看' : frame===2 ? '先看结尾' : '下一幕'}<ArrowRight/>
@@ -207,9 +213,9 @@ export function Story({storyId, initialFrame, initialBranch, playedBranch, sound
     </div>
    </article>
    <div className="storybook-navigation">
-    <button type="button" className="picture-button" aria-label="上一幕" disabled={frame===0} onClick={()=>changeFrame(frame-1)}><ArrowLeft/></button>
+    <button type="button" className="picture-button wheel-key" aria-label="上一幕" disabled={frame===0} onClick={()=>changeFrame(frame-1)}><ArrowLeft/></button>
     <div className="story-progress" aria-label="故事进度">{story.frames.map((item,i)=><button type="button" key={i} className="story-dot" aria-label={`第 ${i+1} 幕：${i===2 && selected ? selected.result.title : item.title}`} aria-current={frame===i?'step':undefined} onClick={()=>{if(i!==frame)changeFrame(i);}}>{i+1}</button>)}</div>
    </div>
-   {readFailed?<div className="activity-feedback pictorial-error"><span role="status">故事进度暂时没读到，可以先看。</span><button className="button" onClick={()=>{setReadFailed(false);setReadAttempt(attempt=>attempt+1);}}>重新读取进度</button></div>:saveState==='failed'?<div className="activity-feedback pictorial-error"><span role="status">故事进度暂时没能保存。可以继续看，也可以重试。</span><button className="picture-button" aria-label="重试保存进度" onClick={()=>void persist(makeProgress(frame,finished,choice,completedChoice))}><RotateCcw/></button></div>:<span className={finished&&frame===story.frames.length-1?'story-completion':'sr-only'} role="status">{saveState==='saving'?'正在记下这一幕…':finished?'这段故事已经记在这台设备。':''}</span>}
+   {readFailed?<div className="activity-feedback pictorial-error"><span role="status">故事进度暂时没读到，可以先看。</span><button className="button" onClick={()=>{setReadFailed(false);setReadAttempt(attempt=>attempt+1);}}>重新读取进度</button></div>:saveState==='failed'?<div className="activity-feedback pictorial-error"><span role="status">故事进度暂时没能保存。可以继续看，也可以重试。</span><button className="picture-button wheel-key" aria-label="重试保存进度" onClick={()=>void persist(makeProgress(frame,finished,choice,completedChoice))}><RotateCcw/></button></div>:<span className={finished&&frame===story.frames.length-1?'story-completion':'sr-only'} role="status">{saveState==='saving'?'正在记下这一幕…':finished?'这段故事已经记在这台设备。':''}</span>}
   </div>;
 }

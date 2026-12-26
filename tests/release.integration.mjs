@@ -107,7 +107,7 @@ test('CDN scene assets reconstruct exactly and every upload fits the 512 KiB lim
     const bytes = await fs.readFile(path.join(first, 'site', file.path));
     assert.ok(gzipSync(bytes, {level: 6}).length <= 512 * 1024, file.path);
   }
-  for (const name of ['pickup.glb', 'surfaces.webp']) {
+  for (const name of ['pickup.glb', 'surfaces.webp', 'transit.glb', 'harbour.glb']) {
     const bytes = await fs.readFile(path.join(root, 'src/game/valley/assets', name));
     const rel = Object.keys(manifest.sceneParts).find(key => path.basename(key).replace(/-[\w-]{8}(?=\.)/, '') === name);
     assert.ok(rel, name);

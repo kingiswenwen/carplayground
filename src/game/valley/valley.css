@@ -220,3 +220,155 @@
   touch-action: none;
   transform-origin: 0 0;
 }
+.valley .valley-disc:is(.valley-pause, .valley-view, .atlas-return, .valley-next) {
+  --size: clamp(45px, 6.93vmin, 58px);
+  --edge: max(13px, env(safe-area-inset-left), env(safe-area-inset-right));
+  width: var(--size);
+  height: var(--size);
+  z-index: 3;
+  position: absolute;
+  top: max(13px, env(safe-area-inset-top));
+  left: var(--edge);
+  background: linear-gradient(#137d89, #084562);
+  border: 2px solid #ffebbc;
+  color: #fff6d9;
+  box-shadow:
+    inset 0 3px #97f5e660,
+    0 3px 0 #803e17,
+    0 6px 11px #05293f57;
+}
+.valley .valley-disc.valley-view {
+  left: auto;
+  right: var(--edge);
+}
+.valley .valley-disc.valley-view[aria-pressed='true'],
+.valley .valley-disc.valley-next {
+  background: linear-gradient(#ffffa8, #ffb022);
+  color: #844113;
+}
+.valley .valley-disc.valley-next {
+  left: auto;
+  right: calc(var(--edge) + var(--size) + 13px);
+}
+.valley .valley-disc.atlas-return {
+  left: calc(var(--edge) + var(--size) + 12px);
+}
+.valley .valley-disc.atlas-return svg {
+  width: 64%;
+  height: 64%;
+}
+.valley-icons {
+  padding: 24px;
+  border-radius: 36px;
+  background: linear-gradient(164deg, #108588, #0d405f);
+  border: 3px solid #fff1bf;
+  box-shadow:
+    inset 0 4px #91e2cf78,
+    0 5px #c37b37,
+    0 9px #593824;
+}
+.valley .valley-pause-board .valley-disc {
+  color: #164761;
+}
+@media (max-width: 490px) {
+  .valley-icons {
+    padding: 17px;
+    gap: 14px;
+  }
+  .valley .valley-pause-board .valley-disc {
+    width: 49px;
+    height: 49px;
+  }
+  .valley .valley-pause-board .big {
+    width: 59px;
+    height: 59px;
+  }
+}
+
+.driver {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  --diameter: clamp(114px, 20vmin, 181px);
+  --bottom: max(28px, env(safe-area-inset-bottom));
+}
+.driver .helm,
+.driver .pedals {
+  position: absolute;
+  bottom: var(--bottom);
+  touch-action: none;
+}
+.driver .helm {
+  left: max(26px, env(safe-area-inset-left));
+  width: var(--diameter);
+  height: var(--diameter);
+  pointer-events: auto;
+  cursor: grab;
+  filter: drop-shadow(0 7px 2px #0c203c7d);
+  border-radius: 50%;
+}
+.driver svg {
+  pointer-events: none;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: transform 70ms;
+}
+.driver .pedals {
+  right: max(26px, env(safe-area-inset-right));
+  display: flex;
+  gap: 13px;
+}
+.driver .pedals button {
+  pointer-events: auto;
+  touch-action: none;
+  width: calc(var(--diameter) * 0.5);
+  height: calc(var(--diameter) * 0.773);
+  border: 4px solid #fff5c6;
+  border-radius: 24px;
+  background: linear-gradient(#fc805d, #d73819);
+  color: #fffbd8;
+  padding: 5px;
+  box-shadow:
+    inset 0 -7px #8f3a1775,
+    0 7px 0 2px #6d2b13,
+    0 11px 14px #112b4482;
+}
+.driver .pedals button:last-child {
+  background: linear-gradient(#44d7ba, #098a85);
+  box-shadow:
+    inset 0 -7px #0045606b,
+    0 7px 0 2px #104059,
+    0 11px 14px #112b4482;
+}
+.driver .pedals button[aria-pressed='true'] {
+  transform: translateY(7px);
+  box-shadow: inset 0 5px #0e364150;
+}
+.driver .pedals button svg {
+  fill: currentColor;
+}
+.driver :focus-visible {
+  outline: 4px solid white;
+  outline-offset: 5px;
+}
+@media (max-width: 380px) {
+  .driver .helm {
+    left: 13px;
+  }
+  .driver .pedals {
+    right: 13px;
+  }
+}
+
+.valley-icons .valley-disc svg.town-token {
+  width: 79%;
+  height: 79%;
+  fill: none;
+  overflow: visible;
+  stroke-width: 3;
+}
+.valley[data-valley='welcome'] .valley-pause-board .big svg {
+  fill: none;
+}

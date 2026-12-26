@@ -1,9 +1,11 @@
 import * as T from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
+import {mergeGeometries, deinterleaveGeometry} from 'three/addons/utils/BufferGeometryUtils.js';
 import skyUrl from './assets/horizon.webp';
 import patchesUrl from './assets/surfaces.webp';
+import harbourUrl from './assets/harbour.glb?url';
+import transitUrl from './assets/transit.glb?url';
 import coachUrl from './assets/pickup.glb?url';
 import {loadModelBytes} from '../../three/model-bytes';
 
@@ -43,7 +45,7 @@ export function tile(
   return map;
 }
 
-let files: Promise<[HTMLImageElement, HTMLImageElement, ArrayBuffer]> | undefined;
+let files: Promise<[HTMLImageElement, HTMLImageElement, ArrayBuffer, ArrayBuffer]> | undefined;
 // The CDN build pins the full-file hashes. Offline apps keep native asset URLs.
 const delivery: Record<string, {bytes: number; sha256: string}> = JSON.parse(
   import.meta.env.VITE_VALLEY_DELIVERY || '{}',
@@ -73,20 +75,46 @@ async function surfacePicture() {
   }
 }
 
-export async function workshop() {
+async function materials() {
   const pending = (files ??= Promise.all([
     picture(skyUrl),
     surfacePicture(),
     sceneBytes('pickup.glb', coachUrl),
+    sceneBytes('harbour.glb', harbourUrl),
   ]));
   try {
-    const [sky, atlas, glb] = await pending;
-    const model = (await new GLTFLoader().parseAsync(glb.slice(0), '')).scene;
-    return new Kit(sky, atlas, model);
+    return await pending;
   } catch (e) {
     if (files === pending) files = undefined;
     throw e;
   }
+}
+
+const parse = async (bytes: ArrayBuffer) => (await new GLTFLoader().parseAsync(bytes.slice(0), '')).scene;
+export async function readPickup() {
+  return parse((await materials())[2]);
+}
+let depot: Promise<ArrayBuffer> | undefined;
+async function busParts() {
+  const pending = (depot ??= sceneBytes('transit.glb', transitUrl));
+  try {
+    return await pending;
+  } catch (error) {
+    if (depot === pending) depot = undefined;
+    throw error;
+  }
+}
+export async function workshop(buses = false) {
+  const [[sky, atlas, glb, harbour], fleet] = await Promise.all([
+    materials(),
+    buses ? busParts() : undefined,
+  ]);
+  const [model, landmarks, transit] = await Promise.all([
+    parse(glb),
+    parse(harbour),
+    fleet ? parse(fleet) : new T.Group(),
+  ]);
+  return new Kit(sky, atlas, model, landmarks, transit);
 }
 
 export class Kit {
@@ -119,6 +147,8 @@ export class Kit {
   readonly cast = new Map<string, T.BufferGeometry>();
   readonly finishes = new Map<number | string, T.Material>();
   readonly flats = new T.MeshStandardMaterial({vertexColors: true, roughness: 0.79});
+  readonly satin = new T.MeshStandardMaterial({vertexColors: true, roughness: 0.346, metalness: 0.18});
+  readonly bright = new T.MeshStandardMaterial({vertexColors: true, roughness: 0.22, metalness: 0.67});
   readonly ready = new Set<T.Material | T.BufferGeometry | T.Texture>();
   readonly cleanups = new Set<() => void>();
   readonly random = dice(91723);
@@ -126,6 +156,8 @@ export class Kit {
     sky: HTMLImageElement,
     atlas: HTMLImageElement,
     readonly pickup: T.Group,
+    readonly landmarks: T.Group,
+    readonly transit: T.Group,
   ) {
     this.sky = new T.Texture(sky);
     this.sky.colorSpace = T.SRGBColorSpace;
@@ -155,17 +187,31 @@ export class Kit {
       this.haloMap,
       this.groundShadow,
       this.flats,
+      this.satin,
+      this.bright,
     ])
       this.ready.add(m);
+    this.landmarks.traverse((o) => {
+      if (!(o instanceof T.Mesh)) return;
+      o.receiveShadow = o.castShadow = true;
+      const m = o.material as T.MeshStandardMaterial;
+      if (m.name === 'Lens') {
+        m.emissive.set(0xffbb49);
+        m.emissiveIntensity = 0.72;
+      }
+    });
+    this.transit.traverse((o) => {
+      if (o instanceof T.Mesh) o.castShadow = o.receiveShadow = true;
+    });
     this.pickup.traverse((o) => {
       if (!(o instanceof T.Mesh)) return;
       o.castShadow = o.receiveShadow = true;
       const m = o.material as T.MeshStandardMaterial;
       if (m.name === 'Glass') {
-        m.color.set(0x538090);
+        m.color.set(0x216483);
         m.metalness = 0.35;
         m.transparent = true;
-        m.opacity = 0.63;
+        m.opacity = 0.79;
         m.depthWrite = false;
       }
       if (m.name === 'Lens') {
@@ -189,6 +235,40 @@ export class Kit {
       }
     });
   }
+  piece = (
+    parent: T.Object3D,
+    name:
+      | 'Beacon'
+      | 'Pump'
+      | 'Lantern'
+      | 'Balloon'
+      | 'Valve'
+      | 'Wing'
+      | 'Bench'
+      | 'Pail'
+      | 'Suitcase'
+      | 'Basket'
+      | 'Cone'
+      | 'Chest'
+      | 'Flowerpot'
+      | 'Life'
+      | 'Stop'
+      | 'Tyre'
+      | 'Surf'
+      | 'Locker',
+    x: number,
+    y: number,
+    z: number,
+    scale = 1,
+    yaw = 0,
+  ) => {
+    const o = this.landmarks.getObjectByName(name)!.clone();
+    o.position.set(x, y, z);
+    o.rotation.y = yaw;
+    o.scale.setScalar(scale);
+    parent.add(o);
+    return o;
+  };
   keep = <A extends T.Material | T.Texture | T.BufferGeometry>(x: A) => {
     this.ready.add(x);
     return x;
@@ -370,7 +450,7 @@ export class Kit {
     return item;
   };
   // Batch only rigid siblings. The assembly local origin (steering hinge, winch, etc.) never moves.
-  bake = (root: T.Group) => {
+  bake = (root: T.Group, miniature = false) => {
     root.updateWorldMatrix(true, true);
     const inv = root.matrixWorld.clone().invert(),
       groups = new Map<T.Material, T.Mesh[]>();
@@ -379,19 +459,26 @@ export class Kit {
         return;
       const m = o.material as T.Material;
       if (m.transparent && !(m instanceof T.MeshBasicMaterial && m.map === this.groundShadow)) return;
-      const key =
-        m instanceof T.MeshStandardMaterial && !m.map && m.roughness === 0.79 && !m.vertexColors
-          ? this.flats
-          : m;
+      // Miniature replicas can share the same three finishes. Preserve every
+      // colour, texture and articulated pivot on their full-size counterparts.
+      let key = m;
+      if (m instanceof T.MeshStandardMaterial && !m.transparent) {
+        if (miniature && !m.map && !m.emissive.getHex())
+          key = m.metalness > 0.54 ? this.bright : m.roughness < 0.51 ? this.satin : this.flats;
+        else if (!m.map && m.roughness === 0.79 && !m.vertexColors) key = this.flats;
+      }
       if (!groups.has(key)) groups.set(key, []);
       groups.get(key)!.push(o);
     });
     for (const [m, entries] of groups) {
       if (entries.length < 2) continue;
       const batch = entries.map((o) => {
-        const geom = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone();
+        const geom = o.geometry.index && !miniature ? o.geometry.toNonIndexed() : o.geometry.clone();
+        if (miniature && !geom.index)
+          geom.setIndex(Array.from({length: geom.attributes.position.count}, (_, i) => i));
+        if (miniature) deinterleaveGeometry(geom);
         geom.applyMatrix4(new T.Matrix4().multiplyMatrices(inv, o.matrixWorld));
-        if (m === this.flats && !geom.attributes.color) {
+        if ((m === this.flats || m === this.satin || m === this.bright) && !geom.attributes.color) {
           const count = geom.attributes.position.count,
             col = new Float32Array(count * 3);
           const c = (o.material as T.MeshStandardMaterial).color;
@@ -423,7 +510,7 @@ export class Kit {
     }
   };
   dispose(scene: T.Object3D) {
-    for (const root of [scene, this.pickup])
+    for (const root of [scene, this.pickup, this.landmarks, this.transit])
       root.traverse((o) => {
         if (!(o instanceof T.Mesh || o instanceof T.Sprite || o instanceof T.Points || o instanceof T.Line))
           return;

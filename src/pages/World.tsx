@@ -30,9 +30,6 @@ export function World({sceneId, sound}: {sceneId?: string; sound: boolean}) {
             ←
           </a>
           <div>
-            <div className="motor-kicker">
-              <i /> 小车俱乐部 · TOWN GUIDE
-            </div>
             <h1>{place.name}</h1>
             <p>{place.invitation}</p>
           </div>
@@ -60,7 +57,7 @@ export function World({sceneId, sound}: {sceneId?: string; sound: boolean}) {
       <section aria-labelledby="pick-toy">
         <div className="motor-shelf-head">
           <div>
-            <h2 id="pick-toy">更多汽车玩具</h2>
+            <h2 id="pick-toy">去玩一局</h2>
           </div>
           <span className="motor-rule" />
           <span className="motor-count">6 个推荐</span>
@@ -70,7 +67,7 @@ export function World({sceneId, sound}: {sceneId?: string; sound: boolean}) {
       <section>
         <div className="motor-shelf-head">
           <div>
-            <h2>逛遍汽车小镇</h2>
+            <h2>小镇地图</h2>
           </div>
           <span className="motor-rule" />
         </div>

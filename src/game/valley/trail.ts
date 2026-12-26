@@ -1,3 +1,7 @@
+import {rollForward} from './driving';
+import {stash, lantern, streamers} from './worksite';
+import {village} from './coast';
+import {particleSpray} from './trackside';
 import {carry} from './journey';
 import * as T from 'three';
 import {World, type Pose, type Gesture} from './world';
@@ -73,6 +77,19 @@ export async function trail(w: World) {
     (x, z) => path(x, z) < -0.66 || path(x, z) > -0.07,
   );
   trees.finish();
+  village(k, scene, 0.54, -18.483, 2.017, 8);
+  const prop = group(scene);
+  for (let s of [-1, 1]) {
+    lantern(k, prop, s * 6.881, -6.842, 1.242);
+    stash(k, prop, 'Flowerpot', s * 8.494, 0.034, -4.587, 1.083, -s * 0.317);
+  }
+  const post = group(prop, -8.931, 0, -4.677);
+  k.piece(post, 'Pump', 0, 0.068, 0, 0.948, 0.807);
+  stash(k, prop, 'Bench', 0.441, 0.064, -8.681, 1.426);
+  const balloon = k.piece(scene, 'Balloon', 0.09, 3.872, -11.544, 1.279);
+  streamers(k, prop, [-6.88, 3.101, -6.84], [6.88, 3.101, -6.84], 19, 1.047);
+  k.bake(prop, true);
+  const grit = particleSpray(k, scene, 0x8a4b27, 39);
   const mill = group(mass, flower.x, 0, flower.z);
   cyl(mill, 0, 1.446, 0, 1.269, 2.89, ivory, 0, 0, 0, 0.871, 18);
   for (let i = 0; i < 5; i++) ring(mill, 0, 2.895 + i * 0.25, 0, 0.97 - 0.192 * i, 0.17, scarlet, PI / 2);
@@ -80,6 +97,17 @@ export async function trail(w: World) {
   ring(mill, 0, 0.224, 0, 1.247, 0.074, k.timber(), PI / 2);
   box(mill, 0, 0.651, 1.217, 0.671, 1.314, 0.211, k.timber(0xbd7a48), 0.095);
   ball(mill, 0.18, 0.58, 1.334, 0.077, 0.078, 0.078, gold);
+  for (let i = 0; i < 8; i++) {
+    const a = (TAU * i) / 8;
+    const trim = group(mill, sin(a) * 1.004, 1.861, cos(a) * 1.004);
+    trim.rotation.y = a;
+    box(trim, 0, 0, 0, 0.564, 0.638, 0.096, 0xdb8b3f, 0.045);
+    box(trim, 0, 0, 0.051, 0.456, 0.538, 0.089, 0x1d5569, 0.041);
+    box(trim, 0, 0, 0.115, 0.451, 0.055, 0.063, ivory);
+    box(trim, 0, 0, 0.126, 0.055, 0.558, 0.067, ivory);
+    box(trim, 0, -0.317, 0.08, 0.636, 0.115, 0.248, fir);
+  }
+  ring(mill, 0, 2.62, 0, 0.945, 0.079, k.timber(0xc57945), PI / 2);
   for (let i = 0; i < 12; i++) {
     const a = (TAU * i) / 12;
     const f = group(mass, flower.x + cos(a) * 1.864, 0.041, flower.z + sin(a) * 1.843);
@@ -106,6 +134,8 @@ export async function trail(w: World) {
     box(arm, -0.221, 1.469, 0, 0.472, 1.508, 0.094, [fir, scarlet, fir, scarlet][i]);
     for (let j = 0; j < 4; j++) box(arm, -0.234, 0.844 + j * 0.374, 0.065, 0.431, 0.058, 0.055, ivory, 0.021);
   }
+  ring(rotor, 0, 0, 0.27, 0.26, 0.048, 0xfff1c8);
+  cyl(rotor, 0, 0, 0.281, 0.19, 0.097, 0x0d6173, PI / 2);
   k.bake(rotor);
   const cleanBody = carry(w, car);
   mudPool(k, scene, dip.x, dip.z, 4.821, 3.331);
@@ -126,6 +156,12 @@ export async function trail(w: World) {
     for (const z of [-1.05, 0, 1.05]) cyl(posts, x, 2.542, z, 0.172, 0.17, chrome);
   }
   box(posts, 0, 0.013, 0, 3.269, 0.061, 4.337, k.rock(0x7bb6bb));
+  k.piece(posts, 'Wing', -0.138, 2.859, 2.098, 0.686);
+  for (const d of [-1, 1]) {
+    for (const x of [-1.283, 1.289])
+      for (const y of [0.481, 2.427]) box(posts, x, y, d * 1.936, 0.361, 0.16, 0.343, chrome);
+  }
+  stash(k, posts, 'Pail', 1.632, 0.089, 1.909, 0.873, -0.17);
   k.bake(posts);
   const washTool = sponge(k, booth);
   washTool.position.set(0.363, 3.379, 1.647);
@@ -263,8 +299,23 @@ export async function trail(w: World) {
     drive(atan2(q.z / 4.985, q.x / 7.119));
   };
   w.hint = () => (w.trip.mud > 0.11 ? 'booth' : dirt ? 'windmill' : 'pool');
-  w.cameraPose = (): Pose =>
-    w.portrait
+  let speed = 0,
+    wheel = 0,
+    manual = false;
+  w.cameraPose = (): Pose => {
+    if (w.chasing) {
+      const p = car.group.position,
+        yaw = car.group.rotation.y;
+      const d = w.portrait ? clamp(7.332 / w.aspect, 9.32, 15.11) : 8.947;
+      // Lift the view above the mill if it is between the lens and the car.
+      const behindX = p.x - flower.x,
+        behindZ = p.z - flower.z;
+      const offset = abs(behindX * sin(yaw) + behindZ * cos(yaw));
+      const along = behindX * cos(yaw) - behindZ * sin(yaw);
+      const high = along > 0 && along < d && offset < 2.626;
+      return [d, yaw - PI / 2, high ? 0.856 : 0.326, p.x + 0.92 * cos(yaw), 1.143, p.z - 0.92 * sin(yaw)];
+    }
+    return w.portrait
       ? [clamp(27.475 / w.aspect, 32, 62), -0.166, 1.147, look.x * 0.111, 0.146, 0.731 + look.z * 0.117]
       : w.fit(
           [
@@ -277,10 +328,38 @@ export async function trail(w: World) {
           ],
           1.524,
         );
+  };
   w.update((t, dt) => {
+    if (!w.quiet) balloon.position.y = 3.872 + 0.193 * sin(t * 0.66);
+    if (splashed > 0) grit(t - splashed, dip.x, dip.z, w.quiet ? 0 : 1.266);
     const p = car.group.position;
     const old = p.clone(),
       yaw = car.group.rotation.y;
+    const before = manual;
+    manual = w.chasing && !!(w.driver.pedal || w.driver.steer);
+    if (manual) {
+      dragging = looping = false;
+      const step = rollForward({x: p.x, z: p.z, yaw, speed, wheel}, w.driver, car.axle, dt);
+      wheel = step.wheel;
+      if (trailClear(step.x, step.z, step.yaw)) {
+        speed = step.speed;
+        car.place(step.x, step.z, step.yaw, p.y);
+      } else {
+        speed = 0;
+        if (t - waiting > 0.91) {
+          waiting = t;
+          w.cb.ring('stop');
+          bump(w, car, 0.023);
+        }
+      }
+      car.roll(0, -wheel);
+      w.interact();
+      w.moved();
+    } else if (before) {
+      speed = wheel = 0;
+      car.roll(0);
+      w.moved();
+    }
     const turning = dragging || looping;
     if (looping) {
       const dir = Math.sign(goal - along);
@@ -371,7 +450,9 @@ export async function trail(w: World) {
     Object.assign(w.data, {
       x: +p.x.toFixed(2),
       z: +p.z.toFixed(2),
-      moving: turning,
+      moving: turning || (manual && speed !== 0),
+      manual,
+      speed: +speed.toFixed(2),
       splash: splashed > 0,
       washed: rinse > 0,
       mud: w.trip.mud,

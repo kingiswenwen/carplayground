@@ -18,10 +18,10 @@ for(const [kind,rounds] of [['play',20],['viewer',10]] as const)test(`${kind} �
  test.setTimeout(60000 + rounds * 45000);
  await page.setViewportSize({width:390,height:700});
  await page.emulateMedia({reducedMotion:'reduce'});
- const valley = (place: 'fork' | 'M01') =>
+ const valley = (place: 'welcome' | 'M01') =>
   page.locator(`.valley[data-ready="true"] canvas.valley-play[data-place="${place}"][data-ready="true"]`);
  await page.goto('/#/explore');
- await expect(valley('fork')).toBeVisible({timeout:45000});
+ await expect(valley('welcome')).toBeVisible({timeout:45000});
  const counter=await listenerCounter(page);let baseline:Awaited<ReturnType<typeof counter.counts>>|undefined;
  try{
   for(let round=1;round<=rounds;round++){
@@ -34,7 +34,7 @@ for(const [kind,rounds] of [['play',20],['viewer',10]] as const)test(`${kind} �
     await expect(page.locator('canvas.vehicle-webgl')).toHaveAttribute('data-ready','true',{timeout:45000});
     await page.getByRole('link',{name:'汽车小镇首页',exact:true}).click();
    }
-   await expect(valley('fork')).toBeVisible({timeout:45000});
+   await expect(valley('welcome')).toBeVisible({timeout:45000});
    await expect(page.locator('canvas')).toHaveCount(1);
    await expect(page.locator('canvas.vehicle-webgl')).toHaveCount(0);
    // Warm once: app-global handlers may be installed on the first real gesture.

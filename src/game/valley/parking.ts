@@ -1,5 +1,6 @@
 import {carry} from './journey';
-import {cabin, emblems, patio, seal, signColors} from './buildings';
+import {markingYard, parkingCourt} from './depot';
+import {emblems, patio, seal, signColors} from './buildings';
 import {World, type Gesture, type Pose} from './world';
 import {bump, coach, player, type Motor} from './motor';
 import {group, PI, vec, cos, damp, max, min, abs, clamp, sin, ivory} from './kit';
@@ -8,8 +9,12 @@ import {flag} from './friends';
 import {clearMotion} from './routines';
 
 export function parkView(w: World, approach = 0): Pose {
-  if (w.portrait) return [clamp(21.77 / w.aspect, 24.9, 54.25), -0.051, 0.692, 0, 0.911, 1.11];
-  return w.fit([21.735 - approach * 1.32, 0.101, 0.623 - 0.044 * approach, 0, 1.24, 0.57], 1.431, 1.49);
+  if (w.portrait) return [clamp(23.39 / w.aspect, 27.4, 65.735), -0.007, 0.652, 0, 0.862, 1.69];
+  return w.fit(
+    [21.691 - approach * 1.623, 0.124 - 0.146 * approach, 0.523 - 0.093 * approach, 0, 1.42, 1.072],
+    1.431,
+    1.49,
+  );
 }
 function tag(w: World, car: Motor, i: number) {
   const g = group(car.body, 0, car.roof / car.group.scale.x + 0.062, 0);
@@ -34,7 +39,7 @@ export async function parking(w: World) {
   ];
   if (!long) carry(w, cars[0]);
   patio(w, (x, z) => max(abs(x) - 7.092, abs(z - 0.9) - 8.88));
-  const halls = sizes.map((d, i) => cabin(k, scene, laneX(i), sill, i, d));
+  const {halls, beacon} = parkingCourt(w, long, night);
   const base = group(scene);
   for (let i = 0; i < 2; i++) {
     const s = i === 0 ? -1 : 1,
@@ -44,7 +49,7 @@ export async function parking(w: World) {
         k.box(base, cx + 1.349 * side, 0.015, sill + 0.413 + j * 0.475, 0.081, 0.037, 0.272, ivory, 0.014);
       }
     if (w.id === 'E01') flag(k, base, cx + 1.572 * s, sill + 0.647, 0, signColors[i]);
-    for (let q = 0; q < 9; q++) {
+    for (let q = 0; !long && q < 9; q++) {
       const a = q * 0.563 + 0.26;
       k.box(base, s * (5.353 + 0.113 * sin(q)), 0.094, -a, 0.584, 0.272, 0.512, k.rock(0xffddbc), 0.088);
       k.ball(base, s * 5.401, 0.331, -a, 0.424, 0.377, 0.351, 0x558630, false);
@@ -299,6 +304,7 @@ export async function parking(w: World) {
       if (door[i] !== before) w.invalidate(true);
       halls[i].poseDoor(door[i]);
       halls[i].lights(should || s.docked);
+      beacon[i](should, s.docked);
       const bob = w.quiet ? 0 : 0.076 * (1 + sin(t * 5.3));
       s.plate.position.y = s.car.roof / s.car.group.scale.x + 0.072 + (chosen === i ? bob : 0);
       halls[i].emblem.position.y = 4.052 + (garage === i ? bob : 0);
@@ -382,6 +388,7 @@ export async function parking(w: World) {
 function stencil(w: World) {
   const {k, scene} = w;
   patio(w);
+  markingYard(w);
   const finished = Array.from({length: 3}, (_, i) => w.state['pad' + i] === true);
   const stages: number[] = finished.map((v) => (v ? 1 : 0));
   const wet = Array.from(finished);
@@ -389,7 +396,7 @@ function stencil(w: World) {
   const rollers = stages.map((_, i) => {
     const x = (i - 1) * 4.226,
       p = group(deck, x, 0, -1.649);
-    k.box(p, 0, 0.033, 0, 3.746, 0.061, 5.36, k.rock(0xcebfaa), 0.03);
+    k.box(p, 0, 0.033, 0, 3.746, 0.061, 5.36, k.finish(0x577080, 0.774, 0.021), 0.03);
     const stripe = group(p, 0, 0, -2.309);
     for (const s of [-1, 1]) k.box(stripe, 1.413 * s, 0.085, 2.316, 0.151, 0.042, 4.625, ivory, 0.018);
     k.box(stripe, 0, 0.087, 0.064, 2.825, 0.045, 0.135, ivory, 0.018);
@@ -408,6 +415,12 @@ function stencil(w: World) {
       k.finish(0xcfc9b3, 0.33, 0.636),
     );
     k.cyl(roll, 0, 0.45, 1.19, 0.155, 0.764, signColors[i], PI / 2);
+    for (const side of [-1, 1]) {
+      k.cyl(roll, side * 1.515, 0, 0, 0.319, 0.11, signColors[i], 0, 0, PI / 2);
+      k.cyl(roll, side * 1.731, 0, 0, 0.116, 0.158, 0x30435a, 0, 0, PI / 2);
+    }
+    for (let tooth = 0; tooth < 5; tooth++)
+      k.ring(roll, 0, 0.45, 0.924 + tooth * 0.119, 0.155, 0.019, 0x123549);
     const auto = coach(k, scene, signColors[i], 0.747);
     const mark = seal(k, p, 0, 0.092, 0, emblems[i], 0.543, signColors[i]);
     mark.rotation.x = -PI / 2;
@@ -463,7 +476,7 @@ function stencil(w: World) {
   w.cameraPose = () =>
     w.portrait
       ? [21.45 / w.aspect, 0.012, 1.145, 0, 0.096, 0.08]
-      : w.fit([20.48, 0.123, 0.889, 0, 0.663, 0.271], 1.37);
+      : w.fit([20.783, 0.162, 0.679, 0, 0.791, 0.195], 1.37);
   w.captureState = () => ({pad0: finished[0], pad1: finished[1], pad2: finished[2]});
   w.update((_, dt) => {
     rollers.forEach(({roll, stripe, auto, x}, i) => {

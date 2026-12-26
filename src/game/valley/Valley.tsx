@@ -1,4 +1,6 @@
-import {motorpool} from './motorpool';
+import {Driver} from './Driver';
+import {Token} from './Insignia';
+import {welcome, WelcomeControls} from './welcome';
 import {trail} from './trail';
 import {art} from './art';
 import {picnic} from './picnic';
@@ -14,9 +16,10 @@ import {wash} from './wash';
 import {tow} from './tow';
 import {useEffect, useLayoutEffect, useRef, useState, type RefObject} from 'react';
 import {
+  Orbit,
+  ChevronLeft,
   Pause,
   Play,
-  Map,
   House,
   RotateCcw,
   Volume2,
@@ -28,7 +31,7 @@ import {
   Check,
   Undo2,
   X,
-  Palette,
+  Images,
   TriangleAlert,
 } from 'lucide-react';
 import {ParentGate} from '../../components/ParentGate';
@@ -113,8 +116,8 @@ const scenes = {
 };
 async function build(w: World) {
   switch (w.id) {
-    case 'motors':
-      return motorpool(w);
+    case 'welcome':
+      return welcome(w);
     case 'fork':
       return fork(w);
     case 'atlas':
@@ -151,6 +154,7 @@ function Visit({
   const canvas = useRef<HTMLDivElement>(null),
     keys = useRef<HTMLDivElement>(null);
   const instance = useRef<World | null>(null);
+  const [looking, look] = useState(false);
   const [ready, setReady] = useState(false),
     [error, setError] = useState(false);
   const [paused, setPaused] = useState(false),
@@ -240,7 +244,9 @@ function Visit({
       if (live) setError(true);
     };
     async function start() {
-      const kit = await workshop();
+      const kit = await workshop(
+        id === 'atlas' || id === 'M04' || (isToy(id) && tickets[id].station === 'garage'),
+      );
       if (!live) {
         kit.dispose(kit.pickup);
         return;
@@ -308,7 +314,7 @@ function Visit({
       instance.current = w;
       await build(w);
       if (!live) return;
-      if (id !== 'atlas' && id !== 'fork' && id !== 'motors') trip.next = id;
+      if (id !== 'welcome' && id !== 'atlas' && id !== 'fork') trip.next = id;
       commit(trip);
       w.start();
       const visible = () => {
@@ -349,13 +355,13 @@ function Visit({
   };
   const back = storyPlay
     ? backHref
-    : backHref.startsWith('#/cars') || backHref === '#/garage'
+    : backHref.startsWith('#/cars') || backHref.startsWith('#/explore/motors') || backHref === '#/garage'
       ? backHref
-      : href('fork', trip.model);
+      : href('welcome', trip.model);
   const pocket =
     storyPlay?.choice.playLabel ??
-    (id === 'motors'
-      ? '三维选车台'
+    (id === 'welcome'
+      ? '汽车小镇开场'
       : id === 'trail'
         ? '自由兜风'
         : id === 'fork'
@@ -380,14 +386,49 @@ function Visit({
       <div ref={canvas} className="valley-screen" onPointerDown={sound.start} />
       <div className="valley-access" ref={keys} role="group" aria-label={pocket} inert={paused || !!leave} />
       {!ready && !error && (
-        <div className="valley-wait" role="status" aria-label="小车正在出发">
-          <CarFront />
+        <div className="town-loading" role="status" aria-label="小车正在出发">
+          <span className="entry-mark" />
         </div>
       )}
-      {ready && (
+      {ready && id === 'welcome' && (
+        <WelcomeControls
+          model={trip.model}
+          sound={settings.sound}
+          toggle={() => change({sound: !settings.sound})}
+          menu={pause}
+        />
+      )}
+      {ready && id !== 'welcome' && (
         <button className="valley-disc valley-pause" type="button" aria-label="暂停" onClick={pause}>
           <Pause />
         </button>
+      )}
+      {id === 'trail' && ready && looking && !paused && instance.current && (
+        <Driver input={instance.current.driver} />
+      )}
+      {ready && id !== 'welcome' && (
+        <button
+          type="button"
+          className="valley-disc valley-view"
+          aria-pressed={looking}
+          aria-label={looking ? '还原游戏视角' : id === 'trail' ? '进入跟车驾驶' : '换个角度看'}
+          onClick={() => {
+            instance.current?.view(!looking);
+            look(!looking);
+          }}
+        >
+          {looking ? <RotateCcw /> : <Orbit />}
+        </button>
+      )}
+      {ready && id === 'atlas' && (
+        <a
+          className="valley-disc atlas-return"
+          aria-label={route.includes('area=') ? '回到全岛' : '回到开场'}
+          href={href(route.includes('area=') ? 'atlas' : 'welcome', trip.model)}
+          data-town-back
+        >
+          <ChevronLeft />
+        </a>
       )}
       {ready && continuable && continueHref && (
         <a className="valley-disc valley-next" aria-label="继续故事" href={continueHref}>
@@ -448,33 +489,49 @@ function Visit({
           <div className="valley-icons">
             <button
               className="valley-disc big"
-              aria-label="继续玩"
+              aria-label={id === 'welcome' ? '关上菜单' : '继续玩'}
               autoFocus
               onClick={() => setPaused(false)}
             >
-              <Play />
+              {id === 'welcome' ? <X /> : <Play />}
             </button>
-            <a
-              className="valley-disc"
-              href={back}
-              data-town-back
-              data-town-back-via={backVia}
-              aria-label={backLabel ?? '回到小镇'}
-              onClick={() => setPaused(false)}
-            >
-              {storyPlay ? <BookOpen /> : <House />}
+            {id === 'welcome' ? (
+              trip.next !== 'fork' && (
+                <a className="valley-disc" aria-label="继续上一次的游戏" href={href(trip.next, trip.model)}>
+                  <Play />
+                </a>
+              )
+            ) : (
+              <>
+                <a
+                  className="valley-disc"
+                  href={back}
+                  data-town-back
+                  data-town-back-via={backVia}
+                  aria-label={backLabel ?? '回到小镇'}
+                  onClick={() => setPaused(false)}
+                >
+                  {storyPlay ? <BookOpen /> : backLabel === '回到选车' ? <CarFront /> : <House />}
+                </a>
+                <a
+                  className="valley-disc"
+                  aria-label="小镇地图"
+                  href={href('atlas', trip.model)}
+                  onClick={() => setPaused(false)}
+                >
+                  <Token kind="map" />
+                </a>
+                <button className="valley-disc" aria-label="重新玩" onClick={handleReplay}>
+                  <RotateCcw />
+                </button>
+                <a className="valley-disc" href={href('motors', trip.model)} aria-label="挑一辆车">
+                  <Token kind="cars" />
+                </a>
+              </>
+            )}
+            <a className="valley-disc" href={href('atlas', trip.model) + '&area=shelf'} aria-label="互动绘本">
+              <Token kind="book" />
             </a>
-            <a
-              className="valley-disc"
-              aria-label="小镇地图"
-              href={href('atlas', trip.model)}
-              onClick={() => setPaused(false)}
-            >
-              <Map />
-            </a>
-            <button className="valley-disc" aria-label="重新玩" onClick={handleReplay}>
-              <RotateCcw />
-            </button>
             <button
               className="valley-disc"
               aria-label={settings.sound ? '关闭声音' : '开启声音'}
@@ -482,15 +539,8 @@ function Visit({
             >
               {settings.sound ? <Volume2 /> : <VolumeX />}
             </button>
-            <a
-              className="valley-disc"
-              href={id === 'motors' ? '#/cars' : href('motors', trip.model)}
-              aria-label={id === 'motors' ? '车型搜索和资料' : '挑一辆车'}
-            >
-              <CarFront />
-            </a>
             <a className="valley-disc" href="#/garage" aria-label="我的车库和作品">
-              <Palette />
+              <Images />
             </a>
             {trip.model !== originalToy && (
               <button

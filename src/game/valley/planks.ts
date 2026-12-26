@@ -7,6 +7,7 @@ import {boardInUse, continuousDeck, JOINT} from './traffic';
 import {player, bump} from './motor';
 import {bridgeGuest, motorAlongBridge, shoreCamera} from './creek';
 import {riverBank} from './water';
+import {derrick, workBridge, windKite} from './riverside';
 type Cell = {
   root: T.Group;
   home: T.Vector3;
@@ -29,14 +30,17 @@ export async function planks(w: World) {
     {box, cyl, ring, finish, timber} = k;
   const pivot = w.id === 'T03';
   riverBank(w);
+  const {straps} = workBridge(w);
+  const crane = w.id === 'H02' ? derrick(w) : null;
   const car = await player(w, pivot ? 0.758 : 0.861);
   const guest = bridgeGuest(w, car, w.state.bear === true);
   guest.actor.root.visible = !pivot;
   carry(w, car);
   if (w.id === 'T02' && w.trip.model === 'pickup') {
-    const gift = group(car.body, -1.316, 1.414, 0);
+    const gift = group(car.body, -1.316, 1.459, 0);
     box(gift, 0, 0, 0, 0.864, 0.744, 0.896, scarlet, 0.085);
     box(gift, 0, 0.337, 0, 0.944, 0.179, 0.979, gold);
+    for (let s = 0; s < 2; s++) box(gift, 0, 0, 0, 0.143, 0.886, 0.959, ivory, 0.018, 0, (s * PI) / 2);
     for (const r of [-1, 1]) ring(gift, r * 0.126, 0.492, 0, 0.127, 0.036, ivory);
   }
   const s = group(scene);
@@ -83,27 +87,14 @@ export async function planks(w: World) {
         1,
       );
   } else {
-    const kite = group(scene, 5.483, 2.194, -1.552);
+    const kite = group(scene, 5.483, 2.872, -1.552);
+    windKite(k, kite);
     kite.rotation.order = 'YXZ';
     w.update((t) => {
       kite.rotation.y = w.portrait ? -1.35 : -0.42;
       kite.rotation.x = w.portrait ? -0.973 : -0.234;
       kite.rotation.z = w.quiet ? 0 : 0.079 * sin(t * 2.2);
     });
-    box(kite, 0, 0.184, 0, 1.315, 1.324, 0.086, scarlet, 0.041, 0, 0, PI / 4);
-    box(kite, 0, 0.185, 0.056, 1.813, 0.058, 0.036, timber());
-    box(kite, 0, 0.185, 0.056, 0.058, 1.813, 0.036, timber());
-    badge(k, kite, 0, 0.214, 0.123, 'star', ivory, 0.71);
-    k.pipe(
-      kite,
-      [
-        [0, -0.692, 0],
-        [0.155, -0.835, 0],
-        [0.266, -1.237, 0],
-      ],
-      0.017,
-      ivory,
-    );
   }
   k.bake(s);
   for (let i = 0; i < 3; i++) {
@@ -112,12 +103,51 @@ export async function planks(w: World) {
       socket = group(scene, ...(centers[i].toArray() as [number, number, number]));
     const width = pivot ? 1.852 : 2.574,
       material = finish(bits[i], 0.464, 0.063);
-    box(t, 0, -0.132, 0, 1.892, 0.183, width, timber(), 0.069);
-    box(t, 0, -0.045, 0, 1.878, 0.116, width, material, 0.048);
+    box(t, 0, -0.152, 0, 1.89, 0.158, width, pivot ? finish(0x143853) : timber(0xb4692e), 0.063);
+    box(t, 0, -0.083, 0, 1.885, 0.074, width, material, 0.033);
+    for (let j = -2; j <= 2; j++)
+      box(
+        t,
+        j * 0.374,
+        -0.025,
+        0,
+        0.362,
+        0.086,
+        width - 0.039,
+        pivot ? finish(0x36495c) : timber(j % 2 ? 0xe5ae65 : 0xffcd83),
+        0.034,
+        0,
+        0,
+        0,
+        1,
+      );
+    for (let s of [-1, 1]) {
+      box(t, 0, 0.071, s * (width * 0.5 - 0.082), 1.894, 0.176, 0.138, material, 0.051);
+      box(t, 0, 0.096, s * (width * 0.5 - 0.005), 1.647, 0.063, 0.041, ivory, 0.016);
+      for (let x of [-0.746, 0.746]) {
+        box(t, x, -0.091, s * (width * 0.5 + 0.012), 0.168, 0.232, 0.06, metal, 0.021);
+        cyl(t, x, 0.164, s * (width * 0.5 - 0.086), 0.067, 0.041, metal, 0, 0, 0, 0.056, 8);
+      }
+      if (!pivot) {
+        k.pipe(
+          t,
+          [
+            [0.251, 0.109, s * 1.182],
+            [0.186, 0.279, s * 1.211],
+            [-0.186, 0.279, s * 1.211],
+            [-0.251, 0.109, s * 1.182],
+          ],
+          0.031,
+          metal,
+        );
+      }
+    }
     if (!pivot) {
-      badge(k, t, 0, 0.023, 0, (['sun', 'star', 'leaf'] as const)[i], ivory, 1.287).rotation.x = -PI / 2;
+      cyl(t, 0, 0.037, 0, 0.647, 0.041, material, 0, 0, 0, 0.644, 42);
+      ring(t, 0, 0.064, 0, 0.606, 0.02, ivory, PI / 2);
+      badge(k, t, 0, 0.067, 0, (['sun', 'star', 'leaf'] as const)[i], ivory, 1.076).rotation.x = -PI / 2;
     } else {
-      for (let x of [-0.629, 0, 0.629]) box(t, x, 0.021, 0, 0.424, 0.016, 0.071, ivory, 0.006);
+      for (let x of [-0.629, 0, 0.629]) box(t, x, 0.034, 0, 0.428, 0.036, 0.107, ivory, 0.009);
       for (let z of [-0.718, 0.718]) box(t, 0, 0.021, z, 1.867, 0.044, 0.059, ivory, 0.017);
       cyl(s, centers[i].x, -0.754, 0, 0.201, 1.047, metal);
     }
@@ -150,6 +180,7 @@ export async function planks(w: World) {
     travel = 0,
     selectedTime = -1,
     completed = false;
+  const pickupPosition = vec();
   const locked = (i: number) => boardInUse(i, driver.step.x, car.length * 0.5 - 0.114);
   const light = (i: number) => {
     planks[i].against = w.time;
@@ -171,6 +202,7 @@ export async function planks(w: World) {
     if (old !== -1) deck[old] = -1;
     if (index >= 0) deck[index] = i;
     const tile = planks[i];
+    pickupPosition.copy(tile.root.position);
     tile.occupied = index >= 0;
     tile.temp.copy(tile.occupied ? centers[index] : pivot ? centers[i] : tile.home);
     tile.align = pivot && index < 0 ? PI / 2 : 0;
@@ -207,11 +239,19 @@ export async function planks(w: World) {
     focus = -1;
   };
   const move = (i: number, e: Gesture) => {
-    if (i !== held || pivot) return;
+    if (i !== held) return;
+    if (pivot) {
+      const tile = planks[i];
+      const d = (e.p.x - e.first.x) * 0.83 + (e.p.y - e.first.y) * 0.61;
+      tile.root.rotation.y = tile.align + clamp((d / Math.min(w.width, w.height)) * 8, -1.64, 1.64);
+      tile.root.position.y = 0.298;
+      w.invalidate(true);
+      return;
+    }
     const p = e.point(0.16);
     focus = freeAt(p.x, p.z);
     const v = planks[i].root;
-    v.position.set(clamp(p.x, -6.414, 6.072), 0.958, clamp(p.z, -1.857, 4.695));
+    v.position.set(clamp(p.x, -6.414, 6.072), 1.224 + 0.218 * sin(w.time * 3.162), clamp(p.z, -1.474, 4.525));
     v.rotation.set(0.096, -0.088, -0.067);
     w.invalidate(true);
   };
@@ -225,7 +265,12 @@ export async function planks(w: World) {
       else if (from >= 0 && slot < 0 && p.z < 2.187) slot = from;
       if (!cancel && focus === -1 && from < 0 && drop === -1) w.cb.ring('stop');
       place(i, slot);
-    } else if (pivot && e.drag && !cancel) activate(i);
+    } else if (pivot && e.drag) {
+      if (cancel) {
+        planks[i].root.rotation.y = planks[i].align;
+        planks[i].root.position.y = 0;
+      } else activate(i);
+    }
     held = -1;
     focus = -1;
     from = -1;
@@ -297,10 +342,15 @@ export async function planks(w: World) {
   w.cameraPose = () => {
     const p = shoreCamera(w, driver.step.x, travel, true);
     if (!w.portrait) {
-      p[2] = 0.665 - 0.163 * travel;
-      p[0] = max(p[0], 16.13);
+      p[2] = (pivot ? 0.517 : 0.588) - 0.164 * travel;
+      p[0] = max(p[0], 16.334);
       p[5] = 1.216 - 0.807 * travel;
-      p[1] = -0.091 + travel * 0.214;
+      p[1] = -0.178 + travel * 0.392;
+    } else if (!pivot) {
+      p[0] = clamp(13.508 / w.aspect, 24.86, 40.37);
+      p[1] = -1.526;
+      p[2] = 0.924;
+      p[5] = 0.741;
     }
     return p;
   };
@@ -321,15 +371,21 @@ export async function planks(w: World) {
       w.done(pivot ? '路接好了，找到了风筝' : '桥面连通，小车过河了');
       completed = true;
     }
-    const elapsed = clamp((t - selectedTime) / (w.quiet ? 0.048 : 0.344), 0, 1);
+    const elapsed = clamp((t - selectedTime) / (w.quiet ? 0.042 : crane ? 0.871 : 0.591), 0, 1);
+    const active = held >= 0 ? held : moving;
+    straps.visible = pivot || (deck.every((v) => v >= 0) && active < 0);
     for (let i = 0; i < 3; i++) {
       const tile = planks[i],
         g = tile.root;
       sockets[i].visible = !pivot && focus === i;
       if (i !== held) {
         if (i === moving) {
-          g.position.lerp(tile.temp, 1 - Math.exp(-dt * 16));
-          g.position.y = tile.temp.y + sin(elapsed * PI) * (pivot ? 0.716 : 0.866);
+          const u = clamp((elapsed - 0.134) / 0.732, 0, 1);
+          const f = u * u * (3 - 2 * u);
+          g.position.lerpVectors(pickupPosition, tile.temp, f);
+          g.position.y += sin(elapsed * PI) * (pivot ? 0.526 : crane ? 1.596 : 1.221);
+          if (!pivot) g.rotation.z = sin(PI * elapsed) * 0.123;
+          if (crane && elapsed > 0.89) g.rotation.z = 0;
           g.rotation.x = damp(g.rotation.x, 0, 21, dt);
           g.rotation.z = damp(g.rotation.z, 0, 21, dt);
           g.rotation.y = damp(g.rotation.y, tile.align, 16, dt);
@@ -345,6 +401,7 @@ export async function planks(w: World) {
         } else g.position.y = tile.temp.y;
       }
     }
+    crane?.(active >= 0 ? planks[active].root.position : undefined, dt);
     Object.assign(w.data, {
       slots: [...deck],
       car: +driver.step.x.toFixed(3),

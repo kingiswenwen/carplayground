@@ -1,3 +1,4 @@
+import {atelier, relief} from './relief';
 import {studioPrint} from './print';
 import * as T from 'three';
 import type {Mark} from '../../services/storage';
@@ -95,13 +96,31 @@ export async function art(w: World) {
     );
   box(worktop, 0, 0.472, 0, 13.882, 0.286, 8.541, finish(0x1c7566), 0.124);
   box(worktop, 0, 0.668, 0, width + 0.067, 0.103, height + 0.087, 0xf3ddaa, 0.051);
-  // The sheet stays flat in its own local frame while the car and stamp handles are 3D.
+  const adjustDesk = atelier(w, worktop);
+  const overlay = group(worktop);
+  const raise = relief(w, overlay, width, height, thickness);
   const entries: Impression[] = Array.isArray(w.state.marks) ? w.state.marks.filter(valid).slice(-300) : [];
-  const map = tile(1536, 870, (c, wid, hei) => {
-    c.fillStyle = '#fff1d2';
+  const paperTone = w.id === 'C01' ? '#b4dd83' : tracks ? '#e4f6ef' : '#fff1d2';
+  const ground = (c: CanvasRenderingContext2D, wid: number, hei: number) => {
+    c.fillStyle = paperTone;
     c.fillRect(0, 0, wid, hei);
+    if (w.id === 'C01') {
+      c.fillStyle = '#aed581';
+      for (let j = 0; j < 11; j++)
+        for (let t = 0; t < 7; t++) if ((j + t) % 2 === 0) c.fillRect(j * 144, t * 144, 144, 144);
+    } else if (!tracks) {
+      c.strokeStyle = '#e5bc76';
+      c.lineWidth = 6;
+      c.setLineDash([22, 16]);
+      c.strokeRect(23, 23, wid - 46, hei - 46);
+      c.setLineDash([]);
+    }
+  };
+  const map = tile(1536, 870, (c, wid, hei) => {
+    ground(c, wid, hei);
     for (const p of entries) mark(c, p, wid, hei);
   });
+  raise(entries);
   map.generateMipmaps = true;
   k.keep(map);
   const draw = (map.image as HTMLCanvasElement).getContext('2d')!;
@@ -163,11 +182,15 @@ export async function art(w: World) {
       PI / 2,
     );
   k.ball(camera, -0.068, 0.717, 0.664, 0.074, 0.074, 0.032, ivory);
+  for (let j = 0; j < 9; j++)
+    box(camera, -0.557 + j * 0.041, 0.591, 0.37, 0.019, 0.673, 0.068, 0x0a4153, 0.009, 0, 0, 0, 1);
+  ring(camera, 0.067, 0.593, 0.667, 0.253, 0.036, finish(0x4084a4));
   const gleam = k.halo(camera, 0.024, 1.224, 0.43, 4.271, 0xffffdd, 0.893);
   const undo = group(scene);
   cyl(undo, 0, 0.047, 0, 0.448, 0.169, finish(0xdd5a35), PI / 2);
   badge(k, undo, 0, 0.066, 0.116, 'arrow', ivory, 0.64).rotation.z = PI;
   const card = group(scene);
+  card.visible = w.id === 'A01';
   for (const i of [-1, 1]) {
     box(
       card,
@@ -193,6 +216,7 @@ export async function art(w: World) {
   const align = () => {
     const tall = w.portrait;
     worktop.rotation.y = tall ? PI / 2 : 0;
+    adjustDesk(tall);
     const z = tall ? 7.608 : 4.744;
     pots.forEach(({g}, i) => {
       if (letter) g.position.copy(worktop.localToWorld(vec(i ? 2.463 : -2.42, 0.739, i ? 1.304 : -1.193)));
@@ -213,8 +237,8 @@ export async function art(w: World) {
     return vec(clamp(p.x, -5.158, 5.158), thickness, clamp(p.z, -2.622, 2.622));
   };
   function redraw() {
-    draw.fillStyle = '#fff1d2';
-    draw.fillRect(0, 0, 1536, 870);
+    ground(draw, 1536, 870);
+    raise(entries);
     for (const p of entries) mark(draw, p, 1536, 870);
     map.needsUpdate = true;
   }
@@ -230,7 +254,10 @@ export async function art(w: World) {
     if (entries.length > 300) {
       entries.shift();
       redraw();
-    } else mark(draw, a, 1536, 870);
+    } else {
+      mark(draw, a, 1536, 870);
+      raise(entries);
+    }
     map.needsUpdate = true;
     dirty = true;
     w.cb.dirty();
@@ -425,8 +452,8 @@ export async function art(w: World) {
   w.captureState = () => ({x, z, yaw, ink, printed, marks: entries, dirty});
   w.cameraPose = (): Pose =>
     w.portrait
-      ? [clamp(15.41 / w.aspect, 23.86, 42.52), 0, 1.164, 0, 0.614, 1.074]
-      : w.fit([18.781, 0.02, 1.094, 0, 0.472, 1.115], 1.343, 1.775);
+      ? [clamp(15.52 / w.aspect, 25.36, 46.52), 0.019, 0.937, 0, 0.907, 1.24]
+      : w.fit([19.516, 0.121, 0.817, 0, 1.021, 0.873], 1.381, 1.744);
   w.update((t, dt) => {
     const final = worktop.localToWorld(vec(x, thickness + 0.004, z));
     car.place(final.x, final.z, worktop.rotation.y + yaw, final.y);

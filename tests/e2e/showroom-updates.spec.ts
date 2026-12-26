@@ -27,6 +27,9 @@ test('手机展厅仅显示立体车，能自定义换色和就地展开对应�
  await expect(profile).toContainText('三台电动机');
  await expect(profile.getByRole('link',{name:'查看车型资料'})).toHaveAttribute('href',/lamborghini\.com.*revuelto/);
  await expect(viewer.getByRole('link',{name:'带它去洗车',exact:true})).toHaveAttribute('href',/#\/play\/H03\?car=CAR01/);
+ await details.click();
+ await page.getByRole('button',{name:'打开车漆盒'}).click();
+ await page.getByRole('button',{name:'精细调色'}).click();
  const precise=paints.getByRole('button',{name:'输入颜色代码'});
  await precise.click();
  const code=paints.getByRole('textbox',{name:'颜色代码'});
@@ -94,6 +97,8 @@ test.describe('触屏立体展台',()=>{
    for(let i=0;i<pixels.length;i+=3)if(Math.min(pixels[i],pixels[i+1],pixels[i+2])<184)count++;
    return count;
   };
+  await page.getByRole('button',{name:'进入摄影棚'}).click();
+  await expect(canvas).toHaveAttribute('data-booth','photo');
   const initialPixels=await visibleCarPixels();
   const pinch=async(distances:number[])=>{
    for(const [i,dx] of distances.entries())await touch(i?'touchMove':'touchStart',{x:middle.x-dx,y:middle.y},{x:middle.x+dx,y:middle.y});
@@ -122,6 +127,8 @@ test.describe('触屏立体展台',()=>{
   await touch('touchEnd');
   await expect.poll(()=>page.evaluate(()=>scrollY)).toBeGreaterThan(beforeScroll+30);
   expect(await scale()).toBe(startScale);
+  await page.getByRole('button',{name:'打开车漆盒'}).click();
+  await page.getByRole('button',{name:'精细调色'}).click();
   const hue=page.getByRole('slider',{name:'色相',exact:true});
   await hue.scrollIntoViewIfNeeded();
   const slider=(await hue.boundingBox())!;
@@ -212,6 +219,8 @@ for (let offset = 0; offset < Math.max(1, paintCars.length); offset += 24) {
  test(`全部车型在真实画面中可换红蓝两色并使用对应模型封面（第 ${offset / 24 + 1} 组）`,async({page},info)=>{
  test.skip(info.project.name!=='chromium','Complete pixel matrix runs once in Chromium.');test.setTimeout(600000);await page.setViewportSize({width:960,height:820});
  await page.goto('/#/cars');const search=page.getByRole('searchbox',{name:'查找车型或品牌'}),canvas=page.locator('.vehicle-webgl');
+ await page.getByRole('button',{name:'进入摄影棚'}).click({timeout:45000});
+ await page.getByRole('button',{name:'打开车漆盒'}).click();
  const results:{id:string;red:number;blue:number;changed:number;visible:number}[]=[];
  const failures:string[]=[];
  expect(paintCars).toHaveLength(requestedPaintIds?.length ?? content.cars.length);
@@ -227,8 +236,8 @@ for (let offset = 0; offset < Math.max(1, paintCars.length); offset += 24) {
   const r=await sharp(red).removeAlpha().raw().toBuffer(),b=await sharp(blue).removeAlpha().raw().toBuffer();
   let visible=0;
   let redPixels=0,bluePixels=0,changed=0;
-  // The exhibit is opaque now. Ignore the light cream plinth and sage
-  // sweep, never dark trim or tires. Include any pixel that changes color.
+  // Use the light tent to measure the car without also counting the workshop.
+  // Dark trim and tires are part of the model. Include every changed pixel.
   for(let i=0;i<r.length;i+=3){
    const delta=Math.abs(r[i]-b[i])+Math.abs(r[i+1]-b[i+1])+Math.abs(r[i+2]-b[i+2]);
    if(Math.min(r[i],r[i+1],r[i+2],b[i],b[i+1],b[i+2])>=184&&delta<=70)continue;
@@ -253,6 +262,9 @@ test('分离车漆和贴图车身能真实显示三种漆面并还原原色',asy
  for(const id of ['CAR01','CAR160','CAR192']){
   await page.goto(`/#/cars/${id}`);const canvas=page.locator('.vehicle-webgl[data-ready=true]');
   await expect(canvas).toHaveAttribute('data-car',id,{timeout:45000});
+  await page.getByRole('button',{name:'进入摄影棚'}).click();
+  await page.getByRole('button',{name:'打开车漆盒'}).click();
+  await page.getByRole('button',{name:'精细调色'}).click();
   const reset=page.getByRole('button',{name:'还原原色'});await reset.click();const original=await canvas.screenshot();
   const photos:Buffer[]=[];
   await page.getByRole('button',{name:'立体车试绿色',exact:true}).click();

@@ -1,5 +1,6 @@
 import type {Plugin} from 'vite';
-import iconPreviews from '../src/visual/play-icon-previews.ts';
+import sharp from 'sharp';
+import path from 'node:path';
 
 /** Start only the current route's static imports together, without modulepreload's
  * failed-resource cache on WebKit. Native import failures retain the normal
@@ -9,15 +10,16 @@ export function startupImports():Plugin {
  let entryArt='';
  return {
   name:'native-route-startup',
-  configResolved(config){
+  async configResolved(config){
    base=config.base;
-   const assetBase=(config.env.VITE_ASSET_BASE_URL||base).replace(/\/?$/,'/');
-   const media=config.env.VITE_MEDIA_BASE_URL||assetBase+'media/';
-   entryArt=(media.replace(/\/?$/,'/')+'play-icons/car.webp').replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
+   // Pin the native and web launch marks to a single original 3D render.
+   const source=path.join(config.root,'ios/Assets.xcassets/TownIcon.appiconset/AppIcon.png');
+   const bytes=await sharp(source).resize(154,154).webp({quality:87}).toBuffer();
+   entryArt='data:image/webp;base64,'+bytes.toString('base64');
   },
   transformIndexHtml:{order:'post',handler(source,context){
    const html=source.replaceAll('data:application/x-town-car,',entryArt)
-    .replaceAll('data:application/x-town-car-preview,','data:image/webp;base64,'+iconPreviews.car);
+    .replaceAll('data:application/x-town-car-preview,',entryArt);
    if(!context.bundle)return html;
    const bundle=context.bundle;
    const routes:Record<string,string[]>={};
@@ -31,7 +33,7 @@ export function startupImports():Plugin {
    const startup=`const routes=${JSON.stringify(routes)};
 const path=(location.hash.slice(1).split('?')[0]||'/explore').replace(/\\/+$/,'')||'/explore';
 const classic=new URLSearchParams(location.search).get('classic')==='1'||new URLSearchParams(location.hash.split('?')[1]).has('classic');
-const route=(path.startsWith('/explore')||path.startsWith('/play/'))&&!classic?'Valley':path==='/welcome'||path.startsWith('/cars')||path==='/garage'?'Browse':path.startsWith('/play/')&&new URLSearchParams(location.hash.split('?')[1]).has('story')?'':path.startsWith('/play/')||path==='/explore/creek'?'Playroom':path.startsWith('/explore')?'World':path.startsWith('/stories/')?'Stories':path==='/parent'?'Parent':'';
+const route=path==='/explore/motors'?'Browse':(path.startsWith('/explore')||path.startsWith('/play/'))&&!classic?'Valley':path==='/welcome'||path.startsWith('/cars')||path==='/garage'?'Browse':path.startsWith('/play/')&&new URLSearchParams(location.hash.split('?')[1]).has('story')?'':path.startsWith('/play/')||path==='/explore/creek'?'Playroom':path.startsWith('/explore')?'World':path.startsWith('/stories/')?'Stories':path==='/parent'?'Parent':'';
 for(const url of routes[route]||[])import(url).catch(()=>{});`;
    // Run before the entry module, while keeping the encoding declaration first.
    return html.replace(/(<meta\s+charset=["'][^"']+["']\s*\/?>)/i,tag=>`${tag}\n<script type="module">${startup}</script>`);

@@ -1,5 +1,5 @@
 import {useRef,type RefObject} from 'react';
-import {Search,X} from './TownIcons';
+import {Search,X} from 'lucide-react';
 
 type Props={
   label:string;

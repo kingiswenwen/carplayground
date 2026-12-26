@@ -1,3 +1,4 @@
+import type {Steering} from './driving';
 import {Lens} from './lens';
 import * as T from 'three';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
@@ -126,6 +127,14 @@ export class World {
   private lastHint = -42;
   private tip?: T.Group;
   private tipId = '';
+  readonly driver: Steering = {steer: 0, pedal: 0};
+  private inspection = false;
+  get chasing() {
+    return this.inspection && this.id === 'trail';
+  }
+  private yaw = 0;
+  private tilt = 0;
+  private zoom = 1;
   private changedAt = 0;
   aperture = 1;
   private count = 0;
@@ -171,9 +180,9 @@ export class World {
     this.scene.environment = r.env.texture;
     this.scene.environmentIntensity = 0.44;
     const night = id === 'S02' || id === 'L03';
-    field(k, this.scene, night);
+    field(k, this.scene, night, id === 'atlas');
     k.sun.castShadow = true;
-    k.sun.shadow.mapSize.setScalar(r.weak || r.portable ? 1024 : 2048);
+    k.sun.shadow.mapSize.setScalar(r.weak ? 1024 : r.portable ? 1536 : 2048);
     Object.assign(k.sun.shadow.camera, {left: -11.4, right: 11.4, top: 10, bottom: -10, near: 0.2, far: 55});
     k.sun.shadow.normalBias = 0.012;
     k.sun.shadow.bias = -0.00017;
@@ -247,8 +256,34 @@ export class World {
     this.camGoal = p;
     if (!this.camCurrent || this.quiet || instant) this.camCurrent = [...p];
   };
+  // Orbit the same board used for play. Camera changes never move game pieces
+  // or touch targets. A one-tap reset restores the route's live tracking shot.
+  view = (active: boolean) => {
+    this.release(true);
+    this.inspection = active;
+    this.driver.steer = 0;
+    this.driver.pedal = 0;
+    this.yaw = this.id === 'atlas' ? -0.12 : this.portrait ? -0.232 : -0.392;
+    this.tilt = 0;
+    this.zoom = 1;
+    this.interact();
+    this.invalidate(true);
+  };
   setCamera = (snap = false, dt = 0.1) => {
-    this.aim(this.cameraPose(), snap);
+    const p = this.cameraPose();
+    if (this.inspection && !this.chasing) {
+      const map = this.id === 'atlas';
+      const elevated = p[2] > 0.51;
+      p[0] *= (map ? 1.035 : this.portrait ? 0.951 : 0.937) * this.zoom;
+      p[1] += this.yaw;
+      p[2] = clamp(
+        (elevated ? p[2] * (map ? 0.824 : 0.632) : p[2] + 0.179) + this.tilt,
+        map ? 0.454 : 0.17,
+        1.37,
+      );
+      if (!map && elevated) p[4] += 0.345;
+    }
+    this.aim(p, snap);
     const q = this.camCurrent!,
       goal = this.camGoal!;
     if (!snap && !this.quiet)
@@ -415,7 +450,11 @@ export class World {
     g.old = g.p;
     g.p = p;
     g.drag ||= Math.hypot(p.x - g.first.x, p.y - g.first.y) > 5;
-    if (g.drag) c.target?.move?.(g);
+    if (g.drag && this.inspection && !this.chasing && !c.target) {
+      this.yaw = clamp(this.yaw - ((g.p.x - g.old.x) * 2.38) / this.width, -1.23, 1.23);
+      this.tilt = clamp(this.tilt + ((g.p.y - g.old.y) * 1.75) / this.height, -0.58, 0.92);
+      this.setCamera(true);
+    } else if (g.drag) c.target?.move?.(g);
     this.interact();
   };
   private up = (ev: PointerEvent) => {
@@ -460,7 +499,7 @@ export class World {
       min(
         devicePixelRatio || 1,
         this.r.weak ? 1 : 2,
-        Math.sqrt((this.r.weak ? 780000 : this.r.portable ? 1290000 : 2290000) / (w * h)),
+        Math.sqrt((this.r.weak ? 780000 : this.r.portable ? 1740000 : 2590000) / (w * h)),
       ) * this.quality;
     this.gpu.setPixelRatio(dpr);
     this.gpu.setSize(w, h, false);
@@ -471,6 +510,16 @@ export class World {
     const opts = {signal: this.stopSignal.signal};
     this.canvas.addEventListener('pointerdown', this.down, opts);
     this.canvas.addEventListener('pointermove', this.move, opts);
+    this.canvas.addEventListener(
+      'wheel',
+      (e) => {
+        if (!this.inspection || this.chasing || this.grab || this.paused) return;
+        e.preventDefault();
+        this.zoom = clamp(this.zoom * Math.exp(clamp(e.deltaY, -90, 90) * 0.0014), 0.762, 1.326);
+        this.interact();
+      },
+      {...opts, passive: false},
+    );
     for (const evt of ['pointerup', 'pointercancel', 'lostpointercapture'] as const)
       this.canvas.addEventListener(evt, this.up, opts);
     this.canvas.addEventListener('contextmenu', (e) => e.preventDefault(), opts);
@@ -610,6 +659,7 @@ export class World {
         this.dirtyShadow = this.updated = false;
         this.sync();
         this.canvas.dataset.viewport = this.width + 'x' + this.height;
+        this.canvas.dataset.view = this.inspection ? 'orbit' : 'play';
         if (this.first) {
           this.canvas.dataset.ready = 'true';
           this.first = false;
@@ -692,6 +742,7 @@ export function acquireRenderer(host: HTMLDivElement, title: string) {
   const dom = r.gpu.domElement;
   for (const key of Object.keys(dom.dataset)) delete dom.dataset[key];
   dom.className = 'valley-play';
+  dom.removeAttribute('tabindex');
   dom.setAttribute('role', 'img');
   dom.setAttribute('aria-label', title);
   host.replaceChildren(dom);
