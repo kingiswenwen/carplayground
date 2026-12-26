@@ -159,7 +159,7 @@ test('更换车型后播放对应的全名音频，无需浏览器语音',async(
   const car=content.cars.find(car=>car.id===id)!;
   await page.getByRole('searchbox',{name:'查找车型或品牌'}).fill(car.model);
   await page.getByRole('button',{name:`选择 ${car.name}，有独立立体模型`,exact:true}).click();
-  const pattern=new RegExp('/vehicle-name-'+id+'\\.mp3(?:\\?|$)');
+  const pattern=new RegExp('/vehicle-name-'+id+'-Serena(?:-[\\w-]+)?\\.mp3(?:\\?|$)');
   const response=page.waitForResponse(response=>pattern.test(response.url())&&response.ok());
   await listen.click();
   await response;

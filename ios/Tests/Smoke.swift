@@ -81,6 +81,25 @@ final class GameCheck: XCTestCase {
     }
   }
 
+  func testPictureCluesAndVoicePicker() throws {
+    try launch(drive: false)
+    try tap("故事绘本和故事接龙")
+    _ = try find("小镇绘本架")
+    _ = try find("暖暖")
+    _ = try find("福叔叔")
+    try tap("薇薇")
+    shot("books")
+    try find("追上那只风筝").tap()
+    try find("看图找一找").tap()
+    try find("给个提示").tap()
+    try tap("红风筝")
+    _ = try find("再找一个")
+    shot("found-kite")
+    try find("下一幕").tap()
+    _ = try find("转动路块")
+    _ = try find("铺三块桥板")
+  }
+
   func testVehicleCatalogue() throws {
     try launch(drive: false)
     try tap("挑一辆车")

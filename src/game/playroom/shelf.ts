@@ -68,7 +68,7 @@ export const stationInfo: Record<
   crossing: {ink: '#5b7245', paper: '#e3ecc9', sky: '#c0dfcf', label: '鸭鸭街口', symbol: 'signal'},
 };
 export const activityFor = (id: ToyId): ActivityId =>
-  id === 'creek' ? 'T02' : id === 'D02' ? 'M03' : id === 'D01' || id === 'D03' ? 'M01' : id;
+  id === 'creek' ? 'T02' : id === 'D02' ? 'M03' : id === 'D01' ? 'E03' : id === 'D03' ? 'L02' : id;
 export const toyHref = (id: ToyId, car: string) =>
   id === 'creek' ? `#/explore/creek?car=${car}` : `#/play/${id}?car=${car}`;
 export const stationNumber = (station: Station) =>

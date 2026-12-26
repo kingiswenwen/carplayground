@@ -77,12 +77,12 @@ test('故事玩具可以边听边操作，旁白等当前一句播完再更新',
   await expect.poll(() => playing(page)).toBe(0);
 });
 
-test('全站男声设置刷新后贯穿绘本、游戏、车型与车名，切回女声后立即生效', async ({page}) => {
+test('旧的音色偏好能迁移到新绘本，独立的讲述人选择可以跨刷新保留', async ({page}) => {
   test.setTimeout(60_000);
   await page.goto('/#/parent');
-  await page.getByRole('combobox', {name: '全站音色'}).selectOption('male');
+  await page.getByRole('combobox', {name: '车名和兼容版音色'}).selectOption('male');
   await page.reload();
-  await expect(page.getByRole('combobox', {name: '全站音色'})).toHaveValue('male');
+  await expect(page.getByRole('combobox', {name: '车名和兼容版音色'})).toHaveValue('male');
 
   const verifyPlayback = async (name: string | RegExp, source: RegExp) => {
     const recording = page.waitForRequest(request => source.test(new URL(request.url()).pathname));
@@ -91,7 +91,7 @@ test('全站男声设置刷新后贯穿绘本、游戏、车型与车名，切�
     await expect.poll(() => playing(page)).toBe(1);
   };
   await page.goto('/#/stories/ST01');
-  await verifyPlayback('听这一幕', /reader-ST01-0-male(?:-[\w-]+)?\.mp3$/);
+  await verifyPlayback('听这一幕', /ST01-0-Uncle_fu(?:-[\w-]+)?\.mp3$/);
   await page.goto('/?classic=1#/play/H01?car=CAR01');
   await verifyPlayback('听玩法', /toy-H01-male(?:-[\w-]{8})?\.mp3$/);
   await page.goto('/#/cars/CAR165');
@@ -99,7 +99,23 @@ test('全站男声设置刷新后贯穿绘本、游戏、车型与车名，切�
   await verifyPlayback('听车名', /vehicle-name-CAR165-male(?:-[\w-]+)?\.mp3$/);
 
   await page.goto('/#/parent');
-  await page.getByRole('combobox', {name: '全站音色'}).selectOption('female');
+  await page.getByRole('combobox', {name: '车名和兼容版音色'}).selectOption('female');
   await page.goto('/#/stories/ST01');
-  await verifyPlayback('听这一幕', /reader-ST01-0(?:-[\w-]{8})?\.mp3$/);
+  await verifyPlayback('听这一幕', /ST01-0-Serena(?:-[\w-]{8})?\.mp3$/);
+  await verifyPlayback('薇薇', /preview-Vivian(?:-[\w-]+)?\.mp3$/);
+  await page.reload();
+  await expect(page.getByRole('button',{name:'薇薇',exact:true})).toHaveAttribute('aria-pressed','true');
+  await verifyPlayback('听这一幕', /ST01-0-Vivian(?:-[\w-]+)?\.mp3$/);
+
+  // A parent may keep the two original catalogue voices, then switch back to
+  // the same narrator who is telling the story.
+  await page.goto('/#/parent');
+  const preference = page.getByRole('combobox', {name:'车名和兼容版音色'});
+  await expect(preference).toHaveValue('female');
+  await preference.selectOption('narrator');
+  await page.reload();
+  await expect(preference).toHaveValue('narrator');
+  await page.goto('/#/cars/CAR165');
+  await verifyPlayback('听车身类型：小型掀背车', /type-5c0f-578b-6380-80cc-8f66-Vivian(?:-[\w-]+)?\.mp3$/);
+  await verifyPlayback('听车名', /vehicle-name-CAR165-Vivian(?:-[\w-]+)?\.mp3$/);
 });

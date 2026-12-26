@@ -1,3 +1,4 @@
+import {resetStoryMoments} from './story-moments';
 import {newSessionId} from '../domain/session-id';
 import {getStoryBook, getStoryChoice} from '../domain/story-books';
 import type {StoryProgress} from './storage';
@@ -70,6 +71,7 @@ export function releaseStoryProgress(progress: StoryProgress) {
 
 // A successful parent replacement invalidates cached turns in other open tabs too.
 export function clearPendingStoryProgress() {
+  resetStoryMoments();
   drafts.clear();
   played.clear();
   try {

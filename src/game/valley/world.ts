@@ -1,3 +1,6 @@
+import type {Jump} from './ramp';
+import type {Clue} from '../../domain/experiments';
+import {isCue, type Cue, type SpokenCue} from '../../domain/discovery';
 import type {Steering} from './driving';
 import {Lens} from './lens';
 import * as T from 'three';
@@ -11,6 +14,9 @@ import {field} from './meadow';
 export type Screen = {x: number; y: number};
 export type Pose = [distance: number, yaw: number, elevation: number, tx: number, ty: number, tz: number];
 export interface Callbacks {
+  trials: (runs: Jump[]) => void;
+  clues: (values: Clue[]) => void;
+  coach: (cue: SpokenCue) => void;
   done: (note: string) => void;
   say: (note: string) => void;
   go: (id: LocationId) => void;
@@ -42,6 +48,8 @@ type Handle = {
   move?: (e: Gesture) => void;
   up?: (e: Gesture, cancelled: boolean) => void;
   tap?: () => void;
+  // A keyboard or assistive button activation has no canvas coordinates.
+  activate?: () => void;
   key?: (key: string) => void;
 };
 type Use = Handle & {button: HTMLButtonElement; pixel: Screen};
@@ -115,6 +123,28 @@ export class World {
   readonly gpu: T.WebGLRenderer;
   readonly draftKey: string;
   readonly state: Memory;
+  readonly round: number;
+  fact?: Cue;
+  private returnedToBook = false;
+  /** Some toys offer an optional second experiment after the first result. */
+  experiment?: (choice: number) => void;
+  // A fact belongs to the particular playthrough, not to the storyboard.
+  remember = (cue: Cue) => {
+    this.fact ??= cue;
+  };
+  private lastClues: Clue[] = [];
+  clues = (...items: Clue[]) => {
+    if (
+      items.length === this.lastClues.length &&
+      items.every(({icon, filled, selected}, i) => {
+        const prior = this.lastClues[i];
+        return prior.icon === icon && prior.filled === filled && prior.selected === selected;
+      })
+    )
+      return;
+    this.lastClues = items;
+    this.cb.clues(items);
+  };
   readonly events = new Map<string, Use>();
   readonly ticks: ((t: number, dt: number) => void)[] = [];
   readonly beforeDraw = new Set<() => void>();
@@ -175,12 +205,21 @@ export class World {
     readonly cb: Callbacks,
     readonly gentle: boolean,
     readonly story: string,
+    readonly relay = false,
   ) {
     this.gpu = r.gpu;
     this.canvas = r.gpu.domElement;
-    this.draftKey = 'places/' + id + '/' + (story || 'town') + '/' + trip.model;
+    this.draftKey = 'places/' + id + '/' + (relay ? 'relay/' : '') + (story || 'town') + '/' + trip.model;
     const v = loadValue<Memory>(this.draftKey, {});
-    this.state = typeof v === 'object' && !Array.isArray(v) ? v : {};
+    this.state = v && typeof v === 'object' && !Array.isArray(v) ? v : {};
+    this.round = Math.floor(this.read('round', 0, 0, 9999));
+    // Only restart a completed scene once its result was taken back to the book.
+    if (story && this.state.solved === true && this.state.returned === true && this.state.dirty !== true) {
+      this.round = (this.round + 1) % 10000;
+      this.state = {};
+    }
+    this.finished = !!story && this.state.solved === true && this.state.dirty !== true;
+    this.fact = isCue(this.state.fact) ? this.state.fact : undefined;
     this.scene.environment = r.env.texture;
     this.scene.environmentIntensity = 0.44;
     const night = id === 'S02' || id === 'L03';
@@ -236,11 +275,42 @@ export class World {
   };
   save = () => {
     if (this.disposed) return;
-    if (this.captureState) saveValue(this.draftKey, this.captureState());
+    if (this.captureState)
+      saveValue(this.draftKey, {
+        ...this.captureState(),
+        round: this.round,
+        fact: this.fact,
+        solved: this.finished,
+        returned: this.returnedToBook,
+      });
     commit(this.trip);
     this.savedAt = this.time;
     this.needsSave = false;
   };
+  closeChapter() {
+    this.returnedToBook = true;
+    this.save();
+  }
+  // WebGL normally discards its drawing buffer between frames. Draw explicitly
+  // during the child's return gesture, never capture DOM or device content.
+  postcard() {
+    if (this.disposed || this.first || this.gpu.getContext().isContextLost()) return;
+    try {
+      const page = document.createElement('canvas');
+      const scale = Math.min(1, 560 / Math.max(this.canvas.width, this.canvas.height));
+      page.width = Math.round(this.canvas.width * scale);
+      page.height = Math.round(this.canvas.height * scale);
+      const ctx = page.getContext('2d');
+      if (!ctx) return;
+      if (this.tip) this.tip.visible = false;
+      this.gpu.render(this.scene, this.camera);
+      ctx.drawImage(this.canvas, 0, 0, page.width, page.height);
+      const data = page.toDataURL('image/jpeg', 0.81);
+      return data.length < 150000 && data.length > 1000 ? data : undefined;
+    } catch {
+      return;
+    }
+  }
   done = (message: string) => {
     this.moved();
     if (this.finished) return;
@@ -343,7 +413,7 @@ export class World {
     button.onclick = () => {
       if (!this.paused && !button.disabled) {
         this.interact();
-        use.tap?.();
+        (use.activate ?? use.tap)?.();
         this.moved();
       }
     };
@@ -416,8 +486,12 @@ export class World {
               return true;
             });
       const size = u.radius === 0 ? 0 : max(this.gentle ? 29 : 23, u.radius || 0);
-      if (exact || dist < size)
-        hits.push({u, rank: (u.priority || 0) * 200 + (exact ? 90 : 0) - min(dist, 173) * 0.475});
+      if (exact || dist < size) {
+        // A large grab radius is helpful for drags. It shouldn't steal a tap
+        // centred on a second control when two props project close together.
+        const centre = dist < 9 ? 1600 : 0;
+        hits.push({u, rank: centre + (u.priority || 0) * 200 + (exact ? 90 : 0) - min(dist, 173) * 0.475});
+      }
     }
     return hits.sort((a, b) => b.rank - a.rank)[0]?.u;
   };

@@ -105,6 +105,10 @@ export function WelcomeControls({
       >
         {sound ? <Volume2 /> : <VolumeX />}
       </button>
+      <a href="#/stories" aria-label="故事绘本和故事接龙" className="harbour-books">
+        <Token kind="book" />
+        <span>讲故事</span>
+      </a>
       <nav className="departure" aria-label="汽车小镇">
         <button type="button" className="token-button" onClick={() => open('motors')} aria-label="挑一辆车">
           <Token kind="cars" />

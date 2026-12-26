@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>汽车小镇 · 语音试听</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f2e4;color:#143f42;font:16px/1.55 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:1070px;padding:26px 32px 28px;margin:auto}
+button{font:inherit;color:inherit;border:0;cursor:pointer;min-height:44px;touch-action:manipulation;background:none}
+button:focus-visible,input:focus-visible{outline:3px solid #a84514;outline-offset:4px}
+button:active{transform:translateY(1px)}
+header,header div,.voice,.transport,.mode,.voice button,.slot,.eyebrow{display:flex;align-items:center}
+header, .eyebrow{justify-content:space-between;gap:12px}
+header div{gap:11px}
+header strong{font-size:19px;letter-spacing:.05em}
+header small,footer{color:#486464;font-size:14px}
+.logo{width:56px;height:39px}
+h1{margin:20px 0 6px;font-size:clamp(26px,4vw,37px);letter-spacing:.015em;line-height:1.32}
+nav{display:flex;gap:7px 8px;flex-wrap:wrap;margin:21px 0 18px}
+nav button{padding:8px 18px;border:1px solid #b9c9ba;border-radius:24px;background:#fffdf7;font-weight:650}
+nav button[aria-pressed=true]{background:#144e50;color:white;border-color:#144e50}
+.layout{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.2fr);gap:16px clamp(20px,3.5vw,44px);padding:24px;background:#fffdf8;border-radius:26px;box-shadow:0 4px #e4dbca;border:1px solid #e7e0d2}
+figure{margin:0;position:relative;align-self:center;isolation:isolate}
+figure img{width:100%;display:block;aspect-ratio:1;object-fit:cover;border-radius:17px;background:#eee8d8}
+figure img.car{object-fit:contain;background:linear-gradient(#c5e8ea 24%,#f2f3d8 64%,#e0cfac 68%,#fff5df)}
+.eyebrow{font-size:14px;color:#476260;margin:4px 0 7px;letter-spacing:.02em}
+h2{font-size:clamp(18px,2.4vw,25px);line-height:1.45;margin:0 0 14px}
+.voice{gap:7px;flex-wrap:wrap;margin-top:15px}
+.voice button{border:1.5px solid #d3dfd5;padding:7px 14px;gap:7px;border-radius:16px;font-weight:670;background:#fffefa}
+.voice button[aria-pressed=true]{background:#e1f4e9;color:#075152;border-color:#258476}
+.voice i{width:11px;height:11px;border-radius:50%;background:#e67d54}
+.voice button:nth-child(2) i{background:#41959a}
+.voice button:nth-child(3) i{background:#7560a1}
+.voice button[aria-pressed=true]::after{content:'✓';font-size:15px}
+section{min-width:0}
+#text{font-weight:720;line-height:1.6;font-size:clamp(20px,2.5vw,26px);min-height:3.2em;margin:14px 0 8px;color:#163f42;text-wrap:pretty}
+.transport{gap:10px;margin:7px 0 8px}
+#play{border-radius:50%;background:#ffc35a;width:57px;height:57px;display:grid;place-items:center;flex-shrink:0;box-shadow:0 3px #d98d2e;padding:0}
+#play svg{width:26px;height:26px;fill:#203d3a}
+#play:not(.on) .pause,#play.on .play{display:none}
+input[type=range]{flex:1;min-width:0;width:100%;accent-color:#12675f;height:42px;margin:0;cursor:pointer}
+#pos{font-variant-numeric:tabular-nums;color:#365859;font-size:14px}
+.mode{flex-wrap:wrap;gap:4px 20px}
+.mode button{font-size:15px;padding:6px 10px;background:#edf4ef;border-radius:13px;color:#155550;font-weight:700}
+.mode label{font-size:15px;min-height:44px;display:flex;align-items:center;gap:5px}
+input[type=checkbox]{width:19px;height:19px;accent-color:#11645d}
+#problem{margin:0;color:#8e3211}
+#steps{grid-column:1 / -1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media(min-width:766px){.layout section{align-self:center}#steps:has(:nth-child(7)){grid-template-columns:repeat(4,minmax(0,1fr))}}
+.slot{padding:8px 10px;text-align:left;font-size:15px;gap:9px;border-radius:12px;background:#f6f3eb;border:1px solid transparent;line-height:1.4}
+.slot b{color:#677674;flex-shrink:0;font-size:13px;font-variant-numeric:tabular-nums}
+.slot[aria-current=step]{background:#fff1cb;border-color:#e6b85e;font-weight:700}
+.slot[aria-current=step] b{color:#91450f}
+footer{margin:19px 3px 0;line-height:1.7}
+details{margin-top:10px}summary{cursor:pointer;width:fit-content;padding:8px 0}
+footer a{color:#115f5d;text-underline-offset:3px;overflow-wrap:anywhere}
+footer li{margin:6px 0}footer ul{padding-left:19px}
+@media(hover:hover){button:hover{filter:brightness(.95)}}
+@media(max-width:765px){
+ main{padding:18px}header small{display:none}.layout{display:block;padding:16px}figure{float:right;width:29%;margin:0 0 6px 13px}figure img{border-radius:12px}
+ h1{margin-top:13px}nav{gap:6px;margin:13px 0 15px;display:grid;grid-template-columns:repeat(3,1fr)}nav button{font-size:15px;padding:7px 3px}
+ .voice{clear:both;gap:5px;margin:15px 0 12px}.voice button{flex:1;justify-content:center;padding:6px 4px;font-size:15px;gap:4px}
+ h2{min-height:2.9em}.eyebrow{font-size:13px;justify-content:flex-start}#text{font-size:20px;min-height:3.2em}
+ #steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:12px}.slot{font-size:14px;gap:6px;padding:7px}.mode{justify-content:space-between}
+}
+@media(max-width:370px){main{padding:12px}.layout{padding:13px}.voice i{display:none}.slot{font-size:13px}#text{font-size:19px}.mode{gap:3px}.slot b{font-size:12px}}
+</style>
+</head>
+<body><main>
+<header>
+<div><svg class="logo" viewBox="0 0 72 48" aria-hidden="true"><path d="M8 20h25V5h16q5 0 8 5l6 11 5 2v12H5V24q0-4 3-4" fill="#de7044" stroke="#143f42" stroke-width="3" stroke-linejoin="round"/><path fill="#d9eddf" d="M38 10h10q3 0 5 4l3 6H38z"/><path d="M5 20h25" stroke="#143f42" stroke-width="3"/><path fill="#f6be55" d="M62 25h5v5h-5zM11 16V8h13v8z"/><g fill="#f7f2e4" stroke="#143f42" stroke-width="5"><circle cx="19" cy="36" r="7"/><circle cx="54" cy="36" r="7"/></g></svg><strong>汽车小镇</strong></div>
+<small>离线试听 · 使用游戏里的原声文件</small></header>
+<h1>同一句话，听听三种声音</h1>
+<nav aria-label="选择场景"></nav>
+<div class="layout">
+<figure id="illustration"></figure>
+<section aria-label="试听">
+<div class="eyebrow"><span id="step"></span><span id="when"></span></div>
+<h2 id="subtitle"></h2>
+<div class="voice" role="group" aria-label="选择讲述人并试听这一句"></div>
+<div id="text" aria-live="polite"></div>
+<div class="transport"><button id="play" aria-label="播放"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M6 3L21 12 6 21Z"/><path class="pause" d="M5 4H10V20H5ZM14 4H19V20H14Z"/></svg></button>
+<input id="seek" type="range" value="0" min="0" max="1000" aria-label="播放进度"><span id="pos">0:00</span></div>
+<div class="mode"><button id="start">从第一句连着听</button><label><input type="checkbox" id="follow">自动播下一句</label></div>
+<div id="problem" role="status"></div>
+</section>
+<div id="steps" role="group" aria-label="选择一句试听"></div></div>
+<footer>点名字，听同一句话换个声音。点下方的步骤，听孩子做到这一步时的提示。这里的选择只在试听页生效。
+<details><summary>声音和车模来源</summary>
+录音由 Qwen3-TTS 离线合成。暖暖、薇薇和福叔叔分别使用 Serena、Vivian 和 Uncle_fu，部分英文由 Aiden 示范。
+车型图片由以下车模渲染。小镇对模型进行了压缩与材质调整，部分车型更换了轮组。查看原作和许可的链接需要联网。
+<ul id="credits"></ul></details>
+</footer>
+<audio id="audio" preload="metadata"></audio>
+</main>
+<script>
+const model=/*VOICE_DATA*/null;
+function creditLink(text,url){
+ const a=document.createElement('a');a.textContent=text;
+ if(url&&url.startsWith('https://')){a.href=url;a.rel='noreferrer';a.target='_blank'}
+ return a
+}
+for(const c of model.credits){
+ const li=document.createElement('li');
+ li.append(creditLink(c.title,c.url),' · ',creditLink(c.author,c.authorUrl),' · ',creditLink(c.license,c.licenseUrl));
+ document.getElementById('credits').append(li)
+}
+const el=id=>document.getElementById(id),player=el('audio'),play=el('play'),seek=el('seek');
+let scene=0,current=0,voice=0,request=0;
+const time=value=>Math.floor(value/60)+':'+String(Math.floor(value%60)).padStart(2,'0');
+const list=()=>model.scenes[scene];
+function button(parent,label,click){
+ const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=click;parent.append(b);return b
+}
+function choose(parent,value,attr='aria-pressed'){
+ Array.from(parent.children).forEach((b,i)=>b.setAttribute(attr,attr==='aria-current'?(i===value?'step':'false'):String(i===value)))
+}
+function playHere(){
+ const attempt=++request;
+ el('problem').textContent='';
+ player.play().catch(()=>{if(attempt===request)el('problem').textContent='点一次播放键，继续听这一句。'})
+}
+function show(i,listen){
+ ++request;player.pause();current=i;
+ const group=list(),line=group.steps[i],asset=line.art||group.art;
+ el('step').textContent='第 '+(i+1)+' / '+group.steps.length+' 句';
+ el('when').textContent=line.when;
+ const picture=new Image();
+ picture.id='picture';picture.alt=asset.startsWith('car')?group.steps.find(s=>s.art===asset).when:group.title;
+ picture.classList.toggle('car',asset.startsWith('car'));
+ picture.src=model.art[asset];
+ el('illustration').replaceChildren(picture);
+ el('text').textContent=model.lines[line.key].text;
+ choose(el('steps'),i,'aria-current');
+ player.src='data:audio/mpeg;base64,'+model.lines[line.key].clips[voice];
+ seek.value='0';el('pos').textContent='0:00';el('problem').textContent='';
+ if(listen)playHere()
+}
+function loadScene(index,listen){
+ scene=index;choose(document.querySelector('nav'),scene);
+ el('subtitle').textContent=list().subtitle;
+ el('steps').replaceChildren();
+ list().steps.forEach((s,i)=>{
+  const b=button(el('steps'),s.when,()=>show(i,true));b.className='slot';
+  const n=document.createElement('b');n.textContent=String(i+1).padStart(2,'0');b.prepend(n)
+ });
+ show(0,listen)
+}
+model.scenes.forEach((s,i)=>button(document.querySelector('nav'),s.title,()=>loadScene(i,true)));
+const group=document.querySelector('.voice');
+model.voices.forEach((v,i)=>{
+ const b=button(group,v,()=>{voice=i;choose(group,voice);show(current,true)});
+ b.setAttribute('aria-label',v);b.prepend(document.createElement('i'))
+});
+function update(){
+ const on=!player.paused&&!player.ended;play.classList.toggle('on',on);play.setAttribute('aria-label',on?'暂停':'播放')
+}
+player.onpause=player.onplay=update;
+player.onerror=()=>{el('problem').textContent='这段录音没有播放成功，请再点一次。'};
+player.onended=()=>{update();if(el('follow').checked&&current+1<list().steps.length)show(current+1,true)};
+player.ontimeupdate=player.onloadedmetadata=()=>{
+ const length=player.duration||0, value=player.currentTime||0;
+ seek.value=length?Math.round(1000*value/length):0;
+ seek.setAttribute('aria-valuetext',time(value)+' / '+time(length));
+ el('pos').textContent=time(value)+' / '+time(length);
+};
+seek.oninput=()=>{if(player.duration)player.currentTime=player.duration*Number(seek.value)/1000};
+play.onclick=()=>player.paused?playHere():player.pause();
+el('start').onclick=()=>{el('follow').checked=true;show(0,true)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)player.pause()});
+choose(group,0);loadScene(0,false);
+</script>
+</body></html>

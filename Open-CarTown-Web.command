@@ -39,6 +39,7 @@ if ! matches; then
   matches || { kill "$server" 2>/dev/null || true;echo '预览未能启动';exit 1; }
 fi
 echo "汽车小镇已就绪   $url/#/explore"
+echo "绘本与故事接龙   $url/#/stories"
 echo "泡泡洗车房       $url/#/play/H03"
 echo "溪谷开合桥       $url/#/explore/creek"
 if [[ "${1:-}" == --check ]]; then

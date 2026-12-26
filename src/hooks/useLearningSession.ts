@@ -6,8 +6,8 @@ import {db, finishSession, safely, type SessionRecord, type SessionResult, type 
 
 import {hasPendingResults, queueSessionResult, retryPendingResults} from '../services/pending-session-results';
 
-export function useLearningSession(activity: ActivityDefinition, settings: Settings, carId: string, restoredCompletion: boolean) {
-  const [initial] = useState<SessionRecord>(() => ({id: newSessionId(), activityId: activity.id, activityVersion: activity.version,
+export function useLearningSession(activity: ActivityDefinition, settings: Settings, carId: string, restoredCompletion: boolean, visit?:Pick<SessionRecord,"toy"|"book">) {
+  const [initial] = useState<SessionRecord>(() => ({...visit,id: newSessionId(), activityId: activity.id, activityVersion: activity.version,
     contentReleaseId: content.id, carIds: [carId], difficulty: settings.difficulty, locale: 'zh-CN', audioEnabled: settings.sound,
     startedAt: new Date().toISOString(), state: 'playing', hints: 0, durationMs: 0}));
   const id = initial.id;

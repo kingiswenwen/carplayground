@@ -1,3 +1,4 @@
+import {clue, deckSymbols} from '../../domain/experiments';
 import {carry} from './journey';
 import * as T from 'three';
 import {PI, group, vec, sin, abs, clamp, damp, ivory, gold, lagoon, scarlet, max} from './kit';
@@ -48,6 +49,19 @@ export async function planks(w: World) {
   const segment = (JOINT * 2) / 3,
     span = pivot ? 0.675 : 0.962;
   const deck = readDeck(w.state.slots);
+  if (pivot && !Array.isArray(w.state.slots) && w.round > 0) {
+    const straight = w.round % 3;
+    deck[straight] = straight;
+  }
+  function showDeck() {
+    w.clues(...deck.map((i) => clue(pivot ? 'arrow' : i < 0 ? 'plank' : deckSymbols[i], i >= 0)));
+  }
+  showDeck();
+  const gaps = deck.filter((i) => i === -1).length;
+  if (!pivot && w.state.delivered) w.cb.coach('bearHome');
+  else if (!pivot && w.state.bear) w.cb.coach('bearRide');
+  else if (!gaps) w.cb.coach(pivot ? 'roadReady' : 'three');
+  else if (!pivot && gaps < 3) w.cb.coach(gaps === 1 ? 'two' : 'one');
   for (const z of [-span, span]) {
     box(s, 0, -0.392, z, 6.208, 0.342, 0.232, timber(0xb57945), 0.042);
     box(s, 0, -0.257, z, 6.172, 0.074, 0.262, timber(), 0.022);
@@ -195,6 +209,7 @@ export async function planks(w: World) {
     const old = deck.indexOf(i);
     if (old >= 0 && locked(old)) {
       light(i);
+      w.cb.coach('boardHeld');
       w.say('轮子还在这块板上');
       return;
     }
@@ -208,8 +223,20 @@ export async function planks(w: World) {
     tile.align = pivot && index < 0 ? PI / 2 : 0;
     moving = i;
     selectedTime = w.time;
+    showDeck();
+    if (pivot && index >= 0) w.remember(index === 1 ? 'middleFirst' : 'outsideFirst');
     w.cb.ring('wood');
-    w.say(deck.includes(-1) ? '看看还有哪处缺口' : '路接通了');
+    const missing = deck.filter((slot) => slot === -1).length;
+    if (!missing) w.cb.coach(pivot ? 'roadReady' : 'three');
+    else if (pivot) w.cb.coach('turn');
+    else w.cb.coach(missing === 1 ? 'two' : missing === 2 ? 'one' : 'bridge');
+    w.say(
+      missing
+        ? pivot
+          ? `还有 ${missing} 块要转正`
+          : `铺了 ${3 - missing} 块，还差 ${missing} 块`
+        : '三块连起来了，试试开过去！',
+    );
     w.moved();
   }
   function activate(i: number) {
@@ -231,6 +258,7 @@ export async function planks(w: World) {
     const prev = deck.indexOf(i);
     if (prev >= 0 && locked(prev)) {
       light(i);
+      w.cb.coach('boardHeld');
       return;
     }
     from = prev;
@@ -286,7 +314,8 @@ export async function planks(w: World) {
       up: (e, c) => release(i, e, c),
       tap: () => activate(i),
       key: (key) => {
-        if (key === 'ArrowDown') place(i, -1);
+        if (pivot) activate(i);
+        else if (key === 'ArrowDown') place(i, -1);
         else if (key === 'ArrowLeft') place(i, 0);
         else if (key === 'ArrowRight') place(i, 2);
         else activate(i);
@@ -303,6 +332,7 @@ export async function planks(w: World) {
       end = goal ?? (x > 5.1 || guest.riding ? -5.69 : 5.69);
     const edge = continuousDeck(deck, x, end, car.axle);
     if (abs(edge - x) < 0.04) {
+      w.cb.coach(pivot ? 'turn' : 'gapAhead');
       w.say('前轮停在空槽前');
       bump(w, car);
       w.cb.ring('stop');
@@ -364,10 +394,17 @@ export async function planks(w: World) {
     const i = planks.findIndex((c) => !c.occupied);
     return i >= 0 ? 'board' + i : guest.near && !guest.riding && !pivot ? 'bear' : 'car';
   };
+  let struck = -1;
   w.update((t, dt) => {
     travel = driver.tick(dt, (x) => continuousDeck(deck, driver.step.x, x, car.axle));
     if (!pivot) guest.tick(t, driver.step.x, dt);
+    const under = Math.floor((driver.step.x + car.axle + JOINT) / segment);
+    if (under !== struck && under >= 0 && under < 3 && deck[under] >= 0 && w.story.startsWith('ST10')) {
+      w.cb.ring(['wood', 'tap', 'snap'][deck[under]]);
+    }
+    struck = under;
     if (!completed && driver.step.x > 5.128) {
+      if (!pivot) w.remember((['sunCenter', 'starCenter', 'leafCenter'] as const)[deck[1]]);
       w.done(pivot ? '路接好了，找到了风筝' : '桥面连通，小车过河了');
       completed = true;
     }

@@ -244,6 +244,7 @@ export async function fork(w: World) {
       w.go('atlas');
       return;
     }
+    w.cb.coach('forkRoad');
     goTo = to;
     planned = vec(to === 'creek' ? -3.159 : 3.623, 0, to === 'creek' ? -2.1 : -2.161);
     driving = true;
@@ -390,6 +391,7 @@ export async function fork(w: World) {
         bump(w, car);
         if (!touching) {
           driving = false;
+          w.cb.coach('forkBlocked');
           w.say('花坛挡住了，往两边的路开');
         }
       }

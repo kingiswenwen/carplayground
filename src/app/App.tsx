@@ -18,6 +18,7 @@ import {
 } from 'react';
 import {getActivity, getCar, selectableCarIds, historicalCarIds} from '../domain/content';
 import {audio} from '../services/audio';
+import {classicVoiceFor, narratorFor} from '../domain/narrators';
 import {db, defaultSettings, safely, storageStatus, type Settings} from '../services/storage';
 import {Token} from '../game/valley/Insignia';
 import {Images, Volume2 as Listen, VolumeX as Mute, Users as Family} from 'lucide-react';
@@ -31,6 +32,7 @@ const World = lazy(() => import('../pages/World').then((m) => ({default: m.World
 const Garage = lazy(() => import('../pages/Browse').then((m) => ({default: m.Garage})));
 const Showroom = lazy(() => import('../pages/Browse').then((m) => ({default: m.Showroom})));
 const Parent = lazy(() => import('../pages/Parent').then((m) => ({default: m.Parent})));
+const StoryLibrary = lazy(() => import('../pages/StoryLibrary'));
 const Story = lazy(() => import('../pages/Stories').then((m) => ({default: m.Story})));
 const controlArtwork = {
   '--town-chevron': `url("${symbolPreview('chevron')}")`,
@@ -60,7 +62,7 @@ export default function App() {
     ]);
     const next = saved || defaultSettings;
     setSettings(next);
-    audio.setVoice(next.voice ?? 'female');
+    audio.setVoice(classicVoiceFor(next), narratorFor(next));
     audio.setEnabled(next.sound);
     setLoaded(true);
   }, [reloadFavorites]);
@@ -86,7 +88,7 @@ export default function App() {
   const updateSettings = (patch: Partial<Settings>) => {
     const next = {...settings, ...patch};
     setSettings(next);
-    audio.setVoice(next.voice ?? 'female');
+    audio.setVoice(classicVoiceFor(next), narratorFor(next));
     audio.setEnabled(next.sound, true);
     void safely(() => db.settings.put(next), undefined, 'settings:write');
   };
@@ -190,6 +192,11 @@ export default function App() {
   const showcase = motors || path === '/welcome' || path === '/cars' || !!detailCar;
   const valley = routeToValley(path);
   const immersive = showcase || path === '/garage' || parts[1] === 'stories' || path === '/parent';
+  useEffect(()=>{
+    if(classic || !loaded || !settings.sound)return;
+    if(path==='/garage')void audio.play('talk-myGarage');
+    if(motors||path==='/cars'||path==='/welcome')void audio.play('talk-motorDesk');
+  },[classic,loaded,motors,path,settings.sound]);
   if (valley && !classic) {
     const preparing = (
       <div className="town-loading" role="status" aria-label="正在出发">
@@ -295,6 +302,7 @@ export default function App() {
             {showcase ? (
               <Showroom
                 key={route}
+                useNarrator={!classic && !settings.fixedVoice}
                 initial={motors ? readTrip(params.get('car')).model : undefined}
                 detail={detailCar?.id}
                 backToGarage={from === '/garage'}
@@ -332,9 +340,12 @@ export default function App() {
                 storageFailed={storageFailed}
                 reload={loadLocal}
               />
+            ) : path === '/stories' || path === '/stories/relay' ? (
+              loaded && <StoryLibrary settings={settings} change={updateSettings} relay={path==='/stories/relay'} />
             ) : parts[1] === 'stories' && getStoryBook(parts[2]) ? (
               <Story
                 key={`${parts[2]}-${params.get('step') || 'resume'}`}
+                settings={settings} change={updateSettings}
                 storyId={parts[2]}
                 backToStudio={fromStudio || from === '/explore/studio'}
                 initialFrame={params.has('step') ? step : undefined}

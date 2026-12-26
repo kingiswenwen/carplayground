@@ -115,7 +115,7 @@
   height: 36px;
   accent-color: #156657;
 }
-.seafront .parent-grid :is(.button, button),
+.seafront .parent-grid :is(.button, button):not(.town-voices button),
 dialog.parent-gate :is(button, a.button) {
   display: inline-flex;
   gap: 8px;
@@ -217,4 +217,26 @@ dialog.parent-gate :is(button, a.button) {
     grid-template-columns: minmax(0, 1fr);
     gap: 19px;
   }
+}
+.learning-notes > div {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(min(246px, 100%), 1fr));
+}
+.learning-notes article {
+  border-radius: 15px;
+  background: #fffdf5;
+  border: 2px solid #e0c895;
+  padding: 16px;
+}
+.learning-notes article > small {
+  font-weight: 700;
+  color: #495b65;
+}
+.learning-notes article h3 {
+  margin: 5px 0;
+  color: #145953;
+}
+.learning-notes article > strong {
+  color: #925221;
 }

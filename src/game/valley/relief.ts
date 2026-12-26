@@ -131,7 +131,8 @@ export function relief(w: World, parent: T.Group, width: number, height: number,
           add('leaf', () => plates('leaf'), u, top - 0.04, v, 1, 1, 1, color, 0.238, 0.171, 0.183);
           add('leaf-edge', vein, u, top + 0.088, v, 0.764, 1, 0.654, 0xa6ebe3, 0, -PI / 4, PI / 2);
         } else {
-          add('flower', petal, u, top, v, 1, 1, 1, color, 0.441, j * 0.31);
+          if (shape === 'sun') add('sun', () => plates('sun'), u, top, v, 1, 1, 1, color, 0.66, j * 0.31);
+          else add('flower', petal, u, top, v, 1, 1, 1, color, 0.441, j * 0.31);
           add(
             'centre',
             pea,
@@ -148,7 +149,7 @@ export function relief(w: World, parent: T.Group, width: number, height: number,
       } else {
         add(
           shape,
-          () => plates(shape),
+          shape === 'flower' ? petal : () => plates(shape),
           u,
           shape === 'stripe' ? base + 0.001 + (j % 29) * 0.00046 : h,
           v,
@@ -161,7 +162,8 @@ export function relief(w: World, parent: T.Group, width: number, height: number,
         );
         if (shape === 'leaf')
           add('vein', vein, u, h + 0.124, v, 0.812, 1, 0.746, 0xb5f1ca, 0, -PI / 4, PI / 2);
-        if (shape === 'sun') add('centre', pea, u, h + 0.139, v, 0.278, 0.077, 0.278, 0xffde49);
+        if (shape === 'sun' || shape === 'flower')
+          add('centre', pea, u, h + 0.139, v, 0.278, 0.077, 0.278, 0xffde49);
       }
     });
     for (const {mesh, count} of blocks.values()) {
@@ -238,17 +240,13 @@ export function atelier(w: World, table: T.Group) {
       holder.rotation.y = -0.117 * j;
       box(holder, 0, 0.682, 0, 2.184, 1.461, 0.277, trim, 0.083);
       box(holder, 0, 0.702, 0.151, 2.014, 1.293, 0.073, 0xffecb7, 0.033);
-      const symbol = badge(
-        k,
-        holder,
-        0,
-        0.74,
-        0.211,
-        (['star', 'leaf', 'sun'] as const)[j + 1],
-        [scarlet, lagoon, gold][j + 1],
-        1.065,
-      );
-      symbol.scale.z = 0.87;
+      if (j === -1) {
+        for (let petal = 0; petal < 6; petal++) {
+          const a = (petal * PI) / 3;
+          cyl(holder, 0.283 * cos(a), 0.72 + 0.283 * sin(a), 0.227, 0.174, 0.071, scarlet, PI / 2);
+        }
+        cyl(holder, 0, 0.72, 0.27, 0.138, 0.06, gold, PI / 2);
+      } else badge(k, holder, 0, 0.74, 0.211, j === 0 ? 'star' : 'sun', j === 0 ? lagoon : gold, 1.065);
       box(holder, 0, 0.094, 0.032, 2.399, 0.179, 0.737, brass, 0.083);
     }
   }

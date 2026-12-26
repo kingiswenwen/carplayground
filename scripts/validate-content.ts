@@ -6,6 +6,7 @@ import releaseData from '../content/r3.json';
 import profiles from '../content/vehicle-profiles.json';
 import nameAudio from '../content/vehicle-name-audio.json';
 import voiceRecordings from '../content/voice-recordings.json';
+import {checkStoryMedia} from './story-media';
 import {checkStoryCatalog} from './story-catalog';
 import {voiceInputs} from './voice-inputs';
 import {releaseSchema} from '../src/domain/content-schema';
@@ -58,6 +59,8 @@ for (const {id, folder, text, voice} of voiceInputs) {
 }
 if (recordingIndex.size) throw Error('存在未引用的录音记录');
 console.log(`${storyBooks.length} 本绘本与 ${voiceInputs.length} 段新录音通过核对。`);
+
+await checkStoryMedia();
 
 const publicRoot = path.resolve('public');
 for (const asset of content.assets) {

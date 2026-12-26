@@ -1,4 +1,5 @@
 import {vehicleTypeLine} from '../domain/voice-lines';
+import {vehicleClip} from '../domain/narrators';
 
 import {href, commit, readTrip, originalToy} from '../game/valley/trip';
 import '../styles/marina.css';
@@ -108,10 +109,10 @@ function SpokenVehicleLabel({
     </div>
   );
 }
-function VehicleTypeButton({car}: {car: Car}) {
+function VehicleTypeButton({car, useNarrator}: {car: Car; useNarrator: boolean}) {
   const name = vehicleProfiles.find((item) => item.id === car.id)!.bodyStyle;
   return (
-    <SpokenVehicleLabel clip={vehicleTypeLine(name)} label={`听车身类型：${name}`} visible={name} typeLabel />
+    <SpokenVehicleLabel clip={vehicleClip(vehicleTypeLine(name), useNarrator)} label={`听车身类型：${name}`} visible={name} typeLabel />
   );
 }
 function VehicleProfile({
@@ -119,13 +120,11 @@ function VehicleProfile({
   id,
   hidden = false,
   showName = false,
-  listenType = false,
 }: {
   car: Car;
   id: string;
   hidden?: boolean;
   showName?: boolean;
-  listenType?: boolean;
 }) {
   const profile = vehicleProfiles.find((item) => item.id === car.id)!;
   return (
@@ -145,7 +144,7 @@ function VehicleProfile({
         </div>
         <div>
           <dt>车身类型</dt>
-          <dd>{listenType ? <VehicleTypeButton car={car} /> : profile.bodyStyle}</dd>
+          <dd>{profile.bodyStyle}</dd>
         </div>
       </dl>
       <p className="vehicle-fact">{profile.fact}</p>
@@ -210,6 +209,7 @@ function FavoriteError({message, retry}: {message?: string; retry: () => void}) 
   );
 }
 type ShowroomProps = FavoriteAvailability & {
+  useNarrator: boolean;
   initial?: string;
   detail?: string;
   backToGarage?: boolean;
@@ -249,6 +249,7 @@ function readCatalogue() {
   return history.state?.townCatalogue ?? defaultCatalogue;
 }
 export function Showroom({
+  useNarrator,
   favorites,
   favoritePending,
   favoriteErrors,
@@ -282,6 +283,12 @@ export function Showroom({
     return wanted === originalToy || vehicleModel(wanted) ? wanted : vehicleModels[0].id;
   });
   const car = id !== originalToy ? getCar(id) : undefined;
+  // Opening a favorite goes directly to the model, bypassing the picker.
+  const entryClip = useRef(detail && car ? car.audio : undefined);
+  useEffect(() => {
+    if (!loaded || !entryClip.current) return;
+    void audio.play(vehicleClip(entryClip.current, useNarrator));
+  }, [loaded, useNarrator]);
   const preview = useRef<HTMLDivElement>(null),
     revealPreview = useRef(false);
   const picker = useRef<HTMLElement>(null);
@@ -343,8 +350,8 @@ export function Showroom({
     audio.stop();
     if (next) {
       rememberCar(choice);
-      void audio.play(next.audio);
-    }
+      void audio.play(vehicleClip(next.audio, useNarrator));
+    } else void audio.play('talk-townTruck');
   };
   const openPicker = () => {
     const target = picker.current;
@@ -362,10 +369,11 @@ export function Showroom({
       <div className="car-roundabout" ref={preview}>
         <VehicleViews carId={id} order={order} choose={choose} openPicker={openPicker}>
           <div className="tour-nameplate" aria-live="polite">
-            {car && <SpokenVehicleLabel key={car.id} clip={car.audio} label="听车名" />}
+            {car ? <SpokenVehicleLabel key={car.id} clip={vehicleClip(car.audio, useNarrator)} label="听车名" />
+              : <SpokenVehicleLabel key="pickup" clip="talk-townTruck" label="听皮卡介绍"/>}
             <div>
               <h1>{name}</h1>
-              {car && <VehicleTypeButton key={car.id} car={car} />}
+              {car && <VehicleTypeButton key={car.id} car={car} useNarrator={useNarrator} />}
             </div>
             {car && (
               <button

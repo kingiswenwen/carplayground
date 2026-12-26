@@ -1,5 +1,5 @@
 import {expect, test} from '@playwright/test';
-import {getStoryBook, getStoryChoice} from '../../src/domain/story-books';
+import {lines} from '../../src/domain/discovery';
 import {action, completed, parkPair, pause, press, scene, state, tap, washJourney} from './valley-flows';
 
 test.use({reducedMotion: 'reduce', viewport: {width: 390, height: 680}});
@@ -54,9 +54,9 @@ test('图鉴选 CAR10，带漆进洗车房，十二处都要擦完再冲净', as
 
 test('从绘本进入画室，暂停可回原故事，两种轮印和拍照后能读到所选结局', async ({page}) => {
   test.setTimeout(240000);
-  const choice = getStoryChoice(getStoryBook('ST11')!, 'ink')!;
+  const ending = lines.firstRed+lines['ST11-3'];
   await page.goto('/#/stories/ST11?step=1');
-  await page.getByRole('link', {name: choice.label, exact: true}).click();
+  await page.getByRole('link', {name:'用两色轮印回信', exact: true}).click();
   await scene(page, 'A02');
   await pause(page, '回到故事');
   await expect(page.locator('.picture-story')).toHaveAttribute('data-frame', '2');
@@ -87,10 +87,10 @@ test('从绘本进入画室，暂停可回原故事，两种轮印和拍照后�
   await tap(page, 'camera');
   await state(page, {dirty: false});
   await next.click();
-  await expect(page.locator('.storybook-narrative')).toHaveText(choice.ending);
+  await expect(page.locator('.storybook-narrative')).toHaveText(ending);
   await expect(page.locator('.picture-story')).toHaveAttribute('data-save', 'saved');
   await page.reload();
-  await expect(page.locator('.storybook-narrative')).toHaveText(choice.ending);
+  await expect(page.locator('.storybook-narrative')).toHaveText(ending);
 });
 
 test('从静止开场选车、换漆、拍照，全程使用同一展台和作品架', async ({page}) => {

@@ -187,13 +187,15 @@ export async function trail(w: World) {
   let index = 0,
     previous = vec(),
     looping = false,
+    drivingToFan = false,
     along = PI / 2,
     goal = 0,
     stop = 0,
     dragging = false,
     destination = vec(),
     look = vec();
-  let wet = 0,
+  let wasInMud = false,
+    wet = 0,
     fan = 0,
     dirt = 0,
     wind = 0,
@@ -205,6 +207,7 @@ export async function trail(w: World) {
   let waiting = 0;
   function drive(t: number) {
     const p = car.group.position;
+    drivingToFan = t === fanAt;
     along = atan2(p.z / 4.985, p.x / 7.119);
     goal = along + Math.atan2(sin(t - along), cos(t - along));
     if (abs(goal - along) < 0.175) {
@@ -251,6 +254,7 @@ export async function trail(w: World) {
     tap: () => {
       wind = 4.812;
       fan++;
+      w.cb.coach('windSpin');
       drive(fanAt);
     },
   });
@@ -274,7 +278,6 @@ export async function trail(w: World) {
     radius: 47,
     tap: () => {
       drive(boothAt);
-      wet = 1;
     },
   });
   w.bind({
@@ -293,6 +296,7 @@ export async function trail(w: World) {
     if (hypot(q.x - flower.x, q.z - flower.z) < 1.915) {
       wind = 4.78;
       fan++;
+      w.cb.coach('windSpin');
       drive(fanAt);
       return;
     }
@@ -397,6 +401,10 @@ export async function trail(w: World) {
     if (abs(look.x - p.x) + abs(look.z - p.z) < 0.009) look.copy(p);
     const inMud = hypot(p.x - dip.x, p.z - dip.z) < 1.698;
     const inBay = hypot(p.x - wetSpot.x, p.z - wetSpot.z) < 1.382;
+    // A car can arrive here already muddy after a rescue or another lap.
+    // The shortest road to the spinning mill also passes through this pool.
+    if (inMud && !wasInMud && !(looping && drivingToFan)) w.cb.coach('mudTrail');
+    wasInMud = inMud;
     if (inMud && w.trip.mud < 0.92) {
       cleanBody(true);
       dirt++;
@@ -407,9 +415,11 @@ export async function trail(w: World) {
     if (inBay && (!wet || w.trip.mud > 0.05)) {
       wet = 1;
       rinse = t;
+      const muddy = w.trip.mud > 0.05;
       cleanBody(false);
       w.cb.ring('water');
-      w.say('水棚冲掉了泥巴');
+      w.cb.coach(muddy ? 'cleanTrail' : 'wetTrail');
+      w.say(muddy ? '水棚冲掉了泥巴' : '水棚在洒水');
     } else if (!inBay) wet = 0;
 
     if (previous.distanceTo(p) > 0.239) {

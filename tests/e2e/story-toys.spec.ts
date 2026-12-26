@@ -188,7 +188,7 @@ for (const voice of ['female', 'male'] as const) {
   test(`六个玩具都使用家长选择的${voice === 'female' ? '女声' : '男声'}`, async ({page}) => {
     test.setTimeout(60_000);
     await page.goto('/#/parent');
-    const preference = page.getByRole('combobox', {name: '全站音色'});
+    const preference = page.getByRole('combobox', {name: '车名和兼容版音色'});
     await preference.selectOption(voice);
     await page.reload();
     await expect(preference).toHaveValue(voice);

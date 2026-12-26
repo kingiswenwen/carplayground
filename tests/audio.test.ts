@@ -115,3 +115,28 @@ it('静音时主动听车名仍用指定的录音，后续自动播放保持静�
  await audio.play('vehicle-name-CAR09');
  expect(harness.clips).toHaveLength(1);
 });
+
+it('接龙按实际开播切换插画，中途换人时停止旧故事，不从上一页接读', async () => {
+  const page = vi.fn();
+  audio.setVoice('female', 'Vivian');
+  const task = audio.readPages(['talk-ST01-0', 'talk-did-ribbon', 'talk-ribbon-photo'], page);
+  const first = harness.clips[0];
+  expect(first.options.src).toEqual([expect.stringContaining('ST01-0-Vivian.mp3')]);
+  expect(page).not.toHaveBeenCalled();
+  first.options.onplay?.(1);
+  expect(page).toHaveBeenLastCalledWith(0);
+  first.options.onend?.(1);
+  await Promise.resolve();
+  const second = harness.clips[1];
+  second.options.onplay?.(2);
+  expect(page).toHaveBeenLastCalledWith(1);
+  audio.setVoice('female', 'Uncle_fu');
+  second.options.onend?.(2);
+  await task;
+  expect(harness.clips).toHaveLength(2);
+  const sample = audio.playRequested('talk-preview');
+  expect(harness.clips[2].options.src).toEqual([expect.stringContaining('preview-Uncle_fu.mp3')]);
+  harness.clips[2].options.onend?.(3);
+  await sample;
+  audio.setVoice('female');
+});

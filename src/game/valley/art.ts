@@ -1,3 +1,4 @@
+import {clue, pattern} from '../../domain/experiments';
 import {atelier, relief} from './relief';
 import {studioPrint} from './print';
 import * as T from 'three';
@@ -5,7 +6,7 @@ import type {Mark} from '../../services/storage';
 import {paintColors, paintShapes, sampleTrip} from '../playroom/shelf';
 import {badge} from './friends';
 import {World, type Pose, type Gesture, type Screen} from './world';
-import {group, PI, TAU, vec, abs, cos, sin, clamp, damp, max, ivory, scarlet, tile, hypot} from './kit';
+import {group, PI, TAU, vec, abs, cos, sin, clamp, damp, max, ivory, gold, scarlet, tile, hypot} from './kit';
 import {player} from './motor';
 import {patio} from './buildings';
 
@@ -22,7 +23,7 @@ function valid(m: unknown): m is Impression {
     a.y <= 1 &&
     Number.isFinite(a.turn) &&
     paintColors.some((c) => c === a.color) &&
-    ['leaf', 'sun', 'star', 'stripe'].includes(a.shape)
+    ['leaf', 'sun', 'star', 'stripe', 'flower'].includes(a.shape)
   );
 }
 function mark(c: CanvasRenderingContext2D, p: Impression, wide: number, high: number) {
@@ -38,6 +39,17 @@ function mark(c: CanvasRenderingContext2D, p: Impression, wide: number, high: nu
       c.fill();
       c.fillRect(6, j * 38 - 2, 4, 6);
     }
+  } else if (p.shape === 'flower') {
+    for (let i = 0; i < 6; i++) {
+      c.rotate(PI / 3);
+      c.beginPath();
+      c.arc(0, 40, 28, 0, TAU);
+      c.fill();
+    }
+    c.fillStyle = '#ffdc62';
+    c.beginPath();
+    c.arc(0, 0, 21, 0, TAU);
+    c.fill();
   } else if (p.shape === 'sun') {
     c.beginPath();
     c.arc(0, 0, 39, 0, TAU);
@@ -76,6 +88,13 @@ export async function art(w: World) {
   const tracks = w.id === 'A02',
     letter = tracks && w.story.startsWith('ST11'),
     car = await player(w, tracks ? 0.479 : 0.751);
+  const route = tracks && !letter;
+  const shapes =
+    w.id === 'A01'
+      ? (['flower', 'star', 'sun'] as const)
+      : w.id === 'C01'
+        ? (['flower', 'leaf', 'sun'] as const)
+        : paintShapes;
   const width = 12.32,
     height = 6.97,
     thickness = 0.731;
@@ -154,8 +173,14 @@ export async function art(w: World) {
     cyl(g, 0, -0.062, 0, 0.731, 0.23, k.timber());
     ring(g, 0, 0.085, 0, 0.648, 0.081, metal, PI / 2);
     cyl(lid, 0, 0.118, 0, 0.572, 0.111, finish(col, 0.196, 0.213), 0, 0, 0, 0.572, 42);
-    const emblem = badge(k, lid, 0, 0.193, 0, paintShapes[i], ivory, 0.736);
-    emblem.rotation.x = -PI / 2;
+    if (shapes[i] === 'flower') {
+      for (let j = 0; j < 6; j++) {
+        const a = (j * PI) / 3;
+        cyl(lid, 0.218 * cos(a), 0.194, 0.218 * sin(a), 0.14, 0.04, ivory);
+      }
+      cyl(lid, 0, 0.22, 0, 0.121, 0.04, 0xffc52b);
+    } else
+      badge(k, lid, 0, 0.193, 0, shapes[i] as 'star' | 'leaf' | 'sun', ivory, 0.736).rotation.x = -PI / 2;
     k.ao(g, 0, -0.132, 0, 2.144, 2.058, 0.63);
     const tool = group(g);
     const handle = finish(col, 0.355, 0.06);
@@ -242,6 +267,71 @@ export async function art(w: World) {
     for (const p of entries) mark(draw, p, 1536, 870);
     map.needsUpdate = true;
   }
+  // Use the same marks for ink, goals, save and undo. No second, stale score.
+  const waypoint = route
+    ? [-1, 1].map((side) => {
+        const u = side * 4.05,
+          v = side * (w.round % 2 === 0 ? 1.77 : -1.77);
+        const target = group(worktop, u, thickness + 0.072, v);
+        ring(target, 0, 0, 0, 0.63, 0.066, finish(0x155767), PI / 2);
+        const star = badge(k, target, 0, 0.03, 0, 'star', gold, 0.84);
+        star.rotation.x = -PI / 2;
+        return {u, v, star};
+      })
+    : [];
+  let reached = 0,
+    repeated = false;
+  function inspect() {
+    if (letter) {
+      printed = entries.reduce((mask, p) => mask | (p.color === paintColors[0] ? 1 : 2), 0);
+      w.clues(clue('flag', !!(printed & 1)), clue('flag', !!(printed & 2)));
+      w.cb.coach(printed === 3 ? 'bothInk' : printed ? 'firstInk' : 'ink');
+    } else if (route) {
+      const hits = waypoint.map(({u, v, star}) => {
+        const hit = entries.some((p) => hypot((p.x - 0.5) * width - u, (p.y - 0.5) * height - v) < 0.94);
+        star.visible = hit;
+        return hit;
+      });
+      reached = hits.filter(Boolean).length;
+      w.clues(...hits.map((hit) => clue('flag', hit)));
+      w.cb.coach(reached === 2 ? 'pointsDone' : reached ? 'missedPoint' : 'makeRoad');
+    } else {
+      const run = pattern(entries);
+      const ordered = entries.slice(-Math.min(run.length, 4));
+      repeated = entries.some(
+        (_, i) =>
+          i >= 3 &&
+          entries[i].shape === entries[i - 2].shape &&
+          entries[i - 1].shape === entries[i - 3].shape &&
+          entries[i].shape !== entries[i - 1].shape,
+      );
+      w.clues(
+        ...Array.from({length: 4}, (_, i) => {
+          const icon = ordered[i]?.shape;
+          return clue(
+            icon === 'flower' || icon === 'star' || icon === 'leaf' || icon === 'sun' ? icon : 'question',
+            !!icon,
+            i === ordered.length,
+          );
+        }),
+      );
+      w.cb.coach(
+        repeated
+          ? 'patternDone'
+          : run.length === 3
+            ? 'patternNext'
+            : run.length === 2
+              ? 'patternPair'
+              : entries.length > 1
+                ? 'patternSame'
+                : entries.length
+                  ? 'twoStamps'
+                  : 'studio',
+      );
+    }
+    Object.assign(w.data, {reached, repeated, printed, marks: entries.length});
+  }
+  inspect();
   const make = (px: number, pz: number, shape: Mark['shape'], color: number, angle: number) => {
     const a = {
       x: clamp(px / width + 0.5, 0.031, 0.969),
@@ -262,16 +352,14 @@ export async function art(w: World) {
     dirty = true;
     w.cb.dirty();
     w.moved();
-    if (letter) printed |= 1 << color;
-    if (letter && printed === 3 && !w.finished) w.done('两种颜色的轮印都留在了纸上');
-    else if (tracks && !w.story && entries.length >= 3 && !w.finished) w.done('小车画出了自己的路');
+    if (!tracks) inspect();
   };
   function paintTo(to: T.Vector3, tap = false) {
     if (!tracks) {
       stampAt = w.time;
       stampIndex = ink;
       stampNear.copy(worktop.localToWorld(to.clone()));
-      make(to.x, to.z, paintShapes[ink], ink, 0);
+      make(to.x, to.z, shapes[ink], ink, 0);
       w.cb.ring('wood');
       return;
     }
@@ -306,6 +394,7 @@ export async function art(w: World) {
         last = w.time;
       }
     }
+    inspect();
     w.moved();
   }
   const drawStroke = (e: Gesture) => paintTo(penAt(e.p));
@@ -317,6 +406,7 @@ export async function art(w: World) {
     if (cancelled) {
       entries.splice(0, entries.length, ...gesture);
       redraw();
+      inspect();
     } else if (!e.drag) paintTo(penAt(e.p), true);
     last = undefined;
   };
@@ -342,6 +432,13 @@ export async function art(w: World) {
     up: (e, c) => {
       if (e.drag && !tracks && !c) drawStroke(e);
       stopStroke(e, c);
+    },
+    activate: () => {
+      if (tracks) return keyMove(x < 4.8 ? 'ArrowRight' : 'ArrowLeft');
+      // Keep all four stamps in the spoken pattern visible, left to right.
+      const column = entries.length % 4;
+      const row = Math.floor(entries.length / 4) % 3;
+      paintTo(vec((column - 1.5) * 2.45, thickness, (row - 1) * 1.95), true);
     },
     key: keyMove,
   });
@@ -370,7 +467,10 @@ export async function art(w: World) {
     w.bind({
       id: 'ink' + i,
       object: g,
-      label: '蘸' + ['珊瑚红', '湖蓝', '金黄'][i] + (tracks ? '颜料' : '图章'),
+      label:
+        '蘸' +
+        ['珊瑚红', '湖蓝', '金黄'][i] +
+        (tracks ? '颜料' : {flower: '花朵', star: '星星', leaf: '树叶', sun: '太阳'}[shapes[i]] + '图章'),
       radius: 31,
       priority: 3,
       down: () => {
@@ -411,6 +511,7 @@ export async function art(w: World) {
     } catch {
       /* Preserve the editable marks even on a GPU readback failure. */
     }
+    const snapshot = entries.slice();
     const ok = await w.cb.save(
       sampleTrip(entries, 100).map(({x, y, shape, color}) => ({x, y, shape, color})),
       proof,
@@ -418,11 +519,30 @@ export async function art(w: World) {
     busy = false;
     if (w.disposed) return;
     if (ok) {
+      if (snapshot.length !== entries.length || snapshot.some((p, i) => entries[i] !== p)) return;
       dirty = false;
       w.cb.ring('snap');
-      if (!letter) w.done('相机拍下了作品');
+      inspect();
+      const qualifies = letter ? printed === 3 : route ? reached === 2 : repeated;
+      if (qualifies || !w.story) {
+        if (letter) w.fact = entries[0].color === paintColors[0] ? 'firstRed' : 'firstTeal';
+        else if (!tracks && repeated) w.fact = 'repeatPattern';
+        else if (tracks)
+          w.fact = entries.some((p) => Math.abs(Math.sin(p.turn - entries[0].turn)) > 0.39)
+            ? 'bent'
+            : 'straight';
+        if (!w.story) w.cb.coach('savedArt');
+        if (w.finished && w.story) w.cb.done('相机拍下了作品');
+        else w.done('相机拍下了作品');
+      } else {
+        w.cb.coach(letter ? 'finishInk' : route ? 'finishRoad' : 'stampAgain');
+        w.say('画已经保存，还可以接着画');
+      }
       w.moved();
-    } else w.say('这次拍照没有保存，请再按相机');
+    } else {
+      w.cb.coach('saveMiss');
+      w.say('这次拍照没有保存，请再按相机');
+    }
   };
   w.bind({
     id: 'camera',
@@ -443,12 +563,25 @@ export async function art(w: World) {
     tap: () => {
       entries.splice(max(0, entries.length - (tracks ? 9 : 1)));
       redraw();
+      inspect();
       w.cb.dirty();
       dirty = true;
       w.moved();
     },
   });
-  w.hint = () => (entries.length ? 'camera' : letter ? 'ink0' : tracks ? 'pen' : 'paper');
+  w.hint = () => {
+    if (!entries.length) return letter ? 'ink0' : tracks ? 'pen' : 'paper';
+    if (letter && printed !== 3) return printed === 1 ? 'ink1' : 'ink0';
+    if (route && reached !== 2) return 'pen';
+    if (!tracks && !repeated) {
+      const next = pattern(entries).next;
+      const item = next
+        ? shapes.findIndex((s) => s === next)
+        : (shapes.findIndex((s) => s === entries.at(-1)!.shape) + 1) % 3;
+      return ink === item ? 'paper' : 'ink' + item;
+    }
+    return 'camera';
+  };
   w.captureState = () => ({x, z, yaw, ink, printed, marks: entries, dirty});
   w.cameraPose = (): Pose =>
     w.portrait

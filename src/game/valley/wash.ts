@@ -1,3 +1,4 @@
+import {clue} from '../../domain/experiments';
 import * as T from 'three';
 import {wetDeck} from './waterworks';
 import {bathhouse, sponge, sprayer} from './bay';
@@ -18,7 +19,7 @@ export async function wash(w: World) {
     const q = Array.isArray(previous) ? previous[i] : 0;
     return q === 1 || q === 2 || q === 3 ? q : 0;
   });
-  if (!stages.some((n) => n !== 3)) stages.fill(0);
+  if (!w.finished && !stages.some((n) => n !== 3)) stages.fill(0);
   const mud = makeDirt(k, car, stages);
   wetDeck(w, car, stages);
   const pad = sponge(k, scene),
@@ -147,6 +148,14 @@ export async function wash(w: World) {
   }
   const refresh = () => {
     const count = clean();
+    // Four visible groups correspond to the four panels a tap can wash.
+    w.clues(
+      ...[0, 3, 6, 9].map((i) => {
+        const states = stages.slice(i, i + 3),
+          clear = states.every((n) => n === 3);
+        return clue(clear ? 'shine' : states.includes(2) ? 'soap' : 'waterDrop', clear, states.includes(1));
+      }),
+    );
     w.trip.mud = 1 - count / 12;
     Object.assign(w.data, {
       wet: wet(),
@@ -167,6 +176,8 @@ export async function wash(w: World) {
   function dab(i: number, tool: number) {
     if (i < 0 || tool < 0 || stages[i] === 3) return;
     if (!mud.apply(i, tool === 0)) return;
+    w.remember(tool === 0 ? 'soapFirst' : 'wetFirst');
+    w.cb.coach(tool === 0 ? 'soap' : stages[i] === 1 ? 'waterOnly' : clean() >= 9 ? 'washBack' : 'rinse');
     spritz(car.group.localToWorld(mud.contacts[i].clone()), tool === 0);
     if (tool === 0) w.say('揉出泡沫了');
     else if (stages[i] === 1) w.say('泥打湿了，试试海绵');
@@ -369,7 +380,7 @@ export async function wash(w: World) {
     release();
     if (cancel || e.drag) return;
     if (w.finished) {
-      w.go('fork');
+      if (!w.story) w.go('fork');
       return;
     }
     const choice = nearest(e.p);
@@ -388,7 +399,7 @@ export async function wash(w: World) {
     move: moveBody,
     up: releaseBody,
     tap: () => {
-      if (w.finished) w.go('fork');
+      if (w.finished && !w.story) w.go('fork');
     },
     key: (key) => {
       if (held !== -1) release();
@@ -412,7 +423,9 @@ export async function wash(w: World) {
   };
   w.hint = () =>
     w.finished
-      ? 'body'
+      ? w.story
+        ? undefined
+        : 'body'
       : soap() + clean() === 12
         ? 'shower'
         : selected === 0
@@ -430,6 +443,10 @@ export async function wash(w: World) {
     tools.forEach((tool, i) => tool.position.copy(fromHook(i)));
   };
   refresh();
+  if (clean() === 12) w.cb.coach('washFinish');
+  else if (soap()) w.cb.coach('soap');
+  else if (wet()) w.cb.coach('waterOnly');
+  else if (clean()) w.cb.coach('washBack');
   w.update((t, dt) => {
     const prior = rotation;
     rotation = clearMotion(rotation, heading, dt * (toolTarget >= 0 ? 5.94 : 2.784));

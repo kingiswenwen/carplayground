@@ -1,3 +1,4 @@
+import {clue} from '../../domain/experiments';
 import {recoveryScene} from './trackside';
 import * as T from 'three';
 import {World, type Gesture, type Pose} from './world';
@@ -151,11 +152,17 @@ export async function tow(w: World) {
   const ringPosition = () => hitch.localToWorld(vec(-0.13, 0, 0));
   const hookAt = () => boom.anchor().add(vec(0.193, -1.469, 0.121));
   link.position.copy(attached ? ringPosition() : hookAt());
+  const showRope = () => w.clues(clue('link', attached), clue('arrow', amount >= 0.163), clue('car', free));
+  showRope();
+  if (free) w.cb.coach(w.story ? 'ropeFree' : 'towWash');
+  else if (attached) w.cb.coach(amount >= 0.163 ? 'ropeTight' : amount > 0 ? 'ropeSlack' : 'readyRope');
   const couple = () => {
     if (attached) return;
     attached = true;
     glide = 1;
     link.rotation.z = 0.982;
+    showRope();
+    w.cb.coach('readyRope');
     w.say('挂钩扣住了，拖车可以往前拉');
     w.cb.ring('snap');
     w.moved();
@@ -197,6 +204,7 @@ export async function tow(w: World) {
     },
     tap: () => {
       help = true;
+      w.cb.coach('mudHook');
       w.say('把红钩扣到车尾的圆环上');
       w.cb.ring('tap');
     },
@@ -213,13 +221,19 @@ export async function tow(w: World) {
   });
   const pull = () => {
     if (free) {
-      w.go('H03');
+      if (!w.story) w.go('H03');
       return;
     }
     if (!attached) {
-      couple();
+      if (help) couple();
+      else {
+        help = true;
+        w.cb.coach('wrongHook');
+        bump(w, car);
+      }
       return;
     }
+    w.remember('firstTug');
     goal = min(1, goal + 0.365);
     w.cb.ring('crank');
     w.moved();
@@ -252,7 +266,9 @@ export async function tow(w: World) {
       // A tap adds another notch to the unfinished pull. A quick drag can
       // also end before a rendered frame, so apply its last sampled position.
       if (e.drag) {
+        w.remember(goal > 0.995 ? 'dragged' : 'firstTug');
         amount = goal;
+        if (amount > 0.163 && amount < 0.999) w.cb.coach('keepPulling');
         w.say('松手后可以接着拉');
       } else goal = Math.max(queuedPull, amount);
       w.moved();
@@ -269,6 +285,7 @@ export async function tow(w: World) {
     up,
     tap: () => {
       if (!attached) {
+        w.cb.coach('noHook');
         to = lead < -3.28 ? -2.673 : firstX;
         w.cb.ring('roll');
         return;
@@ -306,7 +323,7 @@ export async function tow(w: World) {
     );
   k.ao(sign, 0, 0.034, 0, 2.64, 1.95);
   k.bake(sign);
-  sign.visible = free;
+  sign.visible = free && !w.story;
   w.bind({
     id: 'toWash',
     label: '带着泥迹去手洗',
@@ -317,7 +334,7 @@ export async function tow(w: World) {
     tap: () => w.go('H03'),
   });
   w.captureState = () => ({amount, connected: attached, lead});
-  w.hint = () => (free ? 'toWash' : attached ? 'recovery' : help ? 'loop' : 'hook');
+  w.hint = () => (free ? (w.story ? undefined : 'toWash') : attached ? 'recovery' : help ? 'loop' : 'hook');
   w.cameraPose = (): Pose =>
     w.portrait
       ? [clamp(12.49 / w.aspect, 19.21, 31.191), -1.32, 1.027, -0.397, 0.394, -0.07]
@@ -332,6 +349,7 @@ export async function tow(w: World) {
           ],
           1.438,
         );
+  let wasTight = amount >= 0.163;
   w.update((t, dt) => {
     const previous = amount,
       old = lead;
@@ -340,6 +358,12 @@ export async function tow(w: World) {
       amount = clearMotion(amount, goal, dt * (pressed === 2 ? max(2.72, 12 * abs(goal - amount)) : 0.294));
     if (pressed === 2 && amount > goal && !free) amount = goal;
     if (old !== lead || previous !== amount) w.moved();
+    if (attached && amount > 0 && amount < 0.163 && previous === 0) w.cb.coach('ropeSlack');
+    if (wasTight !== amount >= 0.163) {
+      wasTight = !wasTight;
+      showRope();
+      w.cb.coach(wasTight ? 'ropeTight' : 'ropeSlack');
+    }
     const q = place();
     progress(t, car.group.position.x, amount, attached);
     if (attached) link.rotation.z = 0.982;
@@ -350,9 +374,11 @@ export async function tow(w: World) {
     angle = damp(angle, q, 2.8, dt);
     if (amount >= 0.999 && !free) {
       free = true;
-      sign.visible = true;
+      sign.visible = !w.story;
       w.trip.mud = 1;
       saveValue('places/H03/town/' + w.trip.model, null);
+      showRope();
+      w.cb.coach('ropeFree');
       w.done('小车从泥坑里出来了');
       w.cb.ring('snap');
       bump(w, car);

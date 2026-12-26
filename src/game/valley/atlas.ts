@@ -11,7 +11,7 @@ import {href, type LocationId} from './trip';
 import {isToy, tickets, type ToyId, type Station} from '../playroom/shelf';
 import {getTownPlace} from '../../domain/town';
 import {storyBooks} from '../../domain/story-books';
-const covers = import.meta.glob<string>('../../assets/story-books/*-cover.webp', {
+const covers = import.meta.glob<string>('../../assets/pages/*-0.webp', {
   eager: true,
   query: '?url',
   import: 'default',
@@ -291,6 +291,7 @@ export async function atlas(w: World) {
   const station = Object.hasOwn(byStation, choice) ? (choice as Station) : undefined;
   const books = choice === 'shelf';
   const detail = !!district || !!station;
+  w.cb.coach(books ? 'shelfMap' : detail ? 'pickPlace' : 'townMap');
   const list: Place[] = district
     ? [...district.activities, ...(district.id === 'studio' ? ['books' as const] : []), 'back']
     : station
@@ -306,7 +307,7 @@ export async function atlas(w: World) {
     const model = books ? group(rig) : miniature(w, rig, id, i, !detail);
     if (books) {
       const b = storyBooks[i];
-      const cover = covers['../../assets/story-books/' + b.cover + '.webp'];
+      const cover = covers['../../assets/pages/' + b.id + '-0.webp'];
       const front = group(model, 0, 1.177, 0);
       front.rotation.x = -0.529;
       const fabric = [scarlet, fir, 0x175796, 0xdd7520][i % 4];
@@ -337,6 +338,8 @@ export async function atlas(w: World) {
       if (cover) {
         const map = new T.TextureLoader().load(cover, () => w.invalidate());
         map.colorSpace = T.SRGBColorSpace;
+        map.repeat.y = 0.78;
+        map.offset.y = 0.11;
         const paint = new T.MeshBasicMaterial({map, toneMapped: false});
         k.put(front, new T.PlaneGeometry(2.761, 2.154), paint, 0, 0, 0.359);
       }
