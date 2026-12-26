@@ -4,6 +4,7 @@ import {loadPlayVehicle} from '../../three/play-model';
 import {vehicleModel} from '../../domain/vehicle-models';
 import {ViewerPaint} from '../../three/ViewerPaint';
 import {factoryPaint, originalToy} from './trip';
+import {restorePaintPreview} from './print';
 import {Kit, group, PI, vec, cos, sin, clamp, damp, hypot, max} from './kit';
 import {World, shortAngle} from './world';
 import {disposeModel} from '../../three/model';
@@ -180,7 +181,9 @@ export async function player(w: World, scale = 1) {
   const selected = factoryPaint(spec.id);
   if (selected) {
     const coat = new ViewerPaint(root, spec, bounds, true);
-    coat.setPaint('#' + trip.color.toString(16).padStart(6, '0'), selected.finish);
+    const color = '#' + trip.color.toString(16).padStart(6, '0');
+    coat.setPaint(color, selected.finish);
+    if (w.id === 'welcome') restorePaintPreview(w, root, size, coat, color + '/' + selected.finish);
     w.beforeDraw.add(() => coat.align(car.group));
     k.cleanups.add(() => coat.dispose());
   }

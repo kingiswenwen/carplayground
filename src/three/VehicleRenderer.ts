@@ -12,12 +12,13 @@ import {vehicleModel} from '../domain/vehicle-models';
 import {displayPose, studioModel, turntablePickup} from './motor-show';
 import {workshop, type Kit} from '../game/valley/kit';
 import {pavilion} from '../game/valley/pavilion';
+import {factoryPaint} from '../game/valley/trip';
 import {disposeModel, fitRoadVehicle} from './model';
 import {studioFloor, budgetStudioTextures} from './studio';
 import {vehicleSurface} from './vehicle-surface';
 import {isVehicleLampName} from './part-names';
 import {paintHex, type ShowroomPaint} from '../domain/showroom-paint';
-import {paintedPreview, compactPreview, updatePreview} from '../domain/paint-preview';
+import {paintedPreview, updatePreview} from '../domain/paint-preview';
 import {MIN_VEHICLE_ZOOM, MAX_VEHICLE_ZOOM, VEHICLE_ZOOM_STEP} from '../domain/vehicle-view';
 
 /** One context and studio per viewer. Changing cars replaces only the vehicle. */
@@ -294,6 +295,9 @@ export class VehicleRenderer {
       });
       this.bounds = fitRoadVehicle(this.root, spec.rotationY);
       this.paint = new ViewerPaint(this.root, spec, this.bounds, !this.software);
+      // The first visible frame precedes React's ready callback. Restore the
+      // selected car's own paint before the turntable can reveal that frame.
+      this.setPaint(factoryPaint(spec.id));
       this.platform.rotation.y = 0;
       this.platform.updateMatrixWorld();
       this.platform.add(this.root);
@@ -587,8 +591,8 @@ export class VehicleRenderer {
           const tag = this.proof;
           this.proof = '';
           try {
-            const plate = this.miniature(268);
-            if (plate) updatePreview(this.carId, tag, compactPreview(plate));
+            const plate = this.miniature(720);
+            if (plate) updatePreview(this.carId, tag, plate);
           } catch {
             // Storage or canvas export can be unavailable. Keep the live 3D view.
           }
