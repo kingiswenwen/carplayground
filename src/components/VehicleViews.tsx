@@ -16,6 +16,7 @@ import {
   SlidersHorizontal,
   X,
 } from 'lucide-react';
+import {useTouchButton} from '../hooks/useTouchButton';
 import {db, safely} from '../services/storage';
 import {newSessionId} from '../domain/session-id';
 import {getCar} from '../domain/content';
@@ -43,42 +44,13 @@ interface Viewer {
 }
 
 function StepButton({by, step}: {by: -1 | 1; step: (offset: number) => void}) {
-  const touch = useRef<{id: number; x: number; y: number} | null>(null);
-  const consumed = useRef(false);
+  const triggers = useTouchButton(() => step(by));
   return (
     <button
       type="button"
       className={'wheel-key ' + (by > 0 ? 'tour-next' : 'tour-prev')}
       aria-label={by > 0 ? '下一辆车' : '上一辆车'}
-      onPointerDown={(event) => {
-        if (!event.isPrimary) return;
-        consumed.current = false;
-        touch.current =
-          event.button === 0 && event.pointerType === 'touch'
-            ? {id: event.pointerId, x: event.clientX, y: event.clientY}
-            : null;
-      }}
-      onPointerCancel={() => {
-        touch.current = null;
-      }}
-      onPointerUp={(event) => {
-        const start = touch.current;
-        if (!start || start.id !== event.pointerId) return;
-        touch.current = null;
-        consumed.current = true;
-        const {left, top, right, bottom} = event.currentTarget.getBoundingClientRect();
-        const {clientX: x, clientY: y} = event;
-        if (x < left || x > right || y < top || y > bottom || Math.hypot(x - start.x, y - start.y) > 16)
-          return;
-        // iPad can omit the synthesized click when the 3D view is busy.
-        // Commit on release and consume the corresponding compatibility click.
-        step(by);
-      }}
-      onClick={(event) => {
-        const handled = consumed.current;
-        consumed.current = false;
-        if (!handled || event.detail === 0) step(by);
-      }}
+      {...triggers}
     >
       {by > 0 ? <ChevronsRight /> : <ChevronsLeft />}
     </button>

@@ -48,6 +48,7 @@ import {ParentGate} from '../../components/ParentGate';
 import {getActivity} from '../../domain/content';
 import {newSessionId} from '../../domain/session-id';
 import {db, safely, type Mark, type Settings} from '../../services/storage';
+import {useTouchButton} from '../../hooks/useTouchButton';
 import {useLearningSession} from '../../hooks/useLearningSession';
 import type {TownLeaveGuard} from '../../hooks/useTownNavigation';
 import {activityFor, isToy, tickets, type ToyId} from '../playroom/shelf';
@@ -231,6 +232,7 @@ function Visit({
     sound.stop();
     setPaused(true);
   };
+  const pauseControl = useTouchButton(pause);
   const handleReplay = () => {
     const again = () => {
       const w = instance.current;
@@ -485,7 +487,7 @@ function Visit({
         />
       )}
       {ready && id !== 'welcome' && (
-        <button className="valley-disc valley-pause" type="button" aria-label="暂停" onClick={pause}>
+        <button className="valley-disc valley-pause" type="button" aria-label="暂停" {...pauseControl}>
           <Pause />
         </button>
       )}

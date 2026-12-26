@@ -215,6 +215,7 @@
   }
 }
 .valley-access button {
+  transform: translate3d(calc(var(--target-x) * 1px), calc(var(--target-y) * 1px), 0);
   transition: none !important;
   animation: none !important;
   touch-action: none;

@@ -52,7 +52,7 @@ type Handle = {
   activate?: () => void;
   key?: (key: string) => void;
 };
-type Use = Handle & {button: HTMLButtonElement; pixel: Screen};
+type Use = Handle & {button: HTMLButtonElement; offset: number; pixel?: Screen};
 export type Memory = Record<string, unknown>;
 // Preserve elapsed foreground time on slower devices without making any
 // collision step larger than the original 56 ms bound. Render just once.
@@ -173,6 +173,7 @@ export class World {
   aperture = 1;
   private count = 0;
   private first = true;
+  private viewportChanged = true;
   private slowed = 0;
   private fast = 0;
   private quality = 1;
@@ -409,7 +410,14 @@ export class World {
     button.type = 'button';
     button.dataset.action = input.id;
     button.setAttribute('aria-label', input.label);
-    const use: Use = {...input, button, pixel: {x: 0, y: 0}};
+    // Set dimensions once. A moving control only needs a new screen
+    // position, without rebuilding its inline style on every frame.
+    const offset = max(this.gentle ? 29 : 24, input.radius || 0);
+    const side = offset * 2 + 'px';
+    button.hidden = true;
+    button.style.width = side;
+    button.style.height = side;
+    const use: Use = {...input, button, offset};
     button.onclick = () => {
       if (!this.paused && !button.disabled) {
         this.interact();
@@ -448,22 +456,13 @@ export class World {
         continue;
       }
       const pos = this.screen(a.object, a.local);
-      a.button.hidden = false;
-      const radius = max(this.gentle ? 29 : 24, a.radius || 0);
-      const {x, y} = pos;
-      if (Math.abs(pos.x - a.pixel.x) + Math.abs(pos.y - a.pixel.y) > 0.28 || !a.button.style.width) {
-        a.button.style.cssText =
-          'width:' +
-          radius * 2 +
-          'px;height:' +
-          radius * 2 +
-          'px;transform:translate3d(' +
-          Math.round(x - radius) +
-          'px,' +
-          Math.round(y - radius) +
-          'px,0)';
-        a.pixel = pos;
-      }
+      const x = Math.round(pos.x - a.offset);
+      const y = Math.round(pos.y - a.offset);
+      if (a.button.hidden) a.button.hidden = false;
+      if (a.pixel?.x === x && a.pixel.y === y) continue;
+      if (a.pixel?.x !== x) a.button.style.setProperty('--target-x', String(x));
+      if (a.pixel?.y !== y) a.button.style.setProperty('--target-y', String(y));
+      a.pixel = {x, y};
     }
   };
   private pick = (p: Screen) => {
@@ -564,6 +563,7 @@ export class World {
     this.release(true);
     this.width = w;
     this.height = h;
+    this.viewportChanged = true;
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
     this.resolution();
@@ -750,8 +750,12 @@ export class World {
             : (gpu.render(this.scene, this.camera), gpu.info.render);
         this.dirtyShadow = this.updated = false;
         this.sync();
-        this.canvas.dataset.viewport = this.width + 'x' + this.height;
-        this.canvas.dataset.view = this.inspection ? 'orbit' : 'play';
+        const view = this.inspection ? 'orbit' : 'play';
+        if (this.canvas.dataset.view !== view) this.canvas.dataset.view = view;
+        if (this.viewportChanged) {
+          this.canvas.dataset.viewport = this.width + 'x' + this.height;
+          this.viewportChanged = false;
+        }
         if (this.first) {
           if (gpu.getContext().isContextLost()) {
             this.cb.error();
