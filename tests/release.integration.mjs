@@ -101,6 +101,9 @@ test('large models ship in bounded parts that reconstruct the source hash',async
 });
 test('CDN scene assets reconstruct exactly and every upload fits the 512 KiB limit', async () => {
   const manifest = await verifyPackage(first);
+  const fleet = manifest.files.find(f=>f.path.startsWith(`releases/${manifest.appReleaseId}/assets/valley/island-cars-`) && f.path.endsWith('.glb'));
+  assert.ok(fleet && fleet.bytes <= 512 * 1024);
+  assert.equal(fleet.sha256,sha256(await fs.readFile(path.join(root,'src/game/valley/assets/island-cars.glb'))));
   for (const name of ['pickup-front', 'bay-base']) {
     const file = manifest.files.find(f => f.path.startsWith(`releases/${manifest.appReleaseId}/assets/valley/${name}-`) && f.path.endsWith('.webp'));
     assert.ok(file, name);

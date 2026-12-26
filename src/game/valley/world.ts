@@ -61,10 +61,13 @@ export class Renderer {
   readonly weak: boolean;
   readonly portable = window.matchMedia('(pointer:coarse)').matches || navigator.maxTouchPoints > 1;
   readonly lens?: Lens;
-  constructor(canvas: HTMLCanvasElement) {
+  constructor(
+    canvas: HTMLCanvasElement,
+    readonly recovery = false,
+  ) {
     const gpu = (this.gpu = new T.WebGLRenderer({
       canvas,
-      antialias: true,
+      antialias: !recovery,
       alpha: false,
       powerPreference: 'high-performance',
       preserveDrawingBuffer: false,
@@ -73,8 +76,9 @@ export class Renderer {
     const gl = gpu.getContext(),
       debug = gl.getExtension('WEBGL_debug_renderer_info');
     this.weak =
-      !!debug &&
-      /swiftshader|llvmpipe|software|emulator/i.test(gl.getParameter(debug.UNMASKED_RENDERER_WEBGL));
+      recovery ||
+      (!!debug &&
+        /swiftshader|llvmpipe|software|emulator/i.test(gl.getParameter(debug.UNMASKED_RENDERER_WEBGL)));
     gpu.outputColorSpace = T.SRGBColorSpace;
     gpu.toneMapping = T.NeutralToneMapping;
     gpu.toneMappingExposure = 1.02;
@@ -90,7 +94,7 @@ export class Renderer {
     edge.position.set(0, 7, -11);
     studio.add(edge);
     const pm = new T.PMREMGenerator(gpu);
-    this.env = pm.fromScene(studio, 0.045, 0.1, 100, {size: 128});
+    this.env = pm.fromScene(studio, 0.045, 0.1, 100, {size: recovery ? 32 : 128});
     pm.dispose();
     studio.dispose();
   }
@@ -181,8 +185,8 @@ export class World {
     this.scene.environmentIntensity = 0.44;
     const night = id === 'S02' || id === 'L03';
     field(k, this.scene, night, id === 'atlas');
-    k.sun.castShadow = true;
-    k.sun.shadow.mapSize.setScalar(r.weak ? 1024 : r.portable ? 1536 : 2048);
+    k.sun.castShadow = !r.recovery;
+    k.sun.shadow.mapSize.setScalar(r.weak || k.miniature ? 1024 : r.portable ? 1536 : 2048);
     Object.assign(k.sun.shadow.camera, {left: -11.4, right: 11.4, top: 10, bottom: -10, near: 0.2, far: 55});
     k.sun.shadow.normalBias = 0.012;
     k.sun.shadow.bias = -0.00017;
@@ -495,17 +499,26 @@ export class World {
   };
   private resolution = () => {
     const {width: w, height: h} = this;
-    const dpr =
-      min(
-        devicePixelRatio || 1,
-        this.r.weak ? 1 : 2,
-        Math.sqrt((this.r.weak ? 780000 : this.r.portable ? 1740000 : 2590000) / (w * h)),
-      ) * this.quality;
+    const pixels = this.r.recovery
+      ? 580000
+      : this.r.weak
+        ? 780000
+        : this.k.miniature
+          ? 1220000
+          : this.r.portable
+            ? 1740000
+            : 2590000;
+    const dpr = min(devicePixelRatio || 1, this.r.weak ? 1 : 2, Math.sqrt(pixels / (w * h))) * this.quality;
     this.gpu.setPixelRatio(dpr);
     this.gpu.setSize(w, h, false);
   };
   start() {
     this.canvas.dataset.place = this.id;
+    this.canvas.dataset.renderMode = this.r.recovery
+      ? 'recovery'
+      : this.k.miniature
+        ? 'miniature'
+        : 'standard';
     this.canvas.dataset.model = this.trip.model;
     const opts = {signal: this.stopSignal.signal};
     this.canvas.addEventListener('pointerdown', this.down, opts);
@@ -634,7 +647,12 @@ export class World {
     if (this.disposed || this.asleep || this.paused) return;
     const elapsed = (now - this.last) * 0.001;
     const slow = !this.grab && this.time - this.changedAt > 0.9 && this.idle > 1.25;
-    if (!this.first && slow && !this.updated && elapsed < (this.quiet ? 0.078 : 0.03)) {
+    if (
+      !this.first &&
+      !this.updated &&
+      (slow || this.k.miniature) &&
+      elapsed < (this.quiet ? 0.078 : this.k.miniature ? 0.04 : 0.03)
+    ) {
       this.wake();
       return;
     }
@@ -653,7 +671,7 @@ export class World {
         const gpu = this.gpu;
         gpu.shadowMap.needsUpdate = this.first || this.dirtyShadow;
         const info =
-          this.r.lens && this.quality > 0.73
+          this.r.lens && this.quality > 0.73 && !this.k.miniature
             ? this.r.lens.render(this.scene, this.camera, this.camCurrent![0], this.aperture)
             : (gpu.render(this.scene, this.camera), gpu.info.render);
         this.dirtyShadow = this.updated = false;
@@ -661,6 +679,10 @@ export class World {
         this.canvas.dataset.viewport = this.width + 'x' + this.height;
         this.canvas.dataset.view = this.inspection ? 'orbit' : 'play';
         if (this.first) {
+          if (gpu.getContext().isContextLost()) {
+            this.cb.error();
+            return;
+          }
           this.canvas.dataset.ready = 'true';
           this.first = false;
         }
@@ -731,13 +753,13 @@ function destroy(engine: Renderer) {
   engine.dispose();
   engine.gpu.forceContextLoss();
 }
-export function acquireRenderer(host: HTMLDivElement, title: string) {
+export function acquireRenderer(host: HTMLDivElement, title: string, recovery = false) {
   clearTimeout(idle);
-  if (parked?.gpu.getContext().isContextLost()) {
+  if (parked && (recovery || parked.gpu.getContext().isContextLost())) {
     destroy(parked);
     parked = undefined;
   }
-  const r = parked ?? new Renderer(document.createElement('canvas'));
+  const r = parked ?? new Renderer(document.createElement('canvas'), recovery);
   parked = undefined;
   const dom = r.gpu.domElement;
   for (const key of Object.keys(dom.dataset)) delete dom.dataset[key];
@@ -748,8 +770,12 @@ export function acquireRenderer(host: HTMLDivElement, title: string) {
   host.replaceChildren(dom);
   return r;
 }
-export function releaseRenderer(engine: Renderer) {
+export function releaseRenderer(engine: Renderer, broken = false) {
   engine.gpu.domElement.remove();
+  if (broken || engine.recovery || engine.gpu.getContext().isContextLost()) {
+    destroy(engine);
+    return;
+  }
   if (parked && parked !== engine) destroy(parked);
   parked = engine;
   clearTimeout(idle);

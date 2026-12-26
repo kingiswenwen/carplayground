@@ -133,7 +133,18 @@ async function build(w: World) {
 }
 export function Valley(props: Props) {
   const [pass, replay] = useState(0);
-  return <Visit key={props.route + pass} {...props} restart={() => replay((n) => n + 1)} />;
+  const [retry, recover] = useState('');
+  const attempt = props.route + '#' + pass;
+  const recovery = retry === attempt;
+  return (
+    <Visit
+      key={attempt + String(recovery)}
+      {...props}
+      recovery={recovery}
+      onMapFailure={() => recover(attempt)}
+      restart={() => replay((n) => n + 1)}
+    />
+  );
 }
 function Visit({
   id,
@@ -149,7 +160,9 @@ function Visit({
   continueHref,
   beforeLeave,
   restart,
-}: Props & {restart: () => void}) {
+  recovery,
+  onMapFailure,
+}: Props & {restart: () => void; recovery: boolean; onMapFailure: () => void}) {
   const [trip] = useState(() => readTrip(selected));
   const canvas = useRef<HTMLDivElement>(null),
     keys = useRef<HTMLDivElement>(null);
@@ -238,20 +251,37 @@ function Visit({
   useEffect(() => {
     if (error) return;
     let live = true,
+      broken = false,
       r: Renderer | undefined,
       w: World | undefined;
     const fail = () => {
-      if (live) setError(true);
+      if (!live || broken) return;
+      broken = true;
+      setReady(false);
+      // A whole map is reconstructible from its URL, including the chosen
+      // car and district. Rebuild it once with a fresh, smaller GPU surface.
+      if (id === 'atlas' && !recovery && r) onMapFailure();
+      else setError(true);
     };
     async function start() {
+      const smallMap =
+        id === 'atlas' &&
+        (recovery || window.matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 1);
+      const area = new URLSearchParams(route.split('?')[1]).get('area');
       const kit = await workshop(
         id === 'atlas' || id === 'M04' || (isToy(id) && tickets[id].station === 'garage'),
+        smallMap && area !== 'shelf',
       );
       if (!live) {
         kit.dispose(kit.pickup);
         return;
       }
-      r = acquireRenderer(canvas.current!, pocket);
+      try {
+        r = acquireRenderer(canvas.current!, pocket, recovery);
+      } catch (e) {
+        kit.dispose(kit.pickup);
+        throw e;
+      }
       const screen = r.gpu.domElement;
       w = new World(
         r,
@@ -318,13 +348,13 @@ function Visit({
       commit(trip);
       w.start();
       const visible = () => {
-        if (!live) return;
+        if (!live || broken) return;
         if (screen.dataset.ready === 'true') setReady(true);
         else requestAnimationFrame(visible);
       };
       requestAnimationFrame(visible);
     }
-    queueMicrotask(() => {
+    const boot = () => {
       if (live)
         void start().catch((e) => {
           if (live) {
@@ -332,13 +362,16 @@ function Visit({
             fail();
           }
         });
-    });
+    };
+    const resume = recovery ? setTimeout(boot, 580) : undefined;
+    if (!recovery) queueMicrotask(boot);
     return () => {
       live = false;
+      clearTimeout(resume);
       clearTimeout(hold.current);
       w?.dispose();
       if (w) sound.dispose();
-      if (r) releaseRenderer(r);
+      if (r) releaseRenderer(r, broken);
       instance.current = null;
     };
   }, [error]);
@@ -384,7 +417,13 @@ function Visit({
       data-route={route}
     >
       <div ref={canvas} className="valley-screen" onPointerDown={sound.start} />
-      <div className="valley-access" ref={keys} role="group" aria-label={pocket} inert={paused || !!leave} />
+      <div
+        className="valley-access"
+        ref={keys}
+        role="group"
+        aria-label={pocket}
+        inert={!ready || error || paused || !!leave}
+      />
       {!ready && !error && (
         <div className="town-loading" role="status" aria-label="小车正在出发">
           <span className="entry-mark" />

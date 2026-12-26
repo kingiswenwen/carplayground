@@ -151,6 +151,50 @@ test('自由兜风仅在选择跟车驾驶后响应踏板，换回原镜头松�
 
 test.describe('触屏车库', () => {
   test.use({hasTouch: true, viewport: {width: 820, height: 1180}});
+  test('大屏地图丢失绘图上下文后自动重建，保留选车并用完整模型进入洗车房', async ({page}) => {
+    test.setTimeout(150000);
+    await page.setViewportSize({width: 1032, height: 1376});
+    await page.goto('/#/explore/atlas?car=CAR160');
+    const map = await scene(page, 'atlas');
+    await expect(map).toHaveAttribute('data-render-mode', 'miniature');
+    const first = await map.elementHandle();
+    const lost = await map.evaluate((node) => {
+      const gl = (node as HTMLCanvasElement).getContext('webgl2');
+      const extension = gl?.getExtension('WEBGL_lose_context');
+      extension?.loseContext();
+      return !!extension;
+    });
+    expect(lost).toBe(true);
+    await expect(page.locator('canvas.valley-play[data-ready=true]')).toHaveAttribute(
+      'data-render-mode',
+      'recovery',
+      {timeout: 35000},
+    );
+    const current = await scene(page, 'atlas');
+    expect(await current.evaluate((node, old) => node !== old, first)).toBe(true);
+    await expect(page.locator('.valley-access [data-action^="visit-"]:not([hidden])')).toHaveCount(12);
+    await expect(page.locator('.valley-error')).toHaveCount(0);
+    await tap(page, 'visit-H03');
+    const wash = await scene(page, 'H03');
+    await expect(wash).toHaveAttribute('data-render-mode', 'standard');
+    await expect(wash).toHaveAttribute('data-model', 'CAR160');
+    await expect(action(page, 'sponge')).toBeEnabled();
+  });
+  test('同一张地图连续两次失败会停下来供手动重试', async ({page}) => {
+    test.setTimeout(120000);
+    await page.goto('/#/explore/atlas?car=pickup&area=garage');
+    const map = await scene(page, 'atlas');
+    await map.dispatchEvent('webglcontextlost');
+    const recovered = page.locator('canvas.valley-play[data-render-mode=recovery][data-ready=true]');
+    await expect(recovered).toBeVisible({timeout: 30000});
+    await expect(action(page, 'visit-D02')).toHaveCount(1);
+    await recovered.dispatchEvent('webglcontextlost');
+    await expect(page.locator('.valley-error')).toBeVisible();
+    await expect(page.locator('.valley-play')).toHaveCount(0);
+    await page.getByRole('button', {name: '再试一次', exact: true}).click();
+    await scene(page, 'atlas');
+    await expect(action(page, 'visit-D02')).toHaveCount(1);
+  });
   test('iPad 尺寸的换车箭头轻触一次只走一格，滑出取消，键盘仍可用', async ({page}) => {
     test.setTimeout(120000);
     await page.setViewportSize({width: 1032, height: 1376});

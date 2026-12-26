@@ -30,7 +30,16 @@ final class GameCheck: XCTestCase {
   // Tap the real WKWebView coordinate so the game's hit test is exercised.
   private func tap(_ title: String) throws {
     let target = try find(title)
-    let rect = target.frame
+    // A restored map rebuilds its projected touch targets. If the old element
+    // disappeared between discovery and the geometry read, resolve the new
+    // frame before sending the single touch. Never repeat an action.
+    let rect: CGRect
+    if let current = try? target.snapshot() {
+      rect = current.frame
+    } else {
+      rect = try find(title).snapshot().frame
+    }
+    XCTAssertFalse(rect.isEmpty, title)
     let point = CGPoint(x: rect.midX, y: rect.midY)
     XCTAssertTrue(app.frame.contains(point), title)
     let origin = app.coordinate(withNormalizedOffset: .zero)
@@ -137,6 +146,8 @@ final class GameCheck: XCTestCase {
   func testHandWashAndParking() throws {
     try launch()
     try tap(map)
+    _ = try find("泡泡洗车房", timeout: 90)
+    shot("harbour-map")
     try tap("泡泡洗车房")
     let sponge = "海绵，擦出泡沫"
     let shower = "花洒，冲洗车身"

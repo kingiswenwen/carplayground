@@ -6,6 +6,7 @@ import skyUrl from './assets/horizon.webp';
 import patchesUrl from './assets/surfaces.webp';
 import harbourUrl from './assets/harbour.glb?url';
 import transitUrl from './assets/transit.glb?url';
+import miniaturesUrl from './assets/island-cars.glb?url';
 import coachUrl from './assets/pickup.glb?url';
 import {loadModelBytes} from '../../three/model-bytes';
 
@@ -104,7 +105,31 @@ async function busParts() {
     throw error;
   }
 }
-export async function workshop(buses = false) {
+let scaleModels: Promise<ArrayBuffer> | undefined;
+async function islandFleet() {
+  const bytes = (scaleModels ??= sceneBytes('island-cars.glb', miniaturesUrl));
+  try {
+    const miniature = await parse(await bytes);
+    const coaches = new T.Group();
+    for (const name of ['Coach', 'Shuttle']) {
+      const part = miniature.getObjectByName(name);
+      if (!part) throw Error('Missing miniature ' + name);
+      coaches.add(part);
+    }
+    return {miniature, coaches};
+  } catch (e) {
+    if (scaleModels === bytes) scaleModels = undefined;
+    throw e;
+  }
+}
+
+export async function workshop(buses = false, map = false) {
+  if (map) {
+    // These copies are only a few centimetres across on the twelve islands.
+    // Do not clone full vehicle interiors or individual tread blocks per island.
+    const [[sky, atlas, , harbour], {miniature, coaches}] = await Promise.all([materials(), islandFleet()]);
+    return new Kit(sky, atlas, miniature, await parse(harbour), coaches, true);
+  }
   const [[sky, atlas, glb, harbour], fleet] = await Promise.all([
     materials(),
     buses ? busParts() : undefined,
@@ -158,6 +183,7 @@ export class Kit {
     readonly pickup: T.Group,
     readonly landmarks: T.Group,
     readonly transit: T.Group,
+    readonly miniature = false,
   ) {
     this.sky = new T.Texture(sky);
     this.sky.colorSpace = T.SRGBColorSpace;
@@ -346,6 +372,7 @@ export class Kit {
     rz = 0,
     steps = 2,
   ) => {
+    if (this.miniature) steps = Math.min(steps, 1);
     const key = 'b' + [w, h, d, r, steps].join();
     const geo = this.define(key, () =>
       r
@@ -366,7 +393,11 @@ export class Kit {
     detail = true,
   ) => {
     const geo = this.define(detail ? 'sphere' : 'stone', () =>
-      detail ? new T.SphereGeometry(1, 20, 14) : new T.IcosahedronGeometry(1, 1),
+      detail
+        ? this.miniature
+          ? new T.SphereGeometry(1, 12, 8)
+          : new T.SphereGeometry(1, 20, 14)
+        : new T.IcosahedronGeometry(1, 1),
     );
     const mesh = this.put(g, geo, m, x, y, z);
     mesh.scale.set(w, h, d);
@@ -386,13 +417,16 @@ export class Kit {
     rt = r,
     n = 28,
   ) => {
+    if (this.miniature) n = Math.min(n, 16);
     const geo = this.define('c' + [r, h, rt, n].join(), () => new T.CylinderGeometry(rt, r, h, n));
     return this.put(g, geo, m, x, y, z, rx, ry, rz);
   };
   ring = (g: T.Object3D, x: number, y: number, z: number, r: number, t: number, m: Paint, rx = 0, ry = 0) => {
     return this.put(
       g,
-      this.define('r' + [r, t].join(), () => new T.TorusGeometry(r, t, 9, 36)),
+      this.define('r' + [r, t].join(), () =>
+        this.miniature ? new T.TorusGeometry(r, t, 5, 20) : new T.TorusGeometry(r, t, 9, 36),
+      ),
       m,
       x,
       y,

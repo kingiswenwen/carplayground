@@ -188,6 +188,23 @@ describe('Content, resource and storage contracts', () => {
     const extent = mesh.listPrimitives().map((p) => p.getAttribute('POSITION')!.getMax([])[1]);
     expect(Math.max(...extent)).toBeCloseTo(0.486, 2);
   });
+  it('keeps the mobile island fleet light without changing the full-size vehicle rigs', async () => {
+    const bytes = readFileSync('src/game/valley/assets/island-cars.glb');
+    expect(bytes.byteLength).toBeLessThan(512 * 1024);
+    const asset = await new NodeIO().registerExtensions([KHRMaterialsClearcoat]).readBinary(bytes);
+    const children = asset.getRoot().listNodes();
+    expect(children.map((n) => n.getName()).sort()).toEqual(['Coach', 'Shuttle', 'bed', 'shell', 'wheel']);
+    const parts = (key: string) =>
+      children
+        .find((n) => n.getName() === key)!
+        .getMesh()!
+        .listPrimitives();
+    const faces = (key: string) => parts(key).reduce((sum, p) => sum + p.getIndices()!.getCount() / 3, 0);
+    expect(faces('shell') + faces('bed') + 4 * faces('wheel')).toBeLessThan(12000);
+    const tyre = parts('wheel').filter((p) => p.getMaterial()?.getName() === 'Rubber');
+    expect(Math.max(...tyre.map((p) => p.getAttribute('POSITION')!.getMax([])[1]))).toBeCloseTo(0.486, 1);
+    expect(Math.min(...tyre.map((p) => p.getAttribute('POSITION')!.getMin([])[1]))).toBeCloseTo(-0.486, 1);
+  });
   it('keeps paint with the chosen car, and an explicit reset touches only valley data', () => {
     const db = new Map<string, string>();
     vi.stubGlobal('localStorage', {

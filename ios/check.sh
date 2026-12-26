@@ -7,7 +7,7 @@ from pathlib import Path
 
 site = Path('Site')
 entry = (site/'index.html').read_text(encoding='utf-8')
-if 'src="./assets/' not in entry or not all(any((site/'assets/valley').glob(name+'-*.glb')) for name in ('pickup','harbour','transit')):
+if 'src="./assets/' not in entry or not all(any((site/'assets/valley').glob(name+'-*.glb')) for name in ('pickup','harbour','transit','island-cars')):
     raise SystemExit('Run npx tsx ios/prepare.mts to build the 3D town')
 models = json.loads(Path('../content/vehicle-models.json').read_text())
 if not models or len({m['id'] for m in models}) != len(models):

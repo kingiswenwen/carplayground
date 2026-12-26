@@ -98,7 +98,7 @@ export async function verifyPackage(packageDirectory) {
     });
     const valleyMedia=appIds.some(id=>{
       const prefix=`releases/${id}/assets/valley/`;
-      return filename.startsWith(prefix) && /^(?:(?:horizon|surfaces|pickup-front|bay-base)-[\w-]{8}\.webp|(?:pickup|harbour|transit)-[\w-]{8}\.glb|toys-[\w-]{8}\.mp3)$/.test(filename.slice(prefix.length));
+      return filename.startsWith(prefix) && /^(?:(?:horizon|surfaces|pickup-front|bay-base)-[\w-]{8}\.webp|(?:pickup|harbour|transit|island-cars)-[\w-]{8}\.glb|toys-[\w-]{8}\.mp3)$/.test(filename.slice(prefix.length));
     });
     if(!allowed&&!modelPart&&!storyMedia&&!voiceMedia&&!townArt&&!valleyMedia)throw Error(`发布包包含非网页交付文件：${filename}`);
   }

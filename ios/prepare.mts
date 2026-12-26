@@ -18,7 +18,7 @@ try {
   const index = await readFile(path.join(next,'index.html'), 'utf8');
   if (!/src="\.\/assets\/[^"]+\.js"/.test(index)) throw new Error('Expected a local web build');
   const assets = await readdir(path.join(next, 'assets', 'valley'));
-  for (const model of ['pickup','transit','harbour']) {
+  for (const model of ['pickup','transit','harbour','island-cars']) {
     if(!assets.some(name=>name.startsWith(model+'-')&&name.endsWith('.glb'))) throw new Error('Missing 3D assembly: '+model);
   }
   for (const name of await readdir(next)) {
