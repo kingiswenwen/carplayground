@@ -1,4 +1,5 @@
 import {useEffect} from 'react';
+import {useTouchButton} from '../../hooks/useTouchButton';
 import {Settings, Volume2, VolumeX} from 'lucide-react';
 import {Insignia, Token} from './Insignia';
 import {overlook, quay} from './coast';
@@ -91,6 +92,9 @@ export function WelcomeControls({
   const open = (destination: 'motors' | 'fork' | 'atlas') => {
     window.location.hash = href(destination, model);
   };
+  const motors = useTouchButton(() => open('motors'));
+  const start = useTouchButton(() => open('fork'));
+  const map = useTouchButton(() => open('atlas'));
   return (
     <div className="harbour-menu">
       <Insignia />
@@ -111,18 +115,18 @@ export function WelcomeControls({
         <span>讲故事</span>
       </a>
       <nav className="departure" aria-label="汽车小镇">
-        <button type="button" className="token-button" data-caption="选车" onClick={() => open('motors')} aria-label="挑一辆车">
+        <button type="button" className="token-button" data-caption="选车" {...motors} aria-label="挑一辆车">
           <Token kind="cars" />
         </button>
         <button
           type="button"
           className="token-button depart" data-caption="出发"
-          onClick={() => open('fork')}
+          {...start}
           aria-label="出发去小镇"
         >
           <Token kind="go" />
         </button>
-        <button type="button" className="token-button" data-caption="地图" onClick={() => open('atlas')} aria-label="小镇地图">
+        <button type="button" className="token-button" data-caption="地图" {...map} aria-label="小镇地图">
           <Token kind="map" />
         </button>
       </nav>
