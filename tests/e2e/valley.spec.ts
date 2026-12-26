@@ -138,6 +138,8 @@ test('自由兜风仅在选择跟车驾驶后响应踏板，换回原镜头松�
   await page.mouse.down();
   try {
     await state(page, {manual: true, moving: true});
+    // Speed can be nonzero one frame before the rounded position changes.
+    await expect.poll(() => c.evaluate((el) => JSON.parse(el.dataset.sceneState!).x)).toBeGreaterThan(0);
   } finally {
     await page.mouse.up();
   }
