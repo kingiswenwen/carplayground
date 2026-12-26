@@ -1,4 +1,4 @@
-import {lazy, Suspense, useLayoutEffect, useRef, useState, type ReactNode} from 'react';
+import {lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type ReactNode} from 'react';
 import {
   Camera,
   Aperture,
@@ -170,6 +170,15 @@ export function VehicleViews({carId, children, choose, order, openPicker}: Viewe
     if (revision.current === rev) saveShot(saved ? 'saved' : 'error');
   };
   const [attempt, setAttempt] = useState(0);
+  const [retry, setRetry] = useState<{id: string; phase: 'waiting' | 'reduced'} | null>(null);
+  const rebuild = retry?.id === carId ? retry.phase : 'normal';
+  useEffect(() => {
+    if (rebuild !== 'waiting') return;
+    // Leave time for WebKit to reclaim the old surface. A second failure
+    // leaves the usual retry button available.
+    const timer = setTimeout(() => setRetry({id: carId, phase: 'reduced'}), 580);
+    return () => clearTimeout(timer);
+  }, [rebuild, carId]);
   const [zoom, setZoom] = useState(100);
   const failed = (!spec && carId !== originalToy) || failedCar === carId;
   const original = spec && /^#[0-9a-f]{6}$/i.test(spec.color) ? spec.color : '#ffb119';
@@ -197,9 +206,18 @@ export function VehicleViews({carId, children, choose, order, openPicker}: Viewe
     setFailedCar('');
     setPaint(factoryPaint(carId));
     setAttempt(0);
+    setRetry(null);
     setZoom(100);
   }, [carId]);
   const poster = <MotorPrint id={carId} key={carId} poster />;
+  const loading = (
+    <div className="vehicle-stage" data-ready="false">
+      {poster}
+      <span className="stage-loading" aria-hidden="true">
+        <LoaderCircle />
+      </span>
+    </div>
+  );
   const openPaint = (next: boolean) => {
     adjust(false);
     openPalette(next);
@@ -217,26 +235,21 @@ export function VehicleViews({carId, children, choose, order, openPicker}: Viewe
       <div className="vehicle-frame">
         {failed ? (
           poster
+        ) : rebuild === 'waiting' ? (
+          loading
         ) : (
-          <Suspense
-            fallback={
-              <div className="vehicle-stage" data-ready="false">
-                {poster}
-                <span className="stage-loading" aria-hidden="true">
-                  <LoaderCircle />
-                </span>
-              </div>
-            }
-          >
+          <Suspense fallback={loading}>
             <Model
-              key={attempt}
+              key={attempt + rebuild}
+              recovery={rebuild === 'reduced'}
               carId={carId}
               paint={paint}
               actionsRef={view}
               onZoom={setZoom}
-              onUnavailable={() => {
-                setFailedCar(carId);
+              onUnavailable={(recoverable) => {
                 setReadyCar('');
+                if (recoverable && rebuild === 'normal') setRetry({id: carId, phase: 'waiting'});
+                else setFailedCar(carId);
               }}
               onReady={() => setReadyCar(carId)}
             />
@@ -255,6 +268,7 @@ export function VehicleViews({carId, children, choose, order, openPicker}: Viewe
               setFailedCar('');
               setReadyCar('');
               setZoom(100);
+              setRetry(null);
               setAttempt((value) => value + 1);
             }}
           >

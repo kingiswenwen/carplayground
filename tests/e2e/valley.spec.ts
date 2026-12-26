@@ -196,6 +196,82 @@ test.describe('触屏车库', () => {
     await scene(page, 'atlas');
     await expect(action(page, 'visit-D02')).toHaveCount(1);
   });
+  test('从开场挑车时首次分配画布失败，自动重建同一辆小镇皮卡', async ({page}) => {
+    test.setTimeout(180000);
+    await page.goto('/#/explore');
+    await scene(page, 'welcome');
+    await page.evaluate(() => {
+      const proto = HTMLCanvasElement.prototype;
+      const get = proto.getContext;
+      let refused: HTMLCanvasElement | undefined;
+      Reflect.set(proto, 'getContext', function (this: HTMLCanvasElement, type: string, ...args: unknown[]) {
+        if (type.startsWith('webgl') && location.hash.startsWith('#/explore/motors')) {
+          refused ??= this;
+          if (this === refused) return null;
+          document.documentElement.dataset.newCanvas = 'true';
+          proto.getContext = get;
+        }
+        return Reflect.apply(get, this, [type, ...args]);
+      });
+    });
+    await page.getByRole('button', {name: '挑一辆车', exact: true}).tap();
+    const stage = page.locator('canvas.vehicle-webgl[data-ready=true]');
+    await expect(stage).toHaveAttribute('data-car', 'pickup', {timeout: 60000});
+    await expect(page.locator('html')).toHaveAttribute('data-new-canvas', 'true');
+    await expect(page.getByRole('button', {name: '放大车模'})).toBeEnabled();
+    await expect(page.getByRole('button', {name: '重试立体模型'})).toHaveCount(0);
+    await expect(page.locator('canvas.vehicle-webgl')).toHaveCount(1);
+  });
+
+  test('开场进入车库先释放旧画布，选车和路口中断后只自动恢复一次', async ({page}) => {
+    test.setTimeout(300000);
+    await page.addInitScript((coat) => {
+      localStorage.setItem('cartown-valley-v1/coat/CAR282', JSON.stringify(coat));
+    }, {...paintColor('#f08b2c'), finish: 'gloss'});
+    await page.goto('/#/explore?car=CAR282');
+    const home = await scene(page, 'welcome');
+    await expect(home).toHaveAttribute('data-model', 'CAR282');
+    await home.evaluate((node) => {
+      const previous = (node as HTMLCanvasElement).getContext('webgl2')!;
+      const proto = HTMLCanvasElement.prototype;
+      const get = proto.getContext;
+      Reflect.set(proto, 'getContext', function (this: HTMLCanvasElement, type: string, ...args: unknown[]) {
+        if (type === 'webgl2' && this !== node) {
+          document.documentElement.dataset.oldReleased = String(previous.isContextLost());
+          proto.getContext = get;
+        }
+        return Reflect.apply(get, this, [type, ...args]);
+      });
+    });
+    await page.getByRole('button', {name: '挑一辆车', exact: true}).tap();
+    const studio = page.locator('canvas.vehicle-webgl[data-ready=true]');
+    const checkCar = async () => {
+      await expect(studio).toHaveAttribute('data-car', 'CAR282', {timeout: 60000});
+      await expect(studio).toHaveAttribute('data-paint', '#f08b2c');
+      await expect(page.locator('canvas.vehicle-webgl')).toHaveCount(1);
+    };
+    await checkCar();
+    await expect(page.locator('html')).toHaveAttribute('data-old-released', 'true');
+    const first = await studio.elementHandle();
+    await studio.dispatchEvent('webglcontextlost');
+    await expect.poll(() => first!.evaluate((el) => el.isConnected)).toBe(false);
+    await checkCar();
+    await expect(studio).toHaveAttribute('data-quality', 'simple');
+    await studio.dispatchEvent('webglcontextlost');
+    const retry = page.getByRole('button', {name: '重试立体模型'});
+    await expect(retry).toBeVisible({timeout: 15000});
+    await expect(studio).toHaveCount(0);
+    await retry.tap();
+    await checkCar();
+    await page.getByRole('link', {name: '开这辆车出发'}).tap();
+    const fork = await scene(page, 'fork');
+    await fork.dispatchEvent('webglcontextlost');
+    const rebuilt = page.locator('canvas.valley-play[data-render-mode=recovery][data-ready=true]');
+    await expect(rebuilt).toHaveAttribute('data-model', 'CAR282', {timeout: 60000});
+    await expect(action(page, 'river')).toBeInViewport({timeout: 20000});
+    await expect(page.locator('canvas')).toHaveCount(1);
+  });
+
   test('iPad 尺寸的换车箭头轻触一次只走一格，滑出取消，键盘仍可用', async ({page}) => {
     test.setTimeout(120000);
     await page.setViewportSize({width: 1032, height: 1376});

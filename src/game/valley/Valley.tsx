@@ -54,7 +54,7 @@ import type {TownLeaveGuard} from '../../hooks/useTownNavigation';
 import {activityFor, isToy, tickets, type ToyId} from '../playroom/shelf';
 import {rememberStoryPlay} from '../../services/pending-story-progress';
 import type {StoryPlay} from '../v2/story-workshop';
-import {commit, href, readTrip, originalToy, saveValue, type LocationId} from './trip';
+import {commit, href, readTrip, originalToy, routeToValley, saveValue, type LocationId} from './trip';
 import {workshop} from './kit';
 import {World, type Renderer, acquireRenderer, releaseRenderer} from './world';
 import {creek} from './creek';
@@ -154,7 +154,7 @@ export function Valley(props: Props) {
       key={attempt + String(recovery)}
       {...props}
       recovery={recovery}
-      onMapFailure={() => recover(attempt)}
+      onEntryFailure={() => recover(attempt)}
       restart={() => replay((n) => n + 1)}
     />
   );
@@ -174,8 +174,8 @@ function Visit({
   beforeLeave,
   restart,
   recovery,
-  onMapFailure,
-}: Props & {restart: () => void; recovery: boolean; onMapFailure: () => void}) {
+  onEntryFailure,
+}: Props & {restart: () => void; recovery: boolean; onEntryFailure: () => void}) {
   const [trip] = useState(() => readTrip(selected));
   const canvas = useRef<HTMLDivElement>(null),
     keys = useRef<HTMLDivElement>(null);
@@ -277,7 +277,9 @@ function Visit({
       beforeLeave.current = null;
     };
   }, [beforeLeave, leave, family]);
-  useEffect(() => {
+  // A showroom can allocate its WebGL canvas in a layout effect. Release the
+  // departing town surface during unmount, before that allocation happens.
+  useLayoutEffect(() => {
     if (error) return;
     let live = true,
       broken = false,
@@ -287,9 +289,10 @@ function Visit({
       if (!live || broken) return;
       broken = true;
       setReady(false);
-      // A whole map is reconstructible from its URL, including the chosen
-      // car and district. Rebuild it once with a fresh, smaller GPU surface.
-      if (id === 'atlas' && !recovery && r) onMapFailure();
+      // These three navigation scenes can be rebuilt from the route and the
+      // selected car. Never restart an unfinished activity behind the player.
+      const entry = id === 'welcome' || id === 'fork' || id === 'atlas';
+      if (entry && !recovery) onEntryFailure();
       else setError(true);
     };
     async function start() {
@@ -416,7 +419,10 @@ function Visit({
       clearTimeout(hold.current);
       w?.dispose();
       if (w) sound.dispose();
-      if (r) releaseRenderer(r, broken);
+      if (r) {
+        const next = window.location.hash.slice(1).split('?')[0];
+        releaseRenderer(r, broken || !routeToValley(next));
+      }
       instance.current = null;
     };
   }, [error]);

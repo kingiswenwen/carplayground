@@ -12,7 +12,7 @@ import {vehicleModel} from '../domain/vehicle-models';
 import {displayPose, studioModel, turntablePickup} from './motor-show';
 import {workshop, type Kit} from '../game/valley/kit';
 import {pavilion} from '../game/valley/pavilion';
-import {factoryPaint} from '../game/valley/trip';
+import {factoryPaint, originalToy} from '../game/valley/trip';
 import {disposeModel, fitRoadVehicle} from './model';
 import {studioFloor, budgetStudioTextures} from './studio';
 import {vehicleSurface} from './vehicle-surface';
@@ -66,16 +66,22 @@ export class VehicleRenderer {
   constructor(
     private box: HTMLDivElement,
     private onReady: (carId: string) => void,
-    private onUnavailable: () => void,
+    private onUnavailable: (recoverable: boolean) => void,
     private onZoom: (percent: number) => void,
+    recovery = false,
   ) {
-    this.renderer = new T.WebGLRenderer({antialias: true, alpha: true, powerPreference: 'high-performance'});
+    this.renderer = new T.WebGLRenderer({
+      antialias: !recovery,
+      alpha: true,
+      powerPreference: recovery ? 'low-power' : 'high-performance',
+    });
     const renderer = this.renderer,
       canvas = renderer.domElement;
     const gl = renderer.getContext(),
       debug = gl.getExtension('WEBGL_debug_renderer_info');
     const software =
-      !!debug && /swiftshader|llvmpipe|software/i.test(gl.getParameter(debug.UNMASKED_RENDERER_WEBGL));
+      recovery ||
+      (!!debug && /swiftshader|llvmpipe|software/i.test(gl.getParameter(debug.UNMASKED_RENDERER_WEBGL)));
     // Keep the real mesh and authored textures. Software GPUs use a lighter
     // studio and input-driven frames instead of spending seconds on inertia.
     this.software = software;
@@ -218,7 +224,7 @@ export class VehicleRenderer {
     const abort = new AbortController();
     this.abort = abort;
     this.timer = setTimeout(() => {
-      if (epoch === this.epoch) this.fail();
+      if (epoch === this.epoch) this.fail(this.carId === originalToy);
     }, 30000);
     try {
       // Fetch before compiling the studio, so transport errors recover promptly.
@@ -329,13 +335,15 @@ export class VehicleRenderer {
     } catch (error) {
       if (this.disposed || epoch !== this.epoch) return;
       console.warn('车辆模型未能打开', error);
-      this.fail();
+      // A failed catalogue download or checksum needs explicit user action.
+      // The built-in pickup can be rebuilt from already loaded town assets.
+      this.fail(this.carId === originalToy || this.renderer.getContext().isContextLost());
     }
   }
-  private fail() {
+  private fail(recoverable = false) {
     if (this.disposed) return;
     this.dispose();
-    this.onUnavailable();
+    this.onUnavailable(recoverable);
   }
   setPaint(paint: ShowroomPaint | null) {
     const canvas = this.renderer.domElement,
@@ -562,7 +570,7 @@ export class VehicleRenderer {
   };
   private lost = (event: Event) => {
     event.preventDefault();
-    this.fail();
+    this.fail(true);
   };
   private render = () => {
     if (this.disposed) return;
@@ -600,7 +608,11 @@ export class VehicleRenderer {
         try {
           this.renderer.render(this.scene, this.camera);
         } catch {
-          this.fail();
+          this.fail(true);
+          return;
+        }
+        if (this.first && this.renderer.getContext().isContextLost()) {
+          this.fail(true);
           return;
         }
         const canvas = this.renderer.domElement,
