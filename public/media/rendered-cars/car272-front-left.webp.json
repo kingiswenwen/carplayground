@@ -1,4 +1,6 @@
 {
   "prompt": "Origin: programmatic Three.js model render. Rendered from the independently credited model CAR272. Nieve5677; CC BY 4.0. https://sketchfab.com/3d-models/ford-corcel-ii-68ebd70c5c8b4d0bb4f613343a926361",
-  "createdAt": "2026-12-13T12:49:14.287Z"
+  "createdAt": "2026-12-26T11:39:04.062Z",
+  "renderer": "CarTown frameMiniature",
+  "modelSha256": "e945b53a3729496c74d6b3af8c6f62f7fafe395a1e4838b0419ba26a6f55dc02"
 }

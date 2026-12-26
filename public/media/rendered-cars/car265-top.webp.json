@@ -1,4 +1,6 @@
 {
   "prompt": "Origin: programmatic Three.js model render. Rendered from the independently credited model CAR265. Alucardx24; CC BY 4.0. https://sketchfab.com/3d-models/suzuki-s-cross-gris-claro-dbcb4f3a32254017812904e39b2b2fc0",
-  "createdAt": "2026-12-13T12:44:02.117Z"
+  "createdAt": "2026-12-26T11:39:03.154Z",
+  "renderer": "CarTown Three.js / top",
+  "modelSha256": "62c5fabc39089ad8e806c65d7aea2c84f0292f7b747336f494b5f4d4dcecb0af"
 }

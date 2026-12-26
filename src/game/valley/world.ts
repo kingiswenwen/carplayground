@@ -1,3 +1,7 @@
+import type {Jump} from './ramp';
+import type {Clue} from '../../domain/experiments';
+import {isCue, type Cue, type SpokenCue} from '../../domain/discovery';
+import type {Steering} from './driving';
 import {Lens} from './lens';
 import * as T from 'three';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
@@ -10,6 +14,9 @@ import {field} from './meadow';
 export type Screen = {x: number; y: number};
 export type Pose = [distance: number, yaw: number, elevation: number, tx: number, ty: number, tz: number];
 export interface Callbacks {
+  trials: (runs: Jump[]) => void;
+  clues: (values: Clue[]) => void;
+  coach: (cue: SpokenCue) => void;
   done: (note: string) => void;
   say: (note: string) => void;
   go: (id: LocationId) => void;
@@ -41,6 +48,8 @@ type Handle = {
   move?: (e: Gesture) => void;
   up?: (e: Gesture, cancelled: boolean) => void;
   tap?: () => void;
+  // A keyboard or assistive button activation has no canvas coordinates.
+  activate?: () => void;
   key?: (key: string) => void;
 };
 type Use = Handle & {button: HTMLButtonElement; pixel: Screen};
@@ -60,10 +69,13 @@ export class Renderer {
   readonly weak: boolean;
   readonly portable = window.matchMedia('(pointer:coarse)').matches || navigator.maxTouchPoints > 1;
   readonly lens?: Lens;
-  constructor(canvas: HTMLCanvasElement) {
+  constructor(
+    canvas: HTMLCanvasElement,
+    readonly recovery = false,
+  ) {
     const gpu = (this.gpu = new T.WebGLRenderer({
       canvas,
-      antialias: true,
+      antialias: !recovery,
       alpha: false,
       powerPreference: 'high-performance',
       preserveDrawingBuffer: false,
@@ -72,8 +84,9 @@ export class Renderer {
     const gl = gpu.getContext(),
       debug = gl.getExtension('WEBGL_debug_renderer_info');
     this.weak =
-      !!debug &&
-      /swiftshader|llvmpipe|software|emulator/i.test(gl.getParameter(debug.UNMASKED_RENDERER_WEBGL));
+      recovery ||
+      (!!debug &&
+        /swiftshader|llvmpipe|software|emulator/i.test(gl.getParameter(debug.UNMASKED_RENDERER_WEBGL)));
     gpu.outputColorSpace = T.SRGBColorSpace;
     gpu.toneMapping = T.NeutralToneMapping;
     gpu.toneMappingExposure = 1.02;
@@ -89,7 +102,7 @@ export class Renderer {
     edge.position.set(0, 7, -11);
     studio.add(edge);
     const pm = new T.PMREMGenerator(gpu);
-    this.env = pm.fromScene(studio, 0.045, 0.1, 100, {size: 128});
+    this.env = pm.fromScene(studio, 0.045, 0.1, 100, {size: recovery ? 32 : 128});
     pm.dispose();
     studio.dispose();
   }
@@ -110,6 +123,28 @@ export class World {
   readonly gpu: T.WebGLRenderer;
   readonly draftKey: string;
   readonly state: Memory;
+  readonly round: number;
+  fact?: Cue;
+  private returnedToBook = false;
+  /** Some toys offer an optional second experiment after the first result. */
+  experiment?: (choice: number) => void;
+  // A fact belongs to the particular playthrough, not to the storyboard.
+  remember = (cue: Cue) => {
+    this.fact ??= cue;
+  };
+  private lastClues: Clue[] = [];
+  clues = (...items: Clue[]) => {
+    if (
+      items.length === this.lastClues.length &&
+      items.every(({icon, filled, selected}, i) => {
+        const prior = this.lastClues[i];
+        return prior.icon === icon && prior.filled === filled && prior.selected === selected;
+      })
+    )
+      return;
+    this.lastClues = items;
+    this.cb.clues(items);
+  };
   readonly events = new Map<string, Use>();
   readonly ticks: ((t: number, dt: number) => void)[] = [];
   readonly beforeDraw = new Set<() => void>();
@@ -126,6 +161,14 @@ export class World {
   private lastHint = -42;
   private tip?: T.Group;
   private tipId = '';
+  readonly driver: Steering = {steer: 0, pedal: 0};
+  private inspection = false;
+  get chasing() {
+    return this.inspection && this.id === 'trail';
+  }
+  private yaw = 0;
+  private tilt = 0;
+  private zoom = 1;
   private changedAt = 0;
   aperture = 1;
   private count = 0;
@@ -162,18 +205,27 @@ export class World {
     readonly cb: Callbacks,
     readonly gentle: boolean,
     readonly story: string,
+    readonly relay = false,
   ) {
     this.gpu = r.gpu;
     this.canvas = r.gpu.domElement;
-    this.draftKey = 'places/' + id + '/' + (story || 'town') + '/' + trip.model;
+    this.draftKey = 'places/' + id + '/' + (relay ? 'relay/' : '') + (story || 'town') + '/' + trip.model;
     const v = loadValue<Memory>(this.draftKey, {});
-    this.state = typeof v === 'object' && !Array.isArray(v) ? v : {};
+    this.state = v && typeof v === 'object' && !Array.isArray(v) ? v : {};
+    this.round = Math.floor(this.read('round', 0, 0, 9999));
+    // Only restart a completed scene once its result was taken back to the book.
+    if (story && this.state.solved === true && this.state.returned === true && this.state.dirty !== true) {
+      this.round = (this.round + 1) % 10000;
+      this.state = {};
+    }
+    this.finished = !!story && this.state.solved === true && this.state.dirty !== true;
+    this.fact = isCue(this.state.fact) ? this.state.fact : undefined;
     this.scene.environment = r.env.texture;
     this.scene.environmentIntensity = 0.44;
     const night = id === 'S02' || id === 'L03';
-    field(k, this.scene, night);
-    k.sun.castShadow = true;
-    k.sun.shadow.mapSize.setScalar(r.weak || r.portable ? 1024 : 2048);
+    field(k, this.scene, night, id === 'atlas');
+    k.sun.castShadow = !r.recovery;
+    k.sun.shadow.mapSize.setScalar(r.weak || k.miniature ? 1024 : r.portable ? 1536 : 2048);
     Object.assign(k.sun.shadow.camera, {left: -11.4, right: 11.4, top: 10, bottom: -10, near: 0.2, far: 55});
     k.sun.shadow.normalBias = 0.012;
     k.sun.shadow.bias = -0.00017;
@@ -223,11 +275,42 @@ export class World {
   };
   save = () => {
     if (this.disposed) return;
-    if (this.captureState) saveValue(this.draftKey, this.captureState());
+    if (this.captureState)
+      saveValue(this.draftKey, {
+        ...this.captureState(),
+        round: this.round,
+        fact: this.fact,
+        solved: this.finished,
+        returned: this.returnedToBook,
+      });
     commit(this.trip);
     this.savedAt = this.time;
     this.needsSave = false;
   };
+  closeChapter() {
+    this.returnedToBook = true;
+    this.save();
+  }
+  // WebGL normally discards its drawing buffer between frames. Draw explicitly
+  // during the child's return gesture, never capture DOM or device content.
+  postcard() {
+    if (this.disposed || this.first || this.gpu.getContext().isContextLost()) return;
+    try {
+      const page = document.createElement('canvas');
+      const scale = Math.min(1, 560 / Math.max(this.canvas.width, this.canvas.height));
+      page.width = Math.round(this.canvas.width * scale);
+      page.height = Math.round(this.canvas.height * scale);
+      const ctx = page.getContext('2d');
+      if (!ctx) return;
+      if (this.tip) this.tip.visible = false;
+      this.gpu.render(this.scene, this.camera);
+      ctx.drawImage(this.canvas, 0, 0, page.width, page.height);
+      const data = page.toDataURL('image/jpeg', 0.81);
+      return data.length < 150000 && data.length > 1000 ? data : undefined;
+    } catch {
+      return;
+    }
+  }
   done = (message: string) => {
     this.moved();
     if (this.finished) return;
@@ -247,8 +330,34 @@ export class World {
     this.camGoal = p;
     if (!this.camCurrent || this.quiet || instant) this.camCurrent = [...p];
   };
+  // Orbit the same board used for play. Camera changes never move game pieces
+  // or touch targets. A one-tap reset restores the route's live tracking shot.
+  view = (active: boolean) => {
+    this.release(true);
+    this.inspection = active;
+    this.driver.steer = 0;
+    this.driver.pedal = 0;
+    this.yaw = this.id === 'atlas' ? -0.12 : this.portrait ? -0.232 : -0.392;
+    this.tilt = 0;
+    this.zoom = 1;
+    this.interact();
+    this.invalidate(true);
+  };
   setCamera = (snap = false, dt = 0.1) => {
-    this.aim(this.cameraPose(), snap);
+    const p = this.cameraPose();
+    if (this.inspection && !this.chasing) {
+      const map = this.id === 'atlas';
+      const elevated = p[2] > 0.51;
+      p[0] *= (map ? 1.035 : this.portrait ? 0.951 : 0.937) * this.zoom;
+      p[1] += this.yaw;
+      p[2] = clamp(
+        (elevated ? p[2] * (map ? 0.824 : 0.632) : p[2] + 0.179) + this.tilt,
+        map ? 0.454 : 0.17,
+        1.37,
+      );
+      if (!map && elevated) p[4] += 0.345;
+    }
+    this.aim(p, snap);
     const q = this.camCurrent!,
       goal = this.camGoal!;
     if (!snap && !this.quiet)
@@ -304,7 +413,7 @@ export class World {
     button.onclick = () => {
       if (!this.paused && !button.disabled) {
         this.interact();
-        use.tap?.();
+        (use.activate ?? use.tap)?.();
         this.moved();
       }
     };
@@ -377,8 +486,12 @@ export class World {
               return true;
             });
       const size = u.radius === 0 ? 0 : max(this.gentle ? 29 : 23, u.radius || 0);
-      if (exact || dist < size)
-        hits.push({u, rank: (u.priority || 0) * 200 + (exact ? 90 : 0) - min(dist, 173) * 0.475});
+      if (exact || dist < size) {
+        // A large grab radius is helpful for drags. It shouldn't steal a tap
+        // centred on a second control when two props project close together.
+        const centre = dist < 9 ? 1600 : 0;
+        hits.push({u, rank: centre + (u.priority || 0) * 200 + (exact ? 90 : 0) - min(dist, 173) * 0.475});
+      }
     }
     return hits.sort((a, b) => b.rank - a.rank)[0]?.u;
   };
@@ -415,7 +528,11 @@ export class World {
     g.old = g.p;
     g.p = p;
     g.drag ||= Math.hypot(p.x - g.first.x, p.y - g.first.y) > 5;
-    if (g.drag) c.target?.move?.(g);
+    if (g.drag && this.inspection && !this.chasing && !c.target) {
+      this.yaw = clamp(this.yaw - ((g.p.x - g.old.x) * 2.38) / this.width, -1.23, 1.23);
+      this.tilt = clamp(this.tilt + ((g.p.y - g.old.y) * 1.75) / this.height, -0.58, 0.92);
+      this.setCamera(true);
+    } else if (g.drag) c.target?.move?.(g);
     this.interact();
   };
   private up = (ev: PointerEvent) => {
@@ -456,21 +573,40 @@ export class World {
   };
   private resolution = () => {
     const {width: w, height: h} = this;
-    const dpr =
-      min(
-        devicePixelRatio || 1,
-        this.r.weak ? 1 : 2,
-        Math.sqrt((this.r.weak ? 780000 : this.r.portable ? 1290000 : 2290000) / (w * h)),
-      ) * this.quality;
+    const pixels = this.r.recovery
+      ? 580000
+      : this.r.weak
+        ? 780000
+        : this.k.miniature
+          ? 1220000
+          : this.r.portable
+            ? 1740000
+            : 2590000;
+    const dpr = min(devicePixelRatio || 1, this.r.weak ? 1 : 2, Math.sqrt(pixels / (w * h))) * this.quality;
     this.gpu.setPixelRatio(dpr);
     this.gpu.setSize(w, h, false);
   };
   start() {
     this.canvas.dataset.place = this.id;
+    this.canvas.dataset.renderMode = this.r.recovery
+      ? 'recovery'
+      : this.k.miniature
+        ? 'miniature'
+        : 'standard';
     this.canvas.dataset.model = this.trip.model;
     const opts = {signal: this.stopSignal.signal};
     this.canvas.addEventListener('pointerdown', this.down, opts);
     this.canvas.addEventListener('pointermove', this.move, opts);
+    this.canvas.addEventListener(
+      'wheel',
+      (e) => {
+        if (!this.inspection || this.chasing || this.grab || this.paused) return;
+        e.preventDefault();
+        this.zoom = clamp(this.zoom * Math.exp(clamp(e.deltaY, -90, 90) * 0.0014), 0.762, 1.326);
+        this.interact();
+      },
+      {...opts, passive: false},
+    );
     for (const evt of ['pointerup', 'pointercancel', 'lostpointercapture'] as const)
       this.canvas.addEventListener(evt, this.up, opts);
     this.canvas.addEventListener('contextmenu', (e) => e.preventDefault(), opts);
@@ -585,7 +721,12 @@ export class World {
     if (this.disposed || this.asleep || this.paused) return;
     const elapsed = (now - this.last) * 0.001;
     const slow = !this.grab && this.time - this.changedAt > 0.9 && this.idle > 1.25;
-    if (!this.first && slow && !this.updated && elapsed < (this.quiet ? 0.078 : 0.03)) {
+    if (
+      !this.first &&
+      !this.updated &&
+      (slow || this.k.miniature) &&
+      elapsed < (this.quiet ? 0.078 : this.k.miniature ? 0.04 : 0.03)
+    ) {
       this.wake();
       return;
     }
@@ -604,13 +745,18 @@ export class World {
         const gpu = this.gpu;
         gpu.shadowMap.needsUpdate = this.first || this.dirtyShadow;
         const info =
-          this.r.lens && this.quality > 0.73
+          this.r.lens && this.quality > 0.73 && !this.k.miniature
             ? this.r.lens.render(this.scene, this.camera, this.camCurrent![0], this.aperture)
             : (gpu.render(this.scene, this.camera), gpu.info.render);
         this.dirtyShadow = this.updated = false;
         this.sync();
         this.canvas.dataset.viewport = this.width + 'x' + this.height;
+        this.canvas.dataset.view = this.inspection ? 'orbit' : 'play';
         if (this.first) {
+          if (gpu.getContext().isContextLost()) {
+            this.cb.error();
+            return;
+          }
           this.canvas.dataset.ready = 'true';
           this.first = false;
         }
@@ -681,24 +827,29 @@ function destroy(engine: Renderer) {
   engine.dispose();
   engine.gpu.forceContextLoss();
 }
-export function acquireRenderer(host: HTMLDivElement, title: string) {
+export function acquireRenderer(host: HTMLDivElement, title: string, recovery = false) {
   clearTimeout(idle);
-  if (parked?.gpu.getContext().isContextLost()) {
+  if (parked && (recovery || parked.gpu.getContext().isContextLost())) {
     destroy(parked);
     parked = undefined;
   }
-  const r = parked ?? new Renderer(document.createElement('canvas'));
+  const r = parked ?? new Renderer(document.createElement('canvas'), recovery);
   parked = undefined;
   const dom = r.gpu.domElement;
   for (const key of Object.keys(dom.dataset)) delete dom.dataset[key];
   dom.className = 'valley-play';
+  dom.removeAttribute('tabindex');
   dom.setAttribute('role', 'img');
   dom.setAttribute('aria-label', title);
   host.replaceChildren(dom);
   return r;
 }
-export function releaseRenderer(engine: Renderer) {
+export function releaseRenderer(engine: Renderer, broken = false) {
   engine.gpu.domElement.remove();
+  if (broken || engine.recovery || engine.gpu.getContext().isContextLost()) {
+    destroy(engine);
+    return;
+  }
   if (parked && parked !== engine) destroy(parked);
   parked = engine;
   clearTimeout(idle);

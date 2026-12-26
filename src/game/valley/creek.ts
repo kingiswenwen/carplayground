@@ -1,5 +1,7 @@
+import {clue} from '../../domain/experiments';
 import {carry} from './journey';
 
+import {riverQuay} from './riverside';
 import {drawbridge} from './drawbridge';
 import {riverBank} from './water';
 import {friend} from './friends';
@@ -91,7 +93,7 @@ export function motorAlongBridge(w: World, car: Motor, x: number) {
 }
 export function bridgeGuest(w: World, car: Motor, initial: boolean) {
   const {k, scene} = w;
-  const actor = friend(k, scene),
+  const actor = friend(k, scene, 'bear', w.id === 'H02' ? 'engineer' : 'hiker'),
     shade = k.ao(scene, 5.68, 0.034, -0.82, 1.6, 1.27, 0.61);
   shade.visible = w.id !== 'T03';
   let ride = initial && w.state.delivered !== true,
@@ -120,6 +122,7 @@ export function bridgeGuest(w: World, car: Motor, initial: boolean) {
       done = true;
       // A pause or navigation can save the trip during the dismount animation.
       if (!w.story) w.trip.guest = false;
+      w.cb.coach('bearHome');
       w.say('小熊到家了');
       w.cb.ring('snap');
     }
@@ -133,7 +136,10 @@ export function bridgeGuest(w: World, car: Motor, initial: boolean) {
         if (!w.story) w.trip.guest = ride;
         gettingOn = 0;
         w.moved();
-        if (ride) w.say('小熊已经上车，可以回家了');
+        if (ride) {
+          w.cb.coach('bearRide');
+          w.say('小熊已经上车，可以回家了');
+        }
       }
       w.invalidate(true);
     } else if (ride) point.copy(h);
@@ -177,6 +183,7 @@ export async function creek(w: World) {
   const {k, scene} = w;
   riverBank(w);
   const bridge = drawbridge(k, scene);
+  const signal = riverQuay(w);
   const car = await player(w, 0.917);
   const {arms, tug, wheel} = bridge;
   carry(w, car);
@@ -203,7 +210,7 @@ export async function creek(w: World) {
     lastAngle = 0,
     arc = 0,
     vertical = false;
-  let answered = false;
+  let answered = w.state.arrived === true;
   w.cameraPose = () => {
     const p = shoreCamera(w, guard.car, cam);
     if (w.portrait) p[2] = 1.156 + 0.195 * clamp(guard.degree / 62, 0, 1);
@@ -219,8 +226,17 @@ export async function creek(w: World) {
     passes: boatPass,
     arrived: answered,
   });
+  const status = () => w.clues(clue('boat', boatPass > 0), clue('car', answered));
+  status();
+  if (guest.delivered) w.cb.coach('bearHome');
+  else if (guest.riding) w.cb.coach('bearRide');
+  else if (floating(guard.boat)) w.cb.coach('boatWait');
+  else if (guard.degree > 0) w.cb.coach('lowerBridge');
+  else if (guard.car > 5.17) w.cb.coach('carClear');
+  else if (boatPass) w.cb.coach('bridgeReady');
   const motorBlocked = () => occupied(guard.car, guard.reach);
   const block = (msg: string) => {
+    w.cb.coach(motorBlocked() ? 'carOnBridge' : floating(guard.boat) ? 'boatWait' : 'lowerBridge');
     w.say(msg);
     w.cb.ring('stop');
     shake = w.time;
@@ -403,10 +419,14 @@ export async function creek(w: World) {
     guard.degree = clearMotion(guard.degree, target, dt * (w.quiet ? 270 : 137));
     if (old !== guard.degree) {
       w.moved();
-      if (guard.degree === 0) w.cb.ring('snap');
+      if (guard.degree === 0) {
+        w.cb.ring('snap');
+        w.cb.coach(guest.riding ? 'bearRide' : 'bridgeReady');
+      }
     }
     if (guard.degree >= CLEAR && old < CLEAR) w.cb.ring('boat');
     const wiggle = shake > 0 && t - shake < 0.28 ? sin((t - shake) * 46) * 0.054 : 0;
+    signal(guard.degree, t);
     const rad = (guard.degree * PI) / 180;
     arms[0].rotation.z = rad;
     arms[1].rotation.z = -rad;
@@ -426,6 +446,8 @@ export async function creek(w: World) {
         if (incoming < 2.77 && guard.boat * direction >= 2.77) {
           boatPass++;
           w.cb.ring('boat');
+          status();
+          w.cb.coach('boatClear');
           w.say('船过去了，桥可以放下了');
         }
         if (guard.boat * direction >= 3.49) {
@@ -446,6 +468,8 @@ export async function creek(w: World) {
     guest.tick(t, guard.car, dt);
     if (!answered && guest.near) {
       answered = true;
+      status();
+      w.cb.coach(guest.delivered ? 'overBridge' : guest.riding ? 'bearRide' : 'carClear');
       w.done('小车通过了开合桥');
     }
     Object.assign(w.data, {

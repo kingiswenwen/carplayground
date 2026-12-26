@@ -14,7 +14,7 @@ export function vehicleSurface(
   if (body) return {roughness: clamp(roughness, 0.2, 0.35), metalness: clamp(metalness, 0.12, 0.48)};
   if (/tyre|tire|pneu/i.test(name) && !/rim|metal|brake/i.test(name))
     return {roughness: clamp(roughness, 0.75, 0.95), metalness: 0};
-  if (isWindow(name)) return {roughness: clamp(roughness, 0.09, 0.22), metalness: 0};
+  if (isWindow(name)) return {roughness: clamp(roughness, 0.09, 0.33), metalness: clamp(metalness, 0, 0.24)};
   if (/chrome|alumin|steel/i.test(name))
     return {roughness: clamp(roughness, 0.2, 0.45), metalness: clamp(metalness, 0.8, 1)};
   if (/plastic/i.test(name)) return {roughness: clamp(roughness, 0.45, 0.75), metalness: 0};

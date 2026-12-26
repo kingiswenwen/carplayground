@@ -1,15 +1,7 @@
+import type {Parcel} from '../../domain/experiments';
 import * as T from 'three';
 import {Kit, group, cos, sin, TAU, PI, ivory, gold, fir, scarlet, lagoon} from './kit';
 import {friend, badge} from './friends';
-export type Parcel = 'rabbit' | 'cake' | 'dinosaur' | 'ball' | 'bear' | 'apple' | 'bag' | 'water' | 'paper';
-export const errands: Record<string, Parcel[]> = {
-  E02: ['rabbit'],
-  C02: ['cake'],
-  C03: ['dinosaur', 'ball', 'bear'],
-  H01: ['apple', 'bag'],
-  L01: ['rabbit', 'water'],
-  S03: ['paper'],
-};
 export const labels = {
   rabbit: '兔子',
   cake: '草莓蛋糕',

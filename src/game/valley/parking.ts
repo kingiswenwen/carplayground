@@ -1,5 +1,8 @@
+import {parkingCue} from '../../domain/scene-voice';
+import {clue, pairIndex} from '../../domain/experiments';
 import {carry} from './journey';
-import {cabin, emblems, patio, seal, signColors} from './buildings';
+import {markingYard, parkingCourt} from './depot';
+import {emblems, patio, seal, signColors} from './buildings';
 import {World, type Gesture, type Pose} from './world';
 import {bump, coach, player, type Motor} from './motor';
 import {group, PI, vec, cos, damp, max, min, abs, clamp, sin, ivory} from './kit';
@@ -8,8 +11,12 @@ import {flag} from './friends';
 import {clearMotion} from './routines';
 
 export function parkView(w: World, approach = 0): Pose {
-  if (w.portrait) return [clamp(21.77 / w.aspect, 24.9, 54.25), -0.051, 0.692, 0, 0.911, 1.11];
-  return w.fit([21.735 - approach * 1.32, 0.101, 0.623 - 0.044 * approach, 0, 1.24, 0.57], 1.431, 1.49);
+  if (w.portrait) return [clamp(23.39 / w.aspect, 27.4, 65.735), -0.007, 0.652, 0, 0.862, 1.69];
+  return w.fit(
+    [21.691 - approach * 1.623, 0.124 - 0.146 * approach, 0.523 - 0.093 * approach, 0, 1.42, 1.072],
+    1.431,
+    1.49,
+  );
 }
 function tag(w: World, car: Motor, i: number) {
   const g = group(car.body, 0, car.roof / car.group.scale.x + 0.062, 0);
@@ -34,7 +41,7 @@ export async function parking(w: World) {
   ];
   if (!long) carry(w, cars[0]);
   patio(w, (x, z) => max(abs(x) - 7.092, abs(z - 0.9) - 8.88));
-  const halls = sizes.map((d, i) => cabin(k, scene, laneX(i), sill, i, d));
+  const {halls, beacon} = parkingCourt(w, long, night);
   const base = group(scene);
   for (let i = 0; i < 2; i++) {
     const s = i === 0 ? -1 : 1,
@@ -44,7 +51,7 @@ export async function parking(w: World) {
         k.box(base, cx + 1.349 * side, 0.015, sill + 0.413 + j * 0.475, 0.081, 0.037, 0.272, ivory, 0.014);
       }
     if (w.id === 'E01') flag(k, base, cx + 1.572 * s, sill + 0.647, 0, signColors[i]);
-    for (let q = 0; q < 9; q++) {
+    for (let q = 0; !long && q < 9; q++) {
       const a = q * 0.563 + 0.26;
       k.box(base, s * (5.353 + 0.113 * sin(q)), 0.094, -a, 0.584, 0.272, 0.512, k.rock(0xffddbc), 0.088);
       k.ball(base, s * 5.401, 0.331, -a, 0.424, 0.377, 0.351, 0x558630, false);
@@ -64,29 +71,38 @@ export async function parking(w: World) {
     }
   }
   k.bake(base);
+  // Long buses must always use the longer garage. The equally sized bays
+  // exchange their cars' badges on replay, so memorising the direction fails.
+  const destination = (i: number) => pairIndex(i, long ? 0 : w.round);
   const state = cars.map((car, i) => {
+    const home = destination(i);
     const paths = [0, 1].map((j) => road(i, j, parkingStop(car.axle, car.radius, sizes[j])));
-    const lane = Math.round(w.read('lane' + i, i, 0, 1)),
+    const lane = Math.round(w.read('lane' + i, home, 0, 1)),
       path = paths[lane],
-      p = w.read('p' + i, 0, 0, lane === i ? path.length : path.entry - 0.08);
+      p = w.read('p' + i, 0, 0, lane === home ? path.length : path.entry - 0.08);
     const pos = path.at(p);
     car.place(pos.x, pos.z, pos.yaw, 0.036);
-    const plate = tag(w, car, i);
+    const plate = tag(w, car, home);
     return {
       car,
       lane,
       paths,
       plate,
+      home,
       p,
       goal: p,
       seek: -1,
       vel: 0,
       brake: 0,
       blocked: false,
-      docked: p >= path.length - 0.017 && i === lane,
+      docked: p >= path.length - 0.017 && home === lane,
     };
   });
-  const door: number[] = state.map((s, i) => (s.lane === i && s.p > s.paths[i].entry - 0.28 ? 1 : 0));
+  const door: number[] = [0, 1].map((i) => (state[destination(i)].docked ? 1 : 0));
+  const feedback = () => w.clues(...state.map((s) => clue(s.home === 0 ? 'star' : 'leaf', s.docked)));
+  feedback();
+  const progressCue = () => parkingCue(state.filter((s) => s.docked).length, night, long, w.id === 'E01');
+  w.cb.coach(progressCue());
   let chosen = -1,
     garage = -1,
     dragging = -1,
@@ -106,7 +122,7 @@ export async function parking(w: World) {
       s.seek = -1;
       s.lane = j;
       const path = s.paths[j];
-      if (auto) s.goal = i === j ? path.length : path.entry - 0.458;
+      if (auto) s.goal = s.home === j ? path.length : path.entry - 0.458;
     }
     s.blocked = false;
     if (auto) w.cb.ring('roll');
@@ -121,6 +137,9 @@ export async function parking(w: World) {
     lastSelected = i;
     bump(w, s.car, 0.021);
     w.cb.ring('snap');
+    feedback();
+    w.remember(long ? (i === 0 ? 'longFirst' : 'shortFirst') : s.home === 0 ? 'starFirst' : 'leafFirst');
+    w.cb.coach(progressCue());
     w.say('前轮抵到挡轮块了');
     if (state.every((s) => s.docked)) w.done(night ? '两座车棚都亮起了灯' : '两辆车都已入库');
   };
@@ -129,15 +148,17 @@ export async function parking(w: World) {
     s.seek = -1;
     s.goal = 0;
     s.docked = false;
+    feedback();
     chosen = i;
     garage = -1;
+    w.cb.coach('backOut');
     w.say('小车正沿原路倒出来');
     w.cb.ring('roll');
     w.moved();
   };
   const pickCar = (i: number) => {
     const s = live(i);
-    if (s.docked || (s.p > 0.01 && s.goal === s.p && s.lane !== i && garage < 0)) {
+    if (s.docked || (s.p > 0.01 && s.goal === s.p && s.lane !== s.home && garage < 0)) {
       back(i);
       return;
     }
@@ -146,19 +167,21 @@ export async function parking(w: World) {
       return;
     }
     if (chosen === i) {
-      route(i, i);
+      bump(w, s.car);
+      w.cb.coach(long ? 'longBay' : 'garage');
       return;
     }
     chosen = i;
     garage = -1;
     s.goal = s.p;
     s.vel = 0;
+    w.cb.coach(w.id === 'E01' ? (s.home === 0 ? 'wordStar' : 'wordLeaf') : long ? 'longBay' : 'matchDoor');
     w.say('看车顶的图案，再点车库');
     w.cb.ring('tap');
   };
   const pickDoor = (i: number) => {
-    if (live(i).docked) {
-      back(i);
+    if (live(destination(i)).docked) {
+      back(destination(i));
       return;
     }
     if (chosen >= 0) {
@@ -166,10 +189,12 @@ export async function parking(w: World) {
       return;
     }
     if (garage === i) {
-      route(i, i);
+      garage = -1;
+      w.cb.ring('tap');
       return;
     }
     garage = i;
+    if (w.id === 'E01') w.cb.coach(i === 0 ? 'wordStar' : 'wordLeaf');
     chosen = -1;
     w.cb.ring('tap');
   };
@@ -187,19 +212,23 @@ export async function parking(w: World) {
       delta = q.clone().sub(pointer);
     chosen = i;
     garage = -1;
-    if (s.docked && delta.z > 0.02) s.docked = false;
+    if (s.docked && delta.z > 0.02) {
+      s.docked = false;
+      w.cb.coach('backOut');
+      feedback();
+    }
     let choice = s.lane;
     if (s.p < 0.384) {
       const pt = w.ground(e.p, 0.316);
       if (abs(pt.x) > 0.43) choice = pt.x > 0 ? 1 : 0;
-      else choice = i;
+      else choice = s.home;
     }
     if (choice !== s.lane && s.p < 0.22) {
       s.lane = choice;
       s.p = 0;
     }
     const path = s.paths[s.lane],
-      way = s.lane === i ? path.length : path.entry - 0.458;
+      way = s.lane === s.home ? path.length : path.entry - 0.458;
     let dist = 1e4,
       best = s.p;
     // Track the nearest point on the driving curve, then steer along it. The
@@ -246,7 +275,7 @@ export async function parking(w: World) {
     w.bind({
       object: s.car.group,
       id: 'vehicle' + i,
-      label: '驾驶' + name + (long && i === 0 ? '巴士' : '车'),
+      label: '驾驶' + (s.home === 0 ? '星星' : '叶子') + (long && i === 0 ? '巴士' : '车'),
       local: [0, 1.13, 0],
       priority: 2,
       down: (e) => start(i, e),
@@ -254,8 +283,10 @@ export async function parking(w: World) {
       up: (e, c) => release(i, e, c),
       tap: () => pickCar(i),
       key: (key) => {
-        if (['ArrowDown', 'ArrowLeft'].includes(key)) back(i);
-        else route(i, i);
+        if (key === 'ArrowDown') back(i);
+        else if (key === 'ArrowRight') route(i, 1);
+        else if (key === 'ArrowLeft') route(i, 0);
+        else pickCar(i);
       },
     });
     w.bind({
@@ -282,7 +313,11 @@ export async function parking(w: World) {
   w.hint = () => {
     const n = state.findIndex((s) => !s.docked);
     if (n < 0 || locked() !== -1) return;
-    return chosen >= 0 ? 'bay' + chosen : garage >= 0 ? 'vehicle' + garage : 'vehicle' + n;
+    return chosen >= 0
+      ? 'bay' + destination(chosen)
+      : garage >= 0
+        ? 'vehicle' + destination(garage)
+        : 'vehicle' + n;
   };
   w.update((t, dt) => {
     const previous = approach;
@@ -292,13 +327,15 @@ export async function parking(w: World) {
       const s = state[i],
         other = state[1 - i];
       const path = s.paths[s.lane];
-      const incoming = s.lane === i && s.p > path.entry - 3;
-      const should = s.docked || incoming || garage === i || chosen === i;
+      const resident = state[destination(i)];
+      const incoming = resident.lane === i && resident.p > resident.paths[i].entry - 3;
+      const should = resident.docked || incoming || garage === i;
       const before = door[i];
-      door[i] = clearMotion(door[i], s.docked || incoming ? 1 : should ? 0.34 : 0, dt * 1.826);
+      door[i] = clearMotion(door[i], resident.docked || incoming ? 1 : should ? 0.34 : 0, dt * 1.826);
       if (door[i] !== before) w.invalidate(true);
       halls[i].poseDoor(door[i]);
-      halls[i].lights(should || s.docked);
+      halls[i].lights(should);
+      beacon[i](should, resident.docked);
       const bob = w.quiet ? 0 : 0.076 * (1 + sin(t * 5.3));
       s.plate.position.y = s.car.roof / s.car.group.scale.x + 0.072 + (chosen === i ? bob : 0);
       halls[i].emblem.position.y = 4.052 + (garage === i ? bob : 0);
@@ -333,6 +370,7 @@ export async function parking(w: World) {
         if (blocked) {
           if (!s.blocked) {
             s.blocked = true;
+            w.cb.coach('carStuck');
             w.say('先让前面的车挪开');
             w.cb.ring('stop');
           }
@@ -349,9 +387,10 @@ export async function parking(w: World) {
           if (s.p === s.goal) {
             s.vel = 0;
             if (s.p === 0 && s.seek !== -1) route(i, s.seek);
-            else if (s.p === path.length && s.lane === i) park(i);
-            else if (s.lane !== i && s.p >= path.entry - 0.48 && !moving) {
+            else if (s.p === path.length && s.lane === s.home) park(i);
+            else if (s.lane !== s.home && s.p >= path.entry - 0.48 && !moving) {
               bump(w, s.car);
+              w.cb.coach('wrongBay');
               w.say('车棚的图案不一样');
               w.cb.ring('stop');
               chosen = i;
@@ -363,6 +402,7 @@ export async function parking(w: World) {
       s.car.light(night || s.docked, t - s.brake < 0.861 || s.vel < -0.01 || s.blocked);
     }
     Object.assign(w.data, {
+      matches: state.map((s) => s.home),
       parked: state.map((s) => s.docked),
       selected: chosen,
       bay: garage,
@@ -382,14 +422,21 @@ export async function parking(w: World) {
 function stencil(w: World) {
   const {k, scene} = w;
   patio(w);
+  markingYard(w);
   const finished = Array.from({length: 3}, (_, i) => w.state['pad' + i] === true);
+  function showSpaces() {
+    const count = finished.filter(Boolean).length;
+    w.clues(...finished.map((done) => clue('car', done)));
+    w.cb.coach((['spaces', 'oneSpace', 'twoSpaces', 'did-spaces'] as const)[count]);
+  }
+  showSpaces();
   const stages: number[] = finished.map((v) => (v ? 1 : 0));
   const wet = Array.from(finished);
   const deck = group(scene);
   const rollers = stages.map((_, i) => {
     const x = (i - 1) * 4.226,
       p = group(deck, x, 0, -1.649);
-    k.box(p, 0, 0.033, 0, 3.746, 0.061, 5.36, k.rock(0xcebfaa), 0.03);
+    k.box(p, 0, 0.033, 0, 3.746, 0.061, 5.36, k.finish(0x577080, 0.774, 0.021), 0.03);
     const stripe = group(p, 0, 0, -2.309);
     for (const s of [-1, 1]) k.box(stripe, 1.413 * s, 0.085, 2.316, 0.151, 0.042, 4.625, ivory, 0.018);
     k.box(stripe, 0, 0.087, 0.064, 2.825, 0.045, 0.135, ivory, 0.018);
@@ -408,6 +455,12 @@ function stencil(w: World) {
       k.finish(0xcfc9b3, 0.33, 0.636),
     );
     k.cyl(roll, 0, 0.45, 1.19, 0.155, 0.764, signColors[i], PI / 2);
+    for (const side of [-1, 1]) {
+      k.cyl(roll, side * 1.515, 0, 0, 0.319, 0.11, signColors[i], 0, 0, PI / 2);
+      k.cyl(roll, side * 1.731, 0, 0, 0.116, 0.158, 0x30435a, 0, 0, PI / 2);
+    }
+    for (let tooth = 0; tooth < 5; tooth++)
+      k.ring(roll, 0, 0.45, 0.924 + tooth * 0.119, 0.155, 0.019, 0x123549);
     const auto = coach(k, scene, signColors[i], 0.747);
     const mark = seal(k, p, 0, 0.092, 0, emblems[i], 0.543, signColors[i]);
     mark.rotation.x = -PI / 2;
@@ -450,6 +503,7 @@ function stencil(w: World) {
           finished[i] = false;
           wet[i] = false;
           stages[i] = 0;
+          showSpaces();
         }
       },
     });
@@ -463,7 +517,7 @@ function stencil(w: World) {
   w.cameraPose = () =>
     w.portrait
       ? [21.45 / w.aspect, 0.012, 1.145, 0, 0.096, 0.08]
-      : w.fit([20.48, 0.123, 0.889, 0, 0.663, 0.271], 1.37);
+      : w.fit([20.783, 0.162, 0.679, 0, 0.791, 0.195], 1.37);
   w.captureState = () => ({pad0: finished[0], pad1: finished[1], pad2: finished[2]});
   w.update((_, dt) => {
     rollers.forEach(({roll, stripe, auto, x}, i) => {
@@ -484,6 +538,8 @@ function stencil(w: World) {
       }
       if (z === -1.69 && !finished[i]) {
         finished[i] = true;
+        w.remember(i === 1 ? 'middleSpace' : 'sideSpace');
+        showSpaces();
         w.cb.ring('snap');
         if (finished.every(Boolean)) w.done('画好了三个车位，小车入库了');
       }

@@ -22,6 +22,7 @@ if ! match_game; then
 fi
 echo "进入小镇  $url/#/explore"
 echo "体验开合桥  $url/#/explore/creek"
+echo "绘本与故事接龙  $url/#/stories"
 if [[ "${1:-}" == --check ]]; then
   if [[ -n "$server" ]]; then kill "$server";wait "$server"||true;fi
   exit 0

@@ -1,1292 +1,2002 @@
 [
   {
     "id": "CAR01",
-    "sourceModelSha256": "47f148ba4efb0b9bb7c7b7e810f2e0557a616bd33bbbe1381a6015fe12b79809",
-    "playSha256": "c1824ac834f20191cb8ec9a09d26b7c35779ad0b4d8871c4d1552914a7b5f36c",
+    "sourceModelSha256": "a4da000a688ae14aeef533b31860a815da18ed7361bc661b3239050d9707a9fe",
+    "playSha256": "6f8088fb81b176c95fd62cb4a008521f4a7e60030e2c73328d1aff621eb295bb",
     "inputTriangles": 39436,
-    "outputTriangles": 13169,
-    "bytes": 383368,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
+    "outputTriangles": 39436,
+    "bytes": 606636,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
   },
   {
     "id": "CAR03",
-    "sourceModelSha256": "6f66b263e7779925f5a17ac066a0ab1eea3949529d311992e58195a81890f678",
-    "playSha256": "e724372fb7431bf3da019a634b0cf74b1003712122f63640c983c99be43c387d",
+    "sourceModelSha256": "9f819699efd60a3aa9495994c235a29ad4027cf95abc452bcf57e4c2f1666399",
+    "playSha256": "2c8c687fe2733ef1ba3bab29581ac8fd4a05e8864570b70acb7a2f0a2cae5154",
     "inputTriangles": 246786,
-    "outputTriangles": 42724,
-    "bytes": 887556,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
+    "outputTriangles": 58006,
+    "bytes": 1071176,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
   },
   {
     "id": "CAR05",
-    "sourceModelSha256": "5a288a8125f9f4d3ef3d01a7da1e57804a3df97edc99550a7e7ccf67eef0d1ba",
-    "playSha256": "2c33741a030ddd1e25a8bad8cebc7af1333acd9f83a37587e70edf51dd598e8b",
+    "sourceModelSha256": "1ee0a165237621df32e9964d7caba87f3d311677d04148bd34bca9f65a96dcd9",
+    "playSha256": "6c03fc27bc10841531a94daa6c8a826a6535879a2eff2e2a6b5589290f33b518",
     "inputTriangles": 77384,
-    "outputTriangles": 24001,
-    "bytes": 686824,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
+    "outputTriangles": 42901,
+    "bytes": 907340,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
   },
   {
     "id": "CAR06",
-    "sourceModelSha256": "cdc17ed3176558c3933fc709e89037942e5d7e2ada3bae2efdd8f06e5c446c25",
-    "playSha256": "4a88f0b44f3117f77eca06c9e517cd335fa7622afd440df95e113f8ce34eab1c",
+    "sourceModelSha256": "6a08de1e14ca20d0f0377b2f4daf3cd9f17cc3321e70577461f71be44e46c099",
+    "playSha256": "0bf5869c04e5047ba0635821022bf2f5e58dc570c853288003fb0ef1a6a07b96",
     "inputTriangles": 169345,
-    "outputTriangles": 37913,
-    "bytes": 533148,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
+    "outputTriangles": 49616,
+    "bytes": 665364,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
   },
   {
     "id": "CAR10",
-    "sourceModelSha256": "fe15897ad73d7c87b4e864a4724ae90b8377f382be5b462b40a0d3fb0a787422",
-    "playSha256": "a43e11987bee0b3d5ec5559715c752e2ded1a255e3f734854050dad78f08ce3a",
+    "sourceModelSha256": "bec6c4d0a33520fc32740f7674607eed4bbe12f2c29eeff9580bc2b39a68a148",
+    "playSha256": "e3ec208a2eb3b65f410d6b25ce2c2d1744f366a0d8cc3dbb8b27ec4b92fcb040",
     "inputTriangles": 166321,
-    "outputTriangles": 35819,
-    "bytes": 569416,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
+    "outputTriangles": 43351,
+    "bytes": 673788,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
   },
   {
     "id": "CAR11",
-    "sourceModelSha256": "627004f3b68fe3ab2917159d7798c22d125f32f1c6d5eb064c0f68947a02f20e",
-    "playSha256": "f4119a39b5e9c499e174c1f02a1e49aac14544763afcb37ee2b89b991ed7ed94",
+    "sourceModelSha256": "ad0f6a15eef46a8ae9a7579c61a0321a43f86b410c7557172c399dbf4fa206db",
+    "playSha256": "1cef08ee46a0d1fc30fa5f0b68e7ceeb6a1718e6e95256c7a017c9d49b12f8cd",
     "inputTriangles": 138052,
-    "outputTriangles": 35079,
-    "bytes": 396248,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
+    "outputTriangles": 42643,
+    "bytes": 459372,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
   },
   {
     "id": "CAR24",
-    "sourceModelSha256": "e45712c288cdd1e8c6de1ea8c952c8d8977af2eca310ad99bc9d9705b995a86d",
-    "playSha256": "395008e9ab2592a2993de6002e7552abc5e41df0e5dbab49dee358239d8f0bcd",
+    "sourceModelSha256": "e72fcf7a58006652f07459c137c2e96dac54c78a6e8557c302c7fa2e21dcef24",
+    "playSha256": "03cc265d7bcfcc4ca083866c165eac21372d0cb4adb689c5aa263e940988e3f4",
     "inputTriangles": 113786,
-    "outputTriangles": 34652,
-    "bytes": 1724928,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
+    "outputTriangles": 43193,
+    "bytes": 1850636,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
   },
   {
     "id": "CAR29",
-    "sourceModelSha256": "3dbc88efedf05ac4fef8cb2c3724e31e1ab9dbdda0f732e316d3d28525e1808f",
-    "playSha256": "5b666dda5014099e8aad3c4e7d8b516bc425b823ed4a58e0c7c1126284d2ceb0",
+    "sourceModelSha256": "2ac31677e7403a82b1af05e9f284b51bfdfacb257c6341da8e0914c752e13dc4",
+    "playSha256": "723dd60650aa1746a6aa88f4c1ca577dbfff355a21eb3567bf358f6ed8c90fd4",
     "inputTriangles": 110093,
-    "outputTriangles": 33021,
-    "bytes": 388108,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR31",
-    "sourceModelSha256": "1285c7556ae4b90ae9d235a6a56aeb645cb38b60487c5d539f9ff1373358db18",
-    "playSha256": "aed3f4e03c75e30989f09d87704602196887cc478429a65b72f9937b4be30418",
-    "inputTriangles": 68420,
-    "outputTriangles": 20954,
-    "bytes": 271856,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR32",
-    "sourceModelSha256": "4b3999620a36ed5bb8f5ebba2a38c6c972ca508446bb25aebf92263e6b5b18ac",
-    "playSha256": "0d49129f09d884fa68ba1878c1880154c047c2bcb9950157a3541f66488cd881",
-    "inputTriangles": 90019,
-    "outputTriangles": 27141,
-    "bytes": 306148,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR39",
-    "sourceModelSha256": "aadf97fefb2a37f72d5b52ba049d40a5ce60aefe96ddcc62355b900dc7a23390",
-    "playSha256": "00b5c4cbd35293147f03b552a9c58febc56f52151efc4cd98f5ecb2453aa0c7e",
-    "inputTriangles": 119030,
-    "outputTriangles": 36778,
-    "bytes": 738148,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR43",
-    "sourceModelSha256": "df40c20aad544dd95a312b27ba8a81f535870b282b6212ce5b5b44b42367a6a6",
-    "playSha256": "674305850f474c41bb1dcc7173a48afc4d5d3ef9c4d044d16e8bd4ead66969be",
-    "inputTriangles": 163497,
-    "outputTriangles": 38568,
-    "bytes": 360584,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR45",
-    "sourceModelSha256": "72979719a64e6bf1b3c5080a1c33e9c4a47a01b0c8e2808e6b30595e53ab8119",
-    "playSha256": "f789c72d513bb7f65b86b4851611022e2c75fcfa1066d88aa3a3efe77164dd77",
-    "inputTriangles": 210203,
-    "outputTriangles": 36411,
-    "bytes": 1432220,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR48",
-    "sourceModelSha256": "2b83bbfdc0fbfef91876ff8e72f00a2489bc1f9c76d088d4c6ec29dd08df3055",
-    "playSha256": "316733673e438df409579814021c532342f1058aed2f6db4b1a12aa1ab6b1331",
-    "inputTriangles": 234028,
-    "outputTriangles": 37979,
-    "bytes": 468636,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR56",
-    "sourceModelSha256": "bcc14bab580dc2920e59a97f84c29402b33466b272055e2e9f32f3f278ae73c7",
-    "playSha256": "95b5133e42845840bd6756ae3859a4e3b19159558b1127cde7a621b7b017154b",
-    "inputTriangles": 248151,
-    "outputTriangles": 40563,
-    "bytes": 659260,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR60",
-    "sourceModelSha256": "b2897602346f6a2d1410e9b30e4eeb62f3e60371414f671cc58200d733788e88",
-    "playSha256": "1a75b62fb152d4646f09dc3d5831490e128dd60496881811cc65bd408cacc97f",
-    "inputTriangles": 35007,
-    "outputTriangles": 10509,
-    "bytes": 233164,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR62",
-    "sourceModelSha256": "80c3f79ba3fc8cdc7b6974ddd4718a3211de17f93baae338dca2ec2fb1fdebbf",
-    "playSha256": "bfc2bb0c776c73d9fb33844280a8cbd03f4f7bc245ca5c5fc125a3586275076a",
-    "inputTriangles": 171757,
-    "outputTriangles": 35893,
-    "bytes": 1193732,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR65",
-    "sourceModelSha256": "0e4ac6ccf4c485e06329716cd1dc98e28b4177e1b73f88c1f95f158bc33acd4b",
-    "playSha256": "7f6898d2967946bf9298c26b344eaebe83171b0ce74097d0e9833442f0fed2e4",
-    "inputTriangles": 41231,
-    "outputTriangles": 12552,
-    "bytes": 399820,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR66",
-    "sourceModelSha256": "dc353a887b80c84262996baa2ae795eeeb64bdd0e3d87c53c7434fbfe6ec4e2a",
-    "playSha256": "4ceab7c1707a3e152de53b286b0543d74d954911d7b3164d3e422d034a633ebf",
-    "inputTriangles": 107452,
-    "outputTriangles": 33367,
-    "bytes": 458948,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR85",
-    "sourceModelSha256": "7be7252a49f3df6bdea3454e92b63ebbc20ebf1023a9ce095a0243e8749ff681",
-    "playSha256": "fd5b25b412d71b900070b835f4a6a7221507362d5c84f3555b80a46454ceea14",
-    "inputTriangles": 17543,
-    "outputTriangles": 5765,
-    "bytes": 126712,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR89",
-    "sourceModelSha256": "b74adebdb240f8d15df3e33fbd88aa00dfe0a8be16375c8a05f933572e792a02",
-    "playSha256": "eb478349946243dd5a30add15aa2d60c24fc76aaf834a9eefc9c85c04c13b4b3",
-    "inputTriangles": 103844,
-    "outputTriangles": 31344,
-    "bytes": 1096052,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR98",
-    "sourceModelSha256": "ec7fe4267c4af0f20975b085c0052dcc227f3d72b2d0ec408631052c46ec555e",
-    "playSha256": "76321dd78201a3a333d01da1abcaa6f92cfdcb572ee80b6b1e6330abdf39e9e5",
-    "inputTriangles": 18070,
-    "outputTriangles": 6593,
-    "bytes": 189524,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR99",
-    "sourceModelSha256": "6f51464d027c628c52007152c011116d145b6273b1ce018be61e85e97934579b",
-    "playSha256": "6db4167b8114d71c1e7f70b1d0d096f304dd501f922c32c68d5b70c2961d5088",
-    "inputTriangles": 40495,
-    "outputTriangles": 12586,
-    "bytes": 243332,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR100",
-    "sourceModelSha256": "eeb5c3f0c28463361ef16b916b6fd334914bf820be1e88f6b3cc52c421600189",
-    "playSha256": "41892de1e8e54d0932ab454e1db1963c55b69e4b0184ee0aa77efcff6bdf0d36",
-    "inputTriangles": 60399,
-    "outputTriangles": 18790,
-    "bytes": 808572,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR105",
-    "sourceModelSha256": "219be08a4a83e86bfd7b303be7fbacca09c09bdd3c3bd69db82c625e9fdc0d56",
-    "playSha256": "044dcc44a25664d406ec77e657d77c7c91029958b374cd107cfe5e947d054944",
-    "inputTriangles": 249036,
-    "outputTriangles": 39684,
-    "bytes": 545764,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR108",
-    "sourceModelSha256": "dc06c3eb056d83ac2539c40adeb58975190826c6a711a84d5bfda47693b9bc49",
-    "playSha256": "f78b04efcacc1963099a2289660fae86c928e30a4a122aab8cee46163e0d689e",
-    "inputTriangles": 176771,
-    "outputTriangles": 36919,
-    "bytes": 839368,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR111",
-    "sourceModelSha256": "7cba3c214b18e76baa4f362b3615a2dea4b67df3021cfc9926dada2bc58a0a53",
-    "playSha256": "73cfec80659f9defb5f3204f5ece03fd63b04290c7e7460c066f43029ade509a",
-    "inputTriangles": 52728,
-    "outputTriangles": 15849,
-    "bytes": 626348,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR113",
-    "sourceModelSha256": "c7ab99f3bf729361300d2efeeeb296c9c9f6d64d5b23408ed4979e6ef6ceafb8",
-    "playSha256": "c81512ad7b6540ae8e4dea3a54f25978e95649c7cb0e9d9b22c51efd2f0eea21",
-    "inputTriangles": 38478,
-    "outputTriangles": 11752,
-    "bytes": 175076,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR118",
-    "sourceModelSha256": "e304d6e66701809d7dc5e950b71ba2b0d9416ca20010fb175f64660ef498204b",
-    "playSha256": "c49dd50e4fc86f76a8972e09d146235b067d7fc06be32051530a87fa8d45ed06",
-    "inputTriangles": 90023,
-    "outputTriangles": 26991,
-    "bytes": 662228,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR119",
-    "sourceModelSha256": "4020ed8617096c16acc921489d211399d0686905a36a742733571a3d621b8b3d",
-    "playSha256": "aaea6e9505b812a74c8a558f1c4e1b3bf20b1f33c0b179922789ee855adbf775",
-    "inputTriangles": 54477,
-    "outputTriangles": 16713,
-    "bytes": 419436,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR120",
-    "sourceModelSha256": "1c9761755894944867cb7f48fe66441bbc78f96d3f1e70b58ee365825f494ead",
-    "playSha256": "37044db5187e928e28c179096f0ed680e90edd9b645896c036e520ffa486e65c",
-    "inputTriangles": 51130,
-    "outputTriangles": 15611,
-    "bytes": 252748,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR125",
-    "sourceModelSha256": "65df4578129bfb4d1859c7f07a1d5fb1a6b24c0dc9f2daccf7b9a2835f5d485a",
-    "playSha256": "76b1cbdb9e05eef6f72756f08a39551df76fa26c03766dd65d21166a61f5bd97",
-    "inputTriangles": 143308,
-    "outputTriangles": 36182,
-    "bytes": 456492,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR135",
-    "sourceModelSha256": "5d2b16cf7df4e812a57141d736fdcbf6888eb70324d9925a8a14c1f3f98b23b6",
-    "playSha256": "6bd2c447db88d16a92d3d415d6a41d4cb8e566ffbbb6276988c4cea476a70e0d",
-    "inputTriangles": 167611,
-    "outputTriangles": 54958,
-    "bytes": 857888,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR141",
-    "sourceModelSha256": "18f51a4159d278dae3079ee4a6483847bbfccf2ba9ca3d61e970db22bb745403",
-    "playSha256": "ca25adc74dcf04166b358948c0b5d92b1211a9dd47ae5b7dd16b11de88db907f",
-    "inputTriangles": 82701,
-    "outputTriangles": 28637,
-    "bytes": 816908,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR143",
-    "sourceModelSha256": "494bd37e943fff060e16b9a4c7e110a74c8343d6c08fea4659d7e4101bc893b6",
-    "playSha256": "d3ecdfed6fccba99181e5fb8a64df9c39656f892d283a962dfd881c295fe66f1",
-    "inputTriangles": 90461,
-    "outputTriangles": 27247,
-    "bytes": 894464,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR144",
-    "sourceModelSha256": "8af8f869359ba3190963036147ff95c83a8ea47562ceb0b92d9c63ca98025c26",
-    "playSha256": "8524485741393275ee547b49674827003fcaa1b02c5466e582d61051b504ab27",
-    "inputTriangles": 37041,
-    "outputTriangles": 11581,
-    "bytes": 517088,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR147",
-    "sourceModelSha256": "0bd8f0347a5ddc53da3aeabdd71fdd28689be7fb924ae26c23a4a77e7810b541",
-    "playSha256": "0cea60ef28fda294174cbcb5bd14a454054ce61eb4d8c1e2462df48fe177ace5",
-    "inputTriangles": 80516,
-    "outputTriangles": 24294,
-    "bytes": 703808,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR149",
-    "sourceModelSha256": "b8c5574bbddb72ac1d5448a8eda6ac670c1c0b2a9ed3537510c893e240aed8c4",
-    "playSha256": "c88b54664122fdd366c4b92a4dd8ea97b3db2390cb05e0d319c5dee57481f640",
-    "inputTriangles": 70518,
-    "outputTriangles": 21913,
-    "bytes": 901184,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR158",
-    "sourceModelSha256": "9e0bc2be418dbd8e6b62d4430203be2e7d790a58ea4944b9ae3cfac75b142fdf",
-    "playSha256": "6fdf1a1f12573caa64a9618cf66b661862aa783c90a348caeba3f7a4ff6b0c8d",
-    "inputTriangles": 94008,
-    "outputTriangles": 29820,
-    "bytes": 485284,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR160",
-    "sourceModelSha256": "b85d5612f6cae9e6c0c7b47a832423aa5d004fb90c36bc2c4ef3a5fcb8bb4893",
-    "playSha256": "d81009a01ad2ad77a2f29770c5770117bb111927d0b25de56cd664d79b583fee",
-    "inputTriangles": 87483,
-    "outputTriangles": 26155,
-    "bytes": 339892,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR161",
-    "sourceModelSha256": "1b12603a2814160d65bf56273e6743573cbfa11b0965f31b47b2141a19c1fcc3",
-    "playSha256": "67ab339dfa7f6f34b8221aa868d7d411df3400d0864afef28dd728a8b7c46039",
-    "inputTriangles": 99726,
-    "outputTriangles": 30008,
-    "bytes": 527876,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR163",
-    "sourceModelSha256": "2402c9f9631020012344baa560767c9ffe333f62b8326a9cd623e11720241d8f",
-    "playSha256": "793e9df5396a7938415b26c5e077e3cd06e84317b7a58a7e39190257c1c8c09c",
-    "inputTriangles": 48490,
-    "outputTriangles": 15868,
-    "bytes": 483264,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR165",
-    "sourceModelSha256": "7a89e1728aa489f537a25a2f63597e395acd73e3a64a11929dbe82a226c7c8bb",
-    "playSha256": "f08af7cc766bb1aac35ba01fc742d0e1cce488fd2065d49d8597edebaf57d92c",
-    "inputTriangles": 156830,
-    "outputTriangles": 37261,
-    "bytes": 590636,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR168",
-    "sourceModelSha256": "0d8419fc10ac19ddaa834184b2a19ae1a77051ea8f7447b84bd2afe37b67d0db",
-    "playSha256": "6d94b7c9aa5dae1027b4325312b3924d0f9dd94deca1736c830db48f6bf90f2d",
-    "inputTriangles": 42128,
-    "outputTriangles": 12878,
-    "bytes": 171332,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR169",
-    "sourceModelSha256": "61779eb846ac7dd66c49fadc9ad9e3d7efc09fe5ddbc9c6c5e08ea96fe11344e",
-    "playSha256": "20c37d7e385e38946c88c021f8ae3c2eab3794d5cae0ec2c11f37746c3691745",
-    "inputTriangles": 286448,
-    "outputTriangles": 41840,
-    "bytes": 759672,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR171",
-    "sourceModelSha256": "2fdd7457d7ef355d1ddcabbf3bd14b82d8758f12c6b775dd6dfa1aa98fbaa20d",
-    "playSha256": "32e4a7467271acd43b2ca28115a62a8834fa518923864eda8dcd89f179afef59",
-    "inputTriangles": 102950,
-    "outputTriangles": 30876,
-    "bytes": 524564,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR172",
-    "sourceModelSha256": "802271ac9c8e2ca6809d548dea0aea5a299a7af81afb4716332020495a87db72",
-    "playSha256": "c2e41d43eb93f770c133f9166022d3ed9b469aff66a3a033baa1ef16844b70c4",
-    "inputTriangles": 117145,
-    "outputTriangles": 35014,
-    "bytes": 676436,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR173",
-    "sourceModelSha256": "550d4857a481f5c019416a02f4c31544e8782eb2ab1dfc2aae3499b82df211cb",
-    "playSha256": "cd66dc29717c724fa3e53f967b997550abf519b178f46796a0d792bcc2698c9f",
-    "inputTriangles": 108879,
-    "outputTriangles": 32501,
-    "bytes": 392796,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR174",
-    "sourceModelSha256": "f4149ec0625630b0e90886f6dab26ae9159e46603a37727fedb6806538552a6b",
-    "playSha256": "06cc330d497ebb47c351fca3c8c5c4389124925ff0d4c854bbeb40907322479f",
-    "inputTriangles": 85439,
-    "outputTriangles": 27166,
-    "bytes": 1176340,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR177",
-    "sourceModelSha256": "75d2c97f991364213e9d8690aed8969ce67d99d910f6033e1506cef514ae5a54",
-    "playSha256": "a8063c4c67b8536af019c34ce26b5d353668c310facc61897b27ab66688129a9",
-    "inputTriangles": 72919,
-    "outputTriangles": 29016,
-    "bytes": 1028344,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR178",
-    "sourceModelSha256": "34c8f8cf6224d911f99c28a8f62c92f09a943b584e2f00a96006a32269f1907e",
-    "playSha256": "18635283b4a6117a9f4506a9d5c596ee7f237ede11de3e5d57402179c5946048",
-    "inputTriangles": 304490,
-    "outputTriangles": 33653,
-    "bytes": 447460,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR181",
-    "sourceModelSha256": "f5cf1918908116f29940f23e24ccfbf4fd881da053e1402518e4a806bd55bcc5",
-    "playSha256": "b1c7c215d2ab4872428a6b94365b6ecf42a8f1f99c3eac7fcacfa64ee2f3ec71",
-    "inputTriangles": 63364,
-    "outputTriangles": 21127,
-    "bytes": 783140,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR08",
-    "sourceModelSha256": "00a73a38a82e3c73b936e661812f767cfb1782f13ab18b3852a706446239efe9",
-    "playSha256": "26f1e52ee54a3b283514bbdbc7ae4cd2e7e821eba9112101d7f6f09ead64504e",
-    "inputTriangles": 86429,
-    "outputTriangles": 27350,
-    "bytes": 633252,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR09",
-    "sourceModelSha256": "20bf0d987ad02f3f7ecd1b28b2cbd0a9ae9128f2f881476f945e2806c6641538",
-    "playSha256": "5f3f46eaa2938d8bb233c3ad739b28f9348db90d77697e22ab2c17497a7d70c7",
-    "inputTriangles": 139731,
-    "outputTriangles": 35244,
-    "bytes": 939900,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR07",
-    "sourceModelSha256": "bca3b74d33fbce627dd95e66080a9b4a0b0c75597abbc9c2c5eeb29bbd2032e9",
-    "playSha256": "5b4278fbc06a99259c4b8b61dc827f0548e84592506e6317e79175763de52c35",
-    "inputTriangles": 50487,
-    "outputTriangles": 15988,
-    "bytes": 645936,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR21",
-    "sourceModelSha256": "e81a587d96005c89a7880a24c26a172fdb91fe5859f7badaa0f057bc826683e7",
-    "playSha256": "03ccbdeb723fbfff6e3672ab4ce302a09c603489c6704504cad7515923e1873d",
-    "inputTriangles": 77106,
-    "outputTriangles": 23338,
-    "bytes": 608436,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR185",
-    "sourceModelSha256": "f7a054cfa0fc51265693e097a0aefa09037b7fbee1dcaab34e692acc64235bf3",
-    "playSha256": "ede7bb9c6f59f50cfe1ed084f7d0fdef8843ffb28d3903eef30d7b06c42f5256",
-    "inputTriangles": 64836,
-    "outputTriangles": 19643,
-    "bytes": 831868,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR192",
-    "sourceModelSha256": "36aac1cc350b4eff13fe4ba8b5312b39142ff2f3f8e6acf1019d9891c448ef00",
-    "playSha256": "2e3278d240e1f5e5bb659129787b9e8adaeed978c6f3416588407a59376b6c48",
-    "inputTriangles": 69993,
-    "outputTriangles": 20949,
-    "bytes": 262968,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR194",
-    "sourceModelSha256": "fabf647d89c5257123daea019a3e06604020c66446b234c56a5ebe0dc6d49dde",
-    "playSha256": "88f7cad8897354439eeccba59772dae346d7d64528e92a851712155f8d7b80f6",
-    "inputTriangles": 86708,
-    "outputTriangles": 26321,
-    "bytes": 465680,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR14",
-    "sourceModelSha256": "484387b6d6bacff3bcb2679f2d98bd8dac5dba7ebd4925b59f3f67c8ecef71bd",
-    "playSha256": "69bcb47578959af4751652d52e6722c4415c4219ad9cff0e5f649dfd1c0ec131",
-    "inputTriangles": 250000,
-    "outputTriangles": 38932,
-    "bytes": 409060,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR15",
-    "sourceModelSha256": "e0e5fc331c993332509441bd8b12906781a090c6f8a2254fcc31c064e4bd5ea0",
-    "playSha256": "43e66c873a790d9b54a24fb3ce55e6aac3ebc806eaef60f917a2eec0ddf9de49",
-    "inputTriangles": 97431,
-    "outputTriangles": 30314,
-    "bytes": 715140,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR22",
-    "sourceModelSha256": "c7842abb94f5b7314a5057c0d4884e182a96d994204ce9f3fb792d16392f0c49",
-    "playSha256": "a6c6f17a423c7aa084ace0849ff2a6b624b86bb8dae2d316c6b0de2de2957aed",
-    "inputTriangles": 104510,
-    "outputTriangles": 31397,
-    "bytes": 785748,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR23",
-    "sourceModelSha256": "c589a8f5d410418ff993e3f412fe406b23d307a69cee0549fa3c2406a25cfe3a",
-    "playSha256": "255c014d0be848b0647fb6c843e4d4c94de27cb4e0ae54845f450465eecedf15",
-    "inputTriangles": 185694,
-    "outputTriangles": 33930,
-    "bytes": 536508,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR26",
-    "sourceModelSha256": "8588bc6c01c50c6b4c1261edb17b37511a1f4f87d12edf0e742e4567bac40a1c",
-    "playSha256": "e93a7f18585985fcdc57b9dde6093beac01738d8dc0f8a9af62708341a2e6a6d",
-    "inputTriangles": 32609,
-    "outputTriangles": 10160,
-    "bytes": 161852,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR201",
-    "sourceModelSha256": "a5509977b3facaf83329356894b7ec6621ac48fee33cd374247544a8f16f7b2d",
-    "playSha256": "f0b68ead95c1be5c2f5ae39e7f83454166d10e98d3a4780f907d8b16ed8cb922",
-    "inputTriangles": 59588,
-    "outputTriangles": 17831,
-    "bytes": 396696,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR202",
-    "sourceModelSha256": "ac4770cdecfc47eed2cdcd2be3eb5889eed32081ea9264e1055d9a3d980ed6f7",
-    "playSha256": "01876d484a08553133045c24495a0280283b18bd123f0a4789cadeb0de77881f",
-    "inputTriangles": 39184,
-    "outputTriangles": 11842,
-    "bytes": 156436,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR203",
-    "sourceModelSha256": "e467cb0093d7a1b066c51dcb2d34429a28c1a603bfc73dbaefac2fea187eda0b",
-    "playSha256": "2ca3db5b32060240827648b3ec9e8638d1c93b331dbd062662e3ff57a499ddf4",
-    "inputTriangles": 71170,
-    "outputTriangles": 21314,
-    "bytes": 442332,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR205",
-    "sourceModelSha256": "3918d7ebf514e0c890d5536df66c7299cb29b8aad42d205c6ba82af6523968f2",
-    "playSha256": "86edaeddecf070a6900ff4f154f08c5a4b496d722dd29e1c50e2cd738f698a9a",
-    "inputTriangles": 120921,
-    "outputTriangles": 35245,
-    "bytes": 490404,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR206",
-    "sourceModelSha256": "81c85bf4bf0519f0e4de6dd3c287a392fba781579b3cc26573fd7daa292fb57c",
-    "playSha256": "60d4b9af0a0e51d559914934b2a2cb6de63d4e47983e2a7c611479edb7972c63",
-    "inputTriangles": 44344,
-    "outputTriangles": 14270,
-    "bytes": 260828,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR208",
-    "sourceModelSha256": "1b58682b8714db08b71f8b448defc1d6d4c7a9052b7b43517bbaa4778dc5cdcc",
-    "playSha256": "d594e00224d402792c51fa4b4e8a20996588ca469d0b9dce8457c88b782b0e02",
-    "inputTriangles": 33152,
-    "outputTriangles": 10073,
-    "bytes": 137940,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR209",
-    "sourceModelSha256": "1098cdb8b89d786697465686c54dfbd28a36c8f7c6ec71bed35e8e302b1f8bf8",
-    "playSha256": "fb01e26b62da6618952fe96226ef58b2fc196b4cf88ea091eb9b8a97c259e493",
-    "inputTriangles": 110075,
-    "outputTriangles": 33364,
-    "bytes": 765836,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR210",
-    "sourceModelSha256": "85fb891dd436f20cdf8765c261ccbdf29867e638bac2b364685e8b223ace5228",
-    "playSha256": "4d7da6e0c469283f410b77be2ee0559167a04c31035156c196adb70402649299",
-    "inputTriangles": 84070,
-    "outputTriangles": 25626,
-    "bytes": 443460,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR212",
-    "sourceModelSha256": "32b0168ee222852cc432a365b161ae2c3f3eab4949b68a51dcdf504cb790549a",
-    "playSha256": "8b2d34c172d623117dee831193e9e05e910af0ca0d1a81fff4260894078772eb",
-    "inputTriangles": 287404,
-    "outputTriangles": 49536,
-    "bytes": 1404496,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR213",
-    "sourceModelSha256": "44462c87da524656fa5535ba5a8d5258a028167c9dc5afddf99e42a70e556ffa",
-    "playSha256": "eb583974cf79ec73ee7477f96245d82715c386441352e6d94e877f4d42881e9c",
-    "inputTriangles": 75465,
-    "outputTriangles": 22771,
-    "bytes": 843452,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR215",
-    "sourceModelSha256": "05305f56e9287648cf60fe5c87d2925669dee46f268a4e90b4048f55498e6bab",
-    "playSha256": "829f4d243ca6ebbefe7f903e6b3d2e71116701415245ea84b850121dcb142a54",
-    "inputTriangles": 18638,
-    "outputTriangles": 5636,
-    "bytes": 471460,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR216",
-    "sourceModelSha256": "db0ea6d0f1fb05ec305fe709d0faf1e2259d276d4382456c30fb704a8c77ed10",
-    "playSha256": "fa5117dcd3de70fe833f986062db108a1b65dabc94a76d68d506b772e4f9664a",
-    "inputTriangles": 17636,
-    "outputTriangles": 6132,
-    "bytes": 494864,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR217",
-    "sourceModelSha256": "1afbde3ebeb60551598163090c110b1f2445a19a78ea5ef7862f879986345c14",
-    "playSha256": "c18883082f2a72ee43812842a6a033e4b2c3eb6d2d1fdc05ebb881d310fa298a",
-    "inputTriangles": 12562,
-    "outputTriangles": 4949,
-    "bytes": 324600,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR218",
-    "sourceModelSha256": "066de09558ef49977cc841640e0e8b59fcbb1d06f88a95368f42c6d1b2250803",
-    "playSha256": "414df36ca226e33896076dfe4655d08bdaceb72ad5e6263e193bc1af055695c8",
-    "inputTriangles": 69467,
-    "outputTriangles": 20829,
-    "bytes": 515616,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR219",
-    "sourceModelSha256": "a0bc5e5f3e05ccd8adcbdba0aae17e16ec0636ada214e5c8398f6ef8632101fc",
-    "playSha256": "95dea61d39804d8a67347c7caf90b1b0ce744095526b0ab7d044dbe3801e1582",
-    "inputTriangles": 24004,
-    "outputTriangles": 8817,
-    "bytes": 202020,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR220",
-    "sourceModelSha256": "e4230d45db6bfa906ea0c35b7359d7dc9dcd3e9b6f1b6d317e05926acca113c5",
-    "playSha256": "6a0de115dab358c1a41b8400cf69ed458bb90edc230dc116297965c7389f4151",
-    "inputTriangles": 87698,
-    "outputTriangles": 26311,
-    "bytes": 309232,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR221",
-    "sourceModelSha256": "d51d6c11a42510f6daf6e3a835ee752f90c17ad9fc3ebdc61d2b10988251ae6c",
-    "playSha256": "ec40797b1e48ac16b2bacdf7bebd5cf897162e3659e176c63595bfd88c931575",
-    "inputTriangles": 103508,
-    "outputTriangles": 31595,
-    "bytes": 488692,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR222",
-    "sourceModelSha256": "c2074bcdc04e7565d1f0ebebe805b00b2b219416f35b5d49fd0f03ea9a6bb9f9",
-    "playSha256": "64c5b6a9792f39c3fc810d37f577dadf9f657e06a0be2231af061c702497bd57",
-    "inputTriangles": 18165,
-    "outputTriangles": 5782,
-    "bytes": 78416,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR223",
-    "sourceModelSha256": "a101adbf0579f9330048c80d6d1d8fad833de66a5b199fa6faa0bd418a766cde",
-    "playSha256": "fa4df2642ed92641bbccec33fa1730f3aa381e5ea3c51b0608dee5ec4264d53d",
-    "inputTriangles": 70074,
-    "outputTriangles": 21259,
-    "bytes": 553184,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR224",
-    "sourceModelSha256": "994a4ef6e88eaa68f5ab1917d6fa365cff10fdd697e123aa5c1f5c316db09f43",
-    "playSha256": "b2a8b1f49e78d205a51ffe0f923fb7becfb11e38426c8720b97584291d681f83",
-    "inputTriangles": 71159,
-    "outputTriangles": 21835,
-    "bytes": 348660,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR225",
-    "sourceModelSha256": "4a45c558d7806c08f4fb4e3722af8ebb6ed2d457a2f432d8c991ba11f4c762d3",
-    "playSha256": "5b0d3e34fefe59aee079b65648440f8ea7c7ff8c2c9fa1384d4e21eeed850820",
-    "inputTriangles": 35486,
-    "outputTriangles": 10932,
-    "bytes": 151688,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR228",
-    "sourceModelSha256": "4a9a8adcf97644692cc2dde57ebfa7ae7f1109d1767233ffcad16f7cee52e6f9",
-    "playSha256": "aa15956d9ec6e367064fcfa3d17a5a70b9f88893dcdcb60023b57838bb96cf5f",
-    "inputTriangles": 101660,
-    "outputTriangles": 31184,
-    "bytes": 1031996,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR230",
-    "sourceModelSha256": "f0ccdfcb61d8710950cfeb60fc60937875166a1385a8a2ed50fe1996acf084ed",
-    "playSha256": "32188018d76ef537badea5ef13be62fe88530d43571d85676a21375b8863ecbc",
-    "inputTriangles": 1142,
-    "outputTriangles": 492,
-    "bytes": 40312,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR231",
-    "sourceModelSha256": "124a221a311bca312f545b5cbcd20fa31f5397f07e7acc4a9f843dcaa03b3e6f",
-    "playSha256": "3d05b52e39ce4d4b06e11b5be733fc0cf08ffd70849f7cd1db746ac84745a1b8",
-    "inputTriangles": 17169,
-    "outputTriangles": 5871,
-    "bytes": 291896,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR232",
-    "sourceModelSha256": "f1d93885a777502706160a619a0d43315253a3c31b662164ceaf2685645aaf2f",
-    "playSha256": "79e0564f07f1a7588be329b761c9cbb11d82fc19da1e7d8aa7f12cd2d23bb985",
-    "inputTriangles": 103551,
-    "outputTriangles": 31341,
-    "bytes": 604824,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR233",
-    "sourceModelSha256": "634b990ab6a65d38109dd84d4d5fad0740859b735d34e52959209ba3b9a03270",
-    "playSha256": "8f16cff7796fc5f828fac7a7fc9bb49e6be741a4ceaea401f734676a24c1c70b",
-    "inputTriangles": 100244,
-    "outputTriangles": 30106,
-    "bytes": 379484,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR234",
-    "sourceModelSha256": "6e1fa1c454cdc65c4e578af239d27876a024166f33a57f074a027b4c4627e50a",
-    "playSha256": "444f7dfde349c4facc85beec94d448ab903802b9c7f7081261b6f0e095f0ebed",
-    "inputTriangles": 13194,
-    "outputTriangles": 4705,
-    "bytes": 183152,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR235",
-    "sourceModelSha256": "37b075c36e88a2aa9dd2d28a737fc41f2f264313116ee71350ce85619994f76a",
-    "playSha256": "7e83610bfc39e7c50191c0214a2ecda3bc93685fad15686caa80803ca67ea9e0",
-    "inputTriangles": 21391,
-    "outputTriangles": 7642,
-    "bytes": 333920,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR236",
-    "sourceModelSha256": "4b752c54432ff13c1e4054330c226fcfe582a22bf55c7b1a998f4fe643fe3bfb",
-    "playSha256": "a26fe0933e7ab9231d13e11e55bfed721eb2cbf8b2b460c986eb68044255f149",
-    "inputTriangles": 95955,
-    "outputTriangles": 28593,
-    "bytes": 294200,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR237",
-    "sourceModelSha256": "6c24ec7a9713436a540e5e44b59d94fa32fadc41d467dda7cb288d57a26202d4",
-    "playSha256": "3bfc68c69ccd70fadd56ce50eac99455df11d12d9b534dd06d046fd7bf7f75eb",
-    "inputTriangles": 109044,
-    "outputTriangles": 34176,
-    "bytes": 502880,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR239",
-    "sourceModelSha256": "5444a5fe3a27d6fe07b468f0f115dd1847807268013529243431df878b6d70da",
-    "playSha256": "6227cc3da67ea838627736857b4b30fec80eddb78230f6d7eeff29a938038fa0",
-    "inputTriangles": 140239,
-    "outputTriangles": 35207,
-    "bytes": 344640,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR240",
-    "sourceModelSha256": "6c6fbf808ef30df389b09264d00a77b68c02b9b6e5735d368060a0020869d0fd",
-    "playSha256": "f883d3bd3cee9d42b91d6d3f129c0a17dacbb927741215fdee2fbeaaed1db1fc",
-    "inputTriangles": 113567,
-    "outputTriangles": 34245,
-    "bytes": 609616,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR241",
-    "sourceModelSha256": "e29f0d0ec0887e82f44efd5549c7167dc13d36e9fedb362233229ad8f41e5c66",
-    "playSha256": "3814eea407fb5669191e94b384e726c4d7a70107933af7d4b783958b07f877ac",
-    "inputTriangles": 29122,
-    "outputTriangles": 8722,
-    "bytes": 500308,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR242",
-    "sourceModelSha256": "a046fd49c08d4b3d94d7ce2f0dc0add610495be95720c279973fc8adec973dc7",
-    "playSha256": "ba5f84e5a54369e47048f18e35ee3e03e964e8ee56f6eabd9504998b9466bae9",
-    "inputTriangles": 18037,
-    "outputTriangles": 6779,
-    "bytes": 205556,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR244",
-    "sourceModelSha256": "4fa508cc3853d66867049557604e813141479e8e5d122cd14944ab44917535bd",
-    "playSha256": "d88869d9f8bef06dc5851f82ad36bab58ba5e5956e6e882f913c4d1348030a93",
-    "inputTriangles": 99393,
-    "outputTriangles": 34069,
-    "bytes": 443840,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR245",
-    "sourceModelSha256": "340cc8cdf2a245e8ad0a6efdf8b38542dd460d17f1b47f0335a5bed7f9b8a3ef",
-    "playSha256": "74a8fce032763014a596c38cbf6ae51304e7592b026b57574db43c6f06a015c5",
-    "inputTriangles": 15495,
-    "outputTriangles": 6829,
-    "bytes": 284996,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR246",
-    "sourceModelSha256": "89a5f40b7684e7cee19722cf9b0e3b82642af9baa76e4812a611fc50350952fe",
-    "playSha256": "2e50d3d411ee59135b1d07829fc2f7fce78e260d0fd351179da44653d4c16d19",
-    "inputTriangles": 60941,
-    "outputTriangles": 18401,
-    "bytes": 206460,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR247",
-    "sourceModelSha256": "3b720bd252c81869b38c64c625cb93484b950adadc41001e1d1742e45f2564bb",
-    "playSha256": "63f9cbf8c52a978f36bd13b7d39f3054c8d20770edf78533841475010e48aea1",
-    "inputTriangles": 94798,
-    "outputTriangles": 28304,
-    "bytes": 440588,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR248",
-    "sourceModelSha256": "78b22b48417fcdc7d7269068636027427497a0f1352bbaf1e3726802e36da138",
-    "playSha256": "154be6f2e753bd9dc32c9d60b88445ccc96301188a626e1b1139dc436eb82201",
-    "inputTriangles": 36675,
-    "outputTriangles": 11071,
-    "bytes": 161816,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR250",
-    "sourceModelSha256": "5dae424320dca84ae74929b78589f1b3a02fd6764a3f6efe1a89fbb084eba5cf",
-    "playSha256": "8410cc3a5e1d1c625af463a9199af5f30618b333c45433e0bd2c0ef4b8266782",
-    "inputTriangles": 15740,
-    "outputTriangles": 5014,
-    "bytes": 148268,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR251",
-    "sourceModelSha256": "931fe4d6d83d25b0b64ec93ab07f717ef09334a23022e24680be907e3df17e7d",
-    "playSha256": "219086134bb9a0179e91b41a4808199e6477c6829bcf0b3f2c2e0efa1ebd6ed2",
-    "inputTriangles": 103134,
-    "outputTriangles": 31426,
-    "bytes": 613844,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR253",
-    "sourceModelSha256": "49bf3c9c942c72e6336017f359b78e6bd57498134573b2627f56f0e7f537e0bd",
-    "playSha256": "9f83919e130eb254172b7508a63554e52f152b273b6eef4891db20a4dd3741cd",
-    "inputTriangles": 107035,
-    "outputTriangles": 32463,
-    "bytes": 447480,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR254",
-    "sourceModelSha256": "a5435a8e29d71a422dce9e04267fd05c5abb03102d182f715015cb4931697bde",
-    "playSha256": "41df2253029b78c3d1afdfb0c9ae6311f9958c60c5bf2b7056cae9ebe4502e61",
-    "inputTriangles": 62392,
-    "outputTriangles": 18686,
-    "bytes": 630884,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR255",
-    "sourceModelSha256": "12356adc0e76275bcdb41414893dbaa167ab876a58b895336238eff59c45ccc0",
-    "playSha256": "f3e5c74ff6bcf56ea5731023ea4c5c1c657ffe8326611b5a754ceac8dfda541a",
-    "inputTriangles": 173813,
-    "outputTriangles": 37321,
-    "bytes": 1154576,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR256",
-    "sourceModelSha256": "08293aa2f43a87ef70e92b933a956e694e580f15b25613ff55267dd5c2a23b01",
-    "playSha256": "52beae09bf050599a1f0fcd62b796bb28ba8dda1ee53d6939e1769271b3bfa1d",
-    "inputTriangles": 180979,
-    "outputTriangles": 38450,
-    "bytes": 914872,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR257",
-    "sourceModelSha256": "76b14c1b6427584d9dcbf92f55602a35ed622a4afb9d453af39fb1967c7dcd24",
-    "playSha256": "0edc745ba3195cfe04a60a0fa0e36fd71f621c86b96e3a7add606a9922359c3a",
-    "inputTriangles": 93212,
-    "outputTriangles": 28306,
-    "bytes": 354280,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR261",
-    "sourceModelSha256": "ad3194de23f0fc6d23801840d3db5c3634b8f1c97bbb50ed3146df6c1f90c7dd",
-    "playSha256": "0ca80f1a483e4b9caa27cff8dad81b1df035b2b62d638a8400eb665164b186c9",
-    "inputTriangles": 74883,
-    "outputTriangles": 24331,
-    "bytes": 291040,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR264",
-    "sourceModelSha256": "db5fb7553e452e3048ddbd0191f8899fc35977613127f5ea3d2c43fc40b76a72",
-    "playSha256": "505a9bd0158d916db1805de9fd356649541fc83fadc3f53c45f64c5a8b1e2258",
-    "inputTriangles": 38082,
-    "outputTriangles": 11653,
-    "bytes": 147084,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR265",
-    "sourceModelSha256": "4b5ea8f6c7120a95fe591a5512604368764bc35cff284e91ac2f78aa7708033a",
-    "playSha256": "a3ba6ba921ef84fbd6ee71006570e5594610a5b16a87f3d5dd7038fbaf9a20d4",
-    "inputTriangles": 112816,
-    "outputTriangles": 48277,
-    "bytes": 538048,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR266",
-    "sourceModelSha256": "7fe68b2f0e40aa7baf00f16712d242a446dad5892c3e9a923208774a98456cae",
-    "playSha256": "d47d68ea110b2847a1ab90c2c6d27b80ce973ce478abccebd593d05705cf466f",
-    "inputTriangles": 257730,
-    "outputTriangles": 33214,
-    "bytes": 246312,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR267",
-    "sourceModelSha256": "d17e3f5a4ffa1bc1de1b9622c8ada06284b1e5f2d38b4ce3705d007e79bd6e05",
-    "playSha256": "456b709052074f4e6627b9e41e308794d0220b263cb4f6959f8479e0b51622d2",
-    "inputTriangles": 94992,
-    "outputTriangles": 28464,
-    "bytes": 323736,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR269",
-    "sourceModelSha256": "3b2c8de551f64d1b4dddd7440b8dd54872809298d3d42d116f669ca9d3b17c8b",
-    "playSha256": "53f1ed802c1eb37516d3960a1c93e826dcb5c3561c1859af8d9a910b4dfcafa6",
-    "inputTriangles": 52617,
-    "outputTriangles": 15813,
-    "bytes": 220032,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR272",
-    "sourceModelSha256": "17920f2716791e5a4af0a2ff42a62d17b2592817fda7c72f898ca8004087d59a",
-    "playSha256": "2f3548bc8a8815c7158bceb4aa66f91fa9ad8808494df227c1c108365ba0f4bb",
-    "inputTriangles": 17860,
-    "outputTriangles": 5949,
-    "bytes": 119640,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR273",
-    "sourceModelSha256": "e71689daa110c660ea078259132217e8a778a1b23d34a311cf62922364f32329",
-    "playSha256": "aa09d463f62f87fdba49bbfac076ec4bdc4883227c4da35eeb8ff6557f94bb37",
-    "inputTriangles": 103327,
-    "outputTriangles": 36125,
-    "bytes": 429952,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR274",
-    "sourceModelSha256": "913c041bdb2ebae9f7bad0ff4a66f149936eb705855e74fefe3e9ffeee45b92c",
-    "playSha256": "4a455c7a6ef22064f4db7aed1f5b1bd43dd10eef1b7cd217a08a1e426c819f0d",
-    "inputTriangles": 94870,
-    "outputTriangles": 28635,
-    "bytes": 610048,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR275",
-    "sourceModelSha256": "5896663a2af9f81d7593702fefb03364e883768c4ae398b724b8b818a102eac8",
-    "playSha256": "a19e1bb23c12c257d598561e0bbf6d80a605eec2d30f76071282f773c6d874e1",
-    "inputTriangles": 9993,
-    "outputTriangles": 3285,
-    "bytes": 268132,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR278",
-    "sourceModelSha256": "5f0ff91d1bde4e80beec3d70113fb99eb5abf88919268a9a5a68a117fc5cf051",
-    "playSha256": "2ce87291102182ae8e01d6f2ebcc89212fa430bd0247d8a1009818007c3e8179",
-    "inputTriangles": 14043,
-    "outputTriangles": 4479,
-    "bytes": 162864,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
-  },
-  {
-    "id": "CAR270",
-    "sourceModelSha256": "5becf548e63ecd71feb26ad7cd5f142b48dac1324a0d5a65737b405081d2ca34",
-    "playSha256": "56b857d7d4a217969a6c3c1c737e028105c442ed087854272302496164aa07a4",
-    "inputTriangles": 99750,
-    "outputTriangles": 30488,
-    "bytes": 335832,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
+    "outputTriangles": 42055,
+    "bytes": 473056,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
   },
   {
     "id": "CAR30",
-    "sourceModelSha256": "e9680bcec301f9f2fd26a1475baadd3a121b1a1c126d8f75beb1a595633a6719",
-    "playSha256": "c2316b4cd2ad3f15383f4bcc9e0033eeca8964d0a2aa1afd9aa13a7d5bef8723",
-    "inputTriangles": 18434,
-    "outputTriangles": 7639,
-    "bytes": 171544,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
+    "sourceModelSha256": "8ecaa0613b37f3a4eae7f0dc7a7d9bfab1488c473c32801379c01ccaf3401c0d",
+    "playSha256": "aba02b5c463ff6ed0c3cf9b112932ebe844f5614e9e8c474a34727096841a762",
+    "inputTriangles": 57117,
+    "outputTriangles": 42501,
+    "bytes": 448300,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR31",
+    "sourceModelSha256": "08d9723304efbab6fa86cddb5742fc3f88e1f886a7228667d60a42884baa5178",
+    "playSha256": "b36ac03c8bbaca37e77505d4e17ed50e1bc013ce5ce96055f5cf406a3578ebff",
+    "inputTriangles": 68420,
+    "outputTriangles": 42685,
+    "bytes": 463328,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR32",
+    "sourceModelSha256": "7c08834ca137383e124b63b3f0bd2b733dc5c24e998e430129983551bf8d13cd",
+    "playSha256": "7306766e282cb23e1cf8c03bdb28b7931a6f5558dff58e4f44e49164813458cd",
+    "inputTriangles": 90019,
+    "outputTriangles": 42251,
+    "bytes": 444548,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR39",
+    "sourceModelSha256": "ce2590a4e324ca45ccc4c1cfedd9555ac4bf6a2743eb4adee5d6fc1827ef4d4f",
+    "playSha256": "c95e7d9ee083e2f7b4caa65dbb510a7efa566550a38ab28ac3fea149a7c78fa1",
+    "inputTriangles": 119030,
+    "outputTriangles": 45182,
+    "bytes": 849328,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR43",
+    "sourceModelSha256": "ebb5116c894b7942591c5151f10976f1c8e7e876d449ef84a3b98e3948365a9c",
+    "playSha256": "f21382027419fbbe20c81031367997b0e91ea943f79600751d27b0e688e517e0",
+    "inputTriangles": 163497,
+    "outputTriangles": 48740,
+    "bytes": 450120,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR45",
+    "sourceModelSha256": "b28b1accf7902a807143f9b4c2614fcce4cfc74e326212a209d02fd12ff947c0",
+    "playSha256": "775175fa4f775913ea7071cb37a1ec91e8f87a0895a81e78d5ad5fda90c195f9",
+    "inputTriangles": 210203,
+    "outputTriangles": 45714,
+    "bytes": 1566448,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR48",
+    "sourceModelSha256": "b57b54b0a4f58f0c7fccc454d26c5b4f81f822b69d801fc27a74a08620ad71b8",
+    "playSha256": "f99185aadccbcaf1f2212011b2e4dc058e04b90a90b8318eaa473722952719fa",
+    "inputTriangles": 234028,
+    "outputTriangles": 48477,
+    "bytes": 568032,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR56",
+    "sourceModelSha256": "a3309d290c9a3a2dc72b522e16eb7cb493033b4581b2ab9fdf6f4a046b849ffb",
+    "playSha256": "99415865555eec76d69cb4eae440b516ec31e1a5271080c1f0a12af23463e43a",
+    "inputTriangles": 248151,
+    "outputTriangles": 49875,
+    "bytes": 768092,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR60",
+    "sourceModelSha256": "01dab7afbfbe6f01f79ca6d59c010a94ea94e53eaa8e119708e9b9e5c423d522",
+    "playSha256": "61b5e3d036453adcfa17b9513eac0680c2b81304cb8a9b6e7d2b9764934404aa",
+    "inputTriangles": 87952,
+    "outputTriangles": 41922,
+    "bytes": 433936,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR62",
+    "sourceModelSha256": "7dff305406e2150f73d8506dc132b2577f4ef600c0757c720758e7f163ad7cf6",
+    "playSha256": "ca51dbcbd683bb88177b5a0c98da32c4882bfe3f76c05385b951559cf0f2ecc4",
+    "inputTriangles": 171757,
+    "outputTriangles": 44911,
+    "bytes": 1372532,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR65",
+    "sourceModelSha256": "4d94b1c6218a6991165b48e336c97e447aecaf9f5a8e32d1f606445509817a75",
+    "playSha256": "da15d510eb22584f3bf289184b3cefda4310af9381fb0730996c8caf10467966",
+    "inputTriangles": 69940,
+    "outputTriangles": 42404,
+    "bytes": 564416,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR66",
+    "sourceModelSha256": "579e83140bb2759b11ed9d82cf71f13e3ffe9112f09f17a85b723cd935da0b3b",
+    "playSha256": "ecf997412e38a589d8e8a33fa77918a33af5ecad736a9f6834d51363686b2040",
+    "inputTriangles": 107452,
+    "outputTriangles": 44258,
+    "bytes": 565728,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR85",
+    "sourceModelSha256": "84927ee3be42118a68e7f4065656edbb7d572de647caa299cdcce5e46dc6b3f8",
+    "playSha256": "234359f29a9af9ff4c8fc2344ce66716244460b15e22a094553692246a39eef7",
+    "inputTriangles": 59659,
+    "outputTriangles": 42499,
+    "bytes": 417976,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR89",
+    "sourceModelSha256": "16596a6a7ecbe45dd266e61e7b4e5f543364335b318308907a30e482432eeaab",
+    "playSha256": "350c4243bb615a0d13b4429052326502dcc73634db3806290e9330c892848bcc",
+    "inputTriangles": 103844,
+    "outputTriangles": 42387,
+    "bytes": 1278036,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR98",
+    "sourceModelSha256": "d6b177512e2a17f32c9d80bb02b15b10b1b092a06d22c69cde964264e24968b1",
+    "playSha256": "ebee08988d03a85114efb2c9730ec774d13da3de0a8890be2017fb38e4a7d0fd",
+    "inputTriangles": 58943,
+    "outputTriangles": 42354,
+    "bytes": 449728,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR99",
+    "sourceModelSha256": "b6646a8190fbc245f100e6417586829a67a20a24035f226aaaae86b37fed97f4",
+    "playSha256": "9b339868007ded6518538b954e14d876eef77df0e671fc61884cc8cc6110a362",
+    "inputTriangles": 78671,
+    "outputTriangles": 43149,
+    "bytes": 443656,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR100",
+    "sourceModelSha256": "3191ff7a6d5aff0ff80601f52c68d4c4b1584fd30bd762416e7fda4cee514329",
+    "playSha256": "c460d7ba0e10cb693074adc7f7002ed866807bf1f6d95162cde21add4b4c78f5",
+    "inputTriangles": 60399,
+    "outputTriangles": 42797,
+    "bytes": 1062376,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR105",
+    "sourceModelSha256": "8c232ea65fa96f1af00f2cb0ff17134fbf0f85bc024a6526f7e2d85d839dbd1f",
+    "playSha256": "085c44e914efb6799b7b4f03e728381c30c543192f7fab5a5c223aaadad73f0f",
+    "inputTriangles": 249035,
+    "outputTriangles": 50887,
+    "bytes": 646420,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR108",
+    "sourceModelSha256": "4201d0d5568c37de9acd35c99db9023cbee3bc71eee6743a22ba8bca963ca783",
+    "playSha256": "6099b743ed2892c7a3f89b91a5a3569aa59c064746a26031b851c660da917d98",
+    "inputTriangles": 176771,
+    "outputTriangles": 48913,
+    "bytes": 1052696,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR111",
+    "sourceModelSha256": "298130bf4fb6ae6db85eee3b125106b1d01777e8fd13c8549492699f08c89ca6",
+    "playSha256": "fa443c57a35af3538b506198881a90cd2f28c2a662427163169628ccac5ea711",
+    "inputTriangles": 52728,
+    "outputTriangles": 42096,
+    "bytes": 991744,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR113",
+    "sourceModelSha256": "516be08edc39a8f3dc369c0c14ba860c82457421b144452cc0bdaee81b7a0309",
+    "playSha256": "879a7ca3ff5e9c6c409a722a0ffafccf8e50a6d1f9248d5e0667aec606c9f81f",
+    "inputTriangles": 38478,
+    "outputTriangles": 38478,
+    "bytes": 357640,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR118",
+    "sourceModelSha256": "f08d61c612c4a91ebdac323420f9c5e7bc4321c7a37e1b1da87c8060b6705780",
+    "playSha256": "ff2a9f14e996177cbfd9710ce929987d490d55251f13aad016910f9fec981619",
+    "inputTriangles": 90023,
+    "outputTriangles": 41994,
+    "bytes": 884600,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR119",
+    "sourceModelSha256": "d2507eef0a39f198722e286ea5d309235b19726823f230daa707943136e993d1",
+    "playSha256": "3a98b9b33405b185e25dfbc0d35cec4414dc14ba42b7accaf3fd3c08486fbcf9",
+    "inputTriangles": 54477,
+    "outputTriangles": 42178,
+    "bytes": 722376,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR120",
+    "sourceModelSha256": "2349300b51b002f25337b877c62ef40dae25222f318d88e5cf687719b42770f4",
+    "playSha256": "9255049ebe8444232bd3a497d3f63bdf6e1da89a85d6291d2dbae1c82906121c",
+    "inputTriangles": 55875,
+    "outputTriangles": 42565,
+    "bytes": 435724,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR125",
+    "sourceModelSha256": "742af36954707fc60341de5abc7494ef5dfe81616b69fa814cad96baf3ca76f0",
+    "playSha256": "f997760bba3d3f8407d9c4b9deb6119036cde3516a791b59074bcb34272db148",
+    "inputTriangles": 143308,
+    "outputTriangles": 44112,
+    "bytes": 546104,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR135",
+    "sourceModelSha256": "0704cd058584a5ddea9475df1a74210d99c51035c7ef134c0490015edf732b1f",
+    "playSha256": "31f47147f516489f8e9cd8bf3cc3d43b5a3c54d5aa480c5df8680fac8b8df246",
+    "inputTriangles": 167611,
+    "outputTriangles": 63857,
+    "bytes": 983700,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
   },
   {
     "id": "CAR140",
-    "sourceModelSha256": "e0d80f43d6d0f97b7a6cb082e1a1975e4f202b40a9473c8954336cd983900ac3",
-    "playSha256": "fdb7f89a1dd515bc2a0c24b24fd4c4abd6ab3b6940996c5c91315de5f0678f05",
-    "inputTriangles": 52528,
-    "outputTriangles": 16334,
-    "bytes": 441496,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
+    "sourceModelSha256": "a96a2630c26c6698e826f7c7ddf98c5b717cd6ddefb5bc58b80e278e16d2d59e",
+    "playSha256": "d2637a4f44b62371e845c927304385dc929727748e669a6f42408407d95e44f3",
+    "inputTriangles": 107764,
+    "outputTriangles": 42948,
+    "bytes": 722848,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR141",
+    "sourceModelSha256": "58a65240d4cacb472486b4a0c833268026dbc851be6e8cb19d73c24502fcd51e",
+    "playSha256": "0a44bebc6b4f208316a427fb6dfdf88f9aabe12c7b3ec82fa9a63ac7b7431ad5",
+    "inputTriangles": 82701,
+    "outputTriangles": 46771,
+    "bytes": 1080204,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR143",
+    "sourceModelSha256": "05c59b7b9d8a0fd803e04e95aafc7e95632b1e04fe3418b41b070e5497798ba8",
+    "playSha256": "19023a13a5b32e52956716fb6ada7535a25891e236cd40e6c5c66d64d3051f7e",
+    "inputTriangles": 90461,
+    "outputTriangles": 42293,
+    "bytes": 1096028,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR144",
+    "sourceModelSha256": "11237606dfd05d23b14007d9f3e49bd67357f543900a0e464eabc09eb45c223a",
+    "playSha256": "9161404d42076a0b4bc91521beac38e754f9736da2f1684aa19a65989b4cc30a",
+    "inputTriangles": 37041,
+    "outputTriangles": 37041,
+    "bytes": 958288,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR147",
+    "sourceModelSha256": "1da0b49e5f49ad8af886d4b98c007676eafbacf780407b24ab7934ab66a35412",
+    "playSha256": "100fb15c8040d0510b1806935bf00aa98c1663512b060841d8906e66579b92a6",
+    "inputTriangles": 80516,
+    "outputTriangles": 42553,
+    "bytes": 984108,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR149",
+    "sourceModelSha256": "9e22a120200b905dd2f5609c8a83d6fd8b20904158e54e2e72fbd91e51b28970",
+    "playSha256": "dde2f1445ceddca695340df03a2e8efce892866313e5325bf95f5431d9390176",
+    "inputTriangles": 131295,
+    "outputTriangles": 44806,
+    "bytes": 951368,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
   },
   {
     "id": "CAR152",
-    "sourceModelSha256": "f1f23cf723450e42e0882714396d1a7f0579c32949cc5e69524c1b0e6f4f8591",
-    "playSha256": "6775d9246e3264211f328d4cd6330c35ac914008c4aacf7867997a6bd24013b3",
+    "sourceModelSha256": "3733d840767ef3558f8f1cf4aabf36ebb886658fe58d45d8a819101dc9d6f335",
+    "playSha256": "1d4e310d984a2fcd19a63046f9ab1c38761db5f42f2e8c73679048944a2f9099",
     "inputTriangles": 50608,
-    "outputTriangles": 15534,
-    "bytes": 584532,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
+    "outputTriangles": 42286,
+    "bytes": 921104,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR158",
+    "sourceModelSha256": "1820b246e9ed53aff70c01033667f742ead7aa24d7cb6b2296987a04edac2883",
+    "playSha256": "1bdedc6fd7b3132646e889cb5624a2394aa13f73b745cf4ba030b0e3c3845c1c",
+    "inputTriangles": 94008,
+    "outputTriangles": 43700,
+    "bytes": 596048,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR160",
+    "sourceModelSha256": "b0879565637d7a596403730930c3b0d128221d02a32603951c7b4b49a401205f",
+    "playSha256": "28706c71f8e4b6ca6ebf69afbcd70ca2fbb9e11208dc8b6f20ce3b9420b09a86",
+    "inputTriangles": 121621,
+    "outputTriangles": 42097,
+    "bytes": 515564,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR161",
+    "sourceModelSha256": "15f8657273ba6c744569d8fa708009f5885fcc9955a37abe34644f3f462d3253",
+    "playSha256": "0584d4b271ebb71afbee34c81052a026047b8a93fed00f5c1f234fce594c6c31",
+    "inputTriangles": 99726,
+    "outputTriangles": 41889,
+    "bytes": 667072,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR163",
+    "sourceModelSha256": "0a2200bcefcc006fc37dc0d7b6b7c6a591a1a211319b2ffe5787c822248e40fe",
+    "playSha256": "42a982be5536b2c9fe63d0d5e404bd6f2b6609a75ba3c5405a9d7d034dbb812f",
+    "inputTriangles": 48490,
+    "outputTriangles": 42168,
+    "bytes": 775260,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR165",
+    "sourceModelSha256": "cc08c45dccd5d2d2497a27f1b55f3074ce7504dc43f3ef4cc438a3d86ed65f0d",
+    "playSha256": "d57a7089b6e652d6feb07d764ed2f4e79ee951eadd9301e97961760f75a259fc",
+    "inputTriangles": 176453,
+    "outputTriangles": 46161,
+    "bytes": 695804,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR168",
+    "sourceModelSha256": "2121dbc164162e2c4c674602131dca4a79d586c96048c9a09b547d343c508c1a",
+    "playSha256": "00be9bac9499de664e6af66c0d017aa787ca0aeedf126439643ab1ab5b6eae78",
+    "inputTriangles": 42128,
+    "outputTriangles": 41992,
+    "bytes": 384548,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR169",
+    "sourceModelSha256": "641ec89fe183f0a2e2e2e34b80baa53522407e78e33abba6f01e3422d3525c2f",
+    "playSha256": "05fa25a7d3a1e1d53958426d74d430b28ee04740b14ce49dc3a7bb3488b89998",
+    "inputTriangles": 286448,
+    "outputTriangles": 56754,
+    "bytes": 994184,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR171",
+    "sourceModelSha256": "96ca8591517574e346e7185aef21a952a9f3d9673db833be07c071374ff1628b",
+    "playSha256": "df4eb79df34fc29184ed73cfad388395c391c6a62eb44c6aaf4a886041ff1802",
+    "inputTriangles": 102950,
+    "outputTriangles": 42089,
+    "bytes": 632780,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR172",
+    "sourceModelSha256": "d684101e3f9d4b96340f342d3de96246bee7acbbbbc9a62b70c1660541b0762a",
+    "playSha256": "128b916471a9ac332f6541d14968f001a6ad47326dfd483473f5894707c90c7d",
+    "inputTriangles": 117145,
+    "outputTriangles": 42116,
+    "bytes": 748356,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR173",
+    "sourceModelSha256": "2b6ce9de73c7f33e5b0ea28d962755ef2476cbed5f951f8e5068984846db7c04",
+    "playSha256": "fa926a0c2e5a8efedc3493b9e4c16db3e36d1bc1076bb9df18d4bd3be211f5c4",
+    "inputTriangles": 108879,
+    "outputTriangles": 41890,
+    "bytes": 508884,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR174",
+    "sourceModelSha256": "f6326ffb09c2d6e1fe5ac25b7eff24e87b065318b2d6b6c45f0471fb1093b1b6",
+    "playSha256": "10bda495dbc85379b2f3e4116b116232f75e84307ac05fb548f16191f64b900d",
+    "inputTriangles": 114116,
+    "outputTriangles": 44067,
+    "bytes": 1205308,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR177",
+    "sourceModelSha256": "1a8008626f2d274725296781878c850430366c18829b2d2202331fbaac8ced46",
+    "playSha256": "3006432ec880073ddd506f9e4a78014921c314a53b8718bee2719c0b371eed85",
+    "inputTriangles": 72919,
+    "outputTriangles": 43530,
+    "bytes": 1203184,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR178",
+    "sourceModelSha256": "72388739025fd4de5d014ce1c0d6a3012d1591c2b0c607ddae7db75c9bf0d78c",
+    "playSha256": "4d71de40169525fd9077e59184d76fb2d3b7d7bf615bb74efeb6d7768345b7a7",
+    "inputTriangles": 304490,
+    "outputTriangles": 41183,
+    "bytes": 562324,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR181",
+    "sourceModelSha256": "418f5db143a66448eb6f3f9658df2b0715298a665c827024d3d73ae4c5036c1a",
+    "playSha256": "9a41bc94143eb5bba00d5308f473a148fc443f45b9e43c18605afe95a57d1a83",
+    "inputTriangles": 63364,
+    "outputTriangles": 44938,
+    "bytes": 1042796,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
   },
   {
     "id": "CAR182",
-    "sourceModelSha256": "94976b598c7bfb5d4232a5c2b101199db66662d89a76646979213f81822db578",
-    "playSha256": "c20cf3cbb58483d56443bb7d937c4951da705d342418b6b9a980278dcdef9687",
+    "sourceModelSha256": "a6b9c5c4f7b901a6280a7c2156851c96f191017d7f00beaba04a347a86f600cb",
+    "playSha256": "11480d9e3f6f2a4ff415efca1badbb7616aa0ed2c3b204e3ab9862c86218b311",
     "inputTriangles": 294473,
-    "outputTriangles": 34307,
-    "bytes": 495348,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
+    "outputTriangles": 45087,
+    "bytes": 663108,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR08",
+    "sourceModelSha256": "85fd673a2df15c0db10fbd7a49cd53da842596625811256ed4adf3c1b2a3ca34",
+    "playSha256": "7655e547dc8f5020b9ef80eb26bd0d77acefcc7b2df4e4ce1088d6a1ae40cc44",
+    "inputTriangles": 86429,
+    "outputTriangles": 44131,
+    "bytes": 824128,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR09",
+    "sourceModelSha256": "075f08aa0e21f3ff795a775152200d0bfb4ce435e505c6f01efb2a89e61b8188",
+    "playSha256": "123d8994f3dfdc01e8025f8a29a93b9c6006780908926334a18907bf3ae86265",
+    "inputTriangles": 139731,
+    "outputTriangles": 43288,
+    "bytes": 1068088,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR07",
+    "sourceModelSha256": "dade0f29509aa31a7658a037f2c36f5dc28db3b81a886b3a34b8faae02e67ec8",
+    "playSha256": "17aa84fee0bf2c2d46375b624c4f9276619c5a46bea6ebfee5bf409b8bb1454d",
+    "inputTriangles": 50487,
+    "outputTriangles": 42362,
+    "bytes": 1020744,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR21",
+    "sourceModelSha256": "ea6cc1c96a9a60a7e41ef96dead8e75745ce9f7bac72feead4568b14479e80b9",
+    "playSha256": "748878d1c787e0977fd08d577da64e5f4fd0259d8f196377b9a96852cf37f0e4",
+    "inputTriangles": 77106,
+    "outputTriangles": 42436,
+    "bytes": 886132,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR185",
+    "sourceModelSha256": "58f81e4c2ad61cea111ef8b90f1c0764b5fe8841da52e694f20101e4a90aadba",
+    "playSha256": "9a00083c0a3ccca53aac94349eb07a4762ce1c9b1a80dbb8697fd9f3580090e9",
+    "inputTriangles": 64836,
+    "outputTriangles": 42995,
+    "bytes": 1086568,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR192",
+    "sourceModelSha256": "fde6e717f6b0bbd74a9b8b8ee1d7b7c339d2e44b5fdbb6ea89495fea4f8d6755",
+    "playSha256": "bfc378a0861c15a553602c59d5afd09b0e58f32d5802bb01ed9c4a06527ae502",
+    "inputTriangles": 111190,
+    "outputTriangles": 42024,
+    "bytes": 481268,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR194",
+    "sourceModelSha256": "6de3564550593a7014c7e54f3a1c2c0e105519b2ab903867abb7133b2a19a11a",
+    "playSha256": "db56dfb3e80f9832928f48d9529fbeff2fc122d95e5b3c86ff6548f22769a77c",
+    "inputTriangles": 86708,
+    "outputTriangles": 42314,
+    "bytes": 633768,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR14",
+    "sourceModelSha256": "41aa77af034a08ce4fcfc0d54e93c7841c71de599f9e70a66148ca3192a98b6c",
+    "playSha256": "80fb7bb25631a511a5b16cfe6353d5c54f784ab90528e4c34846f5d015f08374",
+    "inputTriangles": 250000,
+    "outputTriangles": 46109,
+    "bytes": 470532,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR15",
+    "sourceModelSha256": "166aafa7f042942669b5ffe937df3c83ac4f87787ce1b2d88890ee8e0fa54e74",
+    "playSha256": "b07c35593e972e104a0fe90536c7739f3aaab1ea423f5832d299d971df8d0e57",
+    "inputTriangles": 97431,
+    "outputTriangles": 43330,
+    "bytes": 859968,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR22",
+    "sourceModelSha256": "ff7c1a63fba94bc6a1ad887bbdcdfcdb33426f3ee4d351a8f88add336eca549a",
+    "playSha256": "3a1495f5a9545ed3c1801b9068cea082ce3e44c5e24982c77f57a050acaec264",
+    "inputTriangles": 104510,
+    "outputTriangles": 42335,
+    "bytes": 946916,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR23",
+    "sourceModelSha256": "62a26b149ff8fb75fdc42c28bb88d7fef3de78f1120a5befa67ed543b5ef9455",
+    "playSha256": "865a9095e74e99704e3006074f38cf5b15f09fd828783e402daf4f8ee2b282f2",
+    "inputTriangles": 185694,
+    "outputTriangles": 40410,
+    "bytes": 610708,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR26",
+    "sourceModelSha256": "f5a44575189c4746fa2849c1be04034d0db623568b2fabec3624e1005dbac0eb",
+    "playSha256": "91287888438dbb0144fb931c58c65e758139a7fcf9c5c6ccd8c8a98241285524",
+    "inputTriangles": 104709,
+    "outputTriangles": 42184,
+    "bytes": 428376,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR201",
+    "sourceModelSha256": "0146d19c3eb2c194dba05c70c5b81a8e4cd321ca33c3a6fda6db7b8ebc852c2e",
+    "playSha256": "05779a52cd135e59ba687d7fcb9d2d6f6c0ba39c7be4fc72097ed1b47ce42c9b",
+    "inputTriangles": 127178,
+    "outputTriangles": 41931,
+    "bytes": 608332,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR202",
+    "sourceModelSha256": "f1d3e909e1a48a81d5dc2015f8d988e2e8ac1ec6534c7f475c80279ef351bff6",
+    "playSha256": "88c565e519c95e2d1ce1a610fe7034f219204af99533572390177d2a6f25df87",
+    "inputTriangles": 91808,
+    "outputTriangles": 42017,
+    "bytes": 410200,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR203",
+    "sourceModelSha256": "ff2de45b76ee7710ef96d6d88371b6611e03035cc1129f7d6d8b2dec62c8278b",
+    "playSha256": "5853b1d6804f35520c65f4b465fc78363b494e5fafdb86cddf143e0ed31ea473",
+    "inputTriangles": 71170,
+    "outputTriangles": 42179,
+    "bytes": 691228,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR205",
+    "sourceModelSha256": "4e7667e6f17ff104c61d75bb0ece6ffc92469178aa850e6b7dd874bc1afaec3b",
+    "playSha256": "a5a7951a18c850305af111b20f431efc19cf415b0fbd301092314872973c686d",
+    "inputTriangles": 120921,
+    "outputTriangles": 43297,
+    "bytes": 574516,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR206",
+    "sourceModelSha256": "5ccb0589c4261439b9749be0682c5031841c7397d9055793826c729108c29269",
+    "playSha256": "67eb8b3f295d8934013fffef55bd71d3680d543f7f5cf9d853be33d714ae4a04",
+    "inputTriangles": 44344,
+    "outputTriangles": 42088,
+    "bytes": 488112,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR208",
+    "sourceModelSha256": "73e163a7feeee07798ccf1c5698fbb2aa2eacaa291bc4a42918d8f18222754c3",
+    "playSha256": "72a7e435b85b7d472b1b5d87e109dd83a90a1364ac67bf061f4a4da34a3b7a66",
+    "inputTriangles": 75244,
+    "outputTriangles": 42810,
+    "bytes": 422568,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR209",
+    "sourceModelSha256": "aa8ce07d1719992dac309d7e0dc234587a80ffaf7c8c2d932943618469b8f828",
+    "playSha256": "bfcef0b0460197eeb9180cefc71025e613c715b21aa8a412ab8a8072dca0b34d",
+    "inputTriangles": 110075,
+    "outputTriangles": 44417,
+    "bytes": 920512,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR210",
+    "sourceModelSha256": "c79265669e763539fcaeb97015b45625e80a048da0ec82ba51c148cd677d7dc7",
+    "playSha256": "a39e7d944ad8107c9c22b021f841b2a434fc38838098b7a1e5e15e00da5ad97e",
+    "inputTriangles": 84070,
+    "outputTriangles": 42452,
+    "bytes": 651940,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR212",
+    "sourceModelSha256": "859ba400aa6ff889952df04e733ff0f97ab90bd8c2a0b3096b146cb455917fbd",
+    "playSha256": "613069165aae64c59fdd3d8c45f323267dd65046e3cd1075bccf9dad87018cd3",
+    "inputTriangles": 287404,
+    "outputTriangles": 66215,
+    "bytes": 1617092,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR213",
+    "sourceModelSha256": "aeb2839b3c18641dc2ec3592fbe51cff213d052fca6673bc061cdd28ce4ba4b8",
+    "playSha256": "1487433ddf0d8a9bcee74a2fe175fa5c125b552ccebba078f365458611aa9a3e",
+    "inputTriangles": 75465,
+    "outputTriangles": 43266,
+    "bytes": 1080244,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
   },
   {
     "id": "CAR214",
-    "sourceModelSha256": "8731812bbcb8243b880479d0254bdc2f4965f103dbcd103115e9882cee7f0ae5",
-    "playSha256": "a9bc5d6e7864caa5ca96b62f0eb4917136e7521a67550665702437bd76740de4",
-    "inputTriangles": 61804,
-    "outputTriangles": 19079,
-    "bytes": 252328,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
+    "sourceModelSha256": "11673de3c4cfa09c8bee050defa4abcaaee8088e24cff5d17350bec97aab69be",
+    "playSha256": "4b5804403ce1d1f992a18eef1cbe55eea12ab30535da161838a90dbecbdb5357",
+    "inputTriangles": 142199,
+    "outputTriangles": 43628,
+    "bytes": 480180,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR215",
+    "sourceModelSha256": "e22e6b9ba10faea9e19fa2afa5dec3fd46f2a31f947be8b06cfcdfc90c38cea8",
+    "playSha256": "3995f92c68d4f9352837a479bb25cb8a17329658425c876ee132b70f55f96ea6",
+    "inputTriangles": 88104,
+    "outputTriangles": 42180,
+    "bytes": 452188,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR216",
+    "sourceModelSha256": "af768b9b1a26ab7fdcbcf521686803e88b6df703d8d28713c0bca9f0a468eaa4",
+    "playSha256": "6169d1945a9608928eaac2591d00b9add9465021f17b15d7626f23496e7481af",
+    "inputTriangles": 62375,
+    "outputTriangles": 42635,
+    "bytes": 829704,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR217",
+    "sourceModelSha256": "d8e7a12fce10a48aec83d1b08c432b7b05f6f7a88098c20673094d56fa2b2db6",
+    "playSha256": "ae0660be1d03a8302487561d08dfdb3a26fae5c6311741e709588fce7b77f2fe",
+    "inputTriangles": 73551,
+    "outputTriangles": 42390,
+    "bytes": 721124,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR218",
+    "sourceModelSha256": "47275e939f191afbaaf89b3bc672a917e82a2050541f4b7bc2ebca4064d53e26",
+    "playSha256": "ded981ab46bf6c185a4eb101528ee87d1d0c9a72fc4824feea504877f6899e9f",
+    "inputTriangles": 69467,
+    "outputTriangles": 42192,
+    "bytes": 841780,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR219",
+    "sourceModelSha256": "362041d72584a601764a43526d2da42df29a60bb88bd22b719aaf4d69637d2d0",
+    "playSha256": "c6adb2d52bcd27d341d54907aeff9fd00adff8b249653d014b1fed9ceece33b0",
+    "inputTriangles": 57864,
+    "outputTriangles": 42704,
+    "bytes": 466964,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR220",
+    "sourceModelSha256": "75b8c16a461e37eb61730d45614c47d1dd494657b8f9621456e7fc92e0503707",
+    "playSha256": "b80934a53137a01f1f73d727a2f7fcdb9ee2ff8b24f19131ca323b5a26718653",
+    "inputTriangles": 87698,
+    "outputTriangles": 42020,
+    "bytes": 448004,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR221",
+    "sourceModelSha256": "a6a5f573fbbb15982596391861eba53f9b14c6047d50fe56eb0048ceffd5f423",
+    "playSha256": "5e5beace31394c8d5b56dfaefe1a330c85831a32738b6f9e62cd41fcd664dc78",
+    "inputTriangles": 103508,
+    "outputTriangles": 42517,
+    "bytes": 646032,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR222",
+    "sourceModelSha256": "f73e61c2e37d3092dcdf313d60d7c67a5d3c8abcb68f194bdd4ce3ded39ac049",
+    "playSha256": "e7a673b0d1d648c8119a523091ffd17f38246a3d2354d4f7dfd68991f6c27481",
+    "inputTriangles": 66191,
+    "outputTriangles": 42274,
+    "bytes": 392396,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR223",
+    "sourceModelSha256": "e37646b7f12900968cdb7f36196add3a9ba249ac0155240d6a6baf6750a7dd0d",
+    "playSha256": "ad47f56ec1ca547d900742410adabaeab6429f962a9ed1e18cff702e94113006",
+    "inputTriangles": 70074,
+    "outputTriangles": 42709,
+    "bytes": 792924,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR224",
+    "sourceModelSha256": "d29b87b6e158fb606e8bd9088ca31081170c4f148680bc3ca296eec459e67402",
+    "playSha256": "c6338b9cbbae7f38063ea17aab35a885b29c50f64dd2f73ebbbd288202105b49",
+    "inputTriangles": 71159,
+    "outputTriangles": 43139,
+    "bytes": 573248,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR225",
+    "sourceModelSha256": "a56bf05ed7d2db8ff520aa9273d174efe7bb55dd7f52bf786df68b413f77f02f",
+    "playSha256": "6d954c611ce52a05b946ce6ae44073b21161b6c569eecac21759f2adf71662c4",
+    "inputTriangles": 93934,
+    "outputTriangles": 42191,
+    "bytes": 432652,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR228",
+    "sourceModelSha256": "13a098d0edf69596c6f3d2d2d201bd571f2d51059ec445f9f50c0c3091b53079",
+    "playSha256": "c6afac91f70bc06f51b7e9b86b3eff45eb891b089d1c483345f1a5e63b54c991",
+    "inputTriangles": 101660,
+    "outputTriangles": 42956,
+    "bytes": 1217592,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR230",
+    "sourceModelSha256": "1f739de1906a7f672c10b5f9d4ea13c12f13847b04c72819a8d8d1fd9fc03bca",
+    "playSha256": "58472da6aeae3cb2eca232621a01fa50067b7960b66b94a2c631e9be47510025",
+    "inputTriangles": 88432,
+    "outputTriangles": 42196,
+    "bytes": 437776,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR231",
+    "sourceModelSha256": "42c5547fb4a926bc0772eb3ae6e9bfc3f9c73d0bf9cda7ba17226208e20568fb",
+    "playSha256": "3ff4aa8ff8b6eef7e0cd0654f5131f15abfd353f0ce6712d4d965f151d17d6b6",
+    "inputTriangles": 65036,
+    "outputTriangles": 42366,
+    "bytes": 559268,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR232",
+    "sourceModelSha256": "1224a202ca91f30a2f136a37f105ee4a5da083640a197978387b808d9340c817",
+    "playSha256": "4dfa6e82637a24176e020b1ba6e9265f88b8e4b4fc6b9d8fd5e5117426a6eb48",
+    "inputTriangles": 103551,
+    "outputTriangles": 42995,
+    "bytes": 707856,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR233",
+    "sourceModelSha256": "ad7685784cc184e2be81d55c73b9bbacf7c2a9870a39783ab127986ee108c3c3",
+    "playSha256": "afd6e2324edc40be00f87ce5aaad54a4cbbf54d072edec676619da0665a0ba7f",
+    "inputTriangles": 132334,
+    "outputTriangles": 42105,
+    "bytes": 487660,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR234",
+    "sourceModelSha256": "dea180cfe9d99015f11e5a1aa2cdfabe18a6b179dc183d8588a9c7ac62cd44bd",
+    "playSha256": "8e11e454142dd6db8ca4b95cc0be2fe0d0dd0f21702c6eedcd4206b661009cdc",
+    "inputTriangles": 61573,
+    "outputTriangles": 42256,
+    "bytes": 590340,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR235",
+    "sourceModelSha256": "75dec24c40364a554a95f8710664b6e386a9b3b482edd126ca327ae6bc930f63",
+    "playSha256": "c120dd2480f2f434eed4599e9c80970a1ae26f86decd4618767adc4c2eda5b3b",
+    "inputTriangles": 62166,
+    "outputTriangles": 42200,
+    "bytes": 545228,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR236",
+    "sourceModelSha256": "0f769cbccb1c0f7666af076b256236d176305d405b7351ab3180a575df31eb98",
+    "playSha256": "8f4ca2e64272c37179eb31d644ef32e55764eeaa618153c2c1a2728a533d8d62",
+    "inputTriangles": 95955,
+    "outputTriangles": 41902,
+    "bytes": 394280,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR237",
+    "sourceModelSha256": "ea6f5f0af6bed9550864475e80bf5b6350778a4e0ca524ea6b9db11b35b02650",
+    "playSha256": "dd28cb3b3d51968e407f871c4bed1c577583cf2f50e93bac4277d60ab45f92b0",
+    "inputTriangles": 109044,
+    "outputTriangles": 43699,
+    "bytes": 585708,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
   },
   {
     "id": "CAR238",
-    "sourceModelSha256": "921e8e245989ae89bb4510af18591fb827d225b76e2610f9fff9255e0f881e44",
-    "playSha256": "e340538dded88309c8a6d1bb897efcebd4cff1d75db64e70ec9f4329f3b944a4",
-    "inputTriangles": 40602,
-    "outputTriangles": 12211,
-    "bytes": 183036,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
+    "sourceModelSha256": "9a2d09dddf90874d81437effd0b2808b540d69915637139bdeed041a74e43269",
+    "playSha256": "e694ef4c118822741988bf89774a36abfd30ef1cff34e35dc1a2e738057f1b8d",
+    "inputTriangles": 54957,
+    "outputTriangles": 42243,
+    "bytes": 435736,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR239",
+    "sourceModelSha256": "935d614d0d0c0075d787bab071d97a00fb69d303a7696c45ae89b8ad0a7f5a63",
+    "playSha256": "75714d0f187c9f0bef4fcdd8d0e1050545617a881e52187e997164069021ccc0",
+    "inputTriangles": 140239,
+    "outputTriangles": 43568,
+    "bytes": 427772,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR240",
+    "sourceModelSha256": "c71b06ade4696f66d92ccd7ed00a0334b41b8838c2eaf912a9823e1a48f69960",
+    "playSha256": "119ff7c6ab7427acacd3c28df88145aa983fcc6481343b86c32efa5e6eaddc48",
+    "inputTriangles": 113567,
+    "outputTriangles": 42105,
+    "bytes": 694576,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR241",
+    "sourceModelSha256": "e65499c4f412bcf7ea5feaebaa9386a2194d0f3a249f02d71f7da6e2d9833e90",
+    "playSha256": "71a6f6cf905df8e211d8c270e38281f08e0f0e6f33d3d8c0ecd583f8e58ffba4",
+    "inputTriangles": 29122,
+    "outputTriangles": 29122,
+    "bytes": 790388,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR242",
+    "sourceModelSha256": "39f22e4fc70812a73f226fc7c33c9608f97953ae50fad025cfb56ab8e5014d94",
+    "playSha256": "316fcd75a243810c0350c3a5e4462e0c1d593c40af9ed32bdbce214404790275",
+    "inputTriangles": 69587,
+    "outputTriangles": 42412,
+    "bytes": 509876,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR244",
+    "sourceModelSha256": "e867422dd696aaa66d49822a22412c3457a44da2b1a6c09786bab2563f19e2dc",
+    "playSha256": "2babccfac95469c6fc4e3e269be6826be2e9c8300a7dd8d6c26fafda8292e73d",
+    "inputTriangles": 99393,
+    "outputTriangles": 46166,
+    "bytes": 557628,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR245",
+    "sourceModelSha256": "66fcc29c283669aefa452d1a21830aee105bac0c98efbb4daf7a1a9bd6face82",
+    "playSha256": "d477eddc8092f8f1d2d35a4ce8612389a7c878707762d55b14eafbce8d1e2cc4",
+    "inputTriangles": 65008,
+    "outputTriangles": 42210,
+    "bytes": 682472,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR246",
+    "sourceModelSha256": "2b41c3ff162579c046524539559890499e1e6781e321e4b678bf580872fa6da3",
+    "playSha256": "0c28bc467ad98f80338af4542114c04f82f36b18368f2f7e96d14a5fb9565573",
+    "inputTriangles": 60941,
+    "outputTriangles": 42507,
+    "bytes": 416544,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR247",
+    "sourceModelSha256": "9e8b7830023776ef5a1f7403e12f03ce76fa6c0bb1c21841b4d3f5d54bfd6ba9",
+    "playSha256": "2c34740ce3426e1acd10b4f25b75a2c917fcb6fd9257a0441d641a53976441b3",
+    "inputTriangles": 94798,
+    "outputTriangles": 41535,
+    "bytes": 559648,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR248",
+    "sourceModelSha256": "7c7f8676ae004a7b641a12e662cfcbde721821e08096fd7719f1d27ef5b60c70",
+    "playSha256": "2e3348d6d12ba33ff87a903864e5576d6cdd4540b7ebdc36cd3328b7fb4688a1",
+    "inputTriangles": 85821,
+    "outputTriangles": 41923,
+    "bytes": 440248,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR250",
+    "sourceModelSha256": "ff0cff95b78b45c3e92994b3df6e4bd5a74f684228b2137184b56fcdcf849edb",
+    "playSha256": "e56e498f25e800daa611562062abb5d9853acdc39e6afaa33cb885f053b3272a",
+    "inputTriangles": 57218,
+    "outputTriangles": 42283,
+    "bytes": 471780,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR251",
+    "sourceModelSha256": "38a0b6b2618384693326688853f406b0469afbe2cb6e207702d16c46fa935ffa",
+    "playSha256": "f9d177464ec72e93fa7733074daa04165e956645b3d812230b88a797a27b7398",
+    "inputTriangles": 103134,
+    "outputTriangles": 42558,
+    "bytes": 722436,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR253",
+    "sourceModelSha256": "37794d37c2df59814605d2c333be24f91afc59f0443d415a0bf1d0409a259437",
+    "playSha256": "d93c360182bf61547de1934b1f2399e4ec0072032966d22b53b0f94167b5f45b",
+    "inputTriangles": 107035,
+    "outputTriangles": 42720,
+    "bytes": 547896,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR254",
+    "sourceModelSha256": "b583c886696096ce7fa34b8843c67d31ea78b67a652fbf197d2a8225f5900587",
+    "playSha256": "331f537e5239d5c8735b22081151b68fd2bc6527817022b95fbbbbfb46d6cdc6",
+    "inputTriangles": 62392,
+    "outputTriangles": 42863,
+    "bytes": 972360,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR255",
+    "sourceModelSha256": "a45a670f045f8c6937afcbcb55426c896c085f2090f6d28bf4f89f51a924ce4c",
+    "playSha256": "092fa5e3b66adbdea18e1f9340994e064d3a0bb31d3cf1bfc3e4219ccab53f5f",
+    "inputTriangles": 173813,
+    "outputTriangles": 47687,
+    "bytes": 1312664,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR256",
+    "sourceModelSha256": "f668d395e41ca892a50ad2e315c65878e43c26e6e24ad5c3340c6b5fb9e7b42a",
+    "playSha256": "821165d92fd66f26e856340541fc9cb6b4ccffa42bb1e5b1f5c18e7168ca56cd",
+    "inputTriangles": 180979,
+    "outputTriangles": 50163,
+    "bytes": 1058580,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR257",
+    "sourceModelSha256": "ddbfbca606a763026eae31a2a65c53c7f423bd1a4dfd31cb64dcb221103b5e8e",
+    "playSha256": "9135a658976d7170176b7fcd4dabbe7972d0a2408bb4b6773948e6ceeac30ec9",
+    "inputTriangles": 203231,
+    "outputTriangles": 43347,
+    "bytes": 500096,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR261",
+    "sourceModelSha256": "7a1667bb5433bf1faa9f2af513d13897cc4dac93a2b3977229a74673a13850d4",
+    "playSha256": "f5eaca4529e73679adabe2177187a9ca89439e8175af98c42a6d15354d093494",
+    "inputTriangles": 74883,
+    "outputTriangles": 43955,
+    "bytes": 455772,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR264",
+    "sourceModelSha256": "b86452e6ec42da0efe2f006cce6af750367300aeba41931fa5e11d4c76ca85bd",
+    "playSha256": "4aa2df4802fde36d45aeb1208a49b4a60552fe6049e37984e4b6112ad1fb798c",
+    "inputTriangles": 78302,
+    "outputTriangles": 42765,
+    "bytes": 457676,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR265",
+    "sourceModelSha256": "62c5fabc39089ad8e806c65d7aea2c84f0292f7b747336f494b5f4d4dcecb0af",
+    "playSha256": "bacdc9fee47fea06d426a92aba781e8e68a4dd168b09693aa545dbb834a2e573",
+    "inputTriangles": 112816,
+    "outputTriangles": 57335,
+    "bytes": 612360,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR266",
+    "sourceModelSha256": "4d54e5619ef974dada6347338bb40fe5716ce952765809c38a31bacca9bb5db1",
+    "playSha256": "eeab5f8174ec40934339c7fff772fd44452a20b5a2a6db6d419d365aa87aee4e",
+    "inputTriangles": 257730,
+    "outputTriangles": 39796,
+    "bytes": 293492,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR267",
+    "sourceModelSha256": "df786ee225e6052e634ee4d64ff968bde757db74e53068efc19619d3c57f9fcb",
+    "playSha256": "702879d1dea29cbb810f131ec9a206c2ae3db17d63758d2f2c92a41168774d83",
+    "inputTriangles": 142654,
+    "outputTriangles": 42153,
+    "bytes": 479860,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR269",
+    "sourceModelSha256": "ac89f05933e5b7ced2aa38c019ac9c29704ecf29a796fb06c1a58c62ac9a0b32",
+    "playSha256": "d7f80cf8d6ad18fc5785ac747820c5574dc676535b26a4e94b98cc67a4b913bc",
+    "inputTriangles": 87695,
+    "outputTriangles": 42051,
+    "bytes": 467108,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR270",
+    "sourceModelSha256": "baad3dcaea67b3aeceb219091eb4ee2d764821a4706c28ff27b03b1bfb1e0eef",
+    "playSha256": "39e89132273d1951e07ca8e8775b027c7b3d399f6abdfe358cb17a2660bbf57b",
+    "inputTriangles": 122487,
+    "outputTriangles": 44327,
+    "bytes": 501640,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR272",
+    "sourceModelSha256": "e945b53a3729496c74d6b3af8c6f62f7fafe395a1e4838b0419ba26a6f55dc02",
+    "playSha256": "f994a4787623db1c53389070b3da951c43866ca4e2eda694e76e86fd2843dd82",
+    "inputTriangles": 63175,
+    "outputTriangles": 42618,
+    "bytes": 417844,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR273",
+    "sourceModelSha256": "4c8b07f24c911e7142e444b4e30ef079f31c722001c38b0c4c538556c70f8608",
+    "playSha256": "62a17fa4b95ddc5724d59a6b35ac4e9e6c7322c702112c908a9cbd5f3ab1dafe",
+    "inputTriangles": 100341,
+    "outputTriangles": 45252,
+    "bytes": 550584,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR274",
+    "sourceModelSha256": "fe8073f9d5d1bb93157a3cb819f5298f8606bcc43a2e8f5c48764e5e9770fc9b",
+    "playSha256": "9f7574f4d4ff4daf5f02bc00bf80c5c7a91cd1085ae70564d1cd3980b2e89922",
+    "inputTriangles": 94870,
+    "outputTriangles": 42195,
+    "bytes": 763332,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR275",
+    "sourceModelSha256": "3c10344b99ddc8a628e8fcfa829515ff6875bdc1f9acc6f8278bf6b44d6e5066",
+    "playSha256": "0471a6592765ee22c40831b511df72a1e374eede55b2f1e805cefaae68443eaf",
+    "inputTriangles": 52284,
+    "outputTriangles": 42232,
+    "bytes": 577180,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
   },
   {
     "id": "CAR277",
-    "sourceModelSha256": "10e78224eb7959f76f02d468645e91a91b276b05a2f63eed79fb22a5e2700503",
-    "playSha256": "970d56fe0a0bc22643ad07c180fb29a37564e69de735a6af7d75822eaf11fa29",
-    "inputTriangles": 89780,
-    "outputTriangles": 34757,
-    "bytes": 423820,
-    "targetTriangles": 35000,
-    "maxRelativeError": 0.005
+    "sourceModelSha256": "796db112b94c1ead83134729b7727de2a20e21fd3b403c7c51cbbffe05a51e6c",
+    "playSha256": "76fe49489dab5582e1c39f64092c8c090b3c420f0b358b6dafa6e3b1d2cad621",
+    "inputTriangles": 124100,
+    "outputTriangles": 45811,
+    "bytes": 537012,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR278",
+    "sourceModelSha256": "66cd655f4899e1468341b0f8f871bbdf85082aaec184f24a32ab71063a659822",
+    "playSha256": "a47f53860a0e7068634b57729b94f84f60dce45f53bb2dfb526e7ac05c25d53f",
+    "inputTriangles": 64838,
+    "outputTriangles": 42225,
+    "bytes": 450180,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR279",
+    "sourceModelSha256": "538b0a05926265b6542a5b8508b4ae1051a5e4be836e488a7072432123359d1d",
+    "playSha256": "46d899c33b4a050e33599d6064ef64fa57044b9497feeee26dfa2b610fb26964",
+    "inputTriangles": 93636,
+    "outputTriangles": 42644,
+    "bytes": 418372,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR280",
+    "sourceModelSha256": "9e088d03d0f58f5ac6e825cbbec829ce8a62d9206918c1b8e7bb0276d93acef2",
+    "playSha256": "4fa1e6469ac50728b17519785620494b5342831ffc6eefc1e1946f4798c422db",
+    "inputTriangles": 75836,
+    "outputTriangles": 43434,
+    "bytes": 463236,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR281",
+    "sourceModelSha256": "59ad995b41e0c5905a88ea75d483a4b728e6f4dc619e6ce0150e8eb24395ccc2",
+    "playSha256": "2b0f1277f6cf99449fdaa5de23a91c02200576146587dc72ddb8d9cb584f85ba",
+    "inputTriangles": 81178,
+    "outputTriangles": 42884,
+    "bytes": 419064,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR282",
+    "sourceModelSha256": "e227cdca9b2e3dd479ce83bb1f0b78f5446742f4abc997ef6f8b40c3953e4c69",
+    "playSha256": "a56572baa20f9aa1468c3ff5f5f936cf267573afa7adc36d082702bc5e5d3a84",
+    "inputTriangles": 93006,
+    "outputTriangles": 42528,
+    "bytes": 411940,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR283",
+    "sourceModelSha256": "7a1bddea26234d25244bbb1b8847297e448481bf41aef89d9564289f31eb7ad3",
+    "playSha256": "fcdfd9798c2ab9fad1d143d15a15a3efeb9ef3d4b00f60d7ba06a9b8a0252101",
+    "inputTriangles": 92826,
+    "outputTriangles": 42028,
+    "bytes": 408652,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR284",
+    "sourceModelSha256": "2ecc617acd3806165973b161f8d96d74c78f4e431414585064da6d9dfb73c948",
+    "playSha256": "96a4d7987b2e007bcf030e69c6f27785adc9bd182dfb68f072cfaedadde896d0",
+    "inputTriangles": 102484,
+    "outputTriangles": 42272,
+    "bytes": 498612,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR285",
+    "sourceModelSha256": "754499ba808bbca1c01aa6745395da247c795683c68780a7f7862ab89d95273c",
+    "playSha256": "ed35a36673df54fb78ec9e01ca396e36517071646ff5d421a1d2d40cad9034e7",
+    "inputTriangles": 97348,
+    "outputTriangles": 42706,
+    "bytes": 489040,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR286",
+    "sourceModelSha256": "6a28a88b33a05c2b909e2a850c8441d5dedf551e9f79bb9f891f6a52135b373a",
+    "playSha256": "051f4a3fd1b6cd268993ecfb4109d18958661e395877c55c26304471037cbf77",
+    "inputTriangles": 98116,
+    "outputTriangles": 42720,
+    "bytes": 411028,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR287",
+    "sourceModelSha256": "73472e174ece6d0934b14a0f64b1178f6fd236be7edb86803c081abc93cab0fb",
+    "playSha256": "5ab14a53b8089f9138b3c30e519e2a3808f2c7680d42bf1c08ab0a8f1f1358e3",
+    "inputTriangles": 97240,
+    "outputTriangles": 42396,
+    "bytes": 432860,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR288",
+    "sourceModelSha256": "ac23f89f89fde04bec81db5cdc3be3cbe3378779cc154a6bb62b8f896d0e781b",
+    "playSha256": "9765d8dce147798827a052c7c8d4f868f14912cdb9ee1f94ac695f2f96c350a2",
+    "inputTriangles": 94744,
+    "outputTriangles": 42618,
+    "bytes": 412764,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR289",
+    "sourceModelSha256": "449602fa3f76c26b42d973d2c49fb1253fbfcdfeff355a1336636c66357892d8",
+    "playSha256": "f4e7be578aaebb0056dcd17d47d00951c56afcd924c832f575bd015fb472f340",
+    "inputTriangles": 92486,
+    "outputTriangles": 42696,
+    "bytes": 414140,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR290",
+    "sourceModelSha256": "a5bf29e867d8af92b4b6533dad845bb4fbc03da18e0b926cdb17a5a08349d4a8",
+    "playSha256": "64790cdb8c1e41a4a315734449721424a6fd4bf59f556960c6389d2d527bbccb",
+    "inputTriangles": 92564,
+    "outputTriangles": 42318,
+    "bytes": 411680,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR291",
+    "sourceModelSha256": "9a5309ee138e9a4480096d7eeb96677f1b2ec6e9b331b09f8a8b76a7cae547f1",
+    "playSha256": "d69d0737325f1f10dae4b6137fec4286f5d9489cdd3febe7e5f229e11c5c773f",
+    "inputTriangles": 82258,
+    "outputTriangles": 42718,
+    "bytes": 409264,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR292",
+    "sourceModelSha256": "f295d07527f73912fc8735b1114752860a2afb4e59f5a35029a07dee5a4581fc",
+    "playSha256": "8e243bd086e447cf43e42b00be0afdd4bfcfcd661172871bfdda9eb6a2d6ad0b",
+    "inputTriangles": 79576,
+    "outputTriangles": 43286,
+    "bytes": 428876,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR293",
+    "sourceModelSha256": "14bf67a019ae373d14734fee39bad07da1ef9459f95dec4a0bd1817f7d8e10a3",
+    "playSha256": "871d2918b578048b46c52e6e9fe03ed1744e8c834c2113a50229d44b43c0302e",
+    "inputTriangles": 72568,
+    "outputTriangles": 42822,
+    "bytes": 499684,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR294",
+    "sourceModelSha256": "a753be78ae244acf69a91f615c82a8a146e39175775845516c966d27faf6e2fe",
+    "playSha256": "f1183b96d309bfb976b20ff14827453193ea3f01f866009351a92766c48a8a5d",
+    "inputTriangles": 73216,
+    "outputTriangles": 42498,
+    "bytes": 435460,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR295",
+    "sourceModelSha256": "1e74acf06d170566101aaf0ab33c6cb68a65da92d660e5627a5d1de2fca2f869",
+    "playSha256": "1bce2fbf8b22872db2ee4ce01b97cafe39718b96eb4602102355b2b636f76772",
+    "inputTriangles": 99456,
+    "outputTriangles": 42684,
+    "bytes": 483676,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR296",
+    "sourceModelSha256": "e587219bdccd975c374d5e0310659311a0e6b687927c7e953af5dbd4f4ad0f35",
+    "playSha256": "ee40e3cc148225a5b2222ade0add97e4736a535c450f64a3dd9ddfb54b3bfee2",
+    "inputTriangles": 85940,
+    "outputTriangles": 42272,
+    "bytes": 487384,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR297",
+    "sourceModelSha256": "1a1be5418f9938d8ffcaae94f5e886b0733639a40de8e927a34a163c32e42474",
+    "playSha256": "a1ec0a8b39de31c268033baab0ef9362152db1866e4201304bb6e3c59d5cc307",
+    "inputTriangles": 95972,
+    "outputTriangles": 42504,
+    "bytes": 488840,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR298",
+    "sourceModelSha256": "c60861ead6adcb491b3349b2c6c4fa08ace82a965e154fcba3e720b2024b4637",
+    "playSha256": "172592ea22e2af7b6f87862e08cb47c0997f68e5619b7837f4ae0b8022efc5e8",
+    "inputTriangles": 69420,
+    "outputTriangles": 42502,
+    "bytes": 442628,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR299",
+    "sourceModelSha256": "89fabc39ef8aa4d206dc9d1bd18b5fe1e64e4b867cd37942ddd9ec9d79933674",
+    "playSha256": "c40aa760417481fa7163d5009296b04f1636b86fbba599af515e969fad62d9b3",
+    "inputTriangles": 103152,
+    "outputTriangles": 42744,
+    "bytes": 416192,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR300",
+    "sourceModelSha256": "5c42a7b74952c943b75f8ee8264000e4b30ebe4ee2916b3955d1e5026fda428a",
+    "playSha256": "113bd3ef927ea2b53a2f6969a6deb7dfa8c78cfdf812a225400718df1aba742e",
+    "inputTriangles": 97422,
+    "outputTriangles": 42718,
+    "bytes": 402712,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR301",
+    "sourceModelSha256": "7acdc9e4070212365c67dc8f5ca5176193edda8c3160ebd3833b89eb6df862e7",
+    "playSha256": "6e2775ae7aae59d07fd29072156014558af8d4e3d2072a66bd5f0e04824e710a",
+    "inputTriangles": 85326,
+    "outputTriangles": 42718,
+    "bytes": 410824,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR302",
+    "sourceModelSha256": "829b95b22e69f2dee797de89781a90b004ed190e0ec8eb257d7e5bc8c7fa0e16",
+    "playSha256": "8d4ce1cf01dad651ad4290ceb32d37142d23e9253a99e4f8560307a02c39af29",
+    "inputTriangles": 98208,
+    "outputTriangles": 42730,
+    "bytes": 407736,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR303",
+    "sourceModelSha256": "1a8dcdbb7c0e218b3ef491efec04197f27dbcacf2f6b55cccb118c0fdc08c7de",
+    "playSha256": "879a34ece3b07d40e64e92fa0bc9efe48eb65dcf7b5318459d12368e138fa63e",
+    "inputTriangles": 96196,
+    "outputTriangles": 42294,
+    "bytes": 415980,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR304",
+    "sourceModelSha256": "0474e8d502517c2144657850c0f4128a29eb1cb6335a070da4a6f0717ffd20f5",
+    "playSha256": "f61cd9f9195fb93b99b6744acb9a20c48090c71870409c5c52dd49468afe4761",
+    "inputTriangles": 88752,
+    "outputTriangles": 41916,
+    "bytes": 496528,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR305",
+    "sourceModelSha256": "9894993e89ca79a10f918c9bcb5ee001170a49104c0f5e342c811be2eb62d236",
+    "playSha256": "f4ace126ed45fefe73dc11c20622a4f9fbaf0702cf520ada20b1a28dedd2b3fd",
+    "inputTriangles": 52172,
+    "outputTriangles": 42914,
+    "bytes": 607872,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR306",
+    "sourceModelSha256": "0148df35f334a2ef2350346af34e09e820dedb5c2037934d54b0cf2cc1feeab7",
+    "playSha256": "885428425d2943f7917ba9c5bd3618a6d799cf36ca190d61065ba57ec3ed5f57",
+    "inputTriangles": 141011,
+    "outputTriangles": 42184,
+    "bytes": 547244,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR307",
+    "sourceModelSha256": "d6f27b8b7220b8fbd80d1b067a9d98dcaf3ea3bb5ba6945d7fde7c47274521be",
+    "playSha256": "60529b4f7b9809cad534dc5ce7a5964f8d6be19c0a86821eca4cabcb50d56774",
+    "inputTriangles": 131940,
+    "outputTriangles": 42564,
+    "bytes": 536528,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR308",
+    "sourceModelSha256": "201f17d2026ddc03d8b5b845434a3572d9e81ee31ed8383d3054ef9dace570a0",
+    "playSha256": "2b5ff87257667f31c1d60d8e7ef26348c0e258f451481858dea853d2e557d89e",
+    "inputTriangles": 111900,
+    "outputTriangles": 42023,
+    "bytes": 398316,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR309",
+    "sourceModelSha256": "75654c0caa3846d459b7160a2878f4ddef8cd815114114a9a1d0399ae830e5cd",
+    "playSha256": "6d8a85611bfac5db781789278a909ae776363fa9925690c800991c94b10abbe3",
+    "inputTriangles": 84148,
+    "outputTriangles": 42082,
+    "bytes": 634944,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR310",
+    "sourceModelSha256": "fe5fdfe3996dff0004f068282824ccdff507e42515019c5ea48e2d87db82eb7f",
+    "playSha256": "be338934fd126010fb1ecfee4d650104135b81bd9082c969066f04213e4853c9",
+    "inputTriangles": 92218,
+    "outputTriangles": 42408,
+    "bytes": 418896,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR311",
+    "sourceModelSha256": "7b49971ff37d61a28291f1b53fb66027fc30c08d138fe2f6f1b80124dd923a9b",
+    "playSha256": "0f55fdcdeab7ab5ee2ea148073b32ee767a36cf238326849e5244e6dce067edc",
+    "inputTriangles": 147823,
+    "outputTriangles": 41967,
+    "bytes": 342508,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR312",
+    "sourceModelSha256": "40043802335e730740448fa2ff642d200386a8a7a56f65c861db48069b67fde7",
+    "playSha256": "f15d69b21e0b7d0e564fed3cb99d471077c730063f072d5289ad9e78df53948d",
+    "inputTriangles": 158361,
+    "outputTriangles": 98666,
+    "bytes": 1184324,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR313",
+    "sourceModelSha256": "5e980ffeeb07c32340ae93523eba819d1d4586e7a5d9fadbd80ccea6eb03b20e",
+    "playSha256": "0eb8ea052e3da8a437fb577a544e7617b9ff052b23191ecce732a1bfbfb38121",
+    "inputTriangles": 79464,
+    "outputTriangles": 42593,
+    "bytes": 555212,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR314",
+    "sourceModelSha256": "2f5a6523610c89bf2c6c2202448a11c89754fe3bc0cb80694dcf57b42f24b5d8",
+    "playSha256": "7790995baff880b2c9c4e7d920e0d0f5b6fbb0bb18e95cc94624b5b60d1fb09e",
+    "inputTriangles": 61687,
+    "outputTriangles": 42279,
+    "bytes": 512680,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR315",
+    "sourceModelSha256": "8942bc25225f4b8c71a53596c0faffaaa54b2b46b529c9abc7efc895415f5163",
+    "playSha256": "b2f3e832d8f25150f063ed063b19df8227b425a714509cae08dfb8243cae9654",
+    "inputTriangles": 166895,
+    "outputTriangles": 46176,
+    "bytes": 558392,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR316",
+    "sourceModelSha256": "0456ba5a6af471713e019a364c70ab7e438c20df253e5ba12e8f24a38946e397",
+    "playSha256": "9585d19eb4e37577c91151319fd1430757fed5cc81d5c40784cb496d556ed772",
+    "inputTriangles": 62921,
+    "outputTriangles": 42489,
+    "bytes": 401896,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR317",
+    "sourceModelSha256": "afd832993451848dbf6634781e7412a6ab8eba50781db7bf1215d563cf9954eb",
+    "playSha256": "295e1a2393933877b3a406cb9d6fca3cb0813b54f6307915d7c065a950866758",
+    "inputTriangles": 88805,
+    "outputTriangles": 42120,
+    "bytes": 397496,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR318",
+    "sourceModelSha256": "54e9dbb39086cf3501713a2e6bd32159e6ecf4348b36defd4f2b3c2e3dcaa3b9",
+    "playSha256": "a7d6b862f03241e952fa2ff64c691c0c476248f9ff33bd6a97d17ac1db137ee6",
+    "inputTriangles": 128447,
+    "outputTriangles": 41812,
+    "bytes": 402148,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR319",
+    "sourceModelSha256": "e635fb5cc67e9c7afbaa548dc7fbec7b69b6805a5f8706c802915d5ad6083054",
+    "playSha256": "68757267e15e60afbc7c803ae67cef7ac1de88988605e435d748b5f32b56227a",
+    "inputTriangles": 62109,
+    "outputTriangles": 42375,
+    "bytes": 481504,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR320",
+    "sourceModelSha256": "b4a373916c0eca621e1471415e30caf07e26f1404acb64f335e40a233d5782a5",
+    "playSha256": "c467063e402dcf0fa2350f83f2730c48b6442e843014d17baa1aa3fa9350a4e5",
+    "inputTriangles": 99513,
+    "outputTriangles": 41992,
+    "bytes": 370632,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR321",
+    "sourceModelSha256": "f63b72c9df44dcc1cb72d68475258183bcb1c793c908f3f1b63e48284310bde1",
+    "playSha256": "26ba5e6305b3ac247ec66f6097391e764563e8656b4704dea8f5edaaaee434fe",
+    "inputTriangles": 52587,
+    "outputTriangles": 42085,
+    "bytes": 397140,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR322",
+    "sourceModelSha256": "2a4eddf3bff8a2e5d26e089529593b82a322125c2c480d6719f7d6986b8d6c2b",
+    "playSha256": "6d61144250db5e9bb7d2d085fecb96547e3647609adef5589dfac0c80e8e4417",
+    "inputTriangles": 27111,
+    "outputTriangles": 27111,
+    "bytes": 302008,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR323",
+    "sourceModelSha256": "1bd0f0ef62ac2aea4ac85290889219ad44eeeb22feec51e9cc6638217ab1a8aa",
+    "playSha256": "135de4fa0191de6e1f690e17abbe5d377cb240d740fe2856e09d2f342d4f61fc",
+    "inputTriangles": 159123,
+    "outputTriangles": 46993,
+    "bytes": 498624,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR324",
+    "sourceModelSha256": "1a62a14b88702a7a3fbdce09cf555eb3ac83527a6b7e8736a5cf3511509f6f4d",
+    "playSha256": "85c0385b178cbdb56014f06863c833dd4047695ff48874940aa40b051a02c018",
+    "inputTriangles": 96337,
+    "outputTriangles": 42086,
+    "bytes": 544400,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR325",
+    "sourceModelSha256": "e13eab9c1e68f8a6999cf2b854ec8c752e658fb4ef7e8f43f2adf675708beb0b",
+    "playSha256": "c0467c0039032cc00e5665f903f0605888291c953d797e9c58d57686dbbf9283",
+    "inputTriangles": 178813,
+    "outputTriangles": 42742,
+    "bytes": 528152,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR326",
+    "sourceModelSha256": "1e0ca748965d46d0422ec6aa5c3115b25b12a8e239e82edc70d46b8f355227d6",
+    "playSha256": "1bb5660d669edca523d68c65fb6e1ee8b9784460bbc906148eb7883b6d920ef5",
+    "inputTriangles": 82254,
+    "outputTriangles": 42436,
+    "bytes": 403652,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR327",
+    "sourceModelSha256": "39f11ef51dcce4a5a4d6ea077461c5221fc6a9c6e79013a1d5519b0a22fc8255",
+    "playSha256": "c6b794e66bb59bbf1026fdf50236ccfffda6671954e34fcfd915a104b29919cb",
+    "inputTriangles": 62246,
+    "outputTriangles": 43140,
+    "bytes": 441268,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR328",
+    "sourceModelSha256": "ca7764281f6501f35f1b4c89ecc6d69ca6b49079aad96498b5f0f4cd6652319e",
+    "playSha256": "fe7a8071ff471540b4592f54ea1497a53b8cff5ae51a27492abd42cdc4b3db9c",
+    "inputTriangles": 62454,
+    "outputTriangles": 42926,
+    "bytes": 471592,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR329",
+    "sourceModelSha256": "133f00ee380615d2e15ec0e020e9392f29484770b2ad06e034295f6c20bcc32b",
+    "playSha256": "aff177531a04f9b17e79603bf04453b167a3570c6dc52eb6751567dcf6e17d6b",
+    "inputTriangles": 82432,
+    "outputTriangles": 43501,
+    "bytes": 521764,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR330",
+    "sourceModelSha256": "9b1f22cfb0f7644e5f260bfec6d044da2ea05c30fa831e2f42f34e1ab9aaada4",
+    "playSha256": "11df208b9c6e4c32d579cd3521cad8b29623f7b79633700a04a1cc329e8413c8",
+    "inputTriangles": 86164,
+    "outputTriangles": 41799,
+    "bytes": 453392,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR331",
+    "sourceModelSha256": "f4e64e5a5713509e9760111a6c432037012b9c5d09bedbaade262bb2fa034515",
+    "playSha256": "d8e64ed12614776c88d02f22fb79e99e6f03e953804c52aee0988edb337ca1b5",
+    "inputTriangles": 236399,
+    "outputTriangles": 43775,
+    "bytes": 859004,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR332",
+    "sourceModelSha256": "45603c89e6b79d742a344aa286d38fa3a16d298fd2a61328a19765cd8486009a",
+    "playSha256": "6e4a9fbd11553ba32b43254e78843fbf6b97e642d137254e6192ddf89e881ff9",
+    "inputTriangles": 69520,
+    "outputTriangles": 43548,
+    "bytes": 775316,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR333",
+    "sourceModelSha256": "26170613f0ef8954e385977bfda2be32017e323a41676a4b887502a71e94e372",
+    "playSha256": "cd5a76f8788c649012485342b9add73f1868a667008e8bebd55450108a92d8ba",
+    "inputTriangles": 69059,
+    "outputTriangles": 42208,
+    "bytes": 432288,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR334",
+    "sourceModelSha256": "d944a5a3f668e6ee32191ee5b4165cd5c23500b25f8d8ca097a3c96268a478d5",
+    "playSha256": "e54e5fadbe3b415c0c3dc64b10a2f8ad827f2fb44ec24a94fa12527d1d92ced2",
+    "inputTriangles": 29292,
+    "outputTriangles": 29292,
+    "bytes": 915472,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR335",
+    "sourceModelSha256": "69475e9ec47058ae4ced578fa71c710598d2d2b68bb7587f9bde8f5a5dc0fee8",
+    "playSha256": "be6cc2fa24cc7ccb52dc722bc6b8049f22d76a88cc3450bf0a912a8891d31da4",
+    "inputTriangles": 75926,
+    "outputTriangles": 42368,
+    "bytes": 414180,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR336",
+    "sourceModelSha256": "6b3a492e6214d8b7c3981ca654d1e0c0adf2d71a006803d1972b007a9f698245",
+    "playSha256": "a5d1f2db0d88c743949fb199020af5a60e413792dd3af9cfc7473cf3b8b191b3",
+    "inputTriangles": 77834,
+    "outputTriangles": 43307,
+    "bytes": 530692,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR337",
+    "sourceModelSha256": "7e7d2b124b72fe4a5e3e566e9b4c282a072d31c4c7f4df0f9244656c02caa6c3",
+    "playSha256": "b2a65b7a76c6a27ddd3fa67e5907dc067cd0c362ac40467679f190dc10a8efc3",
+    "inputTriangles": 70645,
+    "outputTriangles": 43018,
+    "bytes": 436516,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR338",
+    "sourceModelSha256": "e15be5e6315d00f988d366a2ce6e3fbc490db14f452e7202b9078dbf8c53c828",
+    "playSha256": "a63d47915bc5fb4cd8d27439e048bbcde24751a896387b6205ae5ac8de53a59d",
+    "inputTriangles": 127096,
+    "outputTriangles": 42115,
+    "bytes": 389652,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR339",
+    "sourceModelSha256": "de1376f0ee3aa149add6a0b21754a4d70f3311663ba4d116c473500d5b05ce9e",
+    "playSha256": "d84bf42ac5886b4c51c57532e9ab26be19766194b9b7bf6e1f7ae3d88fb93311",
+    "inputTriangles": 62401,
+    "outputTriangles": 42682,
+    "bytes": 558964,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR340",
+    "sourceModelSha256": "e66a2cafdf7284ef1dc2f08e5ba6c220e42c049a37b951f029bca032bca43231",
+    "playSha256": "07e40631856d545d4871cf742a0e5c9868037e7fb281efc6b314116deafdc03e",
+    "inputTriangles": 136265,
+    "outputTriangles": 44663,
+    "bytes": 1135196,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR341",
+    "sourceModelSha256": "4e39989bd841e00e8707c60c8bb838f051c6c7218148e82837b5d0cdbb8e4fff",
+    "playSha256": "1204c4fe0a24b65639eeb64d57868f034b52828f67836e734dcdabe6553a7f54",
+    "inputTriangles": 48411,
+    "outputTriangles": 42046,
+    "bytes": 779892,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR342",
+    "sourceModelSha256": "586456a56911cb1d2ff0654cbcf31323c1b049b60aaafdca5bb5c742ca84dbb2",
+    "playSha256": "b5d7485b7527650fa2a923e63120c4faa93e7e6b8e9b9a1938e96faa86bf8b17",
+    "inputTriangles": 131168,
+    "outputTriangles": 42010,
+    "bytes": 404256,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR343",
+    "sourceModelSha256": "b4131936d0cc76ad523c1a1bf34c2ab33e753626362a1122e8542ab8aa323e03",
+    "playSha256": "9265ae47f6820967fdad71293a960542f262c32f461835050789fae311bef3da",
+    "inputTriangles": 69787,
+    "outputTriangles": 42823,
+    "bytes": 450168,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR344",
+    "sourceModelSha256": "84e95af7740303320e74a687b9e1fe7cbf6c2d48be412517a40cb0f1c5406886",
+    "playSha256": "d9801fc1db38a52df86924e8e48e3fa6e7c8a16393d49d6e48a443309b02f42b",
+    "inputTriangles": 168266,
+    "outputTriangles": 42963,
+    "bytes": 389632,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR345",
+    "sourceModelSha256": "1b5dd14b705da4c9e9f4c3178fab792df1aa88b5ece8f60dc5e67943dcb19fcd",
+    "playSha256": "a201ca9bade727ab1b3b83df8b2d968af965d090f0dfddfd5ba2e10198ddd86b",
+    "inputTriangles": 55791,
+    "outputTriangles": 42104,
+    "bytes": 443272,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR346",
+    "sourceModelSha256": "de20e1a7235625a1fb0994dca82c1c21fcc6615794586b735536af2f63a480e9",
+    "playSha256": "5532c0829eecb942b8e1bc2341d5ccb38782ccbe9874b57a0ad443e7a626e907",
+    "inputTriangles": 151104,
+    "outputTriangles": 42387,
+    "bytes": 612528,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR347",
+    "sourceModelSha256": "7f20add3b6c62d945abc9aec959042c64c8e54368154108664bca1227af40f3e",
+    "playSha256": "c5d574c557ea47ca40599f508cac2cc9f76768e76c542108ef6f65f65c895677",
+    "inputTriangles": 44883,
+    "outputTriangles": 42051,
+    "bytes": 422016,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR348",
+    "sourceModelSha256": "92877cba1ce3a10dde68961d179229ca341156a6e2fc508adec2e5c9bef220f7",
+    "playSha256": "d1e042593277fab7ef267326d0c1ce4aa2c3de312164790fe4dc372f65c715e4",
+    "inputTriangles": 112932,
+    "outputTriangles": 45013,
+    "bytes": 727196,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
+  },
+  {
+    "id": "CAR349",
+    "sourceModelSha256": "a5fe7f7c9dc01d37dde9f8a9c080323ed19c09b6e3fc05dd6724a04783c51749",
+    "playSha256": "b7674f1890bac74f62d2bd6d3dd1a87a34b5f7a30abe62bb6682b832b5f3a3fb",
+    "inputTriangles": 174794,
+    "outputTriangles": 42564,
+    "bytes": 455132,
+    "targetTriangles": 42000,
+    "maxRelativeError": 0.003
   }
 ]

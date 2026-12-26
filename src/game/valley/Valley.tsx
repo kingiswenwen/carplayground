@@ -1,11 +1,23 @@
-import {motorpool} from './motorpool';
+import {finishCue} from '../../domain/scene-voice';
+import {useSpokenClue} from '../../hooks/useSpokenClue';
+import {Clues} from './Clues';
+import type {Clue} from '../../domain/experiments';
+import {isStop} from '../../domain/expeditions';
+import {addStop, keepMoment} from '../../services/story-moments';
+import {VoicePicker} from '../../components/VoicePicker';
+import {audio} from '../../services/audio';
+import {actions, lines, question, type SpokenCue} from '../../domain/discovery';
+import {Driver} from './Driver';
+import {Token} from './Insignia';
+import {welcome, WelcomeControls} from './welcome';
 import {trail} from './trail';
 import {art} from './art';
 import {picnic} from './picnic';
 import {Foley} from './foley';
 import {night} from './night';
 import {crossing} from './crossing';
-import {ramp} from './ramp';
+import {ramp, type Jump} from './ramp';
+import {RampPanel} from './RampPanel';
 import {workshopGame} from './pit';
 import {planks} from './planks';
 import {atlas} from './atlas';
@@ -14,9 +26,10 @@ import {wash} from './wash';
 import {tow} from './tow';
 import {useEffect, useLayoutEffect, useRef, useState, type RefObject} from 'react';
 import {
+  Orbit,
+  ChevronLeft,
   Pause,
   Play,
-  Map,
   House,
   RotateCcw,
   Volume2,
@@ -28,7 +41,7 @@ import {
   Check,
   Undo2,
   X,
-  Palette,
+  Images,
   TriangleAlert,
 } from 'lucide-react';
 import {ParentGate} from '../../components/ParentGate';
@@ -38,7 +51,7 @@ import {db, safely, type Mark, type Settings} from '../../services/storage';
 import {useLearningSession} from '../../hooks/useLearningSession';
 import type {TownLeaveGuard} from '../../hooks/useTownNavigation';
 import {activityFor, isToy, tickets, type ToyId} from '../playroom/shelf';
-import {storyPlayCompletion, rememberStoryPlay} from '../../services/pending-story-progress';
+import {rememberStoryPlay} from '../../services/pending-story-progress';
 import type {StoryPlay} from '../v2/story-workshop';
 import {commit, href, readTrip, originalToy, saveValue, type LocationId} from './trip';
 import {workshop} from './kit';
@@ -70,19 +83,21 @@ function openCompatiblePage() {
 }
 
 function Journal({
+  book,
   result,
   id,
   settings,
   car,
   action,
 }: {
+  book?: string;
   result: string;
   id: ToyId;
   settings: Settings;
   car: string;
   action: RefObject<ReturnType<typeof useLearningSession> | null>;
 }) {
-  const session = useLearningSession(getActivity(activityFor(id))!, settings, car, false);
+  const session = useLearningSession(getActivity(activityFor(id))!, settings, car, false, {toy: id, book});
   action.current = session;
   useEffect(() => {
     if (result) session.finish(result);
@@ -113,8 +128,8 @@ const scenes = {
 };
 async function build(w: World) {
   switch (w.id) {
-    case 'motors':
-      return motorpool(w);
+    case 'welcome':
+      return welcome(w);
     case 'fork':
       return fork(w);
     case 'atlas':
@@ -130,7 +145,18 @@ async function build(w: World) {
 }
 export function Valley(props: Props) {
   const [pass, replay] = useState(0);
-  return <Visit key={props.route + pass} {...props} restart={() => replay((n) => n + 1)} />;
+  const [retry, recover] = useState('');
+  const attempt = props.route + '#' + pass;
+  const recovery = retry === attempt;
+  return (
+    <Visit
+      key={attempt + String(recovery)}
+      {...props}
+      recovery={recovery}
+      onMapFailure={() => recover(attempt)}
+      restart={() => replay((n) => n + 1)}
+    />
+  );
 }
 function Visit({
   id,
@@ -146,11 +172,14 @@ function Visit({
   continueHref,
   beforeLeave,
   restart,
-}: Props & {restart: () => void}) {
+  recovery,
+  onMapFailure,
+}: Props & {restart: () => void; recovery: boolean; onMapFailure: () => void}) {
   const [trip] = useState(() => readTrip(selected));
   const canvas = useRef<HTMLDivElement>(null),
     keys = useRef<HTMLDivElement>(null);
   const instance = useRef<World | null>(null);
+  const [looking, look] = useState(false);
   const [ready, setReady] = useState(false),
     [error, setError] = useState(false);
   const [paused, setPaused] = useState(false),
@@ -161,9 +190,20 @@ function Visit({
   const [artSaved, keep] = useState(false);
   const journal = useRef<ReturnType<typeof useLearningSession> | null>(null);
   const story = storyPlay ? storyPlay.book.id + '-' + storyPlay.choice.id : '';
-  const [continuable, allow] = useState(
-    () => !!storyPlay && storyPlayCompletion(storyPlay.book.id, storyPlay.choice.id),
-  );
+  const relay = !!storyPlay && new URLSearchParams(route.split('?')[1]).get('relay') === '1';
+  const [clues, showClues] = useState<Clue[]>([]);
+  const [trials, showTrials] = useState<Jump[]>([]);
+  const [continuable, allow] = useState(false);
+
+  const relayHome = '#/stories/relay';
+  const recordPage = () => {
+    const world = instance.current;
+    if (!world || !storyPlay || !isStop(storyPlay.choice.id) || !continuable || leavingDirty.current) return;
+    const moment = {stop: storyPlay.choice.id, fact: world.fact, photo: world.postcard()};
+    world.closeChapter();
+    if (relay) addStop(moment);
+    else keepMoment(moment);
+  };
   const [sound] = useState(() => new Foley());
   useEffect(() => {
     sound.enable(settings.sound);
@@ -181,9 +221,13 @@ function Visit({
   const leavingDirty = useRef(false),
     revision = useRef(0);
   const [leave, confirmLeave] = useState<{proceed: () => void; stay: () => void}>();
+  const prompt = question(id, storyPlay?.book.id);
+  const [cue, setCue] = useState<SpokenCue | undefined>(prompt);
+  const repeatClue = useSpokenClue(cue, ready && !error && !paused && !leave && settings.sound);
   const hold = useRef<ReturnType<typeof setTimeout>>(undefined);
   const modal = useRef<HTMLDialogElement>(null);
   const pause = () => {
+    audio.stop();
     sound.stop();
     setPaused(true);
   };
@@ -192,14 +236,14 @@ function Visit({
       const w = instance.current;
       if (w) {
         w.captureState = undefined;
-        saveValue(w.draftKey, null);
+        saveValue(w.draftKey, {round: (w.round + 1) % 10000});
         if (!w.story && (id === 'creek' || id === 'draw' || id === 'H02' || id === 'T02')) {
           // The replacement Visit reads storage before the old scene's effect cleanup.
           trip.guest = false;
           commit(trip);
         }
       }
-      if (storyPlay) rememberStoryPlay(storyPlay.book.id, storyPlay.choice.id, false);
+      if (storyPlay && !relay) rememberStoryPlay(storyPlay.book.id, storyPlay.choice.id, false);
       restart();
     };
     if (leavingDirty.current) confirmLeave({proceed: again, stay: () => {}});
@@ -234,18 +278,37 @@ function Visit({
   useEffect(() => {
     if (error) return;
     let live = true,
+      broken = false,
       r: Renderer | undefined,
       w: World | undefined;
     const fail = () => {
-      if (live) setError(true);
+      if (!live || broken) return;
+      broken = true;
+      setReady(false);
+      // A whole map is reconstructible from its URL, including the chosen
+      // car and district. Rebuild it once with a fresh, smaller GPU surface.
+      if (id === 'atlas' && !recovery && r) onMapFailure();
+      else setError(true);
     };
     async function start() {
-      const kit = await workshop();
+      const smallMap =
+        id === 'atlas' &&
+        (recovery || window.matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 1);
+      const area = new URLSearchParams(route.split('?')[1]).get('area');
+      const kit = await workshop(
+        id === 'atlas' || id === 'M04' || (isToy(id) && tickets[id].station === 'garage'),
+        smallMap && area !== 'shelf',
+      );
       if (!live) {
         kit.dispose(kit.pickup);
         return;
       }
-      r = acquireRenderer(canvas.current!, pocket);
+      try {
+        r = acquireRenderer(canvas.current!, pocket, recovery);
+      } catch (e) {
+        kit.dispose(kit.pickup);
+        throw e;
+      }
       const screen = r.gpu.domElement;
       w = new World(
         r,
@@ -255,11 +318,17 @@ function Visit({
         keys.current!,
         {
           say,
+          clues: showClues,
+          trials: showTrials,
+          coach: setCue,
           done: (msg) => {
-            complete(msg);
+            const ending = finishCue(id, storyPlay?.choice);
+            if (ending) setCue(ending);
+            const fact = w?.fact;
+            complete(fact ? lines[fact] + msg : msg);
             say(msg);
             if (storyPlay) {
-              rememberStoryPlay(storyPlay.book.id, storyPlay.choice.id, true);
+              if (!relay) rememberStoryPlay(storyPlay.book.id, storyPlay.choice.id, true);
               allow(true);
             }
           },
@@ -272,6 +341,7 @@ function Visit({
           dirty: () => {
             revision.current++;
             leavingDirty.current = true;
+            if (storyPlay) allow(false);
             keep(false);
           },
           save: async (marks: Mark[], proof?: string) => {
@@ -304,21 +374,30 @@ function Visit({
         },
         settings.difficulty === 'gentle',
         story,
+        relay,
       );
+      if (storyPlay) {
+        allow(w.finished);
+        if (!relay) rememberStoryPlay(storyPlay.book.id, storyPlay.choice.id, w.finished);
+      }
       instance.current = w;
       await build(w);
       if (!live) return;
-      if (id !== 'atlas' && id !== 'fork' && id !== 'motors') trip.next = id;
+      if (storyPlay && w.finished && !w.state.bear && !w.state.delivered) {
+        const ending = finishCue(id, storyPlay.choice);
+        if (ending) setCue(ending);
+      }
+      if (id !== 'welcome' && id !== 'atlas' && id !== 'fork') trip.next = id;
       commit(trip);
       w.start();
       const visible = () => {
-        if (!live) return;
+        if (!live || broken) return;
         if (screen.dataset.ready === 'true') setReady(true);
         else requestAnimationFrame(visible);
       };
       requestAnimationFrame(visible);
     }
-    queueMicrotask(() => {
+    const boot = () => {
       if (live)
         void start().catch((e) => {
           if (live) {
@@ -326,13 +405,16 @@ function Visit({
             fail();
           }
         });
-    });
+    };
+    const resume = recovery ? setTimeout(boot, 580) : undefined;
+    if (!recovery) queueMicrotask(boot);
     return () => {
       live = false;
+      clearTimeout(resume);
       clearTimeout(hold.current);
       w?.dispose();
       if (w) sound.dispose();
-      if (r) releaseRenderer(r);
+      if (r) releaseRenderer(r, broken);
       instance.current = null;
     };
   }, [error]);
@@ -347,15 +429,18 @@ function Visit({
     leave?.stay();
     confirmLeave(undefined);
   };
-  const back = storyPlay
-    ? backHref
-    : backHref.startsWith('#/cars') || backHref === '#/garage'
+  const back = relay
+    ? relayHome
+    : storyPlay
       ? backHref
-      : href('fork', trip.model);
+      : backHref.startsWith('#/cars') || backHref.startsWith('#/explore/motors') || backHref === '#/garage'
+        ? backHref
+        : href('welcome', trip.model);
   const pocket =
+    (storyPlay && actions[id]) ??
     storyPlay?.choice.playLabel ??
-    (id === 'motors'
-      ? '三维选车台'
+    (id === 'welcome'
+      ? '汽车小镇开场'
       : id === 'trail'
         ? '自由兜风'
         : id === 'fork'
@@ -374,23 +459,108 @@ function Visit({
       tabIndex={-1}
       data-valley={id}
       data-ready={String(ready)}
+      data-voice={cue}
       data-complete={String(!!result)}
       data-route={route}
     >
       <div ref={canvas} className="valley-screen" onPointerDown={sound.start} />
-      <div className="valley-access" ref={keys} role="group" aria-label={pocket} inert={paused || !!leave} />
+      <div
+        className="valley-access"
+        ref={keys}
+        role="group"
+        aria-label={pocket}
+        inert={!ready || error || paused || !!leave}
+      />
       {!ready && !error && (
-        <div className="valley-wait" role="status" aria-label="小车正在出发">
-          <CarFront />
+        <div className="town-loading" role="status" aria-label="小车正在出发">
+          <span className="entry-mark" />
         </div>
       )}
-      {ready && (
+      {ready && id === 'welcome' && (
+        <WelcomeControls
+          model={trip.model}
+          sound={settings.sound}
+          toggle={() => change({sound: !settings.sound})}
+          menu={pause}
+        />
+      )}
+      {ready && id !== 'welcome' && (
         <button className="valley-disc valley-pause" type="button" aria-label="暂停" onClick={pause}>
           <Pause />
         </button>
       )}
+      {id === 'trail' && ready && looking && !paused && instance.current && (
+        <Driver input={instance.current.driver} />
+      )}
+      {ready && id !== 'welcome' && (
+        <button
+          type="button"
+          className="valley-disc valley-view"
+          aria-pressed={looking}
+          aria-label={looking ? '还原游戏视角' : id === 'trail' ? '进入跟车驾驶' : '换个角度看'}
+          onClick={() => {
+            if (id === 'trail') setCue(looking ? 'trailRide' : 'steering');
+            instance.current?.view(!looking);
+            look(!looking);
+          }}
+        >
+          {looking ? <RotateCcw /> : <Orbit />}
+        </button>
+      )}
+      {ready && id === 'atlas' && (
+        <a
+          className="valley-disc atlas-return"
+          aria-label={route.includes('area=') ? '回到全岛' : '回到开场'}
+          href={href(route.includes('area=') ? 'atlas' : 'welcome', trip.model)}
+          data-town-back
+        >
+          <ChevronLeft />
+        </a>
+      )}
+      {ready && id === 'atlas' && route.includes('area=shelf') && (
+        <a href="#/stories/relay" className="valley-story-link">
+          <BookOpen /> 故事接龙
+        </a>
+      )}
+      {ready && id === 'atlas' && cue && !error && (
+        <button
+          type="button"
+          className="valley-disc map-listen"
+          aria-label="听听这里怎么玩"
+          onClick={repeatClue}
+        >
+          <Volume2 />
+        </button>
+      )}
+      {ready && cue && id !== 'atlas' && id !== 'welcome' && !error && (
+        <button type="button" className="valley-question" onClick={repeatClue}>
+          <Volume2 size={19} />
+          {clues.length > 0 && <Clues items={clues} />}
+          <span className="town-phrase">{lines[cue]}</span>
+          {!clues.length && note && !lines[cue].includes(note) && <small>{note}</small>}
+        </button>
+      )}
+      {ready && id === 'S02' && result && cue !== 'tryRecall' && cue !== 'wrongFriend' && (
+        <button type="button" className="recall-night" onClick={() => instance.current?.experiment?.(0)}>
+          <RotateCcw /> 再躲一次
+        </button>
+      )}
+      {ready && !error && (id === 'S01' || id === 'P01') && (
+        <RampPanel
+          history={trials}
+          onLaunch={(n) => {
+            sound.start();
+            instance.current?.experiment?.(n);
+          }}
+        />
+      )}
       {ready && continuable && continueHref && (
-        <a className="valley-disc valley-next" aria-label="继续故事" href={continueHref}>
+        <a
+          className="valley-disc valley-next"
+          aria-label="继续故事"
+          onClick={recordPage}
+          href={relay ? relayHome : continueHref}
+        >
           <BookOpen />
         </a>
       )}
@@ -402,13 +572,16 @@ function Visit({
       <span className="sr-only" role="status">
         {note}
       </span>
-      {result && (
-        <span className="sr-only" role="status">
-          {result}
-        </span>
-      )}
-      {ready && isToy(id) && (
-        <Journal result={result} id={id} settings={settings} car={sourceCar} action={journal} />
+
+      {ready && (isToy(id) || id === 'draw') && (
+        <Journal
+          book={storyPlay?.book.id}
+          result={result}
+          id={id === 'draw' ? 'creek' : id}
+          settings={settings}
+          car={sourceCar}
+          action={journal}
+        />
       )}
       <dialog
         className="valley-pause-board"
@@ -448,33 +621,52 @@ function Visit({
           <div className="valley-icons">
             <button
               className="valley-disc big"
-              aria-label="继续玩"
+              aria-label={id === 'welcome' ? '关上菜单' : '继续玩'}
               autoFocus
-              onClick={() => setPaused(false)}
+              onClick={() => {
+                audio.stop();
+                setPaused(false);
+              }}
             >
-              <Play />
+              {id === 'welcome' ? <X /> : <Play />}
             </button>
-            <a
-              className="valley-disc"
-              href={back}
-              data-town-back
-              data-town-back-via={backVia}
-              aria-label={backLabel ?? '回到小镇'}
-              onClick={() => setPaused(false)}
-            >
-              {storyPlay ? <BookOpen /> : <House />}
+            {id === 'welcome' ? (
+              trip.next !== 'fork' && (
+                <a className="valley-disc" aria-label="继续上一次的游戏" href={href(trip.next, trip.model)}>
+                  <Play />
+                </a>
+              )
+            ) : (
+              <>
+                <a
+                  className="valley-disc"
+                  href={back}
+                  data-town-back
+                  data-town-back-via={backVia}
+                  aria-label={relay ? '回到故事接龙' : (backLabel ?? '回到小镇')}
+                  onClick={() => setPaused(false)}
+                >
+                  {storyPlay ? <BookOpen /> : backLabel === '回到选车' ? <CarFront /> : <House />}
+                </a>
+                <a
+                  className="valley-disc"
+                  aria-label="小镇地图"
+                  href={href('atlas', trip.model)}
+                  onClick={() => setPaused(false)}
+                >
+                  <Token kind="map" />
+                </a>
+                <button className="valley-disc" aria-label="重新玩" onClick={handleReplay}>
+                  <RotateCcw />
+                </button>
+                <a className="valley-disc" href={href('motors', trip.model)} aria-label="挑一辆车">
+                  <Token kind="cars" />
+                </a>
+              </>
+            )}
+            <a className="valley-disc" href="#/stories" aria-label="互动绘本">
+              <Token kind="book" />
             </a>
-            <a
-              className="valley-disc"
-              aria-label="小镇地图"
-              href={href('atlas', trip.model)}
-              onClick={() => setPaused(false)}
-            >
-              <Map />
-            </a>
-            <button className="valley-disc" aria-label="重新玩" onClick={handleReplay}>
-              <RotateCcw />
-            </button>
             <button
               className="valley-disc"
               aria-label={settings.sound ? '关闭声音' : '开启声音'}
@@ -482,15 +674,8 @@ function Visit({
             >
               {settings.sound ? <Volume2 /> : <VolumeX />}
             </button>
-            <a
-              className="valley-disc"
-              href={id === 'motors' ? '#/cars' : href('motors', trip.model)}
-              aria-label={id === 'motors' ? '车型搜索和资料' : '挑一辆车'}
-            >
-              <CarFront />
-            </a>
             <a className="valley-disc" href="#/garage" aria-label="我的车库和作品">
-              <Palette />
+              <Images />
             </a>
             {trip.model !== originalToy && (
               <button
@@ -526,6 +711,7 @@ function Visit({
             </button>
           </div>
         )}
+        {!leave && <VoicePicker settings={settings} change={change} hideSound />}
       </dialog>
       {family && <ParentGate close={() => setFamily(false)} />}
       {error && (

@@ -9,6 +9,7 @@ import { sha256, verifyPackage, verifySourceTree } from '../scripts/release-lib.
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const books=JSON.parse(await fs.readFile(path.join(root,'content/story-books.json'),'utf8'));
 const recordings=JSON.parse(await fs.readFile(path.join(root,'content/voice-recordings.json'),'utf8'));
+const storyMedia=JSON.parse(await fs.readFile(path.join(root,'content/story-media.json'),'utf8'));
 const latestBook=books.at(-1);
 const artworkCount=new Set(books.flatMap(book=>[book.cover,...book.frames.map(frame=>frame.art),...book.choices.map(choice=>choice.result.art)])).size;
 const narrationCount=new Set(Object.entries(recordings.clips).filter(([id])=>id.startsWith('reader-')&&!id.endsWith('-male')).map(([,clip])=>clip.sha256)).size;
@@ -101,13 +102,21 @@ test('large models ship in bounded parts that reconstruct the source hash',async
 });
 test('CDN scene assets reconstruct exactly and every upload fits the 512 KiB limit', async () => {
   const manifest = await verifyPackage(first);
+  const fleet = manifest.files.find(f=>f.path.startsWith(`releases/${manifest.appReleaseId}/assets/valley/island-cars-`) && f.path.endsWith('.glb'));
+  assert.ok(fleet && fleet.bytes <= 512 * 1024);
+  assert.equal(fleet.sha256,sha256(await fs.readFile(path.join(root,'src/game/valley/assets/island-cars.glb'))));
+  for (const name of ['pickup-front', 'bay-base']) {
+    const file = manifest.files.find(f => f.path.startsWith(`releases/${manifest.appReleaseId}/assets/valley/${name}-`) && f.path.endsWith('.webp'));
+    assert.ok(file, name);
+    assert.equal(file.sha256, sha256(await fs.readFile(path.join(root, 'src/game/valley/assets', name + '.webp'))));
+  }
   for (const file of manifest.files) {
     if (file.bytes <= 512 * 1024) continue;
     assert.match(file.path, /\.(?:js|json|css|html)$/);
     const bytes = await fs.readFile(path.join(first, 'site', file.path));
     assert.ok(gzipSync(bytes, {level: 6}).length <= 512 * 1024, file.path);
   }
-  for (const name of ['pickup.glb', 'surfaces.webp']) {
+  for (const name of ['pickup.glb', 'surfaces.webp', 'transit.glb', 'harbour.glb']) {
     const bytes = await fs.readFile(path.join(root, 'src/game/valley/assets', name));
     const rel = Object.keys(manifest.sceneParts).find(key => path.basename(key).replace(/-[\w-]{8}(?=\.)/, '') === name);
     assert.ok(rel, name);
@@ -138,6 +147,25 @@ test('前进与回滚改变入口版本，保留旧版本脚本和全部媒体',
       const response=await fetch(new URL(script,url));assert.equal(response.status,200);assert.match(response.headers.get('content-type'),/javascript/);
       const storyAssets = manifest.files.filter(file => file.path.startsWith(`releases/${id}/assets/story-books/`));
       const voiceAssets = manifest.files.filter(file => file.path.startsWith(`releases/${id}/assets/voices/`));
+      for (const [directory, hashes, mime] of [
+        ['pages', storyMedia.art, 'image/webp'],
+        ['talk', storyMedia.audio, 'audio/mpeg'],
+      ]) {
+        const prefix = `releases/${id}/assets/${directory}/`;
+        const files = manifest.files.filter(f => f.path.startsWith(prefix));
+        assert.equal(files.length, Object.keys(hashes).length);
+        const remaining = new Map(Object.entries(hashes));
+        for (const file of files) {
+          const key = file.path.slice(prefix.length).replace(/-[\w-]{8}(?=\.[^.]+$)/, '');
+          assert.equal(file.sha256, remaining.get(key), file.path);
+          remaining.delete(key);
+        }
+        assert.equal(remaining.size, 0);
+        const delivered = await fetch(url + files[0].path);
+        assert.equal(delivered.status, 200);
+        assert.equal(delivered.headers.get('content-type'), mime);
+        assert.equal(sha256(Buffer.from(await delivered.arrayBuffer())), files[0].sha256);
+      }
       assert.equal(storyAssets.filter(file => file.path.endsWith('.webp')).length, artworkCount);
       assert.equal(storyAssets.filter(file => file.path.endsWith('.mp3')).length, narrationCount);
       for (const [assetPrefix, mime] of [[latestBook.cover + '-', 'image/webp'], [`reader-${latestBook.id}-0-`, 'audio/mpeg']]) {

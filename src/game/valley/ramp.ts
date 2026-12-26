@@ -1,17 +1,50 @@
+import {clue} from '../../domain/experiments';
+import {lines} from '../../domain/discovery';
+import {rampCue} from '../../domain/scene-voice';
+import {track as racingGround} from './trackside';
 import {carry} from './journey';
 import * as T from 'three';
 import {World, type Gesture, type Pose} from './world';
-import {group, PI, sin, cos, vec, TAU, clamp, max, min, abs, ease, damp, ivory, lagoon, scarlet} from './kit';
+import {
+  group,
+  PI,
+  sin,
+  cos,
+  vec,
+  TAU,
+  clamp,
+  max,
+  min,
+  abs,
+  ease,
+  damp,
+  ivory,
+  gold,
+  lagoon,
+  scarlet,
+} from './kit';
 import {jumpDistance} from '../playroom/shelf';
 import {flag, badge} from './friends';
 import {player} from './motor';
 import {patio, cottage} from './buildings';
 import {cable} from './rope';
 
-export type Jump = {pull: number; sand: boolean; landing: number};
+// 'landing' retains the old save format: it is where the flag is planted
+// AFTER coasting. Impact and velocity depend only on launch, not on the road.
+export type Jump = {pull: number; sand: boolean; landing: number; impact: number; air: number; coast: number};
 export function makeJump(pull: number, sand: boolean): Jump {
   const force = Math.round(clamp(pull, 0, 125));
-  return {pull: force, sand, landing: -1.78 + jumpDistance(force, sand) * 0.0201};
+  const air = 0.771 + (0.141 * force) / 125;
+  const distance = jumpDistance(force, false) * 0.0201;
+  const impact = -1.78 + distance * 0.63;
+  const landing = -1.78 + jumpDistance(force, sand) * 0.0201;
+  const speed = (distance * 0.63) / air;
+  // Constant deceleration down to zero at the measured stopping point.
+  return {pull: force, sand, landing, impact, air, coast: (2 * (landing - impact)) / speed};
+}
+export function rollAfterImpact(jump: Jump, elapsed: number) {
+  const f = clamp(elapsed / jump.coast, 0, 1);
+  return jump.impact + (jump.landing - jump.impact) * f * (2 - f);
 }
 const rampY = (x: number) => 0.12 + 1.212 * clamp((x + 5.038) / 3.655, 0, 1) ** 2;
 export async function ramp(w: World) {
@@ -20,11 +53,11 @@ export async function ramp(w: World) {
   const car = await player(w, 0.742);
   carry(w, car);
   patio(w, (x, z) => max(abs(z) - 2.839, abs(x) - 10.358), true);
+  const show = racingGround(w);
   const hill = group(scene),
     board = group(hill),
     track = group(scene);
-  const house = cottage(k, scene, 7.283, -7.527);
-  house.rotation.y = -0.477;
+  if (w.id === 'S01') cottage(k, scene, 7.283, -7.527).rotation.y = -0.477;
   const steel = finish(0x808b85, 0.287, 0.478),
     edge = finish(0xffba2c, 0.337, 0.21),
     rib = finish(0x2b6a57);
@@ -122,6 +155,14 @@ export async function ramp(w: World) {
     k.bake(g);
     return g;
   });
+  const pads = group(scene);
+  for (let j = 0; j < 2; j++) {
+    const x = 1.02 + j * 2.67;
+    cyl(pads, x, 0.082, 3.088, 1.256, 0.171, 0x174258, 0, 0, 0, 1.274, 42);
+    k.ring(pads, x, 0.171, 3.088, 1.188, 0.049, 0xffc545, PI / 2);
+    k.ao(pads, x, 0.018, 3.088, 3.287, 2.931, 0.681);
+  }
+  k.bake(pads);
   const marker = [flag(k, scene, 0, -1.873, 0, scarlet), flag(k, scene, 0, -2.537, 0, lagoon)];
   marker.forEach(({g}, i) => badge(k, g, 0.22, 1.651, 0.048, i ? 'leaf' : 'star', ivory, 0.239));
   k.bake(hill);
@@ -134,6 +175,19 @@ export async function ramp(w: World) {
         .map((s) => makeJump(s.pull, s.sand))
     : [];
   let history: Jump[] = prev;
+  const extra = flag(k, scene, 0, -1.43, 0, gold).g;
+  extra.scale.setScalar(0.74);
+  extra.visible = false;
+  let targetRange: [number, number] | undefined;
+  if (w.finished && history.length === 2 && history[0].sand === history[1].sand) {
+    targetRange = [
+      Math.min(history[0].landing, history[1].landing),
+      Math.max(history[0].landing, history[1].landing),
+    ];
+  }
+  const flags = () => w.clues(clue('flag', !!history[0]), clue('flag', !!history[1]));
+  w.cb.trials([...history]);
+  flags();
   let sand = typeof w.state.sand === 'boolean' ? w.state.sand : w.id === 'P01',
     pull = 0,
     begun = -10,
@@ -141,10 +195,18 @@ export async function ramp(w: World) {
   let grip = 0,
     flight = makeJump(0, false),
     landed = false,
+    touchdown = -5,
     last = 0;
   let springX = -40;
   function surface(s: boolean) {
     if (busy) return;
+    const lastTrial = history.at(-1);
+    if (lastTrial) {
+      if (targetRange) w.cb.coach(w.fact === 'betweenAgain' ? 'between' : 'trackLater');
+      else if (s !== lastTrial.sand) w.cb.coach('selectForce');
+      else if (history.length === 1) w.cb.coach(w.id === 'P01' ? 'swap' : 'again');
+      else w.cb.coach(rampCue(w.id === 'P01', history[0], lastTrial));
+    }
     sand = s;
     platform.material = sand ? earth : road;
     w.cb.ring('wood');
@@ -176,7 +238,9 @@ export async function ramp(w: World) {
   }
   const launch = (distance: number) => {
     if (busy) return;
+    extra.visible = false;
     flight = makeJump(distance, sand);
+    Object.assign(w.data, {trialPull: flight.pull});
     pull = distance;
     begun = w.time;
     busy = true;
@@ -210,7 +274,11 @@ export async function ramp(w: World) {
       w.moved();
     } else if (e.drag) launch(pull);
   }
-  const pop = () => launch(history.at(-1)?.pull === 87 ? 44 : 87);
+  const pop = () => {
+    const last = history.at(-1);
+    // A tap after switching surfaces reproduces the previous spring compression.
+    launch(last && last.sand !== sand ? last.pull : last?.pull === 87 ? 44 : 87);
+  };
   for (const [id, obj, local] of [
     ['car', car.group, [0, 1.027, 0]],
     ['spring', ringPad, [0, 0, 0]],
@@ -228,21 +296,39 @@ export async function ramp(w: World) {
       key: (key) => launch(key === 'ArrowLeft' || key === 'ArrowDown' ? 27 : 114),
     });
   }
+  w.experiment = (force) => {
+    if (!busy) {
+      w.interact();
+      launch(force);
+    }
+  };
   w.captureState = () => ({history, sand});
   w.hint = () =>
     busy
       ? undefined
       : !history.length
         ? 'car'
-        : history.length === 1
+        : history.length === 1 && w.id === 'P01' && history[0].sand === sand
           ? sand
             ? 'asphalt'
             : 'sand'
-          : undefined;
+          : history.length === 1
+            ? 'car'
+            : undefined;
   w.cameraPose = (): Pose =>
     w.portrait
       ? [clamp(18.257 / w.aspect, 21.331, 46), -1.326, 1.017, 0, 0.701, 1.194]
-      : w.fit([17.744, 0.035, 0.427, -0.088, 1.218, 0.44], 1.516);
+      : w.fit(
+          [
+            18.546 - 0.625 * last,
+            -0.137 + 0.103 * last,
+            0.363 - 0.024 * last,
+            -0.13 + last * 0.164,
+            1.232 + last * 0.32,
+            0.343,
+          ],
+          1.516,
+        );
   const homePad = startX - car.length / 2 - 0.026;
   w.update((t, dt) => {
     const elapsed = t - begun;
@@ -253,7 +339,7 @@ export async function ramp(w: World) {
     let lift = 0;
     if (busy) {
       const approach = 0.417,
-        air = 0.771 + (0.141 * flight.pull) / 125;
+        air = flight.air;
       if (elapsed < approach) {
         const q = clamp(elapsed / approach, 0, 1) ** 1.586;
         x += (-1.78 - x) * q;
@@ -264,28 +350,62 @@ export async function ramp(w: World) {
         spring = min(homePad, x - car.length / 2 - 0.026);
       } else if (elapsed < approach + air) {
         const f = (elapsed - approach) / air;
-        x = -1.78 + (flight.landing + 1.78) * f;
+        x = -1.78 + (flight.impact + 1.78) * f;
         const rise = 1.204 + (1.075 * flight.pull) / 125;
         const initial = (rampY(-1.78 - car.axle) + rampY(-1.78 + car.axle)) * 0.5;
         lift = 4 * f * (1 - f) * rise;
         y = 0.138 + (initial - 0.138) * (1 - f) + lift;
         theta = (0.285 - 0.595 * f) * Math.sin((1.0 - f) * PI * 0.5);
         spring = homePad;
+      } else if (elapsed < approach + air + flight.coast) {
+        const rolling = elapsed - approach - air;
+        x = rollAfterImpact(flight, rolling);
+        y = 0.133 + max(0, sin(min(PI, rolling * 18))) * 0.086;
+        spring = homePad;
       } else {
         x = flight.landing;
         y = 0.133;
         spring = homePad;
         if (!landed) {
-          history = [...history.slice(-1), flight];
+          if (!targetRange) history = [...history.slice(-1), flight];
+          else {
+            extra.visible = true;
+            extra.position.x = flight.landing;
+          }
+          flags();
+          w.cb.trials(history.map((trial) => ({...trial})));
           w.cb.ring('tap');
           landed = true;
-          const ok = !w.story || abs(history[0].landing - flight.landing) >= 0.225;
-          if (history.length >= 2 && ok) w.done('两面小旗标出了落点');
-          else w.say('换个拉距或换块路面再试一次');
+          touchdown = t;
+          const cue = targetRange
+            ? flight.landing > targetRange[0] && flight.landing < targetRange[1]
+              ? 'between'
+              : 'beyond'
+            : history.length < 2
+              ? w.id === 'P01'
+                ? 'swap'
+                : 'again'
+              : rampCue(w.id === 'P01', history[0], flight);
+
+          if (cue === 'between') w.fact = 'betweenAgain';
+          w.cb.coach(cue);
+          w.say(lines[cue]);
+          if (cue === 'far' || cue === 'sand') {
+            w.fact = history[0].landing > history[1].landing ? 'pullFirst' : 'pullSecond';
+            if (w.story && cue === 'far') {
+              targetRange = [
+                Math.min(history[0].landing, history[1].landing),
+                Math.max(history[0].landing, history[1].landing),
+              ];
+              w.later(4.8, () => {
+                if (!busy && targetRange && flight === history[1]) w.cb.coach('trackLater');
+              });
+            }
+            w.done(lines[cue]);
+          }
           w.moved();
         }
-        const q = elapsed - approach - air;
-        y += max(0, sin(min(PI, q * 18))) * 0.086;
+        const q = elapsed - approach - air - flight.coast;
         if (q > 0.764) {
           const f = ease(clamp((q - 0.764) / 1.121, 0, 1));
           x = flight.landing + (startX - flight.landing) * f;
@@ -325,6 +445,7 @@ export async function ramp(w: World) {
       }
       springX = spring;
     }
+    show(pull, landed, t - touchdown, flight.landing, sand && !w.quiet);
     car.place(x, 0, 0, y);
     car.group.rotation.z = theta;
     car.contact.visible = lift < 0.011 && theta === 0;
@@ -338,7 +459,11 @@ export async function ramp(w: World) {
       g.rotation.x = sand === !!i ? 0.122 : 0.017;
     });
     Object.assign(w.data, {
+      targetRange,
       runs: history.length,
+      impact: history.map((s) => +s.impact.toFixed(2)),
+      stopX: +x.toFixed(2),
+      extra: extra.visible ? +extra.position.x.toFixed(2) : null,
       landing: history.map((s) => +s.landing.toFixed(2)),
       sand,
       pull: Math.round(pull),

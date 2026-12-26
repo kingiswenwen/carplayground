@@ -1,4 +1,6 @@
 {
   "prompt": "Origin: programmatic Three.js model render. Rendered from the independently credited model CAR11. wallon; CC BY 4.0. https://sketchfab.com/3d-models/audi-r8-e17e438f076f4427a58d93aa779edaed",
-  "createdAt": "2026-10-26T11:53:08.374Z"
+  "createdAt": "2026-12-26T11:38:24.264Z",
+  "renderer": "CarTown Three.js / side",
+  "modelSha256": "ad0f6a15eef46a8ae9a7579c61a0321a43f86b410c7557172c399dbf4fa206db"
 }

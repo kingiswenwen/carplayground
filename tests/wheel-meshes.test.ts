@@ -1,21 +1,122 @@
-import{it,expect}from'vitest';
-import * as T from'three';
-import{mergeGeometries}from'three/addons/utils/BufferGeometryUtils.js';
-import{separateWheelMeshes}from'../src/three/wheel-meshes';
-import{disposeModel}from'../src/three/model';
-it('separates combined authored tire geometry into four physical parts without adding vertices',()=>{
- const root=new T.Group(),parts=[];
- for(const x of [-1.5,1.5])for(const z of [-.8,.8]){const g=new T.CylinderGeometry(.35,.35,.2,12);g.rotateX(Math.PI/2);g.translate(x,.35,z);parts.push(g);}
- const geometry=mergeGeometries(parts),count=geometry.index!.count,mesh=new T.Mesh(geometry,new T.MeshStandardMaterial());mesh.name='Tires';root.add(mesh);separateWheelMeshes(root);
- expect(root.children).toHaveLength(4);expect(root.children.reduce((sum,m)=>sum+(m as T.Mesh).geometry.getAttribute('position').count,0)).toBe(count);
- for(const part of root.children){const box=new T.Box3().setFromObject(part),size=box.getSize(new T.Vector3());expect(size.x).toBeCloseTo(.7);expect(size.y).toBeCloseTo(.7);expect(size.z).toBeCloseTo(.2);}
- disposeModel(root);parts.forEach(p=>p.dispose());geometry.dispose();
+import {it, expect, vi} from 'vitest';
+import * as T from 'three';
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
+import {separateWheelMeshes} from '../src/three/wheel-meshes';
+import {readFile} from 'node:fs/promises';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
+import {disposeModel, fitRoadVehicle, removeModelNodes} from '../src/three/model';
+import {vehicleModels} from '../src/domain/vehicle-models';
+import {separateRunningGear} from '../src/three/axle';
+
+it('separates combined authored tire geometry into four physical parts without adding vertices', () => {
+  const root = new T.Group(),
+    parts = [];
+  for (const x of [-1.5, 1.5])
+    for (const z of [-0.8, 0.8]) {
+      const g = new T.CylinderGeometry(0.35, 0.35, 0.2, 12);
+      g.rotateX(Math.PI / 2);
+      g.translate(x, 0.35, z);
+      parts.push(g);
+    }
+  const geometry = mergeGeometries(parts),
+    count = geometry.index!.count,
+    mesh = new T.Mesh(geometry, new T.MeshStandardMaterial());
+  mesh.name = 'Tires';
+  root.add(mesh);
+  separateWheelMeshes(root);
+  expect(root.children).toHaveLength(4);
+  expect(
+    root.children.reduce((sum, m) => sum + (m as T.Mesh).geometry.getAttribute('position').count, 0),
+  ).toBe(count);
+  for (const part of root.children) {
+    const box = new T.Box3().setFromObject(part),
+      size = box.getSize(new T.Vector3());
+    expect(size.x).toBeCloseTo(0.7);
+    expect(size.y).toBeCloseTo(0.7);
+    expect(size.z).toBeCloseTo(0.2);
+  }
+  disposeModel(root);
+  parts.forEach((p) => p.dispose());
+  geometry.dispose();
 });
-it('recognizes unnamed corner wheel meshes without treating the low body as a wheel',()=>{
- const root=new T.Group(),parts=[];
- for(const x of [-1.4,1.4])for(const z of [-.8,.8]){const g=new T.CylinderGeometry(.35,.35,.2,12);g.rotateX(Math.PI/2);g.translate(x,.35,z);parts.push(g);}
- const wheels=new T.Mesh(mergeGeometries(parts),new T.MeshStandardMaterial());wheels.name='Object_27';root.add(wheels);
- const body=new T.Mesh(new T.BoxGeometry(4.65,.5,1.8),new T.MeshStandardMaterial());body.position.y=.65;body.name='Object_4';root.add(body);
- separateWheelMeshes(root);expect(root.children.filter(m=>m.name.includes('_wheel_'))).toHaveLength(4);expect(root.children).toContain(body);expect(body.name).toBe('Object_4');
- disposeModel(root);parts.forEach(p=>p.dispose());
+it('recognizes unnamed corner wheel meshes without treating the low body as a wheel', () => {
+  const root = new T.Group(),
+    parts = [];
+  for (const x of [-1.4, 1.4])
+    for (const z of [-0.8, 0.8]) {
+      const g = new T.CylinderGeometry(0.35, 0.35, 0.2, 12);
+      g.rotateX(Math.PI / 2);
+      g.translate(x, 0.35, z);
+      parts.push(g);
+    }
+  const wheels = new T.Mesh(mergeGeometries(parts), new T.MeshStandardMaterial());
+  wheels.name = 'Object_27';
+  root.add(wheels);
+  const body = new T.Mesh(new T.BoxGeometry(4.65, 0.5, 1.8), new T.MeshStandardMaterial());
+  body.position.y = 0.65;
+  body.name = 'Object_4';
+  root.add(body);
+  separateWheelMeshes(root);
+  expect(root.children.filter((m) => m.name.includes('_wheel_'))).toHaveLength(4);
+  expect(root.children).toContain(body);
+  expect(body.name).toBe('Object_4');
+  disposeModel(root);
+  parts.forEach((p) => p.dispose());
 });
+
+function triangleCount(node: T.Object3D) {
+  let n = 0;
+  node.traverse((o) => {
+    if (o instanceof T.Mesh) n += (o.geometry.index?.count ?? o.geometry.attributes.position?.count ?? 0) / 3;
+  });
+  return n;
+}
+
+it('keeps every triangle and the parked silhouette when articulating all 200 road models', async () => {
+  // This geometry check needs neither a browser nor a GPU. Skip only image
+  // decoding. The registered compressed geometry and its transforms are real.
+  vi.stubGlobal('self', globalThis);
+  vi.stubGlobal('createImageBitmap', async () => ({width: 1, height: 1, close() {}}));
+  const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+  try {
+    expect(vehicleModels).toHaveLength(200);
+    for (const spec of vehicleModels) {
+      const bytes = await readFile('public/' + (spec.playFile ?? spec.file));
+      const {scene: root} = await loader.parseAsync(Uint8Array.from(bytes).buffer, '');
+      removeModelNodes(root, spec.excludedNodes);
+      const box = fitRoadVehicle(root, spec.rotationY);
+      // These four files are authored facing -X. The front overhang on
+      // the road must agree with the reviewed nose and wing in the gallery.
+      const frontCentre = new Map([
+        ['CAR09', 1.285],
+        ['CAR24', 1.304],
+        ['CAR31', 1.306],
+        ['CAR135', 1.342],
+      ]).get(spec.id);
+      const before = triangleCount(root);
+      const hubs = separateRunningGear(root, box);
+      expect(hubs, spec.id).toHaveLength(4);
+      const vehicle = new T.Group();
+      vehicle.add(root, ...hubs!);
+      vehicle.updateMatrixWorld(true);
+      const parked = new T.Box3().setFromObject(vehicle, true);
+      expect(triangleCount(vehicle), spec.id).toBe(before);
+      expect(parked.min.distanceTo(box.min), spec.id).toBeLessThan(0.0001);
+      expect(parked.max.distanceTo(box.max), spec.id).toBeLessThan(0.0001);
+      hubs!.forEach((hub, i) => {
+        const tyre = new T.Box3().setFromObject(hub, true);
+        expect(Math.abs(tyre.min.y), spec.id + ' contact ' + i).toBeLessThan(0.087);
+        expect(Math.sign(hub.position.z), spec.id).toBe(i % 2 ? 1 : -1);
+        expect(Math.sign(hub.position.x), spec.id).toBe(i < 2 ? -1 : 1);
+        if (frontCentre !== undefined && i >= 2)
+          expect(Math.abs(hub.position.x - frontCentre), spec.id + ' front wheel').toBeLessThan(0.016);
+        expect(tyre.max.y, spec.id).toBeLessThan(1.182);
+        expect(tyre.getSize(new T.Vector3()).z, spec.id).toBeLessThan(0.69);
+      });
+      disposeModel(vehicle);
+    }
+  } finally {
+    vi.unstubAllGlobals();
+  }
+}, 60000);

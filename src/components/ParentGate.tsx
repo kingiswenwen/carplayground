@@ -1,5 +1,5 @@
 import {useEffect,useRef} from 'react';
-import {ArrowRight, Users, X} from './TownIcons';
+import {ArrowRight, Users, X} from 'lucide-react';
 import '../styles/family.css';
 
 export function ParentGate({close}:{close:()=>void}) {

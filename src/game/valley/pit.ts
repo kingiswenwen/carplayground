@@ -1,3 +1,6 @@
+import {seal, emblems, signColors} from './buildings';
+import {clue, pairIndex} from '../../domain/experiments';
+import {service} from './trackside';
 import {type Gesture, type Pose, World} from './world';
 import {group, clamp, cos, sin, PI, TAU, vec, ease, ivory, abs, max, min} from './kit';
 import {player, pickup, bump} from './motor';
@@ -14,12 +17,13 @@ export async function workshopGame(w: World) {
   // If a source car has a single body mesh with no safely detachable wheels,
   // keep it parked by the shop and use the open-axle teaching vehicle.
   const stock = () => car.tires.filter((a) => a.position.z > 0).sort((a, b) => a.position.x - b.position.x);
-  if (stock().length !== 2 || (big && w.trip.model !== originalToy)) {
+  if (stock().length !== 2) {
     car.place(-6.296, -5.248, 0.727);
     car.group.scale.multiplyScalar(0.711);
     car = pickup(k, scene, big ? 0xf39121 : 0x158793, s);
   }
   const slots = stock();
+  const gauge = service(w, big);
   const kit = group(scene),
     rail = group(scene),
     bench = group(scene);
@@ -69,7 +73,7 @@ export async function workshopGame(w: World) {
   const center = -1.242,
     raised = 1.119,
     end = 5.641,
-    offset = big ? 0.219 : 0;
+    offset = big ? 0.128 : 0;
   const pin = finish(0x435358, 0.28, 0.53);
   let level = raised,
     finished = w.state.ran === true,
@@ -77,12 +81,47 @@ export async function workshopGame(w: World) {
     start = 0,
     pulled = -1;
   let x = finished ? end : center;
-  const wheelSize = big ? 1.297 : 1;
+  const wheelSize = big ? clamp(0.795 / car.radius, 1.224, 1.732) : 1;
   for (const t of car.tires) {
     t.scale.setScalar(wheelSize);
-    if (big) t.position.y -= 0.116;
+    if (big) {
+      const outer = Math.sign(t.position.z);
+      t.position.y -= offset / car.group.scale.x;
+      t.position.z = outer * ((car.width / car.group.scale.x) * 0.5 + 0.041);
+      const axle = group(car.group, t.position.x, t.position.y, outer * 0.569);
+      cyl(axle, 0, 0, 0, 0.083, 1.168, steel, PI / 2);
+      if (w.trip.model !== originalToy) {
+        for (let j = 0; j < 5; j++) ring(axle, 0, j * 0.076, 0.199 * outer, 0.107, 0.026, red, PI / 2);
+      }
+    }
   }
-  const baseHeight = 0.073 + offset + (big ? 0.144 : 0);
+  if (big) {
+    // Put hard-wearing blocks on the turning wheel, never on the stationary axle.
+    for (const wheel of car.wheels) {
+      const band = group(wheel);
+      const radius = wheel.parent!.position.y + offset / car.group.scale.x;
+      for (let j = 0; j < 22; j++) {
+        const a = (TAU * j) / 22;
+        box(
+          band,
+          0.982 * radius * sin(a),
+          0.982 * radius * cos(a),
+          0,
+          0.206 * radius,
+          0.039,
+          0.57 * radius,
+          0x161f29,
+          0.011,
+          0.037,
+          0,
+          -a,
+          1,
+        );
+      }
+      k.bake(band);
+    }
+  }
+  const baseHeight = 0.073 + offset + car.radius * (wheelSize - 1);
   const seated = Array.isArray(w.state.mounted) ? w.state.mounted : [];
   const used = [-1, -1];
   for (let j = 0; j < 2; j++)
@@ -93,6 +132,10 @@ export async function workshopGame(w: World) {
   }
   if (used.every((v) => v >= 0)) level = baseHeight;
   car.place(x, 0, 0, level);
+  const home = (i: number) => pairIndex(i, w.round + 1);
+  const label = (i: number) => (i === 0 ? '星星' : '叶子');
+  let selected = -1,
+    selectedHub = -1;
   const hubs = slots.map((wheel, i) => {
     const p = wheel.position.clone(),
       hub = group(car.group, p.x, p.y, p.z);
@@ -114,6 +157,7 @@ export async function workshopGame(w: World) {
         0.026,
         8,
       );
+    seal(k, hub, 0, 0, 0.245, emblems[i], 0.296, signColors[i]);
     k.bake(hub);
     wheel.visible = used[i] !== -1;
     hub.visible = !wheel.visible;
@@ -124,6 +168,7 @@ export async function workshopGame(w: World) {
     const g = group(scene),
       t = group(g);
     t.add(axle.children[0].clone());
+    seal(k, t, 0, 0, 0.26, emblems[home(i)], 0.265, signColors[home(i)]);
     t.scale.setScalar(wheelSize * car.group.scale.x);
     g.visible = !used.includes(i);
     return {g, t, rest: vec(), shadow: k.ao(scene, 0, 0.07, 0, 1.713, 1.08, 0.79), install: -1};
@@ -132,14 +177,38 @@ export async function workshopGame(w: World) {
     tires.forEach(({rest, g, shadow}, i) => {
       rest.set(center + (i ? 1 : -1) * (big ? 2.16 : 1.849), car.radius * wheelSize + 0.045, 3.137);
       g.position.copy(rest);
-      shadow.position.set(rest.x, 0.058, rest.z);
+      shadow.position.set(rest.x, 0.067, rest.z);
     });
   positions();
   w.onResize = positions;
   const lower = () => used.every((i) => i >= 0);
+  function showMatch() {
+    w.clues(...[0, 1].map((j) => clue(j === 0 ? 'star' : 'leaf', used[j] >= 0, selectedHub === j)));
+    w.data.pick = selected;
+    w.data.axle = selectedHub;
+    w.invalidate(true);
+  }
+  w.data.matches = [home(0), home(1)];
+  showMatch();
+  if (finished) w.cb.coach('againWheel');
+  else if (lower()) w.cb.coach(big ? 'bigWheels' : 'rollNow');
+  else if (used.some((i) => i >= 0)) w.cb.coach('oneWheel');
   function mount(i: number, j: number) {
     if (j < 0 || used.includes(i) || used[j] >= 0) return;
+    if (home(i) !== j) {
+      selected = i;
+      selectedHub = -1;
+      showMatch();
+      w.cb.ring('stop');
+      w.cb.coach('wrongWheel');
+      bump(w, car, 0.019);
+      return;
+    }
+    selected = selectedHub = -1;
     used[j] = i;
+    showMatch();
+    w.remember(j === 1 ? 'frontFirst' : 'rearFirst');
+    w.cb.coach(lower() ? (big ? 'bigWheels' : 'rollNow') : 'oneWheel');
     tires[i].install = w.time;
     w.say('卡到轮轴上了');
     w.moved();
@@ -159,10 +228,10 @@ export async function workshopGame(w: World) {
     const tire = tires[i];
     w.bind({
       id: 'tire' + i,
-      label: '装上第' + (i + 1) + '只轮胎',
+      label: '选择' + label(home(i)) + '轮胎',
       object: tire.g,
-      priority: 3,
-      radius: 37,
+      priority: 2,
+      radius: 34,
       enabled: () => !used.includes(i),
       down: () => {
         pulled = i;
@@ -181,19 +250,34 @@ export async function workshopGame(w: World) {
         }
         if (!used.includes(i)) tire.g.position.copy(tire.rest);
       },
-      tap: () => mount(i, used.indexOf(-1)),
+      tap: () => {
+        if (selectedHub >= 0) mount(i, selectedHub);
+        else {
+          selected = i;
+          showMatch();
+          w.cb.ring('tap');
+        }
+      },
     });
     w.bind({
       id: 'axle' + i,
-      label: i ? '前轮轴' : '后轮轴',
+      label: label(i) + (i ? '前轮轴' : '后轮轴'),
       object: hubs[i],
       priority: 2,
       enabled: () => used[i] < 0,
-      tap: () => mount(used.includes(0) ? 1 : 0, i),
+      tap: () => {
+        if (selected >= 0) mount(selected, i);
+        else {
+          selectedHub = i;
+          showMatch();
+          w.cb.ring('tap');
+        }
+      },
     });
   }
   const run = () => {
     if (!lower()) {
+      w.cb.coach('emptyAxle');
       w.say('给空着的轴装上轮胎');
       bump(w, car);
       return;
@@ -218,7 +302,16 @@ export async function workshopGame(w: World) {
       if (e.drag && !c) run();
     },
   });
-  w.hint = () => (lower() ? (finished ? undefined : 'test') : 'tire' + (used.includes(0) ? 1 : 0));
+  w.hint = () =>
+    lower()
+      ? finished
+        ? undefined
+        : 'test'
+      : selected >= 0
+        ? 'axle' + home(selected)
+        : selectedHub >= 0
+          ? 'tire' + home(selectedHub)
+          : 'tire' + (used.includes(0) ? 1 : 0);
   w.captureState = () => ({mounted: used, ran: finished});
   const marker = badge(k, kit, 2.808, 2.145, -1.958, 'star', ivory, 0.78);
   marker.rotation.y = -0.29;
@@ -229,16 +322,28 @@ export async function workshopGame(w: World) {
     const f = (x - center) / (end - center);
     if (w.portrait)
       return [clamp(13.227 / w.aspect, 16.381, 31.69), -0.119, 0.701, center + f * 5.25, 1.116, 0.858];
-    return w.fit([15.249, 0.226 - f * 0.314, 0.335, center + 0.846 + f * 3.493, 1.282, 0.609], 1.523);
+    return w.fit(
+      [15.318 - f * 1.758, 0.342 - f * 0.652, 0.325 - 0.083 * f, center + 0.524 + f * 4.916, 1.578, 0.609],
+      1.523,
+    );
   };
   w.update((t, dt) => {
+    hubs.forEach((hub, index) => hub.scale.setScalar(selectedHub === index ? 1.32 : 1));
     let busy = false;
+    gauge(level, used.filter((x) => x >= 0).length, test, rail.visible);
     tires.forEach(({g, shadow, install}, i) => {
       const index = used.indexOf(i);
       shadow.visible = index < 0 && pulled !== i;
-      if (index < 0 || !g.visible) return;
+      if (index < 0) {
+        if (pulled !== i) g.position.y = tires[i].rest.y + (selected === i ? 0.22 : 0);
+        g.scale.setScalar(selected === i ? 1.15 : 1);
+
+        return;
+      }
+      if (!g.visible) return;
       const a = clamp((t - install) / 0.29, 0, 1);
       g.position.lerp(hubs[index].getWorldPosition(vec()), ease(a));
+      g.rotation.z = w.quiet ? 0 : -1.94 * (1 - a);
       busy = true;
       if (a === 1) {
         slots[index].visible = true;

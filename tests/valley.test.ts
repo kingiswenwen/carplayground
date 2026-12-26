@@ -18,7 +18,8 @@ import {
   floating,
 } from '../src/game/valley/traffic';
 import {parkingStop, road, sill, touching, touchesWall} from '../src/game/valley/parking-lot';
-import {scrub} from '../src/game/valley/stains';
+import {rollForward} from '../src/game/valley/driving';
+import {scrub, stations} from '../src/game/valley/stains';
 import {trailClear} from '../src/game/valley/trail';
 import {readDeck} from '../src/game/valley/planks';
 import {makeJump} from '../src/game/valley/ramp';
@@ -35,6 +36,7 @@ import {
   savePaint,
 } from '../src/game/valley/trip';
 import {paintColor} from '../src/domain/showroom-paint';
+import {paintedPreview, updatePreview} from '../src/domain/paint-preview';
 import {backupSchema} from '../src/services/backup';
 import {defaultSettings} from '../src/services/storage';
 
@@ -175,7 +177,7 @@ describe('Content, resource and storage contracts', () => {
     expect(routeToValley('/play/__proto__')).toBeUndefined();
     expect(routeToValley('/parent')).toBeUndefined();
   });
-  it('loads three independent articulated assemblies from the original Blender source', async () => {
+  it('loads three independent articulated assemblies from the Sculta pickup', async () => {
     const glb = await new NodeIO()
       .registerExtensions([KHRMaterialsClearcoat])
       .readBinary(readFileSync('src/game/valley/assets/pickup.glb'));
@@ -185,6 +187,23 @@ describe('Content, resource and storage contracts', () => {
     const mesh = nodes.find((n) => n.getName() === 'wheel')!.getMesh()!;
     const extent = mesh.listPrimitives().map((p) => p.getAttribute('POSITION')!.getMax([])[1]);
     expect(Math.max(...extent)).toBeCloseTo(0.486, 2);
+  });
+  it('keeps the mobile island fleet light without changing the full-size vehicle rigs', async () => {
+    const bytes = readFileSync('src/game/valley/assets/island-cars.glb');
+    expect(bytes.byteLength).toBeLessThan(512 * 1024);
+    const asset = await new NodeIO().registerExtensions([KHRMaterialsClearcoat]).readBinary(bytes);
+    const children = asset.getRoot().listNodes();
+    expect(children.map((n) => n.getName()).sort()).toEqual(['Coach', 'Shuttle', 'bed', 'shell', 'wheel']);
+    const parts = (key: string) =>
+      children
+        .find((n) => n.getName() === key)!
+        .getMesh()!
+        .listPrimitives();
+    const faces = (key: string) => parts(key).reduce((sum, p) => sum + p.getIndices()!.getCount() / 3, 0);
+    expect(faces('shell') + faces('bed') + 4 * faces('wheel')).toBeLessThan(12000);
+    const tyre = parts('wheel').filter((p) => p.getMaterial()?.getName() === 'Rubber');
+    expect(Math.max(...tyre.map((p) => p.getAttribute('POSITION')!.getMax([])[1]))).toBeCloseTo(0.486, 1);
+    expect(Math.min(...tyre.map((p) => p.getAttribute('POSITION')!.getMin([])[1]))).toBeCloseTo(-0.486, 1);
   });
   it('keeps paint with the chosen car, and an explicit reset touches only valley data', () => {
     const db = new Map<string, string>();
@@ -200,6 +219,26 @@ describe('Content, resource and storage contracts', () => {
     db.set('unrelated', 'hello');
     const coat = {...paintColor('#3798e8'), finish: 'gloss' as const};
     savePaint('CAR01', coat);
+    const image = 'data:image/webp;base64,UklGRjIAAAA=';
+    const stale = {tag: '#3798e8/gloss', image};
+    db.set(key + '/badge/v1/CAR01', JSON.stringify(stale));
+    expect(paintedPreview('CAR01')).toBeUndefined();
+    db.set(key + '/badge/v1/CAR01', JSON.stringify({...stale, model: 'earlier-mesh'}));
+    expect(paintedPreview('CAR01')).toBeUndefined();
+    expect(factoryPaint('CAR01')).toEqual(coat);
+    updatePreview('CAR01', '#3798e8/gloss', image);
+    expect(paintedPreview('CAR01')).toBe(image);
+    expect(paintedPreview('CAR03')).toBeUndefined();
+    savePaint('CAR01', {...coat, finish: 'matte'});
+    updatePreview('CAR01', '#3798e8/gloss', image);
+    expect(paintedPreview('CAR01')).toBeUndefined();
+    updatePreview('CAR01', '#3798e8/matte', 'https://example.invalid/red.png');
+    expect(paintedPreview('CAR01')).toBeUndefined();
+    updatePreview('CAR01', '#3798e8/matte', image);
+    savePaint('CAR01', null);
+    updatePreview('CAR01', '');
+    savePaint('CAR01', coat);
+    expect(paintedPreview('CAR01')).toBeUndefined();
     const ride = readTrip('CAR01');
     ride.mud = 1;
     commit(ride);
@@ -245,5 +284,104 @@ describe('Content, resource and storage contracts', () => {
         creations: [{...creation, proof: 'data:image/jpeg;base64,/9j/AA==', truck: true}],
       }).success,
     ).toBe(true);
+  });
+});
+
+describe('Harbour launch and controls', () => {
+  it('keeps arrival separate from travel, including native entry points', () => {
+    expect(routeToValley('/explore')).toBe('welcome');
+    expect(routeToValley('/explore/fork')).toBe('fork');
+    expect(href('welcome', 'pickup')).toBe('#/explore?car=pickup');
+    expect(href('fork', 'CAR10')).toBe('#/explore/fork?car=CAR10');
+    // The motor hall belongs to the full-resolution collection, never a separate 3D menu.
+    expect(href('motors', 'CAR160')).toBe('#/explore/motors?car=CAR160');
+    expect(routeToValley('/explore/motors')).toBeUndefined();
+  });
+  it('reverses steering while backing up and releases the drive exactly at the pedal edge', () => {
+    const start = {x: 0, z: 0, yaw: 0, speed: 0, wheel: 0};
+    const forward = rollForward(start, {steer: 1, pedal: 1}, 1.03, 0.05);
+    const back = rollForward(start, {steer: 1, pedal: -1}, 1.03, 0.05);
+    expect(forward.x).toBeGreaterThan(0);
+    expect(back.x).toBeLessThan(0);
+    expect(forward.yaw).toBeLessThan(0);
+    expect(back.yaw).toBeGreaterThan(0);
+    expect(rollForward(forward, {steer: -1, pedal: 0}, 1.03, 0.05)).toMatchObject({
+      speed: 0,
+      x: forward.x,
+      z: forward.z,
+      yaw: forward.yaw,
+    });
+    expect(rollForward(start, {steer: 1, pedal: 0}, 1.03, 0.05).yaw).toBe(0);
+  });
+  it('covers both sides, nose, rear and roof with twelve independently washable contacts', () => {
+    expect(stations).toHaveLength(12);
+    const panels = stations.map((v) => v.slice(-3).join(','));
+    for (const outward of ['0,0,1', '0,0,-1', '1,0,0', '-1,0,0', '0,1,0']) {
+      expect(panels.filter((v) => v === outward).length).toBeGreaterThanOrEqual(2);
+    }
+    for (const [x, y, z, u, v, w] of stations) {
+      expect(x).toBeGreaterThanOrEqual(0);
+      expect(x).toBeLessThanOrEqual(1);
+      expect(y).toBeGreaterThanOrEqual(0);
+      expect(y).toBeLessThanOrEqual(1);
+      expect(z).toBeGreaterThanOrEqual(0);
+      expect(z).toBeLessThanOrEqual(1);
+      expect(u * u + v * v + w * w).toBe(1);
+    }
+  });
+  it.each([
+    ['transit', ['Coach', 'Shuttle']],
+    [
+      'harbour',
+      [
+        'Balloon',
+        'Beacon',
+        'Bench',
+        'Chest',
+        'Cone',
+        'Flowerpot',
+        'Lantern',
+        'Life',
+        'Locker',
+        'Pail',
+        'Pump',
+        'Stop',
+        'Suitcase',
+        'Surf',
+        'Tyre',
+        'Valve',
+        'Wing',
+        'Basket',
+      ],
+    ],
+  ] as const)('ships the correct, independently addressable %s geometry', async (asset, parts) => {
+    const doc = await new NodeIO()
+      .registerExtensions([KHRMaterialsClearcoat])
+      .readBinary(readFileSync('src/game/valley/assets/' + asset + '.glb'));
+    const root = doc.getRoot();
+    expect(
+      root
+        .listNodes()
+        .map((n) => n.getName())
+        .sort(),
+    ).toEqual([...parts].sort());
+    for (const node of root.listNodes()) {
+      const list = node.getMesh()!.listPrimitives();
+      expect(list.length).toBeGreaterThan(1);
+      for (const p of list) {
+        expect(p.getAttribute('POSITION')!.getCount()).toBeGreaterThan(4);
+        expect(p.getAttribute('NORMAL')!.getCount()).toBe(p.getAttribute('POSITION')!.getCount());
+        expect(p.getIndices()!.getCount() % 3).toBe(0);
+      }
+    }
+    if (asset === 'transit') {
+      for (const node of root.listNodes()) {
+        const mesh = node.getMesh()!;
+        const materials = mesh.listPrimitives().map((p) => p.getMaterial()!.getName());
+        for (const name of ['Lens', 'Rear', 'CoachGlass', 'Sunburst']) expect(materials).toContain(name);
+        const maxY = Math.max(...mesh.listPrimitives().map((p) => p.getAttribute('POSITION')!.getMax([])[1]));
+        expect(maxY).toBeLessThan(2.332);
+      }
+    }
   });
 });

@@ -1,4 +1,6 @@
 {
   "prompt": "Origin: programmatic Three.js model render. Rendered from the independently credited model CAR240. Ddiaz Design; CC BY 4.0. https://sketchfab.com/3d-models/2017-chevrolet-cruze-ltz-235872def34f43198c9c2e98ca439109",
-  "createdAt": "2026-12-13T12:41:57.891Z"
+  "createdAt": "2026-12-26T11:38:57.866Z",
+  "renderer": "CarTown frameMiniature",
+  "modelSha256": "c71b06ade4696f66d92ccd7ed00a0334b41b8838c2eaf912a9823e1a48f69960"
 }

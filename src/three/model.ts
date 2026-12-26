@@ -1,3 +1,4 @@
+import {tireContacts} from './contact-shadow';
 import * as T from 'three';
 
 export function disposeModel(root:T.Object3D){
@@ -34,10 +35,19 @@ export function removeModelNodes(root:T.Object3D,names:string[]){for(const name 
 /** Align longitudinal Z exports with the same X-axis used by the side and front views. */
 export function fitRoadVehicle(root:T.Object3D,rotationY:number){
  const box=fitModel(root,rotationY),size=box.getSize(new T.Vector3());
- if(size.z<=size.x)return box;
- // Rotate the centered model about the studio origin, including any offset
- // from the author's pivot. A quarter turn keeps the world box axis aligned.
- const turn=new T.Matrix4().makeRotationY(Math.PI/2);
- root.applyMatrix4(turn);root.updateMatrixWorld(true);
- return box.applyMatrix4(turn);
+ if(size.z>size.x){
+   const turn=new T.Matrix4().makeRotationY(Math.PI/2);
+   root.applyMatrix4(turn);root.updateMatrixWorld(true);box.applyMatrix4(turn);
+ }
+ // A few sources include a yaw in the mesh itself. Align the two axles to
+ // the road, without straightening naturally steered front wheels.
+ const pads=tireContacts(root,box.getSize(size));
+ if(pads.length===4){
+   const [a,b,c,d]=pads;
+   const yaw=Math.atan2(c.y+d.y-a.y-b.y,c.x+d.x-a.x-b.x);
+   const lateral=Math.atan2(a.x+c.x-b.x-d.x,b.y+d.y-a.y-c.y);
+   if(Math.abs(yaw)>.025&&Math.abs(yaw)<.33&&Math.abs(yaw-lateral)<.046)
+     return fitModel(root,yaw);
+ }
+ return box;
 }

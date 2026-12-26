@@ -1,5 +1,6 @@
 import * as T from 'three';
 import {Kit, PI, group, cos, sin, coal} from './kit';
+import {supports} from './riverside';
 import {JOINT, ARM} from './traffic';
 export function drawbridge(k: Kit, scene: T.Object3D) {
   const {box, cyl, ring, ball, put, pipe, finish: mat, timber: wood} = k;
@@ -26,6 +27,7 @@ export function drawbridge(k: Kit, scene: T.Object3D) {
   for (const s of [-1, 1]) {
     const arm = group(liftSet, s * joint, hingeHeight, 0);
     arms.push(arm);
+    supports(k, arm, s);
     const lip = 0.034,
       stripeWidth = (armLength - lip) / 10;
     for (let i = 0; i < 10; i++) {

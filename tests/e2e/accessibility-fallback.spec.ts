@@ -6,10 +6,12 @@ test.use({viewport: {width: 390, height: 700}, reducedMotion: 'reduce'});
 test.setTimeout(90000);
 
 async function expectTownReady(page: Page) {
-  const entrance = page.locator('.valley[data-ready=true] canvas[data-place=fork][data-ready=true]');
+  const entrance = page.locator('.valley[data-ready=true] canvas[data-place=welcome][data-ready=true]');
   await expect(entrance).toBeVisible({timeout: 60000});
   await expect(entrance).toBeInViewport({ratio: 0.98});
-  await expect(page.getByRole('button', {name: '打开路边小镇地图，去别的地方', exact: true})).toBeAttached();
+  await expect(page.getByRole('button', {name:'出发去小镇',exact:true})).toBeVisible();
+  await expect(page.getByRole('button',{name:'挑一辆车',exact:true})).toBeVisible();
+  await expect(page.locator('[data-action=driver]')).toHaveCount(0);
 }
 
 test('@smoke 首次加载只显示小车，不闪出浏览器说明或重试提示', async ({page}) => {
@@ -27,6 +29,27 @@ test('@smoke 首次加载只显示小车，不闪出浏览器说明或重试提�
   } finally { release(); }
   await expectTownReady(page);
   await expect(page.locator('#entry-loading')).toHaveCount(0);
+});
+
+test('进入车库时模块还没到，始终有带图案的加载标记',async({page})=>{
+  let release!:()=>void;
+  const held=new Promise<void>(done=>{release=done;});
+  await page.route(/\/(?:assets\/Browse-[^/]+\.js|src\/pages\/Browse\.tsx)(?:\?.*)?$/,async route=>{
+    await held;
+    await route.continue();
+  });
+  try {
+    await page.goto('/#/explore',{waitUntil:'domcontentloaded'});
+    await expectTownReady(page);
+    await page.getByRole('button',{name:'挑一辆车',exact:true}).click();
+    const mark=page.locator('.town-loading .entry-mark');
+    await expect(mark).toBeVisible();
+    await expect(mark).toBeInViewport();
+    expect((await mark.boundingBox())!.height).toBeGreaterThanOrEqual(70);
+    await expect(mark).toHaveCSS('background-image',/data:image\/webp/);
+  } finally {release()}
+  await expect(page.locator('.vehicle-webgl[data-ready=true]')).toHaveAttribute('data-car','pickup',{timeout:45000});
+  await expect(page.locator('.town-loading')).toHaveCount(0);
 });
 
 test('@smoke 禁用脚本时开启脚本说明与重新打开入口仍可见', async ({browser, baseURL}) => {

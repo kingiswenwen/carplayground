@@ -1,4 +1,6 @@
 {
   "prompt": "Origin: programmatic Three.js model render. Rendered from the independently credited model CAR15. Mona x Supercars; CC BY 4.0. https://sketchfab.com/3d-models/toyota-gr86-zn8-4919d14eba9640599e838230e8e5ed74",
-  "createdAt": "2026-11-01T01:59:34.385Z"
+  "createdAt": "2026-12-26T11:38:24.946Z",
+  "renderer": "CarTown Three.js / side",
+  "modelSha256": "166aafa7f042942669b5ffe937df3c83ac4f87787ce1b2d88890ee8e0fa54e74"
 }

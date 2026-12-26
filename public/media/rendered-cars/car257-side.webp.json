@@ -1,4 +1,6 @@
 {
   "prompt": "Origin: programmatic Three.js model render. Rendered from the independently credited model CAR257. Savelliy 07; CC BY 4.0. https://sketchfab.com/3d-models/mercedes-benz-sprinter-152f62800be34652af0545487129ca2e",
-  "createdAt": "2026-12-13T12:52:19.436Z"
+  "createdAt": "2026-12-26T11:38:02.749Z",
+  "renderer": "CarTown Three.js / side",
+  "modelSha256": "ddbfbca606a763026eae31a2a65c53c7f423bd1a4dfd31cb64dcb221103b5e8e"
 }

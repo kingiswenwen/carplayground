@@ -17,7 +17,15 @@ describe('independent vehicle models',()=>{
    expect(doc.meshes.length).toBeGreaterThan(0);expect(doc.meshes.reduce((sum:number,m:{primitives:{indices:number}[]})=>sum+m.primitives.reduce((n,p)=>n+doc.accessors[p.indices].count,0),0)).toBeGreaterThan(900);
    expect((doc.images||[]).every((image:{bufferView?:number;uri?:string})=>image.bufferView!==undefined&&!image.uri)).toBe(true);
    expect((doc.buffers||[]).some((buffer:{uri?:string})=>buffer.uri)).toBe(false);
-   expect(model.source.author.length).toBeGreaterThan(0);expect(['CC BY 4.0','CC BY-SA 4.0','CC0 1.0']).toContain(model.source.license);expect(model.source.url).toMatch(/^https:\/\/sketchfab.com\/3d-models\//);
+   expect(model.source.author.length).toBeGreaterThan(0);
+   if (model.source.origin==='studio') {
+    expect(model.source.license).toBe('项目自制');
+    expect(model.source.designSha256).toMatch(/^[0-9a-f]{64}$/);
+    expect(doc.asset.extras).toMatchObject({author:'汽车小镇',model:model.id,designSha256:model.source.designSha256});
+   } else {
+    expect(['CC BY 4.0','CC BY-SA 4.0','CC0 1.0']).toContain(model.source.license);
+    expect(model.source.url).toMatch(/^https:\/\/sketchfab.com\/3d-models\//);
+   }
    for(const name of [...model.paintMaterials,...model.lampMaterials])expect(doc.materials.some((m:{name:string})=>m.name===name),`${model.id}: ${name}`).toBe(true);
    for(const name of model.excludedNodes)expect(doc.nodes.some((n:{name:string})=>n.name===name)).toBe(true);
   }

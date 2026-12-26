@@ -1032,6 +1032,574 @@
       "catalogKey": "honda/city",
       "productionStatus": "production",
       "reference": "https://www.honda.co.th/city"
+    },
+    {
+      "id": "CAR279",
+      "brand": "Wuling",
+      "model": "宏光 MINIEV",
+      "catalogKey": "wuling/hongguang-mini-ev",
+      "productionStatus": "production",
+      "reference": "https://www.sgmw.com.cn/carDetail?id=13"
+    },
+    {
+      "id": "CAR280",
+      "brand": "Baojun",
+      "model": "悦也",
+      "catalogKey": "baojun/yep",
+      "productionStatus": "production",
+      "reference": "https://www.sgmw.com.cn/carDetail?id=2"
+    },
+    {
+      "id": "CAR281",
+      "brand": "BYD",
+      "model": "海鸥",
+      "catalogKey": "byd/seagull",
+      "productionStatus": "production",
+      "reference": "https://prod2.byd.com/cn/ocean-home/models/haiou/haiou-zhijia"
+    },
+    {
+      "id": "CAR282",
+      "brand": "Xiaomi",
+      "model": "SU7",
+      "catalogKey": "xiaomi/su7",
+      "productionStatus": "production",
+      "reference": "https://s1.xiaomiev.com/activity-outer-assets/0328/env/SU7%E5%8F%82%E6%95%B0%E9%85%8D%E7%BD%AE%E8%A1%A8328.pdf#page=1"
+    },
+    {
+      "id": "CAR283",
+      "brand": "Li Auto",
+      "model": "MEGA",
+      "catalogKey": "li-auto/mega",
+      "productionStatus": "production",
+      "reference": "https://ir.lixiang.com/zh-hans/news-releases/news-release-details/li-auto-inc-hosts-2024-spring-launch-event"
+    },
+    {
+      "id": "CAR284",
+      "brand": "Yangwang",
+      "model": "U8",
+      "catalogKey": "yangwang/u8",
+      "productionStatus": "production",
+      "reference": "https://www.yangwangauto.com/en-kw/specs/u8"
+    },
+    {
+      "id": "CAR285",
+      "brand": "Tank",
+      "model": "300",
+      "catalogKey": "tank/300",
+      "productionStatus": "production",
+      "reference": "https://www.tanksuv.com/carparam-300.html"
+    },
+    {
+      "id": "CAR286",
+      "brand": "ORA",
+      "model": "好猫",
+      "catalogKey": "ora/good-cat",
+      "productionStatus": "production",
+      "reference": "https://www.oraev.com/configure/haomao/"
+    },
+    {
+      "id": "CAR287",
+      "brand": "Hongqi",
+      "model": "H9",
+      "catalogKey": "hongqi/h9",
+      "productionStatus": "production",
+      "reference": "https://www.hongqi-auto.com/pages/cartype/cartype_h9.html"
+    },
+    {
+      "id": "CAR288",
+      "brand": "NIO",
+      "model": "ET5 旅行版",
+      "catalogKey": "nio/et5",
+      "productionStatus": "production",
+      "reference": "https://www-cdn.eu.nio.com/officialsite/2023/07/21/a1b78036-341a-4049-a048-ea8fb5842a16/NIO_ET5%20Touring_DE_Preisliste_202306.pdf#page=41"
+    },
+    {
+      "id": "CAR289",
+      "brand": "XPENG",
+      "model": "P7",
+      "catalogKey": "xpeng/p7",
+      "productionStatus": "production",
+      "reference": "https://www.xpeng.com/ae/p7.html"
+    },
+    {
+      "id": "CAR290",
+      "brand": "ZEEKR",
+      "model": "001",
+      "catalogKey": "zeekr/001",
+      "productionStatus": "production",
+      "reference": "https://www.zeekrlife.com/global/posts/goodbye-dull-evs-the-zeekr-001-has-arrived"
+    },
+    {
+      "id": "CAR291",
+      "brand": "MG",
+      "model": "Cyberster",
+      "catalogKey": "mg/cyberster",
+      "productionStatus": "production",
+      "reference": "https://cdn.mgmotor.eu/files/MG-Cyberster-Brochure-2025_compressed.pdf#page=20"
+    },
+    {
+      "id": "CAR292",
+      "brand": "smart",
+      "model": "fortwo",
+      "catalogKey": "smart/fortwo",
+      "productionStatus": "production",
+      "reference": "https://media.smart.com/en-GB/261351-25-years-of-smart-the-iconic-car-brand-reinvents-itself-with-a-clear-commitment-to-sustainable-mobility/"
+    },
+    {
+      "id": "CAR293",
+      "brand": "Tesla",
+      "model": "Cybertruck",
+      "catalogKey": "tesla/cybertruck",
+      "productionStatus": "production",
+      "reference": "https://www.tesla.com/ownersmanual/cybertruck/en_us/GUID-12A976DD-EB60-431B-AFF1-5A37E95006DB.html"
+    },
+    {
+      "id": "CAR294",
+      "brand": "Volkswagen",
+      "model": "ID. Buzz",
+      "catalogKey": "volkswagen/id-buzz",
+      "productionStatus": "production",
+      "reference": "https://www.volkswagen-newsroom.com/en/the-new-id-buzz-and-id-buzz-cargo-international-media-drive-15144/exterior-t1-bulli-dna-reinterpreted-for-the-future-15150"
+    },
+    {
+      "id": "CAR295",
+      "brand": "Jeep",
+      "model": "牧马人",
+      "catalogKey": "jeep/wrangler",
+      "productionStatus": "production",
+      "reference": "https://www.jeep.com/wrangler/specs.towing.html"
+    },
+    {
+      "id": "CAR296",
+      "brand": "Ford",
+      "model": "F-150",
+      "catalogKey": "ford/f-150",
+      "productionStatus": "production",
+      "reference": "https://www.fromtheroad.ford.com/content/dam/fordmediasite/us/en/library/2024/specs/2024-Ford-F-150-Technical-Specs.pdf#page=4"
+    },
+    {
+      "id": "CAR297",
+      "brand": "Toyota",
+      "model": "兰德酷路泽 70",
+      "catalogKey": "toyota/land-cruiser",
+      "productionStatus": "production",
+      "reference": "https://global.toyota/en/newsroom/toyota/40139890.html"
+    },
+    {
+      "id": "CAR298",
+      "brand": "DeLorean",
+      "model": "DMC-12",
+      "catalogKey": "delorean/dmc-12",
+      "productionStatus": "production",
+      "reference": "https://support.delorean.com/kb/a11/delorean-model-years.aspx"
+    },
+    {
+      "id": "CAR299",
+      "brand": "Mazda",
+      "model": "3",
+      "catalogKey": "mazda/mazda3",
+      "productionStatus": "production",
+      "reference": "https://news.mazdausa.com/2019-01-23-2019-mazda3-leading-mazda-into-a-bold-new-era"
+    },
+    {
+      "id": "CAR300",
+      "brand": "Volkswagen",
+      "model": "甲壳虫",
+      "catalogKey": "volkswagen/beetle",
+      "productionStatus": "production",
+      "reference": "https://www.volkswagen-newsroom.com/en/vehicle-data-beetle-kaefer-1500-profile-19600"
+    },
+    {
+      "id": "CAR301",
+      "brand": "Citroën",
+      "model": "2CV",
+      "catalogKey": "citroen/2cv",
+      "productionStatus": "production",
+      "reference": "https://www.media.stellantis.com/em-en/citroen/press/historic-iconic-and-popular-the-2-cv-celebrates-its-75th-birthday"
+    },
+    {
+      "id": "CAR302",
+      "brand": "BMW",
+      "model": "i3",
+      "catalogKey": "bmw/i3",
+      "productionStatus": "production",
+      "reference": "https://www.press.bmwgroup.com/global/article/attachment/T0148284EN/276971#page=40"
+    },
+    {
+      "id": "CAR303",
+      "brand": "Rolls-Royce",
+      "model": "闪灵",
+      "catalogKey": "rolls-royce/spectre",
+      "productionStatus": "production",
+      "reference": "https://www.press.rolls-roycemotorcars.com/rolls-royce-motor-cars-pressclub/article/detail/T0455491EN/rolls-royce-spectre%3A-crafted-to-become-a-future-classic"
+    },
+    {
+      "id": "CAR304",
+      "brand": "Toyota",
+      "model": "埃尔法",
+      "catalogKey": "toyota/alphard",
+      "productionStatus": "production",
+      "reference": "https://global.toyota/en/newsroom/toyota/39287317.html"
+    },
+    {
+      "id": "CAR305",
+      "brand": "Audi",
+      "model": "A3",
+      "catalogKey": "audi/a3",
+      "productionStatus": "production",
+      "reference": "https://www.audi.com/en/media-releases/30-years-of-the-audi-a3-three-decades-of-vorsprung-in-the-premium-compact-segment-18368"
+    },
+    {
+      "id": "CAR306",
+      "brand": "BMW",
+      "model": "X7",
+      "catalogKey": "bmw/x7",
+      "productionStatus": "production",
+      "reference": "https://www.bmwusa.com/vehicles/m-series/x7-m60i/bmw-x7-m60i-technical-data.html/x7-m60i.bmw"
+    },
+    {
+      "id": "CAR307",
+      "brand": "Chery",
+      "model": "瑞虎 8 PRO",
+      "catalogKey": "chery/tiggo-8",
+      "productionStatus": "production",
+      "reference": "https://www.cheryinternational.com/pc/news/news1/20220304/detail-806.shtml"
+    },
+    {
+      "id": "CAR308",
+      "brand": "Chevrolet",
+      "model": "迈锐宝",
+      "catalogKey": "chevrolet/malibu",
+      "productionStatus": "production",
+      "reference": "https://over-drive-magazine.com/document/1965-chevrolet-chevelle-brochure/"
+    },
+    {
+      "id": "CAR309",
+      "brand": "Chevrolet",
+      "model": "Caprice 旅行版",
+      "catalogKey": "chevrolet/caprice",
+      "productionStatus": "production",
+      "reference": "https://www.stationwagon.com/gallery/1986_Chevy_Caprice.html"
+    },
+    {
+      "id": "CAR310",
+      "brand": "Chevrolet",
+      "model": "Damas",
+      "catalogKey": "chevrolet/damas",
+      "productionStatus": "production",
+      "reference": "https://chevrolet.uz/damas"
+    },
+    {
+      "id": "CAR311",
+      "brand": "Chevrolet",
+      "model": "Monza",
+      "catalogKey": "chevrolet/monza",
+      "productionStatus": "production",
+      "reference": "https://quatrorodas.abril.com.br/carros-classicos/classicos-monza-hatch-iniciou-a-melhor-fase-da-chevrolet-no-brasil/"
+    },
+    {
+      "id": "CAR312",
+      "brand": "Chevrolet",
+      "model": "Onix Plus",
+      "catalogKey": "chevrolet/onix",
+      "productionStatus": "production",
+      "reference": "https://www.chevrolet.com.br/carros/novo-onix-plus"
+    },
+    {
+      "id": "CAR313",
+      "brand": "Citroën",
+      "model": "C3 Picasso",
+      "catalogKey": "citroen/c3-picasso",
+      "productionStatus": "production",
+      "reference": "https://www.media.stellantis.com/br-pt/citroen/press/citroen-produzidos-no-brasil-conheca-os-modelos-citroen-que-levaram-o-nome-do-renomado-artista-picasso"
+    },
+    {
+      "id": "CAR314",
+      "brand": "Citroën",
+      "model": "赛纳 Picasso",
+      "catalogKey": "citroen/xsara-picasso",
+      "productionStatus": "production",
+      "reference": "https://www.media.stellantis.com/em-en/citroen/press/citroen-grand-c4-spacetourer-bows-out-ending-a-saga-of-almost-30-years-of-innovative-multi-purpose-vehicles"
+    },
+    {
+      "id": "CAR315",
+      "brand": "Dodge",
+      "model": "酷威",
+      "catalogKey": "dodge/journey",
+      "productionStatus": "production",
+      "reference": "https://www.dodge.com/journey.html"
+    },
+    {
+      "id": "CAR316",
+      "brand": "Fiat",
+      "model": "领雅",
+      "catalogKey": "fiat/linea",
+      "productionStatus": "production",
+      "reference": "https://www.media.stellantis.com/em-en/fiat/press/fiat-linea-world-premiere"
+    },
+    {
+      "id": "CAR317",
+      "brand": "Fiat",
+      "model": "朋多",
+      "catalogKey": "fiat/punto",
+      "productionStatus": "production",
+      "reference": "https://www.media.stellantis.com/em-en/heritage-hub-Italy/press/heritage-celebrates-the-30th-anniversary-of-the-legendary-fiat-punto"
+    },
+    {
+      "id": "CAR318",
+      "brand": "Fiat",
+      "model": "Tipo",
+      "catalogKey": "fiat/tipo",
+      "productionStatus": "production",
+      "reference": "https://www.media.stellantis.com/it-it/fiat/press/fiat-tipo-born-to-be-a-sedan"
+    },
+    {
+      "id": "CAR319",
+      "brand": "Ford",
+      "model": "嘉年华",
+      "catalogKey": "ford/fiesta",
+      "productionStatus": "production",
+      "reference": "https://www.ford.co.uk/cars/fiesta"
+    },
+    {
+      "id": "CAR320",
+      "brand": "Ford",
+      "model": "福克斯",
+      "catalogKey": "ford/focus",
+      "productionStatus": "production",
+      "reference": "https://www.ford.com/cars/focus/"
+    },
+    {
+      "id": "CAR321",
+      "brand": "Ford",
+      "model": "Landau",
+      "catalogKey": "ford/landau",
+      "productionStatus": "production",
+      "reference": "https://quatrorodas.abril.com.br/carros-classicos/grandes-brasileiros-ford-galaxie-ltd/"
+    },
+    {
+      "id": "CAR322",
+      "brand": "Ford",
+      "model": "T 型车",
+      "catalogKey": "ford/model-t",
+      "productionStatus": "production",
+      "reference": "https://corporate.ford.com/articles/history/the-model-t/"
+    },
+    {
+      "id": "CAR323",
+      "brand": "Honda",
+      "model": "HR-V",
+      "catalogKey": "honda/hr-v",
+      "productionStatus": "production",
+      "reference": "https://global.honda/en/design/award/2022hrvvezel/"
+    },
+    {
+      "id": "CAR324",
+      "brand": "Honda",
+      "model": "WR-V",
+      "catalogKey": "honda/wr-v",
+      "productionStatus": "production",
+      "reference": "https://global.honda/en/newsroom/news/2023/4231221eng-wr-v.html"
+    },
+    {
+      "id": "CAR325",
+      "brand": "Hyundai",
+      "model": "雅尊",
+      "catalogKey": "hyundai/azera",
+      "productionStatus": "production",
+      "reference": "https://www.hyundai.com/kr/ko/brand/heritage/model/grandeur-history/2005-grandeur-tg"
+    },
+    {
+      "id": "CAR326",
+      "brand": "Hyundai",
+      "model": "HB20",
+      "catalogKey": "hyundai/hb20",
+      "productionStatus": "production",
+      "reference": "https://www.hyundai.com.br/veiculos/novo-hyundai-hb20.html"
+    },
+    {
+      "id": "CAR327",
+      "brand": "JAC",
+      "model": "同悦 RS",
+      "catalogKey": "jac/j3",
+      "productionStatus": "production",
+      "reference": "https://quatrorodas.abril.com.br/melhor-compra/guia-de-usados-jac-j3/"
+    },
+    {
+      "id": "CAR328",
+      "brand": "Jaguar",
+      "model": "XJ",
+      "catalogKey": "jaguar/xj",
+      "productionStatus": "production",
+      "reference": "https://www.jaguarheritage.com/uploads/RG001O-Jaguar-and-Daimler-XJ-Series-XJ40-X300-v.2-31-03-2020.pdf#page=1"
+    },
+    {
+      "id": "CAR329",
+      "brand": "Jeep",
+      "model": "自由人",
+      "catalogKey": "jeep/liberty",
+      "productionStatus": "production",
+      "reference": "https://www.jeep.com/history/2000s.html"
+    },
+    {
+      "id": "CAR330",
+      "brand": "Lada",
+      "model": "2107",
+      "catalogKey": "lada/2107",
+      "productionStatus": "production",
+      "reference": "https://autoreview.ru/news/vaz-2107-snyat-s-proizvodstva"
+    },
+    {
+      "id": "CAR331",
+      "brand": "Land Rover",
+      "model": "卫士 110",
+      "catalogKey": "land-rover/defender",
+      "productionStatus": "production",
+      "reference": "https://www.landrover.com/explore-land-rover/land-rover-classic/defender-works-v8-trophy.html"
+    },
+    {
+      "id": "CAR332",
+      "brand": "Land Rover",
+      "model": "揽胜运动版",
+      "catalogKey": "land-rover/range-rover-sport",
+      "productionStatus": "production",
+      "reference": "https://www.rangerover.com/en-us/range-rover-sport-frequently-asked-questions.html"
+    },
+    {
+      "id": "CAR333",
+      "brand": "Land Rover",
+      "model": "揽胜星脉",
+      "catalogKey": "land-rover/range-rover-velar",
+      "productionStatus": "production",
+      "reference": "https://www.rangerover.com/en-gb/range-rover-velar/curated-gallery.html"
+    },
+    {
+      "id": "CAR334",
+      "brand": "Lincoln",
+      "model": "Continental Mark V",
+      "catalogKey": "lincoln/continental-mark-v",
+      "productionStatus": "production",
+      "reference": "https://www.lincoln-continental-club.eu/user/pages/05.about-lincoln/05.publications/03.sales-brochures/02.continental-and-mark/1977_Lincoln_Continental_Town_Car_and_Mark_Brochure.pdf#page=10"
+    },
+    {
+      "id": "CAR335",
+      "brand": "MINI",
+      "model": "Countryman",
+      "catalogKey": "mini/countryman",
+      "productionStatus": "production",
+      "reference": "https://www.press.bmwgroup.com/global/article/attachment/T0270526EN/384623#page=1"
+    },
+    {
+      "id": "CAR336",
+      "brand": "Mitsubishi",
+      "model": "L200",
+      "catalogKey": "mitsubishi/l200",
+      "productionStatus": "production",
+      "reference": "https://www.mitsubishi-motors.com/en/newsroom/newsrelease/2018/20180918_1.html"
+    },
+    {
+      "id": "CAR337",
+      "brand": "Mitsubishi",
+      "model": "帕杰罗",
+      "catalogKey": "mitsubishi/pajero",
+      "productionStatus": "production",
+      "reference": "https://www.mitsubishi-motors.com/en/company/history/car/"
+    },
+    {
+      "id": "CAR338",
+      "brand": "Nissan",
+      "model": "轩逸",
+      "catalogKey": "nissan/sentra",
+      "productionStatus": "production",
+      "reference": "https://usa.nissannews.com/en-US/releases/us-2014-nissan-sentra-press-kit"
+    },
+    {
+      "id": "CAR339",
+      "brand": "Nissan",
+      "model": "骐达",
+      "catalogKey": "nissan/tiida",
+      "productionStatus": "production",
+      "reference": "https://global.nissannews.com/en/releases/080128-01-e"
+    },
+    {
+      "id": "CAR340",
+      "brand": "Pontiac",
+      "model": "Bonneville",
+      "catalogKey": "pontiac/bonneville",
+      "productionStatus": "production",
+      "reference": "https://over-drive-magazine.com/wp-content/uploads/2023/04/1958-Pontiac-Full-Line-Brochure-1-28C.pdf#page=4"
+    },
+    {
+      "id": "CAR341",
+      "brand": "Renault",
+      "model": "9 Broadway",
+      "catalogKey": "renault/9",
+      "productionStatus": "production",
+      "reference": "https://www.projekt-renault.de/images/pdf/bs_renault_jubilaeumsbroschuere_2021.pdf#page=14"
+    },
+    {
+      "id": "CAR342",
+      "brand": "Renault",
+      "model": "Logan",
+      "catalogKey": "renault/logan",
+      "productionStatus": "production",
+      "reference": "https://media.dacia.com/all-new-sandero-stepway-and-logan-dacia-redefines-the-essentiel-contemporary-car/?lang=eng"
+    },
+    {
+      "id": "CAR343",
+      "brand": "Renault",
+      "model": "Twingo",
+      "catalogKey": "renault/twingo",
+      "productionStatus": "production",
+      "reference": "https://theoriginals.renault.com/es/twingo"
+    },
+    {
+      "id": "CAR344",
+      "brand": "Toyota",
+      "model": "卡罗拉锐放",
+      "catalogKey": "toyota/corolla-cross",
+      "productionStatus": "production",
+      "reference": "https://global.toyota/en/newsroom/toyota/35872105.html"
+    },
+    {
+      "id": "CAR345",
+      "brand": "Volkswagen",
+      "model": "Apollo",
+      "catalogKey": "volkswagen/apollo",
+      "productionStatus": "production",
+      "reference": "https://quatrorodas.abril.com.br/carros-classicos/grandes-brasileiros-volkswagen-apollo-gls/"
+    },
+    {
+      "id": "CAR346",
+      "brand": "Volkswagen",
+      "model": "Saveiro",
+      "catalogKey": "volkswagen/saveiro",
+      "productionStatus": "production",
+      "reference": "https://www.vw.com.br/pt/carros/Saveiro.html"
+    },
+    {
+      "id": "CAR347",
+      "brand": "Volvo",
+      "model": "PV654",
+      "catalogKey": "volvo/pv654",
+      "productionStatus": "production",
+      "reference": "https://www.volvocars.com/us/cars/legacy-models/pv653-9/"
+    },
+    {
+      "id": "CAR348",
+      "brand": "Volvo",
+      "model": "S60 R",
+      "catalogKey": "volvo/s60",
+      "productionStatus": "production",
+      "reference": "https://www.volvocars.com/us/media/press-releases/D92212316ABE527E/"
+    },
+    {
+      "id": "CAR349",
+      "brand": "Volvo",
+      "model": "V40 旅行版",
+      "catalogKey": "volvo/v40",
+      "productionStatus": "production",
+      "reference": "https://www.volvocars.com/us/cars/legacy-models/v40-generation-1//"
     }
   ],
   "retired": [

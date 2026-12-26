@@ -1,0 +1,101 @@
+.reader-picture {
+  position: relative;
+  aspect-ratio: 1;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 14px;
+  box-shadow: 0 2px 4px #783f223d;
+}
+.reader-picture .storybook-art,
+.reader-picture .storybook-art img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+.hunt-layer,
+.hunt-surface {
+  position: absolute;
+  inset: 0;
+}
+.hunt-layer button {
+  padding: 0;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.hunt-surface {
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+}
+.hunt-object {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  min-width: 45px;
+  min-height: 45px;
+}
+.hunt-layer[data-hint='true'] .hunt-object,
+.hunt-layer[data-found='true'] .hunt-object,
+.hunt-object:focus-visible {
+  outline: 3px dashed #fff8b5;
+  outline-offset: 4px;
+  box-shadow:
+    0 0 0 8px #ffd24ba1,
+    0 0 0 100vmax #123b4c66;
+  border-radius: 44%;
+}
+.hunt-layer[data-hint='true']:not([data-found='true']) .hunt-object {
+  transform: translate(-50%, -50%) scale(1.5);
+}
+.hunt-layer[data-found='true'] .hunt-object {
+  outline-style: solid;
+  box-shadow:
+    0 0 0 8px #0b8a68be,
+    0 0 0 100vmax #123b4c38;
+}
+.hunt-object svg {
+  position: absolute;
+  right: -6px;
+  top: 0;
+  border-radius: 50%;
+  background: #087758;
+  color: white;
+  padding: 4px;
+  width: 32px;
+  height: 32px;
+}
+.hunt-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.hunt-tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 46px;
+  min-width: 46px;
+  color: #125958;
+  border-radius: 24px;
+  font-size: 16px;
+  font-weight: 850;
+  border: 2px solid #93b79b;
+  background: #e1f2cd;
+  box-shadow: 0 2px #73987d;
+  padding: 7px 12px;
+  cursor: pointer;
+  align-self: flex-start;
+}
+.hunt-tool svg {
+  width: 20px;
+  height: 20px;
+}
+@media (max-width: 520px) {
+  .hunt-tool {
+    font-size: 15px;
+    padding: 5px 9px;
+  }
+}

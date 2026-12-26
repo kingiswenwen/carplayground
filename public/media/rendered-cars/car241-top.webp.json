@@ -1,4 +1,6 @@
 {
   "prompt": "Origin: programmatic Three.js model render. Rendered from the independently credited model CAR241. Eques_inferno; CC BY 4.0. https://sketchfab.com/3d-models/chevrolet-impala-1967-bce35ef0c10d41fdb3f7d8c4225144d2",
-  "createdAt": "2026-12-13T12:42:04.408Z"
+  "createdAt": "2026-12-26T11:38:58.213Z",
+  "renderer": "CarTown Three.js / top",
+  "modelSha256": "e65499c4f412bcf7ea5feaebaa9386a2194d0f3a249f02d71f7da6e2d9833e90"
 }

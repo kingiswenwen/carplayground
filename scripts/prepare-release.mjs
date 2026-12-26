@@ -35,7 +35,7 @@ for(const sibling of await fs.readdir(outputRoot,{withFileTypes:true}))if(siblin
 const npm=process.platform==='win32'?'npm.cmd':'npm';
 // These imports are emitted by Vite into the app release, outside content.assets.
 const valleyDelivery = {};
-for (const name of ['pickup.glb', 'surfaces.webp']) {
+for (const name of ['pickup.glb', 'surfaces.webp', 'harbour.glb', 'transit.glb']) {
   const source = await fs.readFile(path.join(root, 'src/game/valley/assets', name));
   if (source.length > 512 * 1024) valleyDelivery[name] = {bytes: source.length, sha256: sha256(source)};
 }

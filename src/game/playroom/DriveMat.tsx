@@ -197,8 +197,7 @@ export function DriveMat({sound, carId}: {sound: boolean; carId: string}) {
     <section className="mat-home" aria-labelledby="mat-title">
       <div className="mat-board" data-scene={holdPaper && stage === 'ready' ? 'loading' : stage}>
         <header className="mat-heading">
-          <span className="mat-tag">兜风玩具毯</span>
-          <h1 id="mat-title">今天，开去哪儿？</h1>
+          <h1 id="mat-title">汽车小镇</h1>
         </header>
         <div className="mat-world">
           <div className="mat-street" ref={host} aria-hidden="true" />

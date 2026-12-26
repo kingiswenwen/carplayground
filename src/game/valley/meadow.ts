@@ -3,7 +3,7 @@ import * as T from 'three';
 import {Kit, PI, TAU, abs, min, cos, sin, smoothstep, vec, group, ivory} from './kit';
 import type {XYZ} from './kit';
 
-export function field(k: Kit, scene: T.Scene, night = false) {
+export function field(k: Kit, scene: T.Scene, night = false, sea = false) {
   scene.fog = new T.Fog(night ? 0x18244b : 0xbfdcec, night ? 13 : 17.9, night ? 42 : 93);
   scene.background = new T.Color(night ? 0x223158 : 0xb1deff);
   const sky = new T.Mesh(
@@ -67,6 +67,7 @@ export function field(k: Kit, scene: T.Scene, night = false) {
     new T.MeshStandardMaterial({vertexColors: true, roughness: 0.97, bumpMap: k.grass, bumpScale: 0.021}),
   );
   horizon.castShadow = false;
+  horizon.visible = !sea;
   scene.add(k.ambient, k.sun, k.sun.target, k.fill);
   k.sun.color.setHex(night ? 0x82b6ff : 0xffedd4);
   k.sun.intensity = night ? 0.821 : 3.03;
@@ -148,9 +149,9 @@ export function landscape(
    vec3 turf=texture2D(valleyGrass,vMapUv*1.63).rgb;
    float edge=smoothstep(.11,.93,vColor.r+(turf.g-.43)*.43);
    vec3 earth=texture2D(map,vMapUv*roadScale).rgb;
-   earth=mix(earth,vec3(.775,.584,.396),.47);
+   earth=mix(earth,vec3(.775,.61,.425),.716);
    earth*=vec3(.968,.938,.843);
-   turf=mix(turf*vec3(.8,.935,.984),vec3(.262,.416,.089),.24);
+   turf=mix(turf*vec3(.8,.935,.984),vec3(.211,.452,.096),.406);
    diffuseColor.rgb *= mix(earth,turf,edge)*vColor.g*(1.0-.14*(1.0-abs(vColor.b*2.0-1.0)));
    `,
       )
@@ -332,7 +333,7 @@ export class Garden {
         true,
         [x + r * 0.54 * sin(a), y + r * (0.18 + 0.38 * rand()), z + r * 0.43 * cos(a)],
         [s, s * 1.2, s * 0.96],
-        [0x578129, 0x759637, 0x486e1f, 0x6f982c, 0x437032, 0x82ad30][i % 6],
+        [0x397c36, 0x56923c, 0x41762b, 0x71a538, 0x26643d, 0x79ac36][i % 6],
         [rand(), rand(), rand()],
       );
     }

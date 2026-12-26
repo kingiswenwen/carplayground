@@ -1,3 +1,5 @@
+import {lantern, stash, streamers} from './worksite';
+import {village} from './coast';
 import {carry} from './journey';
 import {type Pose, World, type Gesture} from './world';
 import {group, vec, PI, TAU, clamp, min, max, abs, sin, cos, ease, smoothstep, hypot, damp} from './kit';
@@ -145,7 +147,7 @@ export async function fork(w: World) {
   sheds[0].poseDoor(0.973);
   sheds[0].lights(true);
   sheds[1].poseDoor(0.138);
-  const bear = friend(k, scene);
+  const bear = friend(k, scene, 'bear', 'hiker');
   bear.root.visible = !w.trip.guest;
   const [bx, bz] = world(4.649, 0.028);
   bear.root.position.set(bx, 0.016, bz);
@@ -192,7 +194,28 @@ export async function fork(w: World) {
   garden.oak(10.42, 0, 2.118, 6.215);
   garden.pine(9.71, 0, -5.21, 5.41);
   treeLine(garden, (x, z) => abs(riverTest(x, z)) < 4.4);
+  const scenery = group(scene);
+  village(k, scene, -1.387, -20.644, 1.847, 8);
+  for (const s of [-1, 1]) {
+    lantern(k, scenery, s * 3.383, 3.536, 1.109);
+    stash(k, scenery, 'Flowerpot', 2.678 * s, 0.088, 2.876, 0.837);
+  }
+  k.piece(scenery, 'Pump', 7.684, 0.039, -1.917, 0.878, -0.482);
+  k.piece(scenery, 'Life', -3.877, 0.948, -0.603, 0.732, 0.469);
+  k.cyl(scenery, -3.911, 0.554, -0.788, 0.115, 1.314, 0x1b6c75);
+  streamers(k, scenery, [-2.012, 3.229, -8.217], [1.576, 3.773, -7.784], 8, 0.428);
+  for (const [x, z] of [
+    [-2.012, -8.217],
+    [1.576, -7.784],
+  ])
+    k.cyl(scenery, x, 1.891, z, 0.073, 3.786, 0x135e60);
+  k.bake(scenery, true);
+  const balloon = k.piece(scene, 'Balloon', -4.188, 3.416, -12.827, 1.376);
+  w.update((t) => {
+    if (!w.quiet) balloon.position.y = 3.416 + 0.178 * sin(t * 0.774);
+  });
   const sign = guidepost(w, signX, signZ);
+  sign.scale.setScalar(1.093);
   for (let i = 0; i < 18; i++) {
     const a = (i * TAU) / 18;
     garden.stone(signX + 0.981 * cos(a), 0.124, signZ + 0.761 * sin(a), 0.196 + k.random() * 0.144);
@@ -221,6 +244,7 @@ export async function fork(w: World) {
       w.go('atlas');
       return;
     }
+    w.cb.coach('forkRoad');
     goTo = to;
     planned = vec(to === 'creek' ? -3.159 : 3.623, 0, to === 'creek' ? -2.1 : -2.161);
     driving = true;
@@ -367,6 +391,7 @@ export async function fork(w: World) {
         bump(w, car);
         if (!touching) {
           driving = false;
+          w.cb.coach('forkBlocked');
           w.say('花坛挡住了，往两边的路开');
         }
       }

@@ -11,18 +11,42 @@ const origins: Record<string, string> = {
   Chevrolet:'美国', Dodge:'美国', Ford:'美国', Pontiac:'美国', Tesla:'美国', Cadillac:'美国', Buick:'美国', Hummer:'美国', Jeep:'美国',
   Bugatti:'法国', Alpine:'法国', Peugeot:'法国', Renault:'法国',
   Chrysler:'美国', Dacia:'罗马尼亚',
-  Koenigsegg:'瑞典', Volvo:'瑞典', Hyundai:'韩国', Kia:'韩国', BYD:'中国',
+  Koenigsegg:'瑞典', Volvo:'瑞典', Hyundai:'韩国', Kia:'韩国',
+  Citroën:'法国', Lada:'俄罗斯', Lincoln:'美国', DeLorean:'美国', smart:'德国', MG:'英国',
+  BYD:'中国', Wuling:'中国', Baojun:'中国', Xiaomi:'中国', 'Li Auto':'中国', Yangwang:'中国',
+  Tank:'中国', ORA:'中国', Hongqi:'中国', NIO:'中国', XPENG:'中国', ZEEKR:'中国', Chery:'中国', JAC:'中国',
 };
 export const brandOrigin = (brand: string) => origins[brand];
 // Display a mix of silhouettes first, without changing existing links or the default car.
+const firstGroup = ['CAR282','CAR280','CAR283','CAR291','CAR279','CAR284','CAR322','CAR293'];
 export const arrivals = [
-  'CAR225', 'CAR256', 'CAR278', 'CAR270', 'CAR245', 'CAR254', 'CAR269', 'CAR234',
-  'CAR228', 'CAR231', 'CAR232', 'CAR233', 'CAR235', 'CAR236', 'CAR237', 'CAR238',
-  'CAR239', 'CAR240', 'CAR241', 'CAR242', 'CAR230', 'CAR244', 'CAR246', 'CAR247',
-  'CAR248', 'CAR250', 'CAR251', 'CAR253', 'CAR255', 'CAR257', 'CAR267', 'CAR261',
-  'CAR264', 'CAR265', 'CAR266', 'CAR272', 'CAR273', 'CAR274', 'CAR275', 'CAR277',
+  ...firstGroup,
+  ...profiles.map(row => row.id).filter(id => Number(id.slice(3)) >= 279 && !firstGroup.includes(id)),
 ];
 const familiarNames: Record<string,string> = {
+  'wuling/hongguang-mini-ev': '宏光迷你 五菱宏光 mini ev miniev',
+  'baojun/yep': '悦也',
+  'byd/seal': '海豹',
+  'byd/dolphin': '海豚',
+  'byd/seagull': '海鸥',
+  'xiaomi/su7': '小米SU7 苏七',
+  'li-auto/mega': '理想MEGA',
+  'yangwang/u8': '仰望U8',
+  'tank/300': '坦克300',
+  'zeekr/001': '极氪001',
+  'xpeng/p7': '小鹏P7',
+  'nio/et5': 'ET5T Touring',
+  'volkswagen/id-buzz': 'ID.Buzz',
+  'tesla/cybertruck': '赛博越野旅行车 赛博皮卡',
+  'jeep/wrangler': 'Wrangler',
+  'chery/tiggo-8': '瑞虎8 Tiggo8',
+  'citroen/xsara-picasso': '毕加索 Xsara Picasso',
+  'jac/j3': '江淮J3',
+  'land-rover/defender': '路虎卫士',
+  'rolls-royce/spectre': '劳斯莱斯闪灵',
+  'toyota/land-cruiser': '陆地巡洋舰 陆巡',
+  'honda/hr-v': 'HRV',
+  'ford/f-150': 'F150',
   'volkswagen/tiguan': '途观',
   'toyota/yaris': '雅力士',
   'fiat/ducato': '杜卡托',
@@ -34,17 +58,33 @@ const familiarNames: Record<string,string> = {
   'mercedes-benz/g-class': '奔驰大G G63',
 };
 const bodyStyles = new Map(profiles.map(profile => [profile.id, profile.bodyStyle]));
+const compact = (value: string) => value.replace(/[ .·-]/g, '');
 const normalize = (value: string) => value.normalize('NFKD').replace(/\p{Diacritic}/gu,'').toLowerCase();
 const searchText = (car: Car) => normalize(
   `${car.name} ${car.brand} ${car.catalogKey.split('/')[1]} ${familiarNames[car.catalogKey] ?? ''} ${bodyStyles.get(car.id) ?? ''}`
 );
 export function filterCatalogue(cars: Car[], {brand='all',origin='all',query=''}: {brand?:string;origin?:string;query?:string}) {
   const terms = normalize(query).trim().split(/\s+/).filter(Boolean);
-  return cars.filter(car => {
-    if (brand !== 'all' && car.brand !== brand) return false;
-    if (origin !== 'all' && brandOrigin(car.brand) !== origin) return false;
-    if (!terms.length) return true;
+  const exact = compact(terms.join(''));
+  const direct: Car[] = [], partial: Car[] = [];
+  for (const car of cars) {
+    if (brand !== 'all' && car.brand !== brand) continue;
+    if (origin !== 'all' && brandOrigin(car.brand) !== origin) continue;
+    if (!terms.length) {
+      partial.push(car);
+      continue;
+    }
+    // An exact model or full name belongs on page one, even for short names
+    // such as Mazda 3. Keep the catalogue order for equally relevant hits.
+    if (exact && [car.model, car.name].some(value => compact(normalize(value)) === exact)) {
+      direct.push(car);
+      continue;
+    }
     const text = searchText(car);
-    return terms.every(term => text.includes(term));
-  });
+    const joined = compact(text);
+    if (terms.every(term => text.includes(term) || (compact(term) && joined.includes(compact(term))))) {
+      partial.push(car);
+    }
+  }
+  return direct.concat(partial);
 }

@@ -11,12 +11,19 @@ const finishes:Record<PaintFinish,{roughness:number;metalness:number}>={
  matte:{roughness:.85,metalness:0},
  metallic:{roughness:.31,metalness:.62},
 };
-export function viewerPaintSelection(spec:VehicleModelSpec):PaintSelection{
+export function viewerPaintSelection(spec:Pick<VehicleModelSpec,'id'|'paintMaterials'>):PaintSelection{
  return (selections as Record<string,PaintSelection>)[spec.id]||{materials:spec.paintMaterials,mode:'body'};
 }
 
 /** Viewer-only paint: keep original maps, glass, tires and gameplay color rules. */
 export class ViewerPaint{
+ private frame=new T.Uniform(new T.Matrix4());
+ // Paint masks are defined in the unscaled car's frame, even on a turntable
+ // or when a travelling car steers, changes elevation or carries a passenger.
+ align(frame:T.Object3D){
+   frame.updateWorldMatrix(true,false);
+   this.frame.value.copy(frame.matrixWorld).invert();
+ }
  private enabled=new T.Uniform(0);
  private color=new T.Uniform(new T.Color());
  private roughness=new T.Uniform(finishes.gloss.roughness);
@@ -24,7 +31,7 @@ export class ViewerPaint{
  private masks:T.CanvasTexture[]=[];
  private coats=new Map<T.MeshPhysicalMaterial,number>();
  readonly materialCount:number;
- constructor(root:T.Group,spec:VehicleModelSpec,bounds:T.Box3,clearcoat=false){
+ constructor(root:T.Group,spec:Pick<VehicleModelSpec,'id'|'paintMaterials'>,bounds:T.Box3,clearcoat=false){
   const rule=viewerPaintSelection(spec),source=new T.Color(...((rule.source||[1,1,1]) as [number,number,number])).convertSRGBToLinear();
   const hi=Math.max(source.r,source.g,source.b),lo=Math.min(source.r,source.g,source.b);
   const sourceHue=new T.Vector3(source.r,source.g,source.b).divideScalar(hi||1);
@@ -61,12 +68,12 @@ export class ViewerPaint{
     const sharedEmission = original instanceof T.MeshStandardMaterial && original.map && original.emissiveMap === original.map;
     material.onBeforeCompile=shader=>{
      if(mask)shader.uniforms.viewerPaintMask=new T.Uniform(mask);
-     Object.assign(shader.uniforms,{viewerPaintEnabled:this.enabled,viewerPaintColor:this.color,viewerPaintRoughness:this.roughness,viewerPaintMetalness:this.metalness,
+     Object.assign(shader.uniforms,{viewerBodyFrame:this.frame,viewerPaintEnabled:this.enabled,viewerPaintColor:this.color,viewerPaintRoughness:this.roughness,viewerPaintMetalness:this.metalness,
       viewerPaintMode:new T.Uniform(masked?(neutral?2:1):0),viewerPaintSource:new T.Uniform(sourceHue),
       viewerPaintMin:new T.Uniform(bounds.min),viewerPaintSize:new T.Uniform(size),viewerPaintAlongZ:new T.Uniform(size.z>size.x?1:0),
       viewerProtectAxles:new T.Uniform(rule.separateWheelMaterial?0:1),viewerPaintAspect:new T.Uniform(Math.max(size.x,size.z)/Math.max(size.y,.001)),viewerPaintWheels:new T.Uniform(new T.Vector2(wheelPositions[0],wheelPositions[1]))});
-     shader.vertexShader='varying vec3 vViewerPaintPosition;\nuniform vec3 viewerPaintMin;\nuniform vec3 viewerPaintSize;\n'+shader.vertexShader;
-     shader.vertexShader=shader.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvViewerPaintPosition=((modelMatrix*vec4(transformed,1.0)).xyz-viewerPaintMin)/max(viewerPaintSize,vec3(0.001));');
+     shader.vertexShader='uniform mat4 viewerBodyFrame;\nvarying vec3 vViewerPaintPosition;\nuniform vec3 viewerPaintMin;\nuniform vec3 viewerPaintSize;\n'+shader.vertexShader;
+     shader.vertexShader=shader.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvViewerPaintPosition=((viewerBodyFrame*modelMatrix*vec4(transformed,1.0)).xyz-viewerPaintMin)/max(viewerPaintSize,vec3(0.001));');
      shader.fragmentShader=(mask?'uniform sampler2D viewerPaintMask;\n':'')+'varying vec3 vViewerPaintPosition;\nuniform float viewerPaintEnabled;\nuniform vec3 viewerPaintColor;\nuniform float viewerPaintRoughness;\nuniform float viewerPaintMetalness;\nuniform float viewerPaintMode;\nuniform vec3 viewerPaintSource;\nuniform float viewerPaintAlongZ;\nuniform float viewerProtectAxles;uniform float viewerPaintAspect;\nuniform vec2 viewerPaintWheels;\n'+shader.fragmentShader;
      shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
       float viewerPaintWeight=0.0;
@@ -101,7 +108,7 @@ export class ViewerPaint{
      if(sharedEmission)shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>',
       '#include <emissivemap_fragment>\ntotalEmissiveRadiance *= 1.0 - viewerPaintWeight;');
     };
-    material.customProgramCacheKey=()=> 'viewer-body-paint-v4'+(mask?'-atlas-mask':'')+(sharedEmission?'-shared-emission':'');
+    material.customProgramCacheKey=()=> 'viewer-body-paint-v5'+(mask?'-atlas-mask':'')+(sharedEmission?'-shared-emission':'');
     return material;
    };
    object.material=Array.isArray(object.material)?object.material.map(paint):paint(object.material);

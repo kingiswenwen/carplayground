@@ -1,0 +1,189 @@
+.harbour-menu {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+.harbour-menu :is(button, a) {
+  pointer-events: auto;
+}
+.harbour-logo {
+  position: absolute;
+  left: 50%;
+  top: max(env(safe-area-inset-top), 3.8%);
+  transform: translateX(-50%) rotate(-3deg);
+  width: min(68vw, 82svh, 868px);
+  height: auto;
+  filter: drop-shadow(0 5px 1px #0a3e5c3b) drop-shadow(0 9px 11px #1b49603b);
+  overflow: visible;
+}
+.valley[data-valley='welcome'] .valley-play {
+  cursor: pointer;
+}
+.valley .harbour-menu .harbour-start,
+.valley .harbour-menu .harbour-end {
+  position: absolute;
+  top: max(env(safe-area-inset-top), 2.5vh);
+  left: max(env(safe-area-inset-left), 2.2vw);
+  color: #135376;
+  width: clamp(46px, 7.6vmin, 64px);
+  height: auto;
+}
+.valley .harbour-menu .harbour-end {
+  left: auto;
+  right: max(env(safe-area-inset-right), 2.2vw);
+}
+.town-token {
+  display: block;
+  flex: none;
+  width: 86%;
+  height: 86%;
+  filter: drop-shadow(0 2px 0 #4a1e1b38);
+  overflow: visible;
+  pointer-events: none;
+}
+.departure {
+  --coin: clamp(58px, min(19vw, 11.24svh), 126px);
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  bottom: max(4.8%, env(safe-area-inset-bottom));
+  left: 0;
+  right: 0;
+  gap: calc(var(--coin) * 0.387);
+}
+.token-button {
+  appearance: none;
+  flex: none;
+  cursor: pointer;
+  border: calc(var(--coin) * 0.044) solid #fff8da;
+  border-radius: 50%;
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  padding: 0;
+  box-sizing: border-box;
+  background: linear-gradient(180deg, #fffefa 5%, #fff6d3 57%, #ffc975);
+  box-shadow:
+    inset 0 calc(var(--coin) * 0.037) 0 #ffffff,
+    inset 0 calc(var(--coin) * -0.05) 0 #db8b47,
+    0 0 0 calc(var(--coin) * 0.031) #153c55,
+    0 calc(var(--coin) * 0.057) 0 calc(var(--coin) * 0.027) #184966,
+    0 calc(var(--coin) * 0.104) 0 calc(var(--coin) * 0.03) #123449,
+    0 calc(var(--coin) * 0.17) calc(var(--coin) * 0.16) #371d0d65;
+  width: var(--coin);
+  height: var(--coin);
+  transition: transform 0.2s cubic-bezier(0.28, 1.72, 0.5, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+.departure .depart {
+  width: calc(var(--coin) * 1.65);
+  height: calc(var(--coin) * 1.4);
+  margin-top: calc(var(--coin) * -0.08);
+  border-radius: 46%/51%;
+  background: radial-gradient(90% 120% at 46% 5%, #fffb82, #ffd827 44%, #ff8c0e 86%);
+  box-shadow:
+    inset 0 calc(var(--coin) * 0.055) 0 #ffffbd,
+    inset 0 calc(var(--coin) * -0.08) 0 #ea690a,
+    0 0 0 calc(var(--coin) * 0.04) #933711,
+    0 calc(var(--coin) * 0.083) 0 calc(var(--coin) * 0.048) #ba4714,
+    0 calc(var(--coin) * 0.12) 0 calc(var(--coin) * 0.056) #6c341a,
+    0 calc(var(--coin) * 0.2) calc(var(--coin) * 0.21) #5b210c7a;
+}
+.depart .town-token {
+  width: 69%;
+  height: 81%;
+  margin-left: -4%;
+}
+@media (hover: hover) {
+  .token-button:hover {
+    transform: translateY(-4%) scale(1.057);
+  }
+}
+.token-button:focus-visible {
+  outline: 4px solid #fff;
+  outline-offset: 8px;
+}
+.token-button:active {
+  transform: translateY(6%) scale(0.93);
+}
+@media (orientation: portrait) {
+  .harbour-logo {
+    width: 92%;
+    top: max(calc(env(safe-area-inset-top) + 60px), 10.6%);
+  }
+  .departure {
+    bottom: max(10.5%, env(safe-area-inset-bottom));
+  }
+}
+@media (max-height: 499px) and (orientation: landscape) {
+  .harbour-logo {
+    top: 2.4%;
+    width: 82svh;
+  }
+  .departure {
+    --coin: clamp(43px, 12svh, 57px);
+    bottom: max(env(safe-area-inset-bottom), 4%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .token-button {
+    transition: none;
+  }
+}
+
+.valley .harbour-books,
+.valley .valley-story-link {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #124154;
+  background: linear-gradient(#fffce6, #ffdf98);
+  text-decoration: none;
+  font-weight: 900;
+  font-size: clamp(15px, 2.1vmin, 20px);
+  gap: 8px;
+  border-radius: 40px;
+  padding: 5px 15px 5px 7px;
+  border: 3px solid #fff8dc;
+  box-shadow:
+    0 0 0 2px #174965,
+    0 5px 0 1px #154561,
+    0 9px 12px #46291242;
+}
+.valley .harbour-books {
+  right: max(3vw, env(safe-area-inset-right));
+  bottom: max(5vh, env(safe-area-inset-bottom));
+}
+.valley .harbour-books .town-token {
+  width: clamp(38px, 6vmin, 58px);
+  height: auto;
+}
+.valley .valley-story-link {
+  top: max(13px, env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  padding: 9px 15px;
+}
+@media (orientation: portrait) {
+  .valley .harbour-books {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    bottom: max(2.7svh, env(safe-area-inset-bottom));
+  }
+  .harbour-menu .departure {
+    bottom: max(14svh, calc(env(safe-area-inset-bottom) + 80px));
+  }
+}
+@media (max-width: 650px) and (orientation: landscape) {
+  .valley .harbour-books span {
+    display: none;
+  }
+  .valley .harbour-books {
+    padding: 3px;
+  }
+}

@@ -10,7 +10,7 @@ describe('production model catalogue identity',()=>{
    'CAR42','CAR164','CAR166','CAR176','CAR195','CAR78',
    ...identities.retired.filter(row=>row.reason.startsWith('quality-')).map(row=>row.id)
   ]);
-  expect(content.cars).toHaveLength(129);
+  expect(content.cars).toHaveLength(200);
   expect(new Set(content.cars.map(c=>c.id))).toEqual(new Set(vehicleModels.map(m=>m.id)));
   for(const id of removed){
    expect(historicalCarIds).toContain(id);

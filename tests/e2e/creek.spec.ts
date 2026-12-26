@@ -121,7 +121,7 @@ test('桥板拖偏后回到手边，落在中间时不会越过尚未铺好的�
 
 test('溪谷沿用家长选择的全站男声，第一句介绍搭桥和接小熊',async({page})=>{
   await page.goto('/#/parent');
-  await page.getByRole('combobox', {name: '全站音色'}).selectOption('male');
+  await page.getByRole('combobox', {name: '车名和兼容版音色'}).selectOption('male');
   await page.goto('/?classic=1#/explore/creek');
   await expect(page.locator('.motor-caption')).toContainText('搭桥，开车去接小熊');
   const clip = page.waitForResponse(response => /toy-creek-male(?:-[\w-]+)?\.mp3$/.test(new URL(response.url()).pathname));

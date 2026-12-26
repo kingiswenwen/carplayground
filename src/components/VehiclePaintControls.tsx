@@ -1,6 +1,6 @@
 import {useId, useRef, useState, type CSSProperties} from 'react';
 import {paintColor, paintFinishes, paintHex, type PaintColor, type ShowroomPaint} from '../domain/showroom-paint';
-import {ChevronDown} from './TownIcons';
+import {ChevronDown} from 'lucide-react';
 
 const presets = [
   {name:'红', color:'#df4145'}, {name:'橙', color:'#f08b2c'}, {name:'黄', color:'#ffc928'},
@@ -33,7 +33,7 @@ export function VehiclePaintControls({paint, original, change}:{
   function closeCode(){setEditing(false);setError(false);}
 
   return <div className="model-paints" role="group" aria-label="给立体车试颜色">
-    <div className="vehicle-paint-header">
+    <div className="paint-settings"><div className="vehicle-paint-header">
       <h3 className="vehicle-option-label">车漆调色</h3>
       <button ref={codeToggle} type="button" className="vehicle-paint-value" aria-label="输入颜色代码" aria-expanded={editing} aria-controls={editing?id+'-code':undefined}
         onClick={()=>{if(editing)closeCode();else{setDraft(hex);setEditing(true);}}}>
@@ -76,7 +76,7 @@ export function VehiclePaintControls({paint, original, change}:{
         <span className="vehicle-finish-sample" aria-hidden="true"/>{option.label}
       </label>)}
     </div>
-    <div className="vehicle-swatches" role="group" aria-label="常用颜色">
+    </div><div className="vehicle-swatches" role="group" aria-label="常用颜色">
       {presets.map(choice=><button key={choice.color} type="button" aria-label={`立体车试${choice.name}色`}
         aria-pressed={paint!==null&&hex===choice.color} style={{'--paint':choice.color} as CSSProperties}
         onClick={()=>{setColor(paintColor(choice.color));closeCode();}}>

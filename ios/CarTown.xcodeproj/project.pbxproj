@@ -24,7 +24,7 @@
 	00000000000000000000000C = {isa = XCConfigurationList; buildConfigurations = (00000000000000000000000A,00000000000000000000000B,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
 	000000000000000000000014 = {isa = XCBuildConfiguration; buildSettings = {         ASSETCATALOG_COMPILER_APPICON_NAME = TownIcon;
         CODE_SIGN_STYLE = Automatic;
-        CURRENT_PROJECT_VERSION = 2;
+        CURRENT_PROJECT_VERSION = 4;
         GENERATE_INFOPLIST_FILE = YES;
         INFOPLIST_KEY_CFBundleDisplayName = "汽车小镇·溪谷";
         INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
@@ -33,7 +33,7 @@
         INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
         INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
         INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-        MARKETING_VERSION = 1.1;
+        MARKETING_VERSION = 1.3;
         PRODUCT_BUNDLE_IDENTIFIER = "cn.wynsunny.CarTown.home$(DEVELOPMENT_TEAM)";
         PRODUCT_NAME = "$(TARGET_NAME)";
         SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -41,7 +41,7 @@
         TARGETED_DEVICE_FAMILY = "1,2"; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; DEBUG_INFORMATION_FORMAT = dwarf; SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG; }; name = Debug; };
 	000000000000000000000015 = {isa = XCBuildConfiguration; buildSettings = {         ASSETCATALOG_COMPILER_APPICON_NAME = TownIcon;
         CODE_SIGN_STYLE = Automatic;
-        CURRENT_PROJECT_VERSION = 2;
+        CURRENT_PROJECT_VERSION = 4;
         GENERATE_INFOPLIST_FILE = YES;
         INFOPLIST_KEY_CFBundleDisplayName = "汽车小镇·溪谷";
         INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
@@ -50,7 +50,7 @@
         INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
         INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
         INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-        MARKETING_VERSION = 1.1;
+        MARKETING_VERSION = 1.3;
         PRODUCT_BUNDLE_IDENTIFIER = "cn.wynsunny.CarTown.home$(DEVELOPMENT_TEAM)";
         PRODUCT_NAME = "$(TARGET_NAME)";
         SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";

@@ -1,11 +1,14 @@
 import {expect, test} from '@playwright/test';
-import {getStoryBook, getStoryChoice} from '../../src/domain/story-books';
+import {lines} from '../../src/domain/discovery';
 import {action, completed, parkPair, pause, press, scene, state, tap, washJourney} from './valley-flows';
 
 test.use({reducedMotion: 'reduce', viewport: {width: 390, height: 680}});
 test('路口直达双车库，换顺序停车，回到真实三维地图', async ({page}) => {
   test.setTimeout(300000);
   await page.goto('/#/explore');
+  await scene(page, 'welcome');
+  await expect(action(page, 'driver')).toHaveCount(0);
+  await page.getByRole('button', {name: '出发去小镇'}).click();
   await scene(page, 'fork');
   await tap(page, 'garage');
   await scene(page, 'M01');
@@ -29,6 +32,7 @@ test('图鉴选 CAR10，带漆进洗车房，十二处都要擦完再冲净', as
   await expect(page.locator('.vehicle-views[data-ready=true]')).toHaveAttribute('data-car', 'CAR10', {
     timeout: 45000,
   });
+  await page.getByRole('button', {name: '打开车漆盒'}).click();
   await page.getByRole('button', {name: '立体车试蓝色', exact: true}).click();
   await page.getByRole('link', {name: '带它去洗车', exact: true}).click();
   const car = await scene(page, 'H03');
@@ -41,6 +45,7 @@ test('图鉴选 CAR10，带漆进洗车房，十二处都要擦完再冲净', as
   await expect(page.locator('.vehicle-views[data-ready=true]')).toHaveAttribute('data-car', 'CAR10', {
     timeout: 45000,
   });
+  await page.getByRole('button', {name: '打开车漆盒'}).click();
   await expect(page.getByRole('button', {name: '立体车试蓝色', exact: true})).toHaveAttribute(
     'aria-pressed',
     'true',
@@ -49,9 +54,9 @@ test('图鉴选 CAR10，带漆进洗车房，十二处都要擦完再冲净', as
 
 test('从绘本进入画室，暂停可回原故事，两种轮印和拍照后能读到所选结局', async ({page}) => {
   test.setTimeout(240000);
-  const choice = getStoryChoice(getStoryBook('ST11')!, 'ink')!;
+  const ending = lines.firstRed+lines['ST11-3'];
   await page.goto('/#/stories/ST11?step=1');
-  await page.getByRole('link', {name: choice.label, exact: true}).click();
+  await page.getByRole('link', {name:'用两色轮印回信', exact: true}).click();
   await scene(page, 'A02');
   await pause(page, '回到故事');
   await expect(page.locator('.picture-story')).toHaveAttribute('data-frame', '2');
@@ -82,8 +87,209 @@ test('从绘本进入画室，暂停可回原故事，两种轮印和拍照后�
   await tap(page, 'camera');
   await state(page, {dirty: false});
   await next.click();
-  await expect(page.locator('.storybook-narrative')).toHaveText(choice.ending);
+  await expect(page.locator('.storybook-narrative')).toHaveText(ending);
   await expect(page.locator('.picture-story')).toHaveAttribute('data-save', 'saved');
   await page.reload();
-  await expect(page.locator('.storybook-narrative')).toHaveText(choice.ending);
+  await expect(page.locator('.storybook-narrative')).toHaveText(ending);
+});
+
+test('从静止开场选车、换漆、拍照，全程使用同一展台和作品架', async ({page}) => {
+  test.setTimeout(240000);
+  await page.goto('/index.html#/explore');
+  await scene(page, 'welcome');
+  await tap(page, 'greeting');
+  await state(page, {mode: 'parked'});
+  await expect(page.locator('.child-dock,.motor-world,[data-action=driver]')).toHaveCount(0);
+  await page.getByRole('button', {name: '挑一辆车', exact: true}).click();
+  const exhibit = page.locator('.vehicle-views[data-ready=true]');
+  await expect(exhibit).toHaveAttribute('data-car', 'pickup', {timeout: 60000});
+  const surface = page.locator('canvas.vehicle-webgl');
+  const before = await surface.elementHandle();
+  await page.getByRole('button', {name: '下一辆车', exact: true}).click();
+  await expect(exhibit).toHaveAttribute('data-car', 'CAR01', {timeout: 60000});
+  expect(await surface.evaluate((c, first) => c === first, before)).toBe(true);
+  await page.getByRole('button', {name: '抽一辆惊喜车'}).click();
+  await expect(exhibit).toHaveAttribute('data-car', /^CAR(?!01$)\d+$/, {timeout: 60000});
+  const choice = await exhibit.getAttribute('data-car');
+  await page.getByRole('button', {name: '打开车漆盒'}).click();
+  await page.getByRole('button', {name: '立体车试红色', exact: true}).click();
+  await expect(surface).toHaveAttribute('data-paint', '#df4145');
+  await page.getByRole('button', {name: '进入摄影棚'}).click();
+  await page.getByRole('button', {name: '拍下这辆车'}).click();
+  await page.getByRole('link', {name: '查看刚保存的作品'}).click({timeout: 30000});
+  await expect(page.locator('.boat-house .creation-card img')).toHaveAttribute('src', /^data:image\/jpeg/);
+  await page.getByRole('link', {name: '看车', exact: true}).click();
+  await expect(exhibit).toHaveAttribute('data-car', choice!, {timeout: 60000});
+  await expect(surface).toHaveAttribute('data-paint', '#df4145');
+});
+
+test('自由兜风仅在选择跟车驾驶后响应踏板，换回原镜头松开油门', async ({page}) => {
+  test.setTimeout(180000);
+  await page.goto('/#/explore/trail?car=pickup');
+  const c = await scene(page, 'trail');
+  const pedal = page.getByRole('button', {name: '按住前进'});
+  await expect(pedal).toHaveCount(0);
+  await page.getByRole('button', {name: '进入跟车驾驶'}).click();
+  await expect(c).toHaveAttribute('data-view', 'orbit');
+  const p = await pedal.boundingBox();
+  expect(p).toBeTruthy();
+  await page.mouse.move(p!.x + p!.width / 2, p!.y + p!.height / 2);
+  await page.mouse.down();
+  try {
+    await state(page, {manual: true, moving: true});
+  } finally {
+    await page.mouse.up();
+  }
+  await state(page, {manual: false, speed: 0});
+  const x = await c.evaluate((el) => JSON.parse(el.dataset.sceneState!).x);
+  expect(x).toBeGreaterThan(0);
+  await page.getByRole('button', {name: '还原游戏视角'}).click();
+  await expect(pedal).toHaveCount(0);
+  await expect(c).toHaveAttribute('data-view', 'play');
+  await state(page, {x, speed: 0});
+});
+
+test.describe('触屏车库', () => {
+  test.use({hasTouch: true, viewport: {width: 820, height: 1180}});
+  test('大屏地图丢失绘图上下文后自动重建，保留选车并用完整模型进入洗车房', async ({page}) => {
+    test.setTimeout(150000);
+    await page.setViewportSize({width: 1032, height: 1376});
+    await page.goto('/#/explore/atlas?car=CAR160');
+    const map = await scene(page, 'atlas');
+    await expect(map).toHaveAttribute('data-render-mode', 'miniature');
+    const first = await map.elementHandle();
+    const lost = await map.evaluate((node) => {
+      const gl = (node as HTMLCanvasElement).getContext('webgl2');
+      const extension = gl?.getExtension('WEBGL_lose_context');
+      extension?.loseContext();
+      return !!extension;
+    });
+    expect(lost).toBe(true);
+    await expect(page.locator('canvas.valley-play[data-ready=true]')).toHaveAttribute(
+      'data-render-mode',
+      'recovery',
+      {timeout: 35000},
+    );
+    const current = await scene(page, 'atlas');
+    expect(await current.evaluate((node, old) => node !== old, first)).toBe(true);
+    await expect(page.locator('.valley-access [data-action^="visit-"]:not([hidden])')).toHaveCount(12);
+    await expect(page.locator('.valley-error')).toHaveCount(0);
+    await tap(page, 'visit-H03');
+    const wash = await scene(page, 'H03');
+    await expect(wash).toHaveAttribute('data-render-mode', 'standard');
+    await expect(wash).toHaveAttribute('data-model', 'CAR160');
+    await expect(action(page, 'sponge')).toBeEnabled();
+  });
+  test('同一张地图连续两次失败会停下来供手动重试', async ({page}) => {
+    test.setTimeout(120000);
+    await page.goto('/#/explore/atlas?car=pickup&area=garage');
+    const map = await scene(page, 'atlas');
+    await map.dispatchEvent('webglcontextlost');
+    const recovered = page.locator('canvas.valley-play[data-render-mode=recovery][data-ready=true]');
+    await expect(recovered).toBeVisible({timeout: 30000});
+    await expect(action(page, 'visit-D02')).toHaveCount(1);
+    await recovered.dispatchEvent('webglcontextlost');
+    await expect(page.locator('.valley-error')).toBeVisible();
+    await expect(page.locator('.valley-play')).toHaveCount(0);
+    await page.getByRole('button', {name: '再试一次', exact: true}).click();
+    await scene(page, 'atlas');
+    await expect(action(page, 'visit-D02')).toHaveCount(1);
+  });
+  test('iPad 尺寸的换车箭头轻触一次只走一格，滑出取消，键盘仍可用', async ({page}) => {
+    test.setTimeout(120000);
+    await page.setViewportSize({width: 1032, height: 1376});
+    await page.goto('/#/explore/motors?car=pickup');
+    const next = page.getByRole('button', {name: '下一辆车', exact: true});
+    const prev = page.getByRole('button', {name: '上一辆车', exact: true});
+    const current = page.locator('.vehicle-views[data-ready=true]');
+    const shown = (id: string) => expect(current).toHaveAttribute('data-car', id, {timeout: 45000});
+    await shown('pickup');
+    await next.tap();
+    await shown('CAR01');
+    await next.tap();
+    await shown('CAR03');
+    await prev.tap();
+    await shown('CAR01');
+    const point = (await next.boundingBox())!;
+    const touch = {
+      pointerType: 'touch',
+      pointerId: 27,
+      isPrimary: true,
+      button: 0,
+      clientX: point.x + point.width / 2,
+      clientY: point.y + point.height / 2,
+    };
+    await next.dispatchEvent('pointerdown', touch);
+    await next.dispatchEvent('pointerup', {...touch, clientX: point.x - 84});
+    await shown('CAR01');
+    await next.press('Enter');
+    await shown('CAR03');
+    // A touch can deliver just the pointer pair, with no mouse event.
+    await next.dispatchEvent('pointerdown', touch);
+    await next.dispatchEvent('pointerup', touch);
+    await shown('CAR05');
+  });
+  test('车架和车带预览随真实漆面切换，重新打开和还原原色也一致', async ({page}) => {
+    test.setTimeout(170000);
+    await page.goto('/#/cars/CAR01');
+    const turntable = page.locator('.vehicle-webgl[data-car="CAR01"][data-ready=true]');
+    const sample = page.locator('.roller[data-step="0"] img');
+    const bay = page.locator('.garage-paged .selected .model-bay');
+    const tile = bay.locator('img');
+    const tapButton = (name: string) => page.getByRole('button', {name, exact: true}).click();
+    await expect(turntable).toHaveCount(1, {timeout: 60000});
+    const colours = async () =>
+      sample.evaluate(async (element) => {
+        const img = element as HTMLImageElement;
+        await img.decode();
+        const canvas = document.createElement('canvas');
+        canvas.width = 128;
+        canvas.height = 77;
+        const ctx = canvas.getContext('2d')!;
+        ctx.drawImage(img, 0, 0, 128, 77);
+        const pixels = ctx.getImageData(0, 0, 128, 77).data;
+        let gold = 0,
+          blue = 0;
+        for (let i = 0; i < pixels.length; i += 4) {
+          const [r, g, b, a] = pixels.subarray(i, i + 4);
+          if (a < 160) continue;
+          if (r > b + 75 && g > b + 42) gold++;
+          if (b > r + 66 && g > r + 17) blue++;
+        }
+        return {gold, blue};
+      });
+    await expect(sample).toHaveAttribute('src', /car01-front-left\.webp/);
+    expect((await colours()).gold).toBeGreaterThan(400);
+    await tapButton('打开车漆盒');
+    await tapButton('立体车试蓝色');
+    await tapButton('回到选车带');
+    await expect(sample).toHaveAttribute('src', /^data:image\/(webp|png);base64,/, {timeout: 20000});
+    const mixed = await sample.getAttribute('src');
+    expect((await colours()).blue).toBeGreaterThan(400);
+    await expect(tile).toHaveAttribute('src', mixed!);
+    await page.reload();
+    await expect(turntable).toHaveAttribute('data-paint', '#3798e8', {timeout: 60000});
+    await expect(sample).toHaveAttribute('src', mixed!);
+    await tapButton('换辆车');
+    await expect(tile).toBeInViewport();
+    await expect(tile).toHaveAttribute('src', mixed!);
+    await expect(page.locator('.model-bay canvas[data-car]')).toHaveCount(0);
+    const b = (await bay.boundingBox())!;
+    await page.mouse.move(b.x + b.width * 0.73, b.y + b.height * 0.55);
+    await page.mouse.down();
+    await page.mouse.move(b.x + b.width * 0.31, b.y + b.height * 0.55, {steps: 7});
+    await page.mouse.up();
+    await expect(bay.locator('canvas')).toHaveAttribute('data-car', 'CAR01', {timeout: 25000});
+    await expect(bay).toBeInViewport();
+    await tapButton('回到展台');
+    await tapButton('打开车漆盒');
+    await tapButton('精细调色');
+    await tapButton('还原原色');
+    await tapButton('回到选车带');
+    await expect(turntable).toHaveAttribute('data-paint', 'original');
+    await expect(sample).toHaveAttribute('src', /car01-front-left\.webp/);
+    await expect(tile).toHaveAttribute('src', /car01-front-left\.webp/);
+    expect((await colours()).gold).toBeGreaterThan(400);
+    await expect(bay.locator('canvas[data-car]')).toHaveCount(0);
+  });
 });

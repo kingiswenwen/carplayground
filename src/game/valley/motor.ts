@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {separateRunningGear} from '../../three/axle';
 import {loadPlayVehicle} from '../../three/play-model';
 import {vehicleModel} from '../../domain/vehicle-models';
 import {ViewerPaint} from '../../three/ViewerPaint';
@@ -51,20 +52,21 @@ function rolling(k: Kit, parent: T.Object3D, model: Setup, scale: number): Motor
     t.position.copy(w.position);
     w.position.set(0, 0, 0);
     t.add(w);
-    k.ao(contact, t.position.x, 0.011, t.position.z, radius * 2.15, radius * 1.69, 0.8);
+    k.ao(contact, t.position.x, 0.011, t.position.z, radius * 2.34, radius * 1.92, 0.93);
     return t;
   });
   root.scale.setScalar(scale);
-  const pad = k.ao(contact, 0, 0.008, 0, length * 1.31, width * 1.36, 0.61);
+  const pad = k.ao(contact, 0, 0.008, 0, length * 1.37, width * 1.42, 0.79);
   contact.traverse((o) => {
     o.userData.ignoreHit = true;
   });
   pad.renderOrder = 2;
   body.add(shell);
+  const tireScale = (i: number) => tires[i].scale.y;
   const roll = (ds: number, steer = 0) => {
     for (let i = 0; i < tires.length; i++) {
       if (tires[i].position.x > 0) tires[i].rotation.y = steer;
-      wheels[i].rotation.z -= ds / (scale * radius);
+      wheels[i].rotation.z -= ds / (scale * radius * Math.max(0.12, tireScale(i)));
     }
   };
   let initialized = false;
@@ -168,7 +170,7 @@ export async function player(w: World, scale = 1) {
   if (trip.model === originalToy) return pickup(k, scene, trip.color, scale);
   const spec = vehicleModel(trip.model);
   if (!spec) throw Error('Unknown car');
-  const {root, wheels, paint, lights, bounds} = await loadPlayVehicle(spec.id, w.stopSignal.signal);
+  const {root, paint, lights, bounds} = await loadPlayVehicle(spec.id, w.stopSignal.signal, false);
   if (w.disposed) {
     disposeModel(root);
     throw Error('Scene changed');
@@ -176,34 +178,13 @@ export async function player(w: World, scale = 1) {
   const size = bounds.getSize(vec()),
     factor = Math.min(4.04 / size.x, 2.185 / size.z);
   const selected = factoryPaint(spec.id);
-  let recolor: Motor['coat'];
-  if (selected || w.id === 'motors') {
+  if (selected) {
     const coat = new ViewerPaint(root, spec, bounds, true);
-    if (coat.materialCount > 0)
-      recolor = (value) =>
-        coat.setPaint(value === null ? null : '#' + value.toString(16).padStart(6, '0'), 'gloss');
-    if (selected) coat.setPaint('#' + trip.color.toString(16).padStart(6, '0'), selected.finish);
+    coat.setPaint('#' + trip.color.toString(16).padStart(6, '0'), selected.finish);
+    w.beforeDraw.add(() => coat.align(car.group));
     k.cleanups.add(() => coat.dispose());
   }
-  const pivots: T.Group[] = [];
-  root.updateMatrixWorld(true);
-  for (const mesh of wheels) {
-    if (mesh instanceof T.SkinnedMesh || mesh.children.length) continue;
-    const b = new T.Box3().setFromObject(mesh, true),
-      s = b.getSize(vec()),
-      center = b.getCenter(vec());
-    if (s.z > 0.79 || s.x > 1.2) continue;
-    let p = pivots.find((v) => v.position.distanceTo(center) < 0.28);
-    if (!p) {
-      p = new T.Group();
-      p.position.copy(center);
-      pivots.push(p);
-    }
-    const local = mesh.matrixWorld.clone().setPosition(mesh.getWorldPosition(vec()).sub(p.position));
-    mesh.matrixAutoUpdate = false;
-    mesh.matrix.copy(local);
-    p.add(mesh);
-  }
+  const pivots = separateRunningGear(root, bounds) ?? [];
   const front = pivots.find((x) => x.position.x > 0);
   const car = rolling(
     k,
@@ -223,7 +204,7 @@ export async function player(w: World, scale = 1) {
     },
     scale * factor,
   );
-  car.coat = recolor;
+
   return car;
 }
 export function bump(w: World, car: Motor, strength = 0.05) {
@@ -269,56 +250,35 @@ export function coach(k: Kit, parent: T.Object3D, color: number, scale = 1, long
     wheels: T.Group[] = [],
     length = long ? 5.08 : 3.81,
     axle = long ? 1.671 : 1.163;
-  const {box, cyl, ring, finish} = k;
-  const lacquer = k.keep(new T.MeshStandardMaterial({color, metalness: 0.19, roughness: 0.244}));
-  const window = finish(0x294257, 0.143, 0.38),
-    cream = finish(0xffedcb),
-    nickel = finish(0xced9e5, 0.25, 0.73);
-  const rear = k.keep(new T.MeshStandardMaterial({color: 0xc52b12})),
-    head = k.keep(new T.MeshStandardMaterial({color: 0xfff3cf}));
-  box(shell, 0, 0.602, 0, length - 0.25, 0.492, 1.324, 0x293334, 0.119);
-  box(shell, 0, 0.967, 0, length - 0.141, 0.993, 1.776, lacquer, 0.193, 0, 0, 0, 5);
-  box(shell, -0.043, 1.69, 0, length - 0.364, 1.117, 1.767, cream, 0.216, 0, 0, 0, 5);
-  box(shell, -0.078, 2.221, 0, length - 0.27, 0.221, 1.86, cream, 0.106, 0, 0, 0, 5);
-  box(shell, 0, 1.235, 0, length - 0.139, 0.079, 1.811, nickel, 0.039);
-  box(shell, 0, 1.152, 0, length - 0.132, 0.084, 1.784, 0xffcd7a, 0.035);
-  for (const side of [-1, 1]) {
-    const z = 0.858 * side,
-      panes = long ? 5 : 3;
-    const width = (length - 0.75) / panes;
-    for (let j = 0; j < panes; j++) {
-      const x = width * (j - (panes - 1) * 0.5) - 0.027;
-      box(shell, x, 1.717, z, width - 0.077, 0.619, 0.13, window, 0.064, 0, 0, 0, 4);
-      box(shell, x, 1.463, z * 1.064, width - 0.151, 0.032, 0.051, nickel, 0.013);
-    }
+  const body = k.transit.getObjectByName(long ? 'Coach' : 'Shuttle')!.clone();
+  shell.add(body);
+  const shade: T.MeshStandardMaterial[] = [],
+    rear: T.MeshStandardMaterial[] = [],
+    lamps: T.MeshStandardMaterial[] = [];
+  body.traverse((mesh) => {
+    if (!(mesh instanceof T.Mesh)) return;
+    const m = mesh.material as T.MeshStandardMaterial;
+    if (!['Sunburst', 'Honey', 'Rear', 'Lens'].includes(m.name)) return;
+    mesh.material = m.clone();
+    (m.name === 'Rear' ? rear : m.name === 'Lens' ? lamps : shade).push(mesh.material);
+  });
+  for (const side of [-1, 1])
     for (const x of [-axle, axle]) {
-      const t = group(parent, x, 0.486, 0.869 * side);
-      wheels.push(t);
-      const a = k.pickup.getObjectByName('wheel')!.clone();
-      if (side < 0) a.rotation.y = PI;
-      t.add(a);
-      k.put(shell, new T.TorusGeometry(0.535, 0.073, 9, 34, PI), lacquer, x, 0.482, z * 1.094);
+      const mount = group(parent, x, 0.486, 0.829 * side);
+      const wheel = k.pickup.getObjectByName('wheel')!.clone();
+      if (side < 0) wheel.rotation.y = PI;
+      mount.add(wheel);
+      wheels.push(mount);
     }
-    box(shell, length * 0.5 - 0.192, 1.726, side * 0.396, 0.121, 0.641, 0.696, window, 0.06);
-    box(shell, -length * 0.5 + 0.131, 1.696, side * 0.397, 0.081, 0.649, 0.708, window, 0.04);
-    cyl(shell, length * 0.5 - 0.065, 0.863, 0.598 * side, 0.187, 0.124, nickel, 0, 0, PI / 2);
-    cyl(shell, length * 0.5 + 0.007, 0.863, 0.598 * side, 0.144, 0.054, head, 0, 0, PI / 2);
-    ring(shell, length * 0.5 + 0.033, 0.864, 0.598 * side, 0.148, 0.016, nickel, 0, PI / 2);
-    box(shell, -length * 0.5 + 0.057, 0.96, side * 0.684, 0.107, 0.306, 0.141, rear, 0.047);
-    box(shell, side * (length * 0.5 - 0.025), 0.539, 0, 0.14, 0.13, 1.74, nickel, 0.052);
-    box(shell, 0.614, 1.098, z * 1.054, 0.156, 0.048, 0.05, nickel, 0.013);
-  }
-  box(shell, length * 0.5 - 0.035, 0.924, 0, 0.126, 0.105, 0.39, nickel);
-  k.bake(shell);
   const motor = rolling(
     k,
     parent,
     {
       shell,
       wheels,
-      shade: [lacquer],
-      rear: [rear],
-      lamps: [head],
+      shade,
+      rear,
+      lamps,
       width: 2.165,
       length: length + 0.13,
       roof: 2.331,
@@ -328,6 +288,7 @@ export function coach(k: Kit, parent: T.Object3D, color: number, scale = 1, long
     },
     scale,
   );
+  motor.tint(color);
   motor.light(false);
   return motor;
 }

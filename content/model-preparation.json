@@ -2,50 +2,1401 @@
   {
     "id": "CAR30",
     "sourceUrl": "https://sketchfab.com/3d-models/none-dc99c215b2b147ed920101bce39287ca",
-    "inputSha256": "58bcb17ee6109c7f3c326a6b3e435962d2839e80701050e38f365c5b95e3bc8b",
-    "outputSha256": "e9680bcec301f9f2fd26a1475baadd3a121b1a1c126d8f75beb1a595633a6719",
-    "operation": "Smoothed the i8 body normals and restored dark glazing in place of opaque white glazing."
+    "inputSha256": "e9680bcec301f9f2fd26a1475baadd3a121b1a1c126d8f75beb1a595633a6719",
+    "outputSha256": "8ecaa0613b37f3a4eae7f0dc7a7d9bfab1488c473c32801379c01ccaf3401c0d",
+    "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
   },
   {
     "id": "CAR140",
     "sourceUrl": "https://sketchfab.com/3d-models/none-e83da098149746b5a3ba6f1661645b09",
-    "inputSha256": "a322affd82cfa947c3ec6c51d3460d563585e2394cd3949cbd1a1abe0410b04a",
-    "outputSha256": "e0d80f43d6d0f97b7a6cb082e1a1975e4f202b40a9473c8954336cd983900ac3",
-    "operation": "Restored satin alloy shading on the five-spoke GTO rims."
+    "inputSha256": "e0d80f43d6d0f97b7a6cb082e1a1975e4f202b40a9473c8954336cd983900ac3",
+    "outputSha256": "a96a2630c26c6698e826f7c7ddf98c5b717cd6ddefb5bc58b80e278e16d2d59e",
+    "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
   },
   {
     "id": "CAR152",
     "sourceUrl": "https://sketchfab.com/3d-models/none-c3d5dcd8ff724bc88c46760d92fc5188",
-    "inputSha256": "0851b467f78f5567b39a1944e868ba8005aa426893cd8909ab7f4cfed0625715",
-    "outputSha256": "f1f23cf723450e42e0882714396d1a7f0579c32949cc5e69524c1b0e6f4f8591",
-    "operation": "Reduced the green tint of the Lancer glass to retain a view of the interior."
+    "inputSha256": "f1f23cf723450e42e0882714396d1a7f0579c32949cc5e69524c1b0e6f4f8591",
+    "outputSha256": "3733d840767ef3558f8f1cf4aabf36ebb886658fe58d45d8a819101dc9d6f335",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
   },
   {
     "id": "CAR182",
     "sourceUrl": "https://sketchfab.com/3d-models/9b211d525797457e988c903f67d0b753",
-    "inputSha256": "bc027bbb9d54a4b2a486064408667308926e536b79d4ffbe2329764d7c2bcbf8",
-    "outputSha256": "94976b598c7bfb5d4232a5c2b101199db66662d89a76646979213f81822db578",
-    "operation": "Separated the X5 glazing, pearl paint and wheel finishes."
+    "inputSha256": "94976b598c7bfb5d4232a5c2b101199db66662d89a76646979213f81822db578",
+    "outputSha256": "a6b9c5c4f7b901a6280a7c2156851c96f191017d7f00beaba04a347a86f600cb",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
   },
   {
     "id": "CAR214",
     "sourceUrl": "https://sketchfab.com/3d-models/925112ae29514dcf89ccf2fc7020338e",
-    "inputSha256": "4aaf6b657a750c5b505e5cce446f505b66f4bea2cbb723fddee35343072d8c1f",
-    "outputSha256": "8731812bbcb8243b880479d0254bdc2f4965f103dbcd103115e9882cee7f0ae5",
-    "operation": "Added fitted game glazing to the open Forester window frames and toned the silver wheels."
+    "inputSha256": "8731812bbcb8243b880479d0254bdc2f4965f103dbcd103115e9882cee7f0ae5",
+    "outputSha256": "11673de3c4cfa09c8bee050defa4abcaaee8088e24cff5d17350bec97aab69be",
+    "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
   },
   {
     "id": "CAR238",
     "sourceUrl": "https://sketchfab.com/3d-models/bmw-x1-2013-302b32456b054dbdb5b72a08aca2bb80",
-    "inputSha256": "21ca13edaef45057cd4b27ec713fea2c6c0efe89a08ace3a09e2e96e8ced59ff",
-    "outputSha256": "921e8e245989ae89bb4510af18591fb827d225b76e2610f9fff9255e0f881e44",
-    "operation": "Adjusted X1 glass tint and alloy reflections."
+    "inputSha256": "921e8e245989ae89bb4510af18591fb827d225b76e2610f9fff9255e0f881e44",
+    "outputSha256": "9a2d09dddf90874d81437effd0b2808b540d69915637139bdeed041a74e43269",
+    "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Calibrated PBR finishes and light response for the studio and road views."
   },
   {
     "id": "CAR277",
     "sourceUrl": "https://sketchfab.com/3d-models/nissan-frontiernavara-144b72c190b54463a29e0fe0075824fa",
-    "inputSha256": "022d751b1edf4271906f1223ac5f6f8dbaff19c356907949cc172fd5b8d45e82",
-    "outputSha256": "10e78224eb7959f76f02d468645e91a91b276b05a2f63eed79fb22a5e2700503",
-    "operation": "Separated Frontier glazing, alloy, rubber and step finishes."
+    "inputSha256": "10e78224eb7959f76f02d468645e91a91b276b05a2f63eed79fb22a5e2700503",
+    "outputSha256": "796db112b94c1ead83134729b7727de2a20e21fd3b403c7c51cbbffe05a51e6c",
+    "operation": "Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR01",
+    "sourceUrl": "https://sketchfab.com/3d-models/free-lamborghini-revuelto-cf52245eb68f48daa909c7ad2a8deaa3",
+    "inputSha256": "47f148ba4efb0b9bb7c7b7e810f2e0557a616bd33bbbe1381a6015fe12b79809",
+    "outputSha256": "a4da000a688ae14aeef533b31860a815da18ed7361bc661b3239050d9707a9fe",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR03",
+    "sourceUrl": "https://sketchfab.com/3d-models/porsche-gt3-rs-e738eae819c34d19a31dd066c45e0f3d",
+    "inputSha256": "6f66b263e7779925f5a17ac066a0ab1eea3949529d311992e58195a81890f678",
+    "outputSha256": "9f819699efd60a3aa9495994c235a29ad4027cf95abc452bcf57e4c2f1666399",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR05",
+    "sourceUrl": "https://sketchfab.com/3d-models/6da5092ee455446cb050e4c6b4a3ac05",
+    "inputSha256": "5a288a8125f9f4d3ef3d01a7da1e57804a3df97edc99550a7e7ccf67eef0d1ba",
+    "outputSha256": "1ee0a165237621df32e9964d7caba87f3d311677d04148bd34bca9f65a96dcd9",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR06",
+    "sourceUrl": "https://sketchfab.com/3d-models/none-c2d61a9f53a54a229547bb76e4b71e25",
+    "inputSha256": "cdc17ed3176558c3933fc709e89037942e5d7e2ada3bae2efdd8f06e5c446c25",
+    "outputSha256": "6a08de1e14ca20d0f0377b2f4daf3cd9f17cc3321e70577461f71be44e46c099",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR07",
+    "sourceUrl": "https://sketchfab.com/3d-models/none-c657f51fb0db43e38fea172dfa385287",
+    "inputSha256": "bca3b74d33fbce627dd95e66080a9b4a0b0c75597abbc9c2c5eeb29bbd2032e9",
+    "outputSha256": "dade0f29509aa31a7658a037f2c36f5dc28db3b81a886b3a34b8faae02e67ec8",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR08",
+    "sourceUrl": "https://sketchfab.com/3d-models/dbdd5aadc1d64df289f65fc0f6da3c07",
+    "inputSha256": "00a73a38a82e3c73b936e661812f767cfb1782f13ab18b3852a706446239efe9",
+    "outputSha256": "85fd673a2df15c0db10fbd7a49cd53da842596625811256ed4adf3c1b2a3ca34",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR09",
+    "sourceUrl": "https://sketchfab.com/3d-models/none-790c40ccff6843eab0b7b4bd18421ff8",
+    "inputSha256": "20bf0d987ad02f3f7ecd1b28b2cbd0a9ae9128f2f881476f945e2806c6641538",
+    "outputSha256": "075f08aa0e21f3ff795a775152200d0bfb4ce435e505c6f01efb2a89e61b8188",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR10",
+    "sourceUrl": "https://sketchfab.com/3d-models/mercedes-benz-amg-gt-661dcab94455463784651a3ebc63cfb9",
+    "inputSha256": "fe15897ad73d7c87b4e864a4724ae90b8377f382be5b462b40a0d3fb0a787422",
+    "outputSha256": "bec6c4d0a33520fc32740f7674607eed4bbe12f2c29eeff9580bc2b39a68a148",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR11",
+    "sourceUrl": "https://sketchfab.com/3d-models/audi-r8-e17e438f076f4427a58d93aa779edaed",
+    "inputSha256": "627004f3b68fe3ab2917159d7798c22d125f32f1c6d5eb064c0f68947a02f20e",
+    "outputSha256": "ad0f6a15eef46a8ae9a7579c61a0321a43f86b410c7557172c399dbf4fa206db",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR14",
+    "sourceUrl": "https://sketchfab.com/3d-models/toyota-supra-3d-model-free-41b83cfb912b4eab9af19a802bcf5ffc",
+    "inputSha256": "484387b6d6bacff3bcb2679f2d98bd8dac5dba7ebd4925b59f3f67c8ecef71bd",
+    "outputSha256": "41aa77af034a08ce4fcfc0d54e93c7841c71de599f9e70a66148ca3192a98b6c",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR15",
+    "sourceUrl": "https://sketchfab.com/3d-models/toyota-gr86-zn8-4919d14eba9640599e838230e8e5ed74",
+    "inputSha256": "e0e5fc331c993332509441bd8b12906781a090c6f8a2254fcc31c064e4bd5ea0",
+    "outputSha256": "166aafa7f042942669b5ffe937df3c83ac4f87787ce1b2d88890ee8e0fa54e74",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR21",
+    "sourceUrl": "https://sketchfab.com/3d-models/none-0b210ff1ee3e4f75acf3fd31e6b1b298",
+    "inputSha256": "e81a587d96005c89a7880a24c26a172fdb91fe5859f7badaa0f057bc826683e7",
+    "outputSha256": "ea6cc1c96a9a60a7e41ef96dead8e75745ce9f7bac72feead4568b14479e80b9",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR22",
+    "sourceUrl": "https://sketchfab.com/3d-models/2023-mclaren-artura-d393abd807f04d62b96b1bd82119b5d4",
+    "inputSha256": "c7842abb94f5b7314a5057c0d4884e182a96d994204ce9f3fb792d16392f0c49",
+    "outputSha256": "ff7c1a63fba94bc6a1ad887bbdcdfcdb33426f3ee4d351a8f88add336eca549a",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR23",
+    "sourceUrl": "https://sketchfab.com/3d-models/a9f3c4fc83cf43ad95b303738e8588b3",
+    "inputSha256": "c589a8f5d410418ff993e3f412fe406b23d307a69cee0549fa3c2406a25cfe3a",
+    "outputSha256": "62a26b149ff8fb75fdc42c28bb88d7fef3de78f1120a5befa67ed543b5ef9455",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR24",
+    "sourceUrl": "https://sketchfab.com/3d-models/none-353d4768b2d74a7f888567e18952bcb1",
+    "inputSha256": "e45712c288cdd1e8c6de1ea8c952c8d8977af2eca310ad99bc9d9705b995a86d",
+    "outputSha256": "e72fcf7a58006652f07459c137c2e96dac54c78a6e8557c302c7fa2e21dcef24",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR26",
+    "sourceUrl": "https://sketchfab.com/3d-models/jaguar-f-type-4dde0628c79c479eb6b71d82248afaa4",
+    "inputSha256": "8588bc6c01c50c6b4c1261edb17b37511a1f4f87d12edf0e742e4567bac40a1c",
+    "outputSha256": "f5a44575189c4746fa2849c1be04034d0db623568b2fabec3624e1005dbac0eb",
+    "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR29",
+    "sourceUrl": "https://sketchfab.com/3d-models/b4234b7970fa464faaecaf637acb0912",
+    "inputSha256": "3dbc88efedf05ac4fef8cb2c3724e31e1ab9dbdda0f732e316d3d28525e1808f",
+    "outputSha256": "2ac31677e7403a82b1af05e9f284b51bfdfacb257c6341da8e0914c752e13dc4",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR31",
+    "sourceUrl": "https://sketchfab.com/3d-models/none-32e9ee8d129e4c2992e1753b4fc3094c",
+    "inputSha256": "1285c7556ae4b90ae9d235a6a56aeb645cb38b60487c5d539f9ff1373358db18",
+    "outputSha256": "08d9723304efbab6fa86cddb5742fc3f88e1f886a7228667d60a42884baa5178",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR32",
+    "sourceUrl": "https://sketchfab.com/3d-models/none-784e4656aca649cca55d6b18740a19b2",
+    "inputSha256": "4b3999620a36ed5bb8f5ebba2a38c6c972ca508446bb25aebf92263e6b5b18ac",
+    "outputSha256": "7c08834ca137383e124b63b3f0bd2b733dc5c24e998e430129983551bf8d13cd",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR39",
+    "sourceUrl": "https://sketchfab.com/3d-models/none-d679af35b5694301a185c7454a700c73",
+    "inputSha256": "aadf97fefb2a37f72d5b52ba049d40a5ce60aefe96ddcc62355b900dc7a23390",
+    "outputSha256": "ce2590a4e324ca45ccc4c1cfedd9555ac4bf6a2743eb4adee5d6fc1827ef4d4f",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR43",
+    "sourceUrl": "https://sketchfab.com/3d-models/none-52a66c41cfcd4f999fb1b1c49bf24d70",
+    "inputSha256": "df40c20aad544dd95a312b27ba8a81f535870b282b6212ce5b5b44b42367a6a6",
+    "outputSha256": "ebb5116c894b7942591c5151f10976f1c8e7e876d449ef84a3b98e3948365a9c",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR45",
+    "sourceUrl": "https://sketchfab.com/3d-models/none-14b4f6d9f84d4e30be52a2158685d3ff",
+    "inputSha256": "72979719a64e6bf1b3c5080a1c33e9c4a47a01b0c8e2808e6b30595e53ab8119",
+    "outputSha256": "b28b1accf7902a807143f9b4c2614fcce4cfc74e326212a209d02fd12ff947c0",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR48",
+    "sourceUrl": "https://sketchfab.com/3d-models/none-ea3e43a6eb004853a87fe9c58422eb96",
+    "inputSha256": "2b83bbfdc0fbfef91876ff8e72f00a2489bc1f9c76d088d4c6ec29dd08df3055",
+    "outputSha256": "b57b54b0a4f58f0c7fccc454d26c5b4f81f822b69d801fc27a74a08620ad71b8",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR56",
+    "sourceUrl": "https://sketchfab.com/3d-models/none-ec8eebcdbf534bbba151375b9992f6d7",
+    "inputSha256": "bcc14bab580dc2920e59a97f84c29402b33466b272055e2e9f32f3f278ae73c7",
+    "outputSha256": "a3309d290c9a3a2dc72b522e16eb7cb493033b4581b2ab9fdf6f4a046b849ffb",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR60",
+    "sourceUrl": "https://sketchfab.com/3d-models/0ee4c65face949efa4500deb17c79150",
+    "inputSha256": "b2897602346f6a2d1410e9b30e4eeb62f3e60371414f671cc58200d733788e88",
+    "outputSha256": "01dab7afbfbe6f01f79ca6d59c010a94ea94e53eaa8e119708e9b9e5c423d522",
+    "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR62",
+    "sourceUrl": "https://sketchfab.com/3d-models/none-a8a0264c80714a21b6f3e2ab4b538b0b",
+    "inputSha256": "80c3f79ba3fc8cdc7b6974ddd4718a3211de17f93baae338dca2ec2fb1fdebbf",
+    "outputSha256": "7dff305406e2150f73d8506dc132b2577f4ef600c0757c720758e7f163ad7cf6",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR65",
+    "sourceUrl": "https://sketchfab.com/3d-models/none-423b64e085974b97b5cfd5a87d9dcce3",
+    "inputSha256": "0e4ac6ccf4c485e06329716cd1dc98e28b4177e1b73f88c1f95f158bc33acd4b",
+    "outputSha256": "4d94b1c6218a6991165b48e336c97e447aecaf9f5a8e32d1f606445509817a75",
+    "operation": "Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR66",
+    "sourceUrl": "https://sketchfab.com/3d-models/0ce56f01b1ff40b3a4e36bc56873dbc7",
+    "inputSha256": "dc353a887b80c84262996baa2ae795eeeb64bdd0e3d87c53c7434fbfe6ec4e2a",
+    "outputSha256": "579e83140bb2759b11ed9d82cf71f13e3ffe9112f09f17a85b723cd935da0b3b",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR85",
+    "sourceUrl": "https://sketchfab.com/3d-models/none-f66020ee62d741ebb0adc1ba351300db",
+    "inputSha256": "7be7252a49f3df6bdea3454e92b63ebbc20ebf1023a9ce095a0243e8749ff681",
+    "outputSha256": "84927ee3be42118a68e7f4065656edbb7d572de647caa299cdcce5e46dc6b3f8",
+    "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR89",
+    "sourceUrl": "https://sketchfab.com/3d-models/none-66dcbaf822ae47468655a604a83af703",
+    "inputSha256": "b74adebdb240f8d15df3e33fbd88aa00dfe0a8be16375c8a05f933572e792a02",
+    "outputSha256": "16596a6a7ecbe45dd266e61e7b4e5f543364335b318308907a30e482432eeaab",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR98",
+    "sourceUrl": "https://sketchfab.com/3d-models/none-06f0eba84e9745e9aec41a985ccac915",
+    "inputSha256": "ec7fe4267c4af0f20975b085c0052dcc227f3d72b2d0ec408631052c46ec555e",
+    "outputSha256": "d6b177512e2a17f32c9d80bb02b15b10b1b092a06d22c69cde964264e24968b1",
+    "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR99",
+    "sourceUrl": "https://sketchfab.com/3d-models/1cc15628a00a4739a6b6c01128927c8d",
+    "inputSha256": "6f51464d027c628c52007152c011116d145b6273b1ce018be61e85e97934579b",
+    "outputSha256": "b6646a8190fbc245f100e6417586829a67a20a24035f226aaaae86b37fed97f4",
+    "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR100",
+    "sourceUrl": "https://sketchfab.com/3d-models/none-fa6c6113f1e34d9baaff80b5b586a25d",
+    "inputSha256": "eeb5c3f0c28463361ef16b916b6fd334914bf820be1e88f6b3cc52c421600189",
+    "outputSha256": "3191ff7a6d5aff0ff80601f52c68d4c4b1584fd30bd762416e7fda4cee514329",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR105",
+    "sourceUrl": "https://sketchfab.com/3d-models/none-26d05968e63b4fc28205cbb9abb0ea41",
+    "inputSha256": "219be08a4a83e86bfd7b303be7fbacca09c09bdd3c3bd69db82c625e9fdc0d56",
+    "outputSha256": "8c232ea65fa96f1af00f2cb0ff17134fbf0f85bc024a6526f7e2d85d839dbd1f",
+    "operation": "Removed one isolated front-splitter triangle floating above the roof. Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR108",
+    "sourceUrl": "https://sketchfab.com/3d-models/none-f132152d91dd41bda8ae806ad6e4a5d2",
+    "inputSha256": "dc06c3eb056d83ac2539c40adeb58975190826c6a711a84d5bfda47693b9bc49",
+    "outputSha256": "4201d0d5568c37de9acd35c99db9023cbee3bc71eee6743a22ba8bca963ca783",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR111",
+    "sourceUrl": "https://sketchfab.com/3d-models/none-ac3c7013434e403e8faff87948caf422",
+    "inputSha256": "7cba3c214b18e76baa4f362b3615a2dea4b67df3021cfc9926dada2bc58a0a53",
+    "outputSha256": "298130bf4fb6ae6db85eee3b125106b1d01777e8fd13c8549492699f08c89ca6",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR113",
+    "sourceUrl": "https://sketchfab.com/3d-models/505241c829c540a4921533000736904e",
+    "inputSha256": "c7ab99f3bf729361300d2efeeeb296c9c9f6d64d5b23408ed4979e6ef6ceafb8",
+    "outputSha256": "516be08edc39a8f3dc369c0c14ba860c82457421b144452cc0bdaee81b7a0309",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR118",
+    "sourceUrl": "https://sketchfab.com/3d-models/none-75d636ab26b1423ca61ffd0fd758fd0a",
+    "inputSha256": "e304d6e66701809d7dc5e950b71ba2b0d9416ca20010fb175f64660ef498204b",
+    "outputSha256": "f08d61c612c4a91ebdac323420f9c5e7bc4321c7a37e1b1da87c8060b6705780",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR119",
+    "sourceUrl": "https://sketchfab.com/3d-models/789b0af67d994306b967facf75ab2e01",
+    "inputSha256": "4020ed8617096c16acc921489d211399d0686905a36a742733571a3d621b8b3d",
+    "outputSha256": "d2507eef0a39f198722e286ea5d309235b19726823f230daa707943136e993d1",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR120",
+    "sourceUrl": "https://sketchfab.com/3d-models/38a1fd572beb433fa2d26d8c1070c8fa",
+    "inputSha256": "1c9761755894944867cb7f48fe66441bbc78f96d3f1e70b58ee365825f494ead",
+    "outputSha256": "2349300b51b002f25337b877c62ef40dae25222f318d88e5cf687719b42770f4",
+    "operation": "Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR125",
+    "sourceUrl": "https://sketchfab.com/3d-models/0eaa7a16796540f29461ddae05ecdeb3",
+    "inputSha256": "65df4578129bfb4d1859c7f07a1d5fb1a6b24c0dc9f2daccf7b9a2835f5d485a",
+    "outputSha256": "742af36954707fc60341de5abc7494ef5dfe81616b69fa814cad96baf3ca76f0",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR135",
+    "sourceUrl": "https://sketchfab.com/3d-models/none-192ee303d279425b974ccfe4eb3edfff",
+    "inputSha256": "5d2b16cf7df4e812a57141d736fdcbf6888eb70324d9925a8a14c1f3f98b23b6",
+    "outputSha256": "0704cd058584a5ddea9475df1a74210d99c51035c7ef134c0490015edf732b1f",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR141",
+    "sourceUrl": "https://sketchfab.com/3d-models/cbc0c13c0fb54fc8bbfa79a9ff99e3aa",
+    "inputSha256": "18f51a4159d278dae3079ee4a6483847bbfccf2ba9ca3d61e970db22bb745403",
+    "outputSha256": "58a65240d4cacb472486b4a0c833268026dbc851be6e8cb19d73c24502fcd51e",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR143",
+    "sourceUrl": "https://sketchfab.com/3d-models/none-adae2edc721e4ce7b31c1d06a581e30a",
+    "inputSha256": "494bd37e943fff060e16b9a4c7e110a74c8343d6c08fea4659d7e4101bc893b6",
+    "outputSha256": "05c59b7b9d8a0fd803e04e95aafc7e95632b1e04fe3418b41b070e5497798ba8",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR144",
+    "sourceUrl": "https://sketchfab.com/3d-models/a504090e516f44608e35160953b61fcd",
+    "inputSha256": "8af8f869359ba3190963036147ff95c83a8ea47562ceb0b92d9c63ca98025c26",
+    "outputSha256": "11237606dfd05d23b14007d9f3e49bd67357f543900a0e464eabc09eb45c223a",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR147",
+    "sourceUrl": "https://sketchfab.com/3d-models/none-0c36c7adb6d742e9bc27444880eb2f02",
+    "inputSha256": "0bd8f0347a5ddc53da3aeabdd71fdd28689be7fb924ae26c23a4a77e7810b541",
+    "outputSha256": "1da0b49e5f49ad8af886d4b98c007676eafbacf780407b24ab7934ab66a35412",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR149",
+    "sourceUrl": "https://sketchfab.com/3d-models/05d7951204e84686ba12625c66d7a8b7",
+    "inputSha256": "b8c5574bbddb72ac1d5448a8eda6ac670c1c0b2a9ed3537510c893e240aed8c4",
+    "outputSha256": "9e22a120200b905dd2f5609c8a83d6fd8b20904158e54e2e72fbd91e51b28970",
+    "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR158",
+    "sourceUrl": "https://sketchfab.com/3d-models/1a2f117c8f1b4324b5a5dd70d38d396b",
+    "inputSha256": "9e0bc2be418dbd8e6b62d4430203be2e7d790a58ea4944b9ae3cfac75b142fdf",
+    "outputSha256": "1820b246e9ed53aff70c01033667f742ead7aa24d7cb6b2296987a04edac2883",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR160",
+    "sourceUrl": "https://sketchfab.com/3d-models/96ec5c34852f4c3090a755d4445f5e98",
+    "inputSha256": "b85d5612f6cae9e6c0c7b47a832423aa5d004fb90c36bc2c4ef3a5fcb8bb4893",
+    "outputSha256": "b0879565637d7a596403730930c3b0d128221d02a32603951c7b4b49a401205f",
+    "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Separated vertex colours into independent body, glass, lamps and trims. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR161",
+    "sourceUrl": "https://sketchfab.com/3d-models/none-b9604dd71c6546ec842702682019492a",
+    "inputSha256": "1b12603a2814160d65bf56273e6743573cbfa11b0965f31b47b2141a19c1fcc3",
+    "outputSha256": "15f8657273ba6c744569d8fa708009f5885fcc9955a37abe34644f3f462d3253",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR163",
+    "sourceUrl": "https://sketchfab.com/3d-models/e87d7c0f8937481db236529beb5ecab7",
+    "inputSha256": "2402c9f9631020012344baa560767c9ffe333f62b8326a9cd623e11720241d8f",
+    "outputSha256": "0a2200bcefcc006fc37dc0d7b6b7c6a591a1a211319b2ffe5787c822248e40fe",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR165",
+    "sourceUrl": "https://sketchfab.com/3d-models/218c3c0c6afd4d0eb343bd50d8868fd0",
+    "inputSha256": "7a89e1728aa489f537a25a2f63597e395acd73e3a64a11929dbe82a226c7c8bb",
+    "outputSha256": "cc08c45dccd5d2d2497a27f1b55f3074ce7504dc43f3ef4cc438a3d86ed65f0d",
+    "operation": "Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR168",
+    "sourceUrl": "https://sketchfab.com/3d-models/08296bc950364621b6174a3078bb19e0",
+    "inputSha256": "0d8419fc10ac19ddaa834184b2a19ae1a77051ea8f7447b84bd2afe37b67d0db",
+    "outputSha256": "2121dbc164162e2c4c674602131dca4a79d586c96048c9a09b547d343c508c1a",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR169",
+    "sourceUrl": "https://sketchfab.com/3d-models/none-138a753d04dd4d8f8982d8f5583d212d",
+    "inputSha256": "61779eb846ac7dd66c49fadc9ad9e3d7efc09fe5ddbc9c6c5e08ea96fe11344e",
+    "outputSha256": "641ec89fe183f0a2e2e2e34b80baa53522407e78e33abba6f01e3422d3525c2f",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR171",
+    "sourceUrl": "https://sketchfab.com/3d-models/none-5ef9b845aaf44203b6d04e2c677e444f",
+    "inputSha256": "2fdd7457d7ef355d1ddcabbf3bd14b82d8758f12c6b775dd6dfa1aa98fbaa20d",
+    "outputSha256": "96ca8591517574e346e7185aef21a952a9f3d9673db833be07c071374ff1628b",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR172",
+    "sourceUrl": "https://sketchfab.com/3d-models/d215f87bfd55479fa68683e545a0785b",
+    "inputSha256": "802271ac9c8e2ca6809d548dea0aea5a299a7af81afb4716332020495a87db72",
+    "outputSha256": "d684101e3f9d4b96340f342d3de96246bee7acbbbbc9a62b70c1660541b0762a",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR173",
+    "sourceUrl": "https://sketchfab.com/3d-models/none-2c60afeb98c3492f8007ac509de7698b",
+    "inputSha256": "550d4857a481f5c019416a02f4c31544e8782eb2ab1dfc2aae3499b82df211cb",
+    "outputSha256": "2b6ce9de73c7f33e5b0ea28d962755ef2476cbed5f951f8e5068984846db7c04",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR174",
+    "sourceUrl": "https://sketchfab.com/3d-models/277cf51a9f95473c85580612651990fd",
+    "inputSha256": "f4149ec0625630b0e90886f6dab26ae9159e46603a37727fedb6806538552a6b",
+    "outputSha256": "f6326ffb09c2d6e1fe5ac25b7eff24e87b065318b2d6b6c45f0471fb1093b1b6",
+    "operation": "Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR177",
+    "sourceUrl": "https://sketchfab.com/3d-models/b4edfa2fd5cc48ada679352215e0105e",
+    "inputSha256": "75d2c97f991364213e9d8690aed8969ce67d99d910f6033e1506cef514ae5a54",
+    "outputSha256": "1a8008626f2d274725296781878c850430366c18829b2d2202331fbaac8ced46",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR178",
+    "sourceUrl": "https://sketchfab.com/3d-models/09ebc68dcb634807a9dace7404ce5e66",
+    "inputSha256": "34c8f8cf6224d911f99c28a8f62c92f09a943b584e2f00a96006a32269f1907e",
+    "outputSha256": "72388739025fd4de5d014ce1c0d6a3012d1591c2b0c607ddae7db75c9bf0d78c",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR181",
+    "sourceUrl": "https://sketchfab.com/3d-models/none-b59a403dfa1d40318c1126e658f87c19",
+    "inputSha256": "f5cf1918908116f29940f23e24ccfbf4fd881da053e1402518e4a806bd55bcc5",
+    "outputSha256": "418f5db143a66448eb6f3f9658df2b0715298a665c827024d3d73ae4c5036c1a",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR185",
+    "sourceUrl": "https://sketchfab.com/3d-models/none-8ea03b3cbb9f439ea82a68ddbeb5f6ae",
+    "inputSha256": "f7a054cfa0fc51265693e097a0aefa09037b7fbee1dcaab34e692acc64235bf3",
+    "outputSha256": "58f81e4c2ad61cea111ef8b90f1c0764b5fe8841da52e694f20101e4a90aadba",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR192",
+    "sourceUrl": "https://sketchfab.com/3d-models/8d30880667524cf3abb9e3e66c5299b5",
+    "inputSha256": "36aac1cc350b4eff13fe4ba8b5312b39142ff2f3f8e6acf1019d9891c448ef00",
+    "outputSha256": "fde6e717f6b0bbd74a9b8b8ee1d7b7c339d2e44b5fdbb6ea89495fea4f8d6755",
+    "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Separated vertex colours into independent body, glass, lamps and trims. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR194",
+    "sourceUrl": "https://sketchfab.com/3d-models/none-15e5576f4b724f2db357165caed3492b",
+    "inputSha256": "fabf647d89c5257123daea019a3e06604020c66446b234c56a5ebe0dc6d49dde",
+    "outputSha256": "6de3564550593a7014c7e54f3a1c2c0e105519b2ab903867abb7133b2a19a11a",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR201",
+    "sourceUrl": "https://sketchfab.com/3d-models/04925f2cea0c4090a58d13d88e3f16d9",
+    "inputSha256": "a5509977b3facaf83329356894b7ec6621ac48fee33cd374247544a8f16f7b2d",
+    "outputSha256": "0146d19c3eb2c194dba05c70c5b81a8e4cd321ca33c3a6fda6db7b8ebc852c2e",
+    "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR202",
+    "sourceUrl": "https://sketchfab.com/3d-models/65917c52e0b24f1289126128600ed7aa",
+    "inputSha256": "ac4770cdecfc47eed2cdcd2be3eb5889eed32081ea9264e1055d9a3d980ed6f7",
+    "outputSha256": "f1d3e909e1a48a81d5dc2015f8d988e2e8ac1ec6534c7f475c80279ef351bff6",
+    "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR203",
+    "sourceUrl": "https://sketchfab.com/3d-models/c30b4a6ec479473a814d030da10e97a8",
+    "inputSha256": "e467cb0093d7a1b066c51dcb2d34429a28c1a603bfc73dbaefac2fea187eda0b",
+    "outputSha256": "ff2de45b76ee7710ef96d6d88371b6611e03035cc1129f7d6d8b2dec62c8278b",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR205",
+    "sourceUrl": "https://sketchfab.com/3d-models/73a1f1a86dc54b97b1f658daf070460c",
+    "inputSha256": "3918d7ebf514e0c890d5536df66c7299cb29b8aad42d205c6ba82af6523968f2",
+    "outputSha256": "4e7667e6f17ff104c61d75bb0ece6ffc92469178aa850e6b7dd874bc1afaec3b",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR206",
+    "sourceUrl": "https://sketchfab.com/3d-models/91c6673859444597bf006a0ef8570005",
+    "inputSha256": "81c85bf4bf0519f0e4de6dd3c287a392fba781579b3cc26573fd7daa292fb57c",
+    "outputSha256": "5ccb0589c4261439b9749be0682c5031841c7397d9055793826c729108c29269",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR208",
+    "sourceUrl": "https://sketchfab.com/3d-models/7674a3bd168a451daf73fc0a33d39589",
+    "inputSha256": "1b58682b8714db08b71f8b448defc1d6d4c7a9052b7b43517bbaa4778dc5cdcc",
+    "outputSha256": "73e163a7feeee07798ccf1c5698fbb2aa2eacaa291bc4a42918d8f18222754c3",
+    "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR209",
+    "sourceUrl": "https://sketchfab.com/3d-models/none-f8024595e11c48119877c9c7cc554abc",
+    "inputSha256": "1098cdb8b89d786697465686c54dfbd28a36c8f7c6ec71bed35e8e302b1f8bf8",
+    "outputSha256": "aa8ce07d1719992dac309d7e0dc234587a80ffaf7c8c2d932943618469b8f828",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR210",
+    "sourceUrl": "https://sketchfab.com/3d-models/212016fe1b8b47fda3d0c30e1a22af2f",
+    "inputSha256": "85fb891dd436f20cdf8765c261ccbdf29867e638bac2b364685e8b223ace5228",
+    "outputSha256": "c79265669e763539fcaeb97015b45625e80a048da0ec82ba51c148cd677d7dc7",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR212",
+    "sourceUrl": "https://sketchfab.com/3d-models/none-e5e2a1d2238048a1a494b3df983c16bb",
+    "inputSha256": "32b0168ee222852cc432a365b161ae2c3f3eab4949b68a51dcdf504cb790549a",
+    "outputSha256": "859ba400aa6ff889952df04e733ff0f97ab90bd8c2a0b3096b146cb455917fbd",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR213",
+    "sourceUrl": "https://sketchfab.com/3d-models/f9f2cbdacac74ee7acfe1c731195ccaa",
+    "inputSha256": "44462c87da524656fa5535ba5a8d5258a028167c9dc5afddf99e42a70e556ffa",
+    "outputSha256": "aeb2839b3c18641dc2ec3592fbe51cff213d052fca6673bc061cdd28ce4ba4b8",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR215",
+    "sourceUrl": "https://sketchfab.com/3d-models/none-e1654a399b9d448a9a7ce200410ac91d",
+    "inputSha256": "05305f56e9287648cf60fe5c87d2925669dee46f268a4e90b4048f55498e6bab",
+    "outputSha256": "e22e6b9ba10faea9e19fa2afa5dec3fd46f2a31f947be8b06cfcdfc90c38cea8",
+    "operation": "New Sculta body, glazing, lights, cabin, bumpers, mirrors and four wheel assemblies, built from scratch with the earlier model as a visual reference. Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR216",
+    "sourceUrl": "https://sketchfab.com/3d-models/04eaf6b288cc466785365b7d985e3b29",
+    "inputSha256": "db0ea6d0f1fb05ec305fe709d0faf1e2259d276d4382456c30fb704a8c77ed10",
+    "outputSha256": "af768b9b1a26ab7fdcbcf521686803e88b6df703d8d28713c0bca9f0a468eaa4",
+    "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR217",
+    "sourceUrl": "https://sketchfab.com/3d-models/44cb958908b94aa5aad0d856994f35a3",
+    "inputSha256": "1afbde3ebeb60551598163090c110b1f2445a19a78ea5ef7862f879986345c14",
+    "outputSha256": "d8e7a12fce10a48aec83d1b08c432b7b05f6f7a88098c20673094d56fa2b2db6",
+    "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Retained masked paint atlas; calibrated surfaces outside shared UV regions."
+  },
+  {
+    "id": "CAR218",
+    "sourceUrl": "https://sketchfab.com/3d-models/fc46a721e21440a2a641750007942a13",
+    "inputSha256": "066de09558ef49977cc841640e0e8b59fcbb1d06f88a95368f42c6d1b2250803",
+    "outputSha256": "47275e939f191afbaaf89b3bc672a917e82a2050541f4b7bc2ebca4064d53e26",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR219",
+    "sourceUrl": "https://sketchfab.com/3d-models/504ce39150fe49c7979f702d5f0f8580",
+    "inputSha256": "a0bc5e5f3e05ccd8adcbdba0aae17e16ec0636ada214e5c8398f6ef8632101fc",
+    "outputSha256": "362041d72584a601764a43526d2da42df29a60bb88bd22b719aaf4d69637d2d0",
+    "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR220",
+    "sourceUrl": "https://sketchfab.com/3d-models/882d41cabe7644a6b53d6760282bf2eb",
+    "inputSha256": "e4230d45db6bfa906ea0c35b7359d7dc9dcd3e9b6f1b6d317e05926acca113c5",
+    "outputSha256": "75b8c16a461e37eb61730d45614c47d1dd494657b8f9621456e7fc92e0503707",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR221",
+    "sourceUrl": "https://sketchfab.com/3d-models/none-820387a848a8449eb6565ff35e74388a",
+    "inputSha256": "d51d6c11a42510f6daf6e3a835ee752f90c17ad9fc3ebdc61d2b10988251ae6c",
+    "outputSha256": "a6a5f573fbbb15982596391861eba53f9b14c6047d50fe56eb0048ceffd5f423",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR222",
+    "sourceUrl": "https://sketchfab.com/3d-models/560c174d073f4a10bb153ded41ada8c9",
+    "inputSha256": "c2074bcdc04e7565d1f0ebebe805b00b2b219416f35b5d49fd0f03ea9a6bb9f9",
+    "outputSha256": "f73e61c2e37d3092dcdf313d60d7c67a5d3c8abcb68f194bdd4ce3ded39ac049",
+    "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR223",
+    "sourceUrl": "https://sketchfab.com/3d-models/5142078aebec406688e19401985050ec",
+    "inputSha256": "a101adbf0579f9330048c80d6d1d8fad833de66a5b199fa6faa0bd418a766cde",
+    "outputSha256": "e37646b7f12900968cdb7f36196add3a9ba249ac0155240d6a6baf6750a7dd0d",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR224",
+    "sourceUrl": "https://sketchfab.com/3d-models/none-0806c39847ae42e5996917f50527dda0",
+    "inputSha256": "994a4ef6e88eaa68f5ab1917d6fa365cff10fdd697e123aa5c1f5c316db09f43",
+    "outputSha256": "d29b87b6e158fb606e8bd9088ca31081170c4f148680bc3ca296eec459e67402",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR225",
+    "sourceUrl": "https://sketchfab.com/3d-models/2014-fiat-ducato-8a651ad182414bb0a8b6c6d8d5bd7c01",
+    "inputSha256": "4a45c558d7806c08f4fb4e3722af8ebb6ed2d457a2f432d8c991ba11f4c762d3",
+    "outputSha256": "a56bf05ed7d2db8ff520aa9273d174efe7bb55dd7f52bf786df68b413f77f02f",
+    "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR228",
+    "sourceUrl": "https://sketchfab.com/3d-models/2021-2023-hyundai-elantra-n-673a4a83715d411ba713c0c270cdf93f",
+    "inputSha256": "4a9a8adcf97644692cc2dde57ebfa7ae7f1109d1767233ffcad16f7cee52e6f9",
+    "outputSha256": "13a098d0edf69596c6f3d2d2d201bd571f2d51059ec445f9f50c0c3091b53079",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR230",
+    "sourceUrl": "https://sketchfab.com/3d-models/kia-soul-2023-a29232f2dcba4424a8d62e5bf1474bc1",
+    "inputSha256": "f0ccdfcb61d8710950cfeb60fc60937875166a1385a8a2ed50fe1996acf084ed",
+    "outputSha256": "1f739de1906a7f672c10b5f9d4ea13c12f13847b04c72819a8d8d1fd9fc03bca",
+    "operation": "New Sculta body, glazing, lights, cabin, bumpers, mirrors and four wheel assemblies, built from scratch with the earlier model as a visual reference. Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR231",
+    "sourceUrl": "https://sketchfab.com/3d-models/2003-chevrolet-express-gmc-savana-2500-cargo-van-ed2a0b37a01e4e51ba5b82c35d4a9dae",
+    "inputSha256": "124a221a311bca312f545b5cbcd20fa31f5397f07e7acc4a9f843dcaa03b3e6f",
+    "outputSha256": "42c5547fb4a926bc0772eb3ae6e9bfc3f9c73d0bf9cda7ba17226208e20568fb",
+    "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR232",
+    "sourceUrl": "https://sketchfab.com/3d-models/2019-chevrolet-blazer-premier-1d47b347a3a7455eb3e0b5167fa96959",
+    "inputSha256": "f1d93885a777502706160a619a0d43315253a3c31b662164ceaf2685645aaf2f",
+    "outputSha256": "1224a202ca91f30a2f136a37f105ee4a5da083640a197978387b808d9340c817",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR233",
+    "sourceUrl": "https://sketchfab.com/3d-models/fiat-toro-824ea9935afc44d0bbf23b911b4dc6f9",
+    "inputSha256": "634b990ab6a65d38109dd84d4d5fad0740859b735d34e52959209ba3b9a03270",
+    "outputSha256": "ad7685784cc184e2be81d55c73b9bbacf7c2a9870a39783ab127986ee108c3c3",
+    "operation": "Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR234",
+    "sourceUrl": "https://sketchfab.com/3d-models/audi-a4-b55-avant-2f6aea1435bd4ad093146c019c8e0fb6",
+    "inputSha256": "6e1fa1c454cdc65c4e578af239d27876a024166f33a57f074a027b4c4627e50a",
+    "outputSha256": "dea180cfe9d99015f11e5a1aa2cdfabe18a6b179dc183d8588a9c7ac62cd44bd",
+    "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Retained masked paint atlas; calibrated surfaces outside shared UV regions."
+  },
+  {
+    "id": "CAR235",
+    "sourceUrl": "https://sketchfab.com/3d-models/2004-audi-a8-42-quattro-d3-dcd10d441a574bf79d3a30f94d9750a9",
+    "inputSha256": "37b075c36e88a2aa9dd2d28a737fc41f2f264313116ee71350ce85619994f76a",
+    "outputSha256": "75dec24c40364a554a95f8710664b6e386a9b3b482edd126ca327ae6bc930f63",
+    "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR236",
+    "sourceUrl": "https://sketchfab.com/3d-models/audi-q3-sportback-a0159b9bee094c2d8f9b9d5694c94f45",
+    "inputSha256": "4b752c54432ff13c1e4054330c226fcfe582a22bf55c7b1a998f4fe643fe3bfb",
+    "outputSha256": "0f769cbccb1c0f7666af076b256236d176305d405b7351ab3180a575df31eb98",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR237",
+    "sourceUrl": "https://sketchfab.com/3d-models/bmw-e39-free-531a5a93da5d493d9918eb36f011c20d",
+    "inputSha256": "6c24ec7a9713436a540e5e44b59d94fa32fadc41d467dda7cb288d57a26202d4",
+    "outputSha256": "ea6f5f0af6bed9550864475e80bf5b6350778a4e0ca524ea6b9db11b35b02650",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR239",
+    "sourceUrl": "https://sketchfab.com/3d-models/chevrolet-s10-2c2fcccdd96948aaa655f936aa325f0d",
+    "inputSha256": "5444a5fe3a27d6fe07b468f0f115dd1847807268013529243431df878b6d70da",
+    "outputSha256": "935d614d0d0c0075d787bab071d97a00fb69d303a7696c45ae89b8ad0a7f5a63",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR240",
+    "sourceUrl": "https://sketchfab.com/3d-models/2017-chevrolet-cruze-ltz-235872def34f43198c9c2e98ca439109",
+    "inputSha256": "6c6fbf808ef30df389b09264d00a77b68c02b9b6e5735d368060a0020869d0fd",
+    "outputSha256": "c71b06ade4696f66d92ccd7ed00a0334b41b8838c2eaf912a9823e1a48f69960",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR241",
+    "sourceUrl": "https://sketchfab.com/3d-models/chevrolet-impala-1967-bce35ef0c10d41fdb3f7d8c4225144d2",
+    "inputSha256": "e29f0d0ec0887e82f44efd5549c7167dc13d36e9fedb362233229ad8f41e5c66",
+    "outputSha256": "e65499c4f412bcf7ea5feaebaa9386a2194d0f3a249f02d71f7da6e2d9833e90",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR242",
+    "sourceUrl": "https://sketchfab.com/3d-models/chrysler-pt-cruiser-2003-c1852ad519a84f638665e4b535db643e",
+    "inputSha256": "a046fd49c08d4b3d94d7ce2f0dc0add610495be95720c279973fc8adec973dc7",
+    "outputSha256": "39f22e4fc70812a73f226fc7c33c9608f97953ae50fad025cfb56ab8e5014d94",
+    "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR244",
+    "sourceUrl": "https://sketchfab.com/3d-models/dodge-durango-srt-392-ff66f958267b479ebe8fd0780277bcba",
+    "inputSha256": "4fa508cc3853d66867049557604e813141479e8e5d122cd14944ab44917535bd",
+    "outputSha256": "e867422dd696aaa66d49822a22412c3457a44da2b1a6c09786bab2563f19e2dc",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR245",
+    "sourceUrl": "https://sketchfab.com/3d-models/dodge-ram-3500-6cd63c21d1bc46dc84ab09bb67483b8e",
+    "inputSha256": "340cc8cdf2a245e8ad0a6efdf8b38542dd460d17f1b47f0335a5bed7f9b8a3ef",
+    "outputSha256": "66fcc29c283669aefa452d1a21830aee105bac0c98efbb4daf7a1a9bd6face82",
+    "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR246",
+    "sourceUrl": "https://sketchfab.com/3d-models/fiat-147-6c643d284d144dcb8db46ab11285ec0b",
+    "inputSha256": "89a5f40b7684e7cee19722cf9b0e3b82642af9baa76e4812a611fc50350952fe",
+    "outputSha256": "2b41c3ff162579c046524539559890499e1e6781e321e4b678bf580872fa6da3",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR247",
+    "sourceUrl": "https://sketchfab.com/3d-models/2011-fiat-bravo-e59c3d9c7eb34afeb9a96ada26110138",
+    "inputSha256": "3b720bd252c81869b38c64c625cb93484b950adadc41001e1d1742e45f2564bb",
+    "outputSha256": "9e8b7830023776ef5a1f7403e12f03ce76fa6c0bb1c21841b4d3f5d54bfd6ba9",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR248",
+    "sourceUrl": "https://sketchfab.com/3d-models/fiat-idea-2005-f93281a96ac44583822d011a31bf8884",
+    "inputSha256": "78b22b48417fcdc7d7269068636027427497a0f1352bbaf1e3726802e36da138",
+    "outputSha256": "7c7f8676ae004a7b641a12e662cfcbde721821e08096fd7719f1d27ef5b60c70",
+    "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR250",
+    "sourceUrl": "https://sketchfab.com/3d-models/1986-ford-escort-xr3-69eb711566834234b5dfbde3c6d4ee0a",
+    "inputSha256": "5dae424320dca84ae74929b78589f1b3a02fd6764a3f6efe1a89fbb084eba5cf",
+    "outputSha256": "ff0cff95b78b45c3e92994b3df6e4bd5a74f684228b2137184b56fcdcf849edb",
+    "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Retained masked paint atlas; calibrated surfaces outside shared UV regions."
+  },
+  {
+    "id": "CAR251",
+    "sourceUrl": "https://sketchfab.com/3d-models/hyundai-creta-3204c8ebbc40450687a692c4c9c1de98",
+    "inputSha256": "931fe4d6d83d25b0b64ec93ab07f717ef09334a23022e24680be907e3df17e7d",
+    "outputSha256": "38a0b6b2618384693326688853f406b0469afbe2cb6e207702d16c46fa935ffa",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR253",
+    "sourceUrl": "https://sketchfab.com/3d-models/kia-picanto-morning-gt-line-b4fd928f3e814ef29900c706bccc344d",
+    "inputSha256": "49bf3c9c942c72e6336017f359b78e6bd57498134573b2627f56f0e7f537e0bd",
+    "outputSha256": "37794d37c2df59814605d2c333be24f91afc59f0443d415a0bf1d0409a259437",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR254",
+    "sourceUrl": "https://sketchfab.com/3d-models/mercedes-benz-170s-free-model-0e105d035e4f47f2b42ca6a430b9960a",
+    "inputSha256": "a5435a8e29d71a422dce9e04267fd05c5abb03102d182f715015cb4931697bde",
+    "outputSha256": "b583c886696096ce7fa34b8843c67d31ea78b67a652fbf197d2a8225f5900587",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR255",
+    "sourceUrl": "https://sketchfab.com/3d-models/mersedes-benz-s-class-w221-6b1c0ad55406406a8cf8177dc0a4f2b9",
+    "inputSha256": "12356adc0e76275bcdb41414893dbaa167ab876a58b895336238eff59c45ccc0",
+    "outputSha256": "a45a670f045f8c6937afcbcb55426c896c085f2090f6d28bf4f89f51a924ce4c",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR256",
+    "sourceUrl": "https://sketchfab.com/3d-models/mersedes-benz-sl63-amg-free-f7a625e6f5de425e89e84ae2e92cad65",
+    "inputSha256": "08293aa2f43a87ef70e92b933a956e694e580f15b25613ff55267dd5c2a23b01",
+    "outputSha256": "f668d395e41ca892a50ad2e315c65878e43c26e6e24ad5c3340c6b5fb9e7b42a",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR257",
+    "sourceUrl": "https://sketchfab.com/3d-models/mercedes-benz-sprinter-152f62800be34652af0545487129ca2e",
+    "inputSha256": "76b14c1b6427584d9dcbf92f55602a35ed622a4afb9d453af39fb1967c7dcd24",
+    "outputSha256": "ddbfbca606a763026eae31a2a65c53c7f423bd1a4dfd31cb64dcb221103b5e8e",
+    "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR261",
+    "sourceUrl": "https://sketchfab.com/3d-models/peugeot-206-44ac8a85939f4e3089649d4712275886",
+    "inputSha256": "ad3194de23f0fc6d23801840d3db5c3634b8f1c97bbb50ed3146df6c1f90c7dd",
+    "outputSha256": "7a1667bb5433bf1faa9f2af513d13897cc4dac93a2b3977229a74673a13850d4",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR264",
+    "sourceUrl": "https://sketchfab.com/3d-models/2011-dacia-renault-duster-30bc2e09de66426bb67be72c95fa2476",
+    "inputSha256": "db5fb7553e452e3048ddbd0191f8899fc35977613127f5ea3d2c43fc40b76a72",
+    "outputSha256": "b86452e6ec42da0efe2f006cce6af750367300aeba41931fa5e11d4c76ca85bd",
+    "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR265",
+    "sourceUrl": "https://sketchfab.com/3d-models/suzuki-s-cross-gris-claro-dbcb4f3a32254017812904e39b2b2fc0",
+    "inputSha256": "4b5ea8f6c7120a95fe591a5512604368764bc35cff284e91ac2f78aa7708033a",
+    "outputSha256": "62c5fabc39089ad8e806c65d7aea2c84f0292f7b747336f494b5f4d4dcecb0af",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR266",
+    "sourceUrl": "https://sketchfab.com/3d-models/toyota-hilux-2007-0234ebed01ee4b87affed0e58673247e",
+    "inputSha256": "7fe68b2f0e40aa7baf00f16712d242a446dad5892c3e9a923208774a98456cae",
+    "outputSha256": "4d54e5619ef974dada6347338bb40fe5716ce952765809c38a31bacca9bb5db1",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR267",
+    "sourceUrl": "https://sketchfab.com/3d-models/2023-volvo-xc60-recharge-c35ef02fd38b48adadc17f117a4a518c",
+    "inputSha256": "d17e3f5a4ffa1bc1de1b9622c8ada06284b1e5f2d38b4ce3705d007e79bd6e05",
+    "outputSha256": "df786ee225e6052e634ee4d64ff968bde757db74e53068efc19619d3c57f9fcb",
+    "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Separated vertex colours into independent body, glass, lamps and trims. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR269",
+    "sourceUrl": "https://sketchfab.com/3d-models/volkswagen-up-65d0be2f60fe49e6bb7a016efc8e5cb3",
+    "inputSha256": "3b2c8de551f64d1b4dddd7440b8dd54872809298d3d42d116f669ca9d3b17c8b",
+    "outputSha256": "ac89f05933e5b7ced2aa38c019ac9c29704ecf29a796fb06c1a58c62ac9a0b32",
+    "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR270",
+    "sourceUrl": "https://sketchfab.com/3d-models/toyota-sw4-fortuner-379e4180f137480b9a8578e7da9184e2",
+    "inputSha256": "5becf548e63ecd71feb26ad7cd5f142b48dac1324a0d5a65737b405081d2ca34",
+    "outputSha256": "baad3dcaea67b3aeceb219091eb4ee2d764821a4706c28ff27b03b1bfb1e0eef",
+    "operation": "Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR272",
+    "sourceUrl": "https://sketchfab.com/3d-models/ford-corcel-ii-68ebd70c5c8b4d0bb4f613343a926361",
+    "inputSha256": "17920f2716791e5a4af0a2ff42a62d17b2592817fda7c72f898ca8004087d59a",
+    "outputSha256": "e945b53a3729496c74d6b3af8c6f62f7fafe395a1e4838b0419ba26a6f55dc02",
+    "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR273",
+    "sourceUrl": "https://sketchfab.com/3d-models/chevrolet-spin-744aa5e8ca3848b4a0060c2dfe6c3d7b",
+    "inputSha256": "e71689daa110c660ea078259132217e8a778a1b23d34a311cf62922364f32329",
+    "outputSha256": "4c8b07f24c911e7142e444b4e30ef079f31c722001c38b0c4c538556c70f8608",
+    "operation": "Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR274",
+    "sourceUrl": "https://sketchfab.com/3d-models/renault-clio-williams-1dad7e4438c74f3b8bac1ab72acd78ed",
+    "inputSha256": "913c041bdb2ebae9f7bad0ff4a66f149936eb705855e74fefe3e9ffeee45b92c",
+    "outputSha256": "fe8073f9d5d1bb93157a3cb819f5298f8606bcc43a2e8f5c48764e5e9770fc9b",
+    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR275",
+    "sourceUrl": "https://sketchfab.com/3d-models/1994-peugeot-405-glx-facelift-version-b9b69099434c45bdb3265417dd720752",
+    "inputSha256": "5896663a2af9f81d7593702fefb03364e883768c4ae398b724b8b818a102eac8",
+    "outputSha256": "3c10344b99ddc8a628e8fcfa829515ff6875bdc1f9acc6f8278bf6b44d6e5066",
+    "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR278",
+    "sourceUrl": "https://sketchfab.com/3d-models/honda-city-2017-75671276d4da476294202a5dc050a99e",
+    "inputSha256": "5f0ff91d1bde4e80beec3d70113fb99eb5abf88919268a9a5a68a117fc5cf051",
+    "outputSha256": "66cd655f4899e1468341b0f8f871bbdf85082aaec184f24a32ab71063a659822",
+    "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+  },
+  {
+    "id": "CAR279",
+    "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car279.glb",
+    "inputSha256": "1b47c820ff14dad1ceeda293a4f5bb61213d857ad7ec79b6e8240cdd4c44539c",
+    "outputSha256": "538b0a05926265b6542a5b8508b4ae1051a5e4be836e488a7072432123359d1d",
+    "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+  },
+  {
+    "id": "CAR280",
+    "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car280.glb",
+    "inputSha256": "bfeac70d8f8531b253b7b1b1d399a98b3605741cc288821822c29504c05f22a2",
+    "outputSha256": "9e088d03d0f58f5ac6e825cbbec829ce8a62d9206918c1b8e7bb0276d93acef2",
+    "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+  },
+  {
+    "id": "CAR281",
+    "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car281.glb",
+    "inputSha256": "039d99dac4b4917a6670660dd69e91c2cd7337143bcecf4c60e9d561bb0b4fcd",
+    "outputSha256": "59ad995b41e0c5905a88ea75d483a4b728e6f4dc619e6ce0150e8eb24395ccc2",
+    "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+  },
+  {
+    "id": "CAR282",
+    "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car282.glb",
+    "inputSha256": "6f98b4643aecdfd2765cb98330f62797fc01b86cebc9437dd8f978dd96774e17",
+    "outputSha256": "e227cdca9b2e3dd479ce83bb1f0b78f5446742f4abc997ef6f8b40c3953e4c69",
+    "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+  },
+  {
+    "id": "CAR283",
+    "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car283.glb",
+    "inputSha256": "8fe9b04362de717643ceb4ece4ea3a7bb999c849f0823768a91431eeadfa8f3d",
+    "outputSha256": "7a1bddea26234d25244bbb1b8847297e448481bf41aef89d9564289f31eb7ad3",
+    "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+  },
+  {
+    "id": "CAR284",
+    "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car284.glb",
+    "inputSha256": "ef6b033136c00ed81fdc6e28b336de5d4184f9f6bf0cd194f4bc51377a94d62d",
+    "outputSha256": "2ecc617acd3806165973b161f8d96d74c78f4e431414585064da6d9dfb73c948",
+    "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+  },
+  {
+    "id": "CAR305",
+    "sourceUrl": "https://sketchfab.com/3d-models/audi-a3-32-dsg-quattro-type-8p-070e6a27527a433baae83f55a40df536",
+    "inputSha256": "520d96c323f61d6cee52964b986310933e82a62634c036d8d4f241b340d93d17",
+    "outputSha256": "9894993e89ca79a10f918c9bcb5ee001170a49104c0f5e342c811be2eb62d236",
+    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+  },
+  {
+    "id": "CAR306",
+    "sourceUrl": "https://sketchfab.com/3d-models/2022-bmw-x7-m60i-lci-05fe5fcdec714aa7b23b226c0aec51ad",
+    "inputSha256": "5e669566db9c24ca0ee7c0048d82f568236442c7c9228005ece5359a1c816300",
+    "outputSha256": "0148df35f334a2ef2350346af34e09e820dedb5c2037934d54b0cf2cc1feeab7",
+    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies. Separated vertex colours into bodywork, trim and glazing."
+  },
+  {
+    "id": "CAR307",
+    "sourceUrl": "https://sketchfab.com/3d-models/2023-chery-tiggo-8-pro-b8d34fba89ca45918e851eaab3b5b679",
+    "inputSha256": "7fd9cc472f244f2e907223d6e4ea66d2f7a660fe188e8ab9225bb9f3bf3f94d4",
+    "outputSha256": "d6f27b8b7220b8fbd80d1b067a9d98dcaf3ea3bb5ba6945d7fde7c47274521be",
+    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies. Separated vertex colours into bodywork, trim and glazing."
+  },
+  {
+    "id": "CAR308",
+    "sourceUrl": "https://sketchfab.com/3d-models/65-chevy-malibu-170df9c498a84dcea040985871ee4e67",
+    "inputSha256": "ec88b4379506d4529d3dd06b0d3ede5532bfed65a3e600091c13099c87f74c69",
+    "outputSha256": "201f17d2026ddc03d8b5b845434a3572d9e81ee31ed8383d3054ef9dace570a0",
+    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering."
+  },
+  {
+    "id": "CAR309",
+    "sourceUrl": "https://sketchfab.com/3d-models/chevrolet-caprice-station-wagon-1998-ee2fd85ef1994c00b6de0e93a019901b",
+    "inputSha256": "8f8b55a6b93aa4f1048e6184d2909dcbb6c55ca11dd7a80dbbe6addc5ccac9bc",
+    "outputSha256": "75654c0caa3846d459b7160a2878f4ddef8cd815114114a9a1d0399ae830e5cd",
+    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+  },
+  {
+    "id": "CAR310",
+    "sourceUrl": "https://sketchfab.com/3d-models/chevrolet-damas-70f8556e4b3840e7b975f0e000b54757",
+    "inputSha256": "40433d570da784c2f5845c624326645bd552491edf96c7c4fada3af698565d29",
+    "outputSha256": "fe5fdfe3996dff0004f068282824ccdff507e42515019c5ea48e2d87db82eb7f",
+    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+  },
+  {
+    "id": "CAR311",
+    "sourceUrl": "https://sketchfab.com/3d-models/monza-sle-20-77d99ee2ecaf46738f79a747f6a68d04",
+    "inputSha256": "c915e107f45c35c947c2f5e1a527d2462c67b02403e233f760bd239b452ab175",
+    "outputSha256": "7b49971ff37d61a28291f1b53fb66027fc30c08d138fe2f6f1b80124dd923a9b",
+    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+  },
+  {
+    "id": "CAR312",
+    "sourceUrl": "https://sketchfab.com/3d-models/chevrolet-onix-bfd798c2695847b28ab681d42abc7056",
+    "inputSha256": "8faed44393614842117e5bbab1b2510252a86dd8fb756066e97e4d550a001086",
+    "outputSha256": "40043802335e730740448fa2ff642d200386a8a7a56f65c861db48069b67fde7",
+    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+  },
+  {
+    "id": "CAR313",
+    "sourceUrl": "https://sketchfab.com/3d-models/citroen-picasso-3d-model-2fbf653e4e6c438b95a290928137cf9d",
+    "inputSha256": "a6d51afc250d812c06ce336c87d3644e287f3e410857bf68c42a70a3bc1de1ec",
+    "outputSha256": "5e980ffeeb07c32340ae93523eba819d1d4586e7a5d9fadbd80ccea6eb03b20e",
+    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+  },
+  {
+    "id": "CAR314",
+    "sourceUrl": "https://sketchfab.com/3d-models/1999-citroen-xsara-picasso-5d5d0e7172d94a43ab43be4139f98f14",
+    "inputSha256": "4b3524b9af28e7e04523eb9197af49bc68964b78a071f63d7af8c4cc925180c7",
+    "outputSha256": "2f5a6523610c89bf2c6c2202448a11c89754fe3bc0cb80694dcf57b42f24b5d8",
+    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies. Separated vertex colours into bodywork, trim and glazing."
+  },
+  {
+    "id": "CAR315",
+    "sourceUrl": "https://sketchfab.com/3d-models/dodge-journey-205306cc98384cd790303f4a15c1e77e",
+    "inputSha256": "401e263c6dfbfaf8a32fd3c26cc2f3cea7e663bab69a83f8c680a52e749c57a5",
+    "outputSha256": "8942bc25225f4b8c71a53596c0faffaaa54b2b46b529c9abc7efc895415f5163",
+    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+  },
+  {
+    "id": "CAR316",
+    "sourceUrl": "https://sketchfab.com/3d-models/fiat-linea-3503e4b22af7448392c646c70fecce56",
+    "inputSha256": "c19bb2e4b510a8918283a5142e90ba5ba32fc88cebe37b68dcc635956f22c5d1",
+    "outputSha256": "0456ba5a6af471713e019a364c70ab7e438c20df253e5ba12e8f24a38946e397",
+    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+  },
+  {
+    "id": "CAR317",
+    "sourceUrl": "https://sketchfab.com/3d-models/1993-fiat-punto-a2b575c5ce5c428a8b19490f6c1c7332",
+    "inputSha256": "9299b0100e0130b133b9a5738b0b5415fd1ebc9e119b200f8e132d031bf6de03",
+    "outputSha256": "afd832993451848dbf6634781e7412a6ab8eba50781db7bf1215d563cf9954eb",
+    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+  },
+  {
+    "id": "CAR318",
+    "sourceUrl": "https://sketchfab.com/3d-models/fiat-tipo-7de9eb68ea394345931041ffd6b656a5",
+    "inputSha256": "4c97b6a31b636e78c7cdcb2fb9e6d6200ac0f097b4d3d77086d3bc450fcabcf6",
+    "outputSha256": "54e9dbb39086cf3501713a2e6bd32159e6ecf4348b36defd4f2b3c2e3dcaa3b9",
+    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+  },
+  {
+    "id": "CAR319",
+    "sourceUrl": "https://sketchfab.com/3d-models/ford-fiesta-mk5-f3a9d5d1fc9142d297f8d3c4d9b91431",
+    "inputSha256": "c2bf5f20ad7a0437dcc0fa42be6b8b408a32b7f1716fd76f9dbdca9a3af41d36",
+    "outputSha256": "e635fb5cc67e9c7afbaa548dc7fbec7b69b6805a5f8706c802915d5ad6083054",
+    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+  },
+  {
+    "id": "CAR320",
+    "sourceUrl": "https://sketchfab.com/3d-models/ford-focus-sedan-ed2e9355b8a64e6a8700973df1a5b8f0",
+    "inputSha256": "5fa8ef049173baacd7484a2513d208225fb8fe760e24841ee65d235e1e343124",
+    "outputSha256": "b4a373916c0eca621e1471415e30caf07e26f1404acb64f335e40a233d5782a5",
+    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+  },
+  {
+    "id": "CAR321",
+    "sourceUrl": "https://sketchfab.com/3d-models/ford-landau-ltd-1980-7eead8610ebc4f3eb0d37d78a1eb2013",
+    "inputSha256": "c04286117392f1286214a3469e356d793bdc486d8fabf55ce27f67e0160d4e51",
+    "outputSha256": "f63b72c9df44dcc1cb72d68475258183bcb1c793c908f3f1b63e48284310bde1",
+    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+  },
+  {
+    "id": "CAR322",
+    "sourceUrl": "https://sketchfab.com/3d-models/ford-model-t-v2-downloadable-028ff3c03a284216801eb05623c5b2a3",
+    "inputSha256": "9e6a205790650fdcac124ca4024ee43601b491bb47c0ce16f5581433858c7457",
+    "outputSha256": "2a4eddf3bff8a2e5d26e089529593b82a322125c2c480d6719f7d6986b8d6c2b",
+    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering."
+  },
+  {
+    "id": "CAR323",
+    "sourceUrl": "https://sketchfab.com/3d-models/2023-honda-hr-v-74e6be24a94949868ea19df8c8b2e5b0",
+    "inputSha256": "de0b9bf53b7e8d699bfecfe4489aa0a6c2f9a0e8dae5a2e596747712e9acffd7",
+    "outputSha256": "1bd0f0ef62ac2aea4ac85290889219ad44eeeb22feec51e9cc6638217ab1a8aa",
+    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+  },
+  {
+    "id": "CAR324",
+    "sourceUrl": "https://sketchfab.com/3d-models/2023-honda-wr-vrs-7a93db5cac864d92b3656c677416be22",
+    "inputSha256": "b807782672f601a7ec12b5799836c0e276cb465ac552325a675f86ade9559635",
+    "outputSha256": "1a62a14b88702a7a3fbdce09cf555eb3ac83527a6b7e8736a5cf3511509f6f4d",
+    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering."
+  },
+  {
+    "id": "CAR325",
+    "sourceUrl": "https://sketchfab.com/3d-models/2009-hyundai-azera-711b67ea05f9441a863dce4badaca660",
+    "inputSha256": "d3155d48de8634a7bc149249794f225d107654b1177ae438eeaa1a521e19f3ca",
+    "outputSha256": "e13eab9c1e68f8a6999cf2b854ec8c752e658fb4ef7e8f43f2adf675708beb0b",
+    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+  },
+  {
+    "id": "CAR326",
+    "sourceUrl": "https://sketchfab.com/3d-models/hyundai-hb20-30ae986eac7b4e7d8d4980d41c189735",
+    "inputSha256": "7e4218b46e6c7d9216325acfc70f3f42a34bf582baaa5a46008598fb72315c58",
+    "outputSha256": "1e0ca748965d46d0422ec6aa5c3115b25b12a8e239e82edc70d46b8f355227d6",
+    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+  },
+  {
+    "id": "CAR327",
+    "sourceUrl": "https://sketchfab.com/3d-models/jac-j3-all-black-car-a44f33e047b645c0a164e06f4ca4e24c",
+    "inputSha256": "324ef12fb2a4dcbfdd21acdd617b93fd6b2a89af0a418f0fdb7944313d20def8",
+    "outputSha256": "39f11ef51dcce4a5a4d6ea077461c5221fc6a9c6e79013a1d5519b0a22fc8255",
+    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+  },
+  {
+    "id": "CAR328",
+    "sourceUrl": "https://sketchfab.com/3d-models/2000-jaguar-xj-sport-x308-xj8-192011ef37994e8ca2f09cd1d73ca166",
+    "inputSha256": "95d7036f410d1fdbce790c73504d3c0082a3e8728e9455ee69ebaea8c079bbde",
+    "outputSha256": "ca7764281f6501f35f1b4c89ecc6d69ca6b49079aad96498b5f0f4cd6652319e",
+    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+  },
+  {
+    "id": "CAR329",
+    "sourceUrl": "https://sketchfab.com/3d-models/jeep-kj-renegade-painted-13c4d0fbbfb542c0b0614459d2f12324",
+    "inputSha256": "da8137fc7a8dbe82db4a652f3ed9dfc2fcf92fccf08254c83de841eeca54bece",
+    "outputSha256": "133f00ee380615d2e15ec0e020e9392f29484770b2ad06e034295f6c20bcc32b",
+    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+  },
+  {
+    "id": "CAR330",
+    "sourceUrl": "https://sketchfab.com/3d-models/lada-2107-31201f80892b404a8e49c272490a664c",
+    "inputSha256": "598fc7dc8f9d26cf9eab6c1dd72695bd5458a9cbcc1eed1fd87d3d0ad6178484",
+    "outputSha256": "9b1f22cfb0f7644e5f260bfec6d044da2ea05c30fa831e2f42f34e1ab9aaada4",
+    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+  },
+  {
+    "id": "CAR331",
+    "sourceUrl": "https://sketchfab.com/3d-models/land-rover-defender-110-5773ec04488b46148816b5f7a9f3f44f",
+    "inputSha256": "3e90ec557c2248c1d84e20ba625a3e440009ebb4e86d251285351aa112185caf",
+    "outputSha256": "f4e64e5a5713509e9760111a6c432037012b9c5d09bedbaade262bb2fa034515",
+    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+  },
+  {
+    "id": "CAR332",
+    "sourceUrl": "https://sketchfab.com/3d-models/land-rover-range-rover-sport-svr-5462d65acb0e4dca8c20da82360261db",
+    "inputSha256": "69f90ee46ad534f9876eb9a385691f13289e2f121e320111c76ea9cdef9fa933",
+    "outputSha256": "45603c89e6b79d742a344aa286d38fa3a16d298fd2a61328a19765cd8486009a",
+    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+  },
+  {
+    "id": "CAR333",
+    "sourceUrl": "https://sketchfab.com/3d-models/land-rover-range-rover-velar-494c03e056674423a8ca2e2af0c01eef",
+    "inputSha256": "7540a43571fe19bc7cb6b351b23dcf0e48f38f39321de3e8492cde4fc69d5bdc",
+    "outputSha256": "26170613f0ef8954e385977bfda2be32017e323a41676a4b887502a71e94e372",
+    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+  },
+  {
+    "id": "CAR334",
+    "sourceUrl": "https://sketchfab.com/3d-models/lincoln-continental-mark-v-09587fee473d4b07ac7f10d2a65b47c4",
+    "inputSha256": "2bc311db87676a4202a6db8c05af4b3bf3f95ea65a33cbe5dc6438ee8806df1f",
+    "outputSha256": "d944a5a3f668e6ee32191ee5b4165cd5c23500b25f8d8ca097a3c96268a478d5",
+    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering."
+  },
+  {
+    "id": "CAR335",
+    "sourceUrl": "https://sketchfab.com/3d-models/2017-mini-countryman-8d5fd459a54d4a529c2be4c7ac444b01",
+    "inputSha256": "4c023839ba9948707a9c294e48ba039ea488e02de8570ea8b4da2dcf127d6b5b",
+    "outputSha256": "69475e9ec47058ae4ced578fa71c710598d2d2b68bb7587f9bde8f5a5dc0fee8",
+    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+  },
+  {
+    "id": "CAR336",
+    "sourceUrl": "https://sketchfab.com/3d-models/mitsubishi-l200-372e50454f3246239a5a1551f839f862",
+    "inputSha256": "57758791514a4a5fc235b1f161db65d03fa6b36f799553be7106bdc49e7f54a1",
+    "outputSha256": "6b3a492e6214d8b7c3981ca654d1e0c0adf2d71a006803d1972b007a9f698245",
+    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+  },
+  {
+    "id": "CAR337",
+    "sourceUrl": "https://sketchfab.com/3d-models/mitsubishi-pajero-1998-4x4-335c7377813a4ff682a3e5d7a676852a",
+    "inputSha256": "d0548814e1ae46e2d8cb9fd892c4fa6b7f0bb2c8dfe0590b93e0ba7da2daf2ec",
+    "outputSha256": "7e7d2b124b72fe4a5e3e566e9b4c282a072d31c4c7f4df0f9244656c02caa6c3",
+    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+  },
+  {
+    "id": "CAR338",
+    "sourceUrl": "https://sketchfab.com/3d-models/nissan-sentra-b17-4e261bd2d93a438ebdabf8cc6b41cf58",
+    "inputSha256": "fce78f045356b597862464515c755e1245e20a1db7ffab5b3403eda06761cfff",
+    "outputSha256": "e15be5e6315d00f988d366a2ce6e3fbc490db14f452e7202b9078dbf8c53c828",
+    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+  },
+  {
+    "id": "CAR339",
+    "sourceUrl": "https://sketchfab.com/3d-models/2011-nissan-tiida-hatchback-c5967683515b415583e871b290c6f5b8",
+    "inputSha256": "7403e64dfbc5e6db87db923c7422d239fbd8b01ce1469f1b7fd3ec1cd27beee4",
+    "outputSha256": "de1376f0ee3aa149add6a0b21754a4d70f3311663ba4d116c473500d5b05ce9e",
+    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+  },
+  {
+    "id": "CAR340",
+    "sourceUrl": "https://sketchfab.com/3d-models/1958-pontiac-bonneville-hardtop-409f32dbd8a1482db928a5610aa21274",
+    "inputSha256": "364a8347941e18b2b416bfbc3ee5c07a093c7ab28f435dd9aadc5d8d34ba789f",
+    "outputSha256": "e66a2cafdf7284ef1dc2f08e5ba6c220e42c049a37b951f029bca032bca43231",
+    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering."
+  },
+  {
+    "id": "CAR341",
+    "sourceUrl": "https://sketchfab.com/3d-models/renault-broadway-6cb18fbc481742328e71a59ed5303e62",
+    "inputSha256": "6b72046c51cd18d89a04aeb05992b778be20d8e59098f29b4a8815aaf05f0971",
+    "outputSha256": "4e39989bd841e00e8707c60c8bb838f051c6c7218148e82837b5d0cdbb8e4fff",
+    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+  },
+  {
+    "id": "CAR342",
+    "sourceUrl": "https://sketchfab.com/3d-models/renault-logan-f5ae16799df040d88ad155fb3fc7aacb",
+    "inputSha256": "2aa5b3c370a8745683bb6ed95d25abaf7d96a43206de2797fb52f6ea1f625cb5",
+    "outputSha256": "586456a56911cb1d2ff0654cbcf31323c1b049b60aaafdca5bb5c742ca84dbb2",
+    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+  },
+  {
+    "id": "CAR343",
+    "sourceUrl": "https://sketchfab.com/3d-models/renault-twingo-a96fb412e30f450c864f74e2124ac2de",
+    "inputSha256": "d80e380c09c9b50aa6808b84327377fa3b755e8b5c8ed98f62e2ded4ff3aee47",
+    "outputSha256": "b4131936d0cc76ad523c1a1bf34c2ab33e753626362a1122e8542ab8aa323e03",
+    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+  },
+  {
+    "id": "CAR344",
+    "sourceUrl": "https://sketchfab.com/3d-models/toyota-corolla-cross-cc503d26ea694dce85e7d0f1491b0e30",
+    "inputSha256": "bbafded5432913132a62211f3a564de4a54f9a12caf5bc634029b0e51acb8873",
+    "outputSha256": "84e95af7740303320e74a687b9e1fe7cbf6c2d48be412517a40cb0f1c5406886",
+    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering."
+  },
+  {
+    "id": "CAR345",
+    "sourceUrl": "https://sketchfab.com/3d-models/volswagen-apollo-gsl-ford-verona-93426b6c81584b2289a5e834eb9d4953",
+    "inputSha256": "ec1f0da630bfcd56bd58023f3fcfe6525578ccf0187a7cb572f33b51d271732a",
+    "outputSha256": "1b5dd14b705da4c9e9f4c3178fab792df1aa88b5ece8f60dc5e67943dcb19fcd",
+    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+  },
+  {
+    "id": "CAR346",
+    "sourceUrl": "https://sketchfab.com/3d-models/volkswagen-saveiro-2830cd9a0fab4d7db1102ca5b3d96580",
+    "inputSha256": "3ed5979b9fed7d016e9eaa38ef7555b5dc882dd1a68317ddbb8e32825c327e37",
+    "outputSha256": "de20e1a7235625a1fb0994dca82c1c21fcc6615794586b735536af2f63a480e9",
+    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+  },
+  {
+    "id": "CAR347",
+    "sourceUrl": "https://sketchfab.com/3d-models/volvo-pv654-sedan-free-v2-65f8f21ef0824e62b9fe36d17ebd8b99",
+    "inputSha256": "6d079b297c1521c6fd314eeb07722c060635cccf75b728f012f8d7d50690182c",
+    "outputSha256": "7f20add3b6c62d945abc9aec959042c64c8e54368154108664bca1227af40f3e",
+    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering."
+  },
+  {
+    "id": "CAR348",
+    "sourceUrl": "https://sketchfab.com/3d-models/2003-volvo-s60-r-79fc4c851bb64c18a5adc92e9330b626",
+    "inputSha256": "e9ec0afc21d89737410c0be39fb601348c252d7018dc1e7600b1e7015177814c",
+    "outputSha256": "92877cba1ce3a10dde68961d179229ca341156a6e2fc508adec2e5c9bef220f7",
+    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+  },
+  {
+    "id": "CAR349",
+    "sourceUrl": "https://sketchfab.com/3d-models/1995-volvo-v40-touring-6e53093cad6b462ca3fd5366c8743c67",
+    "inputSha256": "819c085180fb7270060cbc54272f08c45f1ecece0d73fcb60449cbd109061a85",
+    "outputSha256": "a5fe7f7c9dc01d37dde9f8a9c080323ed19c09b6e3fc05dd6724a04783c51749",
+    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+  },
+  {
+    "id": "CAR285",
+    "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car285.glb",
+    "inputSha256": "c9e3ef61695c3e62efe2e8eb5a1ef5e0f1aade0333638cc6ae2179f0ddf43e1a",
+    "outputSha256": "754499ba808bbca1c01aa6745395da247c795683c68780a7f7862ab89d95273c",
+    "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+  },
+  {
+    "id": "CAR286",
+    "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car286.glb",
+    "inputSha256": "2d87cd9150731b60f1e66348c90095919d04dff5bfca8780cd46d95424e42ada",
+    "outputSha256": "6a28a88b33a05c2b909e2a850c8441d5dedf551e9f79bb9f891f6a52135b373a",
+    "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+  },
+  {
+    "id": "CAR287",
+    "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car287.glb",
+    "inputSha256": "bfa1a23867854ce9cbccd4f6dc07d214559e65ef50a02c3097b503c891c93f30",
+    "outputSha256": "73472e174ece6d0934b14a0f64b1178f6fd236be7edb86803c081abc93cab0fb",
+    "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+  },
+  {
+    "id": "CAR288",
+    "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car288.glb",
+    "inputSha256": "a7cad95e26ad31fd82b2834622a469c9432e89885a5e4954e2bcf368fcb7e5ff",
+    "outputSha256": "ac23f89f89fde04bec81db5cdc3be3cbe3378779cc154a6bb62b8f896d0e781b",
+    "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+  },
+  {
+    "id": "CAR289",
+    "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car289.glb",
+    "inputSha256": "847418513fba9e0736749a9f47bade5ea5fc58babdb30e5261b9897d75b29b6a",
+    "outputSha256": "449602fa3f76c26b42d973d2c49fb1253fbfcdfeff355a1336636c66357892d8",
+    "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+  },
+  {
+    "id": "CAR290",
+    "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car290.glb",
+    "inputSha256": "2bbdcf8f7ef236d0667a2f383ec2928db693fcb82556218eb8afbb865134fcbb",
+    "outputSha256": "a5bf29e867d8af92b4b6533dad845bb4fbc03da18e0b926cdb17a5a08349d4a8",
+    "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+  },
+  {
+    "id": "CAR291",
+    "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car291.glb",
+    "inputSha256": "df9a4695e719ca3e9916dfdccbb0622069ff1155f76bd68b1ab6a22779b8bffa",
+    "outputSha256": "9a5309ee138e9a4480096d7eeb96677f1b2ec6e9b331b09f8a8b76a7cae547f1",
+    "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+  },
+  {
+    "id": "CAR292",
+    "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car292.glb",
+    "inputSha256": "18abe090c4adb6372e9e3d7c9385eb8a2d447f35682762b1e161b99d6335a6d1",
+    "outputSha256": "f295d07527f73912fc8735b1114752860a2afb4e59f5a35029a07dee5a4581fc",
+    "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+  },
+  {
+    "id": "CAR293",
+    "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car293.glb",
+    "inputSha256": "665cea495131d53f46e2764f784c225a9a4b589fe418c007211f04d10fbd0164",
+    "outputSha256": "14bf67a019ae373d14734fee39bad07da1ef9459f95dec4a0bd1817f7d8e10a3",
+    "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+  },
+  {
+    "id": "CAR294",
+    "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car294.glb",
+    "inputSha256": "ecdc347c48b842ec33ea05d178b7797f88e3bd77e2a1d57eb98621e4c1fae8c4",
+    "outputSha256": "a753be78ae244acf69a91f615c82a8a146e39175775845516c966d27faf6e2fe",
+    "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+  },
+  {
+    "id": "CAR295",
+    "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car295.glb",
+    "inputSha256": "38d2370fb467d30da50c568665e62db31b4abdc9a0efe859b04c9d8491e8eeae",
+    "outputSha256": "1e74acf06d170566101aaf0ab33c6cb68a65da92d660e5627a5d1de2fca2f869",
+    "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+  },
+  {
+    "id": "CAR296",
+    "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car296.glb",
+    "inputSha256": "5d26d406310d431e910da844eee72454ecfe4649c5ce7dbe99e6aa548d557c0f",
+    "outputSha256": "e587219bdccd975c374d5e0310659311a0e6b687927c7e953af5dbd4f4ad0f35",
+    "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+  },
+  {
+    "id": "CAR297",
+    "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car297.glb",
+    "inputSha256": "f84e2c3c50ef185f4d50e37954fc602816abcced6adf844e4424cbae36135c0b",
+    "outputSha256": "1a1be5418f9938d8ffcaae94f5e886b0733639a40de8e927a34a163c32e42474",
+    "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+  },
+  {
+    "id": "CAR298",
+    "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car298.glb",
+    "inputSha256": "1470e52db19553dc03f7d179018e57737435d124d0a0818f11a440de1aab6189",
+    "outputSha256": "c60861ead6adcb491b3349b2c6c4fa08ace82a965e154fcba3e720b2024b4637",
+    "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+  },
+  {
+    "id": "CAR299",
+    "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car299.glb",
+    "inputSha256": "b7f5fce47d48f1ea59caa236e7c1f9017403d9e332f3c37531a548f5e5409760",
+    "outputSha256": "89fabc39ef8aa4d206dc9d1bd18b5fe1e64e4b867cd37942ddd9ec9d79933674",
+    "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+  },
+  {
+    "id": "CAR300",
+    "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car300.glb",
+    "inputSha256": "51141f43b4ab844789bfdd2fa51d16f83e28665173c3c7ff1f347aab24be6ee4",
+    "outputSha256": "5c42a7b74952c943b75f8ee8264000e4b30ebe4ee2916b3955d1e5026fda428a",
+    "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+  },
+  {
+    "id": "CAR301",
+    "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car301.glb",
+    "inputSha256": "474acb31211880bc7560f09833c4083091716673e27c9167282753945c8e5400",
+    "outputSha256": "7acdc9e4070212365c67dc8f5ca5176193edda8c3160ebd3833b89eb6df862e7",
+    "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+  },
+  {
+    "id": "CAR302",
+    "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car302.glb",
+    "inputSha256": "0b4f558434efa3b62ebccec065519c15b430635f0e60ee761c4119457a280aa1",
+    "outputSha256": "829b95b22e69f2dee797de89781a90b004ed190e0ec8eb257d7e5bc8c7fa0e16",
+    "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+  },
+  {
+    "id": "CAR303",
+    "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car303.glb",
+    "inputSha256": "66eca6c864ee82cab64a6738493bfa320bc8fc867f82cf883f36a1bb87f35651",
+    "outputSha256": "1a8dcdbb7c0e218b3ef491efec04197f27dbcacf2f6b55cccb118c0fdc08c7de",
+    "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+  },
+  {
+    "id": "CAR304",
+    "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car304.glb",
+    "inputSha256": "ca131ebc0631a5234d8b35943be93f1082567a618fbb3fa6be3cad045c5e6f22",
+    "outputSha256": "0474e8d502517c2144657850c0f4128a29eb1cb6335a070da4a6f0717ffd20f5",
+    "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
   }
 ]

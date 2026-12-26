@@ -1,4 +1,6 @@
 {
   "prompt": "Origin: programmatic Three.js model render. Rendered from the independently credited model CAR266. David_Holiday; CC BY 4.0. https://sketchfab.com/3d-models/toyota-hilux-2007-0234ebed01ee4b87affed0e58673247e",
-  "createdAt": "2026-12-13T12:44:06.591Z"
+  "createdAt": "2026-12-26T11:39:03.340Z",
+  "renderer": "CarTown Three.js / top",
+  "modelSha256": "4d54e5619ef974dada6347338bb40fe5716ce952765809c38a31bacca9bb5db1"
 }

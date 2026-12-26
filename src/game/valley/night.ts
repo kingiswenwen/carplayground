@@ -1,6 +1,8 @@
+import {clue, friendNames, friendCues} from '../../domain/experiments';
 import * as T from 'three';
 import {World, type Pose, type Gesture, type Screen} from './world';
 import {group, PI, cos, sin, vec, abs, damp, max, min, clamp, hypot, TAU, ivory} from './kit';
+import {moonlight} from './outing';
 import {friend, badge} from './friends';
 import {Garden, landscape, treeLine, fence} from './meadow';
 import {player} from './motor';
@@ -17,6 +19,7 @@ export async function night(w: World) {
     light = finish(0xfff2bb, 0.341, 0.147);
   light.emissive.set(0xffc864);
   light.emissiveIntensity = 1.782;
+  moonlight(w);
   const lodge = cottage(k, scene, -6.175, -7.112);
   lodge.rotation.y = 0.347;
   for (const s of [-1, 1]) {
@@ -67,7 +70,13 @@ export async function night(w: World) {
   const seen = new Set<number>(
     Array.isArray(data.seen) ? data.seen.filter((i) => Number.isInteger(i) && i >= 0 && i < 3) : [],
   );
-  const friends = (['rabbit', 'bear', 'duck'] as const).map((type, i) => {
+  const order = friendNames.map((_, i) => (i + w.round) % 3);
+  const showFriends = () => w.clues(...order.map((kind, i) => clue(friendNames[kind], seen.has(i))));
+  if (seen.size === 3 && !w.story) seen.clear();
+  showFriends();
+  if (seen.size) w.cb.coach(seen.size === 3 ? 'foundAll' : seen.size === 2 ? 'foundTwo' : 'foundOne');
+  const friends = order.map((kind, i) => {
+    const type = friendNames[kind];
     const a = friend(k, scene, type),
       x = (i - 1) * 4.107,
       z = i === 1 ? -2.937 : -0.647;
@@ -84,7 +93,14 @@ export async function night(w: World) {
     const lamp = new T.PointLight(0xffd781, 0, 3, 1.612);
     lamp.position.set(x + 0.04, 2.013, z + 0.681);
     scene.add(lamp);
-    return {a, x, z, star, halo, lamp};
+    const blind = group(scene, x, 0.05, z);
+    for (let j = -1; j < 2; j++) {
+      k.ball(blind, j * 0.45, 0.52, 0, 0.59, j === 0 ? 0.86 : 0.61, 0.58, 0x4d8551);
+      k.ball(blind, j * 0.47, 0.8, 0.48, 0.085, 0.085, 0.085, gold);
+    }
+    k.bake(blind);
+    blind.visible = false;
+    return {a, x, z, star, halo, lamp, blind};
   });
   trees.finish();
   const truck = await player(w, 0.814);
@@ -118,6 +134,42 @@ export async function night(w: World) {
     dir = vec();
   const focus = vec(w.read('fx', 1.526, -6.17, 6.17), 0.723, w.read('fz', 0.762, -4.3, 1.91));
   const target = focus.clone();
+  let remembering = false;
+  const uncover = (i: number) => {
+    if (!remembering) return;
+    const first = seen.values().next().value;
+    if (first === i) {
+      remembering = false;
+      w.cb.coach('rightFriend');
+      showFriends();
+      w.cb.ring('snap');
+    } else {
+      const peek = friends[i];
+      peek.blind.visible = false;
+      peek.a.root.visible = true;
+      w.cb.coach('wrongFriend');
+      w.later(1.4, () => {
+        if (remembering) {
+          peek.a.root.visible = false;
+          peek.blind.visible = true;
+          w.invalidate(true);
+        }
+      });
+    }
+    w.moved();
+  };
+  w.experiment = () => {
+    const first = seen.values().next().value;
+    if (remembering || first === undefined || seen.size < 3) return;
+    remembering = true;
+    for (const item of friends) {
+      item.a.root.visible = false;
+      item.blind.visible = true;
+    }
+    w.clues(clue(friendNames[order[first]]));
+    w.cb.coach('tryRecall');
+    w.moved();
+  };
   let next = -1,
     active = false;
   const pointAt = (v: T.Vector3) => {
@@ -137,12 +189,14 @@ export async function night(w: World) {
       }
     }
     if (cand < 0) pointAt(w.ground(p, 0.827));
-    else pointAt(friends[cand].a.root.position);
+    else {
+      if (!remembering && seen.has(cand) && seen.size < 3) w.cb.coach('stillHidden');
+      pointAt(friends[cand].a.root.position);
+    }
   };
   const move = (e: Gesture) => aim(e.p);
   const toggle = () => {
-    const n = friends.findIndex((_, i) => !seen.has(i));
-    next = n < 0 ? (next + 1) % 3 : n;
+    next = (next + 1) % 3;
     pointAt(friends[next].a.root.position);
     w.cb.ring('tap');
   };
@@ -168,12 +222,29 @@ export async function night(w: World) {
   friends.forEach(({a}, i) =>
     w.bind({
       id: 'friend' + i,
-      label: '照亮' + ['小兔', '小熊', '鸭宝宝'][i],
+      label: '照亮' + ['小兔', '小熊', '鸭宝宝'][order[i]],
       object: a.root,
       local: [0, 1.1, 0],
       radius: 35,
-      tap: () => pointAt(a.root.position),
+      tap: () => {
+        if (!remembering && seen.has(i) && seen.size < 3) w.cb.coach('stillHidden');
+        pointAt(a.root.position);
+      },
       move,
+    }),
+  );
+  friends.forEach(({blind, a}, i) =>
+    w.bind({
+      id: 'bush' + i,
+      object: blind,
+      local: [0, 0.75, 0],
+      label: '找一找第' + (i + 1) + '个树丛',
+      radius: 40,
+      priority: 3,
+      tap: () => {
+        pointAt(a.root.position);
+        uncover(i);
+      },
     }),
   );
   w.floorTap = aim;
@@ -183,7 +254,7 @@ export async function night(w: World) {
   w.cameraPose = (): Pose =>
     w.portrait
       ? [max(18.84, 17.316 / w.aspect), -0.12, 0.693, 0, 0.981, 1.014]
-      : w.fit([15.758, 0.065, 0.512, 0, 1.066, 0.531], 1.471);
+      : w.fit([16.743, 0.093, 0.409, 0, 1.317, 0.636], 1.471);
   w.update((t, dt) => {
     const d = focus.distanceTo(target);
     if (d > 0.003) {
@@ -209,13 +280,20 @@ export async function night(w: World) {
         Math.hypot(x - focus.x, z - focus.z) < 1.163 &&
         !seen.has(i)
       ) {
+        w.remember(friendCues[order[i]]);
         seen.add(i);
+        showFriends();
         w.cb.ring('tap');
-        w.say('找到了一位朋友');
+        w.cb.coach(seen.size === 1 ? 'foundOne' : seen.size === 2 ? 'foundTwo' : 'foundAll');
+        w.say(`找到了 ${seen.size} 位，还藏着 ${3 - seen.size} 位`);
         w.moved();
         if (seen.size === 3) w.done('三位朋友都找到了');
       }
-      const found = seen.has(i);
+      if (!remembering) {
+        a.root.visible = true;
+        friends[i].blind.visible = false;
+      }
+      const found = seen.has(i) && !remembering;
       star.visible = found;
       star.position.y = 2.364 + 0.087 * sin(t * 2.45 + (i * TAU) / 3);
       halo.visible = !found;
@@ -223,6 +301,12 @@ export async function night(w: World) {
       lamp.intensity = damp(lamp.intensity, found ? 3.6 : 0, 11, dt);
       a.animate(t, found, false, w.quiet);
     });
-    Object.assign(w.data, {seen: [...seen], x: +focus.x.toFixed(2), z: +focus.z.toFixed(2)});
+    Object.assign(w.data, {
+      friends: order,
+      remembering,
+      seen: [...seen],
+      x: +focus.x.toFixed(2),
+      z: +focus.z.toFixed(2),
+    });
   });
 }

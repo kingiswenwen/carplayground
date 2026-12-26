@@ -1,7 +1,12 @@
 import * as T from 'three';
 import {group, Kit, sin, PI, TAU, cos, ivory, scarlet, gold, fir} from './kit';
 export type Animal = 'bear' | 'rabbit' | 'duck';
-export function friend(k: Kit, parent: T.Object3D, type: Animal = 'bear') {
+export function friend(
+  k: Kit,
+  parent: T.Object3D,
+  type: Animal = 'bear',
+  hat?: 'driver' | 'engineer' | 'chef' | 'rain' | 'hiker',
+) {
   const {ball, ring, box, pipe} = k;
   const host = group(parent),
     body = group(host),
@@ -72,6 +77,50 @@ export function friend(k: Kit, parent: T.Object3D, type: Animal = 'bear') {
     if (!duck)
       ball(face, 0.33 * s, -0.068, 0.34, 0.068, 0.043, 0.018, rabbit ? 0xffb599 : 0xc07040).rotation.y =
         0.63 * s;
+  }
+  if (hat) {
+    const top = group(head, -0.042, 0.348, 0.031);
+    top.rotation.z = 0.123;
+    const color =
+      hat === 'chef' ? ivory : hat === 'driver' ? 0x1a7478 : hat === 'hiker' ? 0xe76527 : 0xffbb21;
+    const cap = k.finish(color, 0.462, 0.074);
+    if (hat === 'chef') {
+      k.cyl(top, 0, 0.079, 0, 0.351, 0.243, ivory);
+      for (let i = -1; i <= 1; i++)
+        ball(top, i * 0.201, 0.242 + (i ? 0 : 0.064), 0, 0.229, 0.182, 0.276, ivory);
+      k.cyl(top, 0, 0.017, 0, 0.359, 0.053, scarlet);
+    } else {
+      const panel = k.put(
+        top,
+        k.define('cap', () => new T.SphereGeometry(0.387, 26, 12, 0, TAU, 0, PI * 0.49)),
+        cap,
+      );
+      panel.scale.set(1.014, hat === 'engineer' ? 0.881 : 0.659, 1.016);
+      k.cyl(top, 0, 0, 0, 0.398, 0.072, cap, 0, 0, 0, 0.39, 24);
+      if (hat === 'rain' || hat === 'hiker') k.cyl(top, 0, -0.042, 0, 0.576, 0.086, cap, 0, 0, 0, 0.398);
+      else ball(top, 0, -0.031, 0.269, 0.391, 0.044, 0.313, cap).rotation.x = 0.091;
+      if (hat === 'engineer') {
+        for (let j = -1; j <= 1; j++) ball(top, j * 0.101, 0.184, 0, 0.037, 0.166, 0.32, cap);
+      } else {
+        ball(top, 0, 0.265, 0, 0.061, 0.044, 0.061, k.finish(gold, 0.357));
+        k.cyl(top, 0, 0.053, 0, 0.397, 0.031, ivory, 0, 0, 0, 0.389);
+      }
+      k.cyl(top, 0, 0.125, 0.364, 0.092, 0.043, hat === 'driver' ? gold : 0x176584, PI / 2, 0, 0, 0.089, 17);
+      badge(k, top, 0, 0.133, 0.391, 'star', ivory, 0.146);
+    }
+  }
+  if (!duck) {
+    for (const s of [-1, 1]) {
+      ball(body, s * 0.159, 0.733, 0.362, 0.027, 0.029, 0.032, scarf);
+      for (let j = 0; j < 3; j++)
+        ball(paws[s > 0 ? 1 : 0], (j - 1) * 0.059, -0.368, 0.152, 0.033, 0.041, 0.021, belly, false);
+    }
+    ring(body, 0, 0.938, 0, 0.368, 0.017, ivory, PI / 2);
+  } else {
+    for (const s of [-1, 1]) {
+      ball(head, s * 0.086, -0.069, 0.572, 0.018, 0.012, 0.013, 0x81401a, false);
+      ball(face, s * 0.359, -0.074, 0.324, 0.073, 0.044, 0.028, 0xff9f43);
+    }
   }
   k.bake(head);
   return {

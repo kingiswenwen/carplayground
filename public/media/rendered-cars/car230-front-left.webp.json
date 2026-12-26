@@ -1,4 +1,6 @@
 {
   "prompt": "Origin: programmatic Three.js model render. Rendered from the independently credited model CAR230. slowpoly; CC BY 4.0. https://sketchfab.com/3d-models/kia-soul-2023-a29232f2dcba4424a8d62e5bf1474bc1",
-  "createdAt": "2026-12-13T12:40:08.039Z"
+  "createdAt": "2026-12-26T11:38:01.653Z",
+  "renderer": "CarTown frameMiniature",
+  "modelSha256": "1f739de1906a7f672c10b5f9d4ea13c12f13847b04c72819a8d8d1fd9fc03bca"
 }

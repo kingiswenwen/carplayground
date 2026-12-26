@@ -1,10 +1,14 @@
+import {gardenCue, tripCues} from '../../domain/scene-voice';
+import {question} from '../../domain/discovery';
+import {cargoPlan, clue} from '../../domain/experiments';
 import * as T from 'three';
 import {World, type Gesture, type Pose} from './world';
 import {group, clamp, vec, sin, PI, max, min, abs, ivory, fir, gold, TAU, ease, damp} from './kit';
-import {parcel, parasol, errands, labels, type Parcel} from './cargo';
+import {parcel, parasol, labels} from './cargo';
 import {friend, badge} from './friends';
 import {player, bump} from './motor';
 import {patio, cottage} from './buildings';
+import {outing, weather} from './outing';
 import {clearMotion} from './routines';
 import {originalToy} from './trip';
 function nursery(w: World) {
@@ -65,6 +69,15 @@ function nursery(w: World) {
     return {bed, top, beans, plant};
   });
   const stream = Array.from({length: 12}, () => ball(root, 0, 0, 0, 0.043, 0.109, 0.043, 0x73cdf7));
+  function showSoil() {
+    w.clues(
+      ...[1, 2].flatMap((mask) => [
+        clue('leaf', !!(seeded & mask)),
+        clue('waterDrop', !!(watered & mask)),
+        clue('flower', !!(seeded & watered & mask)),
+      ]),
+    );
+  }
   function plant(i: number, type: number) {
     if (i < 0) return;
     place = i;
@@ -74,14 +87,18 @@ function nursery(w: World) {
       watered |= mask;
       wetAt = w.time;
     }
-    if ((watered & seeded) !== 0) w.done('种子喝到了水，花开了');
+    if (watered && seeded && !(watered & seeded)) w.fact = 'apartFirst';
+    else w.remember(type ? 'waterFirst' : 'seedFirst');
+    showSoil();
+    w.cb.coach(gardenCue(seeded, watered, mask));
+    if ((watered & seeded) !== 0) w.later(0.58, () => w.done('种子喝到了水，花开了'));
     else w.say(type === 0 ? '种子落进土里了' : '土变湿了');
     w.cb.ring(type ? 'water' : 'wood');
     w.moved();
   }
   const act = (type: number) => {
     const data = type ? watered : seeded;
-    const match = place >= 0 && (data & (1 << place)) === 0 ? place : data & 1 ? 1 : 0;
+    const match = place >= 0 ? place : data & 1 ? 1 : 0;
     plant(match, type);
   };
   boxes.forEach(({bed}, i) =>
@@ -157,6 +174,9 @@ function nursery(w: World) {
   return {
     show: () => {
       root.visible = true;
+      showSoil();
+      w.cb.coach(gardenCue(seeded, watered, seeded & watered));
+      if (watered & seeded) w.later(0.58, () => w.done('种子喝到了水，花开了'));
     },
     state: () => ({seeds: seeded, wet: watered}),
     hint: () => (!seeded ? 'seeds' : !(watered & seeded) ? 'water' : undefined),
@@ -169,36 +189,47 @@ export async function picnic(w: World) {
   const rain = w.id === 'S03',
     ride = w.story.startsWith('ST07') && w.id === 'E02',
     plants = w.story.startsWith('ST09') && w.id === 'C02';
-  const list: Parcel[] = plants ? ['bag'] : errands[w.id];
-  const need = w.id === 'C03' ? 1 : list.length;
-  const visitors = w.story.startsWith('ST12') && w.id === 'C03';
+  const {items: list, wanted, capacity: need} = cargoPlan(w.id, plants, w.round);
+  const requested = (i: number) => !wanted.length || wanted.includes(list[i]);
+  const visitors = w.id === 'C03';
   const car = await player(w, 1);
   const road = (x: number, z: number) => Math.min(abs(z) - 1.896, max(abs(x) - 5.918, abs(z - 2.62) - 1.666));
   patio(w, road, true);
-  const lodge = cottage(k, scene, 4.743, -4.292, ride);
-  lodge.rotation.y = -0.27;
+  outing(w);
+  if (!['C03', 'L01'].includes(w.id)) {
+    const lodge = cottage(k, scene, 4.743, -4.292, ride || w.id === 'C02' || w.id === 'H01');
+    lodge.rotation.y = -0.27;
+  }
   const shelter = parasol(k, scene);
   shelter.visible = rain;
-  const rainGeo = new T.BufferGeometry(),
-    lines = new Float32Array(951);
-  for (let i = 0; i < lines.length; i += 3) {
-    lines[i] = k.random() * 8.004;
-    lines[i + 1] = 7 * k.random();
-    lines[i + 2] = k.random() * 9 - 4.5;
-  }
-  rainGeo.setAttribute('position', new T.BufferAttribute(lines, 3));
-  const drizzle = new T.Points(
-    rainGeo,
-    new T.PointsMaterial({color: 0x97ceee, size: 0.063, transparent: true, opacity: 0.811}),
-  );
-  scene.add(drizzle);
-  drizzle.visible = rain;
+  const shower = rain ? weather(w) : undefined;
   const rug = group(scene, 3.648, 0.024, 3.051);
-  box(rug, 0, 0.019, 0, 4.473, 0.061, 2.124, 0xd45434, 0.023);
+  const fabric = k.finish(
+    (
+      {C03: 0x197bb6, C02: 0xde4972, H01: 0xdd4827, S03: 0x217c91, E02: 0xf49525, L01: 0x107464} as Record<
+        string,
+        number
+      >
+    )[w.id],
+    0.871,
+    0.006,
+  );
+  fabric.bumpMap = k.grain;
+  fabric.bumpScale = 0.011;
+  box(rug, 0, 0.019, 0, 4.473, 0.068, 2.124, fabric, 0.031);
+  for (let s of [-1, 1])
+    for (let j = -6; j <= 6; j++)
+      box(rug, 2.286 * s, 0.03, j * 0.153, 0.167, 0.058, 0.084, ivory, 0.023, 0, 0.076 * sin(j), 0, 1);
+  k.ao(rug, 0, 0.015, 0, 5.947, 3.164, 0.537);
   for (let j = -5; j <= 5; j++) box(rug, 0.389 * j, 0.056, 0, 0.056, 0.013, 2.1, 0xfeceb2, 0.002);
   for (let j = -2; j <= 2; j++) box(rug, 0, 0.059, 0.413 * j, 4.46, 0.011, 0.047, ivory, 0.002);
   k.bake(rug);
-  const host = friend(k, scene);
+  const host = friend(
+    k,
+    scene,
+    'bear',
+    w.id === 'C02' ? 'chef' : w.id === 'S03' ? 'rain' : w.id === 'E02' ? 'driver' : 'hiker',
+  );
   host.root.position.set(5.715, 0.054, -1.295);
   host.root.rotation.y = -0.571;
   k.ao(scene, 5.715, 0.073, -1.295, 1.728, 1.297, 0.77);
@@ -215,6 +246,9 @@ export async function picnic(w: World) {
   const tray = group(scene, -3.292, 0, 3.011);
   const size = max(1.983, list.length * 1.634 + 0.216);
   box(tray, 0, 0.094, 0, size, 0.179, 1.589, k.timber(), 0.083);
+  box(tray, 0, 0.148, 0, size - 0.127, 0.081, 1.446, fabric, 0.035);
+  for (let j = 0; j < list.length; j++)
+    k.ring(tray, (j - (list.length - 1) / 2) * 1.599, 0.195, 0, 0.676, 0.025, gold, PI / 2);
   for (const s of [-1, 1]) box(tray, 0, 0.178, 0.758 * s, size, 0.14, 0.072, k.timber(0xb17032));
   k.bake(tray);
   const bed = plants ? nursery(w) : undefined;
@@ -229,7 +263,10 @@ export async function picnic(w: World) {
   const packages = list.map((name, i) => {
     const gift = parcel(k, scene, name);
     const home = vec(-3.292 + (i - (list.length - 1) / 2) * 1.599, 0.202, 3.01);
-    const state = Array.isArray(raw) && [1, 2].includes(raw[i]) ? Number(raw[i]) : 0;
+    // Older visits stored the requested items in order, without distractors.
+    const oldIndex = Array.isArray(w.state.parcels) ? w.state.parcels.indexOf(name) : i;
+    const state =
+      requested(i) && Array.isArray(raw) && [1, 2].includes(raw[oldIndex]) ? Number(raw[oldIndex]) : 0;
     const station = vec(2.428 + 1.174 * i, 0.112, 3.079);
     gift.root.position.copy(home);
     const shadow = k.ao(scene, home.x, 0.21, home.z, 1.283, 1.039, 0.586);
@@ -238,11 +275,21 @@ export async function picnic(w: World) {
   const onboard = () => packages.filter((a) => a.state === 1).length;
   const total = () => packages.filter((a) => a.state === 2).length;
   const arrived = () => x > end - 0.267;
+  const kind = plants ? 'seeds' : ride ? 'theatre' : rain ? 'rain' : 'outing';
+  const cues = () => tripCues(kind, lit, covered);
+  const invitation = question(w.id, w.story.split('-')[0])!;
   const ready = () => onboard() >= need && (!rain || covered);
+  const manifest = () => {
+    const icons = packages.flatMap(({state}, i) => (requested(i) ? [clue(list[i], state !== 0)] : []));
+    if (rain) icons.push(clue('umbrella', covered));
+    if (ride) icons.push(clue('lamp', lit));
+    w.clues(...icons);
+  };
+  manifest();
   const seat = (i: number) => {
-    const a = toy
-      ? vec(-1.339, 1.149, (i - (list.length - 1) / 2) * 0.649)
-      : vec(-0.319, car.roof / car.group.scale.x + 0.126, 0);
+    const seatNumber = wanted.indexOf(list[i]);
+    const side = need === 1 ? 0 : (seatNumber - (need - 1) / 2) * 0.72;
+    const a = toy ? vec(-1.339, 1.149, side) : vec(-0.319, car.roof / car.group.scale.x + 0.126, side);
     if (need === 1) a.z = 0;
     return car.body.localToWorld(a);
   };
@@ -252,57 +299,118 @@ export async function picnic(w: World) {
     pack.from.copy(pack.root.position);
     pack.at = w.time;
     pack.state = state;
+    manifest();
     w.moved();
   }
+  function speakLoad() {
+    if (!onboard()) return w.cb.coach(invitation);
+    if (onboard() < need) return w.cb.coach('needOne');
+    if (arrived()) return w.cb.coach(cues().arrival);
+    if (ride && !lit && x >= 0) return w.cb.coach('nightRide');
+    if (w.id === 'E02' && !ride) return w.cb.coach('gotRabbit');
+    if (w.id === 'H01' || w.id === 'L01') return w.cb.coach('packReady');
+    w.cb.coach(cues().loaded);
+  }
   function load(i: number) {
-    if (packages[i].state !== 0 || onboard() >= need) return;
+    if (packages[i].state !== 0 || x > start + 0.55 || settling || goal !== x) return;
+    if (!requested(i)) {
+      const p = packages[i];
+      p.at = w.time;
+      p.from.copy(p.home);
+      w.cb.ring('stop');
+      if (onboard()) speakLoad();
+      else
+        w.cb.coach(
+          plants
+            ? 'whereSeed'
+            : w.id === 'E02'
+              ? invitation
+              : w.id === 'C02' || rain
+                ? 'chooseOther'
+                : 'differentCargo',
+        );
+      w.say(labels[list[i]] + '留在这儿');
+      w.moved();
+      return;
+    }
+    if (onboard() >= need) {
+      if (w.id !== 'C03' || x > start + 0.55) return;
+      const occupied = packages.findIndex((item) => item.state === 1);
+      if (occupied >= 0) select(occupied, 0);
+    }
     goal = x;
     select(i, 1);
+    if (rain) w.remember(covered ? 'umbrellaFirst' : 'paperFirst');
+    if (w.id === 'H01') w.remember(list[i] === 'apple' ? 'appleFirst' : 'bagFirst');
+    speakLoad();
     w.cb.ring('wood');
     w.say(labels[list[i]] + '坐稳了');
   }
+  let settling = 0;
   const unload = () => {
     if (!arrived() || !ready()) return;
-    for (let i = 0; i < packages.length; i++) if (packages[i].state === 1) select(i, 2);
+    for (let i = 0; i < packages.length; i++)
+      if (packages[i].state === 1) {
+        if (visitors)
+          w.remember(list[i] === 'bear' ? 'guestBear' : list[i] === 'dinosaur' ? 'guestDino' : 'guestBall');
+        select(i, 2);
+      }
     if (plants) {
       bed?.show();
       w.say('种子到了，拿起小袋子');
-    } else w.done(rain ? '彩纸没有淋湿' : ride ? '小兔到了剧场' : '把乘客和包裹送到了');
+    } else settling = w.time + 0.51;
     w.cb.ring('snap');
   };
-  if (plants && total()) bed?.show();
+  if (plants && total()) {
+    bed?.show();
+  } else if (total() && !w.state.unloading)
+    w.cb.coach(rain ? 'did-cover' : ride ? 'did-ride' : w.id === 'C02' ? 'cakeDone' : 'arrived');
+  // Reading a delivered parcel from storage isn't a new delivery. A tab
+  // closed during the short unloading animation may still need to finish.
+  else if (total() && w.state.unloading === true) settling = 0.51;
+  else if (onboard()) speakLoad();
   const toggle = () => {
-    if (!onboard()) {
-      bump(w, car);
-      w.say('先把要带的东西装上车');
-      return;
-    }
     if (covered) return;
     covered = true;
+    manifest();
+    speakLoad();
     w.moved();
     w.cb.ring('spring');
   };
   const limit = () => (!ready() ? start : ride && !lit ? 0.017 : end);
   const go = () => {
+    if (settling) return;
     if (arrived() && onboard()) {
       unload();
       return;
     }
-    if (visitors && arrived() && total() === 1 && packages.some((a) => !a.state)) {
+    if (!w.story && w.id === 'C03' && arrived() && total() > 0 && packages.some((a) => !a.state)) {
       goal = start;
+      w.cb.coach('pickFriend');
+      w.moved();
+      return;
+    }
+    if (arrived() && total() && w.story) return;
+    if (arrived() && !onboard() && total() && !plants) {
+      for (let i = 0; i < packages.length; i++) if (packages[i].state === 2) select(i, 0);
+      covered = false;
+      lit = false;
+      goal = start;
+      w.fact = undefined;
+      manifest();
+      w.cb.coach(invitation);
       w.moved();
       return;
     }
     if (!ready()) {
       bump(w, car);
       w.say(rain && onboard() ? '给纸撑把小伞' : '先把想带的东西放上车');
-      if (rain && onboard()) toggle();
+      speakLoad();
       return;
     }
     if (ride && x > -0.19 && !lit) {
-      lit = true;
-      car.light(true);
-      w.cb.ring('tap');
+      w.cb.coach('nightRide');
+      return;
     }
     goal = limit();
     w.cb.ring('roll');
@@ -312,7 +420,7 @@ export async function picnic(w: World) {
   car.place(x, 0);
   w.bind({
     id: 'car',
-    label: '推车到对岸的野餐垫',
+    label: ride ? '送小兔去剧场' : plants ? '送种子去花圃' : rain ? '送彩纸去画室' : '推车到对岸的野餐垫',
     object: car.group,
     local: [0.263, 0.983, 0],
     priority: 1,
@@ -337,7 +445,7 @@ export async function picnic(w: World) {
   });
   w.bind({
     id: 'mat',
-    label: '把乘客或货物放下',
+    label: ride ? '请小兔下车' : plants ? '放下种子背包' : rain ? '取下彩纸' : '把乘客或货物放下',
     object: rug,
     priority: 1,
     tap: () => (arrived() ? unload() : go()),
@@ -345,14 +453,24 @@ export async function picnic(w: World) {
   if (ride)
     w.bind({
       id: 'lamp',
-      label: '点亮车灯',
+      label: '开关车灯',
       object: car.body,
       local: [car.length / 2, 0.947, 0.48],
       priority: 4,
       radius: 27,
       hit: () => false,
       tap: () => {
+        if (x >= end - 0.27 || total()) return;
         lit = !lit;
+        if (lit) w.remember(x < start + 0.5 ? 'lightsFirst' : 'lightsLater');
+        manifest();
+        if (lit && onboard()) {
+          goal = end;
+          w.cb.coach('rideNow');
+        } else {
+          if (!lit) goal = x;
+          speakLoad();
+        }
         car.light(lit);
         w.moved();
       },
@@ -374,7 +492,7 @@ export async function picnic(w: World) {
       object: root,
       local: [0, 0.62, 0],
       priority: 3,
-      enabled: () => packages[i].state !== 2,
+      enabled: () => packages[i].state === 1 || (packages[i].state === 0 && x <= start + 0.55 && goal === x),
       down: () => {
         goal = x;
         held = i;
@@ -397,6 +515,7 @@ export async function picnic(w: World) {
         }
         if (carried === 1 && t.x < -0.451 && t.z > 1.599) {
           select(i, 0);
+          speakLoad();
           return;
         }
         if (
@@ -417,32 +536,54 @@ export async function picnic(w: World) {
   const canopy = vec();
   w.hint = () => {
     if (plants && total()) return bed?.hint();
-    if (total() >= need && !visitors) return;
-    const next = packages.findIndex((a) => a.state === 0);
+    if (total() >= need && w.story) return;
+    if (total() >= need && arrived() && !onboard()) return 'car';
+    if (!w.story && w.id === 'C03' && arrived() && !onboard()) return 'car';
+    const next = packages.findIndex((a, i) => a.state === 0 && requested(i));
     if (onboard() < need && next >= 0) return 'cargo' + next;
     if (rain && !covered) return 'umbrella';
     if (ride && !lit && x > -0.256) return 'lamp';
     return arrived() ? 'mat' : 'car';
   };
-  w.captureState = () => ({x, slots: packages.map((p) => p.state), covered, lit, ...bed?.state()});
+  w.captureState = () => ({
+    x,
+    unloading: !!settling,
+    parcels: list,
+    slots: packages.map((p) => p.state),
+    covered,
+    lit,
+    ...bed?.state(),
+  });
   w.cameraPose = (): Pose =>
     w.portrait
       ? [clamp(12.561 / w.aspect, 20.141, 32.57), -1.445, 1.037, -0.32, 0.634, 1.336]
-      : w.fit([16.976, 0.113, 0.509, 0.286 + x * 0.088, 1.051, 0.784], 1.494);
+      : w.fit(
+          [
+            17.785 - 0.059 * x,
+            0.06 + x * 0.051,
+            0.416 - 0.03 * sin(x * 0.56),
+            0.248 + x * 0.079,
+            1.348,
+            0.864,
+          ],
+          1.494,
+        );
   w.update((t, dt) => {
     const prev = x;
     x = clearMotion(x, goal, dt * 4.079);
-    if (x !== prev) w.moved();
+    if (x !== prev) {
+      if (x === end && onboard()) w.cb.coach(cues().arrival);
+      if (ride && x >= 0 && !lit) w.cb.coach('nightRide');
+      w.moved();
+    }
     car.place(x, 0, 0, 0.009);
     car.light(lit, x === goal);
     glare.visible = lit;
     glow.intensity = lit ? 7.421 : 0;
     if (rain) {
-      const attr = rainGeo.attributes.position;
-      for (let j = 0; j < attr.count; j++) attr.setY(j, (attr.getY(j) + 7 - dt * 6.67) % 7);
-      attr.needsUpdate = true;
+      shower?.(t, x, covered);
       if (covered && total()) canopy.copy(matPos);
-      else if (covered) canopy.copy(seat(0));
+      else if (covered) canopy.copy(seat(list.indexOf('paper')));
       else canopy.copy(dry);
       shelter.position.copy(canopy);
       shelter.scale.setScalar(covered ? 0.882 : 0.674);
@@ -468,7 +609,15 @@ export async function picnic(w: World) {
         rug.visible = false;
       }
     });
+    if (settling && t >= settling) {
+      settling = 0;
+      const delivered = packages.flatMap((p, i) => (p.state === 2 ? [labels[list[i]]] : []));
+      if (!w.story) w.cb.coach(w.id === 'C02' ? 'cakeDone' : rain ? 'did-cover' : 'waitOnMat');
+      w.done(rain ? '彩纸没有淋湿' : ride ? '小兔到了剧场' : '送到了' + delivered.join('和') + '。');
+    }
     Object.assign(w.data, {
+      parcels: list,
+      wanted,
       cargo: packages.map((p) => p.state),
       x: +x.toFixed(2),
       ready: ready(),

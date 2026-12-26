@@ -3,11 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#faf5e9" />
-    <meta name="description" content="汽车小镇：带上爱车，在六个地点数一数、搭一搭、讲故事和动手创作。" />
+    <meta name="theme-color" content="#125770" />
+    <meta name="description" content="汽车小镇：先挑一辆车，再从湖畔出发。探索立体小镇，搭桥、洗车、停车，听故事和动手创作。" />
     <title>汽车小镇 · CarPlayground</title>
     <style>
-      .entry-loading { min-height: 100svh; display: grid; place-items: center; background: #faf5e9; }
+      .entry-loading { min-height: 100svh; display: grid; place-items: center; background: radial-gradient(ellipse at 50% 25%,#259d9e,#125770 60%,#103854); }
+      .entry-mark { display:block; width:82px; height:82px; background:#227a85 url("data:application/x-town-car-preview,") center/cover; border-radius:22%; box-shadow:0 6px 0 #0a3954,0 14px 20px #05283c77; }
       .entry-loading[hidden] { display: none; }
       .entry-retry { padding: 32px; font-family: "PingFang SC", "Microsoft YaHei", sans-serif; line-height: 1.8; color: #294b3d; }
       .entry-retry a { color: inherit; }
@@ -34,9 +35,9 @@
   <body>
     <div id="root">
       <div id="entry-loading" class="entry-loading" role="status" aria-label="正在准备小车">
-        <img width="78" height="78" src="data:application/x-town-car-preview," alt="" />
+        <span class="entry-mark"></span>
       </div>
-      <div id="entry-retry" class="entry-retry" role="alert" hidden><img width="64" height="64" src="data:application/x-town-car-preview," alt="" /><p>连接暂时中断，请再试一次。</p><a href="./index.html#/explore">重新打开汽车小镇</a></div>
+      <div id="entry-retry" class="entry-retry" role="alert" hidden><span class="entry-mark"></span><p>连接暂时中断，请再试一次。</p><a href="./index.html#/explore">重新打开汽车小镇</a></div>
     </div>
     <noscript><style>.entry-loading { display: none; }</style><div class="entry-retry"><p>请开启 JavaScript，才能看车和玩游戏。</p><a href="./index.html#/explore">重新打开汽车小镇</a></div></noscript>
     <script type="module" src="/src/main.tsx"></script>

@@ -1,4 +1,6 @@
 {
   "prompt": "Origin: programmatic Three.js model render. Rendered from the independently credited model CAR216. Doz3; CC BY 4.0. https://sketchfab.com/3d-models/04eaf6b288cc466785365b7d985e3b29",
-  "createdAt": "2026-12-12T09:57:29.386Z"
+  "createdAt": "2026-12-26T11:38:51.668Z",
+  "renderer": "CarTown Three.js / side",
+  "modelSha256": "af768b9b1a26ab7fdcbcf521686803e88b6df703d8d28713c0bca9f0a468eaa4"
 }

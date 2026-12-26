@@ -1,4 +1,6 @@
 {
   "prompt": "Origin: programmatic Three.js model render. Rendered from the independently credited model CAR253. Nieve5677; CC BY 4.0. https://sketchfab.com/3d-models/kia-picanto-morning-gt-line-b4fd928f3e814ef29900c706bccc344d",
-  "createdAt": "2026-12-13T12:52:14.179Z"
+  "createdAt": "2026-12-26T11:39:00.557Z",
+  "renderer": "CarTown frameMiniature",
+  "modelSha256": "37794d37c2df59814605d2c333be24f91afc59f0443d415a0bf1d0409a259437"
 }

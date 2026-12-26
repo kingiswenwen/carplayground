@@ -1,19 +1,24 @@
+import type {Moment} from '../domain/expeditions';
+import type {ToyId} from '../game/playroom/shelf';
+import type {Narrator} from '../domain/narrators';
 import Dexie, { type Table } from 'dexie';
 import type { ActivityId } from '../domain/content';
 import type {Voice} from '../domain/voice-lines';
 // Historical stage values remain valid when reading or restoring old records.
 type ContentLevel = 'starter' | 'discover';
-export type Settings={id:'default';sound:boolean;voice?:Voice;difficulty:'gentle'|'explore';contentLevel?:ContentLevel;simple:boolean};
-export type SessionRecord={id:string;activityId:ActivityId;activityVersion:number;contentReleaseId:string;carIds:string[];difficulty:string;contentLevel?:ContentLevel;locale:'zh-CN';audioEnabled:boolean;startedAt:string;endedAt?:string;state:'playing'|'completed'|'participated'|'exited';hints:number;durationMs:number;summary?:string};
-export type Mark={x:number;y:number;color:string;shape:'star'|'leaf'|'sun'|'circle'|'stripe'|'zigzag';art?:'paper-sticker'|'showroom-prop'};
+export type Settings={id:'default';sound:boolean;voice?:Voice;narrator?:Narrator;fixedVoice?:boolean;difficulty:'gentle'|'explore';contentLevel?:ContentLevel;simple:boolean};
+export type SessionRecord={id:string;toy?:ToyId;book?:string;activityId:ActivityId;activityVersion:number;contentReleaseId:string;carIds:string[];difficulty:string;contentLevel?:ContentLevel;locale:'zh-CN';audioEnabled:boolean;startedAt:string;endedAt?:string;state:'playing'|'completed'|'participated'|'exited';hints:number;durationMs:number;summary?:string};
+export type Mark={x:number;y:number;color:string;shape:'flower'|'star'|'leaf'|'sun'|'circle'|'stripe'|'zigzag';art?:'paper-sticker'|'showroom-prop'};
 export type Creation={id:string;kind:'poster'|'tracks';carId:string;background:string;caption:string;proof?:string;truck?:boolean;marks:Mark[];createdAt:string;version:1};
 export type Observation={id:string;activityId:ActivityId;text:string;createdAt:string};
 export type StoryProgress={storyId:string;version:number;frame:number;finished:boolean;updatedAt:string;choice?:string;completedChoice?:string};
 export type Profile={id:'default';nickname:string};
+export type Album={id:string;createdAt:string;pages:Moment[]};
 class PlaygroundDB extends Dexie{
+ albums!:Table<Album,string>;
  settings!:Table<Settings,string>;favorites!:Table<{carId:string;at:string},string>;sessions!:Table<SessionRecord,string>;recent!:Table<{carId:string;at:string},string>;
  profiles!:Table<Profile,string>;storyProgress!:Table<StoryProgress,string>;creations!:Table<Creation,string>;observations!:Table<Observation,string>;recovery!:Table<{id:string;json:string;createdAt:string},string>;
- constructor(){super('carplayground-local-v1');this.version(1).stores({settings:'id',favorites:'carId',sessions:'id,activityId,state,startedAt',recent:'carId'});this.version(2).stores({settings:'id',favorites:'carId',sessions:'id,activityId,state,startedAt',recent:'carId',profiles:'id',storyProgress:'storyId',creations:'id,createdAt,kind',observations:'id,activityId,createdAt',recovery:'id'});}
+ constructor(){super('carplayground-local-v1');this.version(1).stores({settings:'id',favorites:'carId',sessions:'id,activityId,state,startedAt',recent:'carId'});this.version(2).stores({settings:'id',favorites:'carId',sessions:'id,activityId,state,startedAt',recent:'carId',profiles:'id',storyProgress:'storyId',creations:'id,createdAt,kind',observations:'id,activityId,createdAt',recovery:'id'});this.version(3).stores({albums:'id,createdAt'});}
 }
 export const db=new PlaygroundDB();
 export const defaultSettings:Settings={id:'default',sound:false,voice:'female',difficulty:'gentle',contentLevel:'discover',simple:false};

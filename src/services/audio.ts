@@ -1,31 +1,49 @@
-import { Howl, Howler } from 'howler';
-import { assetUrl } from '../domain/content';
+import {narratorFor, type Narrator} from '../domain/narrators';
+import {Howl, Howler} from 'howler';
+import {assetUrl} from '../domain/content';
 import {voiceAssetId, type Voice} from '../domain/voice-lines';
 
 function resolveVoice(id: string) {
+  if (id.startsWith('talk-')) {
+    const clip = id.slice(5) + '-' + narrator;
+    if (!/^[A-Za-z0-9_-]+$/.test(clip)) return;
+    if (import.meta.env.DEV) return './src/assets/talk/' + clip + '.mp3';
+    return import('./talk-catalog').then((pack) => pack.talkUrl(clip));
+  }
   const clip = voiceAssetId(id, voice);
-  return /^vehicle-name-CAR\d+$/.test(clip) ? assetUrl(clip) : import('./voice-catalog').then(pack => pack.voiceUrl(clip));
+  return /^vehicle-name-CAR\d+$/.test(clip)
+    ? assetUrl(clip)
+    : import('./voice-catalog').then((pack) => pack.voiceUrl(clip));
 }
 
 let enabled = false;
 let voice: Voice = 'female';
+let narrator: Narrator = narratorFor({voice});
 let current: Howl | undefined;
 let settleCurrent: ((success: boolean) => void) | undefined;
 let generation = 0;
 let error = '';
 const listeners = new Set<() => void>();
-function report(message: string) { error = message; listeners.forEach(fn => fn()); }
-type ClipFeedback = { onPlay: () => void; onError: () => void };
-async function playSequence(ids:string[],requested=false,feedback?:ClipFeedback) {
+function report(message: string) {
+  error = message;
+  listeners.forEach((fn) => fn());
+}
+type ClipFeedback = {onPlay: () => void; onError: () => void};
+async function playSequence(
+  ids: string[],
+  requested = false,
+  feedback?: ClipFeedback,
+  onStart?: (i: number) => void,
+) {
   audio.stop();
-  if ((!enabled&&!requested)||document.hidden) return;
-  const token=generation;
-  if(requested) {
+  if ((!enabled && !requested) || document.hidden) return;
+  const token = generation;
+  if (requested) {
     Howler.volume(1);
     void Howler.ctx?.resume().catch(() => {});
   }
-  for(const id of ids){
-    if(token!==generation||(!enabled&&!requested))return;
+  for (const [index, id] of ids.entries()) {
+    if (token !== generation || (!enabled && !requested)) return;
     let url: string | undefined;
     try {
       const clip = resolveVoice(id);
@@ -43,45 +61,74 @@ async function playSequence(ids:string[],requested=false,feedback?:ClipFeedback)
       else report('这段声音暂时没找到。');
       return;
     }
-    const success=await new Promise<boolean>(resolve=>{
-      const settle=(success:boolean)=>{if(settleCurrent===settle)settleCurrent=undefined;resolve(success);};
-      settleCurrent=settle;
-      const fail=(message:string)=>{
-        if(token===generation){if(feedback)feedback.onError();else report(message);}
+    const success = await new Promise<boolean>((resolve) => {
+      const settle = (success: boolean) => {
+        if (settleCurrent === settle) settleCurrent = undefined;
+        resolve(success);
+      };
+      settleCurrent = settle;
+      const fail = (message: string) => {
+        if (token === generation) {
+          if (feedback) feedback.onError();
+          else report(message);
+        }
         settle(false);
       };
-      const clip=new Howl({src:[url],volume:.85,preload:true,
-        onplay:()=>{if(token===generation)feedback?.onPlay();},
-        onend:()=>settle(true),onstop:()=>settle(false),
-        onloaderror:()=>fail('声音还没到，点“重听”再试一次。'),
-        onplayerror:()=>fail('声音暂时没播放，点“重听”再试一次。'),
+      const clip = new Howl({
+        src: [url],
+        volume: 0.85,
+        preload: true,
+        onplay: () => {
+          if (token === generation) {
+            feedback?.onPlay();
+            onStart?.(index);
+          }
+        },
+        onend: () => settle(true),
+        onstop: () => settle(false),
+        onloaderror: () => fail('声音还没到，点“重听”再试一次。'),
+        onplayerror: () => fail('声音暂时没播放，点“重听”再试一次。'),
       });
-      current=clip;
-      void Howler.ctx?.resume().catch(()=>fail('声音暂时没播放，点“重听”再试一次。'));
+      current = clip;
+      void Howler.ctx?.resume().catch(() => fail('声音暂时没播放，点“重听”再试一次。'));
       clip.play();
     });
-    if(token!==generation)return;
-    const clip=current;current=undefined;clip?.unload();
-    if(!success)break;
+    if (token !== generation) return;
+    const clip = current;
+    current = undefined;
+    clip?.unload();
+    if (!success) break;
   }
 }
 export const audio = {
-  subscribe(fn: () => void) { listeners.add(fn); return () => { listeners.delete(fn); }; },
+  subscribe(fn: () => void) {
+    listeners.add(fn);
+    return () => {
+      listeners.delete(fn);
+    };
+  },
   getError: () => error,
-  setVoice(value: Voice) {
-    if (voice === value) return;
+  setVoice(value: Voice, selected?: Narrator) {
+    const speaker = narratorFor({voice: value, narrator: selected});
+    if (voice === value && narrator === speaker) return;
+    narrator = speaker;
     voice = value;
     this.stop();
   },
   setEnabled(value: boolean, unlock = false) {
     enabled = value;
-    if (!value) { this.stop(); return; }
+    if (!value) {
+      this.stop();
+      return;
+    }
     if (!unlock) return;
     // Initialize/resume in the original click handler, before hash navigation
     // or async loading can leave Safari's user-gesture task.
     Howler.volume(1);
     const token = generation;
-    void Howler.ctx?.resume().catch(() => { if (enabled && token === generation) report('点“重听”再开启声音。'); });
+    void Howler.ctx?.resume().catch(() => {
+      if (enabled && token === generation) report('点“重听”再开启声音。');
+    });
   },
   stop() {
     generation++;
@@ -91,10 +138,27 @@ export const audio = {
     settleCurrent = undefined;
     const clip = current;
     current = undefined;
-    clip?.stop(); clip?.unload(); report('');
+    clip?.stop();
+    clip?.unload();
+    report('');
   },
-  prepareRequested(){const token=generation;Howler.volume(1);void Howler.ctx?.resume().catch(()=>{if(token===generation)report('声音暂时没播放，点“重听”再试一次。');});},
-  play(...ids:string[]){return playSequence(ids);},
-  playRequested(...ids:string[]){return playSequence(ids,true);},
-  playRequestedClip(id:string,feedback:ClipFeedback){return playSequence([id],true,feedback);},
+  prepareRequested() {
+    const token = generation;
+    Howler.volume(1);
+    void Howler.ctx?.resume().catch(() => {
+      if (token === generation) report('声音暂时没播放，点“重听”再试一次。');
+    });
+  },
+  play(...ids: string[]) {
+    return playSequence(ids);
+  },
+  playRequested(...ids: string[]) {
+    return playSequence(ids, true);
+  },
+  readPages(ids: string[], onStart: (i: number) => void) {
+    return playSequence(ids, true, undefined, onStart);
+  },
+  playRequestedClip(id: string, feedback: ClipFeedback) {
+    return playSequence([id], true, feedback);
+  },
 };

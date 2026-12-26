@@ -1,4 +1,6 @@
 {
   "prompt": "Origin: programmatic Three.js model render. Rendered from the independently credited model CAR269. esprit3d.website; CC BY 4.0. https://sketchfab.com/3d-models/volkswagen-up-65d0be2f60fe49e6bb7a016efc8e5cb3",
-  "createdAt": "2026-12-13T12:44:12.831Z"
+  "createdAt": "2026-12-26T11:39:03.744Z",
+  "renderer": "CarTown Three.js / side",
+  "modelSha256": "ac89f05933e5b7ced2aa38c019ac9c29704ecf29a796fb06c1a58c62ac9a0b32"
 }

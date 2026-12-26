@@ -69,7 +69,7 @@ export async function verifyPackage(packageDirectory) {
   const sceneFiles = new Set();
   for (const release of releases) {
     for (const [name, expected] of Object.entries(release.sceneParts ?? {})) {
-      if (!/^assets\/valley\/(?:pickup-[\w-]{8}\.glb|surfaces-[\w-]{8}\.webp)$/.test(name)
+      if (!/^assets\/valley\/(?:(?:pickup|harbour|transit)-[\w-]{8}\.glb|surfaces-[\w-]{8}\.webp)$/.test(name)
         || !Number.isSafeInteger(expected?.bytes) || !/^[a-f0-9]{64}$/.test(expected.sha256))
         throw Error('Invalid scene asset reference');
       const target = `releases/${release.appReleaseId}/${name}`;
@@ -88,6 +88,15 @@ export async function verifyPackage(packageDirectory) {
       const prefix=`releases/${id}/assets/story-books/`;
       return filename.startsWith(prefix) && /^(?:[a-z][a-z0-9-]*-[\w-]{8}\.webp|reader-ST(?:0[1-9]|[1-9]\d{1,5})-(?:[0-3]|[a-z][a-z0-9-]{0,15})-[\w-]{8}\.mp3)$/.test(filename.slice(prefix.length));
     });
+    // Keep the new in-game illustrations and speech under the corresponding
+    // app version, so advancing or rolling back the entry preserves both sets.
+    const illustratedStory=appIds.some(id=>{
+      const prefix=`releases/${id}/assets/`;
+      if (!filename.startsWith(prefix)) return false;
+      const local=filename.slice(prefix.length);
+      return /^pages\/ST(?:0[1-9]|[1-9]\d{1,5})-[0-3]-[\w-]{8}\.webp$/.test(local)
+        || /^talk\/[A-Za-z0-9][\w-]{0,95}-(?:Serena|Vivian|Uncle_fu)-[\w-]{8}\.mp3$/.test(local);
+    });
     const voiceMedia=appIds.some(id=>{
       const prefix=`releases/${id}/assets/voices/`;
       return filename.startsWith(prefix) && /^(?:toy-(?:creek|[ACDEHLMPST]\d{2})(?:-male)?|guide-[A-Z]\d{2}-[\w-]+-(?:prompt|success)(?:-female)?|scene-ST(?:0[1-9]|[1-9]\d{1,5})-[a-z][a-z0-9-]{0,15}-(?:intro|progress|success|ending)(?:-male)?|reader-ST(?:0[1-9]|[1-9]\d{1,5})-(?:[0-3]|[a-z][a-z0-9-]{0,15})-male|branch-ST(?:0[1-9]|[1-9]\d{1,5})-[a-z][a-z0-9-]{0,15}(?:-male)?|(?:vehicle-)?name-CAR\d+(?:-male)?|type-[0-9a-f-]+(?:-male)?|step-[a-z]+(?:-male)?|word-seat(?:-male)?|creek-[a-z]+(?:-male)?)-[\w-]{8}\.mp3$/.test(filename.slice(prefix.length));
@@ -98,9 +107,9 @@ export async function verifyPackage(packageDirectory) {
     });
     const valleyMedia=appIds.some(id=>{
       const prefix=`releases/${id}/assets/valley/`;
-      return filename.startsWith(prefix) && /^(?:(?:horizon|surfaces)-[\w-]{8}\.webp|pickup-[\w-]{8}\.glb|toys-[\w-]{8}\.mp3)$/.test(filename.slice(prefix.length));
+      return filename.startsWith(prefix) && /^(?:(?:horizon|surfaces|pickup-front|bay-base)-[\w-]{8}\.webp|(?:pickup|harbour|transit|island-cars)-[\w-]{8}\.glb|toys-[\w-]{8}\.mp3)$/.test(filename.slice(prefix.length));
     });
-    if(!allowed&&!modelPart&&!storyMedia&&!voiceMedia&&!townArt&&!valleyMedia)throw Error(`发布包包含非网页交付文件：${filename}`);
+    if(!allowed&&!modelPart&&!storyMedia&&!illustratedStory&&!voiceMedia&&!townArt&&!valleyMedia)throw Error(`发布包包含非网页交付文件：${filename}`);
   }
   for(const file of manifest.files) {
     const bytes=await fs.readFile(path.join(site,file.path));

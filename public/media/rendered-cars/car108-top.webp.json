@@ -1,4 +1,6 @@
 {
   "prompt": "Origin: programmatic Three.js model render. Rendered from the independently credited model CAR108. Black Snow; CC BY 4.0. https://sketchfab.com/3d-models/none-f132152d91dd41bda8ae806ad6e4a5d2",
-  "createdAt": "2026-10-26T11:53:07.544Z"
+  "createdAt": "2026-12-26T11:38:34.015Z",
+  "renderer": "CarTown Three.js / top",
+  "modelSha256": "4201d0d5568c37de9acd35c99db9023cbee3bc71eee6743a22ba8bca963ca783"
 }

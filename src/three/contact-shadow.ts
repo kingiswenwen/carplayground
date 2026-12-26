@@ -1,12 +1,12 @@
 import * as T from 'three';
 
-const width=128,height=64,spread=1.24;
+const width=192,height=96,spread=1.24;
 
 export function makeContactShadow(){
  const texture=new T.DataTexture(new Uint8Array(width*height*4),width,height);
  texture.minFilter=texture.magFilter=T.LinearFilter;
  const shadow=new T.Mesh(new T.PlaneGeometry(),new T.MeshBasicMaterial({
-  color:'#342f2b',map:texture,transparent:true,depthWrite:false,toneMapped:false,
+  color:'#17202d',map:texture,transparent:true,depthWrite:false,toneMapped:false,
  }));
  shadow.rotation.x=-Math.PI/2;
  shadow.position.y=-.005;
@@ -47,14 +47,14 @@ export function fitContactShadow(shadow:ReturnType<typeof makeContactShadow>,roo
  for(let j=0;j<height;j++)for(let i=0;i<width;i++){
   const x=((i+.5)/width-.5)*spread,z=(.5-(j+.5)/height)*spread;
   const falloff=(x/.58)**4+(z/.57)**4;
-  let alpha=(software?.44:.36)*(1-T.MathUtils.smoothstep(falloff,0,1))**2;
+  let alpha=(software?.54:.485)*(1-T.MathUtils.smoothstep(falloff,0,1))**2;
   for(const contact of contacts){
    const dx=(x-contact.x/size.x)/.058,dz=(z-contact.y/size.z)/.105;
-   alpha+=.63*Math.exp(-(dx*dx+dz*dz)*1.5);
+   alpha+=.74*Math.exp(-(dx*dx+dz*dz)*1.5);
   }
   const offset=(j*width+i)*4;
   pixels[offset]=pixels[offset+1]=pixels[offset+2]=255;
-  pixels[offset+3]=Math.round(255*Math.min(alpha,.85));
+  pixels[offset+3]=Math.round(255*Math.min(alpha,.91));
  }
  texture.needsUpdate=true;
  shadow.visible=true;
