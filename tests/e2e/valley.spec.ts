@@ -515,3 +515,38 @@ test.describe('平板触摸与车漆升级', () => {
     }
   });
 });
+
+test('开场三枚按钮只收到触摸按下、松开，也能各进入一次并带上选车', async ({page}) => {
+  test.setTimeout(300000);
+  const entry = '/#/explore?car=CAR282';
+  await page.goto(entry);
+  for (const [title, destination] of [
+    ['出发去小镇', 'fork'],
+    ['挑一辆车', 'motors'],
+    ['小镇地图', 'atlas'],
+  ]) {
+    const button = page.getByRole('button', {name: title, exact: true});
+    await expect(button).toBeVisible({timeout: 60000});
+    const rect = (await button.boundingBox())!;
+    const finger = {
+      pointerType: 'touch', pointerId: 9, isPrimary: true, button: 0,
+      clientX: rect.x + rect.width / 2, clientY: rect.y + rect.height / 2,
+    };
+    await button.dispatchEvent('pointerdown', finger);
+    await button.dispatchEvent('pointercancel', finger);
+    await button.dispatchEvent('pointerup', finger);
+    await expect(page).toHaveURL(/#\/explore\?car=CAR282$/);
+    await button.dispatchEvent('pointerdown', finger);
+    await button.dispatchEvent('pointerup', finger);
+    await expect(page).toHaveURL(new RegExp('#/explore/' + destination + '[?]car=CAR282$'), {timeout: 15000});
+    if (destination === 'motors') {
+      await expect(page.locator('.vehicle-webgl[data-ready=true]')).toHaveAttribute('data-car', 'CAR282', {timeout: 60000});
+    } else {
+      const car = page.locator('canvas.valley-play[data-ready=true]');
+      await expect(car).toHaveAttribute('data-place', destination, {timeout: 60000});
+      await expect(car).toHaveAttribute('data-model', 'CAR282');
+    }
+    await page.goBack();
+    await expect(page).toHaveURL(/#\/explore\?car=CAR282$/);
+  }
+});
