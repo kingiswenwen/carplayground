@@ -1,4 +1,6 @@
 {
   "prompt": "Origin: programmatic Three.js model render. Rendered from the independently credited model CAR165. Casacade Models; CC BY 4.0. https://sketchfab.com/3d-models/218c3c0c6afd4d0eb343bd50d8868fd0",
-  "createdAt": "2026-10-31T01:35:08.126Z"
+  "createdAt": "2026-12-26T07:10:58.942Z",
+  "renderer": "CarTown VehicleRenderer.miniature",
+  "modelSha256": "7a89e1728aa489f537a25a2f63597e395acd73e3a64a11929dbe82a226c7c8bb"
 }

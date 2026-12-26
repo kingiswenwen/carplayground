@@ -1,4 +1,6 @@
 {
   "prompt": "Origin: programmatic Three.js model render. Rendered from the independently credited model CAR05. DisneyCars; CC BY 4.0. https://sketchfab.com/3d-models/6da5092ee455446cb050e4c6b4a3ac05",
-  "createdAt": "2026-12-14T03:33:59.378Z"
+  "createdAt": "2026-12-26T07:10:36.644Z",
+  "renderer": "CarTown VehicleRenderer.miniature",
+  "modelSha256": "5a288a8125f9f4d3ef3d01a7da1e57804a3df97edc99550a7e7ccf67eef0d1ba"
 }

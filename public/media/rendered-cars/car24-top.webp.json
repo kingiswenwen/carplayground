@@ -1,4 +1,6 @@
 {
   "prompt": "Origin: programmatic Three.js model render. Rendered from the independently credited model CAR24. GT Cars: Hyperspeed; CC BY 4.0. https://sketchfab.com/3d-models/none-353d4768b2d74a7f888567e18952bcb1",
-  "createdAt": "2026-10-26T11:53:10.026Z"
+  "createdAt": "2026-12-26T07:14:09.041Z",
+  "renderer": "CarTown VehicleRenderer / top",
+  "modelSha256": "e45712c288cdd1e8c6de1ea8c952c8d8977af2eca310ad99bc9d9705b995a86d"
 }

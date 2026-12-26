@@ -1,4 +1,6 @@
 {
   "prompt": "Origin: programmatic Three.js model render. Rendered from the independently credited model CAR62. DFLEX; CC BY 4.0. https://sketchfab.com/3d-models/none-a8a0264c80714a21b6f3e2ab4b538b0b",
-  "createdAt": "2026-10-26T11:53:04.046Z"
+  "createdAt": "2026-12-26T07:10:42.360Z",
+  "renderer": "CarTown VehicleRenderer.miniature",
+  "modelSha256": "80c3f79ba3fc8cdc7b6974ddd4718a3211de17f93baae338dca2ec2fb1fdebbf"
 }

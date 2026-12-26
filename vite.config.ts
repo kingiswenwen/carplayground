@@ -19,7 +19,7 @@ export default defineConfig({
       output: {
         assetFileNames: asset => {
           if (asset.originalFileNames.some(filename =>
-            /^src\/game\/valley\/assets\/(?:(?:horizon|surfaces)\.webp|(?:pickup|harbour|transit)\.glb|toys\.mp3)$/.test(filename)
+            /^src\/game\/valley\/assets\/(?:(?:horizon|surfaces|pickup-front|bay-base)\.webp|(?:pickup|harbour|transit)\.glb|toys\.mp3)$/.test(filename)
           )) return 'assets/valley/[name]-[hash][extname]';
           const packaged = asset.originalFileNames.map(filename =>
             /^src\/assets\/(story-books|voices|town)\/[\w-]+\.(?:webp|mp3)$/.exec(filename)?.[1],

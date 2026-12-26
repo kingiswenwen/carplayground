@@ -1,4 +1,6 @@
 {
   "prompt": "Origin: programmatic Three.js model render. Rendered from the independently credited model CAR264. razor24; CC BY 4.0. https://sketchfab.com/3d-models/2011-dacia-renault-duster-30bc2e09de66426bb67be72c95fa2476",
-  "createdAt": "2026-12-13T12:43:55.372Z"
+  "createdAt": "2026-12-26T07:11:16.454Z",
+  "renderer": "CarTown VehicleRenderer.miniature",
+  "modelSha256": "db5fb7553e452e3048ddbd0191f8899fc35977613127f5ea3d2c43fc40b76a72"
 }

@@ -1,3 +1,4 @@
+import {useEffect} from 'react';
 import {Settings, Volume2, VolumeX} from 'lucide-react';
 import {Insignia, Token} from './Insignia';
 import {overlook, quay} from './coast';
@@ -70,6 +71,23 @@ export function WelcomeControls({
   menu: () => void;
   toggle: () => void;
 }) {
+  // This component mounts after the lakeside frame is visible. Prepare only
+  // the two modules, without opening a second GL context or fetching any cars.
+  useEffect(() => {
+    const network = (navigator as Navigator & {connection?: {saveData?: boolean; effectiveType?: string}})
+      .connection;
+    if (network?.saveData || network?.effectiveType?.includes('2g')) return;
+    const prepare = () => {
+      if (document.hidden) return;
+      void Promise.allSettled([import('../../pages/Browse'), import('../../three/VehicleStage')]);
+    };
+    if (typeof requestIdleCallback === 'function') {
+      const id = requestIdleCallback(prepare);
+      return () => cancelIdleCallback(id);
+    }
+    const id = setTimeout(prepare, 650);
+    return () => clearTimeout(id);
+  }, []);
   const open = (destination: 'motors' | 'fork' | 'atlas') => {
     window.location.hash = href(destination, model);
   };

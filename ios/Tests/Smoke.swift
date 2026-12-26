@@ -75,9 +75,13 @@ final class GameCheck: XCTestCase {
   func testVehicleCatalogue() throws {
     try launch(drive: false)
     try tap("挑一辆车")
-    _ = try find("下一辆车")
+    // The buttons are static controls. Wait for the initial model to finish
+    // drawing and ask XCTest to hit the button, not a cached screen coordinate.
+    _ = try find("放大车模", timeout: 90)
     _ = try find("换辆车")
-    try tap("下一辆车")
+    let next = try find("下一辆车")
+    XCTAssertTrue(next.isHittable)
+    next.tap()
     _ = try find("听车名")
     _ = try find("放大车模")
     shot("turntable")

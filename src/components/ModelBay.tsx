@@ -1,8 +1,9 @@
 import {useEffect, useRef} from 'react';
-import {CarImage} from './CarImage';
+import {MotorPrint, useLivery} from './MotorPrint';
 import type {registerBay} from '../three/bay-motor';
 
 export function ModelBay({id}: {id: string}) {
+  const paint = useLivery(id);
   const canvas = useRef<HTMLCanvasElement>(null);
   const link = useRef<ReturnType<typeof registerBay> | null>(null);
   const angle = useRef(0.596);
@@ -10,6 +11,10 @@ export function ModelBay({id}: {id: string}) {
   const gesture = useRef<{id: number; start: number; origin: number; moved: boolean} | null>(null);
   useEffect(() => {
     const surface = canvas.current!;
+    // Never reveal an older rotating frame when a newly painted car returns.
+    delete surface.dataset.car;
+    delete surface.dataset.yaw;
+    surface.width = 0;
     let token = 0;
     let timer: ReturnType<typeof setTimeout>;
     const touch = window.matchMedia('(pointer:coarse)').matches || navigator.maxTouchPoints > 1;
@@ -49,7 +54,7 @@ export function ModelBay({id}: {id: string}) {
       resize.disconnect();
       hide();
     };
-  }, [id]);
+  }, [id, paint]);
   return (
     <div
       className="model-bay"
@@ -89,7 +94,9 @@ export function ModelBay({id}: {id: string}) {
       }}
       onDragStart={(e) => e.preventDefault()}
     >
-      <CarImage carId={id} presentation="catalogue" recovery="symbol" lazy />
+      <div className="car-image bay-print">
+        <MotorPrint id={id} key={id} catalogue />
+      </div>
       <canvas ref={canvas} aria-hidden="true" />
     </div>
   );

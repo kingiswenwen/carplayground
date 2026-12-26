@@ -1,4 +1,6 @@
 {
   "prompt": "Origin: programmatic Three.js model render. Rendered from the independently credited model CAR234. Tomaso; CC BY 4.0. https://sketchfab.com/3d-models/audi-a4-b55-avant-2f6aea1435bd4ad093146c019c8e0fb6",
-  "createdAt": "2026-12-13T12:41:27.221Z"
+  "createdAt": "2026-12-26T07:11:11.862Z",
+  "renderer": "CarTown VehicleRenderer.miniature",
+  "modelSha256": "6e1fa1c454cdc65c4e578af239d27876a024166f33a57f074a027b4c4627e50a"
 }

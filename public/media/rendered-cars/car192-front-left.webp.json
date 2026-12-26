@@ -1,4 +1,6 @@
 {
   "prompt": "Origin: programmatic Three.js model render. Rendered from the independently credited model CAR192. Nazh Design ✔; CC BY 4.0. https://sketchfab.com/3d-models/8d30880667524cf3abb9e3e66c5299b5",
-  "createdAt": "2026-10-31T01:52:27.438Z"
+  "createdAt": "2026-12-26T07:11:04.326Z",
+  "renderer": "CarTown VehicleRenderer.miniature",
+  "modelSha256": "36aac1cc350b4eff13fe4ba8b5312b39142ff2f3f8e6acf1019d9891c448ef00"
 }

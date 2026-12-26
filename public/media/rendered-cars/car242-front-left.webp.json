@@ -1,4 +1,6 @@
 {
   "prompt": "Origin: programmatic Three.js model render. Rendered from the independently credited model CAR242. Doz3; CC BY 4.0. https://sketchfab.com/3d-models/chrysler-pt-cruiser-2003-c1852ad519a84f638665e4b535db643e",
-  "createdAt": "2026-12-13T12:42:08.521Z"
+  "createdAt": "2026-12-26T07:11:13.157Z",
+  "renderer": "CarTown VehicleRenderer.miniature",
+  "modelSha256": "a046fd49c08d4b3d94d7ce2f0dc0add610495be95720c279973fc8adec973dc7"
 }

@@ -1,4 +1,6 @@
 {
   "prompt": "Origin: programmatic Three.js model render. Rendered from the independently credited model CAR222. Ford mondeo; CC BY 4.0. https://sketchfab.com/3d-models/560c174d073f4a10bb153ded41ada8c9",
-  "createdAt": "2026-12-12T09:57:45.829Z"
+  "createdAt": "2026-12-26T07:11:10.354Z",
+  "renderer": "CarTown VehicleRenderer.miniature",
+  "modelSha256": "c2074bcdc04e7565d1f0ebebe805b00b2b219416f35b5d49fd0f03ea9a6bb9f9"
 }

@@ -1,4 +1,6 @@
 {
   "prompt": "Origin: programmatic Three.js model render. Rendered from the independently credited model CAR255. Black Snow; CC BY 4.0. https://sketchfab.com/3d-models/mersedes-benz-s-class-w221-6b1c0ad55406406a8cf8177dc0a4f2b9",
-  "createdAt": "2026-12-13T12:43:22.234Z"
+  "createdAt": "2026-12-26T07:11:16.041Z",
+  "renderer": "CarTown VehicleRenderer.miniature",
+  "modelSha256": "12356adc0e76275bcdb41414893dbaa167ab876a58b895336238eff59c45ccc0"
 }

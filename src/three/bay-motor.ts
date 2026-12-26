@@ -139,22 +139,26 @@ class Rack {
       if (spot.off || !spot.needsFrame) continue;
       spot.needsFrame = false;
       const {surface} = spot;
-      const width = Math.min(536, Math.ceil(surface.clientWidth * 1.8)),
-        height = Math.min(360, Math.ceil(surface.clientHeight * 1.8));
+      const scale = Math.min(1.8, 536 / surface.clientWidth, 360 / surface.clientHeight);
+      const width = Math.ceil(surface.clientWidth * scale),
+        height = Math.ceil(surface.clientHeight * scale);
       const ctx = surface.getContext('2d');
       if (!width || !height || !ctx) continue;
       const yaw = spot.angle,
         d = 11.23;
       const ratio = width / height;
-      const half = Math.max(3.249 / ratio, model.size.y * 0.51 + 1.1);
-      const h = model.size.y * 0.376 - 0.094;
+      // Match the idle miniature's 3:2 plinth even in a wide iPad bay.
+      // Allow extra headroom for delivery trucks and vans.
+      const half = Math.max(3.31 / (0.95 * ratio), 2.207, model.size.y * 0.51 + 1.12);
+      const h = 0.385 + Math.max(0, model.size.y - 1.36) * 0.414;
+      const pitch = 0.195;
       const camera = this.camera;
       camera.aspect = ratio;
       camera.fov = T.MathUtils.radToDeg(2 * Math.atan(half / d));
       camera.position.set(
-        d * Math.cos(0.225) * Math.sin(yaw),
-        h + d * Math.sin(0.225),
-        d * Math.cos(0.225) * Math.cos(yaw),
+        d * Math.cos(pitch) * Math.sin(yaw),
+        h + d * Math.sin(pitch),
+        d * Math.cos(pitch) * Math.cos(yaw),
       );
       camera.lookAt(0, h, 0);
       camera.updateProjectionMatrix();

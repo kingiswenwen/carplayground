@@ -17,6 +17,7 @@ import {studioFloor, budgetStudioTextures} from './studio';
 import {isWindow, vehicleSurface} from './vehicle-surface';
 import {isVehicleLampName} from './part-names';
 import {paintHex, type ShowroomPaint} from '../domain/showroom-paint';
+import {paintedPreview, compactPreview, updatePreview} from '../domain/paint-preview';
 import {MIN_VEHICLE_ZOOM, MAX_VEHICLE_ZOOM, VEHICLE_ZOOM_STEP} from '../domain/vehicle-view';
 
 /** One context and studio per viewer. Changing cars replaces only the vehicle. */
@@ -44,6 +45,8 @@ export class VehicleRenderer {
   private paint?: ViewerPaint;
   private abort?: AbortController;
   private timer?: ReturnType<typeof setTimeout>;
+  private proofTimer?: ReturnType<typeof setTimeout>;
+  private proof = '';
   private epoch = 0;
   private disposed = false;
   private needsRender = true;
@@ -176,6 +179,8 @@ export class VehicleRenderer {
   private clearCar() {
     this.abort?.abort();
     clearTimeout(this.timer);
+    clearTimeout(this.proofTimer);
+    this.proof = '';
     this.bounds = undefined;
     this.contactShadow.visible = false;
     this.lamps.clear();
@@ -357,6 +362,16 @@ export class VehicleRenderer {
     this.paint.setPaint(color, paint?.finish ?? 'gloss');
     canvas.dataset.paint = key;
     canvas.dataset.finish = finish;
+    clearTimeout(this.proofTimer);
+    this.proof = '';
+    if (!paint) updatePreview(this.carId, '');
+    else if (!paintedPreview(this.carId)) {
+      // Take a single sample once the child has stopped moving the sliders.
+      this.proofTimer = setTimeout(() => {
+        this.proof = key + '/' + finish;
+        this.invalidate();
+      }, 140);
+    }
     this.invalidate();
   }
   // A seamless light tent lets a child isolate paint, glass and wheel details.
@@ -368,6 +383,60 @@ export class VehicleRenderer {
     this.scene.background = new T.Color(on ? 0xe3f5fa : 0x8ad9f3);
     this.renderer.domElement.dataset.booth = on ? 'photo' : 'quay';
     this.invalidate();
+  }
+  // Render the actual model and its paint mask under the studio lights. The
+  // camera and the turntable are independent of the child's current orbit.
+  // Keep the same drawing buffer, then repaint the main view in the same frame.
+  miniature(width: number) {
+    if (this.disposed || !this.bounds || !this.root) return;
+    const gpu = this.renderer,
+      canvas = gpu.domElement;
+    const w = Math.min(width, canvas.width, Math.floor((canvas.height * 5) / 3));
+    if (w < 64 || gpu.getContext().isContextLost()) return;
+    const h = Math.round(0.6 * w),
+      camera = this.camera.clone();
+    const plate = document.createElement('canvas');
+    plate.width = w;
+    plate.height = h;
+    const ctx = plate.getContext('2d');
+    if (!ctx) return;
+    const dpi = gpu.getPixelRatio(),
+      viewport = gpu.getViewport(new T.Vector4());
+    const yaw = this.platform.rotation.y,
+      back = this.scene.background;
+    const floor = this.floor.visible,
+      hall = this.hall?.visible;
+    try {
+      const size = this.bounds.getSize(new T.Vector3());
+      const pitch = 0.241,
+        d = 11.23,
+        y = size.y * 0.43;
+      const half = Math.max((2.795 * h) / w, size.y * 0.535 + 0.636);
+      camera.zoom = 1;
+      camera.aspect = w / h;
+      camera.fov = T.MathUtils.radToDeg(2 * Math.atan(half / d));
+      camera.position.set(0, y + d * Math.sin(pitch), d * Math.cos(pitch));
+      camera.lookAt(0, y, 0);
+      camera.updateProjectionMatrix();
+      this.scene.background = null;
+      this.floor.visible = false;
+      if (this.hall) this.hall.visible = false;
+      this.platform.rotation.y = -0.596;
+      this.paint?.align(this.platform);
+      gpu.setViewport(0, 0, w / dpi, h / dpi);
+      gpu.shadowMap.needsUpdate = true;
+      gpu.render(this.scene, camera);
+      ctx.drawImage(canvas, 0, canvas.height - h, w, h, 0, 0, w, h);
+      return plate;
+    } finally {
+      this.scene.background = back;
+      this.floor.visible = floor;
+      if (this.hall) this.hall.visible = !!hall;
+      this.platform.rotation.y = yaw;
+      this.paint?.align(this.platform);
+      gpu.setViewport(viewport);
+      gpu.shadowMap.needsUpdate = true;
+    }
   }
   capture() {
     if (this.disposed || !this.bounds || !this.root || !this.portrait) return;
@@ -543,6 +612,16 @@ export class VehicleRenderer {
         }
         if (t < 1) settling = true;
         else this.entered = 0;
+        if (this.proof) {
+          const tag = this.proof;
+          this.proof = '';
+          try {
+            const plate = this.miniature(268);
+            if (plate) updatePreview(this.carId, tag, compactPreview(plate));
+          } catch {
+            // Storage or canvas export can be unavailable. Keep the live 3D view.
+          }
+        }
         try {
           this.renderer.render(this.scene, this.camera);
         } catch {

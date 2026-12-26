@@ -148,3 +148,104 @@ test('自由兜风仅在选择跟车驾驶后响应踏板，换回原镜头松�
   await expect(c).toHaveAttribute('data-view', 'play');
   await state(page, {x, speed: 0});
 });
+
+test.describe('触屏车库', () => {
+  test.use({hasTouch: true, viewport: {width: 820, height: 1180}});
+  test('iPad 尺寸的换车箭头轻触一次只走一格，滑出取消，键盘仍可用', async ({page}) => {
+    test.setTimeout(120000);
+    await page.setViewportSize({width: 1032, height: 1376});
+    await page.goto('/#/explore/motors?car=pickup');
+    const next = page.getByRole('button', {name: '下一辆车', exact: true});
+    const prev = page.getByRole('button', {name: '上一辆车', exact: true});
+    const current = page.locator('.vehicle-views[data-ready=true]');
+    const shown = (id: string) => expect(current).toHaveAttribute('data-car', id, {timeout: 45000});
+    await shown('pickup');
+    await next.tap();
+    await shown('CAR01');
+    await next.tap();
+    await shown('CAR03');
+    await prev.tap();
+    await shown('CAR01');
+    const point = (await next.boundingBox())!;
+    const touch = {
+      pointerType: 'touch',
+      pointerId: 27,
+      isPrimary: true,
+      button: 0,
+      clientX: point.x + point.width / 2,
+      clientY: point.y + point.height / 2,
+    };
+    await next.dispatchEvent('pointerdown', touch);
+    await next.dispatchEvent('pointerup', {...touch, clientX: point.x - 84});
+    await shown('CAR01');
+    await next.press('Enter');
+    await shown('CAR03');
+    // A touch can deliver just the pointer pair, with no mouse event.
+    await next.dispatchEvent('pointerdown', touch);
+    await next.dispatchEvent('pointerup', touch);
+    await shown('CAR05');
+  });
+  test('车架和车带预览随真实漆面切换，重新打开和还原原色也一致', async ({page}) => {
+    test.setTimeout(170000);
+    await page.goto('/#/cars/CAR01');
+    const turntable = page.locator('.vehicle-webgl[data-car="CAR01"][data-ready=true]');
+    const sample = page.locator('.roller[data-step="0"] img');
+    const bay = page.locator('.garage-paged .selected .model-bay');
+    const tile = bay.locator('img');
+    const tapButton = (name: string) => page.getByRole('button', {name, exact: true}).click();
+    await expect(turntable).toHaveCount(1, {timeout: 60000});
+    const colours = async () =>
+      sample.evaluate(async (element) => {
+        const img = element as HTMLImageElement;
+        await img.decode();
+        const canvas = document.createElement('canvas');
+        canvas.width = 128;
+        canvas.height = 77;
+        const ctx = canvas.getContext('2d')!;
+        ctx.drawImage(img, 0, 0, 128, 77);
+        const pixels = ctx.getImageData(0, 0, 128, 77).data;
+        let gold = 0,
+          blue = 0;
+        for (let i = 0; i < pixels.length; i += 4) {
+          const [r, g, b, a] = pixels.subarray(i, i + 4);
+          if (a < 160) continue;
+          if (r > b + 75 && g > b + 42) gold++;
+          if (b > r + 66 && g > r + 17) blue++;
+        }
+        return {gold, blue};
+      });
+    await expect(sample).toHaveAttribute('src', /car01-front-left\.webp/);
+    expect((await colours()).gold).toBeGreaterThan(400);
+    await tapButton('打开车漆盒');
+    await tapButton('立体车试蓝色');
+    await tapButton('回到选车带');
+    await expect(sample).toHaveAttribute('src', /^data:image\/(webp|png);base64,/, {timeout: 20000});
+    const mixed = await sample.getAttribute('src');
+    expect((await colours()).blue).toBeGreaterThan(400);
+    await expect(tile).toHaveAttribute('src', mixed!);
+    await page.reload();
+    await expect(turntable).toHaveAttribute('data-paint', '#3798e8', {timeout: 60000});
+    await expect(sample).toHaveAttribute('src', mixed!);
+    await tapButton('换辆车');
+    await expect(tile).toBeInViewport();
+    await expect(tile).toHaveAttribute('src', mixed!);
+    await expect(page.locator('.model-bay canvas[data-car]')).toHaveCount(0);
+    const b = (await bay.boundingBox())!;
+    await page.mouse.move(b.x + b.width * 0.73, b.y + b.height * 0.55);
+    await page.mouse.down();
+    await page.mouse.move(b.x + b.width * 0.31, b.y + b.height * 0.55, {steps: 7});
+    await page.mouse.up();
+    await expect(bay.locator('canvas')).toHaveAttribute('data-car', 'CAR01', {timeout: 25000});
+    await expect(bay).toBeInViewport();
+    await tapButton('回到展台');
+    await tapButton('打开车漆盒');
+    await tapButton('精细调色');
+    await tapButton('还原原色');
+    await tapButton('回到选车带');
+    await expect(turntable).toHaveAttribute('data-paint', 'original');
+    await expect(sample).toHaveAttribute('src', /car01-front-left\.webp/);
+    await expect(tile).toHaveAttribute('src', /car01-front-left\.webp/);
+    expect((await colours()).gold).toBeGreaterThan(400);
+    await expect(bay.locator('canvas[data-car]')).toHaveCount(0);
+  });
+});

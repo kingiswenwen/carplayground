@@ -1,4 +1,6 @@
 {
   "prompt": "Origin: programmatic Three.js model render. Rendered from the independently credited model CAR26. royjang; CC BY 4.0. https://sketchfab.com/3d-models/jaguar-f-type-4dde0628c79c479eb6b71d82248afaa4",
-  "createdAt": "2026-11-01T01:59:49.634Z"
+  "createdAt": "2026-12-26T07:11:06.396Z",
+  "renderer": "CarTown VehicleRenderer.miniature",
+  "modelSha256": "8588bc6c01c50c6b4c1261edb17b37511a1f4f87d12edf0e742e4567bac40a1c"
 }

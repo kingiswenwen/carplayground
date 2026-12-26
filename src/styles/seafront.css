@@ -366,7 +366,7 @@ dialog.parent-gate p {
 }
 .town-loading .entry-mark {
   width: clamp(70px, 11vmin, 104px);
-  height: auto;
+  height: clamp(70px, 11vmin, 104px);
   animation: depart-bob 0.6s alternate ease-in-out infinite;
 }
 @keyframes depart-bob {

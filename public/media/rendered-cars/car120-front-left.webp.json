@@ -1,4 +1,6 @@
 {
   "prompt": "Origin: programmatic Three.js model render. Rendered from the independently credited model CAR120. SDC PERFORMANCE™️; CC BY 4.0. https://sketchfab.com/3d-models/38a1fd572beb433fa2d26d8c1070c8fa",
-  "createdAt": "2026-10-26T11:53:08.769Z"
+  "createdAt": "2026-12-26T07:10:49.729Z",
+  "renderer": "CarTown VehicleRenderer.miniature",
+  "modelSha256": "1c9761755894944867cb7f48fe66441bbc78f96d3f1e70b58ee365825f494ead"
 }

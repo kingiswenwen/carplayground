@@ -1,4 +1,6 @@
 {
   "prompt": "Origin: programmatic Three.js model render. Rendered from the independently credited model CAR238. Merc_TV; CC BY 4.0. https://sketchfab.com/3d-models/bmw-x1-2013-302b32456b054dbdb5b72a08aca2bb80",
-  "createdAt": "2026-12-14T03:36:01.266Z"
+  "createdAt": "2026-12-26T07:11:12.369Z",
+  "renderer": "CarTown VehicleRenderer.miniature",
+  "modelSha256": "921e8e245989ae89bb4510af18591fb827d225b76e2610f9fff9255e0f881e44"
 }

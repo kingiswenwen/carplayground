@@ -1,0 +1,46 @@
+import {useState, useSyncExternalStore} from 'react';
+import {paintedPreview, watchPreviews} from '../domain/paint-preview';
+import {vehiclePreview} from '../domain/vehicle-preview';
+import {assetUrl, getCar} from '../domain/content';
+import pickup from '../game/valley/assets/pickup-front.webp';
+import {symbolPreview} from '../visual/play-symbols';
+
+export function useLivery(id: string) {
+  return useSyncExternalStore(watchPreviews, () => paintedPreview(id));
+}
+export function MotorPrint({
+  id,
+  poster = false,
+  catalogue = false,
+}: {
+  id: string;
+  poster?: boolean;
+  catalogue?: boolean;
+}) {
+  const livery = useLivery(id);
+  const [bad, failed] = useState<string[]>([]);
+  const asset = vehiclePreview(id);
+  const original = asset ? assetUrl(asset) : pickup;
+  const uri = [livery, original].find((value) => value && !bad.includes(value)) ?? symbolPreview('wheel');
+  return (
+    <img
+      key={id}
+      alt={
+        catalogue
+          ? bad.includes(original)
+            ? '暂时无法显示车辆图片'
+            : (getCar(id)?.name ?? '小镇皮卡') + '，同车型独立立体模型渲染图'
+          : ''
+      }
+      src={uri}
+      data-model={id}
+      className={poster ? 'vehicle-poster' : undefined}
+      draggable={false}
+      fetchPriority={poster ? 'high' : 'auto'}
+      loading={poster ? 'eager' : 'lazy'}
+      onError={() => {
+        if (uri === livery || uri === original) failed((old) => [...old, uri]);
+      }}
+    />
+  );
+}

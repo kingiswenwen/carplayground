@@ -1,9 +1,7 @@
 import {useEffect, useImperativeHandle, useLayoutEffect, useRef, useState, type Ref} from 'react';
-import {CarThumbnail} from '../components/CarImage';
+import {MotorPrint} from '../components/MotorPrint';
 import {LoaderCircle as CircleDashed} from 'lucide-react';
-import {getCar} from '../domain/content';
 import {studioModel} from './motor-show';
-import {vehiclePreview} from '../domain/vehicle-preview';
 import {VehicleRenderer} from './VehicleRenderer';
 import type {ShowroomPaint} from '../domain/showroom-paint';
 import type {VehicleViewActions} from '../domain/vehicle-view';
@@ -48,10 +46,9 @@ export function VehicleStage({carId, paint, actionsRef, onUnavailable, onReady, 
   // The parent first resets its selection, then processes a synchronous WebGL failure.
   useEffect(() => {if(unavailable)callbacks.current.onUnavailable();}, [unavailable]);
 
-  const car=getCar(carId);
   return <div className="vehicle-stage" data-ready={ready}>
     <div className="vehicle-model-surface" ref={host}/>
-    {!ready&&car&&<CarThumbnail className="vehicle-poster" imageId={vehiclePreview(carId)||car.game!.side}/>}
+    {!ready&&<MotorPrint id={carId} key={carId} poster/>}
     {!ready&&<span className="stage-loading" aria-hidden="true"><CircleDashed/></span>}
   </div>;
 }

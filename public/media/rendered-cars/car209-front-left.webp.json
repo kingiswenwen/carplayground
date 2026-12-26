@@ -1,4 +1,6 @@
 {
   "prompt": "Origin: programmatic Three.js model render. Rendered from the independently credited model CAR209. David_Holiday; CC BY 4.0. https://sketchfab.com/3d-models/none-f8024595e11c48119877c9c7cc554abc",
-  "createdAt": "2026-12-12T09:58:47.502Z"
+  "createdAt": "2026-12-26T07:11:06.965Z",
+  "renderer": "CarTown VehicleRenderer.miniature",
+  "modelSha256": "1098cdb8b89d786697465686c54dfbd28a36c8f7c6ec71bed35e8e302b1f8bf8"
 }

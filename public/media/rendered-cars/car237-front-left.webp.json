@@ -1,4 +1,6 @@
 {
   "prompt": "Origin: programmatic Three.js model render. Rendered from the independently credited model CAR237. Black Snow; CC BY 4.0. https://sketchfab.com/3d-models/bmw-e39-free-531a5a93da5d493d9918eb36f011c20d",
-  "createdAt": "2026-12-13T12:41:38.892Z"
+  "createdAt": "2026-12-26T07:11:12.295Z",
+  "renderer": "CarTown VehicleRenderer.miniature",
+  "modelSha256": "6c24ec7a9713436a540e5e44b59d94fa32fadc41d467dda7cb288d57a26202d4"
 }

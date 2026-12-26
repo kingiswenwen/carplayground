@@ -101,6 +101,11 @@ test('large models ship in bounded parts that reconstruct the source hash',async
 });
 test('CDN scene assets reconstruct exactly and every upload fits the 512 KiB limit', async () => {
   const manifest = await verifyPackage(first);
+  for (const name of ['pickup-front', 'bay-base']) {
+    const file = manifest.files.find(f => f.path.startsWith(`releases/${manifest.appReleaseId}/assets/valley/${name}-`) && f.path.endsWith('.webp'));
+    assert.ok(file, name);
+    assert.equal(file.sha256, sha256(await fs.readFile(path.join(root, 'src/game/valley/assets', name + '.webp'))));
+  }
   for (const file of manifest.files) {
     if (file.bytes <= 512 * 1024) continue;
     assert.match(file.path, /\.(?:js|json|css|html)$/);

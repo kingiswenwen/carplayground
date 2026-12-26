@@ -1,4 +1,6 @@
 {
   "prompt": "Origin: programmatic Three.js model render. Rendered from the independently credited model CAR206. Palma123 JAAT; CC BY 4.0. https://sketchfab.com/3d-models/91c6673859444597bf006a0ef8570005",
-  "createdAt": "2026-12-12T09:56:48.387Z"
+  "createdAt": "2026-12-26T07:11:06.800Z",
+  "renderer": "CarTown VehicleRenderer.miniature",
+  "modelSha256": "81c85bf4bf0519f0e4de6dd3c287a392fba781579b3cc26573fd7daa292fb57c"
 }

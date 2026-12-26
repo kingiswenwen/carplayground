@@ -86,6 +86,14 @@ it('keeps every triangle and the parked silhouette when articulating all 129 roa
       const {scene: root} = await loader.parseAsync(Uint8Array.from(bytes).buffer, '');
       removeModelNodes(root, spec.excludedNodes);
       const box = fitRoadVehicle(root, spec.rotationY);
+      // These four files are authored facing -X. The front overhang on
+      // the road must agree with the reviewed nose and wing in the gallery.
+      const frontCentre = new Map([
+        ['CAR09', 1.285],
+        ['CAR24', 1.304],
+        ['CAR31', 1.306],
+        ['CAR135', 1.342],
+      ]).get(spec.id);
       const before = triangleCount(root);
       const hubs = separateRunningGear(root, box);
       expect(hubs, spec.id).toHaveLength(4);
@@ -101,6 +109,8 @@ it('keeps every triangle and the parked silhouette when articulating all 129 roa
         expect(Math.abs(tyre.min.y), spec.id + ' contact ' + i).toBeLessThan(0.087);
         expect(Math.sign(hub.position.z), spec.id).toBe(i % 2 ? 1 : -1);
         expect(Math.sign(hub.position.x), spec.id).toBe(i < 2 ? -1 : 1);
+        if (frontCentre !== undefined && i >= 2)
+          expect(Math.abs(hub.position.x - frontCentre), spec.id + ' front wheel').toBeLessThan(0.016);
         expect(tyre.max.y, spec.id).toBeLessThan(1.182);
         expect(tyre.getSize(new T.Vector3()).z, spec.id).toBeLessThan(0.69);
       });

@@ -1,4 +1,6 @@
 {
   "prompt": "Origin: programmatic Three.js model render. Rendered from the independently credited model CAR273. Nieve5677; CC BY 4.0. https://sketchfab.com/3d-models/chevrolet-spin-744aa5e8ca3848b4a0060c2dfe6c3d7b",
-  "createdAt": "2026-12-13T12:44:52.302Z"
+  "createdAt": "2026-12-26T07:11:16.947Z",
+  "renderer": "CarTown VehicleRenderer.miniature",
+  "modelSha256": "e71689daa110c660ea078259132217e8a778a1b23d34a311cf62922364f32329"
 }

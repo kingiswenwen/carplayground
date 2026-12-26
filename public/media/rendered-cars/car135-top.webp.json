@@ -1,4 +1,6 @@
 {
   "prompt": "Origin: programmatic Three.js model render. Rendered from the independently credited model CAR135. everhard; CC BY 4.0. https://sketchfab.com/3d-models/none-192ee303d279425b974ccfe4eb3edfff",
-  "createdAt": "2026-10-26T11:53:09.787Z"
+  "createdAt": "2026-12-26T07:14:09.299Z",
+  "renderer": "CarTown VehicleRenderer / top",
+  "modelSha256": "5d2b16cf7df4e812a57141d736fdcbf6888eb70324d9925a8a14c1f3f98b23b6"
 }

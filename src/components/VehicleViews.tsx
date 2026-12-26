@@ -18,12 +18,11 @@ import {
 } from 'lucide-react';
 import {db, safely} from '../services/storage';
 import {newSessionId} from '../domain/session-id';
-import {getCar, assetUrl} from '../domain/content';
+import {getCar} from '../domain/content';
 import {vehicleModel} from '../domain/vehicle-models';
-import {vehiclePreview} from '../domain/vehicle-preview';
 import {factoryPaint, savePaint, href, originalToy} from '../game/valley/trip';
 import {Token} from '../game/valley/Insignia';
-import {CarThumbnail} from './CarImage';
+import {MotorPrint} from './MotorPrint';
 import {VehiclePaintControls} from './VehiclePaintControls';
 import type {ShowroomPaint} from '../domain/showroom-paint';
 import {
@@ -41,6 +40,49 @@ interface Viewer {
   order: string[];
   choose: (id: string) => void;
   openPicker: () => void;
+}
+
+function StepButton({by, step}: {by: -1 | 1; step: (offset: number) => void}) {
+  const touch = useRef<{id: number; x: number; y: number} | null>(null);
+  const consumed = useRef(false);
+  return (
+    <button
+      type="button"
+      className={'wheel-key ' + (by > 0 ? 'tour-next' : 'tour-prev')}
+      aria-label={by > 0 ? '下一辆车' : '上一辆车'}
+      onPointerDown={(event) => {
+        if (!event.isPrimary) return;
+        consumed.current = false;
+        touch.current =
+          event.button === 0 && event.pointerType === 'touch'
+            ? {id: event.pointerId, x: event.clientX, y: event.clientY}
+            : null;
+      }}
+      onPointerCancel={() => {
+        touch.current = null;
+      }}
+      onPointerUp={(event) => {
+        const start = touch.current;
+        if (!start || start.id !== event.pointerId) return;
+        touch.current = null;
+        consumed.current = true;
+        const {left, top, right, bottom} = event.currentTarget.getBoundingClientRect();
+        const {clientX: x, clientY: y} = event;
+        if (x < left || x > right || y < top || y > bottom || Math.hypot(x - start.x, y - start.y) > 16)
+          return;
+        // iPad can omit the synthesized click when the 3D view is busy.
+        // Commit on release and consume the corresponding compatibility click.
+        step(by);
+      }}
+      onClick={(event) => {
+        const handled = consumed.current;
+        consumed.current = false;
+        if (!handled || event.detail === 0) step(by);
+      }}
+    >
+      {by > 0 ? <ChevronsRight /> : <ChevronsLeft />}
+    </button>
+  );
 }
 
 // Drag the actual mesh to turn it. Swiping this separate conveyor advances the fleet.
@@ -101,11 +143,7 @@ function Conveyor({carId, order, choose}: {carId: string; order: string[]; choos
             aria-label={n === 0 ? '正在看' + (car?.name ?? '小镇皮卡') : '换成' + (car?.name ?? '小镇皮卡')}
             onClick={() => choose(id)}
           >
-            {car ? (
-              <img key={id} alt="" src={assetUrl(vehiclePreview(id) ?? car.image)} draggable="false" />
-            ) : (
-              <Token kind="cars" />
-            )}
+            <MotorPrint id={id} key={id} />
           </button>
         );
       })}
@@ -162,7 +200,6 @@ export function VehicleViews({carId, children, choose, order, openPicker}: Viewe
   const [attempt, setAttempt] = useState(0);
   const [zoom, setZoom] = useState(100);
   const failed = (!spec && carId !== originalToy) || failedCar === carId;
-  const preview = car && (vehiclePreview(carId) || car.game?.side || car.image);
   const original = spec && /^#[0-9a-f]{6}$/i.test(spec.color) ? spec.color : '#ffb119';
   const index = order.indexOf(carId);
   const step = (by: number) => choose(order[(index + by + order.length) % order.length]);
@@ -190,11 +227,7 @@ export function VehicleViews({carId, children, choose, order, openPicker}: Viewe
     setAttempt(0);
     setZoom(100);
   }, [carId]);
-  const poster = preview ? (
-    <CarThumbnail className="vehicle-poster" imageId={preview} priority />
-  ) : (
-    <CarFront className="truck-poster" />
-  );
+  const poster = <MotorPrint id={carId} key={carId} poster />;
   const openPaint = (next: boolean) => {
     adjust(false);
     openPalette(next);
@@ -261,12 +294,8 @@ export function VehicleViews({carId, children, choose, order, openPicker}: Viewe
           正在加载立体车…
         </span>
       ) : null}
-      <button type="button" className="wheel-key tour-prev" aria-label="上一辆车" onClick={() => step(-1)}>
-        <ChevronsLeft />
-      </button>
-      <button type="button" className="wheel-key tour-next" aria-label="下一辆车" onClick={() => step(1)}>
-        <ChevronsRight />
-      </button>
+      <StepButton by={-1} step={step} />
+      <StepButton by={1} step={step} />
       {ready && (
         <div className="studio-lens" role="group" aria-label="车模视角">
           <div role="group" aria-label="车模缩放">

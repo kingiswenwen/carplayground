@@ -1,4 +1,6 @@
 {
   "prompt": "Origin: programmatic Three.js model render. Rendered from the independently credited model CAR270. Nieve5677; CC BY 4.0. https://sketchfab.com/3d-models/toyota-sw4-fortuner-379e4180f137480b9a8578e7da9184e2",
-  "createdAt": "2026-12-14T02:05:29.744Z"
+  "createdAt": "2026-12-26T07:11:16.834Z",
+  "renderer": "CarTown VehicleRenderer.miniature",
+  "modelSha256": "5becf548e63ecd71feb26ad7cd5f142b48dac1324a0d5a65737b405081d2ca34"
 }

@@ -1,4 +1,6 @@
 {
   "prompt": "Origin: programmatic Three.js model render. Rendered from the independently credited model CAR248. Merc_TV; CC BY 4.0. https://sketchfab.com/3d-models/fiat-idea-2005-f93281a96ac44583822d011a31bf8884",
-  "createdAt": "2026-12-13T12:42:35.278Z"
+  "createdAt": "2026-12-26T07:11:13.515Z",
+  "renderer": "CarTown VehicleRenderer.miniature",
+  "modelSha256": "78b22b48417fcdc7d7269068636027427497a0f1352bbaf1e3726802e36da138"
 }

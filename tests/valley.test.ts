@@ -36,6 +36,7 @@ import {
   savePaint,
 } from '../src/game/valley/trip';
 import {paintColor} from '../src/domain/showroom-paint';
+import {paintedPreview, updatePreview} from '../src/domain/paint-preview';
 import {backupSchema} from '../src/services/backup';
 import {defaultSettings} from '../src/services/storage';
 
@@ -201,6 +202,20 @@ describe('Content, resource and storage contracts', () => {
     db.set('unrelated', 'hello');
     const coat = {...paintColor('#3798e8'), finish: 'gloss' as const};
     savePaint('CAR01', coat);
+    const image = 'data:image/webp;base64,UklGRjIAAAA=';
+    updatePreview('CAR01', '#3798e8/gloss', image);
+    expect(paintedPreview('CAR01')).toBe(image);
+    expect(paintedPreview('CAR03')).toBeUndefined();
+    savePaint('CAR01', {...coat, finish: 'matte'});
+    updatePreview('CAR01', '#3798e8/gloss', image);
+    expect(paintedPreview('CAR01')).toBeUndefined();
+    updatePreview('CAR01', '#3798e8/matte', 'https://example.invalid/red.png');
+    expect(paintedPreview('CAR01')).toBeUndefined();
+    updatePreview('CAR01', '#3798e8/matte', image);
+    savePaint('CAR01', null);
+    updatePreview('CAR01', '');
+    savePaint('CAR01', coat);
+    expect(paintedPreview('CAR01')).toBeUndefined();
     const ride = readTrip('CAR01');
     ride.mud = 1;
     commit(ride);

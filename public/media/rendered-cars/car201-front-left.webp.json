@@ -1,4 +1,6 @@
 {
   "prompt": "Origin: programmatic Three.js model render. Rendered from the independently credited model CAR201. Mona x Supercars; CC BY 4.0. https://sketchfab.com/3d-models/04925f2cea0c4090a58d13d88e3f16d9",
-  "createdAt": "2026-12-12T09:56:34.177Z"
+  "createdAt": "2026-12-26T07:11:06.469Z",
+  "renderer": "CarTown VehicleRenderer.miniature",
+  "modelSha256": "a5509977b3facaf83329356894b7ec6621ac48fee33cd374247544a8f16f7b2d"
 }

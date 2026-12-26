@@ -1,4 +1,6 @@
 {
   "prompt": "Origin: programmatic Three.js model render. Rendered from the independently credited model CAR239. Luquita; CC BY 4.0. https://sketchfab.com/3d-models/chevrolet-s10-2c2fcccdd96948aaa655f936aa325f0d",
-  "createdAt": "2026-12-13T12:41:46.985Z"
+  "createdAt": "2026-12-26T07:11:12.451Z",
+  "renderer": "CarTown VehicleRenderer.miniature",
+  "modelSha256": "5444a5fe3a27d6fe07b468f0f115dd1847807268013529243431df878b6d70da"
 }

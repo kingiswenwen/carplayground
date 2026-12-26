@@ -296,6 +296,7 @@
 }
 .motor-show :is(.tour-prev, .tour-next) {
   position: absolute;
+  touch-action: manipulation;
   top: calc(50% - var(--coin) * 0.54);
   --unit: calc(var(--coin) * 1.1);
   z-index: 2;
@@ -307,6 +308,7 @@
   right: var(--side);
 }
 .motor-show :is(.tour-prev, .tour-next) > svg:not(.town-token) {
+  pointer-events: none;
   width: 71%;
   height: 71%;
   stroke-width: 3.3;
@@ -778,9 +780,7 @@ body:has(.motor-show)
   padding: 0 4px 7px;
   border: 4px solid #ffda8d;
   border-radius: clamp(14px, 2.283vmin, 29px);
-  background:
-    radial-gradient(ellipse 48% 12% at 50% 62%, #f9df96 69%, #db944a 72%, #b58346 79%, transparent 83%),
-    radial-gradient(ellipse at top, #bef8fa, #55a6b3 49%, #358299 51%, #184659 82%);
+  background: radial-gradient(ellipse at top, #bef8fa, #55a6b3 49%, #358299 51%, #184659 82%);
   box-shadow:
     inset 0 4px 9px #003e51c9,
     inset 0 -3px #073c53,
@@ -832,15 +832,18 @@ body:has(.motor-show)
   display: grid;
   place-items: center;
   pointer-events: none;
+  background: center / contain no-repeat url('../game/valley/assets/bay-base.webp');
+  filter: drop-shadow(0 5px 3px #09273768);
 }
 .motor-show .garage-paged .car-image img,
 .boat-house :is(.garage-car, .garage-invitation) .car-image img {
   position: absolute;
-  width: 96%;
-  height: 93%;
+  width: 86%;
+  height: 78%;
   max-width: none;
   object-fit: contain;
-  filter: drop-shadow(0 8px 3px #2e22324d);
+  transform: translateY(-5%);
+  filter: none;
 }
 .motor-show .garage-paged .garage-car-name,
 .boat-house .boat-name {

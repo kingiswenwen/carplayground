@@ -1,4 +1,6 @@
 {
   "prompt": "Origin: programmatic Three.js model render. Rendered from the independently credited model CAR220. Render at Night; CC BY 4.0. https://sketchfab.com/3d-models/882d41cabe7644a6b53d6760282bf2eb",
-  "createdAt": "2026-12-12T09:57:40.137Z"
+  "createdAt": "2026-12-26T07:11:10.195Z",
+  "renderer": "CarTown VehicleRenderer.miniature",
+  "modelSha256": "e4230d45db6bfa906ea0c35b7359d7dc9dcd3e9b6f1b6d317e05926acca113c5"
 }

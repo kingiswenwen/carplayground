@@ -191,16 +191,17 @@ export default function App() {
   const valley = routeToValley(path);
   const immersive = showcase || path === '/garage' || parts[1] === 'stories' || path === '/parent';
   if (valley && !classic) {
+    const preparing = (
+      <div className="town-loading" role="status" aria-label="正在出发">
+        <span className="entry-mark" />
+      </div>
+    );
     return (
       <PageRecovery key={route}>
-        <Suspense
-          fallback={
-            <div className="town-loading" role="status" aria-label="正在出发">
-              <span className="entry-mark" />
-            </div>
-          }
-        >
-          {loaded && (
+        <Suspense fallback={preparing}>
+          {!loaded ? (
+            preparing
+          ) : (
             <Valley
               id={valley}
               route={route}

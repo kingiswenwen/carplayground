@@ -1,4 +1,6 @@
 {
   "prompt": "Origin: programmatic Three.js model render. Rendered from the independently credited model CAR100. Yakpower; CC BY 4.0. https://sketchfab.com/3d-models/none-fa6c6113f1e34d9baaff80b5b586a25d",
-  "createdAt": "2026-10-26T11:53:06.938Z"
+  "createdAt": "2026-12-26T07:10:46.045Z",
+  "renderer": "CarTown VehicleRenderer.miniature",
+  "modelSha256": "eeb5c3f0c28463361ef16b916b6fd334914bf820be1e88f6b3cc52c421600189"
 }
