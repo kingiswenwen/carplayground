@@ -620,3 +620,14 @@
   .ride-scene .storybook-art {max-height: 29svh}
   .story-library:has(.ride-scene) .town-voices {margin: 10px auto 14px}
 }
+@media (max-width: 700px) and (max-height: 740px) {
+  .story-library:has(.ride-scene) {
+    display: flex;
+    flex-direction: column;
+  }
+  .story-library:has(.ride-scene) .town-voices {order: 1; margin-top: 22px}
+  .ride-table:has(.ride-scene) {margin-top: 12px}
+  .ride-scene .storybook-art {max-height: 22svh}
+  .ride-scene h2 {font-size: 19px}
+  .ride-scene p {font-size: 16px; line-height: 1.45; margin: 6px 0 12px}
+}

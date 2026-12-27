@@ -167,6 +167,8 @@ test('小屏接龙能在进入游戏前听到故事和任务',async({page})=>{
   await page.setViewportSize({width:320,height:568});
   await page.goto('/#/stories/relay');
   await page.locator('[data-choice="crossing"]').tap();
+  await expect(page.locator('.ride-resume')).toBeInViewport({ratio:1});
+  await expect(page.locator('.ride-scene .story-step-link button')).toHaveCount(0);
   const intro = page.waitForRequest(/ST09-0-Serena.*\.mp3/,{timeout:20000});
   const lead = page.waitForRequest(/go-crossing-Serena.*\.mp3/,{timeout:30000});
   await page.getByRole('button',{name:'开声听故事'}).tap();
