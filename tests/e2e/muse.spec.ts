@@ -55,14 +55,14 @@ test('开合桥先提示红轮，点空白给出原因', async ({page}) => {
   await expect(hint).toContainText('没点到红轮');
 });
 
-test('竖屏开场图标有文字，试听后的声音设置跨入口保留', async ({page}) => {
+test('竖屏开场图标有文字，试听后的声音状态跨入口保留', async ({page}) => {
   test.setTimeout(150000);
   await page.setViewportSize({width:402, height:874});
   await page.goto('/#/explore');
-  const captions = page.locator('.departure [data-caption]');
-  await expect(captions).toHaveCount(3, {timeout:45000});
-  await expect(captions.locator('.entry-label')).toHaveText(['选车', '出发', '地图']);
-  for (const label of await captions.locator('.entry-label').all()) await expect(label).toBeInViewport();
+  await expect(page.getByRole('heading',{name:'主菜单'})).toBeVisible({timeout:45000});
+  const captions = page.locator('.departure > :is(a,button) > span');
+  await expect(captions).toHaveText(['出发去小镇', '车库选车', '地图选关', '讲故事', '声音与设置']);
+  for (const label of await captions.all()) await expect(label).toBeInViewport();
   await page.getByRole('link', {name:'故事绘本和故事接龙'}).click();
   await page.getByRole('button', {name:'薇薇'}).click();
   await page.getByRole('link', {name:'回到小镇'}).click();
@@ -102,4 +102,25 @@ test('小镇、地图、展厅和车卡都显示当前声音状态', async ({pag
   await expect(page.locator('.valley-question .lucide-volume-2')).toBeVisible({timeout:45000});
   await page.locator('[data-action="map"]').evaluate((button: HTMLButtonElement) => button.click());
   await expect(page.locator('.map-listen .lucide-volume-2')).toBeVisible({timeout:45000});
+});
+
+test('主页五个功能入口在手机横竖屏和小屏上都能看清，设置不进入游戏', async ({page}) => {
+  test.setTimeout(90000);
+  await page.goto('/#/explore');
+  await expect(page.getByRole('heading',{name:'主菜单'})).toBeVisible({timeout:45000});
+  for (const [width,height] of [[320,568],[402,874],[852,393],[1180,820]]) {
+    await page.setViewportSize({width,height});
+    const choices=page.locator('.departure > :is(button,a)');
+    await expect(choices).toHaveCount(5);
+    for (const choice of await choices.all()) {
+      await expect(choice).toBeInViewport({ratio:1});
+      expect(await choice.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
+    }
+    await expect(page.getByText('玩游戏',{exact:true})).toBeVisible();
+  }
+  await page.getByRole('button',{name:'声音与设置'}).click();
+  await expect(page.getByRole('button',{name:'关上菜单'})).toBeVisible();
+  await expect(page.getByRole('button',{name:'薇薇'})).toBeVisible();
+  await page.getByRole('button',{name:'关上菜单'}).click();
+  await expect(page.locator('.valley')).toHaveAttribute('data-valley','welcome');
 });

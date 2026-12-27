@@ -1,38 +1,3 @@
-.harbour-menu {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 2;
-}
-.harbour-menu :is(button, a) {
-  pointer-events: auto;
-}
-.harbour-logo {
-  position: absolute;
-  left: 50%;
-  top: max(env(safe-area-inset-top), 3.8%);
-  transform: translateX(-50%) rotate(-3deg);
-  width: min(68vw, 82svh, 868px);
-  height: auto;
-  filter: drop-shadow(0 5px 1px #0a3e5c3b) drop-shadow(0 9px 11px #1b49603b);
-  overflow: visible;
-}
-.valley[data-valley='welcome'] .valley-play {
-  cursor: pointer;
-}
-.valley .harbour-menu .harbour-start,
-.valley .harbour-menu .harbour-end {
-  position: absolute;
-  top: max(env(safe-area-inset-top), 2.5vh);
-  left: max(env(safe-area-inset-left), 2.2vw);
-  color: #135376;
-  width: clamp(46px, 7.6vmin, 64px);
-  height: auto;
-}
-.valley .harbour-menu .harbour-end {
-  left: auto;
-  right: max(env(safe-area-inset-right), 2.2vw);
-}
 .town-token {
   display: block;
   flex: none;
@@ -42,98 +7,6 @@
   overflow: visible;
   pointer-events: none;
 }
-.departure {
-  --coin: clamp(58px, min(19vw, 11.24svh), 126px);
-  position: absolute;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  bottom: max(4.8%, env(safe-area-inset-bottom));
-  left: 0;
-  right: 0;
-  gap: calc(var(--coin) * 0.387);
-}
-.token-button {
-  appearance: none;
-  flex: none;
-  cursor: pointer;
-  border: calc(var(--coin) * 0.044) solid #fff8da;
-  border-radius: 50%;
-  display: grid;
-  align-items: center;
-  justify-items: center;
-  padding: 0;
-  box-sizing: border-box;
-  background: linear-gradient(180deg, #fffefa 5%, #fff6d3 57%, #ffc975);
-  box-shadow:
-    inset 0 calc(var(--coin) * 0.037) 0 #ffffff,
-    inset 0 calc(var(--coin) * -0.05) 0 #db8b47,
-    0 0 0 calc(var(--coin) * 0.031) #153c55,
-    0 calc(var(--coin) * 0.057) 0 calc(var(--coin) * 0.027) #184966,
-    0 calc(var(--coin) * 0.104) 0 calc(var(--coin) * 0.03) #123449,
-    0 calc(var(--coin) * 0.17) calc(var(--coin) * 0.16) #371d0d65;
-  width: var(--coin);
-  height: var(--coin);
-  transition: transform 0.2s cubic-bezier(0.28, 1.72, 0.5, 1);
-  -webkit-tap-highlight-color: transparent;
-}
-.departure .depart {
-  width: calc(var(--coin) * 1.65);
-  height: calc(var(--coin) * 1.4);
-  margin-top: calc(var(--coin) * -0.08);
-  border-radius: 46%/51%;
-  background: radial-gradient(90% 120% at 46% 5%, #fffb82, #ffd827 44%, #ff8c0e 86%);
-  box-shadow:
-    inset 0 calc(var(--coin) * 0.055) 0 #ffffbd,
-    inset 0 calc(var(--coin) * -0.08) 0 #ea690a,
-    0 0 0 calc(var(--coin) * 0.04) #933711,
-    0 calc(var(--coin) * 0.083) 0 calc(var(--coin) * 0.048) #ba4714,
-    0 calc(var(--coin) * 0.12) 0 calc(var(--coin) * 0.056) #6c341a,
-    0 calc(var(--coin) * 0.2) calc(var(--coin) * 0.21) #5b210c7a;
-}
-.depart .town-token {
-  width: 69%;
-  height: 81%;
-  margin-left: -4%;
-}
-@media (hover: hover) {
-  .token-button:hover {
-    transform: translateY(-4%) scale(1.057);
-  }
-}
-.token-button:focus-visible {
-  outline: 4px solid #fff;
-  outline-offset: 8px;
-}
-.token-button:active {
-  transform: translateY(6%) scale(0.93);
-}
-@media (orientation: portrait) {
-  .harbour-logo {
-    width: 92%;
-    top: max(calc(env(safe-area-inset-top) + 60px), 10.6%);
-  }
-  .departure {
-    bottom: max(10.5%, env(safe-area-inset-bottom));
-  }
-}
-@media (max-height: 499px) and (orientation: landscape) {
-  .harbour-logo {
-    top: 2.4%;
-    width: 82svh;
-  }
-  .departure {
-    --coin: clamp(43px, 12svh, 57px);
-    bottom: max(env(safe-area-inset-bottom), 4%);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .token-button {
-    transition: none;
-  }
-}
-
-.valley .harbour-books,
 .valley .valley-story-link {
   position: absolute;
   display: flex;
@@ -153,14 +26,6 @@
     0 5px 0 1px #154561,
     0 9px 12px #46291242;
 }
-.valley .harbour-books {
-  right: max(3vw, env(safe-area-inset-right));
-  bottom: max(5vh, env(safe-area-inset-bottom));
-}
-.valley .harbour-books .town-token {
-  width: clamp(38px, 6vmin, 58px);
-  height: auto;
-}
 .valley .valley-story-link {
   top: max(13px, env(safe-area-inset-top));
   left: 50%;
@@ -168,22 +33,166 @@
   z-index: 3;
   padding: 9px 15px;
 }
-@media (orientation: portrait) {
-  .valley .harbour-books {
-    left: 50%;
-    right: auto;
-    transform: translateX(-50%);
-    bottom: max(2.7svh, env(safe-area-inset-bottom));
-  }
-  .harbour-menu .departure {
-    bottom: max(14svh, calc(env(safe-area-inset-bottom) + 80px));
-  }
+
+/* The car is the masthead illustration. All navigation lives on one board. */
+.valley[data-valley='welcome'] :is(.valley-screen, .valley-access) {
+  position: absolute;
+  inset: 0;
+  height: 55%;
 }
-@media (max-width: 650px) and (orientation: landscape) {
-  .valley .harbour-books span {
-    display: none;
+.harbour-menu {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+}
+.harbour-logo {
+  position: absolute;
+  top: max(env(safe-area-inset-top), 3svh);
+  width: min(88vw, 42svh);
+  height: auto;
+  transform: rotate(-3deg);
+  filter: drop-shadow(0 5px 1px #0a3e5c3b) drop-shadow(0 9px 11px #1b49603b);
+  overflow: visible;
+}
+.home-board {
+  box-sizing: border-box;
+  width: 100%;
+  height: 54%;
+  padding: 1.7svh 5vw max(4svh, calc(env(safe-area-inset-bottom) + 13px));
+  background: radial-gradient(ellipse at 50% 0%, #1a8996, transparent 85%), #0c5368;
+  border-radius: 9vw 9vw 0 0;
+  border-top: 5px solid #fff2bb;
+  box-shadow: 0 -3px #123d55, 0 -9px 16px #02344c38, inset 0 4px 0 #41b3b6;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 1.7svh;
+  pointer-events: auto;
+}
+.home-board header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 1.5%;
+}
+.home-board h1 {
+  display: flex;
+  align-items: center;
+  gap: .55em;
+  margin: 0;
+  color: #fff9dd;
+  font: 900 clamp(20px, 3svh, 34px)/1.2 system-ui;
+  letter-spacing: .06em;
+  text-shadow: 0 2px #08394f;
+}
+.home-board h1::before {
+  content: '';
+  width: 1.24em;
+  height: .93em;
+  background: repeating-conic-gradient(#fff5cc 0 25%, #093d56 0 50%) 0 0 / .62em .62em;
+  transform: skew(-12deg);
+  border-radius: 3px;
+}
+.home-board .harbour-end {
+  display: flex;
+  align-items: center;
+  gap: .4em;
+  min-height: 44px;
+  padding: 0 1em;
+  border: 1.5px solid #7ad0ce;
+  border-radius: 99px;
+  color: white;
+  background: #093f56;
+  font: 750 clamp(14px, 1.8svh, 19px)/1 system-ui;
+}
+.harbour-end svg {width: 1.3em; height: 1.3em}
+.departure {
+  display: grid;
+  grid-template: 1.1fr 1fr 1fr / repeat(2, minmax(0,1fr));
+  gap: 2.1svh 3.6vw;
+  min-height: 0;
+}
+.departure > :is(button,a) {
+  --ink: #123d54;
+  --shade: #85c4da;
+  --paper: #cff1ff;
+  position: relative;
+  min-height: 0;
+  padding: 0 .35em;
+  appearance: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .36em;
+  border: 3px solid #fffbea;
+  border-radius: clamp(16px, 3svh, 32px);
+  color: var(--ink);
+  background: linear-gradient(170deg, white, var(--paper) 82%);
+  box-shadow: 0 0 0 2px #09364d, 0 5px 0 1px var(--shade), 0 7px 0 2px #09364d, 0 11px 10px #05344754;
+  text-decoration: none;
+  white-space: nowrap;
+  font: 900 min(4.6vw, 2.55svh, 30px)/1.15 system-ui;
+}
+.departure .town-token, .departure .home-settings svg {
+  width: min(13vw, 6.6svh);
+  height: auto;
+  max-height: 82%;
+  flex: none;
+}
+.departure .home-map {--paper: #bcf3d6; --shade: #5fbf99}
+.departure .harbour-books {--paper: #ffe1c9; --shade: #f3aa7e}
+.departure .home-settings {--paper: #e5dbff; --shade: #b2a0df}
+.departure .home-settings svg {
+  color: #263c67;
+  fill: #ad9bf5;
+  stroke-width: 1.65;
+  filter: drop-shadow(0 2px 0 #8872db);
+}
+.departure .depart {
+  grid-column: 1/-1;
+  color: #703407;
+  background: linear-gradient(#ffef79, #ffb62d);
+  --shade: #e07718;
+  font-size: min(6.8vw, 3.6svh, 42px);
+  text-shadow: 0 1px #fff6b2;
+  gap: .5em;
+}
+.departure .depart small {
+  font-size: .54em;
+  color: #fff9dc;
+  background: #a34211;
+  padding: .43em .76em;
+  border-radius: 99px;
+  text-shadow: none;
+}
+.home-board :is(button,a) {cursor: pointer; touch-action: manipulation}
+.home-board :is(button,a):focus-visible {outline: 4px solid white; outline-offset: 5px}
+.home-board :is(button,a):active {transform: translateY(3px)}
+@media (orientation: landscape) {
+  .valley[data-valley='welcome'] :is(.valley-screen, .valley-access) {width: 57%; height: 100%}
+  .harbour-menu {justify-content: flex-end; align-items: center}
+  .harbour-logo {left: 26%; transform: translateX(-50%) rotate(-3deg); width: min(45vw, 69svh); top: 7svh}
+  .home-board {
+    width: 48%;
+    height: 100%;
+    padding: max(5svh, env(safe-area-inset-top)) max(3vw, env(safe-area-inset-right)) max(6svh, calc(env(safe-area-inset-bottom) + 10px)) 3vw;
+    border: none;
+    border-left: 5px solid #fff2bb;
+    border-radius: 5vw 0 0 5vw;
+    box-shadow: -3px 0 #123d55, -9px 0 16px #02344c38, inset 4px 0 #41b3b6;
+    gap: 3svh;
+    align-content: center;
+    grid-template-rows: auto minmax(0, min(65svh, 35vw));
   }
-  .valley .harbour-books {
-    padding: 3px;
-  }
+  .departure {gap: 3.4svh 1.6vw}
+  .departure > :is(button,a) {font-size: min(2.1vw, 3.6svh, 30px)}
+  .departure .depart {font-size: min(3vw, 5.6svh, 42px)}
+  .departure .town-token, .departure .home-settings svg {width: min(6vw, 11svh, 92px)}
+}
+@media (max-height: 610px) {
+  .home-board .harbour-end {min-height: 36px}
+  .departure > :is(button,a) {border-width: 2px}
 }
