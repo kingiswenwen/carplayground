@@ -121,7 +121,7 @@ test('作品导出失败可见，重试完成清除旧错误，等待时不重�
  expect(await rows(page,'creations')).toEqual(original);
 });
 
-test('静音时主动听车名可播放，但保留静音偏好和后续自动引导静音 @smoke',async({page})=>{
+test('静音时听车名不播放，明确开启后播放，关闭后保持静音 @smoke',async({page})=>{
  const requests:string[]=[];page.on('request',request=>{if(/\.mp3(?:\?|$)/.test(request.url()))requests.push(request.url());});
  await page.goto('/#/cars');
  await expect(page.getByRole('button',{name:'开启声音',exact:true})).toBeEnabled();
@@ -136,10 +136,15 @@ test('静音时主动听车名可播放，但保留静音偏好和后续自动�
   };
  });
  await page.getByRole('button',{name:'听车名',exact:true}).click();
- await expect.poll(()=>requests.length).toBeGreaterThan(0);
+ await expect(page.locator('.audio-notice')).toContainText('声音已关');
+ expect(requests).toHaveLength(0);
+ await page.getByRole('banner').getByRole('button',{name:'开启声音'}).click();
+ await page.getByRole('button',{name:'听车名',exact:true}).click();
+ await expect.poll(()=>requests.some(url=>url.includes('name-CAR01-Serena'))).toBe(true);
  // Observe actual playback starting: a short name can finish between polls
  // while the browser is busy drawing a software-rendered 3D car.
  await expect.poll(()=>page.evaluate(()=>Reflect.get(window,'__requestedNamePlays'))).toBeGreaterThan(0);
+ await page.getByRole('banner').getByRole('button',{name:'关闭声音'}).click();
  await expect(page.getByRole('button',{name:'开启声音',exact:true})).toBeVisible();
  expect((await rows(page,'settings')).find(row=>row.id==='default')?.sound??false).toBe(false);
  const count=requests.length;

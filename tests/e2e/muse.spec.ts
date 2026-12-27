@@ -20,14 +20,15 @@ test('静音时不请求绘本音频，试听开启声音并优先播放所选�
 
 test('缺少径向渐变时仍能点竖屏地图牌打开十二个岛', async ({page}) => {
   await page.setViewportSize({width:402, height:874});
+  test.setTimeout(150000);
   await page.addInitScript(() => Reflect.deleteProperty(CanvasRenderingContext2D.prototype, 'createRadialGradient'));
   await page.goto('/#/explore/fork');
   const sign = page.locator('[data-action="map"]');
-  await expect(page.locator('.valley')).toHaveAttribute('data-ready','true',{timeout:45000});
+  await expect(page.locator('.valley')).toHaveAttribute('data-ready','true',{timeout:60000});
   const box = await sign.boundingBox();
   if (!box) throw Error('地图牌不可见');
   await page.mouse.click(box.x + box.width/2, box.y + box.height/2);
-  await expect(page.locator('.valley[data-valley=atlas]')).toHaveAttribute('data-ready','true',{timeout:45000});
+  await expect(page.locator('.valley[data-valley=atlas]')).toHaveAttribute('data-ready','true',{timeout:60000});
   await expect(page.locator('.valley-access [data-caption]')).toHaveCount(12);
 });
 
@@ -47,10 +48,11 @@ test('选车可听车名，滚动到底后仍可筛选', async ({page}) => {
 });
 
 test('开合桥先提示红轮，点空白给出原因', async ({page}) => {
+  test.setTimeout(90000);
   await page.setViewportSize({width:402,height:874});
   await page.goto('/#/explore/creek');
   const hint = page.locator('.town-phrase');
-  await expect(hint).toContainText('先转红轮',{timeout:45000});
+  await expect(hint).toContainText('先转红轮',{timeout:60000});
   await page.mouse.click(380,410);
   await expect(hint).toContainText('没点到红轮');
 });

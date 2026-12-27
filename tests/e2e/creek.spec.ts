@@ -125,7 +125,7 @@ test('溪谷沿用家长选择的全站男声，第一句介绍搭桥和接小�
   await page.goto('/?classic=1#/explore/creek');
   await expect(page.locator('.motor-caption')).toContainText('搭桥，开车去接小熊');
   const clip = page.waitForResponse(response => /toy-creek-male(?:-[\w-]+)?\.mp3$/.test(new URL(response.url()).pathname));
-  await toyButton(page,'听玩法').click();
+  await page.getByRole('banner').getByRole('button',{name:'开启声音'}).click();
   expect((await clip).ok()).toBe(true);
   await toyButton(page,'停止朗读').click();
   await finishToy(page,'creek');

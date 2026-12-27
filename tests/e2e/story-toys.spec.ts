@@ -200,10 +200,11 @@ for (const voice of ['female', 'male'] as const) {
         const suffix = voice === 'male' ? '-male' : '';
         const pattern = new RegExp(`/scene-${id}-${choice.id}-intro${suffix}(?:-[\\w-]{8})?\\.mp3$`);
         const response = page.waitForResponse(result => pattern.test(new URL(result.url()).pathname));
-        await page.getByRole('button', {name: '听这一段', exact: true}).tap();
+        await page.getByRole('banner').getByRole('button',{name:'开启声音'}).tap();
         expect((await response).ok()).toBe(true);
         await page.getByRole('button', {name: '停止朗读', exact: true}).tap();
         await expect(page.getByRole('button', {name: '听这一段', exact: true})).toBeVisible();
+        await page.getByRole('banner').getByRole('button',{name:'关闭声音'}).tap();
       }
     }
   });
