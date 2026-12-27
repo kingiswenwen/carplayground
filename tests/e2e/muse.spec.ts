@@ -1,4 +1,27 @@
-import {expect, test} from '@playwright/test';
+import {expect, test, type Locator} from '@playwright/test';
+
+// Observe a whole layout in one frame. Per-item viewport waits make the CI
+// software renderer draw dozens of extra 3D frames for a single layout check.
+async function checkLayout(items: Locator, count: number, full = false) {
+  await expect(items).toHaveCount(count);
+  const result = await items.evaluateAll((nodes, requireFull) => new Promise<boolean[]>((resolve) => {
+    const visible = new Map<Element, boolean>();
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        const el = entry.target;
+        const rect = entry.boundingClientRect;
+        visible.set(el, rect.width > 0 && rect.height > 0 && entry.intersectionRatio > 0 &&
+          (!requireFull || (entry.intersectionRatio >= 1 && el.scrollWidth <= el.clientWidth + 1)));
+      }
+      if (visible.size === nodes.length) {
+        observer.disconnect();
+        resolve(nodes.map(node => visible.get(node)!));
+      }
+    }, {threshold: [0, 1]});
+    for (const node of nodes) observer.observe(node);
+  }), full);
+  expect(result).toEqual(Array(count).fill(true));
+}
 
 test('静音时不请求绘本音频，试听开启声音并优先播放所选讲述人', async ({page}) => {
   const clips: string[] = [];
@@ -64,7 +87,7 @@ test('竖屏开场图标有文字，试听后的声音状态跨入口保留', as
   await expect(page.getByRole('heading',{name:'主菜单'})).toBeVisible({timeout:45000});
   const captions = page.locator('.departure > :is(a,button) > span');
   await expect(captions).toHaveText(['出发去小镇', '车库选车', '地图选关', '讲故事', '声音与设置']);
-  for (const label of await captions.all()) await expect(label).toBeInViewport();
+  await checkLayout(captions, 5);
   await page.getByRole('link', {name:'故事绘本和故事接龙'}).click();
   await page.getByRole('button', {name:'薇薇'}).click();
   await page.getByRole('link', {name:'回到小镇'}).click();
@@ -79,15 +102,15 @@ test('竖屏开场图标有文字，试听后的声音状态跨入口保留', as
 });
 
 test('小镇、地图、展厅和车卡都显示当前声音状态', async ({page}) => {
-  test.setTimeout(150000);
+  test.setTimeout(300000);
+  await page.emulateMedia({reducedMotion: 'reduce'});
   await page.setViewportSize({width:402, height:874});
   await page.goto('/#/explore/fork');
   await expect(page.locator('.valley-question .lucide-volume-x')).toBeVisible({timeout:45000});
   await page.locator('[data-action="map"]').evaluate((button: HTMLButtonElement) => button.click());
   await expect(page.locator('.map-listen .lucide-volume-x')).toBeVisible({timeout:45000});
   const signs = page.locator('.valley-access button .entry-label');
-  await expect(signs).toHaveCount(12);
-  for (const sign of await signs.all()) await expect(sign).toBeInViewport();
+  await checkLayout(signs, 12);
   await page.goto('/#/explore/motors');
   await expect(page.locator('.vehicle-audio .lucide-volume-x').first()).toBeVisible();
   await expect(page.locator('.control-rail > [data-caption] > b')).toHaveText(['选车','惊喜','调色','出发']);
@@ -107,17 +130,14 @@ test('小镇、地图、展厅和车卡都显示当前声音状态', async ({pag
 });
 
 test('主页五个功能入口在手机横竖屏和小屏上都能看清，设置不进入游戏', async ({page}) => {
-  test.setTimeout(90000);
+  test.setTimeout(180000);
+  await page.emulateMedia({reducedMotion: 'reduce'});
   await page.goto('/#/explore');
   await expect(page.getByRole('heading',{name:'主菜单'})).toBeVisible({timeout:45000});
   for (const [width,height] of [[320,568],[402,874],[852,393],[1180,820]]) {
     await page.setViewportSize({width,height});
     const choices=page.locator('.departure > :is(button,a)');
-    await expect(choices).toHaveCount(5);
-    for (const choice of await choices.all()) {
-      await expect(choice).toBeInViewport({ratio:1});
-      expect(await choice.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
-    }
+    await checkLayout(choices, 5, true);
     await expect(page.getByText('玩游戏',{exact:true})).toBeVisible();
   }
   await page.getByRole('button',{name:'声音与设置'}).click();
