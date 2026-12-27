@@ -2,8 +2,9 @@
 {
  archiveVersion = 1; classes = {}; objectVersion = 56;
  objects = {
+	000000000000000000000077 = {isa = PBXShellScriptBuildPhase; alwaysOutOfDate = 1; buildActionMask = 2147483647; files = (); inputPaths = (); name = "Refresh offline game"; outputPaths = (); runOnlyForDeploymentPostprocessing = 0; shellPath = /bin/sh; shellScript = "cd \"$SRCROOT\"\nif [ -f ../package.json ] && [ -f prepare.mts ]; then /bin/bash ensure-site.sh; fi\n"; };
 	000000000000000000000001 = {isa = PBXProject; attributes = {LastUpgradeCheck = 1600; }; buildConfigurationList = 00000000000000000000000C; compatibilityVersion = "Xcode 14.0"; developmentRegion = "zh-Hans"; knownRegions = ("zh-Hans",en,Base,); mainGroup = 000000000000000000000003; productRefGroup = 000000000000000000000004; projectDirPath = ""; projectRoot = ""; targets = (000000000000000000000002,000000000000000000000065,); };
-	000000000000000000000002 = {isa = PBXNativeTarget; buildConfigurationList = 000000000000000000000016; buildPhases = (000000000000000000000006,000000000000000000000007,000000000000000000000008,); buildRules = (); dependencies = (); name = CarTown; productName = CarTown; productReference = 000000000000000000000005; productType = "com.apple.product-type.application"; };
+	000000000000000000000002 = {isa = PBXNativeTarget; buildConfigurationList = 000000000000000000000016; buildPhases = (000000000000000000000077,000000000000000000000006,000000000000000000000007,000000000000000000000008,); buildRules = (); dependencies = (); name = CarTown; productName = CarTown; productReference = 000000000000000000000005; productType = "com.apple.product-type.application"; };
 	000000000000000000000003 = {isa = PBXGroup; children = (000000000000000000000009,00000000000000000000001E,00000000000000000000001F,000000000000000000000020,000000000000000000000067,000000000000000000000004,); sourceTree = "<group>"; };
 	000000000000000000000009 = {isa = PBXGroup; children = (000000000000000000000032,); path = Sources; sourceTree = "<group>"; };
 	000000000000000000000004 = {isa = PBXGroup; children = (000000000000000000000005,000000000000000000000066,); name = Products; sourceTree = "<group>"; };
@@ -24,7 +25,7 @@
 	00000000000000000000000C = {isa = XCConfigurationList; buildConfigurations = (00000000000000000000000A,00000000000000000000000B,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
 	000000000000000000000014 = {isa = XCBuildConfiguration; buildSettings = {         ASSETCATALOG_COMPILER_APPICON_NAME = TownIcon;
         CODE_SIGN_STYLE = Automatic;
-        CURRENT_PROJECT_VERSION = 4;
+        CURRENT_PROJECT_VERSION = 8;
         GENERATE_INFOPLIST_FILE = YES;
         INFOPLIST_KEY_CFBundleDisplayName = "汽车小镇·溪谷";
         INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
@@ -41,7 +42,7 @@
         TARGETED_DEVICE_FAMILY = "1,2"; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; DEBUG_INFORMATION_FORMAT = dwarf; SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG; }; name = Debug; };
 	000000000000000000000015 = {isa = XCBuildConfiguration; buildSettings = {         ASSETCATALOG_COMPILER_APPICON_NAME = TownIcon;
         CODE_SIGN_STYLE = Automatic;
-        CURRENT_PROJECT_VERSION = 4;
+        CURRENT_PROJECT_VERSION = 8;
         GENERATE_INFOPLIST_FILE = YES;
         INFOPLIST_KEY_CFBundleDisplayName = "汽车小镇·溪谷";
         INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";

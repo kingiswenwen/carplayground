@@ -87,33 +87,38 @@ it('指定录音不存在时提示重试，不会调用设备声音', async () =
  expect(audio.getError()).toContain('声音暂时没找到');
 });
 
-it('主动点听可以播放一遍，随后自动引导仍保持静音', async () => {
- audio.setEnabled(false);
- await audio.play('vehicle-name-CAR05');expect(harness.clips).toHaveLength(0);
- const requested=audio.playRequested('vehicle-name-CAR05','vehicle-name-CAR09');
- expect(harness.clips).toHaveLength(1);
- harness.clips[0].options.onend?.(1);await new Promise(resolve=>setTimeout(resolve,0));
- expect(harness.clips).toHaveLength(2);
- harness.clips[1].options.onend?.(2);await requested;
- await audio.play('vehicle-name-CAR05');expect(harness.clips).toHaveLength(2);
+it('静音时手动点听、连读、车名和自动引导都不创建播放器', async () => {
+  audio.setEnabled(false);
+  const started = vi.fn();
+  await audio.playRequested('vehicle-name-CAR05', 'vehicle-name-CAR09');
+  expect(audio.getError()).toContain('开启声音');
+  await audio.readPages(['talk-ST01-0'], started);
+  await audio.playRequestedClip('vehicle-name-CAR05', {onPlay: started, onError: vi.fn()});
+  await audio.play('vehicle-name-CAR05');
+  expect(started).not.toHaveBeenCalled();
+  expect(harness.clips).toHaveLength(0);
 });
 
-it('主动点听加载期间取消后，迟到声音不能恢复播放或继续队列', async () => {
- audio.setEnabled(false);
- const requested=audio.playRequested('vehicle-name-CAR05','vehicle-name-CAR09');const clip=harness.clips[0];
- audio.stop();clip.options.onend?.(1);clip.options.onloaderror?.(1,'late failure');
- await requested;
- expect(harness.clips).toHaveLength(1);expect(clip.unload).toHaveBeenCalledOnce();expect(audio.getError()).toBe('');
+it('主动点听加载期间静音后，迟到声音不能恢复播放或继续队列', async () => {
+  const requested = audio.playRequested('vehicle-name-CAR05','vehicle-name-CAR09');
+  const clip = harness.clips[0];
+  audio.setEnabled(false);
+  clip.options.onend?.(1);
+  clip.options.onloaderror?.(1,'late failure');
+  await requested;
+  expect(harness.clips).toHaveLength(1);
+  expect(clip.unload).toHaveBeenCalledOnce();
+  expect(audio.getError()).toBe('');
 });
 
-it('静音时主动听车名仍用指定的录音，后续自动播放保持静音', async () => {
- audio.setEnabled(false);
- const requested=audio.playRequested('vehicle-name-CAR05');
- expect(harness.clips[0].options.src).toEqual([expect.stringContaining('vehicle-name-CAR05')]);
- harness.clips[0].options.onend?.(1);
- await requested;
- await audio.play('vehicle-name-CAR09');
- expect(harness.clips).toHaveLength(1);
+it('开启声音后试听优先于同一时刻的自动朗读', async () => {
+  audio.setEnabled(false);
+  audio.setEnabled(true, true);
+  const requested = audio.playRequested('talk-preview');
+  await audio.play('vehicle-name-CAR05');
+  expect(harness.clips).toHaveLength(1);
+  harness.clips[0].options.onend?.(1);
+  await requested;
 });
 
 it('接龙按实际开播切换插画，中途换人时停止旧故事，不从上一页接读', async () => {

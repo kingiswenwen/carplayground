@@ -81,7 +81,7 @@ test('故事恢复后仍保留其他未成功保存的设置警告，重试设�
   });
   await page.goto('/#/stories/ST01');
   await expect(page.getByRole('button',{name:'重试保存进度',exact:true})).toBeVisible();
-  await page.getByRole('button',{name:'开启声音',exact:true}).click();
+  await page.getByRole('banner').getByRole('button',{name:'开启声音',exact:true}).click();
   await page.evaluate(() => Reflect.set(window,'__failStoryWrite',false));
   await page.getByRole('button',{name:'重试保存进度',exact:true}).click();
   await expect(page.getByRole('button',{name:'重试保存进度',exact:true})).toHaveCount(0);
@@ -100,16 +100,16 @@ test('加载中的语音关闭后不恢复旧请求，重新开启仍可播放',
   await page.route('**/ST01-0-Serena*.mp3', route => {if (hold) pending.push(route); else void route.continue();});
   await page.goto('/#/stories/ST01');
   await expect(page.locator('.picture-story')).toHaveAttribute('data-save', 'saved');
-  await page.getByRole('button', {name: '开启声音', exact: true}).click();
+  await page.getByRole('banner').getByRole('button', {name: '开启声音', exact: true}).click();
   await expect.poll(() => pending.length).toBeGreaterThan(0);
   const sounds = () => page.evaluate(() => (Reflect.get(window, 'Howler') as unknown as {_howls: unknown[]})._howls.length);
-  await page.getByRole('button', {name: '关闭声音', exact: true}).click();
+  await page.getByRole('banner').getByRole('button', {name: '关闭声音', exact: true}).click();
   await expect.poll(sounds).toBe(0);
   hold = false;
   await Promise.all(pending.map(route => route.continue().catch(() => {})));
   await page.waitForLoadState('networkidle');
   await expect.poll(sounds).toBe(0);
-  await page.getByRole('button', {name: '开启声音', exact: true}).click();
+  await page.getByRole('banner').getByRole('button', {name: '开启声音', exact: true}).click();
   await expect.poll(() => page.evaluate(() => (Reflect.get(window, 'Howler') as unknown as {_howls: {playing: () => boolean}[]})._howls.filter(howl => howl.playing()).length)).toBe(1);
   await page.getByRole('link', {name: '回到绘本架', exact: true}).click();
   await expect.poll(sounds).toBe(0);

@@ -35,8 +35,9 @@ jobs:
       - run: npm ci
       - run: npx tsx ios/prepare.mts
       - run: ios/check.sh
-      - name: Play the 3D town on iPad and iPhone
-        run: ios/simulators.sh
+      - run: python3 -B ios/test_simulator_profile.py
+      - run: ios/simulators.sh iPad
+      - run: ios/simulators.sh iPhone
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: failure()
         with:

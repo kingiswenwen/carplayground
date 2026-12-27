@@ -1,9 +1,10 @@
 import {useEffect} from 'react';
+import {useTouchButton} from '../../hooks/useTouchButton';
 import {Settings, Volume2, VolumeX} from 'lucide-react';
 import {Insignia, Token} from './Insignia';
 import {overlook, quay} from './coast';
 import {friend} from './friends';
-import {max, min, cos} from './kit';
+import {max, min, cos, preloadMap} from './kit';
 import {bump, player} from './motor';
 import {href, originalToy} from './trip';
 import type {World} from './world';
@@ -54,8 +55,8 @@ export async function welcome(w: World) {
     if (rider && !w.quiet) rider.head.rotation.y = 0.16 * cos(t * 0.83);
   });
   w.cameraPose = () => {
-    const d = max(9.654, 8.769 / w.aspect);
-    return [d, 0, w.portrait ? 0.166 : 0.128, 0, min(1.49, car.roof * 0.455 + 0.007 * d), 0];
+    const d = max(14.6, 10.1 / w.aspect);
+    return [d, 0, w.portrait ? 0.166 : 0.128, 0, min(2.8, car.roof * 0.455 + 0.066 * d), 0];
   };
   w.data.mode = 'parked';
 }
@@ -79,7 +80,7 @@ export function WelcomeControls({
     if (network?.saveData || network?.effectiveType?.includes('2g')) return;
     const prepare = () => {
       if (document.hidden) return;
-      void Promise.allSettled([import('../../pages/Browse'), import('../../three/VehicleStage')]);
+      void Promise.allSettled([preloadMap(), import('../../pages/Browse'), import('../../three/VehicleStage')]);
     };
     if (typeof requestIdleCallback === 'function') {
       const id = requestIdleCallback(prepare);
@@ -91,40 +92,40 @@ export function WelcomeControls({
   const open = (destination: 'motors' | 'fork' | 'atlas') => {
     window.location.hash = href(destination, model);
   };
+  const motors = useTouchButton(() => open('motors'));
+  const start = useTouchButton(() => open('fork'));
+  const map = useTouchButton(() => open('atlas'));
+  const settings = useTouchButton(menu);
+  const volume = useTouchButton(toggle);
   return (
     <div className="harbour-menu">
       <Insignia />
-      <button className="valley-disc harbour-start" aria-label="小镇菜单" onClick={menu}>
-        <Settings />
-      </button>
-      <button
-        className="valley-disc harbour-end"
-        aria-label={sound ? '关闭声音' : '开启声音'}
-        aria-pressed={sound}
-        onClick={toggle}
-      >
-        {sound ? <Volume2 /> : <VolumeX />}
-      </button>
-      <a href="#/stories" aria-label="故事绘本和故事接龙" className="harbour-books">
-        <Token kind="book" />
-        <span>讲故事</span>
-      </a>
-      <nav className="departure" aria-label="汽车小镇">
-        <button type="button" className="token-button" onClick={() => open('motors')} aria-label="挑一辆车">
-          <Token kind="cars" />
-        </button>
-        <button
-          type="button"
-          className="token-button depart"
-          onClick={() => open('fork')}
-          aria-label="出发去小镇"
-        >
-          <Token kind="go" />
-        </button>
-        <button type="button" className="token-button" onClick={() => open('atlas')} aria-label="小镇地图">
-          <Token kind="map" />
-        </button>
-      </nav>
+      <section className="home-board" aria-labelledby="home-heading">
+        <header>
+          <h1 id="home-heading">主菜单</h1>
+          <button type="button" className="harbour-end" aria-label={sound ? '关闭声音' : '开启声音'}
+            aria-pressed={sound} {...volume}>
+            {sound ? <Volume2 /> : <VolumeX />}声音{sound ? '开' : '关'}
+          </button>
+        </header>
+        <nav className="departure" aria-label="汽车小镇">
+          <button type="button" className="depart" {...start} aria-label="出发去小镇">
+            <Token kind="go" /><span>出发去小镇</span><small>玩游戏</small>
+          </button>
+          <button type="button" className="home-cars" {...motors} aria-label="挑一辆车">
+            <Token kind="cars" /><span>车库选车</span>
+          </button>
+          <button type="button" className="home-map" {...map} aria-label="小镇地图">
+            <Token kind="map" /><span>地图选关</span>
+          </button>
+          <a href="#/stories" className="harbour-books" aria-label="故事绘本和故事接龙">
+            <Token kind="book" /><span>讲故事</span>
+          </a>
+          <button type="button" className="home-settings" {...settings}>
+            <Settings aria-hidden="true" /><span>声音与设置</span>
+          </button>
+        </nav>
+      </section>
     </div>
   );
 }

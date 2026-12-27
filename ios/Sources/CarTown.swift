@@ -165,6 +165,12 @@ struct PlaygroundSurface: UIViewRepresentable {
 
     private func loading() {
       guard let surface else { return }
+      let backdrop = UIImageView(image: UIImage(named: "LaunchTown"))
+      backdrop.frame = surface.bounds
+      backdrop.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+      backdrop.contentMode = .scaleAspectFill
+      backdrop.clipsToBounds = true
+      surface.addSubview(backdrop)
       let spinner = UIActivityIndicatorView(style: .large)
       spinner.color = .white
       spinner.center = CGPoint(x: surface.bounds.midX, y: surface.bounds.midY)
@@ -249,7 +255,7 @@ struct PlaygroundSurface: UIViewRepresentable {
       guard webView === game else { return }
       retry?.cancel()
       retry = nil
-      surface?.subviews.filter { $0 is UIActivityIndicatorView }.forEach {
+      surface?.subviews.filter { $0 is UIActivityIndicatorView || $0 is UIImageView }.forEach {
         $0.removeFromSuperview()
       }
     }
@@ -270,6 +276,11 @@ struct PlaygroundSurface: UIViewRepresentable {
       recover()
     }
     private func recover() {
+      #if targetEnvironment(simulator)
+      // Recreating WKWebView can crash dyld_sim again before our page even loads.
+      // Cancel the watchdog and require an explicit retry on a simulator.
+      offerRetry()
+      #else
       let now = Date()
       failures = lastFailure.map { now.timeIntervalSince($0) < 60 ? failures + 1 : 0 } ?? 0
       lastFailure = now
@@ -290,6 +301,7 @@ struct PlaygroundSurface: UIViewRepresentable {
       retry = recover
       DispatchQueue.main.asyncAfter(
         deadline: .now() + [2.0, 4.0, 6.0][failures], execute: recover)
+      #endif
     }
 
     func webView(
@@ -311,6 +323,24 @@ struct PlaygroundSurface: UIViewRepresentable {
   func makeUIView(context: Context) -> UIView {
     let root = UIView()
     root.backgroundColor = UIColor(red: 0.065, green: 0.326, blue: 0.431, alpha: 1)
+    #if targetEnvironment(simulator) && arch(arm64)
+    // Direct Xcode launches bypass simulators.sh. Check before opening WebKit.
+    if ProcessInfo.processInfo.environment["SIMULATOR_RUNTIME_BUILD_VERSION"] == "23D8133" {
+      let message = UILabel()
+      message.numberOfLines = 0
+      message.textAlignment = .center
+      message.textColor = .white
+      message.text = "此模拟器版本（23D8133）曾反复导致网页进程崩溃。\n请在 Xcode 切换到其他 iOS 模拟器版本。"
+      message.translatesAutoresizingMaskIntoConstraints = false
+      root.addSubview(message)
+      NSLayoutConstraint.activate([
+        message.centerYAnchor.constraint(equalTo: root.centerYAnchor),
+        message.leadingAnchor.constraint(equalTo: root.leadingAnchor, constant: 24),
+        message.trailingAnchor.constraint(equalTo: root.trailingAnchor, constant: -24),
+      ])
+      return root
+    }
+    #endif
     context.coordinator.attach(root)
     return root
   }

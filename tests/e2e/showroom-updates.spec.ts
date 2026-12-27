@@ -161,9 +161,11 @@ test('更换车型后播放对应的全名音频，无需浏览器语音',async(
   await page.getByRole('button',{name:`选择 ${car.name}，有独立立体模型`,exact:true}).click();
   const pattern=new RegExp('/vehicle-name-'+id+'-Serena(?:-[\\w-]+)?\\.mp3(?:\\?|$)');
   const response=page.waitForResponse(response=>pattern.test(response.url())&&response.ok());
+  await page.getByRole('banner').getByRole('button',{name:'开启声音'}).click();
   await listen.click();
   await response;
   await expect.poll(()=>page.evaluate(()=>Reflect.get(window,'__playingCarName'))).toMatch(pattern);
+  await page.getByRole('banner').getByRole('button',{name:'关闭声音'}).click();
  }
 });
 

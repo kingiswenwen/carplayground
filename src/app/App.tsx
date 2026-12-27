@@ -25,14 +25,15 @@ import {Images, Volume2 as Listen, VolumeX as Mute, Users as Family} from 'lucid
 import '../styles/seafront.css';
 import {symbolPreview} from '../visual/play-symbols';
 import {isToy} from '../game/playroom/shelf';
-const Valley = lazy(() => import('../game/valley/Valley').then((m) => ({default: m.Valley})));
+import {entryPage} from '../components/entryPage';
+const Valley = entryPage(() => import('../game/valley/Valley').then((m) => m.Valley));
 const StoryToys = lazy(() => import('../pages/StoryToys').then((m) => ({default: m.StoryToys})));
 const Playroom = lazy(() => import('../pages/Playroom').then((m) => ({default: m.Playroom})));
 const World = lazy(() => import('../pages/World').then((m) => ({default: m.World})));
 const Garage = lazy(() => import('../pages/Browse').then((m) => ({default: m.Garage})));
-const Showroom = lazy(() => import('../pages/Browse').then((m) => ({default: m.Showroom})));
+const Showroom = entryPage(() => import('../pages/Browse').then((m) => m.Showroom));
 const Parent = lazy(() => import('../pages/Parent').then((m) => ({default: m.Parent})));
-const StoryLibrary = lazy(() => import('../pages/StoryLibrary'));
+const StoryLibrary = entryPage(() => import('../pages/StoryLibrary').then(m => m.default));
 const Story = lazy(() => import('../pages/Stories').then((m) => ({default: m.Story})));
 const controlArtwork = {
   '--town-chevron': `url("${symbolPreview('chevron')}")`,
@@ -191,6 +192,13 @@ export default function App() {
   const motors = path === '/explore/motors';
   const showcase = motors || path === '/welcome' || path === '/cars' || !!detailCar;
   const valley = routeToValley(path);
+  const soundNotice = (
+    <div className="audio-notice" role="status">
+      <Mute size={18} /> {audioError}
+      {!settings.sound && <button onClick={() => updateSettings({sound: true})}>开启声音</button>}
+      <button aria-label="关掉声音提示" onClick={() => audio.stop()}>×</button>
+    </div>
+  );
   const immersive = showcase || path === '/garage' || parts[1] === 'stories' || path === '/parent';
   useEffect(()=>{
     if(classic || !loaded || !settings.sound)return;
@@ -225,6 +233,7 @@ export default function App() {
             />
           )}
         </Suspense>
+        {audioError && soundNotice}
       </PageRecovery>
     );
   }
@@ -301,6 +310,7 @@ export default function App() {
           >
             {showcase ? (
               <Showroom
+                sound={settings.sound}
                 key={route}
                 useNarrator={!classic && !settings.fixedVoice}
                 initial={motors ? readTrip(params.get('car')).model : undefined}
@@ -395,12 +405,7 @@ export default function App() {
           </Suspense>
         </PageRecovery>
       </main>
-      {audioError && (
-        <div className="audio-notice" role="status">
-          <Mute />
-          <span>{audioError}</span>
-        </div>
-      )}
+      {audioError && soundNotice}
       {parentGate && <ParentGate close={() => setParentGate(false)} />}
     </div>
   );

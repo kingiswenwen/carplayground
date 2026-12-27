@@ -1,3 +1,4 @@
+import {Group} from 'three';
 import {lantern, stash, streamers} from './worksite';
 import {village} from './coast';
 import {carry} from './journey';
@@ -67,12 +68,18 @@ export function guidepost(w: World, x: number, z: number) {
   k.bake(sign);
   return sign;
 }
-export async function fork(w: World) {
-  const {k, scene} = w;
-  const car = await player(w, 0.952);
-  const entry = vec(0.038, 0.012, 2.754);
-  car.place(entry.x, entry.z, 2.138, 0.019);
-  carry(w, car);
+// Reuse only the junction scenery on a quick return. World.dispose still
+// releases its GPU resources. The next renderer uploads the retained CPU meshes.
+// Never retain the canvas, controls, trip or car with this short-lived model.
+let parked: ReturnType<typeof buildJunction> | undefined;
+let expiry: ReturnType<typeof setTimeout> | undefined;
+
+function clearJunction() {
+  parked = undefined;
+}
+
+function buildJunction(k: World['k']) {
+  const scene = new Group();
   const garden = new Garden(k, scene);
   const banks = group(scene, -4.867, 0, -6.198),
     angle = 2.286;
@@ -148,7 +155,6 @@ export async function fork(w: World) {
   sheds[0].lights(true);
   sheds[1].poseDoor(0.138);
   const bear = friend(k, scene, 'bear', 'hiker');
-  bear.root.visible = !w.trip.guest;
   const [bx, bz] = world(4.649, 0.028);
   bear.root.position.set(bx, 0.016, bz);
   bear.root.rotation.y = 0.482;
@@ -210,12 +216,6 @@ export async function fork(w: World) {
   ])
     k.cyl(scenery, x, 1.891, z, 0.073, 3.786, 0x135e60);
   k.bake(scenery, true);
-  const balloon = k.piece(scene, 'Balloon', -4.188, 3.416, -12.827, 1.376);
-  w.update((t) => {
-    if (!w.quiet) balloon.position.y = 3.416 + 0.178 * sin(t * 0.774);
-  });
-  const sign = guidepost(w, signX, signZ);
-  sign.scale.setScalar(1.093);
   for (let i = 0; i < 18; i++) {
     const a = (i * TAU) / 18;
     garden.stone(signX + 0.981 * cos(a), 0.124, signZ + 0.761 * sin(a), 0.196 + k.random() * 0.144);
@@ -228,6 +228,38 @@ export async function fork(w: World) {
     );
   }
   garden.finish();
+  return {scene, banks, bridge, stream, cottages, station, bear};
+}
+
+export async function fork(w: World) {
+  const {k, scene} = w;
+  const car = await player(w, 0.952);
+  if (w.disposed) return;
+  const entry = vec(0.038, 0.012, 2.754);
+  car.place(entry.x, entry.z, 2.138, 0.019);
+  carry(w, car);
+  clearTimeout(expiry);
+  const junction = parked ?? buildJunction(k);
+  parked = undefined;
+  const {banks, bridge, stream, cottages, station, bear} = junction;
+  scene.add(junction.scene);
+  bear.root.visible = !w.trip.guest;
+  w.hooks.push(() => {
+    if (w.gpu.getContext().isContextLost()) return;
+    parked = junction;
+    expiry = setTimeout(clearJunction, 15000);
+  });
+  const balloon = k.piece(scene, 'Balloon', -4.188, 3.416, -12.827, 1.376);
+  w.update((t) => {
+    if (!w.quiet) balloon.position.y = 3.416 + 0.178 * sin(t * 0.774);
+  });
+  const sign = guidepost(w, signX, signZ);
+  const frameJunction = () => {
+    sign.scale.setScalar(w.portrait ? 1.38 : 1.093);
+    car.group.scale.setScalar(w.aspect < 0.6 ? 1.08 : 0.952);
+  };
+  frameJunction();
+  w.onResize = frameJunction;
   let reach = 0,
     glide = 0,
     arriving: LocationId | undefined,
@@ -275,8 +307,8 @@ export async function fork(w: World) {
     label: '打开路边小镇地图，去别的地方',
     object: sign,
     local: [0, 1.571, 0],
-    priority: 2,
-    radius: 32,
+    priority: 13,
+    radius: 46,
     tap: () => w.go('atlas'),
   });
   function guide(e: Gesture) {
@@ -348,7 +380,7 @@ export async function fork(w: World) {
     const p = car.group.position;
     if (w.portrait)
       return [
-        clamp(22.06 / w.aspect, 26.21, 58.2) - 3.83 * glide,
+        clamp(23.7 / w.aspect, 26.21, 62.5) - 3.83 * glide,
         0.035,
         0.712 - 0.098 * glide,
         p.x * 0.243,

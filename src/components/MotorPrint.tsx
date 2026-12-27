@@ -1,12 +1,12 @@
 import {useState, useSyncExternalStore} from 'react';
-import {paintedPreview, watchPreviews} from '../domain/paint-preview';
+import {paintedPoster, paintedPreview, watchPreviews} from '../domain/paint-preview';
 import {vehiclePreview} from '../domain/vehicle-preview';
 import {assetUrl, getCar} from '../domain/content';
 import pickup from '../game/valley/assets/pickup-front.webp';
 import {symbolPreview} from '../visual/play-symbols';
 
-export function useLivery(id: string) {
-  return useSyncExternalStore(watchPreviews, () => paintedPreview(id));
+export function useLivery(id: string, poster = false) {
+  return useSyncExternalStore(watchPreviews, () => (poster ? paintedPoster(id) : undefined) ?? paintedPreview(id));
 }
 export function MotorPrint({
   id,
@@ -17,7 +17,7 @@ export function MotorPrint({
   poster?: boolean;
   catalogue?: boolean;
 }) {
-  const livery = useLivery(id);
+  const livery = useLivery(id, poster);
   const [bad, failed] = useState<string[]>([]);
   const asset = vehiclePreview(id);
   const original = asset ? assetUrl(asset) : pickup;

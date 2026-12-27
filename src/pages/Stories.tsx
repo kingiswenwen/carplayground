@@ -9,7 +9,7 @@ import '../styles/family.css';
 import {BookModel} from '../components/BookModel';
 import {Token} from '../game/valley/Insignia';
 import {useCallback, useEffect, useLayoutEffect, useRef, useState} from 'react';
-import {ArrowLeft, ArrowRight, Volume2, Pause, RotateCcw, Check, Play} from 'lucide-react';
+import {ArrowLeft, ArrowRight, Volume2, VolumeX, Pause, RotateCcw, Check, Play} from 'lucide-react';
 import {StoryArtwork} from '../components/StoryScene';
 import '../styles/logbook.css';
 import {readTrip, href} from '../game/valley/trip';
@@ -382,7 +382,7 @@ export function Story({
               aria-pressed={speaking}
               onClick={() => listen(clip)}
             >
-              {speaking ? <Pause /> : <Volume2 />}
+              {speaking ? <Pause /> : soundEnabled ? <Volume2 /> : <VolumeX />}
             </button>
           )}
           {clip && (
@@ -472,7 +472,7 @@ export function Story({
                       aria-label={`${listening === optionClip ? '停止听' : '听选项'}：${action(option)}`}
                       onClick={() => listen(optionClip)}
                     >
-                      {listening === optionClip ? <Pause /> : <Volume2 />}
+                      {listening === optionClip ? <Pause /> : soundEnabled ? <Volume2 /> : <VolumeX />}
                     </button>
                   </div>
                 );

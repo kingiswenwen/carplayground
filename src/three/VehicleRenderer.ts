@@ -10,14 +10,15 @@ import {toCreasedNormals} from 'three/addons/utils/BufferGeometryUtils.js';
 import {assetUrl} from '../domain/content';
 import {vehicleModel} from '../domain/vehicle-models';
 import {displayPose, studioModel, turntablePickup} from './motor-show';
-import {workshop, type Kit} from '../game/valley/kit';
+import {showroomKit, type Kit} from '../game/valley/kit';
 import {pavilion} from '../game/valley/pavilion';
+import {factoryPaint, originalToy} from '../game/valley/trip';
 import {disposeModel, fitRoadVehicle} from './model';
 import {studioFloor, budgetStudioTextures} from './studio';
 import {vehicleSurface} from './vehicle-surface';
 import {isVehicleLampName} from './part-names';
 import {paintHex, type ShowroomPaint} from '../domain/showroom-paint';
-import {paintedPreview, compactPreview, updatePreview} from '../domain/paint-preview';
+import {paintedPreview, updatePreview} from '../domain/paint-preview';
 import {MIN_VEHICLE_ZOOM, MAX_VEHICLE_ZOOM, VEHICLE_ZOOM_STEP} from '../domain/vehicle-view';
 
 /** One context and studio per viewer. Changing cars replaces only the vehicle. */
@@ -65,16 +66,22 @@ export class VehicleRenderer {
   constructor(
     private box: HTMLDivElement,
     private onReady: (carId: string) => void,
-    private onUnavailable: () => void,
+    private onUnavailable: (recoverable: boolean) => void,
     private onZoom: (percent: number) => void,
+    recovery = false,
   ) {
-    this.renderer = new T.WebGLRenderer({antialias: true, alpha: true, powerPreference: 'high-performance'});
+    this.renderer = new T.WebGLRenderer({
+      antialias: !recovery,
+      alpha: true,
+      powerPreference: recovery ? 'low-power' : 'high-performance',
+    });
     const renderer = this.renderer,
       canvas = renderer.domElement;
     const gl = renderer.getContext(),
       debug = gl.getExtension('WEBGL_debug_renderer_info');
     const software =
-      !!debug && /swiftshader|llvmpipe|software/i.test(gl.getParameter(debug.UNMASKED_RENDERER_WEBGL));
+      recovery ||
+      (!!debug && /swiftshader|llvmpipe|software/i.test(gl.getParameter(debug.UNMASKED_RENDERER_WEBGL)));
     // Keep the real mesh and authored textures. Software GPUs use a lighter
     // studio and input-driven frames instead of spending seconds on inertia.
     this.software = software;
@@ -103,19 +110,23 @@ export class VehicleRenderer {
     this.scene.add(fill);
     this.platform.add(this.contactShadow);
     this.scene.add(this.floor, this.platform);
-    void workshop()
-      .then((kit) => {
-        if (this.disposed) {
-          kit.dispose(kit.pickup);
-          return;
-        }
-        this.kit = kit;
-        this.hall = pavilion(kit);
-        this.hall.visible = !this.portrait;
-        this.scene.add(this.hall);
-        this.invalidate();
-      })
-      .catch((error) => console.warn('展台陈列未能加载', error));
+    // After a graphics reset, rebuild the car and its lit turntable first.
+    // Do not allocate a second scene full of props while memory is tight.
+    if (!recovery) {
+      void showroomKit()
+        .then((kit) => {
+          if (this.disposed) {
+            kit.dispose(kit.pickup);
+            return;
+          }
+          this.kit = kit;
+          this.hall = pavilion(kit);
+          this.hall.visible = !this.portrait;
+          this.scene.add(this.hall);
+          this.invalidate();
+        })
+        .catch((error) => console.warn('展台陈列未能加载', error));
+    }
     canvas.className = 'vehicle-webgl';
     canvas.setAttribute('aria-label', '立体汽车，拖动或按方向键旋转，双指或按加减键缩放');
     canvas.setAttribute('role', 'application');
@@ -217,7 +228,7 @@ export class VehicleRenderer {
     const abort = new AbortController();
     this.abort = abort;
     this.timer = setTimeout(() => {
-      if (epoch === this.epoch) this.fail();
+      if (epoch === this.epoch) this.fail(this.carId === originalToy);
     }, 30000);
     try {
       // Fetch before compiling the studio, so transport errors recover promptly.
@@ -294,6 +305,9 @@ export class VehicleRenderer {
       });
       this.bounds = fitRoadVehicle(this.root, spec.rotationY);
       this.paint = new ViewerPaint(this.root, spec, this.bounds, !this.software);
+      // The first visible frame precedes React's ready callback. Restore the
+      // selected car's own paint before the turntable can reveal that frame.
+      this.setPaint(factoryPaint(spec.id));
       this.platform.rotation.y = 0;
       this.platform.updateMatrixWorld();
       this.platform.add(this.root);
@@ -325,13 +339,15 @@ export class VehicleRenderer {
     } catch (error) {
       if (this.disposed || epoch !== this.epoch) return;
       console.warn('车辆模型未能打开', error);
-      this.fail();
+      // A failed catalogue download or checksum needs explicit user action.
+      // The built-in pickup can be rebuilt from already loaded town assets.
+      this.fail(this.carId === originalToy || this.renderer.getContext().isContextLost());
     }
   }
-  private fail() {
+  private fail(recoverable = false) {
     if (this.disposed) return;
     this.dispose();
-    this.onUnavailable();
+    this.onUnavailable(recoverable);
   }
   setPaint(paint: ShowroomPaint | null) {
     const canvas = this.renderer.domElement,
@@ -558,7 +574,7 @@ export class VehicleRenderer {
   };
   private lost = (event: Event) => {
     event.preventDefault();
-    this.fail();
+    this.fail(true);
   };
   private render = () => {
     if (this.disposed) return;
@@ -587,8 +603,8 @@ export class VehicleRenderer {
           const tag = this.proof;
           this.proof = '';
           try {
-            const plate = this.miniature(268);
-            if (plate) updatePreview(this.carId, tag, compactPreview(plate));
+            const plate = this.miniature(720);
+            if (plate) updatePreview(this.carId, tag, plate);
           } catch {
             // Storage or canvas export can be unavailable. Keep the live 3D view.
           }
@@ -596,7 +612,11 @@ export class VehicleRenderer {
         try {
           this.renderer.render(this.scene, this.camera);
         } catch {
-          this.fail();
+          this.fail(true);
+          return;
+        }
+        if (this.first && this.renderer.getContext().isContextLost()) {
+          this.fail(true);
           return;
         }
         const canvas = this.renderer.domElement,

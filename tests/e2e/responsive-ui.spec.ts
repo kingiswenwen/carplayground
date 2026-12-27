@@ -25,9 +25,9 @@ test('三段故事和控件适配窄屏、平板与桌面 @smoke',async({page},i
 });
 
 for(const [route,selectors] of [
-  ['cars','.garage-pager>span'],
+  ['cars','.garage-car-name'],
   ['parent','.parent-page-title p,.parent-page-title .eyebrow,.parent-card p,.parent-card>small,.setting-row small,.record-numbers span,.domain-summary>div'],
- ] as const)test(`车型分页和家长说明文字保持可读对比度 ${route} @smoke`,async({page})=>{
+ ] as const)test(`车型名称和家长说明文字保持可读对比度 ${route} @smoke`,async({page})=>{
   await page.goto(`/#/${route}`);await expect(page.locator(selectors).first()).toBeVisible();
   const contrasts=await page.locator(selectors).evaluateAll(elements=>{
    const rgba=(color:string)=>color.match(/[\d.]+/g)!.map(Number);

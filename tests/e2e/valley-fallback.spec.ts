@@ -21,6 +21,11 @@ test('选用兼容模式后能继续进站，重新从常规地址进入仍会�
   await expect(fallback).toHaveCount(0);
   await page.reload();
   await expect(page.locator('.motor-room')).toHaveAttribute('data-toy', 'M01');
+  for (const label of ['星星','叶子']) {
+    await page.getByLabel('送' + label + '车回家').click();
+    await page.getByLabel(label + '车棚').click();
+  }
+  await expect(page.locator('.motor-room')).toHaveAttribute('data-complete','true');
   await page.goto('/#/explore');
   await expect(fallback).toBeVisible({timeout: 20000});
 });

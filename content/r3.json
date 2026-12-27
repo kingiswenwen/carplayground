@@ -1,7 +1,7 @@
 {
-  "id": "r44-fleet-0.20.0",
+  "id": "r45-menu-0.20.1",
   "schemaVersion": 2,
-  "appVersion": "0.20.0",
+  "appVersion": "0.20.1",
   "car": {
     "id": "CAR01",
     "brand": "Lamborghini",
