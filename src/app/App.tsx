@@ -7,7 +7,6 @@ import {PageRecovery} from '../components/PageRecovery';
 import {activeCar, rememberCar} from '../domain/active-car';
 import {ParentGate} from '../components/ParentGate';
 import {
-  lazy,
   Suspense,
   useCallback,
   useEffect,
@@ -27,14 +26,14 @@ import {symbolPreview} from '../visual/play-symbols';
 import {isToy} from '../game/playroom/shelf';
 import {entryPage} from '../components/entryPage';
 const Valley = entryPage(() => import('../game/valley/Valley').then((m) => m.Valley));
-const StoryToys = lazy(() => import('../pages/StoryToys').then((m) => ({default: m.StoryToys})));
-const Playroom = lazy(() => import('../pages/Playroom').then((m) => ({default: m.Playroom})));
-const World = lazy(() => import('../pages/World').then((m) => ({default: m.World})));
-const Garage = lazy(() => import('../pages/Browse').then((m) => ({default: m.Garage})));
+const StoryToys = entryPage(() => import('../pages/StoryToys').then((m) => m.StoryToys));
+const Playroom = entryPage(() => import('../pages/Playroom').then((m) => m.Playroom));
+const World = entryPage(() => import('../pages/World').then((m) => m.World));
+const Garage = entryPage(() => import('../pages/Browse').then((m) => m.Garage));
 const Showroom = entryPage(() => import('../pages/Browse').then((m) => m.Showroom));
-const Parent = lazy(() => import('../pages/Parent').then((m) => ({default: m.Parent})));
+const Parent = entryPage(() => import('../pages/Parent').then((m) => m.Parent));
 const StoryLibrary = entryPage(() => import('../pages/StoryLibrary').then(m => m.default));
-const Story = lazy(() => import('../pages/Stories').then((m) => ({default: m.Story})));
+const Story = entryPage(() => import('../pages/Stories').then((m) => m.Story));
 const controlArtwork = {
   '--town-chevron': `url("${symbolPreview('chevron')}")`,
   '--town-check': `url("${symbolPreview('check')}")`,

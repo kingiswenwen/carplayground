@@ -1,4 +1,19 @@
 import {test,expect} from '@playwright/test';
+import {readFileSync} from 'node:fs';
+
+const {version} = JSON.parse(readFileSync('package.json','utf8'));
+
+test('家长区首屏展示当前版本与内容编号，长发布编号不会撑宽页面', async ({page}) => {
+  await page.setViewportSize({width:320,height:640});
+  await page.goto('/#/parent');
+  const versionInfo = page.locator('.parent-page-title .parent-version');
+  await expect(versionInfo).toBeInViewport({ratio:1});
+  const ids = await page.evaluate(() => ({...document.documentElement.dataset}));
+  await expect(versionInfo).toContainText('版本 ' + version);
+  await expect(versionInfo).toContainText('内容 ' + ids.contentReleaseId);
+  await expect(versionInfo).toContainText(ids.appReleaseId === 'local-development' ? '本地构建' : '发布编号 ' + ids.appReleaseId);
+  expect(await versionInfo.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+});
 
 function entry(id:string){return `<!doctype html><html><head><script type="module" src="/releases/${id}/assets/index.js"></script></head><body></body></html>`;}
 

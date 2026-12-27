@@ -415,8 +415,12 @@ export async function fork(w: World) {
       const prev = p.clone(),
         ang = car.group.rotation.y;
       const v = planned.clone().sub(p);
-      const rev = !goTo && v.x * cos(ang) - v.z * sin(ang) < -0.886;
-      const finish = cruise(car, planned, dt, goTo ? 4.485 : touching ? 6 : 3.895, rev);
+      // Follow the finger with the nearer axle. Use a small dead band to
+      // avoid steering chatter, and leave automatic routes at their usual pace.
+      const rev = !goTo && v.x * cos(ang) - v.z * sin(ang) < (touching ? -0.08 : -0.886);
+      const finish = touching
+        ? cruise(car, planned, dt, min(11, 6 + v.length() * 2), rev, 9)
+        : cruise(car, planned, dt, goTo ? 4.485 : 3.895, rev);
       const radius = abs(p.x - signX) ** 2 + abs(p.z - signZ) ** 2;
       if (forkPath(p.x, p.z) > 0.083 || radius < 2.184 || (!goTo && p.z < 0 && abs(p.x) < 1.677)) {
         p.copy(prev);

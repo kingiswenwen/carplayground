@@ -16,7 +16,7 @@ export function entryPage<P extends object>(load: () => Promise<ComponentType<P>
     }, []);
     if (failed) throw new Error('Entry module unavailable');
     return Page ? <Page {...(props as P)} /> : pending ?? (
-      <div className="town-loading" role="status" aria-label="正在准备">
+      <div className="town-loading" data-route-pending="" role="status" aria-label="正在准备">
         <span className="entry-mark" />
       </div>
     );

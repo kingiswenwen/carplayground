@@ -46,7 +46,7 @@ export function tile(
   return map;
 }
 
-let files: Promise<[HTMLImageElement, HTMLImageElement, ArrayBuffer, ArrayBuffer]> | undefined;
+let files: Promise<[HTMLImageElement, HTMLImageElement, ArrayBuffer]> | undefined;
 // The CDN build pins the full-file hashes. Offline apps keep native asset URLs.
 const delivery: Record<string, {bytes: number; sha256: string}> = JSON.parse(
   import.meta.env.VITE_VALLEY_DELIVERY || '{}',
@@ -80,7 +80,6 @@ async function materials() {
   const pending = (files ??= Promise.all([
     picture(skyUrl),
     surfacePicture(),
-    sceneBytes('pickup.glb', coachUrl),
     sceneBytes('harbour.glb', harbourUrl),
   ]));
   try {
@@ -92,14 +91,24 @@ async function materials() {
 }
 
 const parse = async (bytes: ArrayBuffer) => (await new GLTFLoader().parseAsync(bytes.slice(0), '')).scene;
+let pickupBytes: Promise<ArrayBuffer> | undefined;
+async function fullPickup() {
+  const pending = (pickupBytes ??= sceneBytes('pickup.glb', coachUrl));
+  try {
+    return await pending;
+  } catch (error) {
+    if (pickupBytes === pending) pickupBytes = undefined;
+    throw error;
+  }
+}
 export async function readPickup() {
-  return parse((await materials())[2]);
+  return parse(await fullPickup());
 }
 
 // The showroom brings its own car. The scenery only needs the harbour and
 // textures, so do not decode or retain an extra copy of the pickup here.
 export async function showroomKit() {
-  const [sky, atlas, , harbour] = await materials();
+  const [sky, atlas, harbour] = await materials();
   return new Kit(sky, atlas, new T.Group(), await parse(harbour), new T.Group());
 }
 let depot: Promise<ArrayBuffer> | undefined;
@@ -114,7 +123,6 @@ async function busParts() {
 }
 let scaleModels: Promise<ArrayBuffer> | undefined;
 export function preloadMap() {
-  if (!(window.matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 1)) return busParts();
   const pending = (scaleModels ??= sceneBytes('island-cars.glb', miniaturesUrl));
   return pending.catch(() => {
     if (scaleModels === pending) scaleModels = undefined;
@@ -137,15 +145,16 @@ async function islandFleet() {
   }
 }
 
-export async function workshop(buses = false, map = false) {
+export async function workshop(buses = false, map = false, compactProps = false) {
   if (map) {
     // These copies are only a few centimetres across on the twelve islands.
     // Do not clone full vehicle interiors or individual tread blocks per island.
-    const [[sky, atlas, , harbour], {miniature, coaches}] = await Promise.all([materials(), islandFleet()]);
+    const [[sky, atlas, harbour], {miniature, coaches}] = await Promise.all([materials(), islandFleet()]);
     return new Kit(sky, atlas, miniature, await parse(harbour), coaches, true);
   }
-  const [[sky, atlas, glb, harbour], fleet] = await Promise.all([
+  const [[sky, atlas, harbour], glb, fleet] = await Promise.all([
     materials(),
+    fullPickup(),
     buses ? busParts() : undefined,
   ]);
   const [model, landmarks, transit] = await Promise.all([
@@ -153,7 +162,7 @@ export async function workshop(buses = false, map = false) {
     parse(harbour),
     fleet ? parse(fleet) : new T.Group(),
   ]);
-  return new Kit(sky, atlas, model, landmarks, transit);
+  return new Kit(sky, atlas, model, landmarks, transit, false, compactProps);
 }
 
 export class Kit {
@@ -200,6 +209,7 @@ export class Kit {
     readonly landmarks: T.Group,
     readonly transit: T.Group,
     readonly miniature = false,
+    readonly compactProps = false,
   ) {
     this.sky = new T.Texture(sky);
     this.sky.colorSpace = T.SRGBColorSpace;
@@ -388,7 +398,7 @@ export class Kit {
     rz = 0,
     steps = 2,
   ) => {
-    if (this.miniature) steps = Math.min(steps, 1);
+    if (this.miniature || this.compactProps) steps = Math.min(steps, 1);
     const key = 'b' + [w, h, d, r, steps].join();
     const geo = this.define(key, () =>
       r
@@ -410,7 +420,7 @@ export class Kit {
   ) => {
     const geo = this.define(detail ? 'sphere' : 'stone', () =>
       detail
-        ? this.miniature
+        ? this.miniature || this.compactProps
           ? new T.SphereGeometry(1, 12, 8)
           : new T.SphereGeometry(1, 20, 14)
         : new T.IcosahedronGeometry(1, 1),
@@ -433,7 +443,7 @@ export class Kit {
     rt = r,
     n = 28,
   ) => {
-    if (this.miniature) n = Math.min(n, 16);
+    if (this.miniature || (this.compactProps && n <= 32)) n = Math.min(n, 16);
     const geo = this.define('c' + [r, h, rt, n].join(), () => new T.CylinderGeometry(rt, r, h, n));
     return this.put(g, geo, m, x, y, z, rx, ry, rz);
   };
@@ -441,7 +451,7 @@ export class Kit {
     return this.put(
       g,
       this.define('r' + [r, t].join(), () =>
-        this.miniature ? new T.TorusGeometry(r, t, 5, 20) : new T.TorusGeometry(r, t, 9, 36),
+        this.miniature || (this.compactProps && r < 1) ? new T.TorusGeometry(r, t, 5, 20) : new T.TorusGeometry(r, t, 9, 36),
       ),
       m,
       x,

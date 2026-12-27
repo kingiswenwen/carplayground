@@ -55,7 +55,7 @@ import {activityFor, isToy, tickets, type ToyId} from '../playroom/shelf';
 import {rememberStoryPlay} from '../../services/pending-story-progress';
 import type {StoryPlay} from '../v2/story-workshop';
 import {commit, href, readTrip, originalToy, routeToValley, saveValue, type LocationId} from './trip';
-import {workshop} from './kit';
+import {showroomKit, workshop} from './kit';
 import {World, type Renderer, acquireRenderer, releaseRenderer} from './world';
 import {creek} from './creek';
 import {parking} from './parking';
@@ -302,14 +302,14 @@ function Visit({
       else setError(true);
     };
     async function start() {
-      const smallMap =
-        id === 'atlas' &&
-        (recovery || window.matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 1);
       const area = new URLSearchParams(route.split('?')[1]).get('area');
-      const kit = await workshop(
-        id === 'atlas' || id === 'M04' || (isToy(id) && tickets[id].station === 'garage'),
-        smallMap && area !== 'shelf',
-      );
+      const kit = id === 'atlas' && area === 'shelf'
+        ? await showroomKit()
+        : await workshop(
+            id === 'M04' || (isToy(id) && tickets[id].station === 'garage'),
+            id === 'atlas',
+            id === 'fork' || id === 'H03',
+          );
       if (!live) {
         kit.dispose(kit.pickup);
         return;
@@ -419,10 +419,7 @@ function Visit({
     };
     const resume = recovery ? setTimeout(boot, 580) : undefined;
     // Paint the loading screen before synchronous scene assembly occupies the main thread.
-    let frame = 0;
-    if (!recovery) frame = requestAnimationFrame(() => {
-      frame = requestAnimationFrame(boot);
-    });
+    const frame = recovery ? 0 : requestAnimationFrame(boot);
     return () => {
       live = false;
       cancelAnimationFrame(frame);

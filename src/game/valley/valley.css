@@ -686,3 +686,14 @@
 }
 
 .valley[data-valley='creek'] .valley-question small { display: block; }
+
+/* Keep the projected controls above the canvas. In orbit mode the canvas
+   owns drags and uses its original raycast for a tap. */
+.valley[data-valley='atlas'] .valley-access {
+  z-index: 1;
+}
+.valley[data-valley='atlas']:not(:has(.valley-play[data-view='orbit'])) .valley-access:not([inert]) button[data-action^='visit-'],
+.valley[data-valley='atlas']:not(:has(.valley-play[data-view='orbit'])) .valley-access:not([inert]) .entry-label {
+  pointer-events: auto;
+  cursor: pointer;
+}
