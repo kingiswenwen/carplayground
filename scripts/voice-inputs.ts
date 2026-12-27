@@ -1,5 +1,5 @@
 import {tickets} from '../src/game/playroom/shelf';
-import {content} from '../src/domain/content';
+import content from '../content/r3.json' with {type: 'json'};
 import {pathToFileURL} from 'node:url';
 import {storyBooks, storyPlayStages, type StoryBook} from '../src/domain/story-books';
 import {checkStoryCatalog} from './story-catalog';

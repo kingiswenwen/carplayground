@@ -1,6 +1,6 @@
 import {paintMark} from '../visual/paint-mark';
 import {getMarkIllustration} from '../visual/saved-artwork';
-import{vehicleModel}from'../domain/vehicle-models';
+import{savedModelCredit}from'../domain/vehicle-models';
 import{assetUrl,getDisplayCar,content}from'../domain/content';import type{Creation}from'./storage';import{download}from'./download';import sources from'../../content/photo-sources.json';
 export async function exportArtwork(creation:Creation){
  const canvas=document.createElement('canvas');canvas.width=1200;canvas.height=800;
@@ -37,7 +37,7 @@ export async function exportArtwork(creation:Creation){
   }else paintMark(ctx,mark,1200,800);
  }
  }
- const source=car?sources.find(s=>s.id===car.id):undefined,modelCredit=car?(vehicleModel(car.id)?.source||car.modelCredit):undefined,generated=!!car?.game;
+ const source=car?sources.find(s=>s.id===car.id):undefined,modelCredit=savedModelCredit(creation.carId)??car?.modelCredit,generated=!!car?.game;
  const rendered=car&&content.assets.find(a=>a.id===(car.game?.side||car.displayImage||car.image))?.source?.startsWith('Rendered from');
  ctx.textAlign='left';ctx.fillStyle='#394637';ctx.font='12px sans-serif';
  ctx.fillText(creation.truck?'汽车小镇 · 原创小车作品':creation.kind==='poster'&&creation.proof&&modelCredit?`3D model: ${modelCredit.author} · ${modelCredit.license} · game rendering / resize`:creation.kind==='poster'&&!car?'CarPlayground · 原作品文字与图案':creation.kind==='poster'&&rendered?`3D reference: ${modelCredit?.author||'See source credits'} · ${modelCredit?.license||'See source license'} · game rendering / resize`:creation.kind==='poster'&&generated?'CarPlayground · Original GPT-generated game car; stylized interpretation':creation.kind==='poster'?`Photo reference: ${source?.author||'Calreyn88'} · ${source?.license||'CC BY 4.0'} · GPT Image cutout / composed; derivative retains source license`:'CarPlayground · 自由轮印创作',18,760,1160);

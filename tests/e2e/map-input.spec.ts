@@ -12,7 +12,7 @@ for (const touch of [false, true]) {
         const file = new URL(request.url()).pathname.split('/').pop()!;
         if (/\.glb/.test(file)) models.push(file);
       });
-      await page.goto('/#/explore/atlas?car=CAR160');
+      await page.goto('/#/explore/atlas?car=CAR201');
       const map = page.locator('.valley[data-valley=atlas][data-ready=true]');
       await expect(map).toBeVisible({timeout: 75000});
       expect(models.some(file => file.startsWith('island-cars-'))).toBe(true);
@@ -44,7 +44,7 @@ for (const touch of [false, true]) {
       if (touch) await wash.locator('.entry-label').tap();
       else await wash.click({position: {x: 48, y: 55}});
       await expect(page.locator('.valley[data-valley=H03][data-ready=true]')).toBeVisible({timeout:75000});
-      await expect(page.locator('canvas.valley-play')).toHaveAttribute('data-model','CAR160');
+      await expect(page.locator('canvas.valley-play')).toHaveAttribute('data-model','CAR201');
       expect(await page.evaluate(() => history.length)).toBe(previous+1);
       await page.goBack();
       await expect(map).toBeVisible({timeout:75000});

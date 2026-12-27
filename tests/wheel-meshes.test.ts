@@ -6,7 +6,7 @@ import {readFile} from 'node:fs/promises';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {disposeModel, fitRoadVehicle, removeModelNodes} from '../src/three/model';
-import {vehicleModels} from '../src/domain/vehicle-models';
+import vehicleModels from '../content/vehicle-models.json';
 import {separateRunningGear} from '../src/three/axle';
 
 it('separates combined authored tire geometry into four physical parts without adding vertices', () => {

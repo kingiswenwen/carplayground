@@ -332,7 +332,7 @@ export function Showroom({
   }, []);
   const preferred = new Set([
     ...favorites, ...recent,
-    'CAR279', 'CAR222', 'CAR206', 'CAR220', 'CAR192', 'CAR266', 'CAR218', 'CAR160',
+    'CAR216', 'CAR213', 'CAR163', 'CAR219', 'CAR171', 'CAR181', 'CAR217', 'CAR201',
   ]);
   const ranks = new Map([...preferred].map((key, index) => [key, index]));
   const rank = (key: string) => ranks.get(key) ?? preferred.size;
@@ -459,7 +459,7 @@ export function Showroom({
             aria-pressed={newOnly}
             onClick={() => updateCatalogue({newOnly: !newOnly})}
           >
-            {newOnly ? <Check /> : <Sparkles />}只看新车
+            {newOnly ? <Check /> : <Sparkles />}新收录
           </button>
         </div>
         <div className="garage-filters">
@@ -507,7 +507,7 @@ export function Showroom({
           </button>)}
         </div>
         <div className="family-track">
-          {['货车', '皮卡', 'SUV', '电动', '敞篷', '跑车'].map((model) => (
+          {['掀背', '皮卡', 'SUV', '电动', '敞篷', '跑车'].map((model) => (
             <button
               type="button"
               key={model}

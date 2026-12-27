@@ -28,7 +28,7 @@ describe('every catalogue car has a matching cover and usable viewer paint surfa
    }
   }
   const masked = vehicleModels.filter(spec=>!spec.paintMaterials.length);
-  expect(masked.map(model=>model.id)).toEqual(['CAR217','CAR234','CAR250']);
+  expect(masked.map(model=>model.id)).toEqual(['CAR217','CAR234']);
   for (const spec of masked) expect(viewerPaintSelection(spec).mode).toBe('masked');
  });
 });

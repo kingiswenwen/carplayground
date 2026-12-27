@@ -1,3 +1,4 @@
+import {assertIllustrationSubject} from './illustration-alpha';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
@@ -9,9 +10,22 @@ import voiceRecordings from '../content/voice-recordings.json';
 import {checkStoryMedia} from './story-media';
 import {checkStoryCatalog} from './story-catalog';
 import {voiceInputs} from './voice-inputs';
-import {releaseSchema} from '../src/domain/content-schema';
-const content=releaseSchema.parse(releaseData);
-import {assertIllustrationSubject} from './illustration-alpha';
+import {exhibition,approvedIds} from '../content/showroom.mjs';
+import review from '../content/vehicle-review.json';
+import {registrySchema,releaseSchema} from '../src/domain/content-schema';
+const content=registrySchema.parse(releaseData);
+const visible=releaseSchema.parse(exhibition(releaseData));
+if (!approvedIds.has('CAR01') || review.length!==content.cars.length || new Set(review.map(row=>row.id)).size!==review.length)
+  throw Error('车型复核记录有缺失或重复');
+for(const row of review){
+  const asset=content.assets.find(a=>a.id==='model-'+row.id);
+  const play=content.assets.find(a=>a.id==='model-play-'+row.id);
+  const car=content.cars.find(c=>c.id===row.id);
+  if (!car || car.catalogKey!==row.catalogKey || !asset || asset.sha256!==row.sha256 ||
+     !play || play.sha256!==row.playSha256 || row.display!==approvedIds.has(row.id) || !row.note.trim() ||
+     !/^https?:\/\//.test(row.photoPage)) throw Error('模型有变，需重新对照实车 '+row.id);
+}
+console.log('展厅实车复核通过 '+visible.cars.length+' 款，暂不展示 '+(review.length-visible.cars.length)+' 款。');
 
 const profileIds=new Set(profiles.map(profile=>profile.id));
 if(profiles.length!==content.cars.length||profileIds.size!==profiles.length)throw Error('车型资料清单缺失或重复');

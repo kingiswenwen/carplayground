@@ -86,7 +86,7 @@ test('从书架重新打开读过的绘本从第一幕开始，刷新保留本�
   for(const img of await pictures.all()) expect((await img.boundingBox())!.width).toBeGreaterThan(74);
 });
 
-test('九种颜色可筛选，清除后恢复 200 辆',async({page})=>{
+test('九种颜色可筛选，清除后恢复 在展车型',async({page})=>{
   await page.goto('/#/cars');
   const chips=page.locator('.colour-hunt button');
   await expect(chips).toHaveCount(9);
@@ -98,9 +98,9 @@ test('九种颜色可筛选，清除后恢复 200 辆',async({page})=>{
     expect(n).toBeGreaterThan(0);
     count+=n;
   }
-  expect(count).toBe(200);
+  expect(count).toBe(68);
   await page.getByRole('button',{name:'清除筛选'}).tap();
-  await expect(page.locator('.car-gallery-card')).toHaveCount(200);
+  await expect(page.locator('.car-gallery-card')).toHaveCount(68);
 });
 
 test('声音写入中断时，刷新还原最后一次选择并补写',async({page})=>{
