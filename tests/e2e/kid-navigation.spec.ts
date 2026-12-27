@@ -5,6 +5,8 @@ test.use({viewport:{width:402,height:874},hasTouch:true,reducedMotion:'reduce'})
 test.setTimeout(150000);
 
 test('首次开声，点岛和子关报名字，停车庆祝后回地图插旗',async({page})=>{
+  // Software WebGL renders multiple scenes here. Keep each interaction deadline unchanged.
+  test.slow(!!process.env.CI, 'Multi-scene WebGL on the CI software renderer');
   await page.addInitScript(()=>{
     const spoken:string[]=[];
     Reflect.set(window,'kidLabels',spoken);
@@ -49,6 +51,8 @@ test('首次开声，点岛和子关报名字，停车庆祝后回地图插旗',
 });
 
 test('桥放平才给车绿灯，小鸭全部走完才切换语音和灯光',async({page})=>{
+  // Software WebGL renders multiple scenes here. Keep each interaction deadline unchanged.
+  test.slow(!!process.env.CI, 'Multi-scene WebGL on the CI software renderer');
   await page.goto('/#/explore/creek');
   await scene(page,'creek');
   await state(page,{green:true,angle:0});

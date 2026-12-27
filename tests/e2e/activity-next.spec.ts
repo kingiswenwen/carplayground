@@ -5,6 +5,8 @@ test.use({viewport:{width:402,height:874}, hasTouch:true, isMobile:true, reduced
 test.setTimeout(180000);
 
 test('过桥后刷新仍可一路洗车、停车，保留小车', async ({page}) => {
+  // Software WebGL renders multiple scenes here. Keep each interaction deadline unchanged.
+  test.slow(!!process.env.CI, 'Multi-scene WebGL on the CI software renderer');
   await page.goto('/#/explore/creek?car=pickup');
   await scene(page, 'creek');
   const next = page.locator('.activity-next');
