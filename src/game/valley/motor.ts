@@ -228,7 +228,7 @@ export function bump(w: World, car: Motor, strength = 0.05) {
   };
   if (!w.quiet) w.update(tick);
 }
-export function cruise(car: Motor, target: T.Vector3, dt: number, rate = 4, reverse = false) {
+export function cruise(car: Motor, target: T.Vector3, dt: number, rate = 4, reverse = false, turnRate = 3.2) {
   const p = car.group.position,
     dx = target.x - p.x,
     dz = target.z - p.z;
@@ -239,7 +239,7 @@ export function cruise(car: Motor, target: T.Vector3, dt: number, rate = 4, reve
   }
   let heading = car.group.rotation.y;
   const delta = shortAngle(Math.atan2(-dz, dx) - heading + (reverse ? PI : 0));
-  const steer = clamp(delta, -3.2 * dt, 3.2 * dt);
+  const steer = clamp(delta, -turnRate * dt, turnRate * dt);
   const move = Math.min(length, dt * rate) * max(0.13, cos(delta)) * (reverse ? -1 : 1);
   heading += steer;
   car.place(p.x + cos(heading) * move, p.z - sin(heading) * move, heading, p.y);

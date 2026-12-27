@@ -21,7 +21,7 @@ function shore(k: Kit, g: T.Group, i: number, r: number, y: number, h: number, c
   shape.closePath();
   const geo = new T.ExtrudeGeometry(shape, {
     depth: h,
-    bevelSegments: 3,
+    bevelSegments: k.miniature ? 1 : 3,
     bevelThickness: bevel,
     bevelSize: bevel,
   });

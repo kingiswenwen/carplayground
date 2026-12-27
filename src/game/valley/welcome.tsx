@@ -4,6 +4,7 @@ import {Settings, Volume2, VolumeX} from 'lucide-react';
 import {Insignia, Token} from './Insignia';
 import {overlook, quay} from './coast';
 import {friend} from './friends';
+import {prepareOverview} from './atlas';
 import {max, min, cos, preloadMap} from './kit';
 import {bump, player} from './motor';
 import {href, originalToy} from './trip';
@@ -73,18 +74,21 @@ export function WelcomeControls({
   toggle: () => void;
 }) {
   // This component mounts after the lakeside frame is visible. Prepare only
-  // the two modules, without opening a second GL context or fetching any cars.
+  // the two modules and miniature map without opening a second GL context.
   useEffect(() => {
     const network = (navigator as Navigator & {connection?: {saveData?: boolean; effectiveType?: string}})
       .connection;
     if (network?.saveData || network?.effectiveType?.includes('2g')) return;
+    let stop: (() => void) | undefined;
     const prepare = () => {
       if (document.hidden) return;
-      void Promise.allSettled([preloadMap(), import('../../pages/Browse'), import('../../three/VehicleStage')]);
+      if (typeof requestIdleCallback === 'function') stop = prepareOverview();
+      else void preloadMap();
+      void Promise.allSettled([import('../../pages/Browse'), import('../../three/VehicleStage')]);
     };
     if (typeof requestIdleCallback === 'function') {
       const id = requestIdleCallback(prepare);
-      return () => cancelIdleCallback(id);
+      return () => { cancelIdleCallback(id); stop?.(); };
     }
     const id = setTimeout(prepare, 650);
     return () => clearTimeout(id);

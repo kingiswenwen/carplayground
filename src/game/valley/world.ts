@@ -117,7 +117,8 @@ export class World {
   readonly camera = new T.PerspectiveCamera(39, 1, 0.091, 190);
   readonly ray = new T.Raycaster();
   readonly stopSignal = new AbortController();
-  readonly quiet = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  readonly quiet: boolean;
+  private readonly onDemand: boolean;
   readonly canvas: HTMLCanvasElement;
   readonly data: Memory = {};
   readonly gpu: T.WebGLRenderer;
@@ -151,6 +152,7 @@ export class World {
   readonly hooks: (() => void)[] = [];
   readonly timers = new Set<{at: number; fn: () => void}>();
   private dirtyShadow = true;
+  private shadowAt = -Infinity;
   private updated = true;
   private last = 0;
   private handle = 0;
@@ -208,6 +210,10 @@ export class World {
     readonly story: string,
     readonly relay = false,
   ) {
+    // Software rasterizers can queue seconds of background frames ahead of
+    // the next pointer event. Navigation scenes only need redraws on changes.
+    this.onDemand = r.weak && (id === 'welcome' || id === 'fork' || id === 'atlas');
+    this.quiet = this.onDemand || matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.gpu = r.gpu;
     this.canvas = r.gpu.domElement;
     this.draftKey = 'places/' + id + '/' + (relay ? 'relay/' : '') + (story || 'town') + '/' + trip.model;
@@ -225,8 +231,8 @@ export class World {
     this.scene.environmentIntensity = 0.44;
     const night = id === 'S02' || id === 'L03';
     field(k, this.scene, night, id === 'atlas');
-    k.sun.castShadow = !r.recovery;
-    k.sun.shadow.mapSize.setScalar(r.weak || k.miniature ? 1024 : r.portable ? 1536 : 2048);
+    k.sun.castShadow = !r.recovery && !(r.weak && (id === 'fork' || id === 'atlas'));
+    k.sun.shadow.mapSize.setScalar(r.weak || k.miniature || id === 'fork' ? 1024 : r.portable ? 1536 : 2048);
     Object.assign(k.sun.shadow.camera, {left: -11.4, right: 11.4, top: 10, bottom: -10, near: 0.2, far: 55});
     k.sun.shadow.normalBias = 0.012;
     k.sun.shadow.bias = -0.00017;
@@ -418,7 +424,28 @@ export class World {
     button.style.width = side;
     button.style.height = side;
     const use: Use = {...input, button, offset};
-    button.onclick = () => {
+    // The islands are real buttons above the canvas, not just accessibility
+    // proxies. Handle touch release even if WebKit omits the compatibility click.
+    let consumed = false;
+    if (this.id === 'atlas') {
+      let touch: PointerEvent | undefined;
+      button.onpointerdown = ev => {
+        if (!ev.isPrimary) return;
+        consumed = false;
+        touch = ev.pointerType === 'touch' ? ev : undefined;
+      };
+      button.onpointercancel = () => { touch = undefined; consumed = true; };
+      button.onpointerup = ev => {
+        if (touch?.pointerId !== ev.pointerId) return;
+        const start = touch;
+        touch = undefined;
+        consumed = true;
+        if (Math.hypot(ev.clientX - start.clientX, ev.clientY - start.clientY) <= 16 &&
+            button.contains(document.elementFromPoint(ev.clientX, ev.clientY))) button.click();
+      };
+    }
+    button.onclick = ev => {
+      if (consumed && ev.detail !== 0) return;
       if (!this.paused && !button.disabled) {
         this.interact();
         (use.activate ?? use.tap)?.();
@@ -455,6 +482,11 @@ export class World {
         if (!a.button.hidden) a.button.hidden = true;
         continue;
       }
+      if (this.id === 'atlas' && this.viewportChanged) {
+        const radius = max(this.gentle ? 29 : 26, min(74, this.width * 0.1, this.height * 0.075));
+        a.offset = Math.round(radius);
+        a.button.style.width = a.button.style.height = 2 * a.offset + 'px';
+      }
       const pos = this.screen(a.object, a.local);
       const x = Math.round(pos.x - a.offset);
       const y = Math.round(pos.y - a.offset);
@@ -466,6 +498,17 @@ export class World {
     }
   };
   private pick = (p: Screen) => {
+    // The projected car and sign already have priority over scenery.
+    // Avoid raycasting thousands of triangles on a direct grab.
+    if (this.id === 'fork') {
+      for (const id of ['driver', 'map']) {
+        const target = this.events.get(id);
+        if (!target?.pixel || target.button.hidden) continue;
+        const {x, y} = target.pixel;
+        const distance = Math.hypot(p.x - x - target.offset, p.y - y - target.offset);
+        if (distance < (id === 'driver' ? 30 : target.offset)) return target;
+      }
+    }
     this.scene.updateMatrixWorld();
     const hits: {u: Use; rank: number}[] = [];
     for (const u of this.events.values()) {
@@ -576,7 +619,7 @@ export class World {
     const pixels = this.r.recovery
       ? 580000
       : this.r.weak
-        ? 780000
+        ? (this.onDemand ? 400000 : 780000)
         : this.k.miniature
           ? 1220000
           : this.r.portable
@@ -670,9 +713,13 @@ export class World {
     const q = this.time - this.lastHint;
     const obj = this.events.get(target);
     if (!obj || !this.active(obj) || q > 1.9) {
-      if (this.tip) this.tip.visible = false;
+      if (this.tip?.visible) {
+        this.tip.visible = false;
+        this.invalidate();
+      }
       return;
     }
+    if (this.onDemand && this.tip?.visible && q > 0 && !this.updated) return;
     if (!this.tip) {
       const g = (this.tip = new T.Group());
       this.scene.add(g);
@@ -701,7 +748,7 @@ export class World {
     for (let i = 0; i < 3; i++) {
       const m = g.children[i] as T.Mesh<T.OctahedronGeometry, T.MeshBasicMaterial>,
         a = i * 2.4 + 0.42;
-      const s = (this.quiet ? 0.91 : 0.74 + 0.22 * cos(q * 10 + i * 1.7)) * sin01(q / 1.91);
+      const s = this.quiet ? 0.91 : (0.74 + 0.22 * cos(q * 10 + i * 1.7)) * sin01(q / 1.91);
       m.position.set(Math.cos(a) * 27, Math.sin(a) * 22 + 18, 1);
       m.scale.set(6 * s, 11 * s, 4 * s);
       m.material.opacity = clamp(s * 1.7, 0, 1);
@@ -727,7 +774,7 @@ export class World {
       !this.first &&
       !this.updated &&
       (slow || this.k.miniature) &&
-      elapsed < (this.quiet ? 0.078 : this.k.miniature ? 0.04 : 0.03)
+      elapsed < (this.quiet ? 0.078 : this.k.miniature ? 0.04 : this.id === 'fork' ? 0.05 : 0.03)
     ) {
       this.wake();
       return;
@@ -745,12 +792,18 @@ export class World {
       if (this.updated || this.first || !this.quiet) {
         for (const fn of this.beforeDraw) fn();
         const gpu = this.gpu;
-        gpu.shadowMap.needsUpdate = this.first || this.dirtyShadow;
+        const refreshShadow = this.first || (this.dirtyShadow &&
+          (this.id !== 'fork' || !this.grab || now - this.shadowAt >= 66));
+        gpu.shadowMap.needsUpdate = refreshShadow;
+        if (refreshShadow) {
+          this.shadowAt = now;
+          this.dirtyShadow = false;
+        }
         const info =
           this.r.lens && this.quality > 0.73 && !this.k.miniature
             ? this.r.lens.render(this.scene, this.camera, this.camCurrent![0], this.aperture)
             : (gpu.render(this.scene, this.camera), gpu.info.render);
-        this.dirtyShadow = this.updated = false;
+        this.updated = false;
         this.sync();
         const view = this.inspection ? 'orbit' : 'play';
         if (this.canvas.dataset.view !== view) this.canvas.dataset.view = view;
@@ -779,10 +832,10 @@ export class World {
           this.canvas.dataset.triangles = String(info.triangles);
           this.canvas.dataset.calls = String(info.calls);
         }
-        if (!slow && this.count > 40 && elapsed < 0.16) {
+        if (!slow && !this.k.miniature && this.count > 5 && elapsed > 0 && elapsed < 1) {
           this.slowed = elapsed > 0.038 ? this.slowed + 1 : max(0, this.slowed - 1);
           this.fast = elapsed < 0.021 ? this.fast + 1 : 0;
-          if (this.slowed > 18 && this.quality > 0.67) {
+          if (this.slowed >= 6 && this.quality > 0.67) {
             this.quality *= 0.87;
             this.slowed = 0;
             this.resolution();

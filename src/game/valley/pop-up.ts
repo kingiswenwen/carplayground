@@ -77,7 +77,7 @@ export async function unfold(host: HTMLDivElement, activity: string, step: numbe
     k.ball(trees, s * 1.561, 0.132, 0.564, 0.477, 0.383, 0.391, 0x66b762);
   }
   k.bake(trees);
-  const toy = miniature({k, quiet, update: () => 0}, hinge, activity, step, false);
+  const toy = miniature(k, hinge, activity, step, false);
   toy.position.set(0, 0.044, 1.401);
   toy.rotation.y = 0.16;
   k.ao(hinge, 0, 0.06, 1.5, 4.36, 3.71, 0.57);

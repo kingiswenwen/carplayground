@@ -1,6 +1,6 @@
 import * as T from 'three';
 import {World} from './world';
-import {group, cos, sin, PI, ivory, lagoon, scarlet, gold, fir} from './kit';
+import {group, cos, sin, PI, ivory, lagoon, scarlet, gold, fir, workshop, type Kit} from './kit';
 import {badge, flag, friend} from './friends';
 import {pickup, coach} from './motor';
 import {cabin, cottage} from './buildings';
@@ -59,14 +59,13 @@ const spoken = (id: Place) =>
           ? '回到小镇地图'
           : '开车出发';
 export function miniature(
-  w: Pick<World, 'k' | 'update' | 'quiet'>,
+  k: Kit,
   host: T.Group,
   id: Place,
   idx: number,
   overview: boolean,
 ) {
-  const {k} = w,
-    {box, ball, cyl, pipe, finish, ring} = k;
+  const {box, ball, cyl, pipe, finish, ring} = k;
   const g = group(host);
   const m = isToy(id) ? tickets[id].station : id;
   const brass = finish(0xe0a341, 0.261, 0.649);
@@ -276,14 +275,68 @@ export function miniature(
       box(wing, 0, 0.442, 0, 0.231, 0.774, 0.124, scarlet);
     }
     cyl(a, 0, 0, 0.069, 0.142, 0.126, ivory, PI / 2);
-    w.update((_, dt) => {
-      if (!w.quiet) a.rotation.z += dt * 0.447;
-    });
+    a.name = 'town-windmill';
   }
   if (id !== 'trail') k.bake(g, true);
   if (!overview && isToy(id)) g.rotation.y += 0.07 * sin(idx * 2.739);
   return g;
 }
+// Keep one set of overview meshes for quick returns. Each visit gets its own
+// input handlers, camera and animations. World.dispose releases GPU allocations.
+type Display = {base: T.Group; model: T.Group};
+let overviewModels: Display[] | undefined;
+let expiry: ReturnType<typeof setTimeout> | undefined;
+function forgetOverview() {
+  overviewModels = undefined;
+}
+function display(k: Kit, id: Place, i: number, books: boolean, detail: boolean): Display {
+  const base = new T.Group();
+  const rig = group(base);
+  island(k, base, id, i, books);
+  const model = books ? group(rig) : miniature(k, rig, id, i, !detail);
+  rig.position.y = books ? 0.058 : 0.069;
+  return {base, model};
+}
+
+// Warm one island per idle period on the title screen. A quick departure
+// cancels remaining work and leaves only complete, reusable meshes. Never
+// allocate a background GPU context or retain controls from an earlier trip.
+export function prepareOverview() {
+  if (overviewModels || typeof requestIdleCallback !== 'function') return;
+  let stopped = false;
+  let idle: number | undefined;
+  let kit: Kit | undefined;
+  const models: Display[] = [];
+  const stop = () => {
+    stopped = true;
+    if (idle !== undefined) cancelIdleCallback(idle);
+    kit?.dispose(kit.pickup);
+    kit = undefined;
+    if (models.length && !overviewModels) {
+      overviewModels = models;
+      expiry = setTimeout(forgetOverview, 20000);
+    }
+  };
+  function next() {
+    if (!kit || stopped || document.hidden) return stop();
+    const i = models.length;
+    try {
+      models.push(display(kit, overview[i], i, false, false));
+    } catch {
+      // Normal map entry can retry the unprepared islands.
+      return stop();
+    }
+    if (models.length === overview.length) stop();
+    else idle = requestIdleCallback(next);
+  }
+  void workshop(false, true).then(result => {
+    kit = result;
+    if (stopped) stop();
+    else idle = requestIdleCallback(next);
+  }, stop);
+  return () => { if (!stopped) stop(); };
+}
+
 export async function atlas(w: World) {
   const [path, q = ''] = location.hash.split('?');
   const district = getTownPlace(path.split('/')[2] || '');
@@ -300,11 +353,17 @@ export async function atlas(w: World) {
   const n = list.length;
   const {k, scene} = w;
   const little = group(scene);
+  const reusable = !books && !detail && !w.r.recovery;
+  const previous = reusable ? overviewModels : undefined;
+  if (reusable || w.r.recovery) {
+    clearTimeout(expiry);
+    forgetOverview();
+  }
   const entries = list.map((id, i) => {
-    const base = group(little),
-      rig = group(base);
-    island(k, base, id, i, books);
-    const model = books ? group(rig) : miniature(w, rig, id, i, !detail);
+    const {base, model} = previous?.[i] ?? display(k, id, i, books, detail);
+    little.add(base);
+    const rotor = model.getObjectByName('town-windmill');
+    if (rotor && !w.quiet) w.update((_, dt) => { rotor.rotation.z += dt * 0.447; });
     if (books) {
       const b = storyBooks[i];
       const cover = covers['../../assets/pages/' + b.id + '-0.webp'];
@@ -344,7 +403,6 @@ export async function atlas(w: World) {
         k.put(front, new T.PlaneGeometry(2.761, 2.154), paint, 0, 0, 0.359);
       }
     }
-    rig.position.y = books ? 0.058 : 0.069;
     const trigger = () => {
       if (books) {
         window.location.hash = '/stories/' + storyBooks[i].id + '?origin=studio';
@@ -381,7 +439,12 @@ export async function atlas(w: World) {
       label.textContent = marker.button.dataset.caption;
       marker.button.append(label);
     }
-    return {id, base, rig, model};
+    return {id, base, model};
+  });
+  if (reusable) w.hooks.push(() => {
+    if (w.gpu.getContext().isContextLost()) return;
+    overviewModels = entries;
+    expiry = setTimeout(forgetOverview, 20000);
   });
   harbourMap(w, entries, detail, books);
   w.hint = () => (books ? undefined : 'visit-' + entries[Math.floor(w.time / 8) % n].id);
