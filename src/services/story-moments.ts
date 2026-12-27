@@ -7,6 +7,17 @@ import {loadValue, saveValue} from '../game/valley/trip';
 const recent = new Map<string, Moment>();
 const memoryKey = 'story-ride';
 const nextKey = 'story-ride-current';
+const optionsKey = 'story-ride-options';
+export function readOffset() {
+  const index = loadValue<number>(optionsKey, 0);
+  return Number.isSafeInteger(index) && index >= 0 ? index : 0;
+}
+export function saveOffset(index: number) {
+  saveValue(optionsKey, index);
+}
+export function clearStop() {
+  pendingStop(null);
+}
 let inMemoryStop: Stop | null | undefined;
 function pendingStop(stop: Stop | null) {
   inMemoryStop = saveValue(nextKey, stop) ? undefined : stop;
@@ -64,6 +75,7 @@ export function readRide(): Moment[] {
 }
 export function writeRide(ride: Moment[]) {
   pendingStop(null);
+  saveOffset(0);
   temporary = saveValue(memoryKey, ride) ? undefined : ride;
 }
 export function addStop(moment: Moment) {
@@ -82,6 +94,7 @@ export function finishStop(moment: Moment) {
 }
 export function resetStoryMoments() {
   pendingStop(null);
+  saveValue(optionsKey, null);
   recent.clear();
   temporary = undefined;
   saveValue(memoryKey, null);

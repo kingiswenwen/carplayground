@@ -1,4 +1,4 @@
-import {isStop} from '../domain/expeditions';
+import {isStop, relayNext} from '../domain/expeditions';
 import {finishStop, rememberStop, stationNumberFor} from '../services/story-moments';
 import {useEffect, useRef, useState, type CSSProperties} from 'react';
 import {ArrowLeft, Pause, RotateCcw, Volume2} from '../components/TownIcons';
@@ -199,7 +199,7 @@ function Scene({storyPlay: {book, choice}, toy, carId, settings, backHref, conti
     </div>
     {stage === 'success' && <div className="motor-exits">
       <button type="button" className="motor-pill" onClick={replay}><RotateCcw/> 再玩一次</button>
-      <a className="motor-pill primary" href={continueHref} aria-label={relay ? "继续接龙" : "继续故事"} onClick={returnPage}
+      <a className="motor-pill primary story-return" href={continueHref} aria-label={relay ? undefined : "继续故事"} onClick={returnPage}
         onPointerDown={e => {
           if (e.isPrimary && e.pointerType === 'touch') continueTouch.current = {id: e.pointerId, x: e.clientX, y: e.clientY};
         }}
@@ -208,7 +208,7 @@ function Scene({storyPlay: {book, choice}, toy, carId, settings, backHref, conti
           const start = continueTouch.current;
           continueTouch.current = undefined;
           if (start?.id === e.pointerId && Math.hypot(start.x - e.clientX, start.y - e.clientY) < 10) e.currentTarget.click();
-        }}><PlaySymbol name="book"/> {relay ? (step === 3 ? '看完整故事' : '去下一站') : '继续故事 · 看结局'}</a>
+        }}><PlaySymbol name="book"/> {relay ? relayNext(step) : '继续故事 · 看结局'}</a>
     </div>}
     {session.recordStatus === 'error' && <button type="button" className="motor-pill" onClick={() => void session.retrySave()}>
       重试保存本次记录

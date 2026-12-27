@@ -39,20 +39,28 @@ it('每个绘本分支都能作为起点，后两站不重复活动且都能从�
     expect(stopHref(first, 'pickup')).toContain('/play/' + choice.activity + '?story=' + book.id);
     expect(lines['go-' + first]).toBeTruthy();
     expect(lines['did-' + first]).toBeTruthy();
-    for (const second of roads[first]) {
+    const candidatesAfter = (route: {stop: Stop}[]) =>
+      new Set([0,1,2,3].flatMap(offset => routesAfter(route, offset)));
+    const seconds = candidatesAfter([{stop:first}]);
+    expect(seconds.size).toBeGreaterThanOrEqual(2);
+    for (const second of seconds) {
+      expect(roads[first]).toContain(second);
       const ride = [{stop: first}, {stop: second}];
-      const candidates = new Set([0, 1, 2].flatMap((n) => routesAfter(ride, n)));
+      const candidates = candidatesAfter(ride);
       expect(candidates.size).toBeGreaterThanOrEqual(2);
       for (const third of candidates) {
         const route = [...ride, {stop: third}];
         expect(new Set(route.map(({stop}) => stopInfo(stop).choice.activity)).size).toBe(3);
+        expect(route.filter(({stop}) => stop === 'track' || stop === 'repair').length).toBeLessThan(2);
         expect(routesAfter(route)).toEqual([]);
         expect(replayPages(route).every(({key}) => !!lines[key])).toBe(true);
         paths.add([first, second, third].join('/'));
       }
     }
   }
-  expect(paths.size).toBe(172);
+  expect(paths.size).toBe(178);
+  const groups = Array.from({length: 8}, (_, i) => routesAfter([], i*3));
+  expect(groups.flat().sort()).toEqual([...stops].sort());
 });
 
 it('每张开场图有两处可指认的物件，问题、发现和热区相互对应', () => {

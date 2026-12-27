@@ -1,4 +1,4 @@
-import {isStop} from '../domain/expeditions';
+import {isStop, relayNext} from '../domain/expeditions';
 import {finishStop, rememberStop, stationNumberFor} from '../services/story-moments';
 import {useEffect, useRef, useState, type CSSProperties, type RefObject} from 'react';
 import type {TownLeaveGuard} from '../hooks/useTownNavigation';
@@ -311,9 +311,9 @@ function Visit({
             <button type="button" className="motor-pill" onClick={startAgain}>
               <PlaySymbol name="retry" /> 再玩一次
             </button>
-            <a className="motor-pill primary" aria-label={relay ? '继续接龙' : continueHref ? '继续故事' : undefined} href={continueHref ?? nextHref}>
+            <a className={continueHref ? "motor-pill primary story-return" : "motor-pill primary"} aria-label={!relay && continueHref ? '继续故事' : undefined} href={continueHref ?? nextHref}>
               <PlaySymbol name={continueHref ? 'book' : next ? stationInfo[tickets[next].station].symbol : 'map'} />
-              {relay ? (step === 3 ? '看完整故事' : '去下一站') : continueHref ? '继续故事 · 看结局' : next ? '下一关 · ' + tickets[next].title : '回地图选关'} <span aria-hidden="true">→</span>
+              {relay ? relayNext(step) : continueHref ? '继续故事 · 看结局' : next ? '下一关 · ' + tickets[next].title : '回地图选关'} <span aria-hidden="true">→</span>
             </a>
           </>
         ) : (

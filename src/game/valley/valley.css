@@ -759,3 +759,8 @@
 @media(max-height: 500px) {
   .valley .story-garden-action {bottom:max(8px,env(safe-area-inset-bottom)); min-height:44px}
 }
+.valley .story-game-next {
+  min-width: min(86vw, 330px);
+  font-size: clamp(18px, 2.8vmin, 24px);
+  min-height: 54px;
+}

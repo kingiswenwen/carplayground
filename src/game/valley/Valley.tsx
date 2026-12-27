@@ -2,7 +2,7 @@ import {finishCue} from '../../domain/scene-voice';
 import {useSpokenClue} from '../../hooks/useSpokenClue';
 import {Clues} from './Clues';
 import type {Clue} from '../../domain/experiments';
-import {isStop} from '../../domain/expeditions';
+import {isStop, relayNext} from '../../domain/expeditions';
 import {finishStop, keepMoment, rememberStop, stationNumberFor} from '../../services/story-moments';
 import {VoicePicker} from '../../components/VoicePicker';
 import {audio} from '../../services/audio';
@@ -203,9 +203,7 @@ function Visit({
   const relayHome = '#/stories/relay';
   const [station] = useState(() => relay && storyPlay ? stationNumberFor(storyPlay.choice.id) : 0);
   const nextPage = relay ? relayHome : continueHref;
-  const nextLabel = relay
-    ? station === 3 ? '看完整故事' : '去第 ' + (station + 1) + ' 站'
-    : '看第 4 幕';
+  const nextLabel = relay ? relayNext(station) : '继续故事 · 看第 4 幕';
   const chapter = relay ? `故事接龙 · 第 ${station} / 3 站` : `${storyPlay?.book.title} · 第 3 / 4 幕`;
   const saveResult = (world: World, photo = false) => {
     if (!storyPlay || !isStop(storyPlay.choice.id) || !world.finished || leavingDirty.current) return;
@@ -611,7 +609,7 @@ function Visit({
       )}
       {ready && !error && continuable && (nextPage || onward) && (
         <a className={storyPlay ? 'story-game-next' : 'activity-next'}
-          aria-label={storyPlay ? (relay ? '继续接龙' : '继续故事') : undefined}
+          aria-label={storyPlay && !relay ? '继续故事' : undefined}
           href={onward ?? nextPage}
           onClick={recordPage}
           onPointerDown={e => {
@@ -625,7 +623,7 @@ function Visit({
           }}>
           {storyPlay ? <>
             <BookOpen aria-hidden="true" />
-            {relay ? (station === 3 ? '接龙完成' : '继续接龙') : '继续故事'} · {nextLabel}
+            {nextLabel}
           </> : next ? '下一关 · ' + tickets[next].title : '完成啦 · 回地图选关'}
           <ArrowRight aria-hidden="true" />
         </a>

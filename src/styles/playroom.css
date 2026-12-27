@@ -999,3 +999,21 @@ button.motor-say {
   .district-head .motor-kicker i { width: 6px; height: 6px; }
 }
 .motor-districts a { text-wrap: balance; }
+
+/* Keep the story exit visible even when the play board is taller than the phone. */
+.motor-exits:has(.story-return) {
+  position: sticky;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  z-index: 5;
+}
+.motor-exits .story-return {
+  order: -1;
+  min-height: 54px;
+  padding: 10px 20px;
+  font-size: clamp(17px, 2.4vmin, 22px);
+  font-weight: 900;
+  color: #623305;
+  background: #ffda64;
+  border: 3px solid #fff5c8;
+  box-shadow: 0 0 0 2px #713817, 0 6px #a24a18;
+}

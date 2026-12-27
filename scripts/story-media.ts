@@ -4,7 +4,7 @@ import sharp from 'sharp';
 import {lines} from '../src/domain/discovery';
 import {narrators} from '../src/domain/narrators';
 import {storyBooks} from '../src/domain/story-books';
-import {stops, roads} from '../src/domain/expeditions';
+import {invitation, stops, roads} from '../src/domain/expeditions';
 import {pictureClues} from '../src/domain/picture-clues';
 import {vehicleTypeLine} from '../src/domain/voice-lines';
 import catalogue from '../content/r3.json';
@@ -28,7 +28,7 @@ export async function checkStoryMedia() {
     pageCount = pages.size;
   for (const stop of stops) {
     for (const next of roads[stop])
-      if (!lines[stop + '-' + next]) throw Error('接龙缺少过渡 ' + stop + '-' + next);
+      if (!lines[invitation([{stop}], next)]) throw Error('接龙缺少过渡 ' + stop + '-' + next);
     if (!lines['did-' + stop] || !lines['go-' + stop]) throw Error('接龙缺少故事片段 ' + stop);
   }
   for (const book of storyBooks) {
