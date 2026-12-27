@@ -5,6 +5,8 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.WindowInsets;
+import android.speech.tts.TextToSpeech;
+import android.speech.tts.UtteranceProgressListener;
 import android.webkit.*;
 import android.widget.FrameLayout;
 import android.window.OnBackInvokedDispatcher;
@@ -19,6 +21,58 @@ public final class TownActivity extends Activity {
     private String lastPage = HOME;
     private long lastFailure;
     private int failures;
+    private TextToSpeech reader;
+    private boolean readerReady;
+    private String waiting;
+    private int speaking;
+
+    // WebView may lack Web Speech. Only accept short local interface labels.
+    private final class TownSpeaker {
+        @JavascriptInterface public void speak(String label, int id) {
+            if(label==null || id<=0 || !label.matches("[一-龥，。！、]{1,40}")) return;
+            runOnUiThread(()->{
+                if(app==null || app.getUrl()==null || !local(Uri.parse(app.getUrl()))) return;
+                waiting=label;
+                speaking=id;
+                if(reader!=null) { if(readerReady) readLabel(); return; }
+                reader=new TextToSpeech(getApplicationContext(),status->{
+                    if(reader==null)return;
+                    if(status!=TextToSpeech.SUCCESS || reader.setLanguage(Locale.SIMPLIFIED_CHINESE)<0){
+                        reader.shutdown();
+                        reader=null;
+                        finishLabel(speaking);
+                        return;
+                    }
+                    readerReady=true;
+                    reader.setOnUtteranceProgressListener(new UtteranceProgressListener(){
+                        @Override public void onStart(String id){}
+                        @Override public void onDone(String id){finishLabel(Integer.parseInt(id));}
+                        @Override public void onError(String id){onDone(id);}
+                    });
+                    readLabel();
+                });
+            });
+        }
+        @JavascriptInterface public void cancel(){runOnUiThread(TownActivity.this::stopLabel);}
+    }
+    private void readLabel(){
+        if(waiting==null)return;
+        if(reader.speak(waiting,TextToSpeech.QUEUE_FLUSH,null,String.valueOf(speaking))==TextToSpeech.ERROR)
+            finishLabel(speaking);
+    }
+    private void finishLabel(int id){
+        runOnUiThread(()->{
+            if(id==0 || speaking!=id || app==null)return;
+            waiting=null;
+            speaking=0;
+            app.evaluateJavascript("window.dispatchEvent(new CustomEvent('town-spoken',{detail:"+id+"}))",null);
+        });
+    }
+    private void stopLabel(){
+        waiting=null;
+        speaking=0;
+        if(readerReady)reader.stop();
+    }
 
     private static boolean local(Uri uri) {
         return "https".equals(uri.getScheme()) && ORIGIN.equals(uri.getAuthority());
@@ -89,6 +143,7 @@ public final class TownActivity extends Activity {
         s.setDomStorageEnabled(true);
         s.setJavaScriptEnabled(true);
         s.setMediaPlaybackRequiresUserGesture(true);
+        app.addJavascriptInterface(new TownSpeaker(),"TownSpeaker");
         app.setWebChromeClient(new WebChromeClient());
         app.setWebViewClient(new WebViewClient(){
             @Override public WebResourceResponse shouldInterceptRequest(WebView view,WebResourceRequest request) {
@@ -149,7 +204,10 @@ public final class TownActivity extends Activity {
         else finish();
     }
     @Override public void onBackPressed(){back();}
-    @Override protected void onPause(){if(app!=null)app.onPause();super.onPause();}
+    @Override protected void onPause(){stopLabel();if(app!=null)app.onPause();super.onPause();}
     @Override protected void onResume(){super.onResume();if(app!=null)app.onResume();}
-    @Override protected void onDestroy(){if(app!=null)app.destroy();super.onDestroy();}
+    @Override protected void onDestroy(){
+        stopLabel();
+        if(reader!=null){reader.shutdown();reader=null;readerReady=false;}
+        if(app!=null)app.destroy();super.onDestroy();}
 }

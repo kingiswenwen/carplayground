@@ -1,3 +1,4 @@
+import {cancelLabel} from '../services/town-speech';
 import {routeToValley, readTrip} from '../game/valley/trip';
 import {RouteArrival, useTownNavigation, type TownLeaveGuard} from '../hooks/useTownNavigation';
 import {activityPlace, townIds} from '../domain/town';
@@ -76,7 +77,7 @@ export default function App() {
   useEffect(() => {
     void loadLocal();
     const hide = () => {
-      if (document.hidden) audio.stop();
+      if (document.hidden) {cancelLabel(); audio.stop();}
     };
     document.addEventListener('visibilitychange', hide);
     return () => {

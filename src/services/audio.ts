@@ -1,4 +1,5 @@
 import {narratorFor, type Narrator} from '../domain/narrators';
+import {cancelLabel, labelFinished, speakLabel} from './town-speech';
 import {Howl, Howler} from 'howler';
 import {assetUrl} from '../domain/content';
 import {voiceAssetId, type Voice} from '../domain/voice-lines';
@@ -42,6 +43,9 @@ async function playSequence(
     return;
   }
   const token = generation;
+  if (requested) cancelLabel();
+  const preceding = labelFinished();
+  if (preceding) await preceding;
   if (requested) {
     Howler.volume(1);
     void Howler.ctx?.resume().catch(() => {});
@@ -123,6 +127,7 @@ export const audio = {
     enabled = value;
     if (value && error) report('');
     if (!value) {
+      cancelLabel();
       this.stop();
       return;
     }
@@ -147,6 +152,11 @@ export const audio = {
     clip?.stop();
     clip?.unload();
     report('');
+  },
+  label(text: string) {
+    if (!enabled || document.hidden) return;
+    this.stop();
+    speakLabel(text);
   },
   prepareRequested() {
     if (!enabled) return;

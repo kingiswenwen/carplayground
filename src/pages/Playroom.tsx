@@ -1,3 +1,6 @@
+import {audio} from '../services/audio';
+import {saveValue} from '../game/valley/trip';
+import {FinishBadge} from '../components/FinishBadge';
 import {isStop, relayNext} from '../domain/expeditions';
 import {finishStop, rememberStop, stationNumberFor} from '../services/story-moments';
 import {useEffect, useRef, useState, type CSSProperties, type RefObject} from 'react';
@@ -166,6 +169,8 @@ function Visit({
     if (end.current) return;
     end.current = true;
     setComplete(true);
+    saveValue('flag/' + id, true);
+    if (!storyPlay) audio.label(next ? '太棒了！下一站，' + tickets[next].title : '太棒了！回地图选一站吧。');
     session.finish(`${ticket.title}：${line}`);
     if (relay && isStop(stop)) finishStop({stop});
     else if (storyPlay) rememberStoryPlay(storyPlay.book.id, storyPlay.choice.id, true);
@@ -306,14 +311,17 @@ function Visit({
         </div>
       </div>
       <div className="motor-exits">
+        {!complete && !storyPlay && <a className="motor-pill finish-map" href="#/explore/atlas"><PlaySymbol name="world"/>回地图</a>}
         {complete ? (
           <>
+            <FinishBadge />
+            {(continueHref || next) && <a className="motor-pill finish-map" href="#/explore/atlas"><PlaySymbol name="world"/>回地图</a>}
             <button type="button" className="motor-pill" onClick={startAgain}>
               <PlaySymbol name="retry" /> 再玩一次
             </button>
             <a className={continueHref ? "motor-pill primary story-return" : "motor-pill primary"} aria-label={!relay && continueHref ? '继续故事' : undefined} href={continueHref ?? nextHref}>
-              <PlaySymbol name={continueHref ? 'book' : next ? stationInfo[tickets[next].station].symbol : 'map'} />
-              {relay ? relayNext(step) : continueHref ? '继续故事 · 看结局' : next ? '下一关 · ' + tickets[next].title : '回地图选关'} <span aria-hidden="true">→</span>
+              <PlaySymbol name={continueHref ? 'book' : next ? stationInfo[tickets[next].station].symbol : 'world'} />
+              {relay ? relayNext(step) : continueHref ? '继续故事 · 看结局' : next ? '下一站 · ' + tickets[next].title : '回地图选关'} <span aria-hidden="true">→</span>
             </a>
           </>
         ) : (

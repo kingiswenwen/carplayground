@@ -1,4 +1,4 @@
-import {useEffect} from 'react';
+import {useEffect, useState} from 'react';
 import {useTouchButton} from '../../hooks/useTouchButton';
 import {Settings, Volume2, VolumeX} from 'lucide-react';
 import {Insignia, Token} from './Insignia';
@@ -7,7 +7,7 @@ import {friend} from './friends';
 import {prepareOverview} from './atlas';
 import {max, min, cos, preloadMap} from './kit';
 import {bump, player} from './motor';
-import {href, originalToy} from './trip';
+import {href, loadValue, saveValue} from './trip';
 import type {World} from './world';
 import './harbour.css';
 
@@ -25,14 +25,11 @@ export async function welcome(w: World) {
   k.fill.intensity = 1.436;
   k.fill.position.set(3.627, 5.458, -6.34);
   k.ambient.groundColor.set(0xffdebf);
-  const original = w.trip.model === originalToy;
-  car.place(0, 0, original ? -0.611 : -0.708, 0.001);
-  const rider = original ? friend(k, car.body, 'bear', 'driver') : null;
-  if (rider) {
-    rider.root.scale.setScalar(0.854);
-    rider.root.position.set(-1.661, 1.032, 0.427);
-    rider.root.rotation.y = 0.672;
-  }
+  car.place(0, 0, -0.611, 0.001);
+  const rider = friend(k, car.body, 'bear', 'driver');
+  rider.root.scale.setScalar(0.854);
+  rider.root.position.set(-1.661, 1.032, 0.427);
+  rider.root.rotation.y = 0.672;
   // No steering controls or journey timer here. Touching the model only flashes the lamps.
   let wave = 0;
   w.bind({
@@ -100,16 +97,27 @@ export function WelcomeControls({
   const start = useTouchButton(() => open('fork'));
   const map = useTouchButton(() => open('atlas'));
   const settings = useTouchButton(menu);
-  const volume = useTouchButton(toggle);
+  const [guide, setGuide] = useState(() => !sound && !loadValue('sound-intro', false));
+  useEffect(() => {
+    if (sound) {
+      setGuide(false);
+      saveValue('sound-intro', true);
+    }
+  }, [sound]);
+  const volume = useTouchButton(() => {
+    saveValue('sound-intro', true);
+    setGuide(false);
+    toggle();
+  });
   return (
     <div className="harbour-menu">
       <Insignia />
       <section className="home-board" aria-labelledby="home-heading">
         <header>
           <h1 id="home-heading">主菜单</h1>
-          <button type="button" className="harbour-end" aria-label={sound ? '关闭声音' : '开启声音'}
+          <button type="button" className="harbour-end" data-invite={guide && !sound} aria-label={sound ? '关闭声音' : '开启声音'}
             aria-pressed={sound} {...volume}>
-            {sound ? <Volume2 /> : <VolumeX />}声音{sound ? '开' : '关'}
+            {guide && !sound ? <><Volume2 />点我开声音</> : <>{sound ? <Volume2 /> : <VolumeX />}声音{sound ? '开' : '关'}</>}
           </button>
         </header>
         <nav className="departure" aria-label="汽车小镇">
@@ -117,7 +125,7 @@ export function WelcomeControls({
             <Token kind="go" /><span>出发去小镇</span><small>玩游戏</small>
           </button>
           <button type="button" className="home-cars" {...motors} aria-label="挑一辆车">
-            <Token kind="cars" /><span>车库选车</span>
+            <Token kind="cars" /><span>亲子看车</span>
           </button>
           <button type="button" className="home-map" {...map} aria-label="小镇地图">
             <Token kind="map" /><span>地图选关</span>

@@ -15,7 +15,7 @@ test('过桥后刷新仍可一路洗车、停车，保留小车', async ({page})
   await state(page, {angle:0});
   await tap(page, 'car');
   await completed(page);
-  await expect(next).toHaveText('下一关 · 泡泡洗车房');
+  await expect(next).toHaveText('下一站泡泡洗车房');
   await page.reload();
   await scene(page, 'creek');
   await expect(next).toBeInViewport({ratio:1});
@@ -23,12 +23,12 @@ test('过桥后刷新仍可一路洗车、停车，保留小车', async ({page})
   await scene(page, 'H03');
   await expect(next).toHaveCount(0);
   await washJourney(page);
-  await expect(next).toHaveText('下一关 · 彩旗小车库');
+  await expect(next).toHaveText('下一站彩旗小车库');
   await next.tap();
   await scene(page, 'E01');
   await expect(page).toHaveURL(/play\/E01\?car=pickup$/);
   await parkPair(page);
-  await expect(next).toHaveText('下一关 · 小车换个家');
+  await expect(next).toHaveText('下一站小车换个家');
 });
 
 test('双指只缩放游戏镜头，松手不触发点击', async ({page, context}) => {

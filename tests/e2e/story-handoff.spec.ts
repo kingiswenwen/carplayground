@@ -5,7 +5,7 @@ test.setTimeout(300000);
 
 async function garden(page: Page) {
   await page.goto('/#/stories');
-  await page.locator('a[href="#/stories/ST09"]').click();
+  await page.locator('a[href="#/stories/ST09?step=0"]').click();
   await expect(page.locator('.chapter-progress')).toContainText('第 1 / 4 幕');
   await page.getByRole('button',{name:'下一幕'}).click();
   await expect(page.locator('.chapter-progress')).toContainText('第 2 / 4 幕');

@@ -705,36 +705,51 @@
   font: 800 clamp(12px, 1.7vmin, 16px)/1.35 system-ui;
   color: #ffe38e;
 }
-.valley :is(.story-game-next, .activity-next) {
-  position: absolute;
-  z-index: 4;
-  left: 50%;
-  transform: translateX(-50%);
-  bottom: max(22px, calc(env(safe-area-inset-bottom) + 12px));
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: .45em;
-  min-height: 54px;
-  padding: .55em 1em;
-  border: 3px solid #fff4be;
-  border-radius: 99px;
-  background: linear-gradient(#ffed80, #ffba37);
-  color: #683309;
-  box-shadow: 0 0 0 2px #723518, 0 6px #a84a18, 0 10px 15px #41210f55;
-  font: 900 clamp(16px, 2.7vmin, 24px)/1.25 system-ui;
-  text-decoration: none;
-  white-space: nowrap;
-  touch-action: manipulation;
+ .valley .finish-board {
+  position:absolute; z-index:4; left:50%; transform:translateX(-50%);
+  bottom:calc(20px + env(safe-area-inset-bottom));
+  display:flex; gap:clamp(9px,3vw,22px); align-items:stretch; pointer-events:none;
 }
-.valley :is(.story-game-next, .activity-next) svg {width: 1.15em; height: 1.15em}
-.valley :is(.story-game-next, .activity-next):active {transform: translate(-50%, 4px)}
-.valley :is(.story-game-next, .activity-next):focus-visible {outline: 4px solid white; outline-offset: 6px}
-.valley :is(.jump-panel, .recall-night) ~ :is(.story-game-next, .activity-next) {bottom: calc(110px + env(safe-area-inset-bottom))}
-@media (max-height: 500px) {
-  .valley :is(.story-game-next, .activity-next) {min-height: 44px; bottom: max(11px, env(safe-area-inset-bottom))}
-  .valley :is(.jump-panel, .recall-night) ~ :is(.story-game-next, .activity-next) {bottom: calc(84px + env(safe-area-inset-bottom))}
-  .valley .story-game-step {font-size: 12px; margin: 0}
+.valley .finish-badge {position:absolute; bottom:calc(100% + 10px); left:50%; translate:-50% 0}
+.valley .finish-board a, .valley .play-map {
+  display:flex; align-items:center; justify-content:center; gap:6px;
+  min-height:68px; padding:6px clamp(10px,3vw,22px);
+  border:3px solid #fff4be; border-radius:30px;
+  background:linear-gradient(#ffed80,#ffba37); color:#683309;
+  box-shadow:0 0 0 2px #723518,0 6px #a84a18,0 10px 15px #41210f55;
+  font:900 clamp(17px,2.65vmin,24px)/1.2 system-ui;
+  text-decoration:none; white-space:nowrap; touch-action:manipulation;
+  pointer-events:auto;
+}
+.valley .finish-board a:active,.valley .play-map:active {transform:translateY(3px)}
+.valley .finish-board a:focus-visible {outline:4px solid white;outline-offset:6px}
+.valley .finish-board a.finish-map,.valley .play-map {
+  background:linear-gradient(#1c969b,#09526a);color:#fff9df;
+  box-shadow:0 0 0 2px #173d50,0 6px #10384c,0 10px 15px #41210f55;
+}
+.valley .finish-board svg:not(.finish-badge) {width:clamp(31px,7vmin,54px);height:auto;flex:none}
+.valley .finish-board svg:last-child:not(:first-child) {width:1.25em}
+.valley .finish-board small {display:block;font-size:.73em; margin-top:2px}
+.valley .play-map {
+  --size: clamp(45px, 6.93vmin, 58px);
+  --edge: max(13px, env(safe-area-inset-left), env(safe-area-inset-right));
+  position:absolute; top:calc(max(13px,env(safe-area-inset-top)) + var(--size) + 12px);
+  left:var(--edge);z-index:3;flex-direction:column;min-height:0;
+  width:var(--size); padding:4px 0;gap:0;font-size:12px;border-radius:17px;border-width:2px;
+}
+.valley .play-map .town-token {width:72%;height:auto}
+.valley :is(.jump-panel, .recall-night) ~ .finish-board {bottom:calc(114px + env(safe-area-inset-bottom))}
+@media (max-width: 490px) {
+  .valley .finish-board a {padding:6px 12px;gap:4px}
+  .valley .finish-board .finish-map {flex-direction:column;font-size:14px;gap:0}
+  .valley .finish-board .story-game-next {white-space:normal;text-align:center;max-width:58vw}
+}
+@media (max-height: 530px) {
+  .valley .finish-board {bottom:calc(12px + env(safe-area-inset-bottom))}
+  .valley .finish-board a {min-height:52px}
+  .valley .finish-badge {width:110px; bottom:100%}
+  .valley :is(.jump-panel,.recall-night) ~ .finish-board {bottom:calc(86px + env(safe-area-inset-bottom))}
+  .valley .story-game-step {font-size:12px; margin:0}
 }
 .valley .story-garden-action {
   position: absolute;
@@ -759,8 +774,27 @@
 @media(max-height: 500px) {
   .valley .story-garden-action {bottom:max(8px,env(safe-area-inset-bottom)); min-height:44px}
 }
-.valley .story-game-next {
-  min-width: min(86vw, 330px);
-  font-size: clamp(18px, 2.8vmin, 24px);
-  min-height: 54px;
+.map-picture,.map-flag {
+  position:absolute;
+  pointer-events:none;
+  width:clamp(34px,7vmin,66px);
+  aspect-ratio:1;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-80%);
+  border-radius:50%;
+  border:2px solid #fff;
+  background:#fff3c2;
+  box-shadow:0 3px 0 #9e5b21,0 5px 8px #01294770;
 }
+.map-flag {
+  width:clamp(20px,4.6vmin,34px);
+  transform:translate(62%,-128%) rotate(9deg);
+  border:0;
+  border-left:3px solid #fff;
+  background:linear-gradient(#ff4938 62%, transparent 62%);
+  border-radius:1px;
+  box-shadow:none;
+  filter:drop-shadow(0 1px 2px #422600);
+}
+.map-flag::after {content:'★';color:#ffe96e;font:900 clamp(10px,2vmin,17px)/1.2 system-ui;display:block}

@@ -66,7 +66,7 @@ export async function crossing(w: World) {
   box(signal, 0, 2.301, 0, 0.94, 2.052, 0.687, metal, 0.22, 0, 0, 0, 4);
   const colors = [0x129647, 0xee3814];
   const bulbs = colors.map((color, i) => {
-    const m = k.finish(color, 0.251, 0.086);
+    const m = k.keep(new T.MeshStandardMaterial({color, roughness: 0.72}));
     m.emissive.set(color);
     const y = 1.921 + i * 0.813;
     cyl(signal, 0, y, 0.365, 0.352, 0.119, 0x102533, PI / 2);
@@ -258,11 +258,11 @@ export async function crossing(w: World) {
       toy.animate(time, walks[i] === 1, walks[i] !== goals[i], w.quiet);
       shadow.position.set(a, h + 0.011, z);
     });
-    const green = clear && count < n;
+    const green = clear;
     bulbs.forEach(({m, halo, orb}, i) => {
       const on = i === (green ? 0 : 1);
-      m.color.set(colors[i]).multiplyScalar(on ? 1 : 0.21);
-      m.emissiveIntensity = on ? 1.686 : 0.018;
+      m.color.setHex(on ? colors[i] : 0x0b1920);
+      m.emissiveIntensity = on ? 1.35 : 0;
       halo.visible = on;
       orb.scale.z = damp(orb.scale.z, on ? 0.161 : 0.074, 11, dt);
     });

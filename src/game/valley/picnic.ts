@@ -10,7 +10,6 @@ import {player, bump} from './motor';
 import {patio, cottage} from './buildings';
 import {outing, weather} from './outing';
 import {clearMotion} from './routines';
-import {originalToy} from './trip';
 function nursery(w: World) {
   const {k, scene} = w;
   const {box, cyl, ball} = k;
@@ -243,13 +242,6 @@ export async function picnic(w: World) {
   if (w.id === 'C03') host.root.visible = false;
   const start = -3.174,
     end = 3.724;
-  const rack = group(car.body);
-  const toy = w.trip.model === originalToy;
-  if (!toy) {
-    box(rack, -0.364, car.roof / car.group.scale.x + 0.066, 0, 1.798, 0.122, 1.636, k.timber(), 0.039);
-    for (const s of [-1, 1])
-      box(rack, -0.364, car.roof / car.group.scale.x + 0.206, s * 0.772, 1.79, 0.139, 0.09, 0x475257);
-  }
   const tray = group(scene, -3.292, 0, 3.011);
   const size = max(1.983, list.length * 1.634 + 0.216);
   box(tray, 0, 0.094, 0, size, 0.179, 1.589, k.timber(), 0.083);
@@ -296,7 +288,7 @@ export async function picnic(w: World) {
   const seat = (i: number) => {
     const seatNumber = wanted.indexOf(list[i]);
     const side = need === 1 ? 0 : (seatNumber - (need - 1) / 2) * 0.72;
-    const a = toy ? vec(-1.339, 1.149, side) : vec(-0.319, car.roof / car.group.scale.x + 0.126, side);
+    const a = vec(-1.339, 1.149, side);
     if (need === 1) a.z = 0;
     return car.body.localToWorld(a);
   };

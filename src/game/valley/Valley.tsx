@@ -1,3 +1,5 @@
+import {cancelLabel} from '../../services/town-speech';
+import {FinishBadge} from '../../components/FinishBadge';
 import {finishCue} from '../../domain/scene-voice';
 import {useSpokenClue} from '../../hooks/useSpokenClue';
 import {Clues} from './Clues';
@@ -215,6 +217,7 @@ function Visit({
     }
   };
   const recordPage = () => {
+    cancelLabel();
     const world = instance.current;
     if (!world || !storyPlay || !isStop(storyPlay.choice.id) || !continuable || leavingDirty.current) return;
     saveResult(world, true);
@@ -263,6 +266,7 @@ function Visit({
   const hold = useRef<ReturnType<typeof setTimeout>>(undefined);
   const modal = useRef<HTMLDialogElement>(null);
   const pause = () => {
+    cancelLabel();
     audio.stop();
     sound.stop();
     setPaused(true);
@@ -362,6 +366,10 @@ function Visit({
           trials: showTrials,
           coach: setCue,
           done: (msg) => {
+            if (!live) return;
+            saveValue('flag/' + (id === 'draw' ? 'creek' : id), true);
+            audio.label(storyPlay ? '太棒了！点书本，继续故事。' :
+              next ? '太棒了！下一站，' + tickets[next].title : '太棒了！回地图选一站吧。');
             const ending = finishCue(id, storyPlay?.choice);
             if (ending) setCue(ending);
             const fact = w?.fact;
@@ -390,7 +398,7 @@ function Visit({
                   id: shot,
                   carId: sourceCar,
                   proof: proof && proof.length <= 340000 ? proof : undefined,
-                  truck: trip.model === originalToy || undefined,
+                  truck: true,
                   kind: id === 'A02' ? 'tracks' : 'poster',
                   background: '#fff0d2',
                   marks,
@@ -607,7 +615,14 @@ function Visit({
           {seedAction} <ArrowRight size={20} />
         </button>
       )}
+      {ready && !error && !continuable && !storyPlay && toy && (
+        <a className="play-map" aria-label="回地图" href={href('atlas',trip.model)}>
+          <Token kind="map" /><span>地图</span>
+        </a>
+      )}
       {ready && !error && continuable && (nextPage || onward) && (
+        <div className="finish-board">
+          <FinishBadge />
         <a className={storyPlay ? 'story-game-next' : 'activity-next'}
           aria-label={storyPlay && !relay ? '继续故事' : undefined}
           href={onward ?? nextPage}
@@ -624,9 +639,14 @@ function Visit({
           {storyPlay ? <>
             <BookOpen aria-hidden="true" />
             {nextLabel}
-          </> : next ? '下一关 · ' + tickets[next].title : '完成啦 · 回地图选关'}
+          </> : next ? <><Token kind="go" /><span>下一站<small>{tickets[next].title}</small></span></> :
+            <><Token kind="map" />回地图</>}
           <ArrowRight aria-hidden="true" />
         </a>
+        {(storyPlay || next) && <a className="finish-map" onClick={cancelLabel} href={href('atlas', trip.model)}>
+          <Token kind="map" />回地图
+        </a>}
+        </div>
       )}
       {artSaved && !storyPlay && (
         <a className="valley-disc valley-next" aria-label="查看刚保存的作品" href="#/garage">

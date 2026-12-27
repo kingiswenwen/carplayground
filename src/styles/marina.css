@@ -1369,3 +1369,16 @@ body:has(.motor-show)
   width: 19px;
   height: 19px;
 }
+.motor-show .garage-count small {display:block; font-size:14px;line-height:1.3; color:#ffdf81}
+.colour-hunt {display:grid;grid-template-columns: repeat(9,minmax(0,60px));justify-content:center}
+.motor-show .colour-hunt button {
+  background:transparent; border:none; min-width:0; padding:2px; display:grid; place-items:center;
+  min-height:44px; cursor:pointer; touch-action:manipulation;
+}
+.colour-hunt button span {
+  width: min(100%,40px);aspect-ratio:1; border-radius:100%;
+  display:grid; place-items:center; border:2px solid white; color:white;
+  box-shadow:0 3px 0 #073341, inset 0 -4px 2px #0002, inset 0 4px 2px #fff5;
+}
+.colour-hunt button[aria-pressed=true] span {outline:3px solid #ffde73;outline-offset:1px;transform:translateY(-2px)}
+.colour-hunt svg {filter:drop-shadow(0 1px 2px #102737);width:72%;height:auto}

@@ -32,7 +32,7 @@ test('初次建档失败可恢复，下一站保留同一辆车和上一站结�
   const [prior] = await localRows(page, 'sessions');
   await finishToy(page, 'A01');
   const next = page.locator('.motor-exits a.primary').first();
-  await expect(next).toContainText('下一关 · 彩色轮印画');
+  await expect(next).toContainText('下一站 · 彩色轮印画');
   await next.click();
   await expect(page).toHaveURL(/play\/A02\?car=CAR03/);
   await expect(page.locator('.motor-room')).toHaveAttribute('data-toy', 'A02');

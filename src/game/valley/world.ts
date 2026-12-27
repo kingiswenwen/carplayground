@@ -642,6 +642,7 @@ export class World {
         ? 'miniature'
         : 'standard';
     this.canvas.dataset.model = this.trip.model;
+    this.canvas.dataset.player = 'pickup';
     const opts = {signal: this.stopSignal.signal};
     this.canvas.dataset.zoom = '100';
     // Cancel the first finger's drag before a pinch can trigger a tap on release.

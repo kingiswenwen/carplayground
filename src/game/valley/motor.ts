@@ -1,9 +1,9 @@
 import * as T from 'three';
-import {separateRunningGear} from '../../three/axle';
+import {paintedPoster} from '../../domain/paint-preview';
 import {loadPlayVehicle} from '../../three/play-model';
 import {vehicleModel} from '../../domain/vehicle-models';
 import {ViewerPaint} from '../../three/ViewerPaint';
-import {factoryPaint, originalToy} from './trip';
+import {factoryPaint} from './trip';
 import {restorePaintPreview} from './print';
 import {Kit, group, PI, vec, cos, sin, clamp, damp, hypot, max} from './kit';
 import {World, shortAngle} from './world';
@@ -168,47 +168,28 @@ export function pickup(k: Kit, parent: T.Object3D, color = 0xffb119, scale = 1, 
 }
 export async function player(w: World, scale = 1) {
   const {k, scene, trip} = w;
-  if (trip.model === originalToy) return pickup(k, scene, trip.color, scale);
-  const spec = vehicleModel(trip.model);
-  if (!spec) throw Error('Unknown car');
-  const {root, paint, lights, bounds} = await loadPlayVehicle(spec.id, w.stopSignal.signal, false);
-  if (w.disposed) {
-    disposeModel(root);
-    throw Error('Scene changed');
+  // A custom showroom paint can outlive the preview cached for an older mesh.
+  // Repair that thumbnail off-stage; the town always drives the same toy.
+  const selected = w.id === 'welcome' && factoryPaint(trip.model);
+  const spec = selected && vehicleModel(trip.model);
+  if (selected && spec && !paintedPoster(spec.id) && !w.r.recovery) {
+    try {
+      const {root, bounds} = await loadPlayVehicle(spec.id, w.stopSignal.signal, false);
+      try {
+        if (!w.disposed) {
+          const coat = new ViewerPaint(root, spec, bounds, true);
+          try {
+            const color = '#' + trip.color.toString(16).padStart(6, '0');
+            coat.setPaint(color, selected.finish);
+            restorePaintPreview(w, root, bounds.getSize(vec()), coat, color + '/' + selected.finish);
+          } finally { coat.dispose(); }
+        }
+      } finally { disposeModel(root); }
+    } catch {
+      // A missing catalogue model must not block a game.
+    }
   }
-  const size = bounds.getSize(vec()),
-    factor = Math.min(4.04 / size.x, 2.185 / size.z);
-  const selected = factoryPaint(spec.id);
-  if (selected) {
-    const coat = new ViewerPaint(root, spec, bounds, true);
-    const color = '#' + trip.color.toString(16).padStart(6, '0');
-    coat.setPaint(color, selected.finish);
-    if (w.id === 'welcome') restorePaintPreview(w, root, size, coat, color + '/' + selected.finish);
-    w.beforeDraw.add(() => coat.align(car.group));
-    k.cleanups.add(() => coat.dispose());
-  }
-  const pivots = separateRunningGear(root, bounds) ?? [];
-  const front = pivots.find((x) => x.position.x > 0);
-  const car = rolling(
-    k,
-    scene,
-    {
-      shell: root,
-      wheels: pivots,
-      shade: paint,
-      lamps: lights,
-      rear: [],
-      width: size.z,
-      length: size.x,
-      roof: size.y,
-      radius: max(0.22, front?.position.y || 0.39),
-      axle: front?.position.x || 1.44,
-      reach: size.x / 2,
-    },
-    scale * factor,
-  );
-
-  return car;
+  return pickup(k, scene, trip.color, scale);
 }
 export function bump(w: World, car: Motor, strength = 0.05) {
   const t = w.time;

@@ -1,7 +1,8 @@
 import {vehicleTypeLine} from '../domain/voice-lines';
 import {vehicleClip} from '../domain/narrators';
 
-import {href, commit, readTrip, originalToy} from '../game/valley/trip';
+import {colorFamily, swatches} from '../domain/car-colour';
+import {href, commit, readTrip, factoryPaint, originalToy} from '../game/valley/trip';
 import '../styles/marina.css';
 
 import {CatalogueSelect} from '../components/CatalogueSelect';
@@ -228,6 +229,7 @@ const defaultCatalogue = {
   origin: 'all',
   query: '',
   shape: '',
+  color: '',
   chosen: '',
   newOnly: false,
 };
@@ -267,7 +269,7 @@ export function Showroom({
 }: ShowroomProps) {
   const [catalogue, setCatalogue] = useState<CatalogueState>(readCatalogue);
   const latestCatalogue = useRef(catalogue);
-  const {brand, origin, query, newOnly = false, shape = ''} = catalogue;
+  const {brand, origin, query, newOnly = false, shape = '', color = ''} = catalogue;
   const updateCatalogue = (patch: Partial<CatalogueState>) => {
     const next = {...latestCatalogue.current, ...patch};
     latestCatalogue.current = next;
@@ -350,7 +352,8 @@ export function Showroom({
     ),
   ];
   const filtered = filterCatalogue(selection, {brand, origin, query}).filter(
-    (c) => !shape || vehicleProfiles.find((profile) => profile.id === c.id)?.bodyStyle.includes(shape),
+    (c) => (!shape || vehicleProfiles.find((profile) => profile.id === c.id)?.bodyStyle.includes(shape)) &&
+      (!color || colorFamily(factoryPaint(c.id) ?? vehicleModel(c.id)!.color) === color),
   );
   const clearFilters = () => updateCatalogue({...defaultCatalogue, chosen: id});
   const choose = (choice: string) => {
@@ -449,7 +452,7 @@ export function Showroom({
           <button className="wheel-key" type="button" aria-label="回到展台" onClick={closePicker}>
             <ChevronUp />
           </button>
-          <span className="garage-count">{vehicleModels.length} 款立体车</span>
+          <span className="garage-count"><small>亲子看车</small>{vehicleModels.length} 款立体车</span>
           <button
             type="button"
             className="arrivals-toggle"
@@ -493,6 +496,16 @@ export function Showroom({
             ]}
           />
         </div>
+        <div className="colour-hunt" role="group" aria-label="按颜色找车">
+          {swatches.map(([name,hex]) => <button key={name} type="button" aria-label={name}
+            aria-pressed={color === name} title={name} onClick={() => {
+              const next = color === name ? '' : name;
+              updateCatalogue({color: next});
+              audio.label(next ? next + '的小车' : '所有颜色');
+            }}>
+            <span style={{background:hex}}>{color === name && <Check strokeWidth={4}/>}</span>
+          </button>)}
+        </div>
         <div className="family-track">
           {['货车', '皮卡', 'SUV', '电动', '敞篷', '跑车'].map((model) => (
             <button
@@ -506,14 +519,14 @@ export function Showroom({
           ))}
         </div>
         <div className="garage-results" role="status">
-          <span>{filtered.length + ' 款可选车型'}</span>
-          {(newOnly || brand !== 'all' || origin !== 'all' || query.trim() || shape) && (
+          <span>{color && color + ' · '}{filtered.length + ' 款可选车型'}</span>
+          {(newOnly || brand !== 'all' || origin !== 'all' || query.trim() || shape || color) && (
             <button type="button" onClick={clearFilters}>
               清除筛选
             </button>
           )}
         </div>
-        <div className="garage-paged" key={JSON.stringify([query, origin, brand, shape, newOnly])} aria-label="选择小车">
+        <div className="garage-paged" key={JSON.stringify([query, origin, brand, shape, color, newOnly])} aria-label="选择小车">
           {filtered.map((c) => (
             <div className="fleet-item" key={c.id}>
               <button

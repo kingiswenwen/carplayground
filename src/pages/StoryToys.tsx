@@ -1,3 +1,5 @@
+import {saveValue} from '../game/valley/trip';
+import {FinishBadge} from '../components/FinishBadge';
 import {isStop, relayNext} from '../domain/expeditions';
 import {finishStop, rememberStop, stationNumberFor} from '../services/story-moments';
 import {useEffect, useRef, useState, type CSSProperties} from 'react';
@@ -165,6 +167,7 @@ function Scene({storyPlay: {book, choice}, toy, carId, settings, backHref, conti
     stopHint();
     saveDraft({}, 'success');
     setStage('success');
+    saveValue('flag/' + choice.activity, true);
     setCaption(choice.play.success);
     if (!relay) rememberStoryPlay(book.id, choice.id, true);
     session.finish(`${book.title} · ${message}`);
@@ -198,6 +201,8 @@ function Scene({storyPlay: {book, choice}, toy, carId, settings, backHref, conti
       </div>
     </div>
     {stage === 'success' && <div className="motor-exits">
+      <FinishBadge />
+      <a className="motor-pill finish-map" href="#/explore/atlas"><PlaySymbol name="world"/>回地图</a>
       <button type="button" className="motor-pill" onClick={replay}><RotateCcw/> 再玩一次</button>
       <a className="motor-pill primary story-return" href={continueHref} aria-label={relay ? undefined : "继续故事"} onClick={returnPage}
         onPointerDown={e => {

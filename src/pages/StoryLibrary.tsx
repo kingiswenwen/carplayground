@@ -193,7 +193,7 @@ export default function StoryLibrary({relay, settings, change}: VoiceProps & {re
           <div className="library-books">
             {storyBooks.map((b, i) => (
               <div className="library-volume" key={b.id}>
-                <a href={'#/stories/' + b.id}>
+                <a href={'#/stories/' + b.id + '?step=0'}>
                   <StoryArtwork name={b.id + '-0'} priority={i < 4} />
                   <strong>{b.title}</strong>
                 </a>
