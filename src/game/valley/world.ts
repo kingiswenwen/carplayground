@@ -171,6 +171,11 @@ export class World {
   private yaw = 0;
   private tilt = 0;
   private zoom = 1;
+  private setZoom(value: number) {
+    this.zoom = value;
+    this.canvas.dataset.zoom = String(Math.round(100 / value));
+    this.interact();
+  }
   private changedAt = 0;
   aperture = 1;
   private count = 0;
@@ -225,7 +230,7 @@ export class World {
       this.round = (this.round + 1) % 10000;
       this.state = {};
     }
-    this.finished = !!story && this.state.solved === true && this.state.dirty !== true;
+    this.finished = this.state.solved === true && this.state.dirty !== true;
     this.fact = isCue(this.state.fact) ? this.state.fact : undefined;
     this.scene.environment = r.env.texture;
     this.scene.environmentIntensity = 0.44;
@@ -346,16 +351,16 @@ export class World {
     this.driver.pedal = 0;
     this.yaw = this.id === 'atlas' ? -0.12 : this.portrait ? -0.232 : -0.392;
     this.tilt = 0;
-    this.zoom = 1;
-    this.interact();
+    this.setZoom(1);
     this.invalidate(true);
   };
   setCamera = (snap = false, dt = 0.1) => {
     const p = this.cameraPose();
+    p[0] *= this.zoom;
     if (this.inspection && !this.chasing) {
       const map = this.id === 'atlas';
       const elevated = p[2] > 0.51;
-      p[0] *= (map ? 1.035 : this.portrait ? 0.951 : 0.937) * this.zoom;
+      p[0] *= (map ? 1.035 : this.portrait ? 0.951 : 0.937);
       p[1] += this.yaw;
       p[2] = clamp(
         (elevated ? p[2] * (map ? 0.824 : 0.632) : p[2] + 0.179) + this.tilt,
@@ -638,6 +643,25 @@ export class World {
         : 'standard';
     this.canvas.dataset.model = this.trip.model;
     const opts = {signal: this.stopSignal.signal};
+    this.canvas.dataset.zoom = '100';
+    // Cancel the first finger's drag before a pinch can trigger a tap on release.
+    let pinch: {span: number; zoom: number} | undefined;
+    const span = ([a, b]: TouchList) => Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+    const track = (event: TouchEvent) => {
+      pinch = undefined;
+      if (this.id === 'welcome' || this.paused || this.chasing || event.targetTouches.length !== 2) return;
+      event.preventDefault();
+      this.release(true);
+      pinch = {span: max(1, span(event.targetTouches)), zoom: this.zoom};
+    };
+    for (const name of ['touchstart', 'touchend', 'touchcancel'] as const)
+      this.canvas.addEventListener(name, track, {...opts, passive: false});
+    this.canvas.addEventListener('touchmove', event => {
+      if (!pinch || this.paused || this.chasing || event.targetTouches.length !== 2) return;
+      event.preventDefault();
+      this.setZoom(clamp(pinch.zoom * pinch.span / max(1, span(event.targetTouches)), 0.65, 1.45));
+      this.setCamera(true);
+    }, {...opts, passive: false});
     this.canvas.addEventListener('pointerdown', this.down, opts);
     this.canvas.addEventListener('pointermove', this.move, opts);
     this.canvas.addEventListener(
@@ -645,8 +669,7 @@ export class World {
       (e) => {
         if (!this.inspection || this.chasing || this.grab || this.paused) return;
         e.preventDefault();
-        this.zoom = clamp(this.zoom * Math.exp(clamp(e.deltaY, -90, 90) * 0.0014), 0.762, 1.326);
-        this.interact();
+        this.setZoom(clamp(this.zoom * Math.exp(clamp(e.deltaY, -90, 90) * 0.0014), 0.762, 1.326));
       },
       {...opts, passive: false},
     );

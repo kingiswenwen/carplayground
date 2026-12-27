@@ -19,6 +19,7 @@ async function garden(page: Page) {
     await step.tap();
   }
   const next = page.locator('.story-game-next');
+  await expect(page.locator(".activity-next")).toHaveCount(0);
   await expect(next).toContainText('看第 4 幕',{timeout:45000});
   await expect(next).toBeInViewport({ratio:1});
   return next;

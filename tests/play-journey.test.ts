@@ -1,3 +1,4 @@
+import {nextToy, tickets, type ToyId} from "../src/game/playroom/shelf";
 import {describe,it,expect} from 'vitest';
 import {content,getActivity,type ActivityId} from '../src/domain/content';
 import {nextInvitation} from '../src/domain/play-journey';
@@ -26,4 +27,16 @@ describe('open invitations after play',()=>{
    }
   }
  });
+});
+
+it('从小桥开始，每个活动只经过一次，最后回地图', () => {
+  const visited = new Set<ToyId>();
+  let id: ToyId | undefined = 'creek';
+  while (id) {
+    expect(visited.has(id)).toBe(false);
+    visited.add(id);
+    id = nextToy(id);
+  }
+  expect([...visited].slice(0,3)).toEqual(['creek','H03','E01']);
+  expect([...visited].sort()).toEqual(Object.keys(tickets).sort());
 });

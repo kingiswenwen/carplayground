@@ -52,7 +52,7 @@ import {db, safely, type Mark, type Settings} from '../../services/storage';
 import {useTouchButton} from '../../hooks/useTouchButton';
 import {useLearningSession} from '../../hooks/useLearningSession';
 import type {TownLeaveGuard} from '../../hooks/useTownNavigation';
-import {activityFor, isToy, tickets, type ToyId} from '../playroom/shelf';
+import {activityFor, isToy, nextToy, tickets, type ToyId} from '../playroom/shelf';
 import {rememberStoryPlay} from '../../services/pending-story-progress';
 import type {StoryPlay} from '../v2/story-workshop';
 import {commit, href, readTrip, originalToy, routeToValley, saveValue, type LocationId} from './trip';
@@ -197,6 +197,9 @@ function Visit({
   const [trials, showTrials] = useState<Jump[]>([]);
   const [continuable, allow] = useState(false);
 
+  const toy = id === 'draw' || id === 'trail' ? 'creek' : isToy(id) ? id : undefined;
+  const next = toy && nextToy(toy);
+  const onward = !storyPlay && toy ? href(next ?? 'atlas', trip.model) : undefined;
   const relayHome = '#/stories/relay';
   const [station] = useState(() => relay && storyPlay ? stationNumberFor(storyPlay.choice.id) : 0);
   const nextPage = relay ? relayHome : continueHref;
@@ -366,10 +369,8 @@ function Visit({
             const fact = w?.fact;
             complete(fact ? lines[fact] + msg : msg);
             say(msg);
-            if (storyPlay) {
-              if (w) saveResult(w);
-              allow(true);
-            }
+            if (storyPlay && w) saveResult(w);
+            allow(true);
           },
           pause,
           error: fail,
@@ -380,7 +381,7 @@ function Visit({
           dirty: () => {
             revision.current++;
             leavingDirty.current = true;
-            if (storyPlay) allow(false);
+            allow(false);
             keep(false);
           },
           save: async (marks: Mark[], proof?: string) => {
@@ -415,8 +416,8 @@ function Visit({
         story,
         relay,
       );
+      allow(w.finished);
       if (storyPlay) {
-        allow(w.finished);
         if (w.finished) saveResult(w);
         else if (relay && isStop(storyPlay.choice.id)) rememberStop(storyPlay.choice.id);
         else if (!relay) rememberStoryPlay(storyPlay.book.id, storyPlay.choice.id, false);
@@ -506,7 +507,7 @@ function Visit({
       data-valley={id}
       data-ready={String(ready)}
       data-voice={cue}
-      data-complete={String(!!result)}
+      data-complete={String(continuable)}
       data-route={route}
     >
       <div ref={canvas} className="valley-screen" onPointerDown={sound.start} />
@@ -608,8 +609,10 @@ function Visit({
           {seedAction} <ArrowRight size={20} />
         </button>
       )}
-      {ready && !error && continuable && nextPage && (
-        <a className="story-game-next" aria-label={relay ? '继续接龙' : '继续故事'} href={nextPage}
+      {ready && !error && continuable && (nextPage || onward) && (
+        <a className={storyPlay ? 'story-game-next' : 'activity-next'}
+          aria-label={storyPlay ? (relay ? '继续接龙' : '继续故事') : undefined}
+          href={onward ?? nextPage}
           onClick={recordPage}
           onPointerDown={e => {
             if (e.isPrimary && e.pointerType === 'touch') continueTouch.current = {id: e.pointerId, x: e.clientX, y: e.clientY};
@@ -620,8 +623,10 @@ function Visit({
             continueTouch.current = undefined;
             if (start?.id === e.pointerId && Math.hypot(start.x - e.clientX, start.y - e.clientY) < 10) e.currentTarget.click();
           }}>
-          <BookOpen aria-hidden="true" />
-          {relay ? (station === 3 ? '接龙完成' : '继续接龙') : '继续故事'} · {nextLabel}
+          {storyPlay ? <>
+            <BookOpen aria-hidden="true" />
+            {relay ? (station === 3 ? '接龙完成' : '继续接龙') : '继续故事'} · {nextLabel}
+          </> : next ? '下一关 · ' + tickets[next].title : '完成啦 · 回地图选关'}
           <ArrowRight aria-hidden="true" />
         </a>
       )}

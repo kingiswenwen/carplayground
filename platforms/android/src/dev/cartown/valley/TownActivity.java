@@ -81,6 +81,9 @@ public final class TownActivity extends Activity {
         app.setVerticalScrollBarEnabled(false);
         app.setBackgroundColor(0xff115470);
         WebSettings s=app.getSettings();
+        s.setSupportZoom(false);
+        s.setBuiltInZoomControls(false);
+        s.setDisplayZoomControls(false);
         s.setAllowContentAccess(false);
         s.setAllowFileAccess(false);
         s.setDomStorageEnabled(true);

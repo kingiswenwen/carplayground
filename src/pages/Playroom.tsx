@@ -14,7 +14,7 @@ import {db, safely, type Mark, type Settings} from '../services/storage';
 import type {StoryPlay} from '../game/v2/story-workshop';
 import {
   activityFor,
-  featured,
+  nextToy,
   stationInfo,
   stationNumber,
   tickets,
@@ -225,12 +225,8 @@ function Visit({
       setSaved(ok ? 'ok' : 'error');
     }
   }
-  const next =
-    id === 'D01'
-      ? 'D02'
-      : id === 'D02'
-        ? 'D03'
-        : featured[(Math.max(-1, featured.indexOf(id)) + 1) % featured.length];
+  const next = nextToy(id);
+  const nextHref = next ? toyHref(next, carId) : '#/explore/atlas';
   return (
     <section
       className="motor-room"
@@ -315,9 +311,9 @@ function Visit({
             <button type="button" className="motor-pill" onClick={startAgain}>
               <PlaySymbol name="retry" /> 再玩一次
             </button>
-            <a className="motor-pill primary" aria-label={relay ? '继续接龙' : continueHref ? '继续故事' : undefined} href={continueHref ?? toyHref(next, carId)}>
-              <PlaySymbol name={continueHref ? 'book' : stationInfo[tickets[next].station].symbol} />
-              {relay ? (step === 3 ? '看完整故事' : '去下一站') : continueHref ? '继续故事 · 看结局' : tickets[next].title} <span aria-hidden="true">→</span>
+            <a className="motor-pill primary" aria-label={relay ? '继续接龙' : continueHref ? '继续故事' : undefined} href={continueHref ?? nextHref}>
+              <PlaySymbol name={continueHref ? 'book' : next ? stationInfo[tickets[next].station].symbol : 'map'} />
+              {relay ? (step === 3 ? '看完整故事' : '去下一站') : continueHref ? '继续故事 · 看结局' : next ? '下一关 · ' + tickets[next].title : '回地图选关'} <span aria-hidden="true">→</span>
             </a>
           </>
         ) : (

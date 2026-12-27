@@ -532,7 +532,7 @@ export async function art(w: World) {
             ? 'bent'
             : 'straight';
         if (!w.story) w.cb.coach('savedArt');
-        if (w.finished && w.story) w.cb.done('相机拍下了作品');
+        if (w.finished) w.cb.done('相机拍下了作品');
         else w.done('相机拍下了作品');
       } else {
         w.cb.coach(letter ? 'finishInk' : route ? 'finishRoad' : 'stampAgain');

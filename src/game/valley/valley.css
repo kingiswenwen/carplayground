@@ -705,7 +705,7 @@
   font: 800 clamp(12px, 1.7vmin, 16px)/1.35 system-ui;
   color: #ffe38e;
 }
-.valley .story-game-next {
+.valley :is(.story-game-next, .activity-next) {
   position: absolute;
   z-index: 4;
   left: 50%;
@@ -727,13 +727,13 @@
   white-space: nowrap;
   touch-action: manipulation;
 }
-.valley .story-game-next svg {width: 1.15em; height: 1.15em}
-.valley .story-game-next:active {transform: translate(-50%, 4px)}
-.valley .story-game-next:focus-visible {outline: 4px solid white; outline-offset: 6px}
-.valley .jump-panel ~ .story-game-next {bottom: calc(110px + env(safe-area-inset-bottom))}
+.valley :is(.story-game-next, .activity-next) svg {width: 1.15em; height: 1.15em}
+.valley :is(.story-game-next, .activity-next):active {transform: translate(-50%, 4px)}
+.valley :is(.story-game-next, .activity-next):focus-visible {outline: 4px solid white; outline-offset: 6px}
+.valley :is(.jump-panel, .recall-night) ~ :is(.story-game-next, .activity-next) {bottom: calc(110px + env(safe-area-inset-bottom))}
 @media (max-height: 500px) {
-  .valley .story-game-next {min-height: 44px; bottom: max(11px, env(safe-area-inset-bottom))}
-  .valley .jump-panel ~ .story-game-next {bottom: calc(84px + env(safe-area-inset-bottom))}
+  .valley :is(.story-game-next, .activity-next) {min-height: 44px; bottom: max(11px, env(safe-area-inset-bottom))}
+  .valley :is(.jump-panel, .recall-night) ~ :is(.story-game-next, .activity-next) {bottom: calc(84px + env(safe-area-inset-bottom))}
   .valley .story-game-step {font-size: 12px; margin: 0}
 }
 .valley .story-garden-action {
