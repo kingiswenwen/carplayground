@@ -4,7 +4,6 @@ set -euo pipefail
 cd "$(dirname "$0")"
 out=${RUNNER_TEMP:?}/town-test
 mkdir -p "$out/shots"
-xcrun simctl list devices available -j >"$out/devices.json"
 case "${1:-}" in
   iPhone|iPad) ;;
   "") set -- iPad iPhone ;;
@@ -22,17 +21,7 @@ trap cleanup_device EXIT
 app="$out/build/Build/Products/Debug-iphonesimulator/CarTown.app"
 prepared=0
 for kind in "$@"; do
-  profile=$(python3 - "$out/devices.json" "$kind" <<'PY'
-import json,sys
-devices=json.load(open(sys.argv[1]))["devices"]
-for key in sorted(devices,reverse=True):
-    if ".iOS-" not in key: continue
-    choices=[d for d in devices[key] if d["name"].startswith(sys.argv[2]) and d.get("deviceTypeIdentifier")]
-    if choices:
-        print(choices[0]["deviceTypeIdentifier"],key)
-        break
-PY
-)
+  profile=$(xcrun simctl list -j | python3 simulator_profile.py "$kind")
   read -r model runtime <<< "$profile"
   test -n "$model" && test -n "$runtime" || exit 2
   # Never install into an existing simulator or its save data. Only the
@@ -53,6 +42,7 @@ PY
   xcrun simctl launch "$udid" "$bundle"
   if ! xcodebuild "${build[@]}" -resultBundlePath "$out/$kind.xcresult" test-without-building; then failed=1; fi
   xcrun xcresulttool export attachments --path "$out/$kind.xcresult" --output-path "$out/shots/$kind"
+  if [[ ${failed:-0} == 1 ]]; then exit 1; fi
   cleanup_device
 done
 exit ${failed:-0}
