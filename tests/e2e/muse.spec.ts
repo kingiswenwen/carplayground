@@ -61,9 +61,8 @@ test('竖屏开场图标有文字，试听后的声音设置跨入口保留', as
   await page.goto('/#/explore');
   const captions = page.locator('.departure [data-caption]');
   await expect(captions).toHaveCount(3, {timeout:45000});
-  expect(await captions.evaluateAll(buttons => buttons.map(button =>
-    getComputedStyle(button, '::after').content.replaceAll('"', '')
-  ))).toEqual(['选车', '出发', '地图']);
+  await expect(captions.locator('.entry-label')).toHaveText(['选车', '出发', '地图']);
+  for (const label of await captions.locator('.entry-label').all()) await expect(label).toBeInViewport();
   await page.getByRole('link', {name:'故事绘本和故事接龙'}).click();
   await page.getByRole('button', {name:'薇薇'}).click();
   await page.getByRole('link', {name:'回到小镇'}).click();
@@ -75,4 +74,32 @@ test('竖屏开场图标有文字，试听后的声音设置跨入口保留', as
   await page.locator('.harbour-end').click();
   await page.getByRole('link', {name:'故事绘本和故事接龙'}).click();
   await expect(page.locator('.voices-sound')).toHaveText('声音关');
+});
+
+test('小镇、地图、展厅和车卡都显示当前声音状态', async ({page}) => {
+  test.setTimeout(150000);
+  await page.setViewportSize({width:402, height:874});
+  await page.goto('/#/explore/fork');
+  await expect(page.locator('.valley-question .lucide-volume-x')).toBeVisible({timeout:45000});
+  await page.locator('[data-action="map"]').evaluate((button: HTMLButtonElement) => button.click());
+  await expect(page.locator('.map-listen .lucide-volume-x')).toBeVisible({timeout:45000});
+  const signs = page.locator('.valley-access button .entry-label');
+  await expect(signs).toHaveCount(12);
+  for (const sign of await signs.all()) await expect(sign).toBeInViewport();
+  await page.goto('/#/explore/motors');
+  await expect(page.locator('.vehicle-audio .lucide-volume-x').first()).toBeVisible();
+  await expect(page.locator('.control-rail > [data-caption] > b')).toHaveText(['选车','惊喜','调色','出发']);
+  await expect(page.locator('.studio-lens button').first()).toContainText('缩小',{timeout:45000});
+  await page.getByRole('button',{name:'换辆车',exact:true}).click();
+  const names = await page.locator('.fleet-item .garage-car-name').allTextContents();
+  expect(names).toHaveLength(200);
+  expect(names.every(name => /[\u4e00-\u9fff]/.test(name))).toBe(true);
+  await expect(page.locator('.fleet-listen .lucide-volume-x')).toHaveCount(200);
+  await page.goto('/#/stories');
+  await page.getByRole('button',{name:'薇薇'}).click();
+  await page.getByRole('link',{name:'回到小镇'}).click();
+  await page.getByRole('button',{name:'出发去小镇'}).click({timeout:45000});
+  await expect(page.locator('.valley-question .lucide-volume-2')).toBeVisible({timeout:45000});
+  await page.locator('[data-action="map"]').evaluate((button: HTMLButtonElement) => button.click());
+  await expect(page.locator('.map-listen .lucide-volume-2')).toBeVisible({timeout:45000});
 });

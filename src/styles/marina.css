@@ -1348,8 +1348,8 @@ body:has(.motor-show)
   color: white;
 }
 .seafront .control-rail > [data-caption] { position: relative; overflow: visible; }
-.control-rail > [data-caption]::after {
-  content: attr(data-caption);
+.control-rail > [data-caption] > b {
+  pointer-events: none;
   position: absolute;
   bottom: calc(100% + 5px);
   font: bold 12px/1.5 system-ui;
@@ -1358,4 +1358,14 @@ body:has(.motor-show)
   border-radius: 12px;
   padding: 0 7px;
   white-space: nowrap;
+}
+.motor-show .studio-lens :is(button, a) {
+  align-content: center;
+  gap: 2px;
+  font: 700 11px/1.1 system-ui;
+  white-space: nowrap;
+}
+.motor-show .studio-lens :is(button, a) svg {
+  width: 19px;
+  height: 19px;
 }

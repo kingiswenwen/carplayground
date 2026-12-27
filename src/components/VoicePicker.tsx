@@ -1,5 +1,5 @@
 import {useRef, useState} from 'react';
-import {Volume2, VolumeX, Pause} from 'lucide-react';
+import {Volume2, VolumeX, Pause, Play} from 'lucide-react';
 import {audio} from '../services/audio';
 import type {Settings} from '../services/storage';
 import {narrators, narratorFor, nameOf, type Narrator} from '../domain/narrators';
@@ -37,7 +37,7 @@ export function VoicePicker({settings, change, hideSound}: VoiceProps & {hideSou
           title={(settings.sound ? '试听' : '开启声音并试听') + nameOf[speaker]}
           onClick={() => void preview(speaker)}
         >
-          {sample === speaker ? <Pause size={17} /> : <Volume2 size={17} />}
+          {sample === speaker ? <Pause size={17} /> : <Play size={17} />}
           {nameOf[speaker]}
         </button>
       ))}

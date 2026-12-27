@@ -545,15 +545,15 @@ function Visit({
         <button
           type="button"
           className="valley-disc map-listen"
-          aria-label="听听这里怎么玩"
+          aria-label={settings.sound ? "听听这里怎么玩" : "声音已关，听听这里怎么玩"}
           onClick={repeatClue}
         >
-          <Volume2 />
+          {settings.sound ? <Volume2 /> : <VolumeX />}
         </button>
       )}
       {ready && cue && id !== 'atlas' && id !== 'welcome' && !error && (
         <button type="button" className="valley-question" onClick={repeatClue}>
-          <Volume2 size={19} />
+          {settings.sound ? <Volume2 size={19} /> : <VolumeX size={19} />}
           {clues.length > 0 && <Clues items={clues} />}
           <span className="town-phrase">
             {note === lines.wheelMiss ? note : cue === 'forkRoad' ? '推车去桥边、车库，或点地图' : lines[cue]}

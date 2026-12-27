@@ -116,7 +116,7 @@ export function WelcomeControls({
       </a>
       <nav className="departure" aria-label="汽车小镇">
         <button type="button" className="token-button" data-caption="选车" {...motors} aria-label="挑一辆车">
-          <Token kind="cars" />
+          <Token kind="cars" /><span className="entry-label">选车</span>
         </button>
         <button
           type="button"
@@ -124,10 +124,10 @@ export function WelcomeControls({
           {...start}
           aria-label="出发去小镇"
         >
-          <Token kind="go" />
+          <Token kind="go" /><span className="entry-label">出发</span>
         </button>
         <button type="button" className="token-button" data-caption="地图" {...map} aria-label="小镇地图">
-          <Token kind="map" />
+          <Token kind="map" /><span className="entry-label">地图</span>
         </button>
       </nav>
     </div>

@@ -648,8 +648,9 @@
   padding-bottom: 42px;
 }
 .valley .valley-icons .valley-disc::after,
-.valley .harbour-menu [data-caption]::after,
-.valley-access button[data-caption]::after {
+.valley .harbour-menu .harbour-end::after,
+.valley .departure .entry-label,
+.valley-access button[data-caption] .entry-label {
   content: attr(data-caption);
   position: absolute;
   top: calc(100% + 7px);
@@ -661,8 +662,9 @@
   text-shadow: 0 1px 2px #08334a;
   pointer-events: none;
 }
-.valley .harbour-menu [data-caption]::after,
-.valley-access button[data-caption]::after {
+.valley .harbour-menu .harbour-end::after,
+.valley .departure .entry-label,
+.valley-access button[data-caption] .entry-label {
   background: #10445bea;
   border-radius: 14px;
   padding: 1px 9px;
@@ -685,14 +687,15 @@
 .valley .valley-access button[data-caption] {
   opacity: 1;
   overflow: visible;
+  appearance: none;
 }
-.valley .valley-access button[data-caption]::after {
+.valley .valley-access button[data-caption] .entry-label {
   top: calc(50% + clamp(24px, 5vmin, 58px));
   font-size: clamp(11px, 1.65vmin, 15px);
   padding: 1px 7px;
 }
 @media (max-height: 450px) {
-  .valley .valley-access button[data-caption]::after { top: calc(50% + 14px); }
+  .valley .valley-access button[data-caption] .entry-label { top: calc(50% + 14px); }
 }
 
 @media (orientation: portrait) {

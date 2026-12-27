@@ -375,6 +375,12 @@ export async function atlas(w: World) {
       '开合桥', '停车', '洗车', '救援', '装轮胎', '坡道',
       '探照灯', '过马路', '野餐', '画画', '兜风', '绘本',
     ][i] : id === 'back' ? '返回' : spoken(id);
+    if (marker.button.dataset.caption) {
+      const label = document.createElement('span');
+      label.className = 'entry-label';
+      label.textContent = marker.button.dataset.caption;
+      marker.button.append(label);
+    }
     return {id, base, rig, model};
   });
   harbourMap(w, entries, detail, books);

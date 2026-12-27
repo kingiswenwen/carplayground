@@ -24,6 +24,7 @@ try {
   for (const name of await readdir(next)) {
     if (!['assets','media','index.html'].includes(name)) await rm(path.join(next,name), {force:true,recursive:true});
   }
+  execFileSync('python3', ['ios/site-version.py', next, '--stamp'], {cwd: root, stdio: 'inherit'});
   const old = await lstat(output).catch((e: NodeJS.ErrnoException) => {
     if (e.code !== 'ENOENT') throw e;
     return undefined;

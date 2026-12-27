@@ -310,6 +310,7 @@ export default function App() {
           >
             {showcase ? (
               <Showroom
+                sound={settings.sound}
                 key={route}
                 useNarrator={!classic && !settings.fixedVoice}
                 initial={motors ? readTrip(params.get('car')).model : undefined}

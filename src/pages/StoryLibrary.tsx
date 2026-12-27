@@ -11,6 +11,7 @@ import {
   RotateCcw,
   Shuffle,
   Volume2,
+  VolumeX,
 } from 'lucide-react';
 import {StoryArtwork} from '../components/StoryScene';
 import {VoicePicker, type VoiceProps} from '../components/VoicePicker';
@@ -153,7 +154,7 @@ export default function StoryLibrary({relay, settings, change}: VoiceProps & {re
             void speak(relay ? cue : 'library');
           }}
         >
-          <Volume2 />
+          {settings.sound ? <Volume2 /> : <VolumeX />}
         </button>
       </div>
       <VoicePicker
@@ -186,7 +187,7 @@ export default function StoryLibrary({relay, settings, change}: VoiceProps & {re
                   <strong>{b.title}</strong>
                 </a>
                 <button type="button" aria-label={'试听' + b.title} onClick={() => void speak(b.id + '-0')}>
-                  <Volume2 />
+                  {settings.sound ? <Volume2 /> : <VolumeX />}
                 </button>
               </div>
             ))}
@@ -282,7 +283,7 @@ export default function StoryLibrary({relay, settings, change}: VoiceProps & {re
                       }}
                       aria-label={'听听' + stopTitle(choice)}
                     >
-                      <Volume2 />
+                      {settings.sound ? <Volume2 /> : <VolumeX />}
                       <span>{lines[line]}</span>
                     </button>
                   </div>

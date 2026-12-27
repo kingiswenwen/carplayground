@@ -127,6 +127,17 @@ function Conveyor({carId, order, choose}: {carId: string; order: string[]; choos
 export function VehicleViews({carId, children, choose, order, openPicker}: Viewer) {
   const car = getCar(carId);
   const spec = vehicleModel(carId);
+  // Paint the poster before allocating a WebGL context. A quick back gesture
+  // can then cancel the studio without tearing down a half-built renderer.
+  const [mountStudio, setMountStudio] = useState(false);
+  useEffect(() => {
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() => {
+        frame = requestAnimationFrame(() => setMountStudio(true));
+      });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
   const [readyCar, setReadyCar] = useState('');
   const [failedCar, setFailedCar] = useState('');
   const [paint, setPaint] = useState<ShowroomPaint | null>(() => factoryPaint(carId));
@@ -236,7 +247,7 @@ export function VehicleViews({carId, children, choose, order, openPicker}: Viewe
       <div className="vehicle-frame">
         {failed ? (
           poster
-        ) : rebuild === 'waiting' ? (
+        ) : !mountStudio || rebuild === 'waiting' ? (
           loading
         ) : (
           <Model
@@ -272,7 +283,7 @@ export function VehicleViews({carId, children, choose, order, openPicker}: Viewe
               setAttempt((value) => value + 1);
             }}
           >
-            <RotateCcw />
+            <RotateCcw /><span>复位</span>
           </button>
         </div>
       ) : !ready ? (
@@ -291,10 +302,10 @@ export function VehicleViews({carId, children, choose, order, openPicker}: Viewe
               disabled={zoom <= MIN_VEHICLE_ZOOM}
               onClick={() => view.current?.adjustZoom(-VEHICLE_ZOOM_STEP)}
             >
-              <Minus />
+              <Minus /><span>缩小</span>
             </button>
             <button type="button" aria-label="默认视角" onClick={() => view.current?.resetView()}>
-              <RotateCcw />
+              <RotateCcw /><span>复位</span>
               <span className="sr-only" aria-label={`当前缩放 ${zoom}%`}>
                 {zoom}%
               </span>
@@ -305,12 +316,12 @@ export function VehicleViews({carId, children, choose, order, openPicker}: Viewe
               disabled={zoom >= MAX_VEHICLE_ZOOM}
               onClick={() => view.current?.adjustZoom(VEHICLE_ZOOM_STEP)}
             >
-              <Plus />
+              <Plus /><span>放大</span>
             </button>
           </div>
           {!booth && (
             <a href={href('H03', carId)} aria-label="带它去洗车">
-              <Droplets />
+              <Droplets /><span>洗车</span>
             </a>
           )}
           <button
@@ -319,7 +330,7 @@ export function VehicleViews({carId, children, choose, order, openPicker}: Viewe
             aria-label={booth ? '回到彩色展厅' : '进入摄影棚'}
             onClick={() => setBooth(!booth)}
           >
-            {booth ? <X /> : <Camera />}
+            {booth ? <X /> : <Camera />}<span>{booth ? '返回' : '拍照'}</span>
           </button>
           {booth && (
             <button
@@ -329,12 +340,12 @@ export function VehicleViews({carId, children, choose, order, openPicker}: Viewe
               aria-label={shot === 'error' ? '重新拍照' : '拍下这辆车'}
               onClick={() => void snap()}
             >
-              <Aperture />
+              <Aperture /><span>快门</span>
             </button>
           )}
           {booth && shot === 'saved' && (
             <a href="#/garage" aria-label="查看刚保存的作品">
-              <Images />
+              <Images /><span>作品</span>
             </a>
           )}
           {shot === 'error' && (
@@ -353,10 +364,10 @@ export function VehicleViews({carId, children, choose, order, openPicker}: Viewe
           aria-label="换辆车"
         >
           <Layers />
-          <span>{order.length - 1}</span>
+          <span>{order.length - 1}</span><b>选车</b>
         </button>
         <button type="button" className="wheel-key surprise" data-caption="惊喜" aria-label="抽一辆惊喜车" onClick={surpriseMe}>
-          <Token key={surprise} kind="dice" />
+          <Token key={surprise} kind="dice" /><b>惊喜</b>
         </button>
         {!palette || failed ? (
           <Conveyor order={order} carId={carId} choose={choose} />
@@ -392,10 +403,10 @@ export function VehicleViews({carId, children, choose, order, openPicker}: Viewe
           aria-label={palette ? '回到选车带' : '打开车漆盒'}
           onClick={() => openPaint(!palette)}
         >
-          {palette ? <CarFront /> : <Paintbrush />}
+          {palette ? <CarFront /> : <Paintbrush />}<b>{palette ? "选车带" : "调色"}</b>
         </button>
         <a className="wheel-key road-key" data-caption="出发" href={href('fork', carId)} aria-label="开这辆车出发">
-          <Token kind="go" />
+          <Token kind="go" /><b>出发</b>
         </a>
       </div>
     </div>

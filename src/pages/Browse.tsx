@@ -15,6 +15,7 @@ import {
   Check,
   Heart,
   Volume2,
+  VolumeX,
   Pause,
   Download,
   RotateCcw,
@@ -42,11 +43,13 @@ import {db, safely, type Creation} from '../services/storage';
 import {ArtworkView} from '../components/ArtworkView';
 import vehicleProfiles from '../../content/vehicle-profiles.json';
 function SpokenVehicleLabel({
+  sound,
   clip,
   label,
   visible = '听车名',
   typeLabel = false,
 }: {
+  sound: boolean;
   clip: string;
   label: string;
   visible?: string;
@@ -94,7 +97,7 @@ function SpokenVehicleLabel({
         aria-label={accessible}
         aria-pressed={active}
       >
-        {active ? <Pause aria-hidden="true" /> : <Volume2 aria-hidden="true" />}
+        {active ? <Pause aria-hidden="true" /> : sound ? <Volume2 aria-hidden="true" /> : <VolumeX aria-hidden="true" />}
         <span>{typeLabel ? visible : phase === 'loading' ? '停止等待' : accessible}</span>
       </button>
       <span className="sr-only" role="status">
@@ -109,10 +112,10 @@ function SpokenVehicleLabel({
     </div>
   );
 }
-function VehicleTypeButton({car, useNarrator}: {car: Car; useNarrator: boolean}) {
+function VehicleTypeButton({car, useNarrator, sound}: {car: Car; useNarrator: boolean; sound: boolean}) {
   const name = vehicleProfiles.find((item) => item.id === car.id)!.bodyStyle;
   return (
-    <SpokenVehicleLabel clip={vehicleClip(vehicleTypeLine(name), useNarrator)} label={`听车身类型：${name}`} visible={name} typeLabel />
+    <SpokenVehicleLabel sound={sound} clip={vehicleClip(vehicleTypeLine(name), useNarrator)} label={`听车身类型：${name}`} visible={name} typeLabel />
   );
 }
 function VehicleProfile({
@@ -209,6 +212,7 @@ function FavoriteError({message, retry}: {message?: string; retry: () => void}) 
   );
 }
 type ShowroomProps = FavoriteAvailability & {
+  sound: boolean;
   useNarrator: boolean;
   initial?: string;
   detail?: string;
@@ -248,6 +252,7 @@ function readCatalogue() {
   return history.state?.townCatalogue ?? defaultCatalogue;
 }
 export function Showroom({
+  sound,
   useNarrator,
   favorites,
   favoritePending,
@@ -380,11 +385,11 @@ export function Showroom({
       <div className="car-roundabout" ref={preview}>
         <VehicleViews carId={id} order={order} choose={choose} openPicker={openPicker}>
           <div className="tour-nameplate" aria-live="polite">
-            {car ? <SpokenVehicleLabel key={car.id} clip={vehicleClip(car.audio, useNarrator)} label="听车名" />
-              : <SpokenVehicleLabel key="pickup" clip="talk-townTruck" label="听皮卡介绍"/>}
+            {car ? <SpokenVehicleLabel sound={sound} key={car.id} clip={vehicleClip(car.audio, useNarrator)} label="听车名" />
+              : <SpokenVehicleLabel sound={sound} key="pickup" clip="talk-townTruck" label="听皮卡介绍"/>}
             <div>
               <h1>{name}</h1>
-              {car && <VehicleTypeButton key={car.id} car={car} useNarrator={useNarrator} />}
+              {car && <VehicleTypeButton sound={sound} key={car.id} car={car} useNarrator={useNarrator} />}
             </div>
             {car && (
               <button
@@ -526,7 +531,7 @@ export function Showroom({
               </button>
               <button className="fleet-listen" aria-label={'听车名 ' + c.name}
                 onClick={() => void audio.playRequested(vehicleClip(c.audio, useNarrator))}>
-                <Volume2 size={18} />
+                {sound ? <Volume2 size={18} /> : <VolumeX size={18} />}
               </button>
             </div>
           ))}
