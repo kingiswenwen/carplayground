@@ -76,8 +76,22 @@ test('开合桥先提示红轮，点空白给出原因', async ({page}) => {
   await page.goto('/#/explore/creek');
   const hint = page.locator('.town-phrase');
   await expect(hint).toContainText('先转红轮',{timeout:60000});
+  // The feedback lasts only 2.6s. Capture the actual visible phrase before
+  // slow software rendering can delay the return of the click command.
+  await hint.evaluate(el => {
+    const feedback = new Promise<string>(resolve => {
+      const observer = new MutationObserver(() => {
+        if (el instanceof HTMLElement && el.innerText.includes('没点到红轮') && el.checkVisibility()) {
+          observer.disconnect();
+          resolve(el.innerText);
+        }
+      });
+      observer.observe(el, {subtree:true, childList:true, characterData:true});
+    });
+    Reflect.set(window, '__wheelFeedback', feedback);
+  });
   await page.mouse.click(380,410);
-  await expect(hint).toContainText('没点到红轮');
+  expect(await page.evaluate(() => Reflect.get(window,'__wheelFeedback'))).toContain('没点到红轮');
 });
 
 test('竖屏开场图标有文字，试听后的声音状态跨入口保留', async ({page}) => {
