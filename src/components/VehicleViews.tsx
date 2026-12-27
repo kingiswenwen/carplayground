@@ -1,4 +1,5 @@
-import {lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type ReactNode} from 'react';
+import {entryPage} from './entryPage';
+import {useEffect, useLayoutEffect, useRef, useState, type ReactNode} from 'react';
 import {
   Camera,
   Aperture,
@@ -33,7 +34,7 @@ import {
   type VehicleViewActions,
 } from '../domain/vehicle-view';
 
-const Model = lazy(() => import('../three/VehicleStage').then((module) => ({default: module.VehicleStage})));
+const Model = entryPage(() => import('../three/VehicleStage').then(module => module.VehicleStage));
 
 interface Viewer {
   carId: string;
@@ -238,22 +239,21 @@ export function VehicleViews({carId, children, choose, order, openPicker}: Viewe
         ) : rebuild === 'waiting' ? (
           loading
         ) : (
-          <Suspense fallback={loading}>
-            <Model
-              key={attempt + rebuild}
-              recovery={rebuild === 'reduced'}
-              carId={carId}
-              paint={paint}
-              actionsRef={view}
-              onZoom={setZoom}
-              onUnavailable={(recoverable) => {
-                setReadyCar('');
-                if (recoverable && rebuild === 'normal') setRetry({id: carId, phase: 'waiting'});
-                else setFailedCar(carId);
-              }}
-              onReady={() => setReadyCar(carId)}
-            />
-          </Suspense>
+          <Model
+            pending={loading}
+            key={attempt + rebuild}
+            recovery={rebuild === 'reduced'}
+            carId={carId}
+            paint={paint}
+            actionsRef={view}
+            onZoom={setZoom}
+            onUnavailable={(recoverable) => {
+              setReadyCar('');
+              if (recoverable && rebuild === 'normal') setRetry({id: carId, phase: 'waiting'});
+              else setFailedCar(carId);
+            }}
+            onReady={() => setReadyCar(carId)}
+          />
         )}
       </div>
       {children}

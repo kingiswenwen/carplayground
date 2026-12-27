@@ -36,6 +36,7 @@ test('选车可听车名，滚动到底后仍可筛选', async ({page}) => {
   await page.getByRole('button',{name:'换辆车',exact:true}).click();
   const cards = page.locator('.fleet-item');
   await expect(cards).toHaveCount(200);
+  await expect(cards.first()).toContainText('宏光');
   await cards.first().locator('.fleet-listen').click();
   await expect(page.locator('.audio-notice')).toContainText('开启声音');
   await cards.last().scrollIntoViewIfNeeded();
@@ -52,4 +53,26 @@ test('开合桥先提示红轮，点空白给出原因', async ({page}) => {
   await expect(hint).toContainText('先转红轮',{timeout:45000});
   await page.mouse.click(380,410);
   await expect(hint).toContainText('没点到红轮');
+});
+
+test('竖屏开场图标有文字，试听后的声音设置跨入口保留', async ({page}) => {
+  test.setTimeout(150000);
+  await page.setViewportSize({width:402, height:874});
+  await page.goto('/#/explore');
+  const captions = page.locator('.departure [data-caption]');
+  await expect(captions).toHaveCount(3, {timeout:45000});
+  expect(await captions.evaluateAll(buttons => buttons.map(button =>
+    getComputedStyle(button, '::after').content.replaceAll('"', '')
+  ))).toEqual(['选车', '出发', '地图']);
+  await page.getByRole('link', {name:'故事绘本和故事接龙'}).click();
+  await page.getByRole('button', {name:'薇薇'}).click();
+  await page.getByRole('link', {name:'回到小镇'}).click();
+  await expect(page.locator('.valley[data-ready=true]')).toBeVisible({timeout:45000});
+  await expect(page.locator('.harbour-end')).toHaveAttribute('aria-pressed','true');
+  await page.reload();
+  await expect(page.locator('.valley[data-ready=true]')).toBeVisible({timeout:45000});
+  await expect(page.locator('.harbour-end')).toHaveAttribute('aria-pressed','true');
+  await page.locator('.harbour-end').click();
+  await page.getByRole('link', {name:'故事绘本和故事接龙'}).click();
+  await expect(page.locator('.voices-sound')).toHaveText('声音关');
 });
