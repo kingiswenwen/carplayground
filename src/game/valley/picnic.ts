@@ -135,6 +135,13 @@ function nursery(w: World) {
         if (target >= 0) plant(target, i);
       },
       tap: () => act(i),
+      // The guided action should finish the bed that already has one ingredient.
+      // A child dragging the tools can still experiment with different beds.
+      activate: () => {
+        const match = i ? seeded & ~watered : watered & ~seeded;
+        if (match) plant(match & 1 ? 0 : 1, i);
+        else act(i);
+      },
     });
   }
   root.visible = false;

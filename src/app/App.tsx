@@ -150,14 +150,15 @@ export default function App() {
     requestedStory && requestedBranch?.activity === workshopId && activity && step === 2
       ? {book: requestedStory, choice: requestedBranch}
       : undefined;
+  const relay = !!storyPlay && params.get('relay') === '1';
   const storyPath = storyPlay ? `/stories/${storyPlay.book.id}` : undefined;
   const fromStudio = params.get('origin') === 'studio';
   const storyOrigin = fromStudio ? '&origin=studio' : '';
-  const backStory = storyPlay
+  const backStory = relay ? '#/stories/relay' : storyPlay
     ? `#${storyPath}?step=2${storyOrigin}&choice=${storyPlay.choice.id}`
     : undefined;
   const backStoryVia = storyPath && from?.split('?')[0] === storyPath ? from : undefined;
-  const continueStory = storyPlay
+  const continueStory = relay ? '#/stories/relay' : storyPlay
     ? `#${storyPath}?step=3${storyOrigin}&played=${storyPlay.choice.id}`
     : undefined;
   const fromCars =

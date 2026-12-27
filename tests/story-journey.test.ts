@@ -18,6 +18,10 @@ import {pairIndex, cargoPlan, pattern} from '../src/domain/experiments';
 import {makeJump, rollAfterImpact} from '../src/game/valley/ramp';
 import {
   addStop,
+  finishStop,
+  stationNumberFor,
+  rememberStop,
+  unfinishedStop,
   readRide,
   writeRide,
   resetStoryMoments,
@@ -172,4 +176,37 @@ it('浏览器不允许存储时，当前会话仍能接着编故事', () => {
   writeRide([{stop: 'ribbon'}]);
   addStop({stop: 'photo'});
   expect(readRide().length).toBe(2);
+});
+
+it('所有接龙任务都可中断再继续，完成后再补照片不重复计站', () => {
+  vi.stubGlobal('localStorage', memory());
+  for (const first of stops) {
+    writeRide([]);
+    const second = routesAfter([{stop:first}])[0];
+    const third = routesAfter([{stop:first},{stop:second}])[0];
+    for (const [index, stop] of [first,second,third].entries()) {
+      expect(stationNumberFor(stop)).toBe(index+1);
+      rememberStop(stop);
+      expect(unfinishedStop(readRide())).toBe(stop);
+      expect(readRide()).toHaveLength(index);
+      finishStop({stop});
+      expect(unfinishedStop(readRide())).toBeUndefined();
+      finishStop({stop,photo:'data:image/jpeg;base64,YQ=='});
+      expect(readRide()).toHaveLength(index+1);
+      expect(stationNumberFor(stop)).toBe(index+1);
+      expect(readRide().at(-1)?.photo).toBe('data:image/jpeg;base64,YQ==');
+    }
+  }
+});
+it('接龙拒绝损坏或越站的未完成任务，重新编故事会清理续玩入口', () => {
+  vi.stubGlobal('localStorage', memory());
+  writeRide([{stop:'backpack'}]);
+  rememberStop('crossing');
+  writeRide([]);
+  expect(unfinishedStop(readRide())).toBeUndefined();
+  writeRide([{stop:'backpack'}]);
+  saveValue('story-ride-current','beam');
+  expect(unfinishedStop(readRide())).toBeUndefined();
+  saveValue('story-ride-current','bad-stop');
+  expect(unfinishedStop(readRide())).toBeUndefined();
 });

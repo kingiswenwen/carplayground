@@ -1,3 +1,5 @@
+import {isStop} from '../domain/expeditions';
+import {finishStop, rememberStop, stationNumberFor} from '../services/story-moments';
 import {useEffect, useRef, useState, type CSSProperties, type RefObject} from 'react';
 import type {TownLeaveGuard} from '../hooks/useTownNavigation';
 import {PlaySymbol} from '../components/PlaySymbol';
@@ -53,7 +55,7 @@ export function Playroom(props: Props) {
   const [round, replay] = useState(0);
   return <Visit key={round} {...props} round={round} replay={() => {
     const {storyPlay} = props;
-    if (storyPlay) rememberStoryPlay(storyPlay.book.id, storyPlay.choice.id, false);
+    if (storyPlay && props.continueHref !== '#/stories/relay') rememberStoryPlay(storyPlay.book.id, storyPlay.choice.id, false);
     replay((n) => n + 1);
   }} />;
 }
@@ -70,6 +72,12 @@ function Visit({
   round,
   replay,
 }: Props & {round: number; replay: () => void}) {
+  const relay = continueHref === '#/stories/relay';
+  const stop = storyPlay?.choice.id;
+  const [step] = useState(() => relay && stop ? stationNumberFor(stop) : 0);
+  useEffect(() => {
+    if (relay && isStop(stop)) rememberStop(stop);
+  }, [relay, stop]);
   const ticket = tickets[id],
     info = stationInfo[ticket.station],
     Game = games[ticket.station];
@@ -159,7 +167,8 @@ function Visit({
     end.current = true;
     setComplete(true);
     session.finish(`${ticket.title}：${line}`);
-    if (storyPlay) rememberStoryPlay(storyPlay.book.id, storyPlay.choice.id, true);
+    if (relay && isStop(stop)) finishStop({stop});
+    else if (storyPlay) rememberStoryPlay(storyPlay.book.id, storyPlay.choice.id, true);
   }
   const heldPointer = useRef(false);
   function hideGuide() {
@@ -233,18 +242,18 @@ function Visit({
     >
       <header className="motor-room-head">
         <a
-          href={backHref}
-          data-town-back
+          href={complete && continueHref ? continueHref : backHref}
+          data-town-back={complete && continueHref ? undefined : true}
           data-town-back-via={backVia}
           className="motor-round"
-          aria-label={backLabel}
+          aria-label={relay ? '回到故事接龙' : backLabel}
         >
           <span aria-hidden="true">←</span>
         </a>
         <div>
           <div className="motor-kicker">
             <i />
-            {storyPlay ? storyPlay.book.title : info.label + ' · STOP ' + stationNumber(ticket.station)}
+            {relay ? `故事接龙 · 第 ${step} / 3 站` : storyPlay ? storyPlay.book.title + ' · 第 3 / 4 幕' : info.label + ' · STOP ' + stationNumber(ticket.station)}
           </div>
           <h1>{storyPlay?.choice.playLabel ?? ticket.title}</h1>
         </div>
@@ -306,9 +315,9 @@ function Visit({
             <button type="button" className="motor-pill" onClick={startAgain}>
               <PlaySymbol name="retry" /> 再玩一次
             </button>
-            <a className="motor-pill primary" href={continueHref ?? toyHref(next, carId)}>
+            <a className="motor-pill primary" aria-label={relay ? '继续接龙' : continueHref ? '继续故事' : undefined} href={continueHref ?? toyHref(next, carId)}>
               <PlaySymbol name={continueHref ? 'book' : stationInfo[tickets[next].station].symbol} />
-              {continueHref ? '继续故事' : tickets[next].title} <span aria-hidden="true">→</span>
+              {relay ? (step === 3 ? '看完整故事' : '去下一站') : continueHref ? '继续故事 · 看结局' : tickets[next].title} <span aria-hidden="true">→</span>
             </a>
           </>
         ) : (

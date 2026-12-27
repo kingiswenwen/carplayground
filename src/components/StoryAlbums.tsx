@@ -21,16 +21,18 @@ export function SaveStory({pages}: {pages: Moment[]}) {
     );
     setStatus(ok ? 'saved' : 'failed');
   }
+  const label = {idle: '收藏这本', busy: '正在收藏', saved: '已放上绘本架', failed: '收藏失败，点我重试'}[status];
   return (
     <button
       type="button"
       className="save-ride"
+      aria-label={label}
       disabled={status === 'busy' || status === 'saved'}
       onClick={() => void save()}
     >
       {status === 'saved' ? <Check /> : <Bookmark />}
       <span role="status">
-        {{idle: '收藏这本', busy: '正在收藏', saved: '已放上绘本架', failed: '收藏失败，点我重试'}[status]}
+        {label}
       </span>
     </button>
   );

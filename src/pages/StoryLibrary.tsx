@@ -1,3 +1,4 @@
+import {StoryStepLink} from '../components/StoryStepLink';
 import {SaveStory, StoryAlbums} from '../components/StoryAlbums';
 import {db, safely} from '../services/storage';
 import {useEffect, useRef, useState} from 'react';
@@ -26,7 +27,7 @@ import {
   stops,
   type Stop,
 } from '../domain/expeditions';
-import {readRide, writeRide} from '../services/story-moments';
+import {readRide, unfinishedStop, writeRide} from '../services/story-moments';
 import {readTrip} from '../game/valley/trip';
 import {audio} from '../services/audio';
 import '../styles/story-library.css';
@@ -68,6 +69,7 @@ export default function StoryLibrary({relay, settings, change}: VoiceProps & {re
       live = false;
     };
   }, [album]);
+  const pending = !album ? unfinishedStop(ride) : undefined;
   const options = routesAfter(ride, offset);
   const canShuffle = routesAfter(ride, offset + 1).some((stop) => !options.includes(stop));
   const model = readTrip().model;
@@ -174,7 +176,7 @@ export default function StoryLibrary({relay, settings, change}: VoiceProps & {re
             </span>
             <span>
               <strong>{ride.length === 3 ? '我的故事接龙' : ride.length ? '接着编故事' : '故事接龙'}</strong>
-              <small>{ride.length === 3 ? '听听自己玩出来的故事' : '选三站，编一本自己的绘本'}</small>
+              <small>{complete ? '三站已完成，回顾自己的故事' : pending ? '继续第 ' + (ride.length + 1) + ' 站 · ' + stopTitle(pending) : ride.length ? '已完成 ' + ride.length + ' 站，去第 ' + (ride.length + 1) + ' 站' : '选三站，编一本自己的绘本'}</small>
             </span>
             <ChevronRight />
           </a>
@@ -195,6 +197,21 @@ export default function StoryLibrary({relay, settings, change}: VoiceProps & {re
         </>
       ) : (
         <section className="ride-table">
+          <div className="ride-progress" role="status">
+            <strong>{complete ? '3 / 3 站 · 故事完成啦！' : '第 ' + (ride.length + 1) + ' / 3 站'}</strong>
+            <span>{complete ? (album ? '点图片回顾每一站' : '从头听一遍，或收藏这本故事') :
+              pending ? '上次玩到这里' : ride.length ? '上一站完成，选下一站' : '选一张图，开始接龙'}</span>
+          </div>
+          {pending && (
+            <a className="ride-resume" href={stopHref(pending, model)} onClick={stop}>
+              继续第 {ride.length + 1} 站 · {stopTitle(pending)} <ArrowRight size={20} />
+            </a>
+          )}
+          {!album && <StoryStepLink
+            key={ride.length}
+            target={complete ? '.ride-playback' : pending ? '.ride-resume' : '.ride-option a'}
+            label={complete ? '听故事或收藏' : pending ? '接着玩' : '去选第 ' + (ride.length + 1) + ' 站'}
+          />}
           <div className="ride-pages" aria-label="我的故事">
             {[0, 1, 2].map((i) => {
               const moment = ride[i];
@@ -235,20 +252,32 @@ export default function StoryLibrary({relay, settings, change}: VoiceProps & {re
             </div>
           )}
           {current && (
-            <div className="ride-account">
-              <button type="button" className="ride-read" onClick={() => void read()}>
-                {listening ? <Pause /> : <Play fill="currentColor" />}
-                {listening ? '停一下' : '从头听'}
-              </button>
-              <p aria-live="polite">
-                {sentence
-                  ? lines[sentence]
-                  : (current.fact ? lines[current.fact] : '') + lines['did-' + current.stop]}
-              </p>
+            <div className="ride-account" data-finished={complete}>
+              <div className="ride-playback">
+                <button type="button" className="ride-read" onClick={() => void read()}>
+                  {listening ? <Pause /> : <Play fill="currentColor" />}
+                  {listening ? '停一下' : '从头听'}
+                </button>
+                {complete && !album && <SaveStory pages={ride} />}
+              </div>
+              {complete && !listening ? (
+                <ol className="ride-recap" aria-label="三站故事回顾">
+                  {ride.map(({stop, fact}, i) => (
+                    <li key={stop} aria-current={active === i ? 'step' : undefined}>
+                      <strong>第 {i + 1} 站 · {stopTitle(stop)}</strong>
+                      {(fact ? lines[fact] : '') + lines['did-' + stop]}
+                    </li>
+                  ))}
+                </ol>
+              ) : (
+                <p aria-live="polite">
+                  {sentence ? lines[sentence] : (current.fact ? lines[current.fact] : '') + lines['did-' + current.stop]}
+                </p>
+              )}
             </div>
           )}
           <div className="ride-invite">
-            <h2>{complete ? '你最想讲哪一段？' : ride.length ? '接下来去哪儿？' : '故事从哪儿开始？'}</h2>
+            <h2>{complete ? '你最想讲哪一段？' : pending ? '也可以换个任务' : '选第 ' + (ride.length + 1) + ' 站'}</h2>
             {!complete && canShuffle && (
               <button
                 type="button"
@@ -269,12 +298,13 @@ export default function StoryLibrary({relay, settings, change}: VoiceProps & {re
                 const line = invitation(ride, choice);
                 return (
                   <div className="ride-option" key={choice}>
-                    <a href={stopHref(choice, model)} onClick={stop}>
+                    <a href={stopHref(choice, model)} onClick={stop} aria-label={stopTitle(choice)}>
                       <StoryArtwork name={book.id + '-' + panel} priority />
                       <strong>
                         {stopTitle(choice)}
                         <ArrowRight />
                       </strong>
+                      <span className="ride-lead">{lines[line]}</span>
                     </a>
                     <button
                       onClick={() => {
@@ -284,7 +314,6 @@ export default function StoryLibrary({relay, settings, change}: VoiceProps & {re
                       aria-label={'听听' + stopTitle(choice)}
                     >
                       {settings.sound ? <Volume2 /> : <VolumeX />}
-                      <span>{lines[line]}</span>
                     </button>
                   </div>
                 );
@@ -293,7 +322,6 @@ export default function StoryLibrary({relay, settings, change}: VoiceProps & {re
           )}
           {ride.length > 0 && (
             <div className="ride-actions">
-              {complete && !album && <SaveStory pages={ride} />}
               {!album && (
                 <button
                   onClick={() => {

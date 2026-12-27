@@ -3,7 +3,7 @@ import {useSpokenClue} from '../../hooks/useSpokenClue';
 import {Clues} from './Clues';
 import type {Clue} from '../../domain/experiments';
 import {isStop} from '../../domain/expeditions';
-import {addStop, keepMoment} from '../../services/story-moments';
+import {finishStop, keepMoment, rememberStop, stationNumberFor} from '../../services/story-moments';
 import {VoicePicker} from '../../components/VoicePicker';
 import {audio} from '../../services/audio';
 import {actions, lines, question, type SpokenCue} from '../../domain/discovery';
@@ -28,6 +28,7 @@ import {useEffect, useLayoutEffect, useRef, useState, type RefObject} from 'reac
 import {
   Orbit,
   ChevronLeft,
+  ArrowRight,
   Pause,
   Play,
   House,
@@ -197,14 +198,28 @@ function Visit({
   const [continuable, allow] = useState(false);
 
   const relayHome = '#/stories/relay';
+  const [station] = useState(() => relay && storyPlay ? stationNumberFor(storyPlay.choice.id) : 0);
+  const nextPage = relay ? relayHome : continueHref;
+  const nextLabel = relay
+    ? station === 3 ? '看完整故事' : '去第 ' + (station + 1) + ' 站'
+    : '看第 4 幕';
+  const chapter = relay ? `故事接龙 · 第 ${station} / 3 站` : `${storyPlay?.book.title} · 第 3 / 4 幕`;
+  const saveResult = (world: World, photo = false) => {
+    if (!storyPlay || !isStop(storyPlay.choice.id) || !world.finished || leavingDirty.current) return;
+    const moment = {stop: storyPlay.choice.id, fact: world.fact, photo: photo ? world.postcard() : undefined};
+    if (relay) finishStop(moment);
+    else {
+      rememberStoryPlay(storyPlay.book.id, storyPlay.choice.id, true);
+      keepMoment(moment);
+    }
+  };
   const recordPage = () => {
     const world = instance.current;
     if (!world || !storyPlay || !isStop(storyPlay.choice.id) || !continuable || leavingDirty.current) return;
-    const moment = {stop: storyPlay.choice.id, fact: world.fact, photo: world.postcard()};
+    saveResult(world, true);
     world.closeChapter();
-    if (relay) addStop(moment);
-    else keepMoment(moment);
   };
+  const continueTouch = useRef<{id: number; x: number; y: number} | undefined>(undefined);
   const [sound] = useState(() => new Foley());
   useEffect(() => {
     sound.enable(settings.sound);
@@ -230,6 +245,19 @@ function Visit({
     const clear = setTimeout(() => say(''), 2600);
     return () => clearTimeout(clear);
   }, [id, note]);
+  const garden = storyPlay?.choice.id === 'backpack' && id === 'C02';
+  const gardenStep = !garden || !ready || continuable ? undefined : instance.current?.hint?.();
+  const seedAction = gardenStep?.startsWith('cargo') ? '1 / 5　把背包装上车'
+    : gardenStep === 'car' ? '2 / 5　开到花圃'
+    : gardenStep === 'mat' ? '3 / 5　放下背包'
+    : gardenStep === 'seeds' ? (cue === 'wet' ? '5 / 5　给湿土播种' : '4 / 5　播下种子')
+    : gardenStep === 'water' ? '5 / 5　给种子浇水' : undefined;
+  const gardenControl = useTouchButton(() => {
+    const w = instance.current;
+    if (w && !paused && gardenStep && w.hint?.() === gardenStep) {
+      w.events.get(gardenStep)?.button.click();
+    }
+  });
   const repeatClue = useSpokenClue(cue, ready && !error && !paused && !leave && settings.sound);
   const hold = useRef<ReturnType<typeof setTimeout>>(undefined);
   const modal = useRef<HTMLDialogElement>(null);
@@ -339,7 +367,7 @@ function Visit({
             complete(fact ? lines[fact] + msg : msg);
             say(msg);
             if (storyPlay) {
-              if (!relay) rememberStoryPlay(storyPlay.book.id, storyPlay.choice.id, true);
+              if (w) saveResult(w);
               allow(true);
             }
           },
@@ -389,7 +417,9 @@ function Visit({
       );
       if (storyPlay) {
         allow(w.finished);
-        if (!relay) rememberStoryPlay(storyPlay.book.id, storyPlay.choice.id, w.finished);
+        if (w.finished) saveResult(w);
+        else if (relay && isStop(storyPlay.choice.id)) rememberStop(storyPlay.choice.id);
+        else if (!relay) rememberStoryPlay(storyPlay.book.id, storyPlay.choice.id, false);
       }
       instance.current = w;
       await build(w);
@@ -550,6 +580,7 @@ function Visit({
       )}
       {ready && cue && id !== 'atlas' && id !== 'welcome' && !error && (
         <button type="button" className="valley-question" onClick={repeatClue}>
+          {storyPlay && <span className="story-game-step">{chapter}{continuable && ' · 已完成'}</span>}
           {settings.sound ? <Volume2 size={19} /> : <VolumeX size={19} />}
           {clues.length > 0 && <Clues items={clues} />}
           <span className="town-phrase">
@@ -572,14 +603,26 @@ function Visit({
           }}
         />
       )}
-      {ready && continuable && continueHref && (
-        <a
-          className="valley-disc valley-next"
-          aria-label="继续故事"
+      {seedAction && !error && (
+        <button type="button" className="story-garden-action" {...gardenControl}>
+          {seedAction} <ArrowRight size={20} />
+        </button>
+      )}
+      {ready && !error && continuable && nextPage && (
+        <a className="story-game-next" aria-label={relay ? '继续接龙' : '继续故事'} href={nextPage}
           onClick={recordPage}
-          href={relay ? relayHome : continueHref}
-        >
-          <BookOpen />
+          onPointerDown={e => {
+            if (e.isPrimary && e.pointerType === 'touch') continueTouch.current = {id: e.pointerId, x: e.clientX, y: e.clientY};
+          }}
+          onPointerCancel={() => { continueTouch.current = undefined; }}
+          onPointerUp={e => {
+            const start = continueTouch.current;
+            continueTouch.current = undefined;
+            if (start?.id === e.pointerId && Math.hypot(start.x - e.clientX, start.y - e.clientY) < 10) e.currentTarget.click();
+          }}>
+          <BookOpen aria-hidden="true" />
+          {relay ? (station === 3 ? '接龙完成' : '继续接龙') : '继续故事'} · {nextLabel}
+          <ArrowRight aria-hidden="true" />
         </a>
       )}
       {artSaved && !storyPlay && (
@@ -658,11 +701,15 @@ function Visit({
               <>
                 <a
                   className="valley-disc"
-                  href={back}
-                  data-town-back
+                  href={continuable && nextPage ? nextPage : back}
+                  data-town-back={continuable && nextPage ? undefined : true}
                   data-town-back-via={backVia}
-                  data-caption="返回" aria-label={relay ? '回到故事接龙' : (backLabel ?? '回到小镇')}
-                  onClick={() => setPaused(false)}
+                  data-caption={continuable && nextPage ? (relay ? '回接龙' : '看结局') : '返回'}
+                  aria-label={relay ? '回到故事接龙' : (backLabel ?? '回到小镇')}
+                  onClick={() => {
+                    if (continuable) recordPage();
+                    setPaused(false);
+                  }}
                 >
                   {storyPlay ? <BookOpen /> : backLabel === '回到选车' ? <CarFront /> : <House />}
                 </a>
