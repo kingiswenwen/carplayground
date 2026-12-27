@@ -78,7 +78,7 @@
     "sha256": "ad0f6a15eef46a8ae9a7579c61a0321a43f86b410c7557172c399dbf4fa206db",
     "display": false,
     "photoPage": "https://www.businessinsider.com/audi-r8-v10-quattro-review-2016-5",
-    "note": "前轮外撇、宽体铆钉轮眉和下铲偏离原厂R8"
+    "note": "前轮处于转向状态，宽体轮眉、机盖双开孔与外伸前铲和原厂R8不同"
   },
   {
     "id": "CAR14",
@@ -222,7 +222,7 @@
     "sha256": "a3309d290c9a3a2dc72b522e16eb7cb493033b4581b2ab9fdf6f4a046b849ffb",
     "display": false,
     "photoPage": "https://www.autogespot.com/porsche-918-spyder-1/2025/04/26",
-    "note": "车尾网面和灯罩被车漆覆盖，缺少实车的深色尾面和双高位排气细节"
+    "note": "高位排气可见，但车尾网面与车漆混色，缺少实拍中的黑色横向尾面与灯罩层次"
   },
   {
     "id": "CAR60",
@@ -330,7 +330,7 @@
     "sha256": "298130bf4fb6ae6db85eee3b125106b1d01777e8fd13c8549492699f08c89ca6",
     "display": false,
     "photoPage": "https://www.press.bmwgroup.com/global/photo/compilation/T0321670EN/new-film-%E2%80%9Cthe-drop%E2%80%9D-again-invites-the-global-bmw-m-community-to-%E2%80%9Cm-town%E2%80%9D?language=en",
-    "note": "前轮有异常外偏，尾灯近白色，门缝与侧裙细节失真"
+    "note": "前轮固定在明显转向的姿态，尾灯接近白色，后翼子板和车门出现不自然折面"
   },
   {
     "id": "CAR113",
@@ -438,7 +438,7 @@
     "sha256": "9e22a120200b905dd2f5609c8a83d6fd8b20904158e54e2e72fbd91e51b28970",
     "display": false,
     "photoPage": "https://commons.wikimedia.org/wiki/File%3APorsche_Taycan_Turbo_S_IMG_3471.jpg",
-    "note": "轮圈被简化为平面圆盘，灯带及玻璃偏粗糙，来源标有另一款游戏名"
+    "note": "车头轮廓接近，轮组与车身接合、玻璃层次不足。来源标题含另一款游戏名，出处待核"
   },
   {
     "id": "CAR152",
@@ -474,7 +474,7 @@
     "sha256": "15f8657273ba6c744569d8fa708009f5885fcc9955a37abe34644f3f462d3253",
     "display": false,
     "photoPage": "https://www.fcautosource.com/Rental/Index",
-    "note": "侧面轮圈和后轮拱过于简化，尾灯灰白且尾窗像实心板"
+    "note": "三门车身相符，但尾灯缺少红色分区，灯具和轮拱造型过度简化"
   },
   {
     "id": "CAR163",
@@ -510,7 +510,7 @@
     "sha256": "641ec89fe183f0a2e2e2e34b80baa53522407e78e33abba6f01e3422d3525c2f",
     "display": false,
     "photoPage": "https://www.autowear.jp/install/seatcover/details/106",
-    "note": "车身显著降低、轮胎埋入轮拱，白色轮组与参考车不一致"
+    "note": "车身明显降低，轮胎上缘被轮眉遮住，白色轮圈及低姿态与实拍不同"
   },
   {
     "id": "CAR171",
@@ -546,7 +546,7 @@
     "sha256": "f6326ffb09c2d6e1fe5ac25b7eff24e87b065318b2d6b6c45f0471fb1093b1b6",
     "display": false,
     "photoPage": "https://commons.wikimedia.org/wiki/File%3ALand_rover_Range_Rover_L322_black_%281%29.jpg",
-    "note": "头灯与尾灯细节几乎消失，车侧门板出现不自然折面"
+    "note": "车头和尾灯缺少分色，翼子板及侧面门板有不自然的棱角"
   },
   {
     "id": "CAR177",
@@ -591,7 +591,7 @@
     "sha256": "58f81e4c2ad61cea111ef8b90f1c0764b5fe8841da52e694f20101e4a90aadba",
     "display": false,
     "photoPage": "https://www.curbsideclassic.com/curbside-classics-european/curbside-classic-1967-fiat-850-spider-bellissima-micro-macchina/",
-    "note": "无篷车缺少可辨识座椅和驾驶舱细节，风挡和侧窗像厚挡板"
+    "note": "风挡和侧窗呈实心灰板，红色车身后舱和乘员舱细节不足"
   },
   {
     "id": "CAR192",
@@ -600,7 +600,7 @@
     "sha256": "fde6e717f6b0bbd74a9b8b8ee1d7b7c339d2e44b5fdbb6ea89495fea4f8d6755",
     "display": false,
     "photoPage": "https://es.motor1.com/reviews/695966/primer-prueba-byd-dolphing-utilitario-electrico/",
-    "note": "前灯像一片白板，风挡与车顶相接处有破面，后轮拱附近反光畸变"
+    "note": "前灯像一片白板，车顶与风挡交界呈突兀的黑色三角，后轮拱反光畸变"
   },
   {
     "id": "CAR194",
@@ -627,7 +627,7 @@
     "sha256": "f1d3e909e1a48a81d5dc2015f8d988e2e8ac1ec6534c7f475c80279ef351bff6",
     "display": false,
     "photoPage": "https://commons.wikimedia.org/wiki/File%3A2015_Audi_Q7_%284M%29_3.0_TDI_wagon_%282016-08-27%29.jpg",
-    "note": "深色实心窗、格栅和灯体均呈单色，车身轮廓有明显折角"
+    "note": "灰色玻璃和灯组缺乏层次，尾灯偏暗，车身折角生硬"
   },
   {
     "id": "CAR203",
@@ -663,7 +663,7 @@
     "sha256": "73e163a7feeee07798ccf1c5698fbb2aa2eacaa291bc4a42918d8f18222754c3",
     "display": false,
     "photoPage": "https://commons.wikimedia.org/wiki/File%3AHyundai_Tucson_2015_%2822190431348%29_%28cropped%29.jpg",
-    "note": "格栅形状接近，轮胎轮圈像平片，后窗和尾灯层次不清"
+    "note": "格栅形状接近，但实车灯腔、轮眉及后围细节还原不足"
   },
   {
     "id": "CAR209",
@@ -708,7 +708,7 @@
     "sha256": "11673de3c4cfa09c8bee050defa4abcaaee8088e24cff5d17350bec97aab69be",
     "display": false,
     "photoPage": "https://cargurus.com/cars/2009-subaru-forester-pictures-c16785_pi36112212",
-    "note": "轮组近实心圆盘，后杠及尾灯轮廓粗糙，发动机盖年款特征未确认"
+    "note": "机盖进气口、行李架配置与所选实拍不同，尾灯和后杠分件过度简化"
   },
   {
     "id": "CAR215",
@@ -780,7 +780,7 @@
     "sha256": "f73e61c2e37d3092dcdf313d60d7c67a5d3c8abcb68f194bdd4ce3ded39ac049",
     "display": false,
     "photoPage": "https://commons.wikimedia.org/wiki/File%3ATOYOTA_CAMRY_%28XV40%2C_ASIA%29_China.jpg",
-    "note": "前格栅和尾灯整片车身红，门缝粗糙，实车前脸层次缺失"
+    "note": "前格栅和后灯与车漆近乎同色，前脸缺少实车的镀铬及灯体层次"
   },
   {
     "id": "CAR223",
@@ -789,7 +789,7 @@
     "sha256": "e37646b7f12900968cdb7f36196add3a9ba249ac0155240d6a6baf6750a7dd0d",
     "display": false,
     "photoPage": "https://www.fahrzeugbilder.de/bild/gelaendewagen-und-suvs~bmw~x3-reihe/209438/bmw-x3-dritte-generation-g01-gesehen.html",
-    "note": "车窗和轮圈缺少明暗细节，车尾牌照与后杠过于平面"
+    "note": "车窗接近实心，轮毂大面积泛白，车尾牌照区与后杠过于平面"
   },
   {
     "id": "CAR224",
@@ -852,7 +852,7 @@
     "sha256": "ad7685784cc184e2be81d55c73b9bbacf7c2a9870a39783ab127986ee108c3c3",
     "display": true,
     "photoPage": "https://autoesporte.globo.com/carros/noticia/2016/12/quem-quiser-uma-fiat-toro-com-teto-solar-devera-esperar-ate-90-dias.ghtml",
-    "note": "前灯层次、双排座和后厢弧线符合Toro"
+    "note": "分体式前灯、双排座和货厢与座舱衔接的弧线符合Toro"
   },
   {
     "id": "CAR234",
@@ -897,7 +897,7 @@
     "sha256": "9a2d09dddf90874d81437effd0b2808b540d69915637139bdeed041a74e43269",
     "display": true,
     "photoPage": "https://www.edmunds.com/bmw/x1/2013/review/",
-    "note": "低矮长前舱、双肾和后侧窗形状对应初代X1"
+    "note": "长机盖、双肾格栅和后侧窗形状对应初代X1"
   },
   {
     "id": "CAR239",
@@ -933,7 +933,7 @@
     "sha256": "39f22e4fc70812a73f226fc7c33c9608f97953ae50fad025cfb56ab8e5014d94",
     "display": false,
     "photoPage": "https://www.cars.bg/offer/6794e0fdc1a845b20904a414",
-    "note": "车头格栅和灯被涂成紫色，窗框与轮拱明显折面化"
+    "note": "车头格栅与车漆混色、前灯发灰，窗框和轮拱的曲面不够连贯"
   },
   {
     "id": "CAR244",
@@ -951,7 +951,7 @@
     "sha256": "66fcc29c283669aefa452d1a21830aee105bac0c98efbb4daf7a1a9bd6face82",
     "display": false,
     "photoPage": "https://www.fahrzeugbilder.de/bild/nutzfahrzeuge~dodge~ram-2/41853/dodge-ram-3500-heavy-duty-pickup.html",
-    "note": "后双轮轮拱有轮廓，但车头纹理、车灯和轮圈细节不足"
+    "note": "后轮拱保留了外扩轮廓，但车头灯组、中网与轮圈层次不足"
   },
   {
     "id": "CAR246",
@@ -1086,7 +1086,7 @@
     "sha256": "df786ee225e6052e634ee4d64ff968bde757db74e53068efc19619d3c57f9fcb",
     "display": false,
     "photoPage": "https://www.volvocars.com/us/l/osd-usmilitary/",
-    "note": "门板和窗框出现锯齿反光，轮组为低细节网片，前灯辨识度低"
+    "note": "门板与后窗出现锯齿状反光，车头灯带与前杠结构不够清楚"
   },
   {
     "id": "CAR269",
@@ -1167,7 +1167,7 @@
     "sha256": "538b0a05926265b6542a5b8508b4ae1051a5e4be836e488a7072432123359d1d",
     "display": false,
     "photoPage": "https://commons.wikimedia.org/wiki/File%3AWuling_Hongguang_Mini_EV_Sanming_01_2022-08-22.jpg",
-    "note": "实车有横向黑色灯板和矩形前灯，模型变成圆形小灯，车身和车轮玩具化"
+    "note": "对照图为矩形灯和横向黑色饰板，模型用圆形灯芯与白色前围，车身、车轮过于玩具化"
   },
   {
     "id": "CAR280",
@@ -1176,7 +1176,7 @@
     "sha256": "9e088d03d0f58f5ac6e825cbbec829ce8a62d9206918c1b8e7bb0276d93acef2",
     "display": false,
     "photoPage": "https://en.wikipedia.org/wiki/List_of_SAIC_vehicles",
-    "note": "实车是短三门，模型采用加长四侧门布局，前脸和尾门也不同"
+    "note": "每侧一扇车门，侧窗多出竖分隔，车身较方直，格栅灯组和尾门细节不足"
   },
   {
     "id": "CAR281",
@@ -1212,7 +1212,7 @@
     "sha256": "2ecc617acd3806165973b161f8d96d74c78f4e431414585064da6d9dfb73c948",
     "display": false,
     "photoPage": "https://www.autohome.com.cn/cars/imgs-7003-60268-1-x/9460420.html",
-    "note": "缺少实车高位分段灯组及车头立体细节，备胎和D柱用几何块替代"
+    "note": "前灯带与格栅的衔接及车头细节不足，备胎罩和D柱过于几何化"
   },
   {
     "id": "CAR285",
@@ -1356,7 +1356,7 @@
     "sha256": "5c42a7b74952c943b75f8ee8264000e4b30ebe4ee2916b3955d1e5026fda428a",
     "display": false,
     "photoPage": "https://commons.wikimedia.org/wiki/File%3AVw_kaefer_ovali_v_sst.jpg",
-    "note": "经典弧顶被切成几段直线，灯圈、轮拱、门框和保险杠明显玩具化"
+    "note": "经典拱顶及前后轮拱能辨认，但车窗、灯圈和门框轮廓生硬，保险杠过度简化"
   },
   {
     "id": "CAR301",
@@ -1410,7 +1410,7 @@
     "sha256": "0148df35f334a2ef2350346af34e09e820dedb5c2037934d54b0cf2cc1feeab7",
     "display": false,
     "photoPage": "https://storage.googleapis.com/hfcgodldsfyqoythrkblog/pros-and-cons-of-bmw-x7.html",
-    "note": "侧窗成片、轮组太简化，前脸分体灯细节不足"
+    "note": "车窗连成深色平面，车门分割弱，分体灯及格栅细节不足"
   },
   {
     "id": "CAR307",
@@ -1518,7 +1518,7 @@
     "sha256": "54e9dbb39086cf3501713a2e6bd32159e6ecf4348b36defd4f2b3c2e3dcaa3b9",
     "display": false,
     "photoPage": "https://autodznews.com/fr/28/article-Un_deuxi%C3%A8me_lot_de_voitures_Fiat_Tipo_arrive_en_Alg%C3%A9rie-%26category%3DActualit%C3%A9%20Auto",
-    "note": "前格栅和头灯近白色片，尾灯混入车漆，车身表面起伏异常"
+    "note": "对照新款三厢车，模型前灯和格栅近白色片，尾灯混入车漆"
   },
   {
     "id": "CAR319",
@@ -1527,7 +1527,7 @@
     "sha256": "e635fb5cc67e9c7afbaa548dc7fbec7b69b6805a5f8706c802915d5ad6083054",
     "display": false,
     "photoPage": "https://www.autouncle.de/de/d/213562313-gebraucht-2005-ford-fiesta-60-ps",
-    "note": "立柱与车窗分区明显简化，尾灯、轮圈与灯罩缺少结构"
+    "note": "立柱和玻璃分区简化，侧面反光不连贯，前后灯没有灯腔层次"
   },
   {
     "id": "CAR320",
@@ -1608,7 +1608,7 @@
     "sha256": "ca7764281f6501f35f1b4c89ecc6d69ca6b49079aad96498b5f0f4cd6652319e",
     "display": false,
     "photoPage": "https://commons.wikimedia.org/wiki/File%3AJaguar_X308_front_20080325.jpg",
-    "note": "车窗和车身接近纯色，镀铬窗框、圆灯与前杠还原不足"
+    "note": "车窗近纯色，镀铬窗框、圆灯与前保险杠细节不足"
   },
   {
     "id": "CAR329",
@@ -1653,7 +1653,7 @@
     "sha256": "26170613f0ef8954e385977bfda2be32017e323a41676a4b887502a71e94e372",
     "display": false,
     "photoPage": "https://commons.wikimedia.org/wiki/File%3ALand_Rover_Range_Rover_Velar_D300_L560_white_%281%29.jpg",
-    "note": "格栅和车盖成为整块亮面，轮圈和车窗细节没有充分还原"
+    "note": "双色车顶和前后灯基本可辨，但车窗近乎实心，门板与轮拱有不自然折面"
   },
   {
     "id": "CAR334",
@@ -1770,7 +1770,7 @@
     "sha256": "de20e1a7235625a1fb0994dca82c1c21fcc6615794586b735536af2f63a480e9",
     "display": false,
     "photoPage": "https://commons.wikimedia.org/wiki/File%3AVolkswagen_Saveiro_Cross_Doble_Cabina_Mk6_in_Uruguay_-_front.jpg",
-    "note": "双排小货厢可对应，但运动拉花版本未确认，玻璃与轮毂过于平面"
+    "note": "短货厢配运动拉花和防滚架，侧窗与驾驶室长度和所选实拍不同，具体版本未核准"
   },
   {
     "id": "CAR347",
@@ -1788,7 +1788,7 @@
     "sha256": "92877cba1ce3a10dde68961d179229ca341156a6e2fc508adec2e5c9bef220f7",
     "display": false,
     "photoPage": "https://commons.wikimedia.org/wiki/File%3AVolvo_S60R_2004.JPG",
-    "note": "尾灯及格栅表现平面，车窗不透，门板轮廓不自然"
+    "note": "前格栅和灯体过于平面，车窗不透，门板和轮眉有不自然反光"
   },
   {
     "id": "CAR349",
