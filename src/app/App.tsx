@@ -1,3 +1,4 @@
+import {persistSettings, resumeSound} from '../services/sound-settings';
 import {cancelLabel} from '../services/town-speech';
 import {routeToValley, readTrip} from '../game/valley/trip';
 import {RouteArrival, useTownNavigation, type TownLeaveGuard} from '../hooks/useTownNavigation';
@@ -61,7 +62,7 @@ export default function App() {
       safely(() => db.settings.get('default'), undefined, 'settings:read'),
       reloadFavorites(),
     ]);
-    const next = saved || defaultSettings;
+    const next = resumeSound(saved || defaultSettings);
     setSettings(next);
     audio.setVoice(classicVoiceFor(next), narratorFor(next));
     audio.setEnabled(next.sound);
@@ -88,10 +89,10 @@ export default function App() {
   }, [loadLocal]);
   const updateSettings = (patch: Partial<Settings>) => {
     const next = {...settings, ...patch};
+    void persistSettings(next);
     setSettings(next);
     audio.setVoice(classicVoiceFor(next), narratorFor(next));
     audio.setEnabled(next.sound, true);
-    void safely(() => db.settings.put(next), undefined, 'settings:write');
   };
   const toggleFavorite = async (carId: string) => {
     if (favoriteLocks.current.has(carId)) return;

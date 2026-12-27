@@ -98,3 +98,30 @@ test('九种颜色可筛选，清除后恢复 200 辆',async({page})=>{
   await page.getByRole('button',{name:'清除筛选'}).tap();
   await expect(page.locator('.car-gallery-card')).toHaveCount(200);
 });
+
+test('声音写入中断时，刷新还原最后一次选择并补写',async({page})=>{
+  await page.goto('/#/explore');
+  await scene(page,'welcome');
+  const speaker=page.locator('.harbour-end');
+  await speaker.tap();
+  await expect(speaker).toHaveAttribute('aria-pressed','true');
+  const pending=()=>page.evaluate(()=>localStorage.getItem('cartown-valley-v1/pending-sound'));
+  await expect.poll(pending).toBeNull();
+  await page.evaluate(()=>{
+    const put=IDBObjectStore.prototype.put;
+    IDBObjectStore.prototype.put=function(...args:Parameters<typeof put>){
+      if(this.name==='settings')throw new DOMException('Interrupted write','AbortError');
+      return put.apply(this,args);
+    };
+  });
+  await speaker.tap();
+  await expect(speaker).toHaveAttribute('aria-pressed','false');
+  expect(JSON.parse((await pending())!).sound).toBe(false);
+  await page.reload();
+  await scene(page,'welcome');
+  await expect(speaker).toHaveText('声音关');
+  await expect.poll(pending).toBeNull();
+  await page.reload();
+  await scene(page,'welcome');
+  await expect(speaker).toHaveText('声音关');
+});
