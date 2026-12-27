@@ -126,3 +126,25 @@ test('主页五个功能入口在手机横竖屏和小屏上都能看清，设�
   await page.getByRole('button',{name:'关上菜单'}).click();
   await expect(page.locator('.valley')).toHaveAttribute('data-valley','welcome');
 });
+
+test.describe('横屏暂停菜单', () => {
+  test.use({hasTouch: true, viewport: {width: 1376, height: 1032}});
+  test('在洗车房点返回文字也能回到主菜单', async ({page}) => {
+    test.setTimeout(180000);
+    await page.goto('/#/play/H03');
+    await page.getByRole('button', {name: '暂停', exact: true}).click({timeout: 75000});
+    const back = page.getByRole('dialog').getByRole('link', {name: '回到小镇'});
+    await expect(back).toBeVisible();
+    const point = await back.evaluate(el => {
+      const box = el.getBoundingClientRect();
+      const caption = getComputedStyle(el, '::after');
+      return {
+        x: box.left + box.width / 2,
+        y: box.top + el.clientTop + parseFloat(caption.top) + parseFloat(caption.lineHeight) / 2,
+      };
+    });
+    await page.touchscreen.tap(point.x, point.y);
+    await expect(page.getByRole('dialog')).not.toBeVisible();
+    await expect(page.getByRole('heading', {name: '主菜单'})).toBeVisible({timeout: 75000});
+  });
+});

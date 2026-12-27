@@ -660,6 +660,11 @@
   text-shadow: 0 1px 2px #08334a;
   pointer-events: none;
 }
+/* The pause label sits below its disc. A tap on the text must activate
+   the same control, including WebKit's projected accessibility target. */
+.valley .valley-icons .valley-disc[data-caption]::after {
+  pointer-events: auto;
+}
 .valley-access button[data-caption] .entry-label {
   background: #10445bea;
   border-radius: 14px;
