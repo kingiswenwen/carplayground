@@ -174,8 +174,8 @@ export function Crossing({id, carId, cue, finish, replayRound, draft, progress}:
           stroke="#fff1c8"
           strokeWidth="4"
         />
-        <circle cy="-25" r="20" fill={clear ? '#906d5d' : '#eb9074'} />
-        <circle cy="29" r="21" fill={clear ? '#a6d599' : '#668a77'} />
+        <circle cy="-25" r="20" fill={clear ? '#122129' : '#ff4636'} />
+        <circle cy="29" r="21" fill={clear ? '#4df58d' : '#122129'} />
         {clear ? <path d="m-6 18 17 11-17 11z" fill="#365c52" /> : <Face animal="duck" y={-24} s={0.48} />}
       </Toy>
       {!done && (

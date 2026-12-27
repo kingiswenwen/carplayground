@@ -155,7 +155,7 @@
 .seafront .storybook-choice[aria-current='true'] {
   display: grid;
   gap: 10px;
-  grid-template-columns: 57px minmax(0, 1fr) 19px;
+  grid-template-columns: clamp(88px, 12vw, 142px) minmax(0, 1fr) 19px;
   align-items: center;
   margin: 0;
   min-height: 65px;
@@ -173,8 +173,9 @@
   box-shadow: 0 0 0 2px #e16918;
 }
 .seafront .storybook-choice .storybook-art {
-  width: 57px;
-  height: 57px;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.2;
   border-radius: 13px;
   overflow: hidden;
 }
@@ -319,15 +320,12 @@
     font-size: 17px;
   }
   .seafront .storybook-choice {
-    grid-template-columns: 46px minmax(0, 1fr) 16px;
+    grid-template-columns: clamp(74px, 25vw, 106px) minmax(0, 1fr) 16px;
     gap: 6px;
     padding-right: 6px;
     font-size: 14px;
   }
-  .seafront .storybook-choice .storybook-art {
-    width: 46px;
-    height: 46px;
-  }
+
   .seafront .storybook-navigation {
     gap: 10px;
   }
@@ -476,4 +474,70 @@
   .seafront .storybook-reader[data-edition='painted'] .storybook-narrative {
     font-size: clamp(21px, 1.7vw, 30px);
   }
+}
+
+.chapter-progress {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 12px;
+  flex-wrap: wrap;
+  margin: 0 auto 14px;
+  font: 750 clamp(14px, 1.9vmin, 18px)/1.4 system-ui;
+  color: #fff9da;
+}
+.chapter-progress strong {
+  display: inline-block;
+  border-radius: 99px;
+  padding: 5px 14px;
+  background: #ffdf7a;
+  color: #63310d;
+}
+.ending-next {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.ending-next a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 46px;
+  padding: 8px 14px;
+  font-weight: 800;
+  color: #114b5c;
+  text-decoration: none;
+  border-radius: 20px;
+  background: #d5ede3;
+}
+.seafront .ending-next .extend-trip {
+  background: #106565;
+  color: #fff9d7;
+  box-shadow: 0 4px #0c3c4c;
+}
+@media (max-width: 680px) {
+  .seafront .storybook-reader[data-edition='painted']:not([data-frame='0']) .reader-picture {
+    max-width: min(100%, 30svh);
+    margin-inline: auto;
+  }
+  .ending-next {gap: 10px}
+  .ending-next a {width: 100%}
+}
+@media (max-width: 680px), (max-height: 520px) {
+  .storybook-reader .chapter-progress {
+    position: sticky;
+    top: max(5px, env(safe-area-inset-top));
+    z-index: 4;
+    width: fit-content;
+    max-width: 100%;
+    padding: 3px 12px 3px 3px;
+    border-radius: 20px;
+    background: #104f5c;
+    gap: 6px;
+    font-size: 13px;
+  }
+  .storybook-reader .chapter-progress strong {padding: 4px 10px}
 }

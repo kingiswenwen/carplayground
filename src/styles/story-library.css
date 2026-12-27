@@ -238,6 +238,7 @@
   line-height: 1.6;
   font-weight: 700;
 }
+.ride-table .save-ride,
 .ride-table .ride-read,
 .ride-invite button,
 .ride-actions :is(button, a) {
@@ -283,14 +284,20 @@
   grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
 }
 .ride-option {
+  position: relative;
   border-radius: 17px;
   overflow: hidden;
   background: white;
   border: 2px solid #edd298;
   box-shadow: 0 3px #ddb37c;
 }
-.ride-option a {
+.ride-option .ride-pick {
   display: block;
+  border: none;
+  padding: 0;
+  width: 100%;
+  background: white;
+  text-align: start;
   color: var(--ink);
 }
 .ride-option .storybook-art {
@@ -307,22 +314,27 @@
   justify-content: space-between;
   font-size: clamp(16px, 2.15vmin, 21px);
 }
-.ride-option button {
-  border: 0;
-  padding: 13px 12px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  text-align: left;
-  min-height: 54px;
-  width: 100%;
+.ride-option button:not(.ride-pick) {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #fff9da;
+  border: 2px solid #19465c;
+}
+.ride-option .ride-lead {
+  display: block;
+  padding: 12px;
   color: var(--ink);
-  background: white;
   line-height: 1.55;
   font-size: clamp(15px, 1.95vmin, 18px);
   font-weight: 650;
 }
-.ride-option button svg {
+.ride-option button:not(.ride-pick) svg {
   flex: none;
   color: #af431e;
   width: 24px;
@@ -386,13 +398,17 @@
     flex-direction: column;
     gap: 13px;
   }
-  .ride-option {
+  .ride-option .ride-pick {
     display: grid;
-    grid-template-columns: minmax(118px, 0.88fr) 1fr;
+    grid-template-columns: minmax(110px, 42%) 1fr;
+    grid-template-rows: 1fr auto;
   }
-  .ride-option a {
-    display: flex;
-    flex-direction: column;
+  .ride-option .ride-lead {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-self: center;
+    padding: 8px;
+    font-size: 14px;
   }
   .ride-option .storybook-art {
     aspect-ratio: 1.45;
@@ -408,14 +424,7 @@
     width: 18px;
     flex: none;
   }
-  .ride-option button {
-    flex-direction: column;
-    justify-content: center;
-    padding: 7px;
-    gap: 5px;
-    line-height: 1.43;
-    font-size: 14px;
-  }
+  .ride-option button:not(.ride-pick) {left: 4px; top: 4px; right: auto}
   .ride-account {
     flex-direction: column-reverse;
   }
@@ -534,8 +543,91 @@
   aspect-ratio: 1.48;
   border-radius: 8px;
 }
-.ride-actions .save-ride {
+.ride-playback .save-ride {
   background: #b83c23;
   color: #fffadb;
   box-shadow: 0 3px #89321f;
+}
+
+.ride-progress {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 12px;
+  flex-wrap: wrap;
+  margin: 0 auto 14px;
+  font: 750 clamp(14px, 1.9vmin, 18px)/1.4 system-ui;
+  color: #184757;
+}
+.ride-progress strong {
+  display: inline-block;
+  border-radius: 99px;
+  padding: 5px 14px;
+  background: #ffdf7a;
+  color: #63310d;
+}
+
+.ride-resume {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:12px;
+  margin:0 auto 18px;
+  background:#106565;
+  color:#fff9d7;
+  border-radius:20px;
+  font-weight:800;
+  text-decoration:none;
+  box-shadow:0 4px #0c3c4c;
+}
+
+.ride-recap {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  line-height: 1.55;
+}
+.ride-recap li {padding: 8px 12px; background: #fffdf2; border-radius: 12px}
+.ride-recap strong {display: block; color: #105e56}
+.ride-recap li[aria-current] {box-shadow: inset 0 0 0 2px #cc761b}
+
+.ride-account[data-finished="true"] {flex-direction: column}
+.ride-playback {display:flex; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap}
+.ride-playback svg {width:20px; height:20px}
+.ride-playback .save-ride:disabled {background:#14665f}
+
+.ride-scene {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(12px, 3vw, 32px);
+}
+.ride-scene .storybook-art {
+  border-radius: 18px;
+  height: auto;
+  aspect-ratio: 1.45;
+}
+.ride-scene h2 {margin: 0; font-size: clamp(21px, 3vmin, 30px)}
+.ride-scene p {margin: 8px 0 16px; font: 650 clamp(17px, 2.4vmin, 22px)/1.55 system-ui}
+.ride-scene .ride-resume {min-height: 54px; font-size: clamp(17px, 2.3vmin, 22px)}
+.ride-scene .ride-actions {margin: 0; gap: 8px}
+.ride-scene .ride-actions button {min-height: 44px}
+@media(max-width: 700px) {
+  .ride-scene {grid-template-columns: 1fr}
+  .ride-scene .storybook-art {max-height: 29svh}
+  .story-library:has(.ride-scene) .town-voices {margin: 10px auto 14px}
+}
+@media (max-width: 700px) and (max-height: 740px) {
+  .story-library:has(.ride-scene) {
+    display: flex;
+    flex-direction: column;
+  }
+  .story-library:has(.ride-scene) .town-voices {order: 1; margin-top: 22px}
+  .ride-table:has(.ride-scene) {margin-top: 12px}
+  .ride-scene .storybook-art {max-height: 22svh}
+  .ride-scene h2 {font-size: 19px}
+  .ride-scene p {font-size: 16px; line-height: 1.45; margin: 6px 0 12px}
 }

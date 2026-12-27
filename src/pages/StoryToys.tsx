@@ -1,3 +1,7 @@
+import {saveValue} from '../game/valley/trip';
+import {FinishBadge} from '../components/FinishBadge';
+import {isStop, relayNext} from '../domain/expeditions';
+import {finishStop, rememberStop, stationNumberFor} from '../services/story-moments';
 import {useEffect, useRef, useState, type CSSProperties} from 'react';
 import {ArrowLeft, Pause, RotateCcw, Volume2} from '../components/TownIcons';
 import {PlaySymbol} from '../components/PlaySymbol';
@@ -53,15 +57,25 @@ function readDraft(key: string): Draft {
 export function StoryToys(props: Props) {
   const [round, setRound] = useState(0);
   const {book, choice} = props.storyPlay;
-  const storageKey = storyToyDraftKey(book.id, choice.id, props.carId);
+  const relay = props.continueHref === '#/stories/relay';
+  const storageKey = storyToyDraftKey(book.id, choice.id, props.carId) + (relay ? ':relay' : '');
   return <Scene key={round} {...props} storageKey={storageKey} round={round} replay={() => {
     try { localStorage.removeItem(storageKey); } catch { /* Playback still resets for this visit. */ }
-    rememberStoryPlay(book.id, choice.id, false);
+    if (!relay) rememberStoryPlay(book.id, choice.id, false);
     setRound(round + 1);
   }}/>;
 }
 
 function Scene({storyPlay: {book, choice}, toy, carId, settings, backHref, continueHref, backVia, round, replay, storageKey}: Props & {round: number; replay: () => void; storageKey: string}) {
+  const relay = continueHref === '#/stories/relay';
+  const [step] = useState(() => relay ? stationNumberFor(choice.id) : 0);
+  useEffect(() => {
+    if (relay && isStop(choice.id)) rememberStop(choice.id);
+  }, [relay, choice.id]);
+  const returnPage = () => {
+    if (relay && isStop(choice.id)) finishStop({stop: choice.id});
+    else rememberStoryPlay(book.id, choice.id, true);
+  };
   const {station, Game} = scenes[toy];
   const info = stationInfo[station];
   const [saved] = useState(() => readDraft(storageKey));
@@ -131,7 +145,7 @@ function Scene({storyPlay: {book, choice}, toy, carId, settings, backHref, conti
     persisted.current = previous;
     saveDraft({});
     cleared.current = previous.stage === 'success';
-    rememberStoryPlay(book.id, choice.id, cleared.current);
+    if (!relay) rememberStoryPlay(book.id, choice.id, cleared.current);
     setStage(previous.stage);
     setCaption(choice.play[previous.stage]);
     setCanUndo(history.current.length > 0);
@@ -153,16 +167,19 @@ function Scene({storyPlay: {book, choice}, toy, carId, settings, backHref, conti
     stopHint();
     saveDraft({}, 'success');
     setStage('success');
+    saveValue('flag/' + choice.activity, true);
     setCaption(choice.play.success);
-    rememberStoryPlay(book.id, choice.id, true);
+    if (!relay) rememberStoryPlay(book.id, choice.id, true);
     session.finish(`${book.title} · ${message}`);
   }
 
   return <section className="motor-room" data-story-toy={choice.id} data-station={station} data-complete={stage === 'success'}
     data-show-hint={hint} style={{'--stop-ink': info.ink, '--stop-paper': info.paper} as CSSProperties}>
     <header className="motor-room-head">
-      <a href={backHref} data-town-back data-town-back-via={backVia} className="motor-round" aria-label="回到故事"><ArrowLeft/></a>
-      <div><div className="motor-kicker">{book.title}</div><h1>{choice.playLabel}</h1></div>
+      <a href={stage === 'success' ? continueHref : backHref} data-town-back={stage !== 'success' ? true : undefined}
+        data-town-back-via={backVia} className="motor-round" aria-label={relay ? '回到故事接龙' : '回到故事'}
+        onClick={stage === 'success' ? returnPage : undefined}><ArrowLeft/></a>
+      <div><div className="motor-kicker">{relay ? `故事接龙 · 第 ${step} / 3 站` : book.title + ' · 第 3 / 4 幕'}</div><h1>{choice.playLabel}</h1></div>
     </header>
     <div className="motor-theatre">
       <svg viewBox="0 0 640 420" role="group" aria-label={`${choice.playLabel}玩具场景`} className="motor-stage"
@@ -184,8 +201,10 @@ function Scene({storyPlay: {book, choice}, toy, carId, settings, backHref, conti
       </div>
     </div>
     {stage === 'success' && <div className="motor-exits">
+      <FinishBadge />
+      <a className="motor-pill finish-map" href="#/explore/atlas"><PlaySymbol name="world"/>回地图</a>
       <button type="button" className="motor-pill" onClick={replay}><RotateCcw/> 再玩一次</button>
-      <a className="motor-pill primary" href={continueHref} onClick={() => rememberStoryPlay(book.id, choice.id, true)}
+      <a className="motor-pill primary story-return" href={continueHref} aria-label={relay ? undefined : "继续故事"} onClick={returnPage}
         onPointerDown={e => {
           if (e.isPrimary && e.pointerType === 'touch') continueTouch.current = {id: e.pointerId, x: e.clientX, y: e.clientY};
         }}
@@ -194,7 +213,7 @@ function Scene({storyPlay: {book, choice}, toy, carId, settings, backHref, conti
           const start = continueTouch.current;
           continueTouch.current = undefined;
           if (start?.id === e.pointerId && Math.hypot(start.x - e.clientX, start.y - e.clientY) < 10) e.currentTarget.click();
-        }}><PlaySymbol name="book"/> 继续故事</a>
+        }}><PlaySymbol name="book"/> {relay ? relayNext(step) : '继续故事 · 看结局'}</a>
     </div>}
     {session.recordStatus === 'error' && <button type="button" className="motor-pill" onClick={() => void session.retrySave()}>
       重试保存本次记录

@@ -1,4 +1,7 @@
 import * as T from 'three';
+import {audio} from '../../services/audio';
+import {symbolPreview} from '../../visual/play-symbols';
+import {loadValue} from './trip';
 import {World} from './world';
 import {group, cos, sin, PI, ivory, lagoon, scarlet, gold, fir, workshop, type Kit} from './kit';
 import {badge, flag, friend} from './friends';
@@ -27,6 +30,14 @@ export const byStation: Record<Station, ToyId[]> = {
   picnic: ['E02', 'C02', 'C03', 'S03', 'H01', 'L01'],
   crossing: ['E03', 'M04', 'D01'],
   studio: ['A02', 'A01', 'C01'],
+};
+const pictograms: Record<ToyId, string> = {
+  creek:'bridge', T02:'box', T03:'road', H02:'plank',
+  M01:'garage', M03:'leaf', E01:'flag', L03:'moon', M02:'pencil', D02:'parking',
+  H03:'sponge', L02:'friend', D03:'tool', S01:'arrow', P01:'ball',
+  T01:'wheel', T04:'car', S02:'lamp', E02:'heart', C02:'flower', C03:'dinosaur',
+  S03:'umbrella', H01:'bag', L01:'water', E03:'road', M04:'flag', D01:'stop',
+  A02:'palette', A01:'star', C01:'flower',
 };
 type Place = LocationId | 'books' | 'back';
 const overview: Place[] = [
@@ -187,7 +198,7 @@ export function miniature(
     cyl(s, 0, 0.633, 0, 0.095, 1.251, 0x433e32);
     box(s, 0, 1.52, 0, 0.629, 1.376, 0.416, 0x263936, 0.15);
     for (let i = 0; i < 2; i++)
-      ball(s, 0, 1.25 + i * 0.539, 0.215, 0.221, 0.222, 0.125, i ? scarlet : 0x35cf6c);
+      ball(s, 0, 1.25 + i * 0.539, 0.215, 0.221, 0.222, 0.125, i === (id === 'M04' ? 0 : 1) ? (i ? scarlet : 0x35cf6c) : 0x0b1920);
     const d = friend(k, g, 'duck').root;
     d.rotation.y = -0.573;
     d.position.x = 0.434;
@@ -403,9 +414,14 @@ export async function atlas(w: World) {
         k.put(front, new T.PlaneGeometry(2.761, 2.154), paint, 0, 0, 0.359);
       }
     }
+    const caption = books ? storyBooks[i].title : !detail ? [
+      '开合桥', '停车', '洗车', '救援', '装轮胎', '坡道',
+      '探照灯', '过马路', '野餐', '画画', '兜风', '绘本',
+    ][i] : id === 'back' ? '返回' : spoken(id);
     const trigger = () => {
+      audio.label(caption);
       if (books) {
-        window.location.hash = '/stories/' + storyBooks[i].id + '?origin=studio';
+        window.location.hash = '/stories/' + storyBooks[i].id + '?origin=studio&step=0';
         return;
       }
       if (id === 'books') {
@@ -429,10 +445,23 @@ export async function atlas(w: World) {
       local: [0, 0.987, 0],
       tap: trigger,
     });
-    if (!books) marker.button.dataset.caption = !detail ? [
-      '开合桥', '停车', '洗车', '救援', '装轮胎', '坡道',
-      '探照灯', '过马路', '野餐', '画画', '兜风', '绘本',
-    ][i] : id === 'back' ? '返回' : spoken(id);
+    if (!books) marker.button.dataset.caption = caption;
+    if (detail && isToy(id)) {
+      const picture = document.createElement('img');
+      picture.className = 'map-picture';
+      picture.alt = '';
+      picture.src = symbolPreview(pictograms[id]);
+      marker.button.append(picture);
+    }
+    const groupIds = !detail && isToy(id) ? byStation[tickets[id].station] : [id];
+    if (!books && groupIds.some(place => loadValue('flag/' + place, false) ||
+        loadValue<{solved?: boolean}>('places/' + place + '/town/' + w.trip.model, {})?.solved)) {
+      const flag = document.createElement('span');
+      flag.className = 'map-flag';
+      flag.setAttribute('aria-hidden','true');
+      marker.button.setAttribute('aria-description', '已玩过');
+      marker.button.append(flag);
+    }
     if (marker.button.dataset.caption) {
       const label = document.createElement('span');
       label.className = 'entry-label';

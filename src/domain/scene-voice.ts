@@ -138,6 +138,8 @@ const changesDirection = new Set<SpokenCue>([
   'wordGo',
   'redLight',
   'duckClear',
+  'creek',
+  'lowerBridge',
   'boatWait',
   'boatClear',
   'carOnBridge',

@@ -100,7 +100,7 @@ test('竖屏开场图标有文字，试听后的声音状态跨入口保留', as
   await page.goto('/#/explore');
   await expect(page.getByRole('heading',{name:'主菜单'})).toBeVisible({timeout:45000});
   const captions = page.locator('.departure > :is(a,button) > span');
-  await expect(captions).toHaveText(['出发去小镇', '车库选车', '地图选关', '讲故事', '声音与设置']);
+  await expect(captions).toHaveText(['出发去小镇', '亲子看车', '地图选关', '讲故事', '声音与设置']);
   await checkLayout(captions, 5);
   await page.getByRole('link', {name:'故事绘本和故事接龙'}).click();
   await page.getByRole('button', {name:'薇薇'}).click();

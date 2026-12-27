@@ -1,3 +1,4 @@
+import {activityOrder} from '../../domain/activity-order';
 import type {ActivityId} from '../../domain/content-ids';
 
 export type Station =
@@ -12,6 +13,11 @@ export type Station =
   | 'wheels'
   | 'crossing';
 export type ToyId = ActivityId | 'D01' | 'D02' | 'D03' | 'creek';
+const journey: readonly ToyId[] = ['creek', ...activityOrder, 'D01', 'D02', 'D03'];
+export function nextToy(id: ToyId): ToyId | undefined {
+  const index = journey.indexOf(id);
+  return index < 0 ? undefined : journey[index + 1];
+}
 export type Ticket = {station: Station; title: string; invitation: string};
 const ticket = (station: Station, title: string, invitation: string): Ticket => ({
   station,

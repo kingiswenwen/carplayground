@@ -1,9 +1,11 @@
+import {cancelLabel} from '../../services/town-speech';
+import {FinishBadge} from '../../components/FinishBadge';
 import {finishCue} from '../../domain/scene-voice';
 import {useSpokenClue} from '../../hooks/useSpokenClue';
 import {Clues} from './Clues';
 import type {Clue} from '../../domain/experiments';
-import {isStop} from '../../domain/expeditions';
-import {addStop, keepMoment} from '../../services/story-moments';
+import {isStop, relayNext} from '../../domain/expeditions';
+import {finishStop, keepMoment, rememberStop, stationNumberFor} from '../../services/story-moments';
 import {VoicePicker} from '../../components/VoicePicker';
 import {audio} from '../../services/audio';
 import {actions, lines, question, type SpokenCue} from '../../domain/discovery';
@@ -28,6 +30,7 @@ import {useEffect, useLayoutEffect, useRef, useState, type RefObject} from 'reac
 import {
   Orbit,
   ChevronLeft,
+  ArrowRight,
   Pause,
   Play,
   House,
@@ -51,7 +54,7 @@ import {db, safely, type Mark, type Settings} from '../../services/storage';
 import {useTouchButton} from '../../hooks/useTouchButton';
 import {useLearningSession} from '../../hooks/useLearningSession';
 import type {TownLeaveGuard} from '../../hooks/useTownNavigation';
-import {activityFor, isToy, tickets, type ToyId} from '../playroom/shelf';
+import {activityFor, isToy, nextToy, tickets, type ToyId} from '../playroom/shelf';
 import {rememberStoryPlay} from '../../services/pending-story-progress';
 import type {StoryPlay} from '../v2/story-workshop';
 import {commit, href, readTrip, originalToy, routeToValley, saveValue, type LocationId} from './trip';
@@ -196,15 +199,31 @@ function Visit({
   const [trials, showTrials] = useState<Jump[]>([]);
   const [continuable, allow] = useState(false);
 
+  const toy = id === 'draw' || id === 'trail' ? 'creek' : isToy(id) ? id : undefined;
+  const next = toy && nextToy(toy);
+  const onward = !storyPlay && toy ? href(next ?? 'atlas', trip.model) : undefined;
   const relayHome = '#/stories/relay';
+  const [station] = useState(() => relay && storyPlay ? stationNumberFor(storyPlay.choice.id) : 0);
+  const nextPage = relay ? relayHome : continueHref;
+  const nextLabel = relay ? relayNext(station) : '继续故事 · 看第 4 幕';
+  const chapter = relay ? `故事接龙 · 第 ${station} / 3 站` : `${storyPlay?.book.title} · 第 3 / 4 幕`;
+  const saveResult = (world: World, photo = false) => {
+    if (!storyPlay || !isStop(storyPlay.choice.id) || !world.finished || leavingDirty.current) return;
+    const moment = {stop: storyPlay.choice.id, fact: world.fact, photo: photo ? world.postcard() : undefined};
+    if (relay) finishStop(moment);
+    else {
+      rememberStoryPlay(storyPlay.book.id, storyPlay.choice.id, true);
+      keepMoment(moment);
+    }
+  };
   const recordPage = () => {
+    cancelLabel();
     const world = instance.current;
     if (!world || !storyPlay || !isStop(storyPlay.choice.id) || !continuable || leavingDirty.current) return;
-    const moment = {stop: storyPlay.choice.id, fact: world.fact, photo: world.postcard()};
+    saveResult(world, true);
     world.closeChapter();
-    if (relay) addStop(moment);
-    else keepMoment(moment);
   };
+  const continueTouch = useRef<{id: number; x: number; y: number} | undefined>(undefined);
   const [sound] = useState(() => new Foley());
   useEffect(() => {
     sound.enable(settings.sound);
@@ -230,10 +249,24 @@ function Visit({
     const clear = setTimeout(() => say(''), 2600);
     return () => clearTimeout(clear);
   }, [id, note]);
+  const garden = storyPlay?.choice.id === 'backpack' && id === 'C02';
+  const gardenStep = !garden || !ready || continuable ? undefined : instance.current?.hint?.();
+  const seedAction = gardenStep?.startsWith('cargo') ? '1 / 5　把背包装上车'
+    : gardenStep === 'car' ? '2 / 5　开到花圃'
+    : gardenStep === 'mat' ? '3 / 5　放下背包'
+    : gardenStep === 'seeds' ? (cue === 'wet' ? '5 / 5　给湿土播种' : '4 / 5　播下种子')
+    : gardenStep === 'water' ? '5 / 5　给种子浇水' : undefined;
+  const gardenControl = useTouchButton(() => {
+    const w = instance.current;
+    if (w && !paused && gardenStep && w.hint?.() === gardenStep) {
+      w.events.get(gardenStep)?.button.click();
+    }
+  });
   const repeatClue = useSpokenClue(cue, ready && !error && !paused && !leave && settings.sound);
   const hold = useRef<ReturnType<typeof setTimeout>>(undefined);
   const modal = useRef<HTMLDialogElement>(null);
   const pause = () => {
+    cancelLabel();
     audio.stop();
     sound.stop();
     setPaused(true);
@@ -333,15 +366,17 @@ function Visit({
           trials: showTrials,
           coach: setCue,
           done: (msg) => {
+            if (!live) return;
+            saveValue('flag/' + (id === 'draw' ? 'creek' : id), true);
+            audio.label(storyPlay ? '太棒了！点书本，继续故事。' :
+              next ? '太棒了！下一站，' + tickets[next].title : '太棒了！回地图选一站吧。');
             const ending = finishCue(id, storyPlay?.choice);
             if (ending) setCue(ending);
             const fact = w?.fact;
             complete(fact ? lines[fact] + msg : msg);
             say(msg);
-            if (storyPlay) {
-              if (!relay) rememberStoryPlay(storyPlay.book.id, storyPlay.choice.id, true);
-              allow(true);
-            }
+            if (storyPlay && w) saveResult(w);
+            allow(true);
           },
           pause,
           error: fail,
@@ -352,7 +387,7 @@ function Visit({
           dirty: () => {
             revision.current++;
             leavingDirty.current = true;
-            if (storyPlay) allow(false);
+            allow(false);
             keep(false);
           },
           save: async (marks: Mark[], proof?: string) => {
@@ -363,7 +398,7 @@ function Visit({
                   id: shot,
                   carId: sourceCar,
                   proof: proof && proof.length <= 340000 ? proof : undefined,
-                  truck: trip.model === originalToy || undefined,
+                  truck: true,
                   kind: id === 'A02' ? 'tracks' : 'poster',
                   background: '#fff0d2',
                   marks,
@@ -387,9 +422,11 @@ function Visit({
         story,
         relay,
       );
+      allow(w.finished);
       if (storyPlay) {
-        allow(w.finished);
-        if (!relay) rememberStoryPlay(storyPlay.book.id, storyPlay.choice.id, w.finished);
+        if (w.finished) saveResult(w);
+        else if (relay && isStop(storyPlay.choice.id)) rememberStop(storyPlay.choice.id);
+        else if (!relay) rememberStoryPlay(storyPlay.book.id, storyPlay.choice.id, false);
       }
       instance.current = w;
       await build(w);
@@ -476,7 +513,7 @@ function Visit({
       data-valley={id}
       data-ready={String(ready)}
       data-voice={cue}
-      data-complete={String(!!result)}
+      data-complete={String(continuable)}
       data-route={route}
     >
       <div ref={canvas} className="valley-screen" onPointerDown={sound.start} />
@@ -550,6 +587,7 @@ function Visit({
       )}
       {ready && cue && id !== 'atlas' && id !== 'welcome' && !error && (
         <button type="button" className="valley-question" onClick={repeatClue}>
+          {storyPlay && <span className="story-game-step">{chapter}{continuable && ' · 已完成'}</span>}
           {settings.sound ? <Volume2 size={19} /> : <VolumeX size={19} />}
           {clues.length > 0 && <Clues items={clues} />}
           <span className="town-phrase">
@@ -572,15 +610,43 @@ function Visit({
           }}
         />
       )}
-      {ready && continuable && continueHref && (
-        <a
-          className="valley-disc valley-next"
-          aria-label="继续故事"
-          onClick={recordPage}
-          href={relay ? relayHome : continueHref}
-        >
-          <BookOpen />
+      {seedAction && !error && (
+        <button type="button" className="story-garden-action" {...gardenControl}>
+          {seedAction} <ArrowRight size={20} />
+        </button>
+      )}
+      {ready && !error && !continuable && !storyPlay && toy && (
+        <a className="play-map" aria-label="回地图" href={href('atlas',trip.model)}>
+          <Token kind="map" /><span>地图</span>
         </a>
+      )}
+      {ready && !error && continuable && (nextPage || onward) && (
+        <div className="finish-board">
+          <FinishBadge />
+        <a className={storyPlay ? 'story-game-next' : 'activity-next'}
+          aria-label={storyPlay && !relay ? '继续故事' : undefined}
+          href={onward ?? nextPage}
+          onClick={recordPage}
+          onPointerDown={e => {
+            if (e.isPrimary && e.pointerType === 'touch') continueTouch.current = {id: e.pointerId, x: e.clientX, y: e.clientY};
+          }}
+          onPointerCancel={() => { continueTouch.current = undefined; }}
+          onPointerUp={e => {
+            const start = continueTouch.current;
+            continueTouch.current = undefined;
+            if (start?.id === e.pointerId && Math.hypot(start.x - e.clientX, start.y - e.clientY) < 10) e.currentTarget.click();
+          }}>
+          {storyPlay ? <>
+            <BookOpen aria-hidden="true" />
+            {nextLabel}
+          </> : next ? <><Token kind="go" /><span>下一站<small>{tickets[next].title}</small></span></> :
+            <><Token kind="map" />回地图</>}
+          <ArrowRight aria-hidden="true" />
+        </a>
+        {(storyPlay || next) && <a className="finish-map" onClick={cancelLabel} href={href('atlas', trip.model)}>
+          <Token kind="map" />回地图
+        </a>}
+        </div>
       )}
       {artSaved && !storyPlay && (
         <a className="valley-disc valley-next" aria-label="查看刚保存的作品" href="#/garage">
@@ -658,11 +724,15 @@ function Visit({
               <>
                 <a
                   className="valley-disc"
-                  href={back}
-                  data-town-back
+                  href={continuable && nextPage ? nextPage : back}
+                  data-town-back={continuable && nextPage ? undefined : true}
                   data-town-back-via={backVia}
-                  data-caption="返回" aria-label={relay ? '回到故事接龙' : (backLabel ?? '回到小镇')}
-                  onClick={() => setPaused(false)}
+                  data-caption={continuable && nextPage ? (relay ? '回接龙' : '看结局') : '返回'}
+                  aria-label={relay ? '回到故事接龙' : (backLabel ?? '回到小镇')}
+                  onClick={() => {
+                    if (continuable) recordPage();
+                    setPaused(false);
+                  }}
                 >
                   {storyPlay ? <BookOpen /> : backLabel === '回到选车' ? <CarFront /> : <House />}
                 </a>

@@ -6,7 +6,6 @@ import {group, clamp, cos, sin, PI, TAU, vec, ease, ivory, abs, max, min} from '
 import {player, pickup, bump} from './motor';
 import {badge} from './friends';
 import {patio} from './buildings';
-import {originalToy} from './trip';
 
 export async function workshopGame(w: World) {
   const {k, scene} = w,
@@ -90,9 +89,6 @@ export async function workshopGame(w: World) {
       t.position.z = outer * ((car.width / car.group.scale.x) * 0.5 + 0.041);
       const axle = group(car.group, t.position.x, t.position.y, outer * 0.569);
       cyl(axle, 0, 0, 0, 0.083, 1.168, steel, PI / 2);
-      if (w.trip.model !== originalToy) {
-        for (let j = 0; j < 5; j++) ring(axle, 0, j * 0.076, 0.199 * outer, 0.107, 0.026, red, PI / 2);
-      }
     }
   }
   if (big) {

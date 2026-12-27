@@ -219,12 +219,19 @@ struct PlaygroundSurface: UIViewRepresentable {
       loading()
       let config = WKWebViewConfiguration()
       config.allowsInlineMediaPlayback = true
+      // Keep page scale fixed in the app while canvas gestures control the camera.
+      config.ignoresViewportScaleLimits = false
+      config.userContentController.addUserScript(WKUserScript(source: """
+        const viewport = document.querySelector('meta[name="viewport"]');
+        if (viewport) viewport.content += ', minimum-scale=1, maximum-scale=1, user-scalable=no';
+        """, injectionTime: .atDocumentEnd, forMainFrameOnly: true))
       let view = WKWebView(frame: surface.bounds, configuration: config)
       view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
       view.isOpaque = false
       view.backgroundColor = .clear
       view.navigationDelegate = self
       view.scrollView.bounces = false
+      view.scrollView.bouncesZoom = false
       view.scrollView.contentInsetAdjustmentBehavior = .never
       view.allowsBackForwardNavigationGestures = false
       game = view
@@ -253,6 +260,7 @@ struct PlaygroundSurface: UIViewRepresentable {
 
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
       guard webView === game else { return }
+      webView.scrollView.pinchGestureRecognizer?.isEnabled = false
       retry?.cancel()
       retry = nil
       surface?.subviews.filter { $0 is UIActivityIndicatorView || $0 is UIImageView }.forEach {

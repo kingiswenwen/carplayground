@@ -63,16 +63,18 @@ export async function crossing(w: World) {
     brass = finish(0xb88f54, 0.319, 0.464);
   cyl(signal, 0, 1.564, 0, 0.093, 3.181, brass);
   cyl(signal, 0, 0.168, 0, 0.417, 0.321, metal);
-  box(signal, 0, 2.301, 0, 0.94, 2.052, 0.687, metal, 0.22, 0, 0, 0, 4);
+  const head = group(signal, 0, 2.301, 0);
+  w.beforeDraw.add(() => head.quaternion.copy(w.camera.quaternion));
+  box(head, 0, 0, 0, 0.94, 2.052, 0.687, metal, 0.22, 0, 0, 0, 4);
   const colors = [0x129647, 0xee3814];
   const bulbs = colors.map((color, i) => {
-    const m = k.finish(color, 0.251, 0.086);
+    const m = k.keep(new T.MeshStandardMaterial({color, roughness: 0.72}));
     m.emissive.set(color);
-    const y = 1.921 + i * 0.813;
-    cyl(signal, 0, y, 0.365, 0.352, 0.119, 0x102533, PI / 2);
-    const orb = ball(signal, 0, y, 0.441, 0.276, 0.276, 0.107, m);
-    box(signal, 0, y + 0.336, 0.44, 0.671, 0.101, 0.365, metal);
-    return {orb, halo: k.halo(signal, 0, y, 0.616, 1.219, color), m};
+    const y = -0.38 + i * 0.813;
+    cyl(head, 0, y, 0.365, 0.352, 0.119, 0x102533, PI / 2);
+    const orb = ball(head, 0, y, 0.441, 0.276, 0.276, 0.107, m);
+    box(head, 0, y + 0.336, 0.44, 0.671, 0.101, 0.365, metal);
+    return {orb, halo: k.halo(head, 0, y, 0.616, 1.219, color), m};
   });
   const ducklings = parade
     ? []
@@ -258,11 +260,11 @@ export async function crossing(w: World) {
       toy.animate(time, walks[i] === 1, walks[i] !== goals[i], w.quiet);
       shadow.position.set(a, h + 0.011, z);
     });
-    const green = clear && count < n;
+    const green = clear;
     bulbs.forEach(({m, halo, orb}, i) => {
       const on = i === (green ? 0 : 1);
-      m.color.set(colors[i]).multiplyScalar(on ? 1 : 0.21);
-      m.emissiveIntensity = on ? 1.686 : 0.018;
+      m.color.setHex(on ? colors[i] : 0x0b1920);
+      m.emissiveIntensity = on ? 1.35 : 0;
       halo.visible = on;
       orb.scale.z = damp(orb.scale.z, on ? 0.161 : 0.074, 11, dt);
     });

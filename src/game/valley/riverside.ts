@@ -1,6 +1,6 @@
 import * as T from 'three';
 import {group, PI, TAU, vec, sin, cos, ivory, gold, scarlet, lagoon, type Kit} from './kit';
-import {JOINT, CLEAR} from './traffic';
+import {JOINT} from './traffic';
 import {stash, lantern, streamers, festival} from './worksite';
 import type {World} from './world';
 import {badge} from './friends';
@@ -37,13 +37,17 @@ export function riverQuay(w: World) {
     const post = group(wharf, -s * 0.391, 0, 0.493);
     cyl(post, 0, 1.091, 0, 0.084, 2.223, dark);
     cyl(post, 0, 0.192, 0, 0.198, 0.387, blue);
-    box(post, 0, 1.744, 0, 0.546, 1.026, 0.661, blue, 0.154);
+    const head = group(post, 0, 1.744, 0);
+    // Keep the lenses out of the static quay mesh. A tablet may rotate mid-crossing.
+    scene.attach(head);
+    w.beforeDraw.add(() => head.quaternion.copy(w.camera.quaternion));
+    box(head, 0, 0, 0, 0.546, 1.026, 0.661, blue, 0.154);
     const lenses = [0xff3925, 0x24f891].map((c, i) => {
       const light = k.keep(new T.MeshStandardMaterial({color: c, emissive: c, roughness: 0.185}));
-      const y = 1.973 - i * 0.462;
-      cyl(post, 0, y, 0.338, 0.227, 0.132, dark, PI / 2);
-      k.ball(post, 0, y, 0.431, 0.155, 0.155, 0.093, light);
-      return {light, halo: k.halo(post, 0, y, 0.594, 0.865, c, 0.506)};
+      const y = 0.229 - i * 0.462;
+      cyl(head, 0, y, 0.338, 0.227, 0.132, dark, PI / 2);
+      k.ball(head, 0, y, 0.431, 0.155, 0.155, 0.093, light);
+      return {light, color: c, halo: k.halo(head, 0, y, 0.594, 0.865, c, 0.506)};
     });
     const beacon = group(scene, s * 3.433, 0.016, 1.657);
     cyl(beacon, 0, 0.523, 0, 0.146, 1.043, dark);
@@ -55,17 +59,20 @@ export function riverQuay(w: World) {
       stash(k, bank, 'Bench', 5.159, 0.176, -3.176, 0.908, -0.281);
       lantern(k, bank, 6.706, -1.573, 0.94);
     } else stash(k, bank, 'Suitcase', -4.724, 0.093, -2.448, 0.843, 0.473);
-    return (open: number, time: number) => {
+    return (open: number, time: number, green: boolean) => {
       for (let i = 0; i < 2; i++) {
-        const on = i === 0 ? open < CLEAR : open >= CLEAR;
-        lenses[i].light.emissiveIntensity = on ? 1.346 : 0.029;
+        const on = i === (green ? 1 : 0);
+        const {light, color} = lenses[i];
+        light.color.setHex(on ? color : 0x0b1920);
+        light.roughness = on ? 0.25 : 1;
+        light.emissiveIntensity = on ? 1.346 : 0;
         lenses[i].halo.visible = on;
       }
       lid.emissiveIntensity = open > 1 && open < 71 ? 0.858 + 0.46 * sin(time * 9) : 0.12;
     };
   });
   k.bake(bank);
-  return (angle: number, t: number) => signals.forEach((change) => change(angle, t));
+  return (angle: number, t: number, green: boolean) => signals.forEach((change) => change(angle, t, green));
 }
 
 export function supports(k: Kit, arm: T.Group, s: number) {

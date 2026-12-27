@@ -1,3 +1,4 @@
+import {nextToy} from '../playroom/shelf';
 import {clue} from '../../domain/experiments';
 import * as T from 'three';
 import {wetDeck} from './waterworks';
@@ -401,10 +402,7 @@ export async function wash(w: World) {
     const finger = selected;
     release();
     if (cancel || e.drag) return;
-    if (w.finished) {
-      if (!w.story) w.go('fork');
-      return;
-    }
+    if (w.finished) return;
     const choice = nearest(e.p);
     if (finger < 0 && choice.n >= 0 && choice.d < Math.min(w.width, w.height) * 0.185) {
       direct(choice.n, stages[choice.n] === 2 ? 1 : 0);
@@ -421,7 +419,7 @@ export async function wash(w: World) {
     move: moveBody,
     up: releaseBody,
     tap: () => {
-      if (w.finished && !w.story) w.go('fork');
+      if (w.finished && !w.story) w.go(nextToy('H03') ?? 'atlas');
     },
     key: (key) => {
       if (held !== -1) release();

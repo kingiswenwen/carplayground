@@ -2,7 +2,7 @@ import {World} from './world';
 import type {Motor} from './motor';
 import {makeDirt, type DirtState} from './stains';
 import {friend} from './friends';
-import {loadValue, originalToy, saveValue} from './trip';
+import {loadValue, saveValue} from './trip';
 
 /** A spot is attached to a specific body in its own local coordinates. */
 export function carry(w: World, car: Motor) {
@@ -20,11 +20,7 @@ export function carry(w: World, car: Motor) {
       ? friend(w.k, car.body)
       : null;
   if (actor) {
-    actor.root.position.set(
-      w.trip.model === originalToy ? -1.31 : -0.257,
-      w.trip.model === originalToy ? 1.115 : car.roof / car.group.scale.x + 0.016,
-      0,
-    );
+    actor.root.position.set(-1.31, 1.115, 0);
     actor.root.rotation.y = 0.468;
     actor.root.scale.setScalar(0.556);
     w.update((t) => actor.animate(t, false, false, w.quiet));

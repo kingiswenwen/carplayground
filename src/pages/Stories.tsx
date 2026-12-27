@@ -1,6 +1,7 @@
+import {StoryStepLink} from '../components/StoryStepLink';
 import {SearchArea, HuntTools} from '../components/PictureHunt';
 import {huntKey, type Hunt} from '../domain/picture-clues';
-import {recentMoment, writeRide} from '../services/story-moments';
+import {readRide, recentMoment, writeRide} from '../services/story-moments';
 import {isStop} from '../domain/expeditions';
 import {Retell} from '../components/Retell';
 import {VoicePicker, type VoiceProps} from '../components/VoicePicker';
@@ -86,6 +87,8 @@ export function Story({
   const classic = new URLSearchParams(location.search).get('classic') === '1';
   const mission = selected ?? story.choices[0];
   const moment = !classic && endChoice ? recentMoment(endChoice.id) : undefined;
+  const [ride] = useState(readRide);
+  const resumeRide = endChoice && ride[0]?.stop === endChoice.id ? ride.length : 0;
   const panel = (option: StoryChoice) => storyId + '-' + (2 + story.choices.indexOf(option));
   const picture = classic
     ? current.art
@@ -213,7 +216,7 @@ export function Story({
       const previous = pending ?? saved;
       const requestedFrame = saveAttempt.current === 0 ? initialFrame : undefined;
       const rememberedFrame = previous?.frame;
-      const nextFrame =
+      const restoredFrame =
         requestedFrame ??
         (rememberedFrame !== undefined && story.frames[rememberedFrame] ? rememberedFrame : 0);
       const nextFinished = !!(previous?.finished || saved?.finished);
@@ -222,6 +225,10 @@ export function Story({
       const preferredChoice = requestedChoice ?? getStoryChoice(story, previous?.choice)?.id;
       const nextCompleted = latestCompletedChoice(preferredChoice, previous?.completedChoice);
       const nextChoice = preferredChoice ?? nextCompleted;
+      // Browser Back can restore the invitation saved just before play.
+      // Only advance when this exact branch really finished.
+      const nextFrame = !classic && restoredFrame === 2 && nextCompleted && nextCompleted === nextChoice
+        ? 3 : restoredFrame;
       setReadFailed(false);
       setFrame(nextFrame);
       setChoice(nextChoice);
@@ -230,6 +237,7 @@ export function Story({
       setLoaded(true);
       if (
         requestedFrame !== undefined ||
+        nextFrame !== restoredFrame ||
         !previous ||
         nextCompleted !== previous.completedChoice ||
         (pending && pending.finished !== nextFinished)
@@ -399,6 +407,14 @@ export function Story({
         </div>
       </div>
       {!classic && <VoicePicker settings={settings} change={change} />}
+      <div className="chapter-progress" aria-live="polite">
+        <strong>第 {frame + 1} / {story.frames.length} 幕</strong>
+        <span>{['故事开始', '选一个任务，去玩游戏', '接着完成游戏', endChoice ? '任务完成，来看结局' : '讲讲你的结局'][frame]}</span>
+      </div>
+      {!classic && !hunt && <StoryStepLink key={frame}
+        target={['.story-turn-button','.storybook-choices','.story-activity-link','.ending-next'][frame]}
+        label={['往下看故事','去选任务','去玩游戏','看接下来的故事'][frame]}
+      />}
       <article className="storybook-spread">
         <div className="story-picture storybook-picture" key={frame} data-turn={turnDirection.current}>
           {classic ? (
@@ -490,6 +506,19 @@ export function Story({
           )}
           {!classic && frame === 3 && (
             <section className="retell-options">
+              <div className="ending-next">
+                {endChoice && (
+                  <a className="extend-trip" href="#/stories/relay" onClick={() => {
+                    if (!resumeRide && isStop(endChoice.id)) writeRide([moment ?? {stop: endChoice.id}]);
+                    if (!finished) changeFrame(frame, true);
+                  }}>
+                    {resumeRide === 3 ? '回顾三站故事' : '接着编故事 · 去第 ' + (Math.max(1, resumeRide) + 1) + ' 站'} <ArrowRight size={20} />
+                  </a>
+                )}
+                <a href={shelf} onClick={() => { if (!finished) changeFrame(frame, true); }}>
+                  {backToStudio ? '读完回画室' : '读完回书架'} <ArrowRight size={18} />
+                </a>
+              </div>
               <Retell
                 key={mission.id}
                 listen={listen}
@@ -505,17 +534,6 @@ export function Story({
                   {art: panel(mission), title: story.frames[3].title, clip: 'talk-' + cue},
                 ]}
               />
-              {endChoice && (
-                <a
-                  className="extend-trip"
-                  href="#/stories/relay"
-                  onClick={() => {
-                    if (isStop(endChoice.id)) writeRide([moment ?? {stop: endChoice.id}]);
-                  }}
-                >
-                  接着编故事 <ArrowRight size={20} />
-                </a>
-              )}
               <button className="retell-again" onClick={() => changeFrame(1)}>
                 换个办法再讲一次
               </button>

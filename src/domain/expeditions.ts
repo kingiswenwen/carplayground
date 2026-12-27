@@ -14,12 +14,12 @@ export const roads = {
   rescue: ['wash', 'repair', 'ink'],
   yield: ['spaces', 'crossing', 'sheds'],
   spaces: ['yield', 'bank', 'crossing'],
-  track: ['photo', 'compare', 'repair'],
+  track: ['photo', 'compare', 'repair', 'crossing'],
   photo: ['track', 'cover', 'ride'],
   wash: ['ride', 'photo', 'sheds'],
   ride: ['wash', 'lantern', 'sheds'],
-  repair: ['compare', 'track', 'ribbon'],
-  compare: ['track', 'photo', 'repair'],
+  repair: ['compare', 'track', 'ribbon', 'crossing'],
+  compare: ['track', 'photo', 'repair', 'crossing'],
   crossing: ['backpack', 'guests', 'bank'],
   backpack: ['crossing', 'bank', 'guests'],
   chimes: ['lantern', 'bridge', 'ride'],
@@ -39,12 +39,23 @@ export function stopInfo(stop: Stop) {
 }
 
 export type Moment = {stop: Stop; fact?: Cue; photo?: string};
+// Keep old albums readable, but never offer both wheel-fitting games in a new trip.
+function task(stop: Stop) {
+  const id = stopInfo(stop).choice.activity;
+  return id === 'T04' ? 'T01' : id;
+}
+const starters: Stop[] = [
+  'crossing', 'repair', 'ribbon', 'backpack', 'compare', 'wash',
+  'guests', 'bridge', 'photo', 'lantern', 'winch', 'bank',
+  'chimes', 'ink', 'yield', 'cover', 'track', 'beam',
+  'friend', 'ride', 'spaces', 'chalk', 'rescue', 'sheds',
+];
 export function routesAfter(route: readonly Moment[], offset = 0) {
   if (route.length >= 3) return [];
   const last = route.at(-1);
-  const played = new Set(route.map(({stop}) => stopInfo(stop).choice.activity));
-  const pool = (last ? roads[last.stop] : stops).filter(
-    (stop) => !played.has(stopInfo(stop).choice.activity),
+  const played = new Set(route.map(({stop}) => task(stop)));
+  const pool = (last ? roads[last.stop] : starters).filter(
+    (stop) => !played.has(task(stop)),
   );
   const order = [...pool.slice(offset % pool.length), ...pool.slice(0, offset % pool.length)];
   return order.slice(0, last ? 2 : 3);
@@ -65,7 +76,13 @@ export function stopHref(stop: Stop, model: string) {
 }
 export function invitation(route: readonly Moment[], stop: Stop) {
   const last = route.at(-1);
-  return last ? last.stop + '-' + stop : 'go-' + stop;
+  // The street crossing has a standalone recorded introduction after the workshop.
+  if (!last || (stop === 'crossing' && ['track','repair','compare'].includes(last.stop))) return 'go-' + stop;
+  return last.stop + '-' + stop;
+}
+
+export function relayNext(station: number) {
+  return station === 3 ? '下一步 · 看完整故事' : '下一幕 · 去第 ' + (station + 1) + ' 站';
 }
 
 export function replayPages(route: readonly Moment[]) {

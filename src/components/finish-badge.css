@@ -1,0 +1,21 @@
+.finish-badge {
+  display: block;
+  width: clamp(168px, 39vmin, 238px);
+  filter: drop-shadow(0 3px 0 white) drop-shadow(0 3px 6px #4d250b55);
+  pointer-events:none;
+}
+@media(prefers-reduced-motion:no-preference){
+  .finish-badge {animation: cup-arrival .55s ease-out both}
+  @keyframes cup-arrival {
+    from {transform:translateY(15px) scale(.78)}
+    65% {transform:translateY(-5px) scale(1.14) rotate(-5deg)}
+    to {opacity:1;transform:none}
+  }
+}
+.motor-room .finish-badge {margin: 0 auto -12px}
+.motor-room .motor-exits:has(.finish-badge) .finish-badge {order:-2;flex-basis:100%;height:clamp(60px,12vh,100px)}
+.motor-room .motor-exits .motor-pill.primary,.motor-room .motor-exits .finish-map {
+  min-height:58px;font-size:17px;font-weight:900;
+}
+.motor-room .motor-exits .play-symbol {width:36px;height:36px}
+.motor-room .motor-exits .finish-map {background:#115968;color:white;gap:7px}

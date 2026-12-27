@@ -196,3 +196,17 @@
   .home-board .harbour-end {min-height: 36px}
   .departure > :is(button,a) {border-width: 2px}
 }
+.home-board .harbour-end[data-invite=true] {
+  color: #653010;
+  background: linear-gradient(#fff8b4,#ffbf36);
+  box-shadow: 0 4px #a45312, 0 0 0 4px #fff3c536;
+  border: 2px solid #fff7cb;
+  padding: 3px 14px 3px 9px;
+  font-size: clamp(15px,2.3svh,22px);
+  min-height: 48px;
+}
+.harbour-end[data-invite=true] svg {width: 2.1em; height: 2.1em; stroke-width: 2.5}
+@media(prefers-reduced-motion:no-preference){
+  .harbour-end[data-invite=true] svg {animation: call-volume .8s ease-in-out 5 alternate}
+  @keyframes call-volume {to {transform: scale(1.14) rotate(-10deg)}}
+}

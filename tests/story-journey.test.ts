@@ -18,6 +18,10 @@ import {pairIndex, cargoPlan, pattern} from '../src/domain/experiments';
 import {makeJump, rollAfterImpact} from '../src/game/valley/ramp';
 import {
   addStop,
+  finishStop,
+  stationNumberFor,
+  rememberStop,
+  unfinishedStop,
   readRide,
   writeRide,
   resetStoryMoments,
@@ -35,20 +39,28 @@ it('每个绘本分支都能作为起点，后两站不重复活动且都能从�
     expect(stopHref(first, 'pickup')).toContain('/play/' + choice.activity + '?story=' + book.id);
     expect(lines['go-' + first]).toBeTruthy();
     expect(lines['did-' + first]).toBeTruthy();
-    for (const second of roads[first]) {
+    const candidatesAfter = (route: {stop: Stop}[]) =>
+      new Set([0,1,2,3].flatMap(offset => routesAfter(route, offset)));
+    const seconds = candidatesAfter([{stop:first}]);
+    expect(seconds.size).toBeGreaterThanOrEqual(2);
+    for (const second of seconds) {
+      expect(roads[first]).toContain(second);
       const ride = [{stop: first}, {stop: second}];
-      const candidates = new Set([0, 1, 2].flatMap((n) => routesAfter(ride, n)));
+      const candidates = candidatesAfter(ride);
       expect(candidates.size).toBeGreaterThanOrEqual(2);
       for (const third of candidates) {
         const route = [...ride, {stop: third}];
         expect(new Set(route.map(({stop}) => stopInfo(stop).choice.activity)).size).toBe(3);
+        expect(route.filter(({stop}) => stop === 'track' || stop === 'repair').length).toBeLessThan(2);
         expect(routesAfter(route)).toEqual([]);
         expect(replayPages(route).every(({key}) => !!lines[key])).toBe(true);
         paths.add([first, second, third].join('/'));
       }
     }
   }
-  expect(paths.size).toBe(172);
+  expect(paths.size).toBe(178);
+  const groups = Array.from({length: 8}, (_, i) => routesAfter([], i*3));
+  expect(groups.flat().sort()).toEqual([...stops].sort());
 });
 
 it('每张开场图有两处可指认的物件，问题、发现和热区相互对应', () => {
@@ -172,4 +184,37 @@ it('浏览器不允许存储时，当前会话仍能接着编故事', () => {
   writeRide([{stop: 'ribbon'}]);
   addStop({stop: 'photo'});
   expect(readRide().length).toBe(2);
+});
+
+it('所有接龙任务都可中断再继续，完成后再补照片不重复计站', () => {
+  vi.stubGlobal('localStorage', memory());
+  for (const first of stops) {
+    writeRide([]);
+    const second = routesAfter([{stop:first}])[0];
+    const third = routesAfter([{stop:first},{stop:second}])[0];
+    for (const [index, stop] of [first,second,third].entries()) {
+      expect(stationNumberFor(stop)).toBe(index+1);
+      rememberStop(stop);
+      expect(unfinishedStop(readRide())).toBe(stop);
+      expect(readRide()).toHaveLength(index);
+      finishStop({stop});
+      expect(unfinishedStop(readRide())).toBeUndefined();
+      finishStop({stop,photo:'data:image/jpeg;base64,YQ=='});
+      expect(readRide()).toHaveLength(index+1);
+      expect(stationNumberFor(stop)).toBe(index+1);
+      expect(readRide().at(-1)?.photo).toBe('data:image/jpeg;base64,YQ==');
+    }
+  }
+});
+it('接龙拒绝损坏或越站的未完成任务，重新编故事会清理续玩入口', () => {
+  vi.stubGlobal('localStorage', memory());
+  writeRide([{stop:'backpack'}]);
+  rememberStop('crossing');
+  writeRide([]);
+  expect(unfinishedStop(readRide())).toBeUndefined();
+  writeRide([{stop:'backpack'}]);
+  saveValue('story-ride-current','beam');
+  expect(unfinishedStop(readRide())).toBeUndefined();
+  saveValue('story-ride-current','bad-stop');
+  expect(unfinishedStop(readRide())).toBeUndefined();
 });

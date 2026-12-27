@@ -34,7 +34,7 @@ export function TownStories({fromStudio = false}: {fromStudio?: boolean}) {
       {!fromStudio && <a className="button" href="#/explore/studio">全部故事<ArrowRight aria-hidden="true"/></a>}
     </header>
     <div className="storybook-books">{books.map((book, i) =>
-      <a href={`#/stories/${book.id}${fromStudio ? '?origin=studio' : ''}`} aria-label={book.title}
+      <a href={`#/stories/${book.id}?step=0${fromStudio ? '&origin=studio' : ''}`} aria-label={book.title}
         key={book.id} className="town-story-book storybook-link" data-book={book.id} data-palette={book.palette}>
         <StoryArtwork name={book.cover} priority={fromStudio && i === 0}/>
         <span className="storybook-book-copy"><strong>{book.title}</strong><small>{book.invitation}</small></span>

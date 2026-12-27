@@ -419,7 +419,7 @@ export async function trail(w: World) {
       cleanBody(false);
       w.cb.ring('water');
       w.cb.coach(muddy ? 'cleanTrail' : 'wetTrail');
-      w.say(muddy ? '水棚冲掉了泥巴' : '水棚在洒水');
+      w.done(muddy ? '水棚冲掉了泥巴' : '小车开过了水棚');
     } else if (!inBay) wet = 0;
 
     if (previous.distanceTo(p) > 0.239) {

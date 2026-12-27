@@ -54,6 +54,10 @@ export function useSpokenClue(cue: SpokenCue | undefined, enabled: boolean) {
   useEffect(() => {
     if (!enabled || !cue) return;
     queue.current.next = undefined;
+    if (supersedesCue(cue)) {
+      void read(cue, false);
+      return;
+    }
     delayed.current = setTimeout(() => void read(cue, false), 230);
     return () => clearTimeout(delayed.current);
   }, [enabled, cue]);

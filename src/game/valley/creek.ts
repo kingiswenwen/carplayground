@@ -11,7 +11,6 @@ import {clearMotion} from './routines';
 import {World, shortAngle, type Gesture, type Pose} from './world';
 import {vec, PI, cos, sin, abs, max, min, lerp, clamp, atan2, damp, ease} from './kit';
 import {CLEAR, MAX_ANGLE, safeHeight, safeBoat, safeCar, occupied, floating} from './traffic';
-import {originalToy} from './trip';
 
 export function shoreCamera(w: World, car: number, close: number, planks = false): Pose {
   const port = w.portrait;
@@ -104,10 +103,7 @@ export function bridgeGuest(w: World, car: Motor, initial: boolean) {
   const start = vec(5.64, 0.02, 0.012),
     end = vec(-5.31, 0.057, 1.522),
     point = vec();
-  const seat = () =>
-    w.trip.model === originalToy
-      ? car.body.localToWorld(vec(-1.315, 1.088, 0.005))
-      : car.group.localToWorld(vec(-0.127, car.roof / car.group.scale.x, 0.053));
+  const seat = () => car.body.localToWorld(vec(-1.315, 1.088, 0.005));
   const mount = () => {
     if (gettingOn || ride || !near) return false;
     gettingOn = w.time || 0.01;
@@ -436,7 +432,11 @@ export async function creek(w: World) {
     }
     if (guard.degree >= CLEAR && old < CLEAR) w.cb.ring('boat');
     const wiggle = shake > 0 && t - shake < 0.28 ? sin((t - shake) * 46) * 0.054 : 0;
-    signal(guard.degree, t);
+    // Both posts face drivers. A high bridge admits the boat, never a car.
+    const green = guard.degree < 0.001 && !floating(guard.boat);
+    if (old === 0 && !green) w.cb.coach('creek');
+    if (floating(guard.boat) && !w.data.passing) w.cb.coach('boatWait');
+    signal(guard.degree, t, green);
     const rad = (guard.degree * PI) / 180;
     arms[0].rotation.z = rad;
     arms[1].rotation.z = -rad;
@@ -483,6 +483,7 @@ export async function creek(w: World) {
       w.done('小车通过了开合桥');
     }
     Object.assign(w.data, {
+      green,
       angle: Math.round(guard.degree),
       vessel: Math.round(guard.boat * 100) / 100,
       passing: floating(guard.boat),

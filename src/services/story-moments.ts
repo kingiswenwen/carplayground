@@ -1,4 +1,4 @@
-import {isStop, isRide, type Moment} from '../domain/expeditions';
+import {isStop, isRide, type Moment, type Stop} from '../domain/expeditions';
 import {isCue} from '../domain/discovery';
 import {loadValue, saveValue} from '../game/valley/trip';
 
@@ -6,6 +6,34 @@ import {loadValue, saveValue} from '../game/valley/trip';
 // tab, and just the active chain (up to three stops) across launches.
 const recent = new Map<string, Moment>();
 const memoryKey = 'story-ride';
+const nextKey = 'story-ride-current';
+const optionsKey = 'story-ride-options';
+export function readOffset() {
+  const index = loadValue<number>(optionsKey, 0);
+  return Number.isSafeInteger(index) && index >= 0 ? index : 0;
+}
+export function saveOffset(index: number) {
+  saveValue(optionsKey, index);
+}
+export function clearStop() {
+  pendingStop(null);
+}
+let inMemoryStop: Stop | null | undefined;
+function pendingStop(stop: Stop | null) {
+  inMemoryStop = saveValue(nextKey, stop) ? undefined : stop;
+}
+export function stationNumberFor(stop: string) {
+  const ride = readRide();
+  const index = ride.findIndex(item => item.stop === stop);
+  return index < 0 ? Math.min(3, ride.length + 1) : index + 1;
+}
+export function rememberStop(stop: Stop) {
+  if (isRide([...readRide(), {stop}])) pendingStop(stop);
+}
+export function unfinishedStop(ride: Moment[]) {
+  const stop = inMemoryStop === undefined ? loadValue<unknown>(nextKey, null) : inMemoryStop;
+  return isStop(stop) && isRide([...ride, {stop}]) ? stop : undefined;
+}
 let temporary: Moment[] | undefined;
 function valid(value: unknown): value is Moment {
   if (!value || typeof value !== 'object') return false;
@@ -46,6 +74,8 @@ export function readRide(): Moment[] {
   return data;
 }
 export function writeRide(ride: Moment[]) {
+  pendingStop(null);
+  saveOffset(0);
   temporary = saveValue(memoryKey, ride) ? undefined : ride;
 }
 export function addStop(moment: Moment) {
@@ -54,7 +84,17 @@ export function addStop(moment: Moment) {
   const next = [...ride, moment];
   if (isRide(next)) writeRide(next);
 }
+// Completion saves the result immediately. The explicit return can then
+// attach a postcard without appending the same stop a second time.
+export function finishStop(moment: Moment) {
+  const ride = readRide();
+  if (ride.at(-1)?.stop === moment.stop) {
+    if (moment.photo) writeRide([...ride.slice(0, -1), moment]);
+  } else addStop(moment);
+}
 export function resetStoryMoments() {
+  pendingStop(null);
+  saveValue(optionsKey, null);
   recent.clear();
   temporary = undefined;
   saveValue(memoryKey, null);

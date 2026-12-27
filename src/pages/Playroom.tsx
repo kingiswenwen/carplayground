@@ -1,3 +1,8 @@
+import {audio} from '../services/audio';
+import {saveValue} from '../game/valley/trip';
+import {FinishBadge} from '../components/FinishBadge';
+import {isStop, relayNext} from '../domain/expeditions';
+import {finishStop, rememberStop, stationNumberFor} from '../services/story-moments';
 import {useEffect, useRef, useState, type CSSProperties, type RefObject} from 'react';
 import type {TownLeaveGuard} from '../hooks/useTownNavigation';
 import {PlaySymbol} from '../components/PlaySymbol';
@@ -12,7 +17,7 @@ import {db, safely, type Mark, type Settings} from '../services/storage';
 import type {StoryPlay} from '../game/v2/story-workshop';
 import {
   activityFor,
-  featured,
+  nextToy,
   stationInfo,
   stationNumber,
   tickets,
@@ -53,7 +58,7 @@ export function Playroom(props: Props) {
   const [round, replay] = useState(0);
   return <Visit key={round} {...props} round={round} replay={() => {
     const {storyPlay} = props;
-    if (storyPlay) rememberStoryPlay(storyPlay.book.id, storyPlay.choice.id, false);
+    if (storyPlay && props.continueHref !== '#/stories/relay') rememberStoryPlay(storyPlay.book.id, storyPlay.choice.id, false);
     replay((n) => n + 1);
   }} />;
 }
@@ -70,6 +75,12 @@ function Visit({
   round,
   replay,
 }: Props & {round: number; replay: () => void}) {
+  const relay = continueHref === '#/stories/relay';
+  const stop = storyPlay?.choice.id;
+  const [step] = useState(() => relay && stop ? stationNumberFor(stop) : 0);
+  useEffect(() => {
+    if (relay && isStop(stop)) rememberStop(stop);
+  }, [relay, stop]);
   const ticket = tickets[id],
     info = stationInfo[ticket.station],
     Game = games[ticket.station];
@@ -158,8 +169,11 @@ function Visit({
     if (end.current) return;
     end.current = true;
     setComplete(true);
+    saveValue('flag/' + id, true);
+    if (!storyPlay) audio.label(next ? '太棒了！下一站，' + tickets[next].title : '太棒了！回地图选一站吧。');
     session.finish(`${ticket.title}：${line}`);
-    if (storyPlay) rememberStoryPlay(storyPlay.book.id, storyPlay.choice.id, true);
+    if (relay && isStop(stop)) finishStop({stop});
+    else if (storyPlay) rememberStoryPlay(storyPlay.book.id, storyPlay.choice.id, true);
   }
   const heldPointer = useRef(false);
   function hideGuide() {
@@ -216,12 +230,8 @@ function Visit({
       setSaved(ok ? 'ok' : 'error');
     }
   }
-  const next =
-    id === 'D01'
-      ? 'D02'
-      : id === 'D02'
-        ? 'D03'
-        : featured[(Math.max(-1, featured.indexOf(id)) + 1) % featured.length];
+  const next = nextToy(id);
+  const nextHref = next ? toyHref(next, carId) : '#/explore/atlas';
   return (
     <section
       className="motor-room"
@@ -233,18 +243,18 @@ function Visit({
     >
       <header className="motor-room-head">
         <a
-          href={backHref}
-          data-town-back
+          href={complete && continueHref ? continueHref : backHref}
+          data-town-back={complete && continueHref ? undefined : true}
           data-town-back-via={backVia}
           className="motor-round"
-          aria-label={backLabel}
+          aria-label={relay ? '回到故事接龙' : backLabel}
         >
           <span aria-hidden="true">←</span>
         </a>
         <div>
           <div className="motor-kicker">
             <i />
-            {storyPlay ? storyPlay.book.title : info.label + ' · STOP ' + stationNumber(ticket.station)}
+            {relay ? `故事接龙 · 第 ${step} / 3 站` : storyPlay ? storyPlay.book.title + ' · 第 3 / 4 幕' : info.label + ' · STOP ' + stationNumber(ticket.station)}
           </div>
           <h1>{storyPlay?.choice.playLabel ?? ticket.title}</h1>
         </div>
@@ -301,14 +311,17 @@ function Visit({
         </div>
       </div>
       <div className="motor-exits">
+        {!complete && !storyPlay && <a className="motor-pill finish-map" href="#/explore/atlas"><PlaySymbol name="world"/>回地图</a>}
         {complete ? (
           <>
+            <FinishBadge />
+            {(continueHref || next) && <a className="motor-pill finish-map" href="#/explore/atlas"><PlaySymbol name="world"/>回地图</a>}
             <button type="button" className="motor-pill" onClick={startAgain}>
               <PlaySymbol name="retry" /> 再玩一次
             </button>
-            <a className="motor-pill primary" href={continueHref ?? toyHref(next, carId)}>
-              <PlaySymbol name={continueHref ? 'book' : stationInfo[tickets[next].station].symbol} />
-              {continueHref ? '继续故事' : tickets[next].title} <span aria-hidden="true">→</span>
+            <a className={continueHref ? "motor-pill primary story-return" : "motor-pill primary"} aria-label={!relay && continueHref ? '继续故事' : undefined} href={continueHref ?? nextHref}>
+              <PlaySymbol name={continueHref ? 'book' : next ? stationInfo[tickets[next].station].symbol : 'world'} />
+              {relay ? relayNext(step) : continueHref ? '继续故事 · 看结局' : next ? '下一站 · ' + tickets[next].title : '回地图选关'} <span aria-hidden="true">→</span>
             </a>
           </>
         ) : (
