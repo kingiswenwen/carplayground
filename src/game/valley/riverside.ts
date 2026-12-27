@@ -38,9 +38,9 @@ export function riverQuay(w: World) {
     cyl(post, 0, 1.091, 0, 0.084, 2.223, dark);
     cyl(post, 0, 0.192, 0, 0.198, 0.387, blue);
     const head = group(post, 0, 1.744, 0);
-    head.rotation.order = 'YXZ';
-    head.rotation.y = w.portrait ? -1.43 : -0.18;
-    head.rotation.x = w.portrait ? -0.76 : -0.18;
+    // Keep the lenses out of the static quay mesh. A tablet may rotate mid-crossing.
+    scene.attach(head);
+    w.beforeDraw.add(() => head.quaternion.copy(w.camera.quaternion));
     box(head, 0, 0, 0, 0.546, 1.026, 0.661, blue, 0.154);
     const lenses = [0xff3925, 0x24f891].map((c, i) => {
       const light = k.keep(new T.MeshStandardMaterial({color: c, emissive: c, roughness: 0.185}));

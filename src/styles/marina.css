@@ -1382,3 +1382,9 @@ body:has(.motor-show)
 }
 .colour-hunt button[aria-pressed=true] span {outline:3px solid #ffde73;outline-offset:1px;transform:translateY(-2px)}
 .colour-hunt svg {filter:drop-shadow(0 1px 2px #102737);width:72%;height:auto}
+/* Reserve the colours and destination row before sizing the tablet's scrolling grid. */
+@media (min-width: 724px) {
+  .motor-show .collection-deck .garage-paged {
+    max-height: clamp(270px, calc(100svh - 434px), 56svh);
+  }
+}
