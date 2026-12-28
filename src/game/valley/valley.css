@@ -815,3 +815,25 @@
 .valley .wash-progress {display:block;color:#ffe291;font-size:14px;line-height:1.4}
 .valley .wash-cloth:disabled {opacity:1}
 .valley .valley-disc.map-listen {bottom:calc(18px + env(safe-area-inset-bottom))}
+.valley .story-garden-action.flower-map,.valley .story-garden-action.bridge-push {
+  text-decoration:none; color:#56330a; background:linear-gradient(#fff6b8,#ffc352);
+  box-shadow:0 4px #935515,0 6px 10px #3b240e44;
+}
+.bridge-push .town-token {width:32px;height:32px}
+.valley .valley-access button.shelf-book .entry-label {
+  top:calc(50% + clamp(17px, 6vmin, 58px)); width:max-content;
+  max-width:min(29vw,23svh); white-space:normal;text-wrap:balance;line-height:1.23;
+  border-radius:9px;color:#43260e;background:#fff1cd;text-shadow:none;
+  font-size:clamp(12px,1.8vmin,17px);padding:3px 5px; font-weight:900;
+  box-shadow:0 2px #92512b,0 3px 5px #4e280e55
+}
+@media (min-aspect-ratio:86/100) {
+  .valley .valley-access button.shelf-book .entry-label {max-width:min(22vw,23svh)}
+}
+@media (min-aspect-ratio:192/100) {
+  .valley .valley-access button.shelf-book .entry-label {max-width:15vw}
+}
+@media (max-width: 380px) {
+  .valley .valley-story-link {left:56%;padding-inline:10px}
+  .valley .valley-story-link svg {display:none}
+}

@@ -32,6 +32,7 @@ import {
   Orbit,
   ChevronLeft,
   ArrowRight,
+  Flower2,
   Pause,
   Play,
   House,
@@ -263,6 +264,12 @@ function Visit({
     : gardenStep === 'mat' ? '3 / 5　放下背包'
     : gardenStep === 'seeds' ? (cue === 'wet' ? '5 / 5　给湿土播种' : '4 / 5　播下种子')
     : gardenStep === 'water' ? '5 / 5　给种子浇水' : undefined;
+  const bridgeControl = useTouchButton(() => {
+    const w = instance.current;
+    if (w && !paused && cue === 'bridgeReady' && w.data.green === true) {
+      w.events.get('car')?.button.click();
+    }
+  });
   const gardenControl = useTouchButton(() => {
     const w = instance.current;
     if (w && !paused && gardenStep && w.hint?.() === gardenStep) {
@@ -578,6 +585,11 @@ function Visit({
           <ChevronLeft />
         </a>
       )}
+      {ready && id === 'atlas' && !error && !paused && (
+        <a className="story-garden-action flower-map"
+          href={'#/stories/flowers?from=' + encodeURIComponent(new URLSearchParams(route.split('?')[1]).get('area') || 'map')}
+          onClick={cancelLabel}><Flower2 aria-hidden="true" />插花</a>
+      )}
       {ready && id === 'atlas' && route.includes('area=shelf') && (
         <a href="#/stories/relay" className="valley-story-link">
           <BookOpen /> 故事接龙
@@ -618,6 +630,11 @@ function Visit({
             instance.current?.experiment?.(n);
           }}
         />
+      )}
+      {ready && !paused && !error && !continuable && (id === 'creek' || id === 'draw') && cue === 'bridgeReady' && (
+        <button className="story-garden-action bridge-push" type="button" {...bridgeControl}>
+          <Token kind="go" />推车过桥<ArrowRight aria-hidden="true" />
+        </button>
       )}
       {ready && rinseDone && !error && <button type="button" className="story-garden-action wash-cloth"
         disabled={washPhase === 'drying'} {...dryControl}><Sparkles />{washPhase === 'cloth' ? '毛巾擦干' : '擦干中…'}</button>}

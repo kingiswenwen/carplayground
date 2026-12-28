@@ -15,7 +15,7 @@ test('过桥后刷新仍可一路洗车、停车，保留小车', async ({page})
   await state(page, {passes:1, passing:false});
   await tap(page, 'wheel');
   await state(page, {angle:0});
-  await tap(page, 'car');
+  await page.getByRole('button',{name:'推车过桥',exact:true}).tap();
   await completed(page);
   await expect(next).toHaveText('下一站泡泡洗车房');
   await page.reload();

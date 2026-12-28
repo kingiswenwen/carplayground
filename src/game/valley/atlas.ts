@@ -446,7 +446,8 @@ export async function atlas(w: World) {
       local: [0, 0.987, 0],
       tap: trigger,
     });
-    if (!books) marker.button.dataset.caption = caption;
+    marker.button.dataset.caption = caption;
+    if (books) marker.button.classList.add('shelf-book');
     if (detail && isToy(id)) {
       const picture = document.createElement('img');
       picture.className = 'map-picture';
