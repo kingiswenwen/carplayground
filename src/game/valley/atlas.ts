@@ -419,7 +419,8 @@ export async function atlas(w: World) {
       '探照灯', '过马路', '野餐', '画画', '兜风', '绘本',
     ][i] : id === 'back' ? '返回' : spoken(id);
     const trigger = () => {
-      audio.label(caption);
+      if (!books && !detail) audio.island(id, caption);
+      else audio.label(caption);
       if (books) {
         window.location.hash = '/stories/' + storyBooks[i].id + '?origin=studio&step=0';
         return;
@@ -445,7 +446,8 @@ export async function atlas(w: World) {
       local: [0, 0.987, 0],
       tap: trigger,
     });
-    if (!books) marker.button.dataset.caption = caption;
+    marker.button.dataset.caption = caption;
+    if (books) marker.button.classList.add('shelf-book');
     if (detail && isToy(id)) {
       const picture = document.createElement('img');
       picture.className = 'map-picture';

@@ -1,3 +1,4 @@
+import {previewModel} from '../../three/showroom-request';
 import {useEffect, useState} from 'react';
 import {useTouchButton} from '../../hooks/useTouchButton';
 import {Settings, Volume2, VolumeX} from 'lucide-react';
@@ -90,6 +91,16 @@ export function WelcomeControls({
     const id = setTimeout(prepare, 650);
     return () => clearTimeout(id);
   }, []);
+  useEffect(() => {
+    // The toy pickup is already in the welcome scene's byte cache.
+    if (model === 'pickup') return;
+    let cancel: (() => void) | undefined;
+    const timer = setTimeout(() => { cancel = previewModel(model); }, 950);
+    return () => {
+      clearTimeout(timer);
+      if (!location.hash.startsWith('#/explore/motors')) cancel?.();
+    };
+  }, [model]);
   const open = (destination: 'motors' | 'fork' | 'atlas') => {
     window.location.hash = href(destination, model);
   };

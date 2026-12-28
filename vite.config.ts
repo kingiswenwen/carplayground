@@ -1,6 +1,7 @@
 import {cp} from 'node:fs/promises';
 import path from 'node:path';
-import {visibleAsset} from './content/showroom.mjs';
+import sharp from 'sharp';
+import {approvedIds, visibleAsset} from './content/showroom.mjs';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import {startupImports} from './scripts/startup-imports.ts';
@@ -8,6 +9,18 @@ import {devSecurity, privateWatchIgnored} from './scripts/dev-security.ts';
 export default defineConfig({
   plugins: [devSecurity(), react(), startupImports(), {
     name: 'reviewed-vehicle-assets',
+    // Embed only tiny, transparent renders of reviewed cars in the lazy showroom
+    // chunk. No extra request per bay or separate, stale catalogue to maintain.
+    async load(id) {
+      if (id !== path.resolve('src/visual/vehicle-thumbs.ts')) return;
+      const entries = await Promise.all([...approvedIds].map(async car => {
+        const file = path.resolve('public/media/rendered-cars', car.toLowerCase() + '-front-left.webp');
+        this.addWatchFile(file);
+        const bytes = await sharp(file).resize(96).webp({quality: 65, alphaQuality: 70}).toBuffer();
+        return [car, 'data:image/webp;base64,' + bytes.toString('base64')];
+      }));
+      return 'export default ' + JSON.stringify(Object.fromEntries(entries));
+    },
     async writeBundle(options) {
       if (!options.dir) throw Error('缺少展厅构建目录');
       await cp('public',options.dir,{recursive:true,filter: file => visibleAsset(path.relative('public', file))});

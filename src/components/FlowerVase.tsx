@@ -1,3 +1,4 @@
+import './flowers.css';
 import {useState} from 'react';
 import {Flower2, RotateCcw} from 'lucide-react';
 import {audio} from '../services/audio';
@@ -17,15 +18,15 @@ function Bloom({index}: {index:number}) {
 }
 
 // A free arrangement after the ending. It never changes reading or relay progress.
-export function FlowerVase() {
+export function FlowerVase({standalone = false}: {standalone?: boolean}) {
   const [picked,setPicked]=useState<number[]>([]);
-  const [open,setOpen]=useState(false);
+  const [open,setOpen]=useState(standalone);
   const full = picked.length === 3;
-  return <section className="flower-vase" aria-label="故事后的插花游戏">
-    <button type="button" className="flower-open" aria-expanded={open} onClick={()=>{
+  return <section className="flower-vase" data-complete={full} aria-label="插花游戏">
+    {!standalone && <button type="button" className="flower-open" aria-expanded={open} onClick={()=>{
       if (!open) audio.label('挑三朵花，插进花瓶吧。');
       setOpen(!open);
-    }}><Flower2/>{open?'收起花瓶':'一起插花'}</button>
+    }}><Flower2/>{open?'收起花瓶':'一起插花'}</button>}
     {open && <div className="flower-work">
       <svg role="img" aria-label={'花瓶里有'+picked.length+'朵花'} viewBox="0 0 260 159">
         <ellipse cx="130" cy="144" rx="59" ry="8" fill="#26534d33"/>
@@ -41,12 +42,28 @@ export function FlowerVase() {
         <rect x="100" y="85" width="60" height="10" rx="5" fill="#77d5cb" stroke="#155660" strokeWidth="3"/>
         <path d="M124 120 Q117 108 112 119 Q110 125 130 136 Q149 124 146 117 Q141 108 130 120Z" fill="#fff2ba"/>
       </svg>
-      <strong role="status">{full ? '三朵花插好啦！送给小鸭吧。' : '点一朵花，插进花瓶 · '+picked.length+' / 3'}</strong>
+      <strong role="status">{full ? '插花完成！三朵花插好啦，送给小鸭吧。' : '点一朵花，插进花瓶 · '+picked.length+' / 3'}</strong>
       <div>{flowers.map(({name},index)=><button key={index} type="button" disabled={full} onClick={()=>{
         setPicked([...picked,index]);
-        audio.label(picked.length===2?'三朵花插好啦！':name);
+        audio.label(picked.length===2?'插花完成！三朵花插好啦！':name);
       }}><svg viewBox="-21 -21 42 42" aria-hidden="true"><Bloom index={index}/></svg>{name}</button>)}</div>
       <button type="button" onClick={()=>setPicked([])}><RotateCcw size={17}/>重新插花</button>
     </div>}
   </section>;
+}
+
+export function FlowerRoom({origin}: {origin: string | null}) {
+  const area = origin && ['shelf', 'picnic', 'studio', 'bridge', 'garage', 'tow', 'wheels', 'ramp', 'crossing'].includes(origin)
+    ? origin : undefined;
+  const back = origin === 'parent' ? '#/parent' : !origin ? '#/stories'
+    : '#/explore/atlas' + (area ? '?area=' + area : '');
+  return <div className="flower-room">
+    <h1><Flower2 aria-hidden="true"/>插花</h1>
+    <p>选三朵喜欢的花，插进花瓶送给小鸭。</p>
+    <FlowerVase standalone />
+    <nav>
+      <a href={back}>{origin === 'parent' ? '回家长区' : !origin || area === 'shelf' ? '回绘本架' : '回地图'}</a>
+      <a href="#/stories/ST09?step=0">读《带一包种子去公园》</a>
+    </nav>
+  </div>;
 }

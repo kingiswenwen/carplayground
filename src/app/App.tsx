@@ -1,4 +1,5 @@
-import {persistSettings, resumeSound} from '../services/sound-settings';
+import {warmModel} from '../three/showroom-request';
+import {latestSound, persistSettings, resumeSound, sharedSoundKey} from '../services/sound-settings';
 import {cancelLabel} from '../services/town-speech';
 import {routeToValley, readTrip} from '../game/valley/trip';
 import {RouteArrival, useTownNavigation, type TownLeaveGuard} from '../hooks/useTownNavigation';
@@ -34,6 +35,7 @@ const World = entryPage(() => import('../pages/World').then((m) => m.World));
 const Garage = entryPage(() => import('../pages/Browse').then((m) => m.Garage));
 const Showroom = entryPage(() => import('../pages/Browse').then((m) => m.Showroom));
 const Parent = entryPage(() => import('../pages/Parent').then((m) => m.Parent));
+const Flowers = entryPage(() => import('../components/FlowerVase').then(m => m.FlowerRoom));
 const StoryLibrary = entryPage(() => import('../pages/StoryLibrary').then(m => m.default));
 const Story = entryPage(() => import('../pages/Stories').then((m) => m.Story));
 const controlArtwork = {
@@ -88,8 +90,20 @@ export default function App() {
       audio.stop();
     };
   }, [loadLocal]);
+  useEffect(() => {
+    function sync(event: StorageEvent) {
+      if (event.key !== sharedSoundKey || !event.newValue) return;
+      const next = latestSound(settings);
+      audio.setVolume(next.volume ?? 100);
+      audio.setVoice(classicVoiceFor(next), narratorFor(next));
+      audio.setEnabled(next.sound);
+      setSettings(next);
+    }
+    window.addEventListener('storage', sync);
+    return () => window.removeEventListener('storage', sync);
+  }, [settings]);
   const updateSettings = (patch: Partial<Settings>) => {
-    const next = {...settings, ...patch};
+    const next = {...latestSound(settings), ...patch};
     void persistSettings(next);
     setSettings(next);
     audio.setVolume(next.volume ?? 100);
@@ -195,6 +209,14 @@ export default function App() {
   const classic = new URLSearchParams(location.search).get('classic') === '1' || params.has('classic');
   const motors = path === '/explore/motors';
   const showcase = motors || path === '/welcome' || path === '/cars' || !!detailCar;
+  // Start transport while the route module is still loading.
+  useEffect(() => {
+    if (!showcase) return;
+    // Read the saved choice once per entry. Changing paint or saving a favorite
+    // after switching cars must not start another download of the selected car.
+    const initial = motors ? readTrip(new URLSearchParams(query).get('car')).model : detailCar?.id ?? activeCar();
+    return warmModel(initial);
+  }, [showcase, motors, detailCar?.id, query, path]);
   const valley = routeToValley(path);
   const soundNotice = (
     <div className="audio-notice" role="status">
@@ -354,6 +376,8 @@ export default function App() {
                 storageFailed={storageFailed}
                 reload={loadLocal}
               />
+            ) : path === '/stories/flowers' ? (
+              <Flowers origin={params.get('from')} />
             ) : path === '/stories' || path === '/stories/relay' ? (
               loaded && <StoryLibrary settings={settings} change={updateSettings} relay={path==='/stories/relay'} />
             ) : parts[1] === 'stories' && getStoryBook(parts[2]) ? (

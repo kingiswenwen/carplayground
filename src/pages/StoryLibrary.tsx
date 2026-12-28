@@ -7,6 +7,7 @@ import {
   ArrowRight,
   BookOpen,
   ChevronRight,
+  Flower2,
   Pause,
   Play,
   RotateCcw,
@@ -189,6 +190,7 @@ export default function StoryLibrary({relay, settings, change}: VoiceProps & {re
             </span>
             <ChevronRight />
           </a>
+          <a className="flower-link" href="#/stories/flowers"><Flower2 />插花</a>
           <StoryAlbums />
           <div className="library-books">
             {storyBooks.map((b, i) => (

@@ -1,8 +1,13 @@
 import {narratorFor, type Narrator} from '../domain/narrators';
-import {cancelLabel, labelFinished, speakLabel} from './town-speech';
+import {cancelLabel, labelFinished, recordedLabel, speakLabel} from './town-speech';
 import {Howl, Howler} from 'howler';
 import {assetUrl} from '../domain/content';
 import {voiceAssetId, type Voice} from '../domain/voice-lines';
+
+// Resolve synchronously during the tap. Only the chosen island downloads.
+const islandFiles = import.meta.glob<string>('../assets/talk/island-*.mp3', {
+  eager: true, query: '?url', import: 'default',
+});
 
 function resolveVoice(id: string) {
   if (id.startsWith('talk-')) {
@@ -159,6 +164,14 @@ export const audio = {
     clip?.stop();
     clip?.unload();
     report('');
+  },
+  island(id: string, text: string) {
+    if (!enabled || !level || document.hidden) return;
+    this.stop();
+    this.prepareRequested();
+    const url = islandFiles['../assets/talk/island-' + id + '-' + narrator + '.mp3'];
+    if (url) recordedLabel(text, level, url);
+    else speakLabel(text, level);
   },
   label(text: string) {
     if (!enabled || document.hidden) return;

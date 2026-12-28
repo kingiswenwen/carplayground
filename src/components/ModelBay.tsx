@@ -2,7 +2,7 @@ import {useEffect, useRef} from 'react';
 import {MotorPrint, useLivery} from './MotorPrint';
 import type {registerBay} from '../three/bay-motor';
 
-export function ModelBay({id}: {id: string}) {
+export function ModelBay({id, priority}: {id: string; priority?: boolean}) {
   const paint = useLivery(id);
   const canvas = useRef<HTMLCanvasElement>(null);
   const link = useRef<ReturnType<typeof registerBay> | null>(null);
@@ -96,7 +96,7 @@ export function ModelBay({id}: {id: string}) {
       onDragStart={(e) => e.preventDefault()}
     >
       <div className="car-image bay-print">
-        <MotorPrint id={id} key={id} catalogue />
+        <MotorPrint id={id} key={id} catalogue priority={priority} />
       </div>
       <canvas ref={canvas} aria-hidden="true" />
     </div>
