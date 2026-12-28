@@ -1,3 +1,4 @@
+import {warmModel} from '../three/showroom-request';
 import {childCarName} from '../domain/showroom-labels';
 import {vehicleTypeLine} from '../domain/voice-lines';
 import {vehicleClip} from '../domain/narrators';
@@ -361,6 +362,7 @@ export function Showroom({
     if (choice === id) return;
     const next = choice !== originalToy ? getCar(choice) : null;
     if (!next && choice !== originalToy) return;
+    if (next) warmModel(choice);
     setProfileOpen(false);
     revealPreview.current = true;
     setId(choice);
@@ -528,7 +530,7 @@ export function Showroom({
           )}
         </div>
         <div className="garage-paged" key={JSON.stringify([query, origin, brand, shape, color, newOnly])} aria-label="选择小车">
-          {filtered.map((c) => (
+          {filtered.map((c, index) => (
             <div className="fleet-item" key={c.id}>
               <button
                 className={`car-gallery-card ${c.id === id ? 'selected' : ''}`}
@@ -539,7 +541,7 @@ export function Showroom({
                   else if (e.detail > 0) closePicker();
                 }}
               >
-                <ModelBay id={c.id} />
+                <ModelBay id={c.id} priority={index < 6} />
                 <span className="garage-car-name">{childCarName(c)}</span>
                 {favorites.includes(c.id) && <Heart aria-hidden="true" />}
               </button>

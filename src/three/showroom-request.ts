@@ -14,15 +14,28 @@ let waiting: ReturnType<typeof request> | undefined;
 
 export function warmModel(id: string) {
   if (!vehicleModel(id)) return;
-  waiting?.controller.abort();
-  const item = waiting = request(id);
-  void item.bytes.catch(() => {}); // load() will surface a failed request.
+  if (waiting?.id !== id) {
+    waiting?.controller.abort();
+    const started = waiting = request(id);
+    void started.bytes.catch(() => {
+      if (waiting === started) waiting = undefined;
+    });
+  }
+  const item = waiting;
   return () => {
     if (waiting === item) {
       item.controller.abort();
       waiting = undefined;
     }
   };
+}
+
+// At most one speculative download. A route change or actual selection can
+// take over the same request. Idle preloads never create a WebGL context.
+export function previewModel(id: string) {
+  const connection = (navigator as Navigator & {connection?: {saveData?:boolean; effectiveType?:string}}).connection;
+  if (document.hidden || connection?.saveData || /2g/.test(connection?.effectiveType ?? '')) return;
+  return warmModel(id);
 }
 
 export async function showroomBytes(id: string, signal: AbortSignal) {

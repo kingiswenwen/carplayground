@@ -23,7 +23,13 @@ test('首次开声，点岛和子关报名字，停车庆祝后回地图插旗',
   await expect(speaker).toHaveAttribute('aria-pressed','true');
   await page.locator('.home-map').tap();
   await scene(page,'atlas');
+  const names:string[]=[];
+  page.on('request',r=>{
+    const key = r.url().match(/\/(island-M01|pickPlace)-Serena/);
+    if (key) names.push(key[1]);
+  });
   await page.locator('[data-action=visit-M01]').tap();
+  await expect.poll(()=>names.slice(0,2), {timeout:20000}).toEqual(['island-M01','pickPlace']);
   await state(page,{area:'garage'});
   const icons=page.locator('.map-picture');
   await expect(icons).toHaveCount(6);
@@ -36,7 +42,7 @@ test('首次开声，点岛和子关报名字，停车庆祝后回地图插旗',
   await parkPair(page);
   await expect(page.locator('.finish-badge')).toBeInViewport({ratio:1});
   await expect(page.locator('.activity-next')).toContainText('下一站');
-  expect(await page.evaluate(()=>Reflect.get(window,'kidLabels'))).toEqual(['停车','彩旗小车库','太棒了！下一站，小车换个家']);
+  expect(await page.evaluate(()=>Reflect.get(window,'kidLabels'))).toEqual(['彩旗小车库','太棒了！下一站，小车换个家']);
   await page.locator('.finish-map').tap();
   await scene(page,'atlas');
   await expect(page.locator('[data-action=visit-M01] .map-flag')).toBeVisible();

@@ -1,3 +1,4 @@
+import {warmModel} from '../three/showroom-request';
 import {persistSettings, resumeSound} from '../services/sound-settings';
 import {cancelLabel} from '../services/town-speech';
 import {routeToValley, readTrip} from '../game/valley/trip';
@@ -195,6 +196,14 @@ export default function App() {
   const classic = new URLSearchParams(location.search).get('classic') === '1' || params.has('classic');
   const motors = path === '/explore/motors';
   const showcase = motors || path === '/welcome' || path === '/cars' || !!detailCar;
+  // Start transport while the route module is still loading.
+  useEffect(() => {
+    if (!showcase) return;
+    // Read the saved choice once per entry. Changing paint or saving a favorite
+    // after switching cars must not start another download of the selected car.
+    const initial = motors ? readTrip(new URLSearchParams(query).get('car')).model : detailCar?.id ?? activeCar();
+    return warmModel(initial);
+  }, [showcase, motors, detailCar?.id, query, path]);
   const valley = routeToValley(path);
   const soundNotice = (
     <div className="audio-notice" role="status">
