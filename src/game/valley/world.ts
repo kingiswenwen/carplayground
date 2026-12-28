@@ -58,9 +58,11 @@ type Use = Handle & {button: HTMLButtonElement; offset: number; pixel?: Screen};
 export type Memory = Record<string, unknown>;
 // Preserve elapsed foreground time on slower devices without making any
 // collision step larger than the original 56 ms bound. Render just once.
-export function advanceFrame(elapsed: number, step: (dt: number) => void) {
+export function advanceFrame(elapsed: number, step: (dt: number) => void, autoDrive = false) {
   const maxStep = 0.056;
-  const duration = clamp(elapsed, 0, 4 * maxStep);
+  // A software frame can take several seconds. Let self-driving cars
+  // catch up without skipping a turn, stop or collision between frames.
+  const duration = clamp(elapsed, 0, (autoDrive ? 10 : 4) * maxStep);
   const count = max(1, Math.ceil(duration / maxStep));
   for (let i = 0; i < count; i++) step(duration / count);
 }
@@ -121,6 +123,7 @@ export class World {
   readonly stopSignal = new AbortController();
   readonly quiet: boolean;
   private readonly onDemand: boolean;
+  private readonly slowDrive: boolean;
   readonly canvas: HTMLCanvasElement;
   readonly data: Memory = {};
   readonly gpu: T.WebGLRenderer;
@@ -221,7 +224,8 @@ export class World {
   ) {
     // Software rasterizers can queue seconds of background frames ahead of
     // the next pointer event. Navigation scenes only need redraws on changes.
-    this.onDemand = (r.weak && (id === 'welcome' || id === 'atlas')) ||
+    this.slowDrive = r.weak && (id === 'fork' || id === 'E01' || id === 'M01');
+    this.onDemand = this.slowDrive || (r.weak && (id === 'welcome' || id === 'atlas')) ||
       ((r.weak || r.portable) && ['fork', 'H03', 'creek', 'draw'].includes(id));
     this.quiet = this.onDemand || matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.gpu = r.gpu;
@@ -654,7 +658,7 @@ export class World {
     const pixels = this.r.recovery
       ? 580000
       : this.r.weak
-        ? (this.onDemand ? 280000 : 460000)
+        ? (this.slowDrive ? 180000 : this.onDemand ? 280000 : 460000)
         : this.k.miniature
           ? 1220000
           : this.r.portable
@@ -858,7 +862,7 @@ export class World {
     }
     this.last = now;
     try {
-      advanceFrame(elapsed, this.advance);
+      advanceFrame(elapsed, this.advance, this.slowDrive && !this.grab);
       this.tickHint();
       if (
         this.needsSave &&

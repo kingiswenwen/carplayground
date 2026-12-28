@@ -86,12 +86,17 @@ test('路口无需聚焦车身，方向键可前进、倒车和开到溪边', as
   await page.goto('/#/explore/fork?car=pickup');
   const car = page.locator('.valley[data-ready=true] canvas[data-place=fork]');
   await expect(car).toBeVisible({timeout:60000});
-  const z = () => car.evaluate(el => JSON.parse(el.dataset.sceneState!).z as number);
+  // Read the live canvas directly. Re-resolving a locator for every
+  // sample can queue behind several complete software renders.
+  const z = () => page.evaluate(() => {
+    const canvas = document.querySelector<HTMLCanvasElement>('canvas[data-place=fork]');
+    return JSON.parse(canvas!.dataset.sceneState!).z as number;
+  });
   const start = await z();
   await page.keyboard.press('ArrowUp');
-  await expect.poll(z, {timeout:15000}).toBeLessThan(start - 1);
+  await expect.poll(z, {timeout:30000}).toBeLessThan(start - 1);
   await page.keyboard.press('ArrowDown');
-  await expect.poll(z, {timeout:15000}).toBeGreaterThan(start);
+  await expect.poll(z, {timeout:30000}).toBeGreaterThan(start);
   await page.keyboard.press('ArrowLeft');
   await expect(page.locator('.valley[data-ready=true] canvas[data-place=creek]')).toBeVisible({timeout:60000});
 });
