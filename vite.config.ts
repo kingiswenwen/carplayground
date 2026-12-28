@@ -1,3 +1,4 @@
+import {gzipSync} from 'node:zlib';
 import {cp} from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
@@ -20,6 +21,16 @@ export default defineConfig({
         return [car, 'data:image/webp;base64,' + bytes.toString('base64')];
       }));
       return 'export default ' + JSON.stringify(Object.fromEntries(entries));
+    },
+    // Binary CDN objects are served as-is. Keep the original GLBs for
+    // older WebViews and emit one lossless, size-bounded fast path per model.
+    generateBundle(_, bundle) {
+      for (const asset of Object.values(bundle)) {
+        if (asset.type !== 'asset' || !/^assets\/valley\/(pickup|harbour|transit)-.*\.glb$/.test(asset.fileName)) continue;
+        const source = gzipSync(asset.source, {level: 9});
+        if (source.length > 512 * 1024) throw Error('场景压缩文件超过上传上限 ' + asset.fileName);
+        this.emitFile({type: 'asset', fileName: asset.fileName + '.gzip.bin', source});
+      }
     },
     async writeBundle(options) {
       if (!options.dir) throw Error('缺少展厅构建目录');

@@ -245,6 +245,7 @@ export default function App() {
           ) : (
             <Valley
               id={valley}
+              from={from}
               route={route}
               settings={settings}
               change={updateSettings}

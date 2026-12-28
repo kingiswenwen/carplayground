@@ -58,3 +58,34 @@ test('双指只缩放游戏镜头，松手不触发点击', async ({page, contex
   await page.getByLabel('换个角度看').tap();
   await expect(canvas).toHaveAttribute('data-zoom','100');
 });
+
+test('过桥后能重玩上一站，直接重进旧洗车存档能重置本局', async ({page}) => {
+  await page.goto('/#/explore/creek?car=pickup');
+  await scene(page, 'creek');
+  await page.getByRole('button', {name:'推车过桥'}).tap();
+  await scene(page, 'H03');
+  await page.reload();
+  await scene(page, 'H03');
+  await page.getByRole('button', {name:/再玩一次.*开合桥/}).tap();
+  await scene(page, 'creek');
+  await state(page, {passes:0, angle:0, x:-5.58});
+  await tap(page, 'wheel');
+  await state(page, {passes:1, passing:false});
+  const restart = page.getByRole('button', {name:'再玩一次', exact:true});
+  await restart.tap();
+  await scene(page, 'creek');
+  await state(page, {passes:0, angle:0, x:-5.58});
+
+  await page.goto('/#/stories');
+  await expect(page.locator('.town-voices')).toBeVisible();
+  await page.evaluate(() => localStorage.setItem('cartown-valley-v1/places/H03/town/pickup',
+    JSON.stringify({solved:true, rinsed:true, dirt:Array(12).fill(3)})));
+  await page.goto('/#/play/H03?car=pickup');
+  await scene(page, 'H03');
+  await state(page, {clean:0, foam:0});
+  await tap(page, 'sponge');
+  await state(page, {foam:3});
+  await restart.tap();
+  await scene(page, 'H03');
+  await state(page, {clean:0, foam:0});
+});

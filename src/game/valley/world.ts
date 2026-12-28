@@ -195,6 +195,7 @@ export class World {
   paused = false;
   disposed = false;
   finished = false;
+  readonly replayed: boolean;
   time = 0;
   width = 1;
   height = 1;
@@ -237,6 +238,7 @@ export class World {
       this.round = (this.round + 1) % 10000;
       this.state = {};
     }
+    this.replayed = !story && (complete || crossed || loadValue('flag/' + (id === 'draw' ? 'creek' : id), false));
     this.finished = this.state.solved === true && this.state.dirty !== true;
     this.fact = isCue(this.state.fact) ? this.state.fact : undefined;
     this.scene.environment = r.env.texture;
@@ -659,8 +661,11 @@ export class World {
             ? (this.onDemand ? 975000 : 1740000)
             : 2590000;
     const dpr = min(devicePixelRatio || 1, this.r.weak ? 1 : 2, Math.sqrt(pixels / (w * h))) * this.quality;
-    this.gpu.setPixelRatio(dpr);
-    this.gpu.setSize(w, h, false);
+    // A parked renderer already has a full-size drawing buffer. Avoid
+    // clearing/reallocating it twice on every station change.
+    const size = this.gpu.getSize(new T.Vector2());
+    if (size.x !== w || size.y !== h || this.gpu.getPixelRatio() !== dpr)
+      this.gpu.setDrawingBufferSize(w, h, dpr);
   };
   start() {
     this.canvas.dataset.place = this.id;
@@ -714,6 +719,21 @@ export class World {
       },
       opts,
     );
+    // Canvas clicks leave focus on the document. Forward unclaimed arrows
+    // to the same car as the keyboard-accessible control, once per key.
+    const driver = this.id === 'fork' ? 'driver' : this.id === 'trail' ? 'mover' : undefined;
+    if (driver) window.addEventListener('keydown', e => {
+      if (e.defaultPrevented || !e.key.startsWith('Arrow') || e.altKey || e.ctrlKey || e.metaKey ||
+          this.paused || this.grab || this.chasing || this.controls.inert ||
+          (e.target !== document.body && e.target !== this.canvas && e.target !== this.controls.parentElement)) return;
+      const car = this.events.get(driver);
+      if (!car?.key || car.button.hidden || !this.active(car)) return;
+      e.preventDefault();
+      if (e.repeat) return;
+      this.interact();
+      car.key(e.key);
+      this.moved();
+    }, opts);
     document.addEventListener('visibilitychange', this.visibility, opts);
     window.addEventListener('pagehide', this.save, opts);
     this.resizeObserver = new ResizeObserver(this.resize);

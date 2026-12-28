@@ -1,3 +1,4 @@
+import {gunzipSync} from 'node:zlib';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
@@ -76,6 +77,15 @@ export async function verifyPackage(packageDirectory) {
       if (byPath.has(target)) throw Error('Duplicate whole scene asset');
       const index = target + '.parts.json';
       const parts = await verifyByteParts(site, index, expected, byPath);
+      // Existing releases may only have the original parts. Any packed
+      // alternative must expand to the very same validated model.
+      const packed = target + '.gzip.bin';
+      if (name.endsWith('.glb') && byPath.has(packed)) {
+        const file = await fs.readFile(path.join(site, packed));
+        if (file.length > 512 * 1024 || sha256(gunzipSync(file, {maxOutputLength: expected.bytes})) !== expected.sha256)
+          throw Error('Invalid compressed scene model');
+        sceneFiles.add(packed);
+      }
       sceneFiles.add(index);
       for (const part of parts) sceneFiles.add(part);
     }

@@ -80,3 +80,18 @@ test('路口按住车身推车时位置随指针改变，松开后仍能点地�
   await page.mouse.click(sign.x+sign.width/2,sign.y+sign.height/2);
   await expect(page.locator('.valley[data-valley=atlas][data-ready=true]')).toBeVisible({timeout:60000});
 });
+
+test('路口无需聚焦车身，方向键可前进、倒车和开到溪边', async ({page}) => {
+  test.setTimeout(150000);
+  await page.goto('/#/explore/fork?car=pickup');
+  const car = page.locator('.valley[data-ready=true] canvas[data-place=fork]');
+  await expect(car).toBeVisible({timeout:60000});
+  const z = () => car.evaluate(el => JSON.parse(el.dataset.sceneState!).z as number);
+  const start = await z();
+  await page.keyboard.press('ArrowUp');
+  await expect.poll(z, {timeout:15000}).toBeLessThan(start - 1);
+  await page.keyboard.press('ArrowDown');
+  await expect.poll(z, {timeout:15000}).toBeGreaterThan(start);
+  await page.keyboard.press('ArrowLeft');
+  await expect(page.locator('.valley[data-ready=true] canvas[data-place=creek]')).toBeVisible({timeout:60000});
+});

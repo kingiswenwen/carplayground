@@ -60,7 +60,7 @@ import type {TownLeaveGuard} from '../../hooks/useTownNavigation';
 import {activityFor, isToy, nextToy, tickets, type ToyId} from '../playroom/shelf';
 import {rememberStoryPlay} from '../../services/pending-story-progress';
 import type {StoryPlay} from '../v2/story-workshop';
-import {commit, href, readTrip, originalToy, routeToValley, saveValue, type LocationId} from './trip';
+import {commit, href, loadValue, readTrip, originalToy, routeToValley, saveValue, type LocationId} from './trip';
 import {showroomKit, workshop} from './kit';
 import {World, type Renderer, acquireRenderer, releaseRenderer} from './world';
 import {creek} from './creek';
@@ -70,6 +70,7 @@ import './valley.css';
 type Props = {
   id: LocationId;
   route: string;
+  from?: string;
   settings: Settings;
   change: (patch: Partial<Settings>) => void;
   selected?: string | null;
@@ -168,6 +169,7 @@ export function Valley(props: Props) {
 function Visit({
   id,
   route,
+  from,
   change,
   settings,
   selected,
@@ -212,6 +214,18 @@ function Visit({
   const next = toy && nextToy(toy);
   const onward = !storyPlay && toy ? href(next ?? 'atlas', trip.model) : undefined;
   const bridge = id === 'creek' || id === 'draw';
+  // The bridge hands off immediately. Keep the last stop reachable on
+  // arrival (including refresh) without holding up the automatic journey.
+  const [previous] = useState(() => {
+    if (!from || storyPlay || (!isToy(id) && id !== 'atlas')) return;
+    const [path, query] = from.split('?');
+    const origin = routeToValley(path);
+    const stop = origin === 'draw' ? 'creek' : origin;
+    if (!stop || !isToy(stop) || (nextToy(stop) ?? 'atlas') !== id) return;
+    const params = new URLSearchParams(query);
+    if (params.has('story') || (params.get('car') ?? trip.model) !== trip.model) return;
+    if (loadValue('flag/' + stop, false)) return stop;
+  });
   const [bridgeReady, setBridgeReady] = useState(false);
   const relayHome = '#/stories/relay';
   const [station] = useState(() => relay && storyPlay ? stationNumberFor(storyPlay.choice.id) : 0);
@@ -375,7 +389,7 @@ function Visit({
         : await workshop(
             id === 'M04' || (isToy(id) && tickets[id].station === 'garage'),
             id === 'atlas',
-            id === 'fork' || id === 'H03',
+            id === 'fork' || id === 'H03' || bridge,
           );
       if (!live) {
         kit.dispose(kit.pickup);
@@ -466,6 +480,10 @@ function Visit({
         else if (!relay) rememberStoryPlay(storyPlay.book.id, storyPlay.choice.id, false);
       }
       instance.current = w;
+      // Context setup and scene assembly can each occupy a frame. Let
+      // pending input and navigation run in between, including on replay.
+      await new Promise<void>(resolve => setTimeout(resolve, 0));
+      if (!live) return;
       await build(w);
       if (!live) return;
       if (storyPlay && w.finished && !w.state.bear && !w.state.delivered) {
@@ -519,6 +537,13 @@ function Visit({
     leave?.stay();
     confirmLeave(undefined);
   };
+  const replayStop = !departing && previous;
+  const replayControl = useTouchButton(() => {
+    if (!replayStop) return handleReplay();
+    const replay = () => window.location.replace(href(replayStop, trip.model));
+    if (leavingDirty.current) confirmLeave({proceed: replay, stay: () => {}});
+    else replay();
+  });
   const back = relay
     ? relayHome
     : storyPlay
@@ -669,6 +694,14 @@ function Visit({
         <a className="play-map" aria-label="回地图" href={href('atlas',trip.model)}>
           <Token kind="map" /><span>地图</span>
         </a>
+      )}
+      {ready && !paused && !error && !storyPlay && (replayStop ||
+        ((isToy(id) || bridge) && (continuable || instance.current?.replayed))) && (
+        <button type="button" className="play-replay" {...replayControl}>
+          <RotateCcw aria-hidden="true" />
+          再玩一次
+          {replayStop && <small>{replayStop === 'creek' ? '开合桥' : tickets[replayStop].title}</small>}
+        </button>
       )}
       {ready && !error && departing && !bridge && (
         <div className="finish-board">
