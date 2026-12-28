@@ -24,14 +24,16 @@ public final class TownActivity extends Activity {
     private TextToSpeech reader;
     private boolean readerReady;
     private String waiting;
+    private float labelVolume=1f;
     private int speaking;
 
     // WebView may lack Web Speech. Only accept short local interface labels.
     private final class TownSpeaker {
-        @JavascriptInterface public void speak(String label, int id) {
+        @JavascriptInterface public void speak(String label, int id, double volume) {
             if(label==null || id<=0 || !label.matches("[一-龥，。！、]{1,40}")) return;
             runOnUiThread(()->{
                 if(app==null || app.getUrl()==null || !local(Uri.parse(app.getUrl()))) return;
+                labelVolume=(float)Math.max(0,Math.min(1,volume));
                 waiting=label;
                 speaking=id;
                 if(reader!=null) { if(readerReady) readLabel(); return; }
@@ -57,7 +59,9 @@ public final class TownActivity extends Activity {
     }
     private void readLabel(){
         if(waiting==null)return;
-        if(reader.speak(waiting,TextToSpeech.QUEUE_FLUSH,null,String.valueOf(speaking))==TextToSpeech.ERROR)
+        Bundle params=new Bundle();
+        params.putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME,labelVolume);
+        if(reader.speak(waiting,TextToSpeech.QUEUE_FLUSH,params,String.valueOf(speaking))==TextToSpeech.ERROR)
             finishLabel(speaking);
     }
     private void finishLabel(int id){

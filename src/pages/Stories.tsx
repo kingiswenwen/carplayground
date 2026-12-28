@@ -1,3 +1,5 @@
+import {FlowerVase} from '../components/FlowerVase';
+import {endingLines, readerMission, readerTitles} from '../domain/reader';
 import {StoryStepLink} from '../components/StoryStepLink';
 import {SearchArea, HuntTools} from '../components/PictureHunt';
 import {huntKey, type Hunt} from '../domain/picture-clues';
@@ -5,13 +7,13 @@ import {readRide, recentMoment, writeRide} from '../services/story-moments';
 import {isStop} from '../domain/expeditions';
 import {Retell} from '../components/Retell';
 import {VoicePicker, type VoiceProps} from '../components/VoicePicker';
-import {actions, lines, question} from '../domain/discovery';
+import {actions, lines} from '../domain/discovery';
 import '../styles/family.css';
 import {BookModel} from '../components/BookModel';
 import {Token} from '../game/valley/Insignia';
 import {useCallback, useEffect, useLayoutEffect, useRef, useState} from 'react';
 import {ArrowLeft, ArrowRight, Volume2, VolumeX, Pause, RotateCcw, Check, Play} from 'lucide-react';
-import {StoryArtwork} from '../components/StoryScene';
+import {StoryArtwork, warmStoryArt} from '../components/StoryScene';
 import '../styles/logbook.css';
 import {readTrip, href} from '../game/valley/trip';
 import {activeCar} from '../domain/active-car';
@@ -85,48 +87,39 @@ export function Story({
   const endChoice = frame === 3 && selected?.id === completedChoice ? selected : undefined;
   const current = sceneChoice?.result ?? story.frames[frame];
   const classic = new URLSearchParams(location.search).get('classic') === '1';
-  const mission = selected ?? story.choices[0];
+  const mission = readerMission(story, selected);
+  const titles = readerTitles(story, mission);
+  const panel = (option: StoryChoice) => storyId + '-' + (2 + story.choices.indexOf(option));
+  const endArt = storyId === 'ST09' || storyId === 'ST01'
+    ? storyId + '-3' : panel(mission);
+  const taskArt = mission.id === 'backpack' ? 'seeds-backpack' : panel(mission);
+  useEffect(() => {
+    if (classic || !loaded) return;
+    if (frame === 0) warmStoryArt(storyId + '-1');
+    if (storyId === 'ST09' && frame < 2) warmStoryArt('seeds-backpack');
+    if (frame < 2) for (const index of [2, 3]) warmStoryArt(storyId + '-' + index);
+  }, [storyId, frame, classic, loaded]);
   const moment = !classic && endChoice ? recentMoment(endChoice.id) : undefined;
   const [ride] = useState(readRide);
   const resumeRide = endChoice && ride[0]?.stop === endChoice.id ? ride.length : 0;
-  const panel = (option: StoryChoice) => storyId + '-' + (2 + story.choices.indexOf(option));
-  const picture = classic
-    ? current.art
-    : recalled
-      ? recalled.art
-      : frame === 0
-        ? storyId + '-0'
-        : frame === 1 || (!sceneChoice && !endChoice)
-          ? storyId + '-1'
-          : panel(mission);
+  const picture = classic ? current.art : recalled?.art ??
+    (frame < 2 ? storyId + '-' + frame : frame === 2 ? taskArt : endArt);
   const action = (option: StoryChoice) =>
     classic
       ? option.label
       : storyId === 'ST11' && option.activity === 'A02'
         ? '用两色轮印回信'
         : (actions[option.activity] ?? option.label);
-  const cue = hunt
-    ? huntKey(storyId, hunt)
-    : frame < 2
-      ? storyId + '-' + frame
-      : frame === 2
-        ? question(mission.activity, storyId)!
-        : endChoice
-          ? moment?.fact === 'betweenAgain'
-            ? 'middleEnd'
-            : storyId + '-' + (2 + story.choices.indexOf(endChoice))
-          : 'retell';
-  const currentText = !classic
-    ? (moment?.fact ? lines[moment.fact] : '') + lines[cue]
-    : (endChoice?.ending ?? current.text);
-  const clip = !classic
-    ? (moment?.fact ? 'talk-' + moment.fact + '|' : '') + 'talk-' + cue
-    : endChoice
-      ? storyPlayLine(story, endChoice, 'ending')
-      : storyLine(story, sceneChoice?.id ?? frame);
+  const ending = endingLines(story, mission, moment?.fact);
+  const cue = hunt ? huntKey(storyId, hunt) : frame < 2 ? storyId + '-' + frame
+    : frame === 2 ? 'go-' + mission.id : ending[ending.length - 1];
+  const keys = frame === 3 ? [...(moment?.fact ? [moment.fact] : []), ...ending] : [cue];
+  const currentText = !classic ? keys.map(key => lines[key]).join('') : (endChoice?.ending ?? current.text);
+  const clip = !classic ? keys.map(key => 'talk-' + key).join('|')
+    : endChoice ? storyPlayLine(story, endChoice, 'ending') : storyLine(story, sceneChoice?.id ?? frame);
   const latestCompletedChoice = (nextChoice?: string, remembered?: string) => {
     const candidate =
-      getStoryChoice(story, nextChoice) ?? story.choices.find((option) => option.activity === story.activity);
+      getStoryChoice(story, nextChoice) ?? readerMission(story);
     if (!candidate) return;
     const complete = storyPlayCompletion(storyId, candidate.id) ?? remembered === candidate.id;
     return complete ? candidate.id : undefined;
@@ -222,7 +215,8 @@ export function Story({
       const nextFinished = !!(previous?.finished || saved?.finished);
       const requestedChoice =
         requestedFrame === 3 ? returnedChoice : requestedFrame === 2 ? arrivalChoice : undefined;
-      const preferredChoice = requestedChoice ?? getStoryChoice(story, previous?.choice)?.id;
+      const preferredChoice = requestedChoice ?? (!classic && requestedFrame !== undefined
+        ? readerMission(story).id : getStoryChoice(story, previous?.choice)?.id);
       const nextCompleted = latestCompletedChoice(preferredChoice, previous?.completedChoice);
       const nextChoice = preferredChoice ?? nextCompleted;
       // Browser Back can restore the invitation saved just before play.
@@ -263,7 +257,7 @@ export function Story({
     turnDirection.current = Math.sign(nextFrame - frame);
     focusNextFrame.current = nextFrame !== frame;
     const completed = latestCompletedChoice(nextChoice, completedChoice);
-    const confirmedChoice = nextChoice ?? completed;
+    const confirmedChoice = nextChoice ?? (!classic && nextFrame >= 2 ? mission.id : completed);
     setFrame(nextFrame);
     setChoice(confirmedChoice);
     setCompletedChoice(completed);
@@ -311,16 +305,16 @@ export function Story({
     reading.current = true;
     setHunt(undefined);
     setRecalled(undefined);
-    const chosen = selected && completedChoice === selected.id ? selected : undefined;
-    const memory = chosen && recentMoment(chosen.id);
+    const chosen = selected && completedChoice === selected.id ? selected : frame === 3 ? mission : undefined;
+    const memory = chosen && chosen.id === completedChoice ? recentMoment(chosen.id) : undefined;
     const pages = [
       {key: storyId + '-0', step: 0},
       {key: storyId + '-1', step: 1},
     ];
     if (chosen) {
       pages.push(
-        {key: memory?.fact ?? 'did-' + chosen.id, step: 2},
-        {key: memory?.fact === 'betweenAgain' ? 'middleEnd' : panel(chosen), step: 3},
+        {key:'go-' + chosen.id, step:2},
+        ...[...(memory?.fact ? [memory.fact] : []), ...endingLines(story, chosen, memory?.fact)].map(key => ({key, step:3})),
       );
     }
     setListening('story');
@@ -375,7 +369,7 @@ export function Story({
         <a
           className="picture-button wheel-key"
           data-town-back
-          href={backToStudio || !classic ? shelf : '#/explore'}
+          data-short="返回" href={backToStudio || !classic ? shelf : '#/explore'}
           aria-label={backToStudio ? '回到故事画室' : classic ? '回到探索' : '回到绘本架'}
         >
           <ArrowLeft />
@@ -386,7 +380,7 @@ export function Story({
             <button
               type="button"
               className="picture-button wheel-key"
-              aria-label={speaking ? '停止朗读' : '听这一幕'}
+              data-short={speaking ? '停止' : '听这一幕'} aria-label={speaking ? '停止朗读' : '听这一幕'}
               aria-pressed={speaking}
               onClick={() => listen(clip)}
             >
@@ -397,7 +391,7 @@ export function Story({
             <button
               type="button"
               className="picture-button wheel-key"
-              aria-label="从头听"
+              data-short="从头听" aria-label="从头听"
               title="从头听"
               onClick={() => void readFromStart()}
             >
@@ -409,7 +403,7 @@ export function Story({
       {!classic && <VoicePicker settings={settings} change={change} />}
       <div className="chapter-progress" aria-live="polite">
         <strong>第 {frame + 1} / {story.frames.length} 幕</strong>
-        <span>{['故事开始', '选一个任务，去玩游戏', '接着完成游戏', endChoice ? '任务完成，来看结局' : '讲讲你的结局'][frame]}</span>
+        <span>{classic ? current.title : titles[frame]}</span>
       </div>
       {!classic && !hunt && <StoryStepLink key={frame}
         target={['.story-turn-button','.storybook-choices','.story-activity-link','.ending-next'][frame]}
@@ -433,21 +427,9 @@ export function Story({
               ? hunt.found
                 ? '找到了！'
                 : '在哪里呢？'
-              : classic || frame === 0
-                ? current.title
-                : frame === 1
-                  ? '你想怎么帮忙？'
-                  : frame === 2
-                    ? action(mission)
-                    : endChoice
-                      ? '后来呢？'
-                      : '你来编个结尾'}
+              : classic ? current.title : titles[frame]}
           </h2>
-          <p className="storybook-narrative">
-            {reading.current && frame === 2
-              ? lines[recentMoment(mission.id)?.fact ?? 'did-' + mission.id]
-              : currentText}
-          </p>
+          <p className="storybook-narrative">{currentText}</p>
           {!classic && frame === 0 && (
             <HuntTools
               book={storyId}
@@ -477,7 +459,7 @@ export function Story({
                         )
                       }
                     >
-                      <StoryArtwork name={classic ? option.result.art : panel(option)} />
+                      <StoryArtwork name={classic ? option.result.art : panel(option)} priority />
                       <span>{action(option)}</span>
                       <Play fill="currentColor" />
                     </a>
@@ -485,7 +467,7 @@ export function Story({
                       type="button"
                       className="picture-button wheel-key"
                       aria-pressed={listening === optionClip}
-                      aria-label={`${listening === optionClip ? '停止听' : '听选项'}：${action(option)}`}
+                      data-short={listening === optionClip ? '停止' : '听选项'} aria-label={`${listening === optionClip ? '停止听' : '听选项'}：${action(option)}`}
                       onClick={() => listen(optionClip)}
                     >
                       {listening === optionClip ? <Pause /> : soundEnabled ? <Volume2 /> : <VolumeX />}
@@ -519,6 +501,7 @@ export function Story({
                   {backToStudio ? '读完回画室' : '读完回书架'} <ArrowRight size={18} />
                 </a>
               </div>
+              {storyId === 'ST09' && <FlowerVase />}
               <Retell
                 key={mission.id}
                 listen={listen}
@@ -526,12 +509,12 @@ export function Story({
                 cards={[
                   {art: storyId + '-0', title: story.frames[0].title, clip: 'talk-' + storyId + '-0'},
                   {
-                    art: storyId + '-1',
+                    art: taskArt,
                     photo: moment?.photo,
                     title: action(mission),
                     clip: moment?.fact ? 'talk-' + moment.fact : 'talk-go-' + mission.id,
                   },
-                  {art: panel(mission), title: story.frames[3].title, clip: 'talk-' + cue},
+                  {art: endArt, title: titles[3], clip: ending.map(key => 'talk-' + key).join('|')},
                 ]}
               />
               <button className="retell-again" onClick={() => changeFrame(1)}>
@@ -551,11 +534,11 @@ export function Story({
                 {frame === 1
                   ? classic
                     ? '先往下看'
-                    : '先猜一猜'
+                    : '下一幕'
                   : frame === 2
                     ? classic
                       ? '先看结尾'
-                      : '自己编结尾'
+                      : '看故事结局'
                     : '下一幕'}
                 <ArrowRight />
               </button>
@@ -580,7 +563,7 @@ export function Story({
         <button
           type="button"
           className="picture-button wheel-key"
-          aria-label="上一幕"
+          aria-label="上一幕" data-short="上一幕"
           disabled={frame === 0}
           onClick={() => changeFrame(frame - 1)}
         >
@@ -592,7 +575,7 @@ export function Story({
               type="button"
               key={i}
               className="story-dot"
-              aria-label={`第 ${i + 1} 幕：${i === 2 && selected ? selected.result.title : item.title}`}
+              aria-label={`第 ${i + 1} 幕：${classic ? (i === 2 && selected ? selected.result.title : item.title) : titles[i]}`}
               aria-current={frame === i ? 'step' : undefined}
               onClick={() => {
                 if (i !== frame) changeFrame(i);

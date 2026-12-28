@@ -1,3 +1,4 @@
+import {childCarName} from './showroom-labels';
 import {approvedIds} from '../../content/showroom.mjs';
 import profiles from '../../content/vehicle-profiles.json';
 import type {Car} from './content';
@@ -58,7 +59,7 @@ const bodyStyles = new Map(profiles.map(profile => [profile.id, profile.bodyStyl
 const compact = (value: string) => value.replace(/[ .·-]/g, '');
 const normalize = (value: string) => value.normalize('NFKD').replace(/\p{Diacritic}/gu,'').toLowerCase();
 const searchText = (car: Car) => normalize(
-  `${car.name} ${car.brand} ${car.catalogKey.split('/')[1]} ${familiarNames[car.catalogKey] ?? ''} ${bodyStyles.get(car.id) ?? ''}`
+  `${car.name} ${childCarName(car)} ${car.brand} ${car.catalogKey.split('/')[1]} ${familiarNames[car.catalogKey] ?? ''} ${bodyStyles.get(car.id) ?? ''}`
 );
 export function filterCatalogue(cars: Car[], {brand='all',origin='all',query=''}: {brand?:string;origin?:string;query?:string}) {
   const terms = normalize(query).trim().split(/\s+/).filter(Boolean);

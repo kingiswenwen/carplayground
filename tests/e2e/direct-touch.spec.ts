@@ -1,3 +1,4 @@
+import {childCarName} from '../../src/domain/showroom-labels';
 import {test,expect} from '@playwright/test';
 import {vehicleModels} from '../../src/domain/vehicle-models';
 import {content} from '../../src/domain/content';
@@ -15,7 +16,7 @@ test('立体车库支持品牌筛选、连续滚动与对应模型默认打开 @
  const ferraris=content.cars.filter(car=>car.brand==='Ferrari'&&modelIds.has(car.id));
  await page.getByRole('combobox',{name:'按汽车品牌筛选'}).click();await page.getByRole('option',{name:'法拉利',exact:true}).click();
  await expect(page.locator('.car-gallery-card')).toHaveCount(ferraris.length);
- await expect(page.locator('.car-gallery-card .garage-car-name')).toHaveText(ferraris.map(car=>car.name));
+ await expect(page.locator('.car-gallery-card .garage-car-name')).toHaveText(ferraris.map(childCarName));
  await page.goto('/#/cars/CAR135');await expect(page.locator('.vehicle-webgl[data-ready=true]')).toHaveAttribute('data-car','CAR135',{timeout:45000});
  await page.goto('/#/cars/CAR03');await expect(page.locator('.vehicle-webgl[data-ready=true]')).toHaveAttribute('data-car','CAR03',{timeout:45000});
  await expect(page.getByRole('region',{name:'车型详情'})).toContainText('尾翼');

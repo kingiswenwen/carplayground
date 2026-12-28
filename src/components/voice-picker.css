@@ -78,3 +78,9 @@
     width: 13px;
   }
 }
+.town-volume {
+  display:flex;align-items:center;justify-content:center;gap:8px;flex:1 0 100%;
+  min-height:38px;color:#174756;font-weight:800;font-size:15px;
+}
+.town-volume input {width:min(40vw,172px);min-width:75px;min-height:30px;accent-color:#137062;cursor:pointer}
+.town-volume output {min-width:44px;font-variant-numeric:tabular-nums}

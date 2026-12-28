@@ -33,7 +33,7 @@ function assertTextSize(text:string){
 }
 const iso=z.string().datetime();const id=z.string().min(1).max(100);
 const carId=z.enum(historicalCarIds as [string,...string[]]);
-const settingsSchema=z.object({id:z.literal('default'),sound:z.boolean(),voice:z.enum(voiceOptions).optional(),narrator:z.enum(narrators).optional(),fixedVoice:z.boolean().optional(),difficulty:z.enum(['gentle','explore']),contentLevel:z.enum(['starter','discover']).optional(),simple:z.boolean()});
+const settingsSchema=z.object({id:z.literal('default'),sound:z.boolean(),volume:z.number().int().min(0).max(100).optional(),voice:z.enum(voiceOptions).optional(),narrator:z.enum(narrators).optional(),fixedVoice:z.boolean().optional(),difficulty:z.enum(['gentle','explore']),contentLevel:z.enum(['starter','discover']).optional(),simple:z.boolean()});
 const mark=z.object({x:z.number().min(0).max(1),y:z.number().min(0).max(1),color:z.string().regex(/^#[a-fA-F0-9]{6}$/),shape:z.enum(['flower','star','leaf','sun','circle','stripe','zigzag']),art:z.enum(['paper-sticker','showroom-prop']).optional()});
 const storyProgressSchema = z.object({
   storyId: z.string().regex(storyIdPattern), version: z.literal(1), frame: z.number().int().min(0).max(3),

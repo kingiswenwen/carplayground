@@ -1,3 +1,4 @@
+import {readerTitles} from '../../domain/reader';
 import {cancelLabel} from '../../services/town-speech';
 import {FinishBadge} from '../../components/FinishBadge';
 import {finishCue} from '../../domain/scene-voice';
@@ -46,6 +47,7 @@ import {
   X,
   Images,
   TriangleAlert,
+  Sparkles,
 } from 'lucide-react';
 import {ParentGate} from '../../components/ParentGate';
 import {getActivity} from '../../domain/content';
@@ -190,6 +192,12 @@ function Visit({
     [family, setFamily] = useState(false),
     [note, say] = useState('');
   const [result, complete] = useState('');
+  const [washPhase, setWashPhase] = useState<'soap'|'rinse'|'cloth'|'drying'|'done'>('soap');
+  const rinseDone = id === 'H03' && (washPhase === 'cloth' || washPhase === 'drying');
+  const dryControl = useTouchButton(() => instance.current?.dryCar?.());
+  useEffect(() => {
+    if (id === 'H03' && washPhase === 'cloth' && ready && !paused) audio.label('点毛巾，把小车擦干。');
+  }, [id, washPhase, ready, paused]);
   const [shot] = useState(newSessionId);
   const [artSaved, keep] = useState(false);
   const journal = useRef<ReturnType<typeof useLearningSession> | null>(null);
@@ -205,8 +213,7 @@ function Visit({
   const relayHome = '#/stories/relay';
   const [station] = useState(() => relay && storyPlay ? stationNumberFor(storyPlay.choice.id) : 0);
   const nextPage = relay ? relayHome : continueHref;
-  const nextLabel = relay ? relayNext(station) : '继续故事 · 看第 4 幕';
-  const chapter = relay ? `故事接龙 · 第 ${station} / 3 站` : `${storyPlay?.book.title} · 第 3 / 4 幕`;
+  const chapter = relay ? `故事接龙 · 第 ${station} / 3 站` : storyPlay ? `第 3 / 4 幕 · ${readerTitles(storyPlay.book, storyPlay.choice)[2]}` : '';
   const saveResult = (world: World, photo = false) => {
     if (!storyPlay || !isStop(storyPlay.choice.id) || !world.finished || leavingDirty.current) return;
     const moment = {stop: storyPlay.choice.id, fact: world.fact, photo: photo ? world.postcard() : undefined};
@@ -241,7 +248,7 @@ function Visit({
   const leavingDirty = useRef(false),
     revision = useRef(0);
   const [leave, confirmLeave] = useState<{proceed: () => void; stay: () => void}>();
-  const prompt = question(id, storyPlay?.book.id);
+  const prompt = storyPlay && id === 'E03' ? 'crossing' : question(id, storyPlay?.book.id);
   const [cue, setCue] = useState<SpokenCue | undefined>(prompt);
   useEffect(() => {
     if ((id !== 'creek' && id !== 'draw') || !note) return;
@@ -262,7 +269,7 @@ function Visit({
       w.events.get(gardenStep)?.button.click();
     }
   });
-  const repeatClue = useSpokenClue(cue, ready && !error && !paused && !leave && settings.sound);
+  const repeatClue = useSpokenClue(cue, ready && !rinseDone && !error && !paused && !leave && settings.sound);
   const hold = useRef<ReturnType<typeof setTimeout>>(undefined);
   const modal = useRef<HTMLDialogElement>(null);
   const pause = () => {
@@ -365,6 +372,7 @@ function Visit({
           clues: showClues,
           trials: showTrials,
           coach: setCue,
+          washPhase: setWashPhase,
           done: (msg) => {
             if (!live) return;
             saveValue('flag/' + (id === 'draw' ? 'creek' : id), true);
@@ -538,7 +546,7 @@ function Visit({
         />
       )}
       {ready && id !== 'welcome' && (
-        <button className="valley-disc valley-pause" type="button" aria-label="暂停" {...pauseControl}>
+        <button className="valley-disc valley-pause" data-short="暂停" type="button" aria-label="暂停" {...pauseControl}>
           <Pause />
         </button>
       )}
@@ -548,7 +556,7 @@ function Visit({
       {ready && id !== 'welcome' && (
         <button
           type="button"
-          className="valley-disc valley-view"
+          className="valley-disc valley-view" data-short={looking ? "复位" : id === "trail" ? "驾驶" : "视角"}
           aria-pressed={looking}
           aria-label={looking ? '还原游戏视角' : id === 'trail' ? '进入跟车驾驶' : '换个角度看'}
           onClick={() => {
@@ -562,7 +570,7 @@ function Visit({
       )}
       {ready && id === 'atlas' && (
         <a
-          className="valley-disc atlas-return"
+          className="valley-disc atlas-return" data-short="返回"
           aria-label={route.includes('area=') ? '回到全岛' : '回到开场'}
           href={href(route.includes('area=') ? 'atlas' : 'welcome', trip.model)}
           data-town-back
@@ -578,7 +586,7 @@ function Visit({
       {ready && id === 'atlas' && cue && !error && (
         <button
           type="button"
-          className="valley-disc map-listen"
+          className="valley-disc map-listen" data-short="听提示"
           aria-label={settings.sound ? "听听这里怎么玩" : "声音已关，听听这里怎么玩"}
           onClick={repeatClue}
         >
@@ -586,12 +594,13 @@ function Visit({
         </button>
       )}
       {ready && cue && id !== 'atlas' && id !== 'welcome' && !error && (
-        <button type="button" className="valley-question" onClick={repeatClue}>
+        <button type="button" className="valley-question" onClick={rinseDone ? () => audio.label('点毛巾，把小车擦干。') : repeatClue}>
+          {id === 'H03' && !continuable && <span className="wash-progress">{washPhase === 'soap' ? '1 / 3　海绵起泡' : washPhase === 'rinse' ? '2 / 3　花洒冲洗' : '3 / 3　毛巾擦干'}</span>}
           {storyPlay && <span className="story-game-step">{chapter}{continuable && ' · 已完成'}</span>}
           {settings.sound ? <Volume2 size={19} /> : <VolumeX size={19} />}
           {clues.length > 0 && <Clues items={clues} />}
           <span className="town-phrase">
-            {note === lines.wheelMiss ? note : cue === 'forkRoad' ? '推车去桥边、车库，或点地图' : lines[cue]}
+            {rinseDone ? (washPhase === 'cloth' ? '冲好啦，点毛巾擦干小车。' : '正在擦干小车…') : note === lines.wheelMiss ? note : cue === 'forkRoad' ? '推车去桥边、车库，或点地图' : lines[cue]}
           </span>
           {(!clues.length || id === 'creek' || id === 'draw') && note && note !== lines.wheelMiss && !lines[cue].includes(note) && <small>{note}</small>}
         </button>
@@ -610,6 +619,8 @@ function Visit({
           }}
         />
       )}
+      {ready && rinseDone && !error && <button type="button" className="story-garden-action wash-cloth"
+        disabled={washPhase === 'drying'} {...dryControl}><Sparkles />{washPhase === 'cloth' ? '毛巾擦干' : '擦干中…'}</button>}
       {seedAction && !error && (
         <button type="button" className="story-garden-action" {...gardenControl}>
           {seedAction} <ArrowRight size={20} />
@@ -638,7 +649,7 @@ function Visit({
           }}>
           {storyPlay ? <>
             <BookOpen aria-hidden="true" />
-            {nextLabel}
+            <span>{relay ? relayNext(station) : <>继续故事<small>看第 4 幕</small></>}</span>
           </> : next ? <><Token kind="go" /><span>下一站<small>{tickets[next].title}</small></span></> :
             <><Token kind="map" />回地图</>}
           <ArrowRight aria-hidden="true" />

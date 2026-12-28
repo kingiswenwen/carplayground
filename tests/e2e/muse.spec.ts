@@ -23,7 +23,7 @@ async function checkLayout(items: Locator, count: number, full = false) {
   expect(result).toEqual(Array(count).fill(true));
 }
 
-test('静音时不请求绘本音频，试听开启声音并优先播放所选讲述人', async ({page}) => {
+test('静音选择讲述人不发声，显式开声后可以试听', async ({page}) => {
   const clips: string[] = [];
   page.on('request', request => {
     if (request.url().includes('.mp3')) clips.push(request.url());
@@ -33,8 +33,12 @@ test('静音时不请求绘本音频，试听开启声音并优先播放所选�
   await expect(page.locator('.audio-notice')).toContainText('声音已关');
   expect(clips).toEqual([]);
   await page.getByRole('button', {name:'薇薇'}).click();
+  await expect(page.locator('.voices-sound')).toHaveText('声音关');
+  expect(clips).toEqual([]);
+  await page.locator('.voices-sound').click();
   await expect(page.locator('.voices-sound')).toHaveText('声音开');
-  await expect.poll(() => clips[0]).toContain('preview-Vivian');
+  await page.getByRole('button', {name:'薇薇'}).click();
+  await expect.poll(() => clips.some(id=>id.includes('preview-Vivian'))).toBe(true);
   await page.locator('.voices-sound').click();
   await expect(page.locator('.voices-sound')).toHaveText('声音关');
   await expect(page.locator('.storybook-spread')).toBeVisible();
@@ -104,6 +108,8 @@ test('竖屏开场图标有文字，试听后的声音状态跨入口保留', as
   await checkLayout(captions, 5);
   await page.getByRole('link', {name:'故事绘本和故事接龙'}).click();
   await page.getByRole('button', {name:'薇薇'}).click();
+  await expect(page.locator('.voices-sound')).toHaveText('声音关');
+  await page.locator('.voices-sound').click();
   await page.getByRole('link', {name:'回到小镇'}).click();
   await expect(page.locator('.valley[data-ready=true]')).toBeVisible({timeout:45000});
   await expect(page.locator('.harbour-end')).toHaveAttribute('aria-pressed','true');
@@ -136,6 +142,7 @@ test('小镇、地图、展厅和车卡都显示当前声音状态', async ({pag
   await expect(page.locator('.fleet-listen .lucide-volume-x')).toHaveCount(68);
   await page.goto('/#/stories');
   await page.getByRole('button',{name:'薇薇'}).click();
+  await page.locator('.voices-sound').click();
   await page.getByRole('link',{name:'回到小镇'}).click();
   await page.getByRole('button',{name:'出发去小镇'}).click({timeout:45000});
   await expect(page.locator('.valley-question .lucide-volume-2')).toBeVisible({timeout:45000});

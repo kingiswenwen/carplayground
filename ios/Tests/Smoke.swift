@@ -193,7 +193,8 @@ final class GameCheck: XCTestCase {
       try tap(shower)
       sleep(1)
     }
-    _ = try find("海绵擦过的十二处都冲干净了")
+    try tap("毛巾擦干")
+    _ = try find("小车冲干净，也擦干了")
     shot("clean")
     try tap(pause)
     try tap("回到小镇")

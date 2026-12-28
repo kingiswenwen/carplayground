@@ -93,6 +93,9 @@ export async function washJourney(page: Page) {
         .toBeLessThan(9);
     }
   }
+  await completed(page, false);
+  await page.getByRole('button',{name:'毛巾擦干',exact:true}).click();
+  await state(page, {dry:true});
   await completed(page);
 }
 

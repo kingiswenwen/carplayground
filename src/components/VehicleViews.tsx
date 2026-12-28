@@ -1,3 +1,4 @@
+import {warmModel} from '../three/showroom-request';
 import {entryPage} from './entryPage';
 import {useEffect, useLayoutEffect, useRef, useState, type ReactNode} from 'react';
 import {
@@ -50,7 +51,7 @@ function StepButton({by, step}: {by: -1 | 1; step: (offset: number) => void}) {
     <button
       type="button"
       className={'wheel-key ' + (by > 0 ? 'tour-next' : 'tour-prev')}
-      aria-label={by > 0 ? '下一辆车' : '上一辆车'}
+      data-short={by > 0 ? '下一辆' : '上一辆'} aria-label={by > 0 ? '下一辆车' : '上一辆车'}
       {...triggers}
     >
       {by > 0 ? <ChevronsRight /> : <ChevronsLeft />}
@@ -130,12 +131,11 @@ export function VehicleViews({carId, children, choose, order, openPicker}: Viewe
   // Paint the poster before allocating a WebGL context. A quick back gesture
   // can then cancel the studio without tearing down a half-built renderer.
   const [mountStudio, setMountStudio] = useState(false);
+  useLayoutEffect(() => {
+    if (!mountStudio && spec) return warmModel(carId);
+  }, [carId, spec]);
   useEffect(() => {
-    let frame = requestAnimationFrame(() => {
-      frame = requestAnimationFrame(() => {
-        frame = requestAnimationFrame(() => setMountStudio(true));
-      });
-    });
+    const frame = requestAnimationFrame(() => setMountStudio(true));
     return () => cancelAnimationFrame(frame);
   }, []);
   const [readyCar, setReadyCar] = useState('');

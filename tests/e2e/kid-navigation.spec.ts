@@ -41,6 +41,7 @@ test('首次开声，点岛和子关报名字，停车庆祝后回地图插旗',
   await scene(page,'atlas');
   await expect(page.locator('[data-action=visit-M01] .map-flag')).toBeVisible();
   await page.locator('[data-action=visit-M01]').tap();
+  await state(page,{area:'garage'});
   await expect(page.locator('[data-action=visit-E01] .map-flag')).toBeVisible();
   await page.goto('/#/explore');
   await scene(page,'welcome');

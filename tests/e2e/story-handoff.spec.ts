@@ -22,13 +22,14 @@ async function garden(page: Page) {
   await expect(page.locator(".activity-next")).toHaveCount(0);
   await expect(next).toContainText('看第 4 幕',{timeout:45000});
   await expect(next).toBeInViewport({ratio:1});
+  expect((await next.boundingBox())!.height).toBeLessThan(96);
   return next;
 }
 
 async function ending(page: Page) {
   await expect(page.locator('.picture-story')).toHaveAttribute('data-frame','3');
   await expect(page.locator('.picture-story')).toHaveAttribute('data-choice','backpack');
-  await expect(page.locator('.storybook-narrative')).toContainText('花开了');
+  await expect(page.locator('.storybook-narrative')).toContainText('长出了一朵花');
   await expect(page.locator('.chapter-progress')).toContainText('第 4 / 4 幕');
 }
 
@@ -61,7 +62,7 @@ test('花圃完成后刷新仍能一键进入对应结局，接龙中途恢复�
   await page.locator('.ride-resume').tap();
   await expect(step).toContainText('第 2 / 3 站',{timeout:75000});
   for (const i of [1,2,3]) await play(page,'让第'+i+'只小鸭过街');
-  await expect(page.locator('.town-phrase')).toContainText('Go！',{timeout:30000});
+  await expect(page.locator('.town-phrase')).toContainText('轮到谁走',{timeout:30000});
   await play(page,'让第1辆车过街');
   await expect(next).toContainText('下一幕 · 去第 3 站',{timeout:45000});
   await next.tap();
@@ -152,7 +153,7 @@ test('新接龙先讲一幕，刷新保留首站、换组和完成后的下一�
   await expect(page.locator('.ride-resume')).toBeInViewport({ratio:1});
   await page.locator('.ride-resume').tap();
   for (const i of [1,2,3]) await play(page,'让第'+i+'只小鸭过街');
-  await expect(page.locator('.town-phrase')).toContainText('Go！',{timeout:30000});
+  await expect(page.locator('.town-phrase')).toContainText('轮到谁走',{timeout:30000});
   await play(page,'让第1辆车过街');
   const next=page.getByRole('link',{name:'下一幕 · 去第 2 站'});
   await expect(next).toBeInViewport({ratio:1,timeout:45000});

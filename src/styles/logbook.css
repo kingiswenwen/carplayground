@@ -541,3 +541,12 @@
   }
   .storybook-reader .chapter-progress strong {padding: 4px 10px}
 }
+.flower-vase {text-align:center;margin:14px 0}
+.flower-vase button {display:inline-flex;align-items:center;justify-content:center;gap:5px;background:#ffebb4;border:2px solid #a56830;border-radius:18px;min-height:44px;padding:6px 12px;color:#613211;font-weight:800}
+.flower-vase .flower-open {background:#235c4f;color:white;border-color:#e8f6ca;padding:8px 20px}
+.flower-work {display:grid;justify-items:center;padding:12px 6px;gap:10px;background:#f8e6bd;border-radius:20px;margin:6px 0;color:#2c4b39}
+.flower-work>svg {width:min(95%,300px);background:#fff8df;border-radius:12px}
+.flower-work>div {display:flex;gap:6px}
+.flower-work>div button {flex-direction:column;padding:5px 8px;font-size:14px}
+.flower-work>div svg {width:37px}
+.flower-work button:disabled {opacity:.55}

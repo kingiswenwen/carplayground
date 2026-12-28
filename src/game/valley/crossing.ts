@@ -105,7 +105,7 @@ export async function crossing(w: World) {
   };
   report();
   const cueForCrossing = () =>
-    crossingCue(parade, w.id === 'E03', walks.filter((v) => v === 1).length, count);
+    crossingCue(parade, w.id === 'E03' && !w.story, walks.filter((v) => v === 1).length, count);
   w.cb.coach(cueForCrossing());
   const active = () => fleet[selected];
   const limit = () => (clear ? end : -1.962 - active().reach);
@@ -140,7 +140,7 @@ export async function crossing(w: World) {
     if (arriving) return;
     if (!clear && abs(x - limit()) < 0.094) {
       bump(w, active());
-      w.cb.coach(w.id === 'E03' ? 'wordStop' : 'redLight');
+      w.cb.coach(w.id === 'E03' && !w.story ? 'wordStop' : 'redLight');
       return;
     }
     goal = limit();
@@ -281,7 +281,7 @@ export async function crossing(w: World) {
     }
     if (!clear && x >= limit() - 0.055 && !waiting) {
       waiting = true;
-      w.cb.coach(w.id === 'E03' ? 'wordStop' : 'redLight');
+      w.cb.coach(w.id === 'E03' && !w.story ? 'wordStop' : 'redLight');
       w.say('小车停在白线前');
       w.cb.ring('stop');
     }

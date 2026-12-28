@@ -6,7 +6,7 @@ import type { ActivityId } from '../domain/content';
 import type {Voice} from '../domain/voice-lines';
 // Historical stage values remain valid when reading or restoring old records.
 type ContentLevel = 'starter' | 'discover';
-export type Settings={id:'default';sound:boolean;voice?:Voice;narrator?:Narrator;fixedVoice?:boolean;difficulty:'gentle'|'explore';contentLevel?:ContentLevel;simple:boolean};
+export type Settings={id:'default';sound:boolean;volume?:number;voice?:Voice;narrator?:Narrator;fixedVoice?:boolean;difficulty:'gentle'|'explore';contentLevel?:ContentLevel;simple:boolean};
 export type SessionRecord={id:string;toy?:ToyId;book?:string;activityId:ActivityId;activityVersion:number;contentReleaseId:string;carIds:string[];difficulty:string;contentLevel?:ContentLevel;locale:'zh-CN';audioEnabled:boolean;startedAt:string;endedAt?:string;state:'playing'|'completed'|'participated'|'exited';hints:number;durationMs:number;summary?:string};
 export type Mark={x:number;y:number;color:string;shape:'flower'|'star'|'leaf'|'sun'|'circle'|'stripe'|'zigzag';art?:'paper-sticker'|'showroom-prop'};
 export type Creation={id:string;kind:'poster'|'tracks';carId:string;background:string;caption:string;proof?:string;truck?:boolean;marks:Mark[];createdAt:string;version:1};

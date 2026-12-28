@@ -568,6 +568,8 @@ test('在工具架上连续轻触四次，海绵和花洒都按顺序处理四�
   await expect(page.locator('.valley-play')).toHaveAttribute('data-viewport', '760x400', {timeout: 60000});
   await tap(page, 'turn');
   await fourTaps('shower');
-  await state(page, {foam: 0, clean: 12});
+  await state(page, {foam: 0, clean: 12, dry:false});
+  await page.getByRole('button',{name:'毛巾擦干',exact:true}).click();
+  await state(page,{dry:true});
   await completed(page);
 });

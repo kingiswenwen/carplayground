@@ -1,3 +1,4 @@
+import {gameVolume} from '../../services/audio';
 import file from './assets/toys.mp3';
 // Offsets into a recorded foley sheet. The original preferences also apply to
 // the diorama. No background player and no audio until the first gesture.
@@ -57,7 +58,7 @@ export class Foley {
         const source = session.createBufferSource(),
           gain = session.createGain();
         source.buffer = blob;
-        gain.gain.value = volume;
+        gain.gain.value = volume * gameVolume();
         source.connect(gain);
         gain.connect(session.destination);
         this.active.add(source);

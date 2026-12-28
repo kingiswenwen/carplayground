@@ -123,6 +123,7 @@ test('旧的音色偏好能迁移到新绘本，独立的讲述人选择可以�
   await page.getByRole('combobox', {name: '车名和兼容版音色'}).selectOption('female');
   await page.goto('/#/stories/ST01');
   await verifyPlayback('听这一幕', /ST01-0-Serena(?:-[\w-]{8})?\.mp3$/);
+  await page.getByRole('banner').getByRole('button',{name:'开启声音'}).click();
   await verifyPlayback('薇薇', /preview-Vivian(?:-[\w-]+)?\.mp3$/);
   await page.reload();
   await expect(page.getByRole('button',{name:'薇薇',exact:true})).toHaveAttribute('aria-pressed','true');

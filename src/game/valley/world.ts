@@ -18,6 +18,7 @@ export interface Callbacks {
   clues: (values: Clue[]) => void;
   coach: (cue: SpokenCue) => void;
   done: (note: string) => void;
+  washPhase: (phase: 'soap' | 'rinse' | 'cloth' | 'drying' | 'done') => void;
   say: (note: string) => void;
   go: (id: LocationId) => void;
   save: (a: Mark[], proof?: string) => Promise<boolean>;
@@ -129,6 +130,7 @@ export class World {
   private returnedToBook = false;
   /** Some toys offer an optional second experiment after the first result. */
   experiment?: (choice: number) => void;
+  dryCar?: () => void;
   // A fact belongs to the particular playthrough, not to the storyboard.
   remember = (cue: Cue) => {
     this.fact ??= cue;
@@ -217,7 +219,8 @@ export class World {
   ) {
     // Software rasterizers can queue seconds of background frames ahead of
     // the next pointer event. Navigation scenes only need redraws on changes.
-    this.onDemand = r.weak && (id === 'welcome' || id === 'fork' || id === 'atlas');
+    this.onDemand = (r.weak && (id === 'welcome' || id === 'atlas')) ||
+      ((r.weak || r.portable) && ['fork', 'H03', 'creek', 'draw'].includes(id));
     this.quiet = this.onDemand || matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.gpu = r.gpu;
     this.canvas = r.gpu.domElement;
@@ -236,8 +239,8 @@ export class World {
     this.scene.environmentIntensity = 0.44;
     const night = id === 'S02' || id === 'L03';
     field(k, this.scene, night, id === 'atlas');
-    k.sun.castShadow = !r.recovery && !(r.weak && (id === 'fork' || id === 'atlas'));
-    k.sun.shadow.mapSize.setScalar(r.weak || k.miniature || id === 'fork' ? 1024 : r.portable ? 1536 : 2048);
+    k.sun.castShadow = !r.weak;
+    k.sun.shadow.mapSize.setScalar(r.weak || k.miniature || this.onDemand || id === 'fork' ? 1024 : r.portable ? 1536 : 2048);
     Object.assign(k.sun.shadow.camera, {left: -11.4, right: 11.4, top: 10, bottom: -10, near: 0.2, far: 55});
     k.sun.shadow.normalBias = 0.012;
     k.sun.shadow.bias = -0.00017;
@@ -418,6 +421,16 @@ export class World {
   };
   bind = (input: Handle) => {
     const button = document.createElement('button');
+    const labels: Record<string, string> = {
+      sponge:'海绵', shower:'花洒', turn:'转车', wheel:'转红轮', river:'小桥', garage:'停车', map:'地图',
+    };
+    if (labels[input.id] && ['fork','H03','creek','draw'].includes(this.id)) {
+      button.dataset.caption = labels[input.id];
+      const label = document.createElement('span');
+      label.className = 'tool-word';
+      label.textContent = labels[input.id];
+      button.append(label);
+    }
     button.type = 'button';
     button.dataset.action = input.id;
     button.setAttribute('aria-label', input.label);
@@ -512,6 +525,15 @@ export class World {
         const {x, y} = target.pixel;
         const distance = Math.hypot(p.x - x - target.offset, p.y - y - target.offset);
         if (distance < (id === 'driver' ? 30 : target.offset)) return target;
+      }
+    }
+    if (this.id === 'H03' || this.id === 'creek' || this.id === 'draw') {
+      // A direct tool hit needs no traversal of the vehicle and scenery meshes.
+      for (const id of ['sponge','shower','turn','wheel']) {
+        const item = this.events.get(id);
+        if (!item?.pixel || item.button.hidden || !this.active(item)) continue;
+        const {x,y} = item.pixel;
+        if (Math.hypot(p.x-x-item.offset, p.y-y-item.offset) < Math.min(item.offset,24)) return item;
       }
     }
     this.scene.updateMatrixWorld();
@@ -624,11 +646,11 @@ export class World {
     const pixels = this.r.recovery
       ? 580000
       : this.r.weak
-        ? (this.onDemand ? 400000 : 780000)
+        ? (this.onDemand ? 280000 : 460000)
         : this.k.miniature
           ? 1220000
           : this.r.portable
-            ? 1740000
+            ? (this.onDemand ? 975000 : 1740000)
             : 2590000;
     const dpr = min(devicePixelRatio || 1, this.r.weak ? 1 : 2, Math.sqrt(pixels / (w * h))) * this.quality;
     this.gpu.setPixelRatio(dpr);
@@ -794,6 +816,11 @@ export class World {
     if (this.disposed || this.asleep || this.paused) return;
     const elapsed = (now - this.last) * 0.001;
     const slow = !this.grab && this.time - this.changedAt > 0.9 && this.idle > 1.25;
+    // Let the graphics queue drain, but wake at once for real input.
+    if (this.onDemand && !this.first && !this.grab && !this.updated && slow && elapsed < 0.135) {
+      this.wake();
+      return;
+    }
     if (
       !this.first &&
       !this.updated &&
@@ -817,14 +844,14 @@ export class World {
         for (const fn of this.beforeDraw) fn();
         const gpu = this.gpu;
         const refreshShadow = this.first || (this.dirtyShadow &&
-          (this.id !== 'fork' || !this.grab || now - this.shadowAt >= 66));
+          (!this.onDemand || now - this.shadowAt >= 80 || slow));
         gpu.shadowMap.needsUpdate = refreshShadow;
         if (refreshShadow) {
           this.shadowAt = now;
           this.dirtyShadow = false;
         }
         const info =
-          this.r.lens && this.quality > 0.73 && !this.k.miniature
+          this.r.lens && !this.onDemand && this.quality > 0.73 && !this.k.miniature
             ? this.r.lens.render(this.scene, this.camera, this.camCurrent![0], this.aperture)
             : (gpu.render(this.scene, this.camera), gpu.info.render);
         this.updated = false;

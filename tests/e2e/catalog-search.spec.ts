@@ -16,7 +16,7 @@ for(const width of [320,768,1440])test(`世界车库在 ${width}px 可搜索、�
  await expect(page.getByRole('button',{name:'下一组小车'})).toHaveCount(0);
  await page.getByRole('button',{name:'清除筛选',exact:true}).click();await expect(cards).toHaveCount(vehicleModels.length);
  await expect(query).toHaveValue('');await expect(page.getByRole('combobox',{name:'按品牌发源地筛选'})).toHaveText('世界各地');
- await query.fill('mercedes amg gt coupe');await expect(cards).toHaveCount(1);await expect(cards.first()).toContainText('GT Coupé');
+ await query.fill('mercedes amg gt coupe');await expect(cards).toHaveCount(1);await expect(cards.first()).toContainText('奔驰 双门跑车');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
 
@@ -50,12 +50,12 @@ test('窄屏一键找新车，组合搜索后可恢复整个车库',async({page}
  await toggle.click();
  await expect(toggle).toHaveAttribute('aria-pressed','true');
  await expect(results).toContainText('12 款可选车型');
- await expect(cards.first()).toContainText('Bonneville');
+ await expect(cards.first()).toContainText('经典双门车');
  await cards.last().scrollIntoViewIfNeeded();
  await page.getByRole('searchbox',{name:'查找车型或品牌'}).fill('庞蒂亚克 Bonneville');
  await expect(cards).toHaveCount(1);
  await expect(page.locator('.garage-pager')).toHaveCount(0);
- await cards.filter({hasText:'Bonneville'}).click();
+ await cards.filter({hasText:'经典双门车'}).click();
  await expect(page.locator('.vehicle-views')).toHaveAttribute('data-car','CAR340');
  await expect(page.getByRole('button',{name:'听车身类型：双门轿跑车'})).toBeVisible();
  await expect(page.getByRole('link',{name:'带它去洗车',exact:true})).toHaveAttribute('href','#/play/H03?car=CAR340');

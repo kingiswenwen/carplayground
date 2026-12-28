@@ -85,7 +85,7 @@ export function Parent({settings,update,storageFailed,reload}:{settings:Settings
    <span>内容 {releaseInfo.contentReleaseId}</span>
    <span>{releaseInfo.appReleaseId === 'local-development' ? '本地构建' : '发布编号 ' + releaseInfo.appReleaseId}</span>
  </div></div></div>{storageFailed&&<div role="alert" className="storage-warning">本次记录暂时无法保存。玩法仍可使用，关闭后可能无法恢复；请检查浏览器存储权限或空间。</div>}
- <div className="parent-grid"><section className="parent-card"><h2>体验设置</h2><label className="setting-row"><span>声音引导<small>绘本、游戏和车名共用这套设置</small></span><input type="checkbox" checked={settings.sound} onChange={e=>update({sound:e.target.checked})}/></label><h3>小镇讲述人</h3><p>点名字试听。绘本、游戏、车名和车身类型默认使用同一个声音，选择保存在这台设备上。</p><VoicePicker settings={settings} change={update} hideSound/>
+ <div className="parent-grid"><section className="parent-card"><h2>体验设置</h2><label className="setting-row"><span>声音引导<small>绘本、游戏和车名共用这套设置</small></span><input type="checkbox" checked={settings.sound} onChange={e=>update({sound:e.target.checked})}/></label><h3>小镇讲述人</h3><p>静音时点名字只切换讲述人，开声后可试听。绘本、游戏、车名和车身类型默认使用同一个声音，选择保存在这台设备上。</p><VoicePicker settings={settings} change={update} hideSound/>
  <label className="setting-row" style={{flexWrap:'wrap',gap:8}}>
    <span>车名和兼容版音色<small>兼容版会按讲述人切换原来的男声或女声</small></span>
    <select style={{minHeight:48,maxWidth:'100%'}} aria-label="车名和兼容版音色"
