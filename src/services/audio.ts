@@ -18,6 +18,8 @@ function resolveVoice(id: string) {
 }
 
 let enabled = false;
+let level = 1;
+export const gameVolume = () => level;
 let previewing = false;
 let voice: Voice = 'female';
 let narrator: Narrator = narratorFor({voice});
@@ -47,7 +49,7 @@ async function playSequence(
   const preceding = labelFinished();
   if (preceding) await preceding;
   if (requested) {
-    Howler.volume(1);
+    Howler.volume(level);
     void Howler.ctx?.resume().catch(() => {});
   }
   for (const [index, id] of ids.entries()) {
@@ -123,6 +125,11 @@ export const audio = {
     voice = value;
     this.stop();
   },
+  setVolume(percent: number) {
+    level = Math.max(0, Math.min(100, percent)) / 100;
+    Howler.volume(level);
+    if (level === 0) cancelLabel();
+  },
   setEnabled(value: boolean, unlock = false) {
     enabled = value;
     if (value && error) report('');
@@ -134,7 +141,7 @@ export const audio = {
     if (!unlock) return;
     // Initialize/resume in the original click handler, before hash navigation
     // or async loading can leave Safari's user-gesture task.
-    Howler.volume(1);
+    Howler.volume(level);
     const token = generation;
     void Howler.ctx?.resume().catch(() => {
       if (enabled && token === generation) report('点“重听”再开启声音。');
@@ -156,12 +163,12 @@ export const audio = {
   label(text: string) {
     if (!enabled || document.hidden) return;
     this.stop();
-    speakLabel(text);
+    if (level > 0) speakLabel(text, level);
   },
   prepareRequested() {
     if (!enabled) return;
     const token = generation;
-    Howler.volume(1);
+    Howler.volume(level);
     void Howler.ctx?.resume().catch(() => {
       if (token === generation) report('声音暂时没播放，点“重听”再试一次。');
     });

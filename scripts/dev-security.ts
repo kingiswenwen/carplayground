@@ -1,3 +1,4 @@
+import {visibleAsset} from '../content/showroom.mjs';
 import { realpathSync } from 'node:fs';
 import path from 'node:path';
 import type { Connect, Plugin } from 'vite';
@@ -7,7 +8,7 @@ import type { Connect, Plugin } from 'vite';
 const contentFiles = new Set([
   'r3.json', 'story-books.json', 'talk.json', 'dialogue.json', 'expeditions.json', 'picture-clues.json', 'story-links.json', 'vehicle-identities.json', 'retired-car-previews.json',
   'vehicle-models.json', 'vehicle-profiles.json', 'vehicle-talk.json', 'photo-sources.json', 'photo-view-sources.json',
-  'miniature-town.json',
+  'miniature-town.json', 'showroom.mjs', 'vehicle-review.json',
   'viewer-paints.json', // Public, model-material selections for the viewer only.
 ]);
 const moduleExtension = /\.(?:[cm]?js|[cm]?ts|jsx|tsx|css|wasm)$/i;
@@ -48,6 +49,7 @@ function allowedRelative(relative: string, preview: boolean): boolean {
   const dependency = !preview && relative.startsWith('node_modules/');
   if (isPrivate(relative, dependency)) return false;
   if (relative === 'index.html') return true;
+  if (/^(?:public\/)?media\//.test(relative) && !visibleAsset(relative)) return false;
   if (preview) return /^(?:assets|media|references)\//.test(relative) &&
     (mediaExtension.test(relative) || /\.(?:js|css)$/.test(relative) || relative.endsWith('.parts.json'));
   if (relative === 'package.json') return true; // content-schema imports the app version.

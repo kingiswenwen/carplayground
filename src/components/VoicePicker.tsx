@@ -18,7 +18,11 @@ export function VoicePicker({settings, change, hideSound}: VoiceProps & {hideSou
       audio.stop();
       return;
     }
-    change({narrator: speaker, sound: true});
+    change({narrator: speaker});
+    if (!settings.sound) {
+      sampling(undefined);
+      return;
+    }
     sampling(speaker);
     try {
       await audio.playRequested('talk-preview');
@@ -34,13 +38,18 @@ export function VoicePicker({settings, change, hideSound}: VoiceProps & {hideSou
           key={speaker}
           aria-pressed={current === speaker}
           aria-label={nameOf[speaker]}
-          title={(settings.sound ? '试听' : '开启声音并试听') + nameOf[speaker]}
+          title={(settings.sound ? '试听' : '静音选择') + nameOf[speaker]}
           onClick={() => void preview(speaker)}
         >
-          {sample === speaker ? <Pause size={17} /> : <Play size={17} />}
+          {sample === speaker ? <Pause size={17} /> : settings.sound ? <Play size={17} /> : current === speaker ? <span aria-hidden="true">✓</span> : null}
           {nameOf[speaker]}
         </button>
       ))}
+      {hideSound && <label className="town-volume">音量
+        <input type="range" min="0" max="100" step="5" aria-label="音量"
+          value={settings.volume ?? 100} onChange={e => change({volume: e.currentTarget.valueAsNumber})}/>
+        <output>{settings.volume ?? 100}%</output>
+      </label>}
       {!hideSound && <button className="voices-sound"
         type="button"
         aria-label={settings.sound ? '关闭声音' : '开启声音'}

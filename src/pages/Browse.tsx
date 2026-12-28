@@ -1,3 +1,4 @@
+import {childCarName} from '../domain/showroom-labels';
 import {vehicleTypeLine} from '../domain/voice-lines';
 import {vehicleClip} from '../domain/narrators';
 
@@ -95,7 +96,7 @@ function SpokenVehicleLabel({
         className={typeLabel ? 'vehicle-type-listen' : 'vehicle-secondary'}
         type="button"
         onClick={() => void toggle()}
-        aria-label={accessible}
+        aria-label={accessible} data-short={typeLabel ? undefined : active ? '停止' : '听车名'}
         aria-pressed={active}
       >
         {active ? <Pause aria-hidden="true" /> : sound ? <Volume2 aria-hidden="true" /> : <VolumeX aria-hidden="true" />}
@@ -116,7 +117,7 @@ function SpokenVehicleLabel({
 function VehicleTypeButton({car, useNarrator, sound}: {car: Car; useNarrator: boolean; sound: boolean}) {
   const name = vehicleProfiles.find((item) => item.id === car.id)!.bodyStyle;
   return (
-    <SpokenVehicleLabel sound={sound} clip={vehicleClip(vehicleTypeLine(name), useNarrator)} label={`听车身类型：${name}`} visible={name} typeLabel />
+    <SpokenVehicleLabel sound={sound} clip={vehicleClip(vehicleTypeLine(name), useNarrator)} label={`听车身类型：${name}`} visible={name.replace(/ *SUV/, '运动多用途车')} typeLabel />
   );
 }
 function VehicleProfile({
@@ -193,7 +194,7 @@ function FavoriteButton({
       type="button"
       onClick={toggleFavorite}
       disabled={!loaded || favoriteBusy}
-      aria-label={label}
+      aria-label={label} data-short={favorite ? "已收藏" : "收藏"}
       aria-pressed={favorite}
     >
       <Heart aria-hidden="true" />
@@ -332,7 +333,7 @@ export function Showroom({
   }, []);
   const preferred = new Set([
     ...favorites, ...recent,
-    'CAR279', 'CAR222', 'CAR206', 'CAR220', 'CAR192', 'CAR266', 'CAR218', 'CAR160',
+    'CAR216', 'CAR213', 'CAR163', 'CAR219', 'CAR171', 'CAR181', 'CAR217', 'CAR201',
   ]);
   const ranks = new Map([...preferred].map((key, index) => [key, index]));
   const rank = (key: string) => ranks.get(key) ?? preferred.size;
@@ -382,7 +383,7 @@ export function Showroom({
     preview.current?.querySelector<HTMLElement>('.showroom-picker-shortcut')?.focus({preventScroll: true});
   };
   const order = [originalToy, ...available.map((c) => c.id)];
-  const name = car?.name ?? '小镇皮卡';
+  const name = car ? childCarName(car) : '小镇皮卡';
   return (
     <div className={detail ? 'picture-detail motor-show' : 'picture-showroom motor-show'}>
       <div className="car-roundabout" ref={preview}>
@@ -391,13 +392,13 @@ export function Showroom({
             {car ? <SpokenVehicleLabel sound={sound} key={car.id} clip={vehicleClip(car.audio, useNarrator)} label="听车名" />
               : <SpokenVehicleLabel sound={sound} key="pickup" clip="talk-townTruck" label="听皮卡介绍"/>}
             <div>
-              <h1>{name}</h1>
+              <h1 title={car?.name}>{name}</h1>
               {car && <VehicleTypeButton sound={sound} key={car.id} car={car} useNarrator={useNarrator} />}
             </div>
             {car && (
               <button
                 type="button"
-                className="tour-fact"
+                className="tour-fact" data-short={profileOpen ? "关闭" : "详情"}
                 aria-label="车型详情"
                 aria-expanded={profileOpen}
                 aria-controls="showroom-vehicle-profile"
@@ -425,7 +426,7 @@ export function Showroom({
           )}
           {detail && (
             <a
-              className="wheel-key detail-back"
+              className="wheel-key detail-back" data-short="返回"
               data-town-back
               href={backToGarage ? '#/garage' : '#/cars'}
               aria-label={backToGarage ? '回车库' : '回到选车'}
@@ -449,7 +450,7 @@ export function Showroom({
         aria-label="挑选小车"
       >
         <div className="collection-banner">
-          <button className="wheel-key" type="button" aria-label="回到展台" onClick={closePicker}>
+          <button className="wheel-key" type="button" data-short="展台" aria-label="回到展台" onClick={closePicker}>
             <ChevronUp />
           </button>
           <span className="garage-count"><small>亲子看车</small>{vehicleModels.length} 款立体车</span>
@@ -459,7 +460,7 @@ export function Showroom({
             aria-pressed={newOnly}
             onClick={() => updateCatalogue({newOnly: !newOnly})}
           >
-            {newOnly ? <Check /> : <Sparkles />}只看新车
+            {newOnly ? <Check /> : <Sparkles />}新收录
           </button>
         </div>
         <div className="garage-filters">
@@ -480,7 +481,7 @@ export function Showroom({
               {value: 'all', label: '全部品牌'},
               ...brands.map((b) => ({
                 value: b,
-                label: available.find((c) => c.brand === b)?.zhBrand || b,
+                label: b === 'Mercedes-AMG' ? '奔驰性能车' : available.find((c) => c.brand === b)?.zhBrand || b,
                 keywords: b,
               })),
             ]}
@@ -507,14 +508,14 @@ export function Showroom({
           </button>)}
         </div>
         <div className="family-track">
-          {['货车', '皮卡', 'SUV', '电动', '敞篷', '跑车'].map((model) => (
+          {['掀背', '皮卡', 'SUV', '电动', '敞篷', '跑车'].map((model) => (
             <button
               type="button"
               key={model}
               aria-pressed={shape === model}
               onClick={() => updateCatalogue({shape: shape === model ? '' : model})}
             >
-              {model}
+              {model === "SUV" ? "越野" : model}
             </button>
           ))}
         </div>
@@ -539,10 +540,10 @@ export function Showroom({
                 }}
               >
                 <ModelBay id={c.id} />
-                <span className="garage-car-name">{c.name}</span>
+                <span className="garage-car-name">{childCarName(c)}</span>
                 {favorites.includes(c.id) && <Heart aria-hidden="true" />}
               </button>
-              <button className="fleet-listen" aria-label={'听车名 ' + c.name}
+              <button className="fleet-listen" data-short="听车名" aria-label={'听车名 ' + c.name}
                 onClick={() => void audio.playRequested(vehicleClip(c.audio, useNarrator))}>
                 {sound ? <Volume2 size={18} /> : <VolumeX size={18} />}
               </button>
@@ -669,7 +670,7 @@ export function Garage({
                 aria-label={`看看 ${getCar(id)?.name}`}
               >
                 <ModelBay id={id} />
-                <span className="boat-name">{getCar(id)?.model}</span>
+                <span className="boat-name">{getCar(id) && childCarName(getCar(id)!)}</span>
                 {!favorites.length && <Heart aria-hidden="true" />}
               </a>
             ))}

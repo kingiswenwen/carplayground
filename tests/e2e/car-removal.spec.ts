@@ -1,12 +1,12 @@
 import {test,expect} from '@playwright/test';
 
-const removed=['CAR02','CAR04','CAR16','CAR17','CAR20','CAR25','CAR19','CAR162','CAR190','CAR193','CAR42','CAR166','CAR176','CAR78'];
-test('选车目录保留200款，下架车型不再出现在搜索结果',async({page})=>{
+const removed=['CAR02','CAR04','CAR16','CAR17','CAR20','CAR25','CAR19','CAR162','CAR190','CAR193','CAR42','CAR166','CAR176','CAR78','CAR279','CAR282','CAR230','CAR11','CAR06'];
+test('选车目录保留68款，下架车型不再出现在搜索结果',async({page})=>{
  await page.goto('/#/cars');
- await expect(page.locator('.garage-count')).toContainText('200 款立体车');
+ await expect(page.locator('.garage-count')).toContainText('68 款立体车');
  await expect(page.locator('.garage-reference-switch')).toHaveCount(0);
  const search=page.getByRole('searchbox',{name:'查找车型或品牌'});
- for(const name of ['296 GTB','750S','MX-5 RF','F8 Tributo','Alpine A110','Nissan Z','Huracán','Karmann Ghia','Macan','Levante','Portofino','Peugeot 205','RS3 Sportback','Skyline GT-R']){
+ for(const name of ['296 GTB','750S','MX-5 RF','F8 Tributo','Alpine A110','Nissan Z','Huracán','Karmann Ghia','Macan','Levante','Portofino','Peugeot 205','RS3 Sportback','Skyline GT-R','SU7','宏光','好猫','Cybertruck','宝马 i8','R8 Coupé']){
   await search.fill(name);await expect(page.locator('.garage-paged .car-gallery-card')).toHaveCount(0);
  }
 });
@@ -28,7 +28,7 @@ test('旧收藏被过滤，旧海报保留文字图案并可导出，不重新�
  await page.evaluate(()=>new Promise<void>((resolve,reject)=>{
   const open=indexedDB.open('carplayground-local-v1');open.onerror=()=>reject(open.error);
   open.onsuccess=()=>{const db=open.result,tx=db.transaction(['favorites','creations'],'readwrite');
-   for(const carId of ['CAR02','CAR16','CAR83','CAR190','CAR42','CAR78'])tx.objectStore('favorites').put({carId,at:new Date().toISOString()});
+   for(const carId of ['CAR02','CAR16','CAR83','CAR190','CAR42','CAR78','CAR282','CAR279','CAR230'])tx.objectStore('favorites').put({carId,at:new Date().toISOString()});
    tx.objectStore('creations').put({id:'removed-vehicle-art',kind:'poster',carId:'CAR176',background:'#eef1d6',caption:'我的小星星',marks:[{x:.5,y:.5,color:'#367cc1',shape:'star'}],createdAt:new Date().toISOString(),version:1});
    tx.oncomplete=()=>{db.close();resolve();};tx.onerror=()=>{db.close();reject(tx.error);};};
  }));

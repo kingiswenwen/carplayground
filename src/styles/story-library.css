@@ -631,3 +631,7 @@
   .ride-scene h2 {font-size: 19px}
   .ride-scene p {font-size: 16px; line-height: 1.45; margin: 6px 0 12px}
 }
+.library-volume .flower-tag {
+  display:block; text-align:center; color:#16614b; background:#f5e1a1;
+  padding:3px 6px; font-size:13px; font-weight:800;
+}

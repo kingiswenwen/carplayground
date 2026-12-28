@@ -1,3 +1,5 @@
+import {childCarName} from './showroom-labels';
+import {approvedIds} from '../../content/showroom.mjs';
 import profiles from '../../content/vehicle-profiles.json';
 import type {Car} from './content';
 
@@ -17,12 +19,8 @@ const origins: Record<string, string> = {
   Tank:'中国', ORA:'中国', Hongqi:'中国', NIO:'中国', XPENG:'中国', ZEEKR:'中国', Chery:'中国', JAC:'中国',
 };
 export const brandOrigin = (brand: string) => origins[brand];
-// Display a mix of silhouettes first, without changing existing links or the default car.
-const firstGroup = ['CAR282','CAR280','CAR283','CAR291','CAR279','CAR284','CAR322','CAR293'];
-export const arrivals = [
-  ...firstGroup,
-  ...profiles.map(row => row.id).filter(id => Number(id.slice(3)) >= 279 && !firstGroup.includes(id)),
-];
+// Newest twelve available entries, not a claim about the model year.
+export const arrivals = profiles.map(row => row.id).filter(id => approvedIds.has(id)).slice(-12).reverse();
 const familiarNames: Record<string,string> = {
   'wuling/hongguang-mini-ev': '宏光迷你 五菱宏光 mini ev miniev',
   'baojun/yep': '悦也',
@@ -61,7 +59,7 @@ const bodyStyles = new Map(profiles.map(profile => [profile.id, profile.bodyStyl
 const compact = (value: string) => value.replace(/[ .·-]/g, '');
 const normalize = (value: string) => value.normalize('NFKD').replace(/\p{Diacritic}/gu,'').toLowerCase();
 const searchText = (car: Car) => normalize(
-  `${car.name} ${car.brand} ${car.catalogKey.split('/')[1]} ${familiarNames[car.catalogKey] ?? ''} ${bodyStyles.get(car.id) ?? ''}`
+  `${car.name} ${childCarName(car)} ${car.brand} ${car.catalogKey.split('/')[1]} ${familiarNames[car.catalogKey] ?? ''} ${bodyStyles.get(car.id) ?? ''}`
 );
 export function filterCatalogue(cars: Car[], {brand='all',origin='all',query=''}: {brand?:string;origin?:string;query?:string}) {
   const terms = normalize(query).trim().split(/\s+/).filter(Boolean);

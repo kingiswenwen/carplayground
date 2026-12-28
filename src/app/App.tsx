@@ -64,6 +64,7 @@ export default function App() {
     ]);
     const next = resumeSound(saved || defaultSettings);
     setSettings(next);
+    audio.setVolume(next.volume ?? 100);
     audio.setVoice(classicVoiceFor(next), narratorFor(next));
     audio.setEnabled(next.sound);
     setLoaded(true);
@@ -91,6 +92,7 @@ export default function App() {
     const next = {...settings, ...patch};
     void persistSettings(next);
     setSettings(next);
+    audio.setVolume(next.volume ?? 100);
     audio.setVoice(classicVoiceFor(next), narratorFor(next));
     audio.setEnabled(next.sound, true);
   };
@@ -249,16 +251,16 @@ export default function App() {
     >
       <header className="site-header pier-header">
         <nav className="port-doors" aria-label="主要导航">
-          <a className="wheel-key" href="#/explore" aria-label="汽车小镇首页">
+          <a className="wheel-key" href="#/explore" data-short="首页" aria-label="汽车小镇首页">
             <Token kind="house" />
           </a>
           {(!showcase || detailCar) && (
-            <a className="wheel-key" href="#/cars" aria-label="看车">
+            <a className="wheel-key" href="#/cars" data-short="看车" aria-label="看车">
               <Token kind="cars" />
             </a>
           )}
           {path !== '/garage' && (
-            <a className="wheel-key" href="#/garage" aria-label="我的车库">
+            <a className="wheel-key" href="#/garage" data-short="车库" aria-label="我的车库">
               <Images />
             </a>
           )}
@@ -267,7 +269,7 @@ export default function App() {
           <button
             type="button"
             className="wheel-key"
-            aria-label={settings.sound ? '关闭声音' : '开启声音'}
+            data-short={settings.sound ? '声音开' : '声音关'} aria-label={settings.sound ? '关闭声音' : '开启声音'}
             aria-pressed={settings.sound}
             disabled={!loaded}
             onClick={() => updateSettings({sound: !settings.sound})}
@@ -278,7 +280,7 @@ export default function App() {
             <button
               type="button"
               className="wheel-key"
-              aria-label="家长设置，长按两秒或按回车进入"
+              data-short="家长" aria-label="家长设置，长按两秒或按回车进入"
               onPointerDown={() => {
                 stopHold();
                 holdTimer.current = setTimeout(() => {

@@ -151,14 +151,14 @@ export default function StoryLibrary({relay, settings, change}: VoiceProps & {re
         <a
           href={relay ? '#/stories' : '#/explore'}
           className="wheel-key"
-          aria-label={relay ? '回到绘本架' : '回到小镇'}
+          data-short={relay ? '书架' : '首页'} aria-label={relay ? '回到绘本架' : '回到小镇'}
         >
           <ArrowLeft />
         </a>
         <h1>{album ? '我编的故事' : relay ? '故事接龙' : '小镇绘本架'}</h1>
         <button
           className="wheel-key"
-          aria-label="听一听怎么玩"
+          data-short="听玩法" aria-label="听一听怎么玩"
           onClick={() => {
             stop();
             if (relay && lead) void audio.playRequested(...narration);
@@ -196,8 +196,9 @@ export default function StoryLibrary({relay, settings, change}: VoiceProps & {re
                 <a href={'#/stories/' + b.id + '?step=0'}>
                   <StoryArtwork name={b.id + '-0'} priority={i < 4} />
                   <strong>{b.title}</strong>
+                  {b.id === 'ST09' && <span className="flower-tag">种花 · 结尾可插花</span>}
                 </a>
-                <button type="button" aria-label={'试听' + b.title} onClick={() => void speak(b.id + '-0')}>
+                <button type="button" data-short="试听" aria-label={'试听' + b.title} onClick={() => void speak(b.id + '-0')}>
                   {settings.sound ? <Volume2 /> : <VolumeX />}
                 </button>
               </div>
@@ -346,7 +347,7 @@ export default function StoryLibrary({relay, settings, change}: VoiceProps & {re
                           stop();
                           void speak(line);
                         }}
-                        aria-label={'听听' + stopTitle(choice)}
+                        data-short="听听" aria-label={'听听' + stopTitle(choice)}
                       >
                         {settings.sound ? <Volume2 /> : <VolumeX />}
                       </button>

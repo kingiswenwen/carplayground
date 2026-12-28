@@ -14,7 +14,7 @@ export async function loadModelBytes(url:string,expected:Integrity,signal:AbortS
  const abort=new AbortController(),cancel=()=>abort.abort(signal.reason);signal.addEventListener('abort',cancel,{once:true});if(signal.aborted)cancel();
  let next=0;const parts:ArrayBuffer[]=new Array(manifest.parts.length);
  try{
-  await Promise.all(Array.from({length:Math.min(4,parts.length)},async()=>{while(next<parts.length){const index=next++,part=manifest.parts[index],result=await fetch(new URL(part.path,manifestURL),{signal:abort.signal});if(!result.ok)throw Error('模型分块暂时无法打开');parts[index]=await checked(await result.arrayBuffer(),part);}}));
+  await Promise.all(Array.from({length:Math.min(6,parts.length)},async()=>{while(next<parts.length){const index=next++,part=manifest.parts[index],result=await fetch(new URL(part.path,manifestURL),{signal:abort.signal});if(!result.ok)throw Error('模型分块暂时无法打开');parts[index]=await checked(await result.arrayBuffer(),part);}}));
   signal.throwIfAborted();const bytes=new Uint8Array(manifest.bytes);let offset=0;for(const part of parts){bytes.set(new Uint8Array(part),offset);offset+=part.byteLength;}return await checked(bytes.buffer,expected);
  }finally{signal.removeEventListener('abort',cancel);abort.abort();}
 }

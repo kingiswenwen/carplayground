@@ -20,7 +20,8 @@ export async function wash(w: World) {
     const q = Array.isArray(previous) ? previous[i] : 0;
     return q === 1 || q === 2 || q === 3 ? q : 0;
   });
-  if (!w.finished && !stages.some((n) => n !== 3)) stages.fill(0);
+  // A rinsed body waits for the cloth, even across pause and refresh.
+  if (!w.finished && !w.state.rinsed && !stages.some(n => n !== 3)) stages.fill(0);
   const mud = makeDirt(k, car, stages);
   wetDeck(w, car, stages);
   const pad = sponge(k, scene),
@@ -147,6 +148,26 @@ export async function wash(w: World) {
       b.life = suds ? 0.837 : 0.476;
     }
   }
+  const beads = mud.contacts.map((point, i) => {
+    const drop = k.put(car.group, bubbleGeo, dropMaterial);
+    drop.position.copy(point).addScaledVector(mud.normals[i], 0.025);
+    drop.scale.setScalar(0.086);
+    drop.visible = false;
+    return drop;
+  });
+  const cloth = group(car.group);
+  k.box(cloth,0,0,0,1.05,0.14,0.74,0xffbf39,0.06);
+  k.box(cloth,0.29,0.075,0,0.09,0.012,0.69,ivory);
+  cloth.visible = false;
+  let wiping = -1;
+  w.dryCar = () => {
+    if (w.finished || clean() !== 12 || wiping >= 0) return;
+    release();
+    wiping = w.time;
+    w.cb.washPhase('drying');
+    w.cb.ring('rub');
+    w.moved();
+  };
   const refresh = () => {
     const count = clean();
     // Four visible groups correspond to the four panels a tap can wash.
@@ -167,10 +188,10 @@ export async function wash(w: World) {
       rotation: Math.round(rotation * 100) / 100,
     });
     w.moved();
+    w.cb.washPhase(w.finished ? 'done' : count === 12 ? 'cloth' : soap() + count === 12 ? 'rinse' : 'soap');
     if (count === 12 && !w.finished) {
-      w.done('海绵擦过的十二处都冲干净了');
-      ending = w.time;
-      w.trip.mud = 0;
+      w.data.dry = false;
+      for (const bead of beads) bead.visible = true;
       heading = rotation + shortAngle(-0.338 - rotation);
     }
   };
@@ -352,7 +373,7 @@ export async function wash(w: World) {
         if (held === i) release();
       },
       tap: () => {
-        if (held !== -1 || w.finished || queuedTools.length >= 7) return;
+        if (held !== -1 || w.finished || clean() === 12 || queuedTools.length >= 7) return;
         queuedTools.push(i);
         continueWashing();
       },
@@ -442,7 +463,7 @@ export async function wash(w: World) {
     selected = -1;
   };
   w.hint = () =>
-    w.finished
+    clean() === 12 && !w.finished ? undefined : w.finished
       ? w.story
         ? undefined
         : 'body'
@@ -451,7 +472,7 @@ export async function wash(w: World) {
         : selected === 0
           ? 'mud' + stages.findIndex((n) => n < 2)
           : 'sponge';
-  w.captureState = () => ({rotation: Math.atan2(sin(rotation), cos(rotation)), dirt: [...stages]});
+  w.captureState = () => ({rotation: Math.atan2(sin(rotation), cos(rotation)), dirt: [...stages], rinsed: clean() === 12});
   w.cameraPose = (): Pose => {
     // Keep the tool docks still from the first interactive frame.
     return w.portrait
@@ -466,11 +487,26 @@ export async function wash(w: World) {
     });
   };
   refresh();
-  if (clean() === 12) w.cb.coach('washFinish');
+  if (w.finished) {w.data.dry = true; w.cb.coach('washFinish');}
   else if (soap()) w.cb.coach('soap');
   else if (wet()) w.cb.coach('waterOnly');
   else if (clean()) w.cb.coach('washBack');
   w.update((t, dt) => {
+    if (wiping >= 0) {
+      const progress = clamp((t - wiping) / (w.quiet ? 0.85 : 1.35), 0, 1);
+      cloth.visible = progress < 1;
+      cloth.position.set((progress - .5) * 3.6, car.roof / car.group.scale.x + .08, .52 * sin(4 * PI * progress));
+      cloth.rotation.y = .23 * cos(4 * PI * progress);
+      for (const bead of beads) bead.visible = progress < 1 && bead.position.x > cloth.position.x;
+      w.invalidate();
+      if (progress === 1) {
+        wiping = -1;
+        ending = t;
+        w.data.dry = true;
+        w.cb.washPhase('done');
+        w.done('小车冲干净，也擦干了');
+      }
+    }
     const prior = rotation;
     rotation = clearMotion(rotation, heading, dt * (toolTarget >= 0 ? 5.94 : 2.784));
     if (abs(prior - rotation) > 0.00001) {
@@ -534,6 +570,7 @@ export async function wash(w: World) {
       stands[i].rotation.y = i ? -0.088 : 0.255;
       stands[i].scale.set(1, w.portrait ? 0.672 : 1, 1);
     });
+    if (moving || held >= 0) w.invalidate();
     const a = stands[1].localToWorld(vec(0.153, -0.866, -0.041)),
       b = hose.localToWorld(vec(0.157, -0.809, 0));
     const reach = clamp(a.distanceTo(b) * 0.195, 0.341, 1.55);

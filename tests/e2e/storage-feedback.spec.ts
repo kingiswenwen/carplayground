@@ -136,7 +136,7 @@ test('故事进度写入等待时仍能连续换幕，立刻刷新也保留最�
  await page.getByRole('button',{name:'下一幕',exact:true}).click();
  await expect(page.getByRole('status')).toContainText('正在记下这一幕');
  await expect(page.locator('.picture-story')).toHaveAttribute('data-frame','1');
- await page.getByRole('button',{name:'先猜一猜',exact:true}).click();
+ await page.getByRole('button',{name:'下一幕',exact:true}).click();
  await expect(page.locator('.picture-story')).toHaveAttribute('data-frame','2');
  await page.reload({waitUntil:'domcontentloaded'});
  await expect(page.locator('.picture-story')).toHaveAttribute('data-frame','2');

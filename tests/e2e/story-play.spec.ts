@@ -58,10 +58,12 @@ for (const book of storyBooks) {
 test('只打开带结尾参数的链接，故事不会把未做的事情算作已完成', async ({page}) => {
   const book = storyBooks[2];
   await page.goto(`/#/stories/${book.id}?step=3&played=chalk`);
-  await expect(page.locator('.storybook-narrative')).toHaveText(lines.retell);
+  await expect(page.locator('.storybook-narrative')).toHaveText(lines['did-chalk']);
+  await expect(page.locator('.extend-trip')).toHaveCount(0);
   await expect(page.locator('.picture-story')).toHaveAttribute('data-save', 'saved');
   await page.reload();
-  await expect(page.locator('.storybook-narrative')).toHaveText(lines.retell);
+  await expect(page.locator('.storybook-narrative')).toHaveText(lines['did-chalk']);
+  await expect(page.locator('.extend-trip')).toHaveCount(0);
 });
 
 test('从共享的非默认试玩返回后，仍然打开对应故事分支', async ({page}) => {

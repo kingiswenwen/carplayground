@@ -1,7 +1,7 @@
 {
-  "id": "r47-town-0.20.3",
+  "id": "r48-exhibit-0.20.4",
   "schemaVersion": 2,
-  "appVersion": "0.20.3",
+  "appVersion": "0.20.4",
   "car": {
     "id": "CAR01",
     "brand": "Lamborghini",
@@ -12,7 +12,7 @@
     "images": {
       "white": "play-CAR15-side",
       "red": "render-CAR140-side",
-      "blue": "play-CAR11-side"
+      "blue": "play-CAR23-side"
     },
     "hotspots": [
       {

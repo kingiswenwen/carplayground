@@ -23,7 +23,7 @@ async function checkLayout(items: Locator, count: number, full = false) {
   expect(result).toEqual(Array(count).fill(true));
 }
 
-test('静音时不请求绘本音频，试听开启声音并优先播放所选讲述人', async ({page}) => {
+test('静音选择讲述人不发声，显式开声后可以试听', async ({page}) => {
   const clips: string[] = [];
   page.on('request', request => {
     if (request.url().includes('.mp3')) clips.push(request.url());
@@ -33,8 +33,12 @@ test('静音时不请求绘本音频，试听开启声音并优先播放所选�
   await expect(page.locator('.audio-notice')).toContainText('声音已关');
   expect(clips).toEqual([]);
   await page.getByRole('button', {name:'薇薇'}).click();
+  await expect(page.locator('.voices-sound')).toHaveText('声音关');
+  expect(clips).toEqual([]);
+  await page.locator('.voices-sound').click();
   await expect(page.locator('.voices-sound')).toHaveText('声音开');
-  await expect.poll(() => clips[0]).toContain('preview-Vivian');
+  await page.getByRole('button', {name:'薇薇'}).click();
+  await expect.poll(() => clips.some(id=>id.includes('preview-Vivian'))).toBe(true);
   await page.locator('.voices-sound').click();
   await expect(page.locator('.voices-sound')).toHaveText('声音关');
   await expect(page.locator('.storybook-spread')).toBeVisible();
@@ -59,15 +63,15 @@ test('选车可听车名，滚动到底后仍可筛选', async ({page}) => {
   await page.goto('/#/explore/motors');
   await page.getByRole('button',{name:'换辆车',exact:true}).click();
   const cards = page.locator('.fleet-item');
-  await expect(cards).toHaveCount(200);
-  await expect(cards.first()).toContainText('宏光');
+  await expect(cards).toHaveCount(68);
+  await expect(cards.first()).toContainText('普锐斯');
   await cards.first().locator('.fleet-listen').click();
   await expect(page.locator('.audio-notice')).toContainText('开启声音');
   await cards.last().scrollIntoViewIfNeeded();
   await expect(cards.last()).toBeInViewport();
-  await page.getByRole('searchbox').fill('凯美瑞');
+  await page.getByRole('searchbox').fill('普锐斯');
   await expect(cards).toHaveCount(1);
-  await expect(cards.first()).toContainText('丰田 凯美瑞');
+  await expect(cards.first()).toContainText('丰田 普锐斯');
 });
 
 test('开合桥先提示红轮，点空白给出原因', async ({page}) => {
@@ -104,6 +108,8 @@ test('竖屏开场图标有文字，试听后的声音状态跨入口保留', as
   await checkLayout(captions, 5);
   await page.getByRole('link', {name:'故事绘本和故事接龙'}).click();
   await page.getByRole('button', {name:'薇薇'}).click();
+  await expect(page.locator('.voices-sound')).toHaveText('声音关');
+  await page.locator('.voices-sound').click();
   await page.getByRole('link', {name:'回到小镇'}).click();
   await expect(page.locator('.valley[data-ready=true]')).toBeVisible({timeout:45000});
   await expect(page.locator('.harbour-end')).toHaveAttribute('aria-pressed','true');
@@ -131,11 +137,12 @@ test('小镇、地图、展厅和车卡都显示当前声音状态', async ({pag
   await expect(page.locator('.studio-lens button').first()).toContainText('缩小',{timeout:45000});
   await page.getByRole('button',{name:'换辆车',exact:true}).click();
   const names = await page.locator('.fleet-item .garage-car-name').allTextContents();
-  expect(names).toHaveLength(200);
+  expect(names).toHaveLength(68);
   expect(names.every(name => /[\u4e00-\u9fff]/.test(name))).toBe(true);
-  await expect(page.locator('.fleet-listen .lucide-volume-x')).toHaveCount(200);
+  await expect(page.locator('.fleet-listen .lucide-volume-x')).toHaveCount(68);
   await page.goto('/#/stories');
   await page.getByRole('button',{name:'薇薇'}).click();
+  await page.locator('.voices-sound').click();
   await page.getByRole('link',{name:'回到小镇'}).click();
   await page.getByRole('button',{name:'出发去小镇'}).click({timeout:45000});
   await expect(page.locator('.valley-question .lucide-volume-2')).toBeVisible({timeout:45000});

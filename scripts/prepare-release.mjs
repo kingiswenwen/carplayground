@@ -1,3 +1,4 @@
+import {exhibition} from '../content/showroom.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -11,7 +12,7 @@ function option(name,fallback) { const i=args.indexOf(name);if(i<0)return fallba
 const kind=option('--kind','review');
 if(!['review','family'].includes(kind)) throw Error('--kind 只接受 review 或 family');
 const pkg=JSON.parse(await fs.readFile(path.join(root,'package.json'),'utf8'));
-const content=JSON.parse(await fs.readFile(path.join(root,'content/r3.json'),'utf8'));
+const content=exhibition(JSON.parse(await fs.readFile(path.join(root,'content/r3.json'),'utf8')));
 for(const asset of content.assets)if(asset.kind==='model'&&(await fs.stat(path.join(root,'public',asset.path))).size>512*1024)asset.delivery={format:'model-parts-v1',path:asset.path+'.parts.json'};
 const commit=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim();
 const dirty=Boolean(execFileSync('git',['status','--porcelain'],{cwd:root,encoding:'utf8'}).trim());

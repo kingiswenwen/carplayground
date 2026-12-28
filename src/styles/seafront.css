@@ -426,3 +426,21 @@ dialog.parent-gate p {
   padding: 12px 24px;
   border-radius: 28px;
 }
+
+/* Keep each short label on its own control, including the touch target. */
+.seafront [data-short]::after {
+  content:attr(data-short);
+  position:absolute;
+  left:50%; bottom:-7px;
+  transform:translateX(-50%);
+  z-index:1; white-space:nowrap;
+  color:#fff9e3; background:#0d4759;
+  border:1px solid #ffebb3; border-radius:12px;
+  font:800 clamp(11px,1.45vmin,14px)/1.4 system-ui;
+  padding:0 5px; text-shadow:none;
+}
+.seafront .wheel-key[data-short] > :is(svg,.town-token) {margin-top:-6px;max-height:63%}
+.seafront .tour-nameplate .tour-fact,
+.seafront .tour-nameplate .vehicle-secondary {position:relative;overflow:visible}
+.seafront .fleet-listen[data-short]::after {font-size:10px;padding:0 3px}
+.seafront .library-volume [data-short]::after {bottom:-3px}

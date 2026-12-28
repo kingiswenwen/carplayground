@@ -3,11 +3,10 @@ import {ViewerPaint, viewerPaintSelection} from './ViewerPaint';
 import * as T from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {loadModelBytes} from './model-bytes';
+import {showroomBytes} from './showroom-request';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {deliveryAngle, frameMiniature, showroomEnvironment} from './coachwork';
 import {toCreasedNormals} from 'three/addons/utils/BufferGeometryUtils.js';
-import {assetUrl} from '../domain/content';
 import {vehicleModel} from '../domain/vehicle-models';
 import {displayPose, studioModel, turntablePickup} from './motor-show';
 import {showroomKit, type Kit} from '../game/valley/kit';
@@ -235,7 +234,7 @@ export class VehicleRenderer {
       const registered = vehicleModel(spec.id);
       const retrieve = async () => {
         if (!registered) return {scene: await turntablePickup()};
-        const bytes = await loadModelBytes(assetUrl('model-' + spec.id), registered, abort.signal);
+        const bytes = await showroomBytes(spec.id, abort.signal);
         if (this.disposed || epoch !== this.epoch) return;
         return new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(bytes, '');
       };

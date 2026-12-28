@@ -1,3 +1,4 @@
+import {gameVolume} from '../../services/audio';
 import {useEffect, useRef} from 'react';
 import type {Beat} from './Stage';
 // Short, locally synthesized toy sounds; no network and no sound before an action.
@@ -35,7 +36,7 @@ export function useToySound(enabled: boolean) {
   }, [enabled]);
   return (beat: Beat) => {
     if (
-      !active.current ||
+      !active.current || gameVolume() === 0 ||
       document.hidden ||
       typeof AudioContext === 'undefined' ||
       performance.now() - last.current < 70
@@ -53,7 +54,7 @@ export function useToySound(enabled: boolean) {
         o.frequency.setValueAtTime(freq, t);
         o.frequency.exponentialRampToValueAtTime(freq * (beat === 'splash' ? 0.72 : 1.08), t + 0.11);
         g.gain.setValueAtTime(0.001, t);
-        g.gain.exponentialRampToValueAtTime(0.065, t + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.065 * gameVolume(), t + 0.015);
         g.gain.exponentialRampToValueAtTime(0.001, t + 0.17);
         o.connect(g);
         g.connect(c.destination);

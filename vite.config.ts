@@ -1,9 +1,18 @@
+import {cp} from 'node:fs/promises';
+import path from 'node:path';
+import {visibleAsset} from './content/showroom.mjs';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import {startupImports} from './scripts/startup-imports.ts';
 import {devSecurity, privateWatchIgnored} from './scripts/dev-security.ts';
 export default defineConfig({
-  plugins: [devSecurity(), react(), startupImports()], base: './',
+  plugins: [devSecurity(), react(), startupImports(), {
+    name: 'reviewed-vehicle-assets',
+    async writeBundle(options) {
+      if (!options.dir) throw Error('缺少展厅构建目录');
+      await cp('public',options.dir,{recursive:true,filter: file => visibleAsset(path.relative('public', file))});
+    },
+  }], base: './',
   server: {
     host: '127.0.0.1',
     fs: { strict: true, allow: ['.'], deny: ['.env', '.env.*', '**/*.{pem,key}', '**/.git/**', '**/.private/**', '**/docs/**'] },
@@ -14,7 +23,7 @@ export default defineConfig({
   // reload (https://bugs.webkit.org/show_bug.cgi?id=270357). Native imports still
   // split routes, and a normal retry can fetch a previously failed chunk again.
   build: {
-    target: 'es2020', modulePreload: false,
+    copyPublicDir: false, target: 'es2020', modulePreload: false,
     rollupOptions: {
       output: {
         assetFileNames: asset => {

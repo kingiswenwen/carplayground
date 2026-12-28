@@ -1,0 +1,1802 @@
+[
+  {
+    "id": "CAR01",
+    "catalogKey": "lamborghini/revuelto",
+    "playSha256": "6f8088fb81b176c95fd62cb4a008521f4a7e60030e2c73328d1aff621eb295bb",
+    "sha256": "a4da000a688ae14aeef533b31860a815da18ed7361bc661b3239050d9707a9fe",
+    "display": true,
+    "photoPage": "https://www.autoblog.nl/spot/2024/10/lamborghini-revueltos",
+    "note": "低楔形车头、Y形前灯区和车门后折角进气口吻合"
+  },
+  {
+    "id": "CAR03",
+    "catalogKey": "porsche/911",
+    "playSha256": "2c8c687fe2733ef1ba3bab29581ac8fd4a05e8864570b70acb7a2f0a2cae5154",
+    "sha256": "9f819699efd60a3aa9495994c235a29ad4027cf95abc452bcf57e4c2f1666399",
+    "display": true,
+    "photoPage": "https://www.autogespot.de/porsche-992-gt3-rs-mki-weissach-package-2/2026/09/27",
+    "note": "圆灯、前盖双风道及天鹅颈尾翼对应992 GT3 RS"
+  },
+  {
+    "id": "CAR05",
+    "catalogKey": "bugatti/chiron",
+    "playSha256": "6c03fc27bc10841531a94daa6c8a826a6535879a2eff2e2a6b5589290f33b518",
+    "sha256": "1ee0a165237621df32e9964d7caba87f3d311677d04148bd34bca9f65a96dcd9",
+    "display": true,
+    "photoPage": "https://lifestyle.znews.vn/sieu-pham-bugatti-chiron-profilee-co-gia-11-trieu-usd-post1398221.html",
+    "note": "浅蓝双色、C形侧围和延长上翘鸭尾对应Profilée"
+  },
+  {
+    "id": "CAR06",
+    "catalogKey": "pagani/huayra",
+    "playSha256": "0bf5869c04e5047ba0635821022bf2f5e58dc570c853288003fb0ef1a6a07b96",
+    "sha256": "6a08de1e14ca20d0f0377b2f4daf3cd9f17cc3321e70577461f71be44e46c099",
+    "display": false,
+    "photoPage": "https://www.autogespot.com/pagani-huayra-bc/2020/12/19",
+    "note": "固定大尾翼和分流器更接近BC等特殊版本，车库只标Huayra，版本未核准"
+  },
+  {
+    "id": "CAR07",
+    "catalogKey": "koenigsegg/jesko",
+    "playSha256": "17aa84fee0bf2c2d46375b624c4f9276619c5a46bea6ebfee5bf409b8bb1454d",
+    "sha256": "dade0f29509aa31a7658a037f2c36f5dc28db3b81a886b3a34b8faae02e67ec8",
+    "display": true,
+    "photoPage": "https://www.autogespot.lt/koenigsegg-jesko-attack/2025/05/24",
+    "note": "座舱水滴轮廓、前唇、侧进气口和高置尾翼一致"
+  },
+  {
+    "id": "CAR08",
+    "catalogKey": "aston-martin/vantage",
+    "playSha256": "7655e547dc8f5020b9ef80eb26bd0d77acefcc7b2df4e4ce1088d6a1ae40cc44",
+    "sha256": "85fd673a2df15c0db10fbd7a49cd53da842596625811256ed4adf3c1b2a3ca34",
+    "display": false,
+    "photoPage": "https://www.motortrend.com/news/2021-aston-martin-vantage-roadster-first-drive-review-photos/",
+    "note": "与普通Roadster相比多出高尾翼和改装包围，车型卡片未说明版本"
+  },
+  {
+    "id": "CAR09",
+    "catalogKey": "chevrolet/corvette",
+    "playSha256": "123d8994f3dfdc01e8025f8a29a93b9c6006780908926334a18907bf3ae86265",
+    "sha256": "075f08aa0e21f3ff795a775152200d0bfb4ce435e505c6f01efb2a89e61b8188",
+    "display": true,
+    "photoPage": "https://www.alvolante.it/news/corvette-c8-stingray-prezzi-italia-375387",
+    "note": "中置座舱、折角侧进气口和分体尾灯对应C8"
+  },
+  {
+    "id": "CAR10",
+    "catalogKey": "mercedes-benz/amg-gt",
+    "playSha256": "e3ec208a2eb3b65f410d6b25ce2c2d1744f366a0d8cc3dbb8b27ec4b92fcb040",
+    "sha256": "bec6c4d0a33520fc32740f7674607eed4bbe12f2c29eeff9580bc2b39a68a148",
+    "display": true,
+    "photoPage": "https://www.autogespot.com/mercedes-amg-gt-2017-1/2017/08/27",
+    "note": "长机盖、后移硬顶座舱和前轮后散热口符合初代GT"
+  },
+  {
+    "id": "CAR11",
+    "catalogKey": "audi/r8",
+    "playSha256": "1cef08ee46a0d1fc30fa5f0b68e7ceeb6a1718e6e95256c7a017c9d49b12f8cd",
+    "sha256": "ad0f6a15eef46a8ae9a7579c61a0321a43f86b410c7557172c399dbf4fa206db",
+    "display": false,
+    "photoPage": "https://www.businessinsider.com/audi-r8-v10-quattro-review-2016-5",
+    "note": "前轮处于转向状态，宽体轮眉、机盖双开孔与外伸前铲和原厂R8不同"
+  },
+  {
+    "id": "CAR14",
+    "catalogKey": "toyota/supra",
+    "playSha256": "80fb7bb25631a511a5b16cfe6353d5c54f784ab90528e4c34846f5d015f08374",
+    "sha256": "41aa77af034a08ce4fcfc0d54e93c7841c71de599f9e70a66148ca3192a98b6c",
+    "display": true,
+    "photoPage": "https://commons.wikimedia.org/wiki/File%3AToyota_GR_Supra_%2854487414218%29.jpg",
+    "note": "双泡车顶、后轮拱隆起和短上翘车尾符合A90"
+  },
+  {
+    "id": "CAR15",
+    "catalogKey": "toyota/86",
+    "playSha256": "b07c35593e972e104a0fe90536c7739f3aaab1ea423f5832d299d971df8d0e57",
+    "sha256": "166aafa7f042942669b5ffe937df3c83ac4f87787ce1b2d88890ee8e0fa54e74",
+    "display": true,
+    "photoPage": "https://www.qatar-tribune.com/article/41074/business/aab-unveils-new-toyota-gr86-coupe",
+    "note": "低位大格栅、前翼子板竖口和溜背双门比例相符"
+  },
+  {
+    "id": "CAR21",
+    "catalogKey": "porsche/718-cayman",
+    "playSha256": "748878d1c787e0977fd08d577da64e5f4fd0259d8f196377b9a96852cf37f0e4",
+    "sha256": "ea6cc1c96a9a60a7e41ef96dead8e75745ce9f7bac72feead4568b14479e80b9",
+    "display": true,
+    "photoPage": "https://collectingcars.com/for-sale/2020-porsche-718-cayman-gt4-7",
+    "note": "固定翼、前杠风口及侧进气口与718 Cayman GT4相符"
+  },
+  {
+    "id": "CAR22",
+    "catalogKey": "mclaren/artura",
+    "playSha256": "3a1495f5a9545ed3c1801b9068cea082ce3e44c5e24982c77f57a050acaec264",
+    "sha256": "ff7c1a63fba94bc6a1ad887bbdcdfcdb33426f3ee4d351a8f88add336eca549a",
+    "display": true,
+    "photoPage": "https://www.thedrive.com/car-reviews/2023-mclaren-artura-review-price-features-info",
+    "note": "弯钩灯带、低车鼻和后肩三角进气口吻合"
+  },
+  {
+    "id": "CAR23",
+    "catalogKey": "maserati/mc20",
+    "playSha256": "865a9095e74e99704e3006074f38cf5b15f09fd828783e402daf4f8ee2b282f2",
+    "sha256": "62a26b149ff8fb75fdc42c28bb88d7fef3de78f1120a5befa67ed543b5ef9455",
+    "display": true,
+    "photoPage": "https://collectingcars.com/for-sale/2022-maserati-mc20-5",
+    "note": "后肩进气口、拱形黑顶、前灯位置与低椭圆中网对应MC20"
+  },
+  {
+    "id": "CAR24",
+    "catalogKey": "lotus/emira",
+    "playSha256": "03cc265d7bcfcc4ca083866c165eac21372d0cb4adb689c5aa263e940988e3f4",
+    "sha256": "e72fcf7a58006652f07459c137c2e96dac54c78a6e8557c302c7fa2e21dcef24",
+    "display": true,
+    "photoPage": "https://www.thedrive.com/new-cars/2023-lotus-emira-review-lotus-grows-up-and-just-in-time",
+    "note": "纵向头灯、座舱黑顶及后翼子板开孔相符"
+  },
+  {
+    "id": "CAR26",
+    "catalogKey": "jaguar/f-type",
+    "playSha256": "91287888438dbb0144fb931c58c65e758139a7fcf9c5c6ccd8c8a98241285524",
+    "sha256": "f5a44575189c4746fa2849c1be04034d0db623568b2fabec3624e1005dbac0eb",
+    "display": true,
+    "photoPage": "https://carsandbids.com/auctions/KVGwlpbL/2015-jaguar-f-type-r-coupe",
+    "note": "纵向前灯、前轮侧鳃和双门掀背曲线能与早期F-Type对应"
+  },
+  {
+    "id": "CAR29",
+    "catalogKey": "dodge/viper",
+    "playSha256": "723dd60650aa1746a6aa88f4c1ca577dbfff355a21eb3567bf358f6ed8c90fd4",
+    "sha256": "2ac31677e7403a82b1af05e9f284b51bfdfacb257c6341da8e0914c752e13dc4",
+    "display": false,
+    "photoPage": "https://commons.wikimedia.org/wiki/File%3A2016_Dodge_Viper_ACR_with_Extreme_Aero_package%2C_front_left%2C_06-16-2024.jpg",
+    "note": "大尾翼和前铲指向ACR套件，机盖通风口及前翼子板细节未能确认"
+  },
+  {
+    "id": "CAR30",
+    "catalogKey": "bmw/i8",
+    "playSha256": "aba02b5c463ff6ed0c3cf9b112932ebe844f5614e9e8c474a34727096841a762",
+    "sha256": "8ecaa0613b37f3a4eae7f0dc7a7d9bfab1488c473c32801379c01ccaf3401c0d",
+    "display": false,
+    "photoPage": "https://commons.wikimedia.org/wiki/File%3ABMW_i8_in_Berlin_trimmed.jpg",
+    "note": "双肾和悬浮顶可辨，但灯体近乎消失，车窗与轮毂缺少实车层次"
+  },
+  {
+    "id": "CAR31",
+    "catalogKey": "lamborghini/countach",
+    "playSha256": "b36ac03c8bbaca37e77505d4e17ed50e1bc013ce5ce96055f5cf406a3578ebff",
+    "sha256": "08d9723304efbab6fa86cddb5742fc3f88e1f886a7228667d60a42884baa5178",
+    "display": false,
+    "photoPage": "https://autos.yahoo.com/classic-and-collector/articles/us-college-student-finds-rare-123117679.html",
+    "note": "整片不透明黑窗、轮拱和车头块面过度简化"
+  },
+  {
+    "id": "CAR32",
+    "catalogKey": "lamborghini/aventador",
+    "playSha256": "7306766e282cb23e1cf8c03bdb28b7931a6f5558dff58e4f44e49164813458cd",
+    "sha256": "7c08834ca137383e124b63b3f0bd2b733dc5c24e998e430129983551bf8d13cd",
+    "display": true,
+    "photoPage": "https://www.deviantart.com/exotic-legends/art/Lamborghini-Aventador-SVJ-Berlin-2021-09-888266144",
+    "note": "前杠双风道、高翼与中置双出排气位置相符"
+  },
+  {
+    "id": "CAR39",
+    "catalogKey": "lamborghini/centenario",
+    "playSha256": "c95e7d9ee083e2f7b4caa65dbb510a7efa566550a38ab28ac3fea149a7c78fa1",
+    "sha256": "ce2590a4e324ca45ccc4c1cfedd9555ac4bf6a2743eb4adee5d6fc1827ef4d4f",
+    "display": true,
+    "photoPage": "https://www.autogespot.nl/lamborghini-centenario-lp770-4/2025/03/08",
+    "note": "楔形车鼻、门侧凹口及车尾竖向扩散片符合Centenario"
+  },
+  {
+    "id": "CAR43",
+    "catalogKey": "ferrari/f40",
+    "playSha256": "f21382027419fbbe20c81031367997b0e91ea943f79600751d27b0e688e517e0",
+    "sha256": "ebb5116c894b7942591c5151f10976f1c8e7e876d449ef84a3b98e3948365a9c",
+    "display": true,
+    "photoPage": "https://www.autoglym.com/blog/the-15-most-iconic-car-colours",
+    "note": "一体式大尾翼、侧面风道和四圆尾灯保留明确"
+  },
+  {
+    "id": "CAR45",
+    "catalogKey": "ferrari/599-gto",
+    "playSha256": "775175fa4f775913ea7071cb37a1ec91e8f87a0895a81e78d5ad5fda90c195f9",
+    "sha256": "b28b1accf7902a807143f9b4c2614fcce4cfc74e326212a209d02fd12ff947c0",
+    "display": false,
+    "photoPage": "https://www.autogespot.com/ferrari-599-gto/2026/02/23",
+    "note": "加了高支架尾翼和下包围，实拍599 GTO为无高翼的原厂车尾"
+  },
+  {
+    "id": "CAR48",
+    "catalogKey": "mclaren/senna",
+    "playSha256": "f99185aadccbcaf1f2212011b2e4dc058e04b90a90b8318eaa473722952719fa",
+    "sha256": "b57b54b0a4f58f0c7fccc454d26c5b4f81f822b69d801fc27a74a08620ad71b8",
+    "display": true,
+    "photoPage": "https://www.autogespot.com/mclaren-senna/2026/03/29",
+    "note": "双层车鼻、门下透明区轮廓、超高后翼与Senna相符"
+  },
+  {
+    "id": "CAR56",
+    "catalogKey": "porsche/918-spyder",
+    "playSha256": "99415865555eec76d69cb4eae440b516ec31e1a5271080c1f0a12af23463e43a",
+    "sha256": "a3309d290c9a3a2dc72b522e16eb7cb493033b4581b2ab9fdf6f4a046b849ffb",
+    "display": false,
+    "photoPage": "https://www.autogespot.com/porsche-918-spyder-1/2025/04/26",
+    "note": "高位排气可见，但车尾网面与车漆混色，缺少实拍中的黑色横向尾面与灯罩层次"
+  },
+  {
+    "id": "CAR60",
+    "catalogKey": "bugatti/veyron",
+    "playSha256": "61b5e3d036453adcfa17b9513eac0680c2b81304cb8a9b6e7d2b9764934404aa",
+    "sha256": "01dab7afbfbe6f01f79ca6d59c010a94ea94e53eaa8e119708e9b9e5c423d522",
+    "display": false,
+    "photoPage": "https://www.autogespot.com/bugatti-veyron-164-super-sport-edition-merveilleux/2017/08/30",
+    "note": "车头和翼子板多边形明显，轮毂、窗线和前格栅还原不足"
+  },
+  {
+    "id": "CAR62",
+    "catalogKey": "pagani/utopia",
+    "playSha256": "ca51dbcbd683bb88177b5a0c98da32c4882bfe3f76c05385b951559cf0f2ecc4",
+    "sha256": "7dff305406e2150f73d8506dc132b2577f4ef600c0757c720758e7f163ad7cf6",
+    "display": false,
+    "photoPage": "https://topgear.nl/autonieuws/pagani-utopia-op-nederlands-kenteken-dit-kost-ie/",
+    "note": "后扩散器和排气区过于平整，灯腔、散热口层次不足"
+  },
+  {
+    "id": "CAR65",
+    "catalogKey": "koenigsegg/ccx",
+    "playSha256": "da15d510eb22584f3bf289184b3cefda4310af9381fb0730996c8caf10467966",
+    "sha256": "4d94b1c6218a6991165b48e336c97e447aecaf9f5a8e32d1f606445509817a75",
+    "display": true,
+    "photoPage": "https://www.eggregistry.com/registry/master-list/7040",
+    "note": "可拆顶、弧形风挡、横长侧风道和尾灯布置对应"
+  },
+  {
+    "id": "CAR66",
+    "catalogKey": "aston-martin/db11",
+    "playSha256": "ecf997412e38a589d8e8a33fa77918a33af5ecad736a9f6834d51363686b2040",
+    "sha256": "579e83140bb2759b11ed9d82cf71f13e3ffe9112f09f17a85b723cd935da0b3b",
+    "display": true,
+    "photoPage": "https://commons.wikimedia.org/wiki/File%3A2018_Aston_Martin_DB11_V8_Automatic_4.0_Front.jpg",
+    "note": "长机盖、悬浮顶、前轮后翼饰条和尾灯轮廓一致"
+  },
+  {
+    "id": "CAR85",
+    "catalogKey": "toyota/mr2",
+    "playSha256": "234359f29a9af9ff4c8fc2344ce66716244460b15e22a094553692246a39eef7",
+    "sha256": "84927ee3be42118a68e7f4065656edbb7d572de647caa299cdcce5e46dc6b3f8",
+    "display": true,
+    "photoPage": "https://minkara.carview.co.jp/userid/1988224/blog/45189550/",
+    "note": "跳灯缝、门后独立进气口和短尾翼符合W20"
+  },
+  {
+    "id": "CAR89",
+    "catalogKey": "toyota/corolla",
+    "playSha256": "350c4243bb615a0d13b4429052326502dcc73634db3806290e9330c892848bcc",
+    "sha256": "16596a6a7ecbe45dd266e61e7b4e5f543364335b318308907a30e482432eeaab",
+    "display": true,
+    "photoPage": "https://www.goo-net.com/usedcar/spread/goo/17/700102067530250712004.html",
+    "note": "黑金双色、双门长侧窗及扁平前灯与AE92相符"
+  },
+  {
+    "id": "CAR98",
+    "catalogKey": "honda/integra",
+    "playSha256": "ebee08988d03a85114efb2c9730ec774d13da3de0a8890be2017fb38e4a7d0fd",
+    "sha256": "d6b177512e2a17f32c9d80bb02b15b10b1b092a06d22c69cde964264e24968b1",
+    "display": true,
+    "photoPage": "https://www.carscoops.com/2021/10/you-wont-find-many-honda-integra-type-r-sedans-like-this-in-the-u-s/",
+    "note": "放大可见四门接缝与两只侧门把手，细窄双灯和尾翼符合DB8"
+  },
+  {
+    "id": "CAR99",
+    "catalogKey": "honda/nsx",
+    "playSha256": "9b339868007ded6518538b954e14d876eef77df0e671fc61884cc8cc6110a362",
+    "sha256": "b6646a8190fbc245f100e6417586829a67a20a24035f226aaaae86b37fed97f4",
+    "display": true,
+    "photoPage": "https://commons.wikimedia.org/wiki/File%3AHonda_NSX.jpg",
+    "note": "黑顶、跳灯轮廓、门后进气口和桥形尾翼对应早期NSX"
+  },
+  {
+    "id": "CAR100",
+    "catalogKey": "honda/s800",
+    "playSha256": "c460d7ba0e10cb693074adc7f7002ed866807bf1f6d95162cde21add4b4c78f5",
+    "sha256": "3191ff7a6d5aff0ff80601f52c68d4c4b1584fd30bd762416e7fda4cee514329",
+    "display": true,
+    "photoPage": "https://www.honda.co.uk/cars/world-of-honda/past/the-power-of-dreams.html",
+    "note": "圆灯、镀铬保险杠和敞篷双座比例吻合"
+  },
+  {
+    "id": "CAR105",
+    "catalogKey": "bmw/m4",
+    "playSha256": "085c44e914efb6799b7b4f03e728381c30c543192f7fab5a5c223aaadad73f0f",
+    "sha256": "8c232ea65fa96f1af00f2cb0ff17134fbf0f85bc024a6526f7e2d85d839dbd1f",
+    "display": true,
+    "photoPage": "https://commons.wikimedia.org/wiki/File%3ABMW_M4_CSL_IMG_7638.jpg",
+    "note": "纵向双肾、机盖双纹和上翘短尾对应CSL"
+  },
+  {
+    "id": "CAR108",
+    "catalogKey": "bmw/m6",
+    "playSha256": "6099b743ed2892c7a3f89b91a5a3569aa59c064746a26031b851c660da917d98",
+    "sha256": "4201d0d5568c37de9acd35c99db9023cbee3bc71eee6743a22ba8bca963ca783",
+    "display": true,
+    "photoPage": "https://www.autogespot.com/bmw-m6-f06-gran-coupe/2017/03/28",
+    "note": "四门低顶、侧鳃和分体尾灯比例吻合"
+  },
+  {
+    "id": "CAR111",
+    "catalogKey": "bmw/m3",
+    "playSha256": "fa443c57a35af3538b506198881a90cd2f28c2a662427163169628ccac5ea711",
+    "sha256": "298130bf4fb6ae6db85eee3b125106b1d01777e8fd13c8549492699f08c89ca6",
+    "display": false,
+    "photoPage": "https://www.press.bmwgroup.com/global/photo/compilation/T0321670EN/new-film-%E2%80%9Cthe-drop%E2%80%9D-again-invites-the-global-bmw-m-community-to-%E2%80%9Cm-town%E2%80%9D?language=en",
+    "note": "前轮固定在明显转向的姿态，尾灯接近白色，后翼子板和车门出现不自然折面"
+  },
+  {
+    "id": "CAR113",
+    "catalogKey": "mercedes-benz/300-sl",
+    "playSha256": "879a7ca3ff5e9c6c409a722a0ffafccf8e50a6d1f9248d5e0667aec606c9f81f",
+    "sha256": "516be08edc39a8f3dc369c0c14ba860c82457421b144452cc0bdaee81b7a0309",
+    "display": true,
+    "photoPage": "https://rmsothebys.com/auctions/lf24/lots/r0045-1954-mercedesbenz-300-sl-gullwing/",
+    "note": "鸥翼门轮廓、圆灯、镀铬保险杠和侧鳃吻合"
+  },
+  {
+    "id": "CAR118",
+    "catalogKey": "audi/rs5",
+    "playSha256": "ff2a9f14e996177cbfd9710ce929987d490d55251f13aad016910f9fec981619",
+    "sha256": "f08d61c612c4a91ebdac323420f9c5e7bc4321c7a37e1b1da87c8060b6705780",
+    "display": true,
+    "photoPage": "https://commons.wikimedia.org/wiki/File%3AAudi_RS5_%288684566263%29.jpg",
+    "note": "两门车顶、蜂窝中网及前后轮拱与该代RS5相符"
+  },
+  {
+    "id": "CAR119",
+    "catalogKey": "chevrolet/camaro",
+    "playSha256": "3a98b9b33405b185e25dfbc0d35cec4414dc14ba42b7accaf3fd3c08486fbcf9",
+    "sha256": "d2507eef0a39f198722e286ea5d309235b19726823f230daa707943136e993d1",
+    "display": false,
+    "photoPage": "https://www.hagerty.com/valuation-tools/past-sales/1970-chevrolet-camaro/124870N555517/62c07775-cb97-4c02-ab0d-1c5784194fd3",
+    "note": "源标题标1970款，但模型前灯藏在横向格栅内，车顶与后侧窗也不同"
+  },
+  {
+    "id": "CAR120",
+    "catalogKey": "dodge/challenger",
+    "playSha256": "9255049ebe8444232bd3a497d3f63bdf6e1da89a85d6291d2dbae1c82906121c",
+    "sha256": "2349300b51b002f25337b877c62ef40dae25222f318d88e5cf687719b42770f4",
+    "display": false,
+    "photoPage": "https://commons.wikimedia.org/wiki/File%3ADodge_Challenger_SRT_Hellcat_%2851669357467%29.jpg",
+    "note": "车窗全黑、前灯近乎不可见，车侧缺少车门与把手细节"
+  },
+  {
+    "id": "CAR125",
+    "catalogKey": "ford/mustang",
+    "playSha256": "f997760bba3d3f8407d9c4b9deb6119036cde3516a791b59074bcb34272db148",
+    "sha256": "742af36954707fc60341de5abc7494ef5dfe81616b69fa814cad96baf3ca76f0",
+    "display": true,
+    "photoPage": "https://www.caranddriver.com/ford/mustang-shelby-gt500-2020",
+    "note": "梯形大中网、机盖开孔和独立尾翼与GT500对应"
+  },
+  {
+    "id": "CAR135",
+    "catalogKey": "pontiac/firebird",
+    "playSha256": "31f47147f516489f8e9cd8bf3cc3d43b5a3c54d5aa480c5df8680fac8b8df246",
+    "sha256": "0704cd058584a5ddea9475df1a74210d99c51035c7ef134c0490015edf732b1f",
+    "display": true,
+    "photoPage": "https://puiinteriors.com/blog/the-1970-pontiac-firebird-an-american-muscle-car-at-its-finest/",
+    "note": "长机盖、双格栅、隆起进气罩与二代Trans Am相符"
+  },
+  {
+    "id": "CAR140",
+    "catalogKey": "ferrari/288-gto",
+    "playSha256": "d2637a4f44b62371e845c927304385dc929727748e669a6f42408407d95e44f3",
+    "sha256": "a96a2630c26c6698e826f7c7ddf98c5b717cd6ddefb5bc58b80e278e16d2d59e",
+    "display": true,
+    "photoPage": "https://petrolicious.com/blogs/articles/niki-lauda-s-ferrari-288gto-is-a-museum-quality-mechanical-marvel",
+    "note": "后轮后方三条斜鳃、四圆灯和后窗下通风孔可辨"
+  },
+  {
+    "id": "CAR141",
+    "catalogKey": "ferrari/roma",
+    "playSha256": "0a44bebc6b4f208316a427fb6dfdf88f9aabe12c7b3ec82fa9a63ac7b7431ad5",
+    "sha256": "58a65240d4cacb472486b4a0c833268026dbc851be6e8cb19d73c24502fcd51e",
+    "display": true,
+    "photoPage": "https://www.autogespot.com/ferrari-roma-2/2025/04/02",
+    "note": "低位格栅、细长头灯与后移溜背座舱相符"
+  },
+  {
+    "id": "CAR143",
+    "catalogKey": "mclaren/p1",
+    "playSha256": "19023a13a5b32e52956716fb6ada7535a25891e236cd40e6c5c66d64d3051f7e",
+    "sha256": "05c59b7b9d8a0fd803e04e95aafc7e95632b1e04fe3418b41b070e5497798ba8",
+    "display": true,
+    "photoPage": "https://www.autoforum.cz/bleskovky/mclaren-p1-jediny-cesky-kus-natocen-i-v-akci-video/",
+    "note": "黑色侧风道呈弧形、座舱和尾部灯带布局相符"
+  },
+  {
+    "id": "CAR144",
+    "catalogKey": "mclaren/570s",
+    "playSha256": "9161404d42076a0b4bc91521beac38e754f9736da2f1684aa19a65989b4cc30a",
+    "sha256": "11237606dfd05d23b14007d9f3e49bd67357f543900a0e464eabc09eb45c223a",
+    "display": true,
+    "photoPage": "https://www.autogespot.com/mclaren-570s-spider-1/2025/08/09",
+    "note": "侧面黑色导流片、头灯形状和折叠顶轮廓吻合"
+  },
+  {
+    "id": "CAR147",
+    "catalogKey": "aston-martin/valour",
+    "playSha256": "100fb15c8040d0510b1806935bf00aa98c1663512b060841d8906e66579b92a6",
+    "sha256": "1da0b49e5f49ad8af886d4b98c007676eafbacf780407b24ab7934ab66a35412",
+    "display": false,
+    "photoPage": "https://exclusivecarregistry.com/details/aston-martin/valour/83250",
+    "note": "头灯、机盖隆起与前进气口的细节不及实拍，尾窗百叶近似平面刻线"
+  },
+  {
+    "id": "CAR149",
+    "catalogKey": "porsche/taycan",
+    "playSha256": "dde2f1445ceddca695340df03a2e8efce892866313e5325bf95f5431d9390176",
+    "sha256": "9e22a120200b905dd2f5609c8a83d6fd8b20904158e54e2e72fbd91e51b28970",
+    "display": false,
+    "photoPage": "https://commons.wikimedia.org/wiki/File%3APorsche_Taycan_Turbo_S_IMG_3471.jpg",
+    "note": "车头轮廓接近，轮组与车身接合、玻璃层次不足。来源标题含另一款游戏名，出处待核"
+  },
+  {
+    "id": "CAR152",
+    "catalogKey": "mitsubishi/lancer-evolution",
+    "playSha256": "1d4e310d984a2fcd19a63046f9ab1c38761db5f42f2e8c73679048944a2f9099",
+    "sha256": "3733d840767ef3558f8f1cf4aabf36ebb886658fe58d45d8a819101dc9d6f335",
+    "display": true,
+    "photoPage": "https://commons.wikimedia.org/wiki/File%3AMitsubishi_Lancer_Evolution_VI.jpg",
+    "note": "双机盖风口、方灯、前杠大开口与双层尾翼相符"
+  },
+  {
+    "id": "CAR158",
+    "catalogKey": "rolls-royce/phantom",
+    "playSha256": "1bdedc6fd7b3132646e889cb5624a2394aa13f73b745cf4ba030b0e3c3845c1c",
+    "sha256": "1820b246e9ed53aff70c01033667f742ead7aa24d7cb6b2296987a04edac2883",
+    "display": true,
+    "photoPage": "https://www.autogespot.nl/rolls-royce-phantom-viii/2021/05/18",
+    "note": "直瀑中网、窄矩形前灯、对开门把手和粗后柱对应第八代"
+  },
+  {
+    "id": "CAR160",
+    "catalogKey": "byd/seal",
+    "playSha256": "28706c71f8e4b6ca6ebf69afbcd70ca2fbb9e11208dc8b6f20ce3b9420b09a86",
+    "sha256": "b0879565637d7a596403730930c3b0d128221d02a32603951c7b4b49a401205f",
+    "display": false,
+    "photoPage": "https://autobible.euro.cz/clanky/test-byd-seal-awd/",
+    "note": "轮廓能认出海豹，但后轮上方和尾灯内侧出现不自然凹折，灯罩细节不足"
+  },
+  {
+    "id": "CAR161",
+    "catalogKey": "honda/civic",
+    "playSha256": "0584d4b271ebb71afbee34c81052a026047b8a93fed00f5c1f234fce594c6c31",
+    "sha256": "15f8657273ba6c744569d8fa708009f5885fcc9955a37abe34644f3f462d3253",
+    "display": false,
+    "photoPage": "https://www.fcautosource.com/Rental/Index",
+    "note": "三门车身相符，但尾灯缺少红色分区，灯具和轮拱造型过度简化"
+  },
+  {
+    "id": "CAR163",
+    "catalogKey": "volkswagen/golf",
+    "playSha256": "42a982be5536b2c9fe63d0d5e404bd6f2b6609a75ba3c5405a9d7d034dbb812f",
+    "sha256": "0a2200bcefcc006fc37dc0d7b6b7c6a591a1a211319b2ffe5787c822248e40fe",
+    "display": true,
+    "photoPage": "https://commons.wikimedia.org/wiki/File%3AVolkswagen_Golf_GTI_%28Mk_VIII%29_Washington_DC_Metro_Area%2C_USA_%283%29.jpg",
+    "note": "细上格栅、整幅下进气口、五门短尾与Mk8相符"
+  },
+  {
+    "id": "CAR165",
+    "catalogKey": "suzuki/swift",
+    "playSha256": "d57a7089b6e652d6feb07d764ed2f4e79ee951eadd9301e97961760f75a259fc",
+    "sha256": "cc08c45dccd5d2d2497a27f1b55f3074ce7504dc43f3ef4cc438a3d86ed65f0d",
+    "display": false,
+    "photoPage": "https://www.eurekar.co.uk/articles/2020-01-18/suzuki-swift-sport",
+    "note": "前翼子板、油箱盖及后轮拱出现成片三角凹陷，轮组缺少细节"
+  },
+  {
+    "id": "CAR168",
+    "catalogKey": "subaru/impreza",
+    "playSha256": "00be9bac9499de664e6af66c0d017aa787ca0aeedf126439643ab1ab5b6eae78",
+    "sha256": "2121dbc164162e2c4c674602131dca4a79d586c96048c9a09b547d343c508c1a",
+    "display": false,
+    "photoPage": "https://www.autoblog.com/carbuying/2004-subaru-impreza-wrx-sti-for-sale",
+    "note": "侧门明显块状凹凸、车窗纯色封死，机盖和前唇为改装式"
+  },
+  {
+    "id": "CAR169",
+    "catalogKey": "toyota/crown",
+    "playSha256": "05fa25a7d3a1e1d53958426d74d430b28ee04740b14ce49dc3a7bb3488b89998",
+    "sha256": "641ec89fe183f0a2e2e2e34b80baa53522407e78e33abba6f01e3422d3525c2f",
+    "display": false,
+    "photoPage": "https://www.autowear.jp/install/seatcover/details/106",
+    "note": "车身明显降低，轮胎上缘被轮眉遮住，白色轮圈及低姿态与实拍不同"
+  },
+  {
+    "id": "CAR171",
+    "catalogKey": "tesla/model-3",
+    "playSha256": "df4eb79df34fc29184ed73cfad388395c391c6a62eb44c6aaf4a886041ff1802",
+    "sha256": "96ca8591517574e346e7185aef21a952a9f3d9673db833be07c071374ff1628b",
+    "display": true,
+    "photoPage": "https://commons.wikimedia.org/wiki/File%3ATesla_Model_3_Front_View.jpg",
+    "note": "短前舱、无格栅鼻面、整片玻璃顶及侧窗弧线相符"
+  },
+  {
+    "id": "CAR172",
+    "catalogKey": "cadillac/escalade",
+    "playSha256": "128b916471a9ac332f6541d14968f001a6ad47326dfd483473f5894707c90c7d",
+    "sha256": "d684101e3f9d4b96340f342d3de96246bee7acbbbbc9a62b70c1660541b0762a",
+    "display": false,
+    "photoPage": "https://commons.wikimedia.org/wiki/File%3A2021_Cadillac_Escalade_Premium_Luxury%2C_rear_3.7.22.jpg",
+    "note": "门板和前翼子板明显凹折，窗柱和轮毂材质不自然"
+  },
+  {
+    "id": "CAR173",
+    "catalogKey": "buick/skylark",
+    "playSha256": "fa926a0c2e5a8efedc3493b9e4c16db3e36d1bc1076bb9df18d4bd3be211f5c4",
+    "sha256": "2b6ce9de73c7f33e5b0ea28d962755ef2476cbed5f951f8e5068984846db7c04",
+    "display": true,
+    "photoPage": "https://rmsothebys.com/auctions/az16/lots/r150-1953-buick-skylark-convertible/",
+    "note": "侧面下弯饰条、白边轮胎、直瀑格栅与敞篷车身吻合"
+  },
+  {
+    "id": "CAR174",
+    "catalogKey": "land-rover/range-rover",
+    "playSha256": "10bda495dbc85379b2f3e4116b116232f75e84307ac05fb548f16191f64b900d",
+    "sha256": "f6326ffb09c2d6e1fe5ac25b7eff24e87b065318b2d6b6c45f0471fb1093b1b6",
+    "display": false,
+    "photoPage": "https://commons.wikimedia.org/wiki/File%3ALand_rover_Range_Rover_L322_black_%281%29.jpg",
+    "note": "车头和尾灯缺少分色，翼子板及侧面门板有不自然的棱角"
+  },
+  {
+    "id": "CAR177",
+    "catalogKey": "lexus/es",
+    "playSha256": "3006432ec880073ddd506f9e4a78014921c314a53b8718bee2719c0b371eed85",
+    "sha256": "1a8008626f2d274725296781878c850430366c18829b2d2202331fbaac8ced46",
+    "display": true,
+    "photoPage": "https://commons.wikimedia.org/wiki/File%3ALexus_ES_%28XZ10%29_BGV-8966_on_Xinsheng_South_Road_20200809.jpg",
+    "note": "纺锤形中网、侧窗尖角、溜背和尾灯位置相符"
+  },
+  {
+    "id": "CAR178",
+    "catalogKey": "ford/bronco",
+    "playSha256": "4d71de40169525fd9077e59184d76fb2d3b7d7bf615bb74efeb6d7768345b7a7",
+    "sha256": "72388739025fd4de5d014ce1c0d6a3012d1591c2b0c607ddae7db75c9bf0d78c",
+    "display": true,
+    "photoPage": "https://www.edmunds.com/ford/bronco/2021/long-term-road-test/",
+    "note": "圆灯横格栅、黑色硬顶、四门方车身及外挂备胎对应"
+  },
+  {
+    "id": "CAR181",
+    "catalogKey": "fiat/500",
+    "playSha256": "9a41bc94143eb5bba00d5308f473a148fc443f45b9e43c18605afe95a57d1a83",
+    "sha256": "418f5db143a66448eb6f3f9658df2b0715298a665c827024d3d73ae4c5036c1a",
+    "display": true,
+    "photoPage": "https://www.automarin.gr/blog/Ta-kalytera-prosita-metaxeirismena-grigora-hatchbacks-pou-mporeite-na-apoktisete-car-gr-times-xaraktiristika",
+    "note": "双圆灯、短车尾、侧裙条纹和车顶弧线吻合"
+  },
+  {
+    "id": "CAR182",
+    "catalogKey": "bmw/x5",
+    "playSha256": "11480d9e3f6f2a4ff415efca1badbb7616aa0ed2c3b204e3ab9862c86218b311",
+    "sha256": "a6b9c5c4f7b901a6280a7c2156851c96f191017d7f00beaba04a347a86f600cb",
+    "display": false,
+    "photoPage": "https://www.press.bmwgroup.com/poland/photo/detail/P90388343/New-BMW-X5-M-BMW-X6-M-available-in-Poland-04-2020",
+    "note": "车窗和进气网接近同一灰色，侧面及车尾有明显硬折面"
+  },
+  {
+    "id": "CAR185",
+    "catalogKey": "fiat/850",
+    "playSha256": "9a00083c0a3ccca53aac94349eb07a4762ce1c9b1a80dbb8697fd9f3580090e9",
+    "sha256": "58f81e4c2ad61cea111ef8b90f1c0764b5fe8841da52e694f20101e4a90aadba",
+    "display": false,
+    "photoPage": "https://www.curbsideclassic.com/curbside-classics-european/curbside-classic-1967-fiat-850-spider-bellissima-micro-macchina/",
+    "note": "风挡和侧窗呈实心灰板，红色车身后舱和乘员舱细节不足"
+  },
+  {
+    "id": "CAR192",
+    "catalogKey": "byd/dolphin",
+    "playSha256": "bfc378a0861c15a553602c59d5afd09b0e58f32d5802bb01ed9c4a06527ae502",
+    "sha256": "fde6e717f6b0bbd74a9b8b8ee1d7b7c339d2e44b5fdbb6ea89495fea4f8d6755",
+    "display": false,
+    "photoPage": "https://es.motor1.com/reviews/695966/primer-prueba-byd-dolphing-utilitario-electrico/",
+    "note": "前灯像一片白板，车顶与风挡交界呈突兀的黑色三角，后轮拱反光畸变"
+  },
+  {
+    "id": "CAR194",
+    "catalogKey": "mercedes-benz/190-e",
+    "playSha256": "db56dfb3e80f9832928f48d9529fbeff2fc122d95e5b3c86ff6548f22769a77c",
+    "sha256": "6de3564550593a7014c7e54f3a1c2c0e105519b2ab903867abb7133b2a19a11a",
+    "display": false,
+    "photoPage": "https://www.classic.com/m/mercedes-benz/190/190-e-25-16-evolution-i/year-1989/",
+    "note": "大尾翼和宽包围是赛车化外观，前后灯缺少分色，不能代表普通190 E"
+  },
+  {
+    "id": "CAR201",
+    "catalogKey": "audi/a6",
+    "playSha256": "05779a52cd135e59ba687d7fcb9d2d6f6c0ba39c7be4fc72097ed1b47ce42c9b",
+    "sha256": "0146d19c3eb2c194dba05c70c5b81a8e4cd321ca33c3a6fda6db7b8ebc852c2e",
+    "display": true,
+    "photoPage": "https://commons.wikimedia.org/wiki/File%3AAudi_A6_40_TDI_S_Line_C8_Mythos_Black_Metallic_%284%29.jpg",
+    "note": "六边形格栅、侧窗收角和横向镀铬尾饰条对应C8"
+  },
+  {
+    "id": "CAR202",
+    "catalogKey": "audi/q7",
+    "playSha256": "88c565e519c95e2d1ce1a610fe7034f219204af99533572390177d2a6f25df87",
+    "sha256": "f1d3e909e1a48a81d5dc2015f8d988e2e8ac1ec6534c7f475c80279ef351bff6",
+    "display": false,
+    "photoPage": "https://commons.wikimedia.org/wiki/File%3A2015_Audi_Q7_%284M%29_3.0_TDI_wagon_%282016-08-27%29.jpg",
+    "note": "灰色玻璃和灯组缺乏层次，尾灯偏暗，车身折角生硬"
+  },
+  {
+    "id": "CAR203",
+    "catalogKey": "audi/q8",
+    "playSha256": "5853b1d6804f35520c65f4b465fc78363b494e5fafdb86cddf143e0ed31ea473",
+    "sha256": "ff2de45b76ee7710ef96d6d88371b6611e03035cc1129f7d6d8b2dec62c8278b",
+    "display": true,
+    "photoPage": "https://www.autogespot.com/audi-rs-q8-2024-1/2025/05/19",
+    "note": "斜背、宽扁蜂窝前脸和贯穿尾灯与RS Q8相符"
+  },
+  {
+    "id": "CAR205",
+    "catalogKey": "chevrolet/silverado",
+    "playSha256": "a5a7951a18c850305af111b20f431efc19cf415b0fbd301092314872973c686d",
+    "sha256": "4e7667e6f17ff104c61d75bb0ece6ffc92469178aa850e6b7dd874bc1afaec3b",
+    "display": true,
+    "photoPage": "https://en.wikipedia.org/wiki/List_of_pickup_trucks",
+    "note": "分体前灯、斜撑式货箱前壁和四门比例对应电动版"
+  },
+  {
+    "id": "CAR206",
+    "catalogKey": "honda/cr-v",
+    "playSha256": "67eb8b3f295d8934013fffef55bd71d3680d543f7f5cf9d853be33d714ae4a04",
+    "sha256": "5ccb0589c4261439b9749be0682c5031841c7397d9055793826c729108c29269",
+    "display": false,
+    "photoPage": "https://automotive24.com.ua/article/honda-cr-v-2025-proti-konkurentiv-velike-porivniannia-kompaktnix-krosoveriv",
+    "note": "虽有CR-V的格栅和尾灯轮廓，但车窗全黑、门板缺少层次，侧面过于简化"
+  },
+  {
+    "id": "CAR208",
+    "catalogKey": "hyundai/tucson",
+    "playSha256": "72a7e435b85b7d472b1b5d87e109dd83a90a1364ac67bf061f4a4da34a3b7a66",
+    "sha256": "73e163a7feeee07798ccf1c5698fbb2aa2eacaa291bc4a42918d8f18222754c3",
+    "display": false,
+    "photoPage": "https://commons.wikimedia.org/wiki/File%3AHyundai_Tucson_2015_%2822190431348%29_%28cropped%29.jpg",
+    "note": "格栅形状接近，但实车灯腔、轮眉及后围细节还原不足"
+  },
+  {
+    "id": "CAR209",
+    "catalogKey": "jeep/grand-cherokee",
+    "playSha256": "bfcef0b0460197eeb9180cefc71025e613c715b21aa8a412ab8a8072dca0b34d",
+    "sha256": "aa8ce07d1719992dac309d7e0dc234587a80ffaf7c8c2d932943618469b8f828",
+    "display": true,
+    "photoPage": "https://www.thedrive.com/news/feds-bust-major-car-theft-ring-they-say-stole-dozens-of-hellcats",
+    "note": "七孔格栅、机盖开孔和侧窗比例与Trackhawk对应"
+  },
+  {
+    "id": "CAR210",
+    "catalogKey": "kia/sportage",
+    "playSha256": "a39e7d944ad8107c9c22b021f841b2a434fc38838098b7a1e5e15e00da5ad97e",
+    "sha256": "c79265669e763539fcaeb97015b45625e80a048da0ec82ba51c148cd677d7dc7",
+    "display": false,
+    "photoPage": "https://commons.wikimedia.org/wiki/File%3A2023_Kia_Sportage_%28NQ5%29_in_White%2C_front_left.jpg",
+    "note": "前灯分区和D柱明显扭折，轮拱面片感重，侧窗缺乏层次"
+  },
+  {
+    "id": "CAR212",
+    "catalogKey": "mercedes-benz/g-class",
+    "playSha256": "613069165aae64c59fdd3d8c45f323267dd65046e3cd1075bccf9dad87018cd3",
+    "sha256": "859ba400aa6ff889952df04e733ff0f97ab90bd8c2a0b3096b146cb455917fbd",
+    "display": true,
+    "photoPage": "https://commons.wikimedia.org/wiki/File%3AMercedes-AMG_G_63_%2851856977905%29.jpg",
+    "note": "平直车顶、圆灯、外露门铰和尾部备胎均对应"
+  },
+  {
+    "id": "CAR213",
+    "catalogKey": "nissan/x-trail",
+    "playSha256": "1487433ddf0d8a9bcee74a2fe175fa5c125b552ccebba078f365458611aa9a3e",
+    "sha256": "aeb2839b3c18641dc2ec3592fbe51cff213d052fca6673bc061cdd28ce4ba4b8",
+    "display": true,
+    "photoPage": "https://en.wikipedia.org/wiki/Dongfeng_Nissan",
+    "note": "分层前灯、V形中网、悬浮车顶和后窗折角对应T33"
+  },
+  {
+    "id": "CAR214",
+    "catalogKey": "subaru/forester",
+    "playSha256": "4b5804403ce1d1f992a18eef1cbe55eea12ab30535da161838a90dbecbdb5357",
+    "sha256": "11673de3c4cfa09c8bee050defa4abcaaee8088e24cff5d17350bec97aab69be",
+    "display": false,
+    "photoPage": "https://cargurus.com/cars/2009-subaru-forester-pictures-c16785_pi36112212",
+    "note": "机盖进气口、行李架配置与所选实拍不同，尾灯和后杠分件过度简化"
+  },
+  {
+    "id": "CAR215",
+    "catalogKey": "suzuki/carry",
+    "playSha256": "3995f92c68d4f9352837a479bb25cb8a17329658425c876ee132b70f55f96ea6",
+    "sha256": "e22e6b9ba10faea9e19fa2afa5dec3fd46f2a31f947be8b06cfcdfc90c38cea8",
+    "display": false,
+    "photoPage": "https://www.mobil123.com/dijual/suzuki-carry-jawa-timur-kediri/11015137",
+    "note": "单排货箱比例相近，前灯、框架及翼子板过于方直，具体年款未核准"
+  },
+  {
+    "id": "CAR216",
+    "catalogKey": "toyota/prius",
+    "playSha256": "6169d1945a9608928eaac2591d00b9add9465021f17b15d7626f23496e7481af",
+    "sha256": "af768b9b1a26ab7fdcbcf521686803e88b6df703d8d28713c0bca9f0a468eaa4",
+    "display": true,
+    "photoPage": "https://commons.wikimedia.org/wiki/File%3A2012_Toyota_Prius_--_06-18-2012.JPG",
+    "note": "单弧车顶、前侧小三角窗和双层后玻璃对应三代普锐斯"
+  },
+  {
+    "id": "CAR217",
+    "catalogKey": "toyota/yaris",
+    "playSha256": "ae0660be1d03a8302487561d08dfdb3a26fae5c6311741e709588fce7b77f2fe",
+    "sha256": "d8e7a12fce10a48aec83d1b08c432b7b05f6f7a88098c20673094d56fa2b2db6",
+    "display": true,
+    "photoPage": "https://commons.wikimedia.org/wiki/File%3A2024_Toyota_GR_Yaris_RZ_High_Performance_in_Super_White_II%2C_front_left.jpg",
+    "note": "三门宽后肩、前杠大进气口和短后窗对应GR"
+  },
+  {
+    "id": "CAR218",
+    "catalogKey": "volkswagen/tiguan",
+    "playSha256": "ded981ab46bf6c185a4eb101528ee87d1d0c9a72fc4824feea504877f6899e9f",
+    "sha256": "47275e939f191afbaaf89b3bc672a917e82a2050541f4b7bc2ebca4064d53e26",
+    "display": false,
+    "photoPage": "https://www.cargurus.com/research/2020-Volkswagen-Tiguan-c29660",
+    "note": "前格栅和行李架可以识别，但窗面黑成一片，后翼子板和车门反光不连贯"
+  },
+  {
+    "id": "CAR219",
+    "catalogKey": "volvo/v60",
+    "playSha256": "c6adb2d52bcd27d341d54907aeff9fd00adff8b249653d014b1fed9ceece33b0",
+    "sha256": "362041d72584a601764a43526d2da42df29a60bb88bd22b719aaf4d69637d2d0",
+    "display": true,
+    "photoPage": "https://www.aftonbladet.se/bil/a/m6e8z4/volvos-kraftkombi",
+    "note": "上扬尾灯、长顶短后悬和前灯形状符合这一代V60"
+  },
+  {
+    "id": "CAR220",
+    "catalogKey": "volkswagen/transporter",
+    "playSha256": "b80934a53137a01f1f73d727a2f7fcdb9ee2ff8b24f19131ca323b5a26718653",
+    "sha256": "75b8c16a461e37eb61730d45614c47d1dd494657b8f9621456e7fc92e0503707",
+    "display": false,
+    "photoPage": "https://www.fahrzeugbilder.de/bild/nutzfahrzeuge-oldtimer~vw~t1-bulli/150398/vw-t1-in-der-farbgebung-der.html",
+    "note": "分体前窗可辨，但侧面出现折面反光、灯具简单、门板细节不连贯"
+  },
+  {
+    "id": "CAR221",
+    "catalogKey": "mercedes-benz/e-class",
+    "playSha256": "5e5beace31394c8d5b56dfaefe1a330c85831a32738b6f9e62cd41fcd664dc78",
+    "sha256": "a6a5f573fbbb15982596391861eba53f9b14c6047d50fe56eb0048ceffd5f423",
+    "display": true,
+    "photoPage": "https://www.automoli.com/sr/vehicles/mercedes-benz/klasa-e/klasa-e-w212-2765/",
+    "note": "独立镀铬格栅、双段式灯区和尾灯布局与早期W212一致"
+  },
+  {
+    "id": "CAR222",
+    "catalogKey": "toyota/camry",
+    "playSha256": "e7a673b0d1d648c8119a523091ffd17f38246a3d2354d4f7dfd68991f6c27481",
+    "sha256": "f73e61c2e37d3092dcdf313d60d7c67a5d3c8abcb68f194bdd4ce3ded39ac049",
+    "display": false,
+    "photoPage": "https://commons.wikimedia.org/wiki/File%3ATOYOTA_CAMRY_%28XV40%2C_ASIA%29_China.jpg",
+    "note": "前格栅和后灯与车漆近乎同色，前脸缺少实车的镀铬及灯体层次"
+  },
+  {
+    "id": "CAR223",
+    "catalogKey": "bmw/x3",
+    "playSha256": "ad47f56ec1ca547d900742410adabaeab6429f962a9ed1e18cff702e94113006",
+    "sha256": "e37646b7f12900968cdb7f36196add3a9ba249ac0155240d6a6baf6750a7dd0d",
+    "display": false,
+    "photoPage": "https://www.fahrzeugbilder.de/bild/gelaendewagen-und-suvs~bmw~x3-reihe/209438/bmw-x3-dritte-generation-g01-gesehen.html",
+    "note": "车窗接近实心，轮毂大面积泛白，车尾牌照区与后杠过于平面"
+  },
+  {
+    "id": "CAR224",
+    "catalogKey": "bmw/7-series",
+    "playSha256": "c6338b9cbbae7f38063ea17aab35a885b29c50f64dd2f73ebbbd288202105b49",
+    "sha256": "d29b87b6e158fb606e8bd9088ca31081170c4f148680bc3ca296eec459e67402",
+    "display": true,
+    "photoPage": "https://commons.wikimedia.org/wiki/Category%3ABMW_F01",
+    "note": "低位双肾、长后门、侧装饰条和尾灯轮廓相符"
+  },
+  {
+    "id": "CAR225",
+    "catalogKey": "fiat/ducato",
+    "playSha256": "6d954c611ce52a05b946ce6ae44073b21161b6c569eecac21759f2adf71662c4",
+    "sha256": "a56bf05ed7d2db8ff520aa9273d174efe7bb55dd7f52bf786df68b413f77f02f",
+    "display": false,
+    "photoPage": "https://www.njuskalo.hr/dostavna-vozila/fiat-ducato-2.3-multijet-130-l3h2-oglas-28624914",
+    "note": "短轴外形可辨，后门、铰链和尾灯缺少必要结构，车身大块纯色"
+  },
+  {
+    "id": "CAR228",
+    "catalogKey": "hyundai/elantra",
+    "playSha256": "c6afac91f70bc06f51b7e9b86b3eff45eb891b089d1c483345f1a5e63b54c991",
+    "sha256": "13a098d0edf69596c6f3d2d2d201bd571f2d51059ec445f9f50c0c3091b53079",
+    "display": true,
+    "photoPage": "https://www.drivearabia.com/news/2021/07/26/2022-hyundai-elantra-n-sports-sedan-plays-in-shrinking-segment/",
+    "note": "折线车侧、黑色格栅、红色下沿及小尾翼符合伊兰特N"
+  },
+  {
+    "id": "CAR230",
+    "catalogKey": "kia/soul",
+    "playSha256": "58472da6aeae3cb2eca232621a01fa50067b7960b66b94a2c631e9be47510025",
+    "sha256": "1f739de1906a7f672c10b5f9d4ea13c12f13847b04c72819a8d8d1fd9fc03bca",
+    "display": false,
+    "photoPage": "https://en.wikipedia.org/wiki/List_of_sport_utility_vehicles",
+    "note": "车顶、立柱、窗框过于方直，前灯和中网分区与2023款不符"
+  },
+  {
+    "id": "CAR231",
+    "catalogKey": "chevrolet/express",
+    "playSha256": "3ff4aa8ff8b6eef7e0cd0654f5131f15abfd353f0ce6712d4d965f151d17d6b6",
+    "sha256": "42c5547fb4a926bc0772eb3ae6e9bfc3f9c73d0bf9cda7ba17226208e20568fb",
+    "display": false,
+    "photoPage": "https://www.edmunds.com/chevrolet/express-cargo/2003/",
+    "note": "后部车顶出现黑色包边，后门缝和灯具分色明显缺失"
+  },
+  {
+    "id": "CAR232",
+    "catalogKey": "chevrolet/blazer",
+    "playSha256": "4dfa6e82637a24176e020b1ba6e9265f88b8e4b4fc6b9d8fd5e5117426a6eb48",
+    "sha256": "1224a202ca91f30a2f136a37f105ee4a5da083640a197978387b808d9340c817",
+    "display": false,
+    "photoPage": "https://www.cargurus.com/research/2019-Chevrolet-Blazer-c28401",
+    "note": "车身轮廓接近，轮圈泛白、翼子板和门缝附近有不自然的硬折面"
+  },
+  {
+    "id": "CAR233",
+    "catalogKey": "fiat/toro",
+    "playSha256": "afd6e2324edc40be00f87ce5aaad54a4cbbf54d072edec676619da0665a0ba7f",
+    "sha256": "ad7685784cc184e2be81d55c73b9bbacf7c2a9870a39783ab127986ee108c3c3",
+    "display": true,
+    "photoPage": "https://autoesporte.globo.com/carros/noticia/2016/12/quem-quiser-uma-fiat-toro-com-teto-solar-devera-esperar-ate-90-dias.ghtml",
+    "note": "分体式前灯、双排座和货厢与座舱衔接的弧线符合Toro"
+  },
+  {
+    "id": "CAR234",
+    "catalogKey": "audi/a4",
+    "playSha256": "8e11e454142dd6db8ca4b95cc0be2fe0d0dd0f21702c6eedcd4206b661009cdc",
+    "sha256": "dea180cfe9d99015f11e5a1aa2cdfabe18a6b179dc183d8588a9c7ac62cd44bd",
+    "display": true,
+    "photoPage": "https://www.audisport-iberica.com/foro/topic/46732-fotos-de-los-a4-b5-del-foro/page/148/",
+    "note": "窄灯、平直长车顶、行李架和尾门比例对应B5 Avant"
+  },
+  {
+    "id": "CAR235",
+    "catalogKey": "audi/a8",
+    "playSha256": "c120dd2480f2f434eed4599e9c80970a1ae26f86decd4618767adc4c2eda5b3b",
+    "sha256": "75dec24c40364a554a95f8710664b6e386a9b3b482edd126ca327ae6bc930f63",
+    "display": false,
+    "photoPage": "https://commons.wikimedia.org/wiki/File%3AAudi_A8_%282003-2005%29_4.2_front.jpg",
+    "note": "车窗与车身同色，前灯灯罩和车窗立柱细节难分辨"
+  },
+  {
+    "id": "CAR236",
+    "catalogKey": "audi/q3",
+    "playSha256": "8f4ca2e64272c37179eb31d644ef32e55764eeaa618153c2c1a2728a533d8d62",
+    "sha256": "0f769cbccb1c0f7666af076b256236d176305d405b7351ab3180a575df31eb98",
+    "display": false,
+    "photoPage": "https://en.wikipedia.org/wiki/FAW-Volkswagen",
+    "note": "斜背与格栅可辨，但前后门板反光呈三角折面，轮拱周围有不自然凹陷"
+  },
+  {
+    "id": "CAR237",
+    "catalogKey": "bmw/5-series",
+    "playSha256": "dd28cb3b3d51968e407f871c4bed1c577583cf2f50e93bac4277d60ab45f92b0",
+    "sha256": "ea6f5f0af6bed9550864475e80bf5b6350778a4e0ca524ea6b9db11b35b02650",
+    "display": true,
+    "photoPage": "https://commons.wikimedia.org/wiki/File%3ABMW_E39_LCI_530i_Titanium_Silver_%281%29.jpg",
+    "note": "长机盖、双肾、四圆灯和后侧窗拐角对应E39"
+  },
+  {
+    "id": "CAR238",
+    "catalogKey": "bmw/x1",
+    "playSha256": "e694ef4c118822741988bf89774a36abfd30ef1cff34e35dc1a2e738057f1b8d",
+    "sha256": "9a2d09dddf90874d81437effd0b2808b540d69915637139bdeed041a74e43269",
+    "display": true,
+    "photoPage": "https://www.edmunds.com/bmw/x1/2013/review/",
+    "note": "长机盖、双肾格栅和后侧窗形状对应初代X1"
+  },
+  {
+    "id": "CAR239",
+    "catalogKey": "chevrolet/s10",
+    "playSha256": "75714d0f187c9f0bef4fcdd8d0e1050545617a881e52187e997164069021ccc0",
+    "sha256": "935d614d0d0c0075d787bab071d97a00fb69d303a7696c45ae89b8ad0a7f5a63",
+    "display": true,
+    "photoPage": "https://www.olx.com.br/autos-e-pecas/carros-vans-e-utilitarios/gm-chevrolet/s10/1996",
+    "note": "早期短单排车头、矩形灯和长货箱与1996年S10相符"
+  },
+  {
+    "id": "CAR240",
+    "catalogKey": "chevrolet/cruze",
+    "playSha256": "119ff7c6ab7427acacd3c28df88145aa983fcc6481343b86c32efa5e6eaddc48",
+    "sha256": "c71b06ade4696f66d92ccd7ed00a0334b41b8838c2eaf912a9823e1a48f69960",
+    "display": true,
+    "photoPage": "https://www.car.blog.br/2019/09/chevrolet-cruze-ltz-2017-preco-consumo.html",
+    "note": "双层格栅、斜切前灯、小后三角窗和高尾箱相符"
+  },
+  {
+    "id": "CAR241",
+    "catalogKey": "chevrolet/impala",
+    "playSha256": "71a6f6cf905df8e211d8c270e38281f08e0f0e6f33d3d8c0ecd583f8e58ffba4",
+    "sha256": "e65499c4f412bcf7ea5feaebaa9386a2194d0f3a249f02d71f7da6e2d9833e90",
+    "display": false,
+    "photoPage": "https://commons.wikimedia.org/wiki/File%3AChevrolet_Impala_1967_5400ish_cc.JPG",
+    "note": "侧面有两只门把手和后门缝，实际是四门车身，资料却标双门"
+  },
+  {
+    "id": "CAR242",
+    "catalogKey": "chrysler/pt-cruiser",
+    "playSha256": "316fcd75a243810c0350c3a5e4462e0c1d593c40af9ed32bdbce214404790275",
+    "sha256": "39f22e4fc70812a73f226fc7c33c9608f97953ae50fad025cfb56ab8e5014d94",
+    "display": false,
+    "photoPage": "https://www.cars.bg/offer/6794e0fdc1a845b20904a414",
+    "note": "车头格栅与车漆混色、前灯发灰，窗框和轮拱的曲面不够连贯"
+  },
+  {
+    "id": "CAR244",
+    "catalogKey": "dodge/durango",
+    "playSha256": "2babccfac95469c6fc4e3e269be6826be2e9c8300a7dd8d6c26fafda8292e73d",
+    "sha256": "e867422dd696aaa66d49822a22412c3457a44da2b1a6c09786bab2563f19e2dc",
+    "display": false,
+    "photoPage": "https://gtspirit.com/2020/03/19/review-2020-dodge-durango-srt-392/",
+    "note": "全黑灯面及玻璃，前杠风口和贯穿尾灯分区不完整"
+  },
+  {
+    "id": "CAR245",
+    "catalogKey": "dodge/ram-3500",
+    "playSha256": "d477eddc8092f8f1d2d35a4ce8612389a7c878707762d55b14eafbce8d1e2cc4",
+    "sha256": "66fcc29c283669aefa452d1a21830aee105bac0c98efbb4daf7a1a9bd6face82",
+    "display": false,
+    "photoPage": "https://www.fahrzeugbilder.de/bild/nutzfahrzeuge~dodge~ram-2/41853/dodge-ram-3500-heavy-duty-pickup.html",
+    "note": "后轮拱保留了外扩轮廓，但车头灯组、中网与轮圈层次不足"
+  },
+  {
+    "id": "CAR246",
+    "catalogKey": "fiat/147",
+    "playSha256": "0c28bc467ad98f80338af4542114c04f82f36b18368f2f7e96d14a5fb9565573",
+    "sha256": "2b41c3ff162579c046524539559890499e1e6781e321e4b678bf580872fa6da3",
+    "display": false,
+    "photoPage": "https://www.uol/carros/especiais/uol-carros-especial-fiat-40-anos.htm",
+    "note": "方灯和双门比例相近，门板、玻璃和前格栅均像平面贴片"
+  },
+  {
+    "id": "CAR247",
+    "catalogKey": "fiat/bravo",
+    "playSha256": "2c34740ce3426e1acd10b4f25b75a2c917fcb6fd9257a0441d641a53976441b3",
+    "sha256": "9e8b7830023776ef5a1f7403e12f03ce76fa6c0bb1c21841b4d3f5d54bfd6ba9",
+    "display": true,
+    "photoPage": "https://www.media.stellantis.com/be-nl/fiat/press/fiat-bravo-2011-elegantie-technologie-en-ecologie",
+    "note": "前灯外挑、短尾与后侧小窗、五门比例一致"
+  },
+  {
+    "id": "CAR248",
+    "catalogKey": "fiat/idea",
+    "playSha256": "2e3348d6d12ba33ff87a903864e5576d6cdd4540b7ebdc36cd3328b7fb4688a1",
+    "sha256": "7c7f8676ae004a7b641a12e662cfcbde721821e08096fd7719f1d27ef5b60c70",
+    "display": false,
+    "photoPage": "https://autopapo.com.br/noticia/minivan-10-opcoes-mercado-usados/",
+    "note": "高顶比例接近，但灯具像平面贴图，前挡与侧窗框过厚，车轮与实拍差异大"
+  },
+  {
+    "id": "CAR250",
+    "catalogKey": "ford/escort",
+    "playSha256": "e56e498f25e800daa611562062abb5d9853acdc39e6afaa33cb885f053b3272a",
+    "sha256": "ff0cff95b78b45c3e92994b3df6e4bd5a74f684228b2137184b56fcdcf849edb",
+    "display": false,
+    "photoPage": "https://www.brazilianclassiccars.com/store/p/classic-ford-xr3-for-sale",
+    "note": "车身折角明显，窗框和部分尾灯简化，车轮近似贴片"
+  },
+  {
+    "id": "CAR251",
+    "catalogKey": "hyundai/creta",
+    "playSha256": "f9d177464ec72e93fa7733074daa04165e956645b3d812230b88a797a27b7398",
+    "sha256": "38a0b6b2618384693326688853f406b0469afbe2cb6e207702d16c46fa935ffa",
+    "display": false,
+    "photoPage": "https://www.carwale.com/used/bangalore/hyundai-creta/htyfmbpy/",
+    "note": "分体灯属于后续车款，车门玻璃几乎纯色、后侧围有明显折面"
+  },
+  {
+    "id": "CAR253",
+    "catalogKey": "kia/picanto",
+    "playSha256": "d93c360182bf61547de1934b1f2399e4ec0072032966d22b53b0f94167b5f45b",
+    "sha256": "37794d37c2df59814605d2c333be24f91afc59f0443d415a0bf1d0409a259437",
+    "display": false,
+    "photoPage": "https://commons.wikimedia.org/wiki/File%3A2019_Kia_Picanto_GT-Line_1.25_Front.jpg",
+    "note": "车顶后段、窗框及前翼子板有明显棱角与折面反光"
+  },
+  {
+    "id": "CAR254",
+    "catalogKey": "mercedes-benz/170-s",
+    "playSha256": "331f537e5239d5c8735b22081151b68fd2bc6527817022b95fbbbbfb46d6cdc6",
+    "sha256": "b583c886696096ce7fa34b8843c67d31ea78b67a652fbf197d2a8225f5900587",
+    "display": true,
+    "photoPage": "https://rmsothebys.com/auctions/mc24/lots/r0046-1950-mercedesbenz-170-s-cabriolet-a/",
+    "note": "双门折篷、弧形翼子板、圆灯和竖立式格栅符合170 S Cabriolet"
+  },
+  {
+    "id": "CAR255",
+    "catalogKey": "mercedes-benz/s-class",
+    "playSha256": "092fa5e3b66adbdea18e1f9340994e064d3a0bb31d3cf1bfc3e4219ccab53f5f",
+    "sha256": "a45a670f045f8c6937afcbcb55426c896c085f2090f6d28bf4f89f51a924ce4c",
+    "display": true,
+    "photoPage": "https://commons.wikimedia.org/wiki/File%3AMercedes-Benz_S300_W221_%285922495295%29.jpg",
+    "note": "弓形窗线、外鼓轮拱和独立格栅对应W221"
+  },
+  {
+    "id": "CAR256",
+    "catalogKey": "mercedes-benz/sl",
+    "playSha256": "821165d92fd66f26e856340541fc9cb6b4ccffa42bb1e5b1f5c18e7168ca56cd",
+    "sha256": "f668d395e41ca892a50ad2e315c65878e43c26e6e24ad5c3340c6b5fb9e7b42a",
+    "display": true,
+    "photoPage": "https://www.autogespot.com/mercedes-amg-sl-63-r232-2/2026/01/30",
+    "note": "直瀑前格栅、低位大灯、敞篷双座和细长尾灯对应R232"
+  },
+  {
+    "id": "CAR257",
+    "catalogKey": "mercedes-benz/sprinter",
+    "playSha256": "9135a658976d7170176b7fcd4dabbe7972d0a2408bb4b6773948e6ceeac30ec9",
+    "sha256": "ddbfbca606a763026eae31a2a65c53c7f423bd1a4dfd31cb64dcb221103b5e8e",
+    "display": false,
+    "photoPage": "https://commons.wikimedia.org/wiki/File%3A2005_Mercedes-Benz_Sprinter_311_CDi_MWB_2.1_Front.jpg",
+    "note": "侧窗直接贴在大块车身上，尾门与轮组细节过度简化"
+  },
+  {
+    "id": "CAR261",
+    "catalogKey": "peugeot/206",
+    "playSha256": "f5eaca4529e73679adabe2177187a9ca89439e8175af98c42a6d15354d093494",
+    "sha256": "7a1667bb5433bf1faa9f2af513d13897cc4dac93a2b3977229a74673a13850d4",
+    "display": true,
+    "photoPage": "https://commons.wikimedia.org/wiki/File%3APeugeot_206_XT_1.6_2002_%2811076211875%29.jpg",
+    "note": "斜向大灯、细侧防擦条和三门后侧窗符合206"
+  },
+  {
+    "id": "CAR264",
+    "catalogKey": "dacia/duster",
+    "playSha256": "4aa2df4802fde36d45aeb1208a49b4a60552fe6049e37984e4b6112ad1fb798c",
+    "sha256": "b86452e6ec42da0efe2f006cce6af750367300aeba41931fa5e11d4c76ca85bd",
+    "display": false,
+    "photoPage": "https://motorgiga.com/dacia/duster/fotos/fotos-dacia-duster-suv-todocamino-2011/228235",
+    "note": "车顶行李架、车窗、门槛和前脸块面化，尾灯与车身混色"
+  },
+  {
+    "id": "CAR265",
+    "catalogKey": "suzuki/s-cross",
+    "playSha256": "bacdc9fee47fea06d426a92aba781e8e68a4dd168b09693aa545dbb834a2e573",
+    "sha256": "62c5fabc39089ad8e806c65d7aea2c84f0292f7b747336f494b5f4d4dcecb0af",
+    "display": false,
+    "photoPage": "https://www.fahrzeugbilder.de/bild/pkw~suzuki~sx4-s-cross/227195/suzuki-s-cross-baureihe-ab-2020-farbe.html",
+    "note": "风挡不透明、侧窗却像缺了玻璃，车轮与车身接合处粗糙"
+  },
+  {
+    "id": "CAR266",
+    "catalogKey": "toyota/hilux",
+    "playSha256": "eeab5f8174ec40934339c7fff772fd44452a20b5a2a6db6d419d365aa87aee4e",
+    "sha256": "4d54e5619ef974dada6347338bb40fe5716ce952765809c38a31bacca9bb5db1",
+    "display": false,
+    "photoPage": "https://prendo.ar/vehiculos/81af19b9-1306-4c9d-a573-c1deb19b79e6",
+    "note": "双排货箱比例接近，但尾灯和车尾与漆面一体、窗框缺少细节"
+  },
+  {
+    "id": "CAR267",
+    "catalogKey": "volvo/xc60",
+    "playSha256": "702879d1dea29cbb810f131ec9a206c2ae3db17d63758d2f2c92a41168774d83",
+    "sha256": "df786ee225e6052e634ee4d64ff968bde757db74e53068efc19619d3c57f9fcb",
+    "display": false,
+    "photoPage": "https://www.volvocars.com/us/l/osd-usmilitary/",
+    "note": "门板与后窗出现锯齿状反光，车头灯带与前杠结构不够清楚"
+  },
+  {
+    "id": "CAR269",
+    "catalogKey": "volkswagen/up",
+    "playSha256": "d7f80cf8d6ad18fc5785ac747820c5574dc676535b26a4e94b98cc67a4b913bc",
+    "sha256": "ac89f05933e5b7ced2aa38c019ac9c29704ecf29a796fb06c1a58c62ac9a0b32",
+    "display": true,
+    "photoPage": "https://autopapo.com.br/curta/vw-up-adeus-carro-eletrico/",
+    "note": "小车高顶、笑脸前杠、黑色玻璃尾门和竖灯吻合"
+  },
+  {
+    "id": "CAR270",
+    "catalogKey": "toyota/fortuner",
+    "playSha256": "39e89132273d1951e07ca8e8775b027c7b3d399f6abdfe358cb17a2660bbf57b",
+    "sha256": "baad3dcaea67b3aeceb219091eb4ee2d764821a4706c28ff27b03b1bfb1e0eef",
+    "display": false,
+    "photoPage": "https://en.wikipedia.org/wiki/Toyota_Fortuner",
+    "note": "同代实车前灯较薄，模型前脸、窗框和车门有大面积三角折面"
+  },
+  {
+    "id": "CAR272",
+    "catalogKey": "ford/corcel",
+    "playSha256": "f994a4787623db1c53389070b3da951c43866ca4e2eda694e76e86fd2843dd82",
+    "sha256": "e945b53a3729496c74d6b3af8c6f62f7fafe395a1e4838b0419ba26a6f55dc02",
+    "display": false,
+    "photoPage": "https://www.curbsideclassic.com/cars-of-a-lifetime/coal-1981-ford-corcel-ii-l-a-renord-a-forault-a-car-to-remember/",
+    "note": "双门斜背基本相符，窗框、头灯及前格栅缺少实物层次"
+  },
+  {
+    "id": "CAR273",
+    "catalogKey": "chevrolet/spin",
+    "playSha256": "62a17fa4b95ddc5724d59a6b35ac4e9e6c7322c702112c908a9cbd5f3ab1dafe",
+    "sha256": "4c8b07f24c911e7142e444b4e30ef079f31c722001c38b0c4c538556c70f8608",
+    "display": false,
+    "photoPage": "https://commons.wikimedia.org/wiki/File%3AChevrolet_Spin_1.8_LTZ_2018_%2825755637497%29.jpg",
+    "note": "乘员舱高顶符合，但前脸有破碎色块、门板折面严重"
+  },
+  {
+    "id": "CAR274",
+    "catalogKey": "renault/clio",
+    "playSha256": "9f7574f4d4ff4daf5f02bc00bf80c5c7a91cd1085ae70564d1cd3980b2e89922",
+    "sha256": "fe8073f9d5d1bb93157a3cb819f5298f8606bcc43a2e8f5c48764e5e9770fc9b",
+    "display": true,
+    "photoPage": "https://commons.wikimedia.org/wiki/File%3A1994_Renault_Clio_Williams_16V_%289066809986%29.jpg",
+    "note": "短三门、金色轮圈、机盖隆起和条形尾灯符合Williams版"
+  },
+  {
+    "id": "CAR275",
+    "catalogKey": "peugeot/405",
+    "playSha256": "0471a6592765ee22c40831b511df72a1e374eede55b2f1e805cefaae68443eaf",
+    "sha256": "3c10344b99ddc8a628e8fcfa829515ff6875bdc1f9acc6f8278bf6b44d6e5066",
+    "display": false,
+    "photoPage": "https://techzle.com/peugeot-405-1994-enthusiast-wanted",
+    "note": "车窗大面积不透光，前后灯和格栅简化为色条"
+  },
+  {
+    "id": "CAR277",
+    "catalogKey": "nissan/frontier",
+    "playSha256": "76fe49489dab5582e1c39f64092c8c090b3c420f0b358b6dafa6e3b1d2cad621",
+    "sha256": "796db112b94c1ead83134729b7727de2a20e21fd3b403c7c51cbbffe05a51e6c",
+    "display": false,
+    "photoPage": "https://gucars.com/used-car-sale/NISSAN-FRONTIER%20NAVARA-2014/48262",
+    "note": "前后保险杠和侧面棱角生硬，车窗和中网与车漆缺乏边界"
+  },
+  {
+    "id": "CAR278",
+    "catalogKey": "honda/city",
+    "playSha256": "a47f53860a0e7068634b57729b94f84f60dce45f53bb2dfb526e7ac05c25d53f",
+    "sha256": "66cd655f4899e1468341b0f8f871bbdf85082aaec184f24a32ab71063a659822",
+    "display": false,
+    "photoPage": "https://www.carousell.com.my/p/honda-city-e-spec-222786946/",
+    "note": "黑色整片玻璃、轮圈和灯具近乎平面，车门把手缺少细节"
+  },
+  {
+    "id": "CAR279",
+    "catalogKey": "wuling/hongguang-mini-ev",
+    "playSha256": "46d899c33b4a050e33599d6064ef64fa57044b9497feeee26dfa2b610fb26964",
+    "sha256": "538b0a05926265b6542a5b8508b4ae1051a5e4be836e488a7072432123359d1d",
+    "display": false,
+    "photoPage": "https://commons.wikimedia.org/wiki/File%3AWuling_Hongguang_Mini_EV_Sanming_01_2022-08-22.jpg",
+    "note": "对照图为矩形灯和横向黑色饰板，模型用圆形灯芯与白色前围，车身、车轮过于玩具化"
+  },
+  {
+    "id": "CAR280",
+    "catalogKey": "baojun/yep",
+    "playSha256": "4fa1e6469ac50728b17519785620494b5342831ffc6eefc1e1946f4798c422db",
+    "sha256": "9e088d03d0f58f5ac6e825cbbec829ce8a62d9206918c1b8e7bb0276d93acef2",
+    "display": false,
+    "photoPage": "https://en.wikipedia.org/wiki/List_of_SAIC_vehicles",
+    "note": "每侧一扇车门，侧窗多出竖分隔，车身较方直，格栅灯组和尾门细节不足"
+  },
+  {
+    "id": "CAR281",
+    "catalogKey": "byd/seagull",
+    "playSha256": "2b0f1277f6cf99449fdaa5de23a91c02200576146587dc72ddb8d9cb584f85ba",
+    "sha256": "59ad995b41e0c5905a88ea75d483a4b728e6f4dc619e6ce0150e8eb24395ccc2",
+    "display": false,
+    "photoPage": "https://bbnhaber.com.tr/otomotiv/byd-en-ucuz-elektrikli-otomobilini-15-ulkede-satisa-sundu-seagull-ne-zaman-turkiye039ye-gelecek/173989",
+    "note": "三角灯和黑饰带有模仿，但窗柱、肩线、前杠折面和轮圈过于粗糙"
+  },
+  {
+    "id": "CAR282",
+    "catalogKey": "xiaomi/su7",
+    "playSha256": "a56572baa20f9aa1468c3ff5f5f936cf267573afa7adc36d082702bc5e5d3a84",
+    "sha256": "e227cdca9b2e3dd479ce83bb1f0b78f5446742f4abc997ef6f8b40c3953e4c69",
+    "display": false,
+    "photoPage": "https://en.wikipedia.org/wiki/Xiaomi_Auto",
+    "note": "车顶和腰线曲面失真，灯组变成平面条纹，车头与实车水滴大灯不符"
+  },
+  {
+    "id": "CAR283",
+    "catalogKey": "li-auto/mega",
+    "playSha256": "fcdfd9798c2ab9fad1d143d15a15a3efeb9ef3d4b00f60d7ba06a9b8a0252101",
+    "sha256": "7a1bddea26234d25244bbb1b8847297e448481bf41aef89d9564289f31eb7ad3",
+    "display": false,
+    "photoPage": "https://en.wikipedia.org/wiki/Li_Auto",
+    "note": "实车车顶到前风挡平滑过渡，模型车厢、窗角及尾部被切成硬折面"
+  },
+  {
+    "id": "CAR284",
+    "catalogKey": "yangwang/u8",
+    "playSha256": "96a4d7987b2e007bcf030e69c6f27785adc9bd182dfb68f072cfaedadde896d0",
+    "sha256": "2ecc617acd3806165973b161f8d96d74c78f4e431414585064da6d9dfb73c948",
+    "display": false,
+    "photoPage": "https://www.autohome.com.cn/cars/imgs-7003-60268-1-x/9460420.html",
+    "note": "前灯带与格栅的衔接及车头细节不足，备胎罩和D柱过于几何化"
+  },
+  {
+    "id": "CAR285",
+    "catalogKey": "tank/300",
+    "playSha256": "ed35a36673df54fb78ec9e01ca396e36517071646ff5d421a1d2d40cad9034e7",
+    "sha256": "754499ba808bbca1c01aa6745395da247c795683c68780a7f7862ab89d95273c",
+    "display": false,
+    "photoPage": "https://en.wikipedia.org/wiki/List_of_Great_Wall_Motor_vehicles",
+    "note": "实车突出式轮拱及格栅横条不足，车门、翼子板和轮组明显积木化"
+  },
+  {
+    "id": "CAR286",
+    "catalogKey": "ora/good-cat",
+    "playSha256": "051f4a3fd1b6cd268993ecfb4109d18958661e395877c55c26304471037cbf77",
+    "sha256": "6a28a88b33a05c2b909e2a850c8441d5dedf551e9f79bb9f891f6a52135b373a",
+    "display": false,
+    "photoPage": "https://www.gwm.com.my/en/news-list/2023/34-release",
+    "note": "实车前灯嵌入圆润翼子板，模型灯体外凸、车头扁平、车尾切面过硬"
+  },
+  {
+    "id": "CAR287",
+    "catalogKey": "hongqi/h9",
+    "playSha256": "5ab14a53b8089f9138b3c30e519e2a3808f2c7680d42bf1c08ab0a8f1f1358e3",
+    "sha256": "73472e174ece6d0934b14a0f64b1178f6fd236be7edb86803c081abc93cab0fb",
+    "display": false,
+    "photoPage": "https://commons.wikimedia.org/wiki/File%3A2020_Hongqi_H9_%28rear%29.jpg",
+    "note": "双色外观近似，但前格栅近似平板，后灯及镀铬分区缺失"
+  },
+  {
+    "id": "CAR288",
+    "catalogKey": "nio/et5",
+    "playSha256": "9765d8dce147798827a052c7c8d4f868f14912cdb9ee1f94ac695f2f96c350a2",
+    "sha256": "ac23f89f89fde04bec81db5cdc3be3cbe3378779cc154a6bb62b8f896d0e781b",
+    "display": false,
+    "photoPage": "https://www.autoweek.nl/autotests/artikel/test-nio-et5-touring-elektrisch-lastdier/",
+    "note": "车顶、后柱和灯组比例偏差明显，侧窗缺少真实弧面"
+  },
+  {
+    "id": "CAR289",
+    "catalogKey": "xpeng/p7",
+    "playSha256": "f4e7be578aaebb0056dcd17d47d00951c56afcd924c832f575bd015fb472f340",
+    "sha256": "449602fa3f76c26b42d973d2c49fb1253fbfcdfeff355a1336636c66357892d8",
+    "display": false,
+    "photoPage": "https://commons.wikimedia.org/wiki/File%3A2021_XPeng_P7_%28rear%29.jpg",
+    "note": "贯穿前灯、下方分体大灯和车尾型面被简化为直线和色块"
+  },
+  {
+    "id": "CAR290",
+    "catalogKey": "zeekr/001",
+    "playSha256": "64790cdb8c1e41a4a315734449721424a6fd4bf59f556960c6389d2d527bbccb",
+    "sha256": "a5bf29e867d8af92b4b6533dad845bb4fbc03da18e0b926cdb17a5a08349d4a8",
+    "display": false,
+    "photoPage": "https://commons.wikimedia.org/wiki/File%3A2023_Zeekr_001.jpg",
+    "note": "前轮拱与车头过平，缺失实车纵向分体灯与厚实前肩"
+  },
+  {
+    "id": "CAR291",
+    "catalogKey": "mg/cyberster",
+    "playSha256": "d69d0737325f1f10dae4b6137fec4286f5d9489cdd3febe7e5f229e11c5c773f",
+    "sha256": "9a5309ee138e9a4480096d7eeb96677f1b2ec6e9b331b09f8a8b76a7cae547f1",
+    "display": false,
+    "photoPage": "https://www.autoblog.com/reviews/i-spent-a-week-with-the-mg-cyberster-heres-what-living-with-the-worlds-only-electric-roadster-is-really-like",
+    "note": "敞篷结构、座舱及尾部箭形灯细节不足，轮组模板化"
+  },
+  {
+    "id": "CAR292",
+    "catalogKey": "smart/fortwo",
+    "playSha256": "8e243bd086e447cf43e42b00be0afdd4bfcfcd661172871bfdda9eb6a2d6ad0b",
+    "sha256": "f295d07527f73912fc8735b1114752860a2afb4e59f5a35029a07dee5a4581fc",
+    "display": false,
+    "photoPage": "https://commons.wikimedia.org/wiki/File%3AA_Sky_blue_mini_car_in_the_street.jpg",
+    "note": "黑色车顶像浮板，门框和后柱直角化，与实车弧形安全框不符"
+  },
+  {
+    "id": "CAR293",
+    "catalogKey": "tesla/cybertruck",
+    "playSha256": "871d2918b578048b46c52e6e9fe03ed1744e8c834c2113a50229d44b43c0302e",
+    "sha256": "14bf67a019ae373d14734fee39bad07da1ef9459f95dec4a0bd1817f7d8e10a3",
+    "display": false,
+    "photoPage": "https://www.autoblog.com/news/tesla-cybertruck-nearly-flew-off-overpass-on-fsd-driver-sues-for-1m",
+    "note": "大致三角侧形保留，但车门、灯带、轮拱细节及不锈钢质感缺失"
+  },
+  {
+    "id": "CAR294",
+    "catalogKey": "volkswagen/id-buzz",
+    "playSha256": "f1183b96d309bfb976b20ff14827453193ea3f01f866009351a92766c48a8a5d",
+    "sha256": "a753be78ae244acf69a91f615c82a8a146e39175775845516c966d27faf6e2fe",
+    "display": false,
+    "photoPage": "https://www.caranddriver.com/reviews/a41059351/2023-volkswagen-id-buzz-euro-spec-drive/",
+    "note": "车头和侧窗过直，前后灯与标志区域变成细条和圆片"
+  },
+  {
+    "id": "CAR295",
+    "catalogKey": "jeep/wrangler",
+    "playSha256": "1bce2fbf8b22872db2ee4ce01b97cafe39718b96eb4602102355b2b636f76772",
+    "sha256": "1e74acf06d170566101aaf0ab33c6cb68a65da92d660e5627a5d1de2fca2f869",
+    "display": false,
+    "photoPage": "https://www.gaisha-oh.com/soken/jeep-resale-value/",
+    "note": "轮拱、前桥、格栅和门铰被简化，车顶和挡风框像积木"
+  },
+  {
+    "id": "CAR296",
+    "catalogKey": "ford/f-150",
+    "playSha256": "ee40e3cc148225a5b2222ade0add97e4736a535c450f64a3dd9ddfb54b3bfee2",
+    "sha256": "e587219bdccd975c374d5e0310659311a0e6b687927c7e953af5dbd4f4ad0f35",
+    "display": false,
+    "photoPage": "https://www.groovecar.com/inventory/2021-ford-f-150-xl-7e95343.html",
+    "note": "对照同为单排的F-150，前灯、机盖和轮拱被压成方块，货箱和轮毂缺少细节"
+  },
+  {
+    "id": "CAR297",
+    "catalogKey": "toyota/land-cruiser",
+    "playSha256": "a1ec0a8b39de31c268033baab0ef9362152db1866e4201304bb6e3c59d5cc307",
+    "sha256": "1a1be5418f9938d8ffcaae94f5e886b0733639a40de8e927a34a163c32e42474",
+    "display": false,
+    "photoPage": "https://commons.wikimedia.org/wiki/File%3AToyota_Land_Cruiser_70_004.JPG",
+    "note": "D柱和车门角度偏差大，格栅、翼子板、后备胎细节不足"
+  },
+  {
+    "id": "CAR298",
+    "catalogKey": "delorean/dmc-12",
+    "playSha256": "172592ea22e2af7b6f87862e08cb47c0997f68e5619b7837f4ae0b8022efc5e8",
+    "sha256": "c60861ead6adcb491b3349b2c6c4fa08ace82a965e154fcba3e720b2024b4637",
+    "display": false,
+    "photoPage": "https://www.motortrend.com/features/1981-1983-de-lorean-collectible-classic",
+    "note": "灯组、保险杠和车门框缺少结构，轮毂及材质平面化"
+  },
+  {
+    "id": "CAR299",
+    "catalogKey": "mazda/mazda3",
+    "playSha256": "c40aa760417481fa7163d5009296b04f1636b86fbba599af515e969fad62d9b3",
+    "sha256": "89fabc39ef8aa4d206dc9d1bd18b5fe1e64e4b867cd37942ddd9ec9d79933674",
+    "display": false,
+    "photoPage": "https://www.lacar.com/archives/review-2020-mazda-3-hatchback",
+    "note": "对照同代两厢车尾，模型尾门和灯组被简化，牌照位置及后杠层次不符"
+  },
+  {
+    "id": "CAR300",
+    "catalogKey": "volkswagen/beetle",
+    "playSha256": "113bd3ef927ea2b53a2f6969a6deb7dfa8c78cfdf812a225400718df1aba742e",
+    "sha256": "5c42a7b74952c943b75f8ee8264000e4b30ebe4ee2916b3955d1e5026fda428a",
+    "display": false,
+    "photoPage": "https://commons.wikimedia.org/wiki/File%3AVw_kaefer_ovali_v_sst.jpg",
+    "note": "经典拱顶及前后轮拱能辨认，但车窗、灯圈和门框轮廓生硬，保险杠过度简化"
+  },
+  {
+    "id": "CAR301",
+    "catalogKey": "citroen/2cv",
+    "playSha256": "6e2775ae7aae59d07fd29072156014558af8d4e3d2072a66bd5f0e04824e710a",
+    "sha256": "7acdc9e4070212365c67dc8f5ca5176193edda8c3160ebd3833b89eb6df862e7",
+    "display": false,
+    "photoPage": "https://www.curbsideclassic.com/blog/road-trip/cc-road-trip-reliving-the-90s-on-a-paris-weekend-part-1/",
+    "note": "车门、机舱盖和车顶折面突出，前翼子板与实车曲面不符"
+  },
+  {
+    "id": "CAR302",
+    "catalogKey": "bmw/i3",
+    "playSha256": "8d4ce1cf01dad651ad4290ceb32d37142d23e9253a99e4f8560307a02c39af29",
+    "sha256": "829b95b22e69f2dee797de89781a90b004ed190e0ec8eb257d7e5bc8c7fa0e16",
+    "display": false,
+    "photoPage": "https://www.press.bmwgroup.com/deutschland/photo/detail/P90136135/bmw-i3-exterieur-10-2013",
+    "note": "实车双肾和异形前灯被换成圆形小灯，侧窗下沿及尾部失真"
+  },
+  {
+    "id": "CAR303",
+    "catalogKey": "rolls-royce/spectre",
+    "playSha256": "879a34ece3b07d40e64e92fa0bc9efe48eb65dcf7b5318459d12368e138fa63e",
+    "sha256": "1a8dcdbb7c0e218b3ef491efec04197f27dbcacf2f6b55cccb118c0fdc08c7de",
+    "display": false,
+    "photoPage": "https://www.autogespot.com/rolls-royce-spectre/2026/02/18",
+    "note": "格栅简化为平板，矩形尾灯和机盖分区不足，侧面曲线失真"
+  },
+  {
+    "id": "CAR304",
+    "catalogKey": "toyota/alphard",
+    "playSha256": "f61cd9f9195fb93b99b6744acb9a20c48090c71870409c5c52dd49468afe4761",
+    "sha256": "0474e8d502517c2144657850c0f4128a29eb1cb6335a070da4a6f0717ffd20f5",
+    "display": false,
+    "photoPage": "https://commons.wikimedia.org/wiki/File%3ATOYOTA_ALPHARD_%28AH30%29_MACAU.jpg",
+    "note": "A柱、侧窗及中门分割僵硬，盾形格栅和前灯组合不符"
+  },
+  {
+    "id": "CAR305",
+    "catalogKey": "audi/a3",
+    "playSha256": "f4ace126ed45fefe73dc11c20622a4f9fbaf0702cf520ada20b1a28dedd2b3fd",
+    "sha256": "9894993e89ca79a10f918c9bcb5ee001170a49104c0f5e342c811be2eb62d236",
+    "display": false,
+    "photoPage": "https://commons.wikimedia.org/wiki/File%3AAudi_A3_8P_1.9TDI_2.Facelift_front.jpg",
+    "note": "头灯、格栅和轮圈材质平面，车侧门缝与玻璃边界粗糙"
+  },
+  {
+    "id": "CAR306",
+    "catalogKey": "bmw/x7",
+    "playSha256": "885428425d2943f7917ba9c5bd3618a6d799cf36ca190d61065ba57ec3ed5f57",
+    "sha256": "0148df35f334a2ef2350346af34e09e820dedb5c2037934d54b0cf2cc1feeab7",
+    "display": false,
+    "photoPage": "https://storage.googleapis.com/hfcgodldsfyqoythrkblog/pros-and-cons-of-bmw-x7.html",
+    "note": "车窗连成深色平面，车门分割弱，分体灯及格栅细节不足"
+  },
+  {
+    "id": "CAR307",
+    "catalogKey": "chery/tiggo-8",
+    "playSha256": "60529b4f7b9809cad534dc5ce7a5964f8d6be19c0a86821eca4cabcb50d56774",
+    "sha256": "d6f27b8b7220b8fbd80d1b067a9d98dcaf3ea3bb5ba6945d7fde7c47274521be",
+    "display": false,
+    "photoPage": "https://topgearserbia.com/vozeno/chery-tiggo-8-pro/",
+    "note": "前灯、后窗和轮拱面片感重，缺少实车车身转折和轮毂层次"
+  },
+  {
+    "id": "CAR308",
+    "catalogKey": "chevrolet/malibu",
+    "playSha256": "2b5ff87257667f31c1d60d8e7ef26348c0e258f451481858dea853d2e557d89e",
+    "sha256": "201f17d2026ddc03d8b5b845434a3572d9e81ee31ed8383d3054ef9dace570a0",
+    "display": false,
+    "photoPage": "https://www.mecum.com/lots/253907/",
+    "note": "保险杠、格栅和车窗缺少结构，车身侧面没有完整门缝"
+  },
+  {
+    "id": "CAR309",
+    "catalogKey": "chevrolet/caprice",
+    "playSha256": "6d8a85611bfac5db781789278a909ae776363fa9925690c800991c94b10abbe3",
+    "sha256": "75654c0caa3846d459b7160a2878f4ddef8cd815114114a9a1d0399ae830e5cd",
+    "display": false,
+    "photoPage": "https://www.catawiki.com/fr/l/39462443-chevrolet-caprice-estate-wagon-1986",
+    "note": "外观像八十年代方头旅行版，源标题却标1998，车顶行李还遮住部分车身"
+  },
+  {
+    "id": "CAR310",
+    "catalogKey": "chevrolet/damas",
+    "playSha256": "be338934fd126010fb1ecfee4d650104135b81bd9082c969066f04213e4853c9",
+    "sha256": "fe5fdfe3996dff0004f068282824ccdff507e42515019c5ea48e2d87db82eb7f",
+    "display": false,
+    "photoPage": "https://commons.wikimedia.org/wiki/File%3AChevrolet_Damas_vans_in_Bukhara.jpg",
+    "note": "头灯像黑色凹槽，侧窗、车轮与车门分件过度简化"
+  },
+  {
+    "id": "CAR311",
+    "catalogKey": "chevrolet/monza",
+    "playSha256": "0f55fdcdeab7ab5ee2ea148073b32ee767a36cf238326849e5244e6dce067edc",
+    "sha256": "7b49971ff37d61a28291f1b53fb66027fc30c08d138fe2f6f1b80124dd923a9b",
+    "display": false,
+    "photoPage": "https://acervodeutilidades.blogspot.com/2018/05/monza-sle-20-efi-199192.html",
+    "note": "车窗实心，灯组和保险杠接近方块，侧面细节不足"
+  },
+  {
+    "id": "CAR312",
+    "catalogKey": "chevrolet/onix",
+    "playSha256": "f15d69b21e0b7d0e564fed3cb99d471077c730063f072d5289ad9e78df53948d",
+    "sha256": "40043802335e730740448fa2ff642d200386a8a7a56f65c861db48069b67fde7",
+    "display": false,
+    "photoPage": "https://motor1.uol.com.br/news/725958/vendas-sedas-junho-2024/",
+    "note": "前格栅能对应，但车窗一片黑，轮拱和车门交接处有明显形变"
+  },
+  {
+    "id": "CAR313",
+    "catalogKey": "citroen/c3-picasso",
+    "playSha256": "0eb8ea052e3da8a437fb577a544e7617b9ff052b23191ecce732a1bfbfb38121",
+    "sha256": "5e980ffeeb07c32340ae93523eba819d1d4586e7a5d9fadbd80ccea6eb03b20e",
+    "display": false,
+    "photoPage": "https://commons.wikimedia.org/wiki/File%3A2017_Citroen_C3_Picasso_Platinum_1.6_Front.jpg",
+    "note": "车门出现不自然折面、玻璃和后灯框几何粗糙"
+  },
+  {
+    "id": "CAR314",
+    "catalogKey": "citroen/xsara-picasso",
+    "playSha256": "7790995baff880b2c9c4e7d920e0d0f5b6fbb0bb18e95cc94624b5b60d1fb09e",
+    "sha256": "2f5a6523610c89bf2c6c2202448a11c89754fe3bc0cb80694dcf57b42f24b5d8",
+    "display": false,
+    "photoPage": "https://commons.wikimedia.org/wiki/File%3ACitro%C3%ABn_Xsara_Picasso_in_China.jpg",
+    "note": "蛋形座舱能识别，但车窗、前后灯和轮圈为低细节色块"
+  },
+  {
+    "id": "CAR315",
+    "catalogKey": "dodge/journey",
+    "playSha256": "b2f3e832d8f25150f063ed063b19df8227b425a714509cae08dfb8243cae9654",
+    "sha256": "8942bc25225f4b8c71a53596c0faffaaa54b2b46b529c9abc7efc895415f5163",
+    "display": false,
+    "photoPage": "https://agtauto.com/dodge-journey-years-to-avoid/",
+    "note": "车身表面起伏异常，灯组、中网泛白，车窗封闭"
+  },
+  {
+    "id": "CAR316",
+    "catalogKey": "fiat/linea",
+    "playSha256": "9585d19eb4e37577c91151319fd1430757fed5cc81d5c40784cb496d556ed772",
+    "sha256": "0456ba5a6af471713e019a364c70ab7e438c20df253e5ba12e8f24a38946e397",
+    "display": false,
+    "photoPage": "https://www.cartrade.com/fiat-cars/linea/images/linea-exterior-128099/",
+    "note": "门板凹折明显，头灯和后保险杠没有独立材质层次"
+  },
+  {
+    "id": "CAR317",
+    "catalogKey": "fiat/punto",
+    "playSha256": "295e1a2393933877b3a406cb9d6fca3cb0813b54f6307915d7c065a950866758",
+    "sha256": "afd832993451848dbf6634781e7412a6ab8eba50781db7bf1215d563cf9954eb",
+    "display": false,
+    "photoPage": "https://auta5p.eu/lang/en/katalog/auto.php?idf=Fiat-Punto-55-S-4880",
+    "note": "黑窗、方形尾灯和通用轮组没有对应实车灯腔与车门细节"
+  },
+  {
+    "id": "CAR318",
+    "catalogKey": "fiat/tipo",
+    "playSha256": "a7d6b862f03241e952fa2ff64c691c0c476248f9ff33bd6a97d17ac1db137ee6",
+    "sha256": "54e9dbb39086cf3501713a2e6bd32159e6ecf4348b36defd4f2b3c2e3dcaa3b9",
+    "display": false,
+    "photoPage": "https://autodznews.com/fr/28/article-Un_deuxi%C3%A8me_lot_de_voitures_Fiat_Tipo_arrive_en_Alg%C3%A9rie-%26category%3DActualit%C3%A9%20Auto",
+    "note": "对照新款三厢车，模型前灯和格栅近白色片，尾灯混入车漆"
+  },
+  {
+    "id": "CAR319",
+    "catalogKey": "ford/fiesta",
+    "playSha256": "68757267e15e60afbc7c803ae67cef7ac1de88988605e435d748b5f32b56227a",
+    "sha256": "e635fb5cc67e9c7afbaa548dc7fbec7b69b6805a5f8706c802915d5ad6083054",
+    "display": false,
+    "photoPage": "https://www.autouncle.de/de/d/213562313-gebraucht-2005-ford-fiesta-60-ps",
+    "note": "立柱和玻璃分区简化，侧面反光不连贯，前后灯没有灯腔层次"
+  },
+  {
+    "id": "CAR320",
+    "catalogKey": "ford/focus",
+    "playSha256": "c467063e402dcf0fa2350f83f2730c48b6442e843014d17baa1aa3fa9350a4e5",
+    "sha256": "b4a373916c0eca621e1471415e30caf07e26f1404acb64f335e40a233d5782a5",
+    "display": false,
+    "photoPage": "https://commons.wikimedia.org/wiki/File%3AFord_Focus_I_Stufenheck_front_20101015.jpg",
+    "note": "对照初代三厢福克斯，前灯、尾灯和轮组过度简化，玻璃纯黑"
+  },
+  {
+    "id": "CAR321",
+    "catalogKey": "ford/landau",
+    "playSha256": "26ba5e6305b3ac247ec66f6097391e764563e8656b4704dea8f5edaaaee434fe",
+    "sha256": "f63b72c9df44dcc1cb72d68475258183bcb1c793c908f3f1b63e48284310bde1",
+    "display": false,
+    "photoPage": "https://www.olx.com.br/anuncios/landau-galaxie-ltd",
+    "note": "车头灯体、前围和车身腰线简化成直条，窗框分割不足"
+  },
+  {
+    "id": "CAR322",
+    "catalogKey": "ford/model-t",
+    "playSha256": "6d61144250db5e9bb7d2d085fecb96547e3647609adef5589dfac0c80e8e4417",
+    "sha256": "2a4eddf3bff8a2e5d26e089529593b82a322125c2c480d6719f7d6986b8d6c2b",
+    "display": false,
+    "photoPage": "https://bilwebauctions.se/juliauktion-1-2023/ford-model-t-fordor-sedan-4-cyl-52055",
+    "note": "已找到同为封闭式Fordor的实车，模型车门铰链、翼子板、散热器和轮辐细节仍过于简化"
+  },
+  {
+    "id": "CAR323",
+    "catalogKey": "honda/hr-v",
+    "playSha256": "135de4fa0191de6e1f690e17abbe5d377cb240d740fe2856e09d2f342d4f61fc",
+    "sha256": "1bd0f0ef62ac2aea4ac85290889219ad44eeeb22feec51e9cc6638217ab1a8aa",
+    "display": false,
+    "photoPage": "https://www.alvolante.it/primo_contatto/honda-hr-v-15-ehev",
+    "note": "对照欧版HR-V，模型进气口、尾灯及后侧窗分区不清，轮组简化"
+  },
+  {
+    "id": "CAR324",
+    "catalogKey": "honda/wr-v",
+    "playSha256": "85c0385b178cbdb56014f06863c833dd4047695ff48874940aa40b051a02c018",
+    "sha256": "1a62a14b88702a7a3fbdce09cf555eb3ac83527a6b7e8736a5cf3511509f6f4d",
+    "display": false,
+    "photoPage": "https://paultan.org/2023/06/12/review-2023-honda-wr-v-rs-first-drive-report/2023-honda-wr-v-rs-thailand-test-drive-official-pix-11/",
+    "note": "玻璃和前中网分色偏平，雾灯、轮圈和门板结构不清"
+  },
+  {
+    "id": "CAR325",
+    "catalogKey": "hyundai/azera",
+    "playSha256": "c0467c0039032cc00e5665f903f0605888291c953d797e9c58d57686dbbf9283",
+    "sha256": "e13eab9c1e68f8a6999cf2b854ec8c752e658fb4ef7e8f43f2adf675708beb0b",
+    "display": false,
+    "photoPage": "https://commons.wikimedia.org/wiki/File%3A2009_Hyundai_Azera_Limited_--_08-28-2009.jpg",
+    "note": "格栅、尾灯与后视镜缺少可辨细节，侧窗为大色块"
+  },
+  {
+    "id": "CAR326",
+    "catalogKey": "hyundai/hb20",
+    "playSha256": "1bb5660d669edca523d68c65fb6e1ee8b9784460bbc906148eb7883b6d920ef5",
+    "sha256": "1e0ca748965d46d0422ec6aa5c3115b25b12a8e239e82edc70d46b8f355227d6",
+    "display": false,
+    "photoPage": "https://commons.wikimedia.org/wiki/File%3ARed_hyundai_hb20.JPG",
+    "note": "头灯和前后翼子板有折面，车尾缺少反光灯和下包围分色"
+  },
+  {
+    "id": "CAR327",
+    "catalogKey": "jac/j3",
+    "playSha256": "c6b794e66bb59bbf1026fdf50236ccfffda6671954e34fcfd915a104b29919cb",
+    "sha256": "39f11ef51dcce4a5a4d6ea077461c5221fc6a9c6e79013a1d5519b0a22fc8255",
+    "display": false,
+    "photoPage": "https://bandmotorsorocaba.blogspot.com/2010/10/conheca-os-modelos-da-jac-motors-no.html",
+    "note": "车窗和前后灯均近纯色，侧门细节和轮组不符合参考"
+  },
+  {
+    "id": "CAR328",
+    "catalogKey": "jaguar/xj",
+    "playSha256": "fe7a8071ff471540b4592f54ea1497a53b8cff5ae51a27492abd42cdc4b3db9c",
+    "sha256": "ca7764281f6501f35f1b4c89ecc6d69ca6b49079aad96498b5f0f4cd6652319e",
+    "display": false,
+    "photoPage": "https://commons.wikimedia.org/wiki/File%3AJaguar_X308_front_20080325.jpg",
+    "note": "车窗近纯色，镀铬窗框、圆灯与前保险杠细节不足"
+  },
+  {
+    "id": "CAR329",
+    "catalogKey": "jeep/liberty",
+    "playSha256": "aff177531a04f9b17e79603bf04453b167a3570c6dc52eb6751567dcf6e17d6b",
+    "sha256": "133f00ee380615d2e15ec0e020e9392f29484770b2ad06e034295f6c20bcc32b",
+    "display": false,
+    "photoPage": "https://www.victorymotorsofcolorado.com/inventory/2006-jeep-liberty-renegade/271010",
+    "note": "有改装格栅与黑色大包围，立柱和车窗方块化，缺失原厂分区"
+  },
+  {
+    "id": "CAR330",
+    "catalogKey": "lada/2107",
+    "playSha256": "11df208b9c6e4c32d579cd3521cad8b29623f7b79633700a04a1cc329e8413c8",
+    "sha256": "9b1f22cfb0f7644e5f260bfec6d044da2ea05c30fa831e2f42f34e1ab9aaada4",
+    "display": false,
+    "photoPage": "https://commons.wikimedia.org/wiki/File%3ALada_VAZ_2107.jpg",
+    "note": "侧窗有不自然遮挡，车头和尾灯分区不足，前后保险杠过度简化"
+  },
+  {
+    "id": "CAR331",
+    "catalogKey": "land-rover/defender",
+    "playSha256": "d8e64ed12614776c88d02f22fb79e99e6f03e953804c52aee0988edb337ca1b5",
+    "sha256": "f4e64e5a5713509e9760111a6c432037012b9c5d09bedbaade262bb2fa034515",
+    "display": false,
+    "photoPage": "https://www.classic.com/veh/1995-land-rover-defender-110-300tdi-5-speed-salldhm68ma962641-n2b6Arn/",
+    "note": "对照老款卫士110，车窗成片，车身、轮拱及格栅均为简单几何块"
+  },
+  {
+    "id": "CAR332",
+    "catalogKey": "land-rover/range-rover-sport",
+    "playSha256": "6e4a9fbd11553ba32b43254e78843fbf6b97e642d137254e6192ddf89e881ff9",
+    "sha256": "45603c89e6b79d742a344aa286d38fa3a16d298fd2a61328a19765cd8486009a",
+    "display": false,
+    "photoPage": "https://www.autogespot.com/land-rover-range-rover-sport-svr-2018/2025/01/07",
+    "note": "前保险杠缺少明显两侧进气口，轮圈和尾灯材质被简化"
+  },
+  {
+    "id": "CAR333",
+    "catalogKey": "land-rover/range-rover-velar",
+    "playSha256": "cd5a76f8788c649012485342b9add73f1868a667008e8bebd55450108a92d8ba",
+    "sha256": "26170613f0ef8954e385977bfda2be32017e323a41676a4b887502a71e94e372",
+    "display": false,
+    "photoPage": "https://commons.wikimedia.org/wiki/File%3ALand_Rover_Range_Rover_Velar_D300_L560_white_%281%29.jpg",
+    "note": "双色车顶和前后灯基本可辨，但车窗近乎实心，门板与轮拱有不自然折面"
+  },
+  {
+    "id": "CAR334",
+    "catalogKey": "lincoln/continental-mark-v",
+    "playSha256": "e54e5fadbe3b415c0c3dc64b10a2f8ad827f2fb44ec24a94fa12527d1d92ced2",
+    "sha256": "d944a5a3f668e6ee32191ee5b4165cd5c23500b25f8d8ca097a3c96268a478d5",
+    "display": false,
+    "photoPage": "https://www.mecum.com/lots/1087922/1977-lincoln-continental-mark-v/",
+    "note": "双门长车身与小圆窗可识别，但车窗近乎空洞，灯组和车尾过简"
+  },
+  {
+    "id": "CAR335",
+    "catalogKey": "mini/countryman",
+    "playSha256": "be6cc2fa24cc7ccb52dc722bc6b8049f22d76a88cc3450bf0a912a8891d31da4",
+    "sha256": "69475e9ec47058ae4ced578fa71c710598d2d2b68bb7587f9bde8f5a5dc0fee8",
+    "display": false,
+    "photoPage": "https://noticias.coches.com/fotos-de-coches/mini-countryman-d-f60-uk-2017/349214",
+    "note": "车顶、车窗近纯色，轮毂过于简单，格栅和下进气口缺乏层次"
+  },
+  {
+    "id": "CAR336",
+    "catalogKey": "mitsubishi/l200",
+    "playSha256": "a5d1f2db0d88c743949fb199020af5a60e413792dd3af9cfc7473cf3b8b191b3",
+    "sha256": "6b3a492e6214d8b7c3981ca654d1e0c0adf2d71a006803d1972b007a9f698245",
+    "display": false,
+    "photoPage": "https://www.carsales.com.au/cars/2008/mitsubishi/triton/silver-colour/",
+    "note": "双排和弧形货厢接缝可辨，但尾灯、玻璃、前脸和车轮都明显简化"
+  },
+  {
+    "id": "CAR337",
+    "catalogKey": "mitsubishi/pajero",
+    "playSha256": "b2a65b7a76c6a27ddd3fa67e5907dc067cd0c362ac40467679f190dc10a8efc3",
+    "sha256": "7e7d2b124b72fe4a5e3e566e9b4c282a072d31c4c7f4df0f9244656c02caa6c3",
+    "display": false,
+    "photoPage": "https://www.classic.com/veh/1998-mitsubishi-pajero-v254501419-n3xmVAW/",
+    "note": "短轴和外挂备胎相符，但轮拱和门窗为直切块面，尾灯细节不足"
+  },
+  {
+    "id": "CAR338",
+    "catalogKey": "nissan/sentra",
+    "playSha256": "a63d47915bc5fb4cd8d27439e048bbcde24751a896387b6205ae5ac8de53a59d",
+    "sha256": "e15be5e6315d00f988d366a2ce6e3fbc490db14f452e7202b9078dbf8c53c828",
+    "display": false,
+    "photoPage": "https://www.guazi.com/car-detail/c154303427205899.html",
+    "note": "对照轩逸B17，车身有三角折面，轮组细节不足，源名称为Sentra且地区配置不明"
+  },
+  {
+    "id": "CAR339",
+    "catalogKey": "nissan/tiida",
+    "playSha256": "d84bf42ac5886b4c51c57532e9ab26be19766194b9b7bf6e1f7ae3d88fb93311",
+    "sha256": "de1376f0ee3aa149add6a0b21754a4d70f3311663ba4d116c473500d5b05ce9e",
+    "display": false,
+    "photoPage": "https://commons.wikimedia.org/wiki/File%3ANissan_Tiida_C12_China_2012-04-28.jpg",
+    "note": "对照2011款骐达，灯仓与尾灯近纯色，车窗深黑，通用轮圈细节不足"
+  },
+  {
+    "id": "CAR340",
+    "catalogKey": "pontiac/bonneville",
+    "playSha256": "07e40631856d545d4871cf742a0e5c9868037e7fb281efc6b314116deafdc03e",
+    "sha256": "e66a2cafdf7284ef1dc2f08e5ba6c220e42c049a37b951f029bca032bca43231",
+    "display": true,
+    "photoPage": "https://commons.wikimedia.org/wiki/File%3A1958_Pontiac_Bonneville_photo2.JPG",
+    "note": "双色长车身、侧面不锈钢饰带、双圆灯和尾鳍符合1958年硬顶版"
+  },
+  {
+    "id": "CAR341",
+    "catalogKey": "renault/9",
+    "playSha256": "1204c4fe0a24b65639eeb64d57868f034b52828f67836e734dcdabe6553a7f54",
+    "sha256": "4e39989bd841e00e8707c60c8bb838f051c6c7218148e82837b5d0cdbb8e4fff",
+    "display": false,
+    "photoPage": "https://commons.wikimedia.org/wiki/File%3ARenault_9_Broadway_rear.jpg",
+    "note": "车窗、灯罩和细条保险杠简化成大色块，车轮像通用占位件"
+  },
+  {
+    "id": "CAR342",
+    "catalogKey": "renault/logan",
+    "playSha256": "b5d7485b7527650fa2a923e63120c4faa93e7e6b8e9b9a1938e96faa86bf8b17",
+    "sha256": "586456a56911cb1d2ff0654cbcf31323c1b049b60aaafdca5bb5c742ca84dbb2",
+    "display": false,
+    "photoPage": "https://commons.wikimedia.org/wiki/File%3ARenault_Logan.jpg",
+    "note": "车门与轮眉有突兀折面，灯组、玻璃和后牌照缺少层次"
+  },
+  {
+    "id": "CAR343",
+    "catalogKey": "renault/twingo",
+    "playSha256": "9265ae47f6820967fdad71293a960542f262c32f461835050789fae311bef3da",
+    "sha256": "b4131936d0cc76ad523c1a1bf34c2ab33e753626362a1122e8542ab8aa323e03",
+    "display": false,
+    "photoPage": "https://commons.wikimedia.org/wiki/File%3ARenault_Twingo_%2846741780471%29.jpg",
+    "note": "半圆前灯可辨，但整片黑窗、车门、轮毂和后灯过度简化"
+  },
+  {
+    "id": "CAR344",
+    "catalogKey": "toyota/corolla-cross",
+    "playSha256": "d9801fc1db38a52df86924e8e48e3fa6e7c8a16393d49d6e48a443309b02f42b",
+    "sha256": "84e95af7740303320e74a687b9e1fe7cbf6c2d48be412517a40cb0f1c5406886",
+    "display": false,
+    "photoPage": "https://en.wikipedia.org/wiki/Toyota_Corolla_Cross",
+    "note": "车门及后侧围出现不自然凹折，车窗无内景，下格栅缺乏细节"
+  },
+  {
+    "id": "CAR345",
+    "catalogKey": "volkswagen/apollo",
+    "playSha256": "a201ca9bade727ab1b3b83df8b2d968af965d090f0dfddfd5ba2e10198ddd86b",
+    "sha256": "1b5dd14b705da4c9e9f4c3178fab792df1aa88b5ece8f60dc5e67943dcb19fcd",
+    "display": false,
+    "photoPage": "https://amfimport.com.br/veiculo/volkswagen-apollo-18-gls-8v-gasolina-2p-manual-1991-1992/28172",
+    "note": "车头被压成直线，格栅灯具及尾部近乎没有细节，源标题混用Verona"
+  },
+  {
+    "id": "CAR346",
+    "catalogKey": "volkswagen/saveiro",
+    "playSha256": "5532c0829eecb942b8e1bc2341d5ccb38782ccbe9874b57a0ad443e7a626e907",
+    "sha256": "de20e1a7235625a1fb0994dca82c1c21fcc6615794586b735536af2f63a480e9",
+    "display": false,
+    "photoPage": "https://commons.wikimedia.org/wiki/File%3AVolkswagen_Saveiro_Cross_Doble_Cabina_Mk6_in_Uruguay_-_front.jpg",
+    "note": "短货厢配运动拉花和防滚架，侧窗与驾驶室长度和所选实拍不同，具体版本未核准"
+  },
+  {
+    "id": "CAR347",
+    "catalogKey": "volvo/pv654",
+    "playSha256": "c5d574c557ea47ca40599f508cac2cc9f76768e76c542108ef6f65f65c895677",
+    "sha256": "7f20add3b6c62d945abc9aec959042c64c8e54368154108664bca1227af40f3e",
+    "display": false,
+    "photoPage": "https://rezbach.de/4images/details.php?image_id=1621",
+    "note": "车身与前围被切成大块面，轮拱、窗框和备胎细节不足"
+  },
+  {
+    "id": "CAR348",
+    "catalogKey": "volvo/s60",
+    "playSha256": "d1e042593277fab7ef267326d0c1ce4aa2c3de312164790fe4dc372f65c715e4",
+    "sha256": "92877cba1ce3a10dde68961d179229ca341156a6e2fc508adec2e5c9bef220f7",
+    "display": false,
+    "photoPage": "https://commons.wikimedia.org/wiki/File%3AVolvo_S60R_2004.JPG",
+    "note": "前格栅和灯体过于平面，车窗不透，门板和轮眉有不自然反光"
+  },
+  {
+    "id": "CAR349",
+    "catalogKey": "volvo/v40",
+    "playSha256": "b7674f1890bac74f62d2bd6d3dd1a87a34b5f7a30abe62bb6682b832b5f3a3fb",
+    "sha256": "a5fe7f7c9dc01d37dde9f8a9c080323ed19c09b6e3fc05dd6724a04783c51749",
+    "display": false,
+    "photoPage": "https://www.automobilesreview.com/pictures/volvo/v40-1997/wallpaper-01.html",
+    "note": "尾灯造型和分色、前脸细节与实车不符，车门近似光板"
+  }
+]

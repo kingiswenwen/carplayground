@@ -1,6 +1,6 @@
 // Short UI labels must survive the hash change they describe. The destination
 // queues its recorded instructions behind this one utterance, never a backlog.
-interface TownSpeaker {speak(text:string, id:number):void; cancel():void}
+interface TownSpeaker {speak(text:string, id:number, volume:number):void; cancel():void}
 let serial = 0;
 let pending: {done:()=>void; stop:()=>void; promise:Promise<void>} | undefined;
 export const labelFinished = () => pending?.promise;
@@ -10,7 +10,7 @@ export function cancelLabel() {
   last.done();
   last.stop();
 }
-export function speakLabel(text: string) {
+export function speakLabel(text: string, volume: number) {
   cancelLabel();
   const native = (window as Window & {TownSpeaker?: TownSpeaker}).TownSpeaker;
   const synth = window.speechSynthesis;
@@ -31,12 +31,13 @@ export function speakLabel(text: string) {
   try {
     if (native) {
       window.addEventListener('town-spoken', complete);
-      native.speak(text, id);
+      native.speak(text, id, volume);
     } else {
       const utterance = new SpeechSynthesisUtterance(text);
       utterance.lang = 'zh-CN';
       const local = synth.getVoices().find(voice => voice.localService && /^zh[-_]CN$/i.test(voice.lang));
       if (local) utterance.voice = local;
+      utterance.volume = volume;
       utterance.rate = 0.93;
       utterance.onend = utterance.onerror = done;
       synth.speak(utterance);

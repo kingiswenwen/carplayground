@@ -6,10 +6,10 @@ describe('world car catalogue',()=>{
  it('finds real cars by Chinese brand, model and unaccented name',()=>{
   expect(filterCatalogue(content.cars,{query:'法拉利'}).every(c=>c.brand==='Ferrari')).toBe(true);
   expect(filterCatalogue(content.cars,{query:'TESLA model 3'}).map(c=>c.model)).toEqual(['Model 3']);
-  expect(filterCatalogue(content.cars,{query:'audi r8 coupe'}).map(c=>c.model)).toEqual(['R8 Coupé']);
+  expect(filterCatalogue(content.cars,{query:'Mercedes AMG GT coupe'}).map(c=>c.model)).toEqual(['GT Coupé']);
  });
  it('combines country, brand and model without returning unrelated cars',()=>{
-  expect(filterCatalogue(content.cars,{origin:'中国',query:'seal'}).map(c=>c.brand)).toEqual(['BYD']);
+  expect(filterCatalogue(content.cars,{origin:'德国',query:'RS5'}).map(c=>c.brand)).toEqual(['Audi']);
   expect(filterCatalogue(content.cars,{brand:'Ferrari',origin:'日本'})).toEqual([]);
   expect(filterCatalogue(content.cars,{query:'不存在的车型'})).toEqual([]);
   expect(filterCatalogue(content.cars,{query:'   '})).toEqual(content.cars);
@@ -27,15 +27,15 @@ describe('world car catalogue',()=>{
 
 it('keeps the new collection distinct and searchable by body style and local or original names',()=>{
  const latest=content.cars.filter(car=>arrivals.includes(car.id));
- expect(latest).toHaveLength(71);
- expect(arrivals).toHaveLength(latest.length);
- expect(latest.map(c=>c.id)).toEqual(Array.from({length:71},(_,i)=>'CAR'+(279+i)));
- for (const [query,id] of [
-  ['小米SU7','CAR282'], ['海鸥','CAR281'], ['Wuling Mini EV','CAR279'], ['仰望U8','CAR284'],
-  ['电动皮卡 赛博','CAR293'], ['CITROEN 2cv','CAR301'], ['F150','CAR296'], ['瑞虎8','CAR307'],
- ]) expect(filterCatalogue(latest,{query}).map(c=>c.id)).toEqual([id]);
+ expect(latest).toHaveLength(12);
+ expect(arrivals).toEqual(content.cars.slice(-12).map(c=>c.id).reverse());
+ for(const name of ['小米SU7','海鸥','Wuling Mini EV','仰望U8','电动皮卡 赛博','CITROEN 2cv','F150','瑞虎8']){
+  expect(filterCatalogue(content.cars,{query:name})).toEqual([]);
+ }
+ for(const [query,id] of [['Bonneville','CAR340'],['雷诺 Clio','CAR274'],['宝马 X1','CAR238']]){
+  expect(filterCatalogue(latest,{query}).map(c=>c.id)).toEqual([id]);
+ }
  for (const [query,model] of [
-  ['杜卡托','Ducato'], ['锋范','City'], ['A4 旅行车','A4 Avant'],
-  ['公羊 皮卡','Ram 3500'], ['纳瓦拉','Frontier'], ['起亚 soul','Soul'],
+  ['普锐斯','普锐斯'], ['A4 旅行车','A4 Avant'], ['Tesla Model 3','Model 3'], ['掀背车 Golf','Golf GTI (Mk8)'],
  ]) expect(filterCatalogue(content.cars,{query}).map(car=>car.model)).toEqual([model]);
 });

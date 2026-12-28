@@ -1,10 +1,8 @@
 import {test,expect} from '@playwright/test';
 import fs from 'node:fs/promises';
 import sharp from 'sharp';
-import {readFileSync} from 'node:fs';
-import type {Car} from '../../src/domain/content';
+import {content} from '../../src/domain/content';
 import {vehiclePixels} from './vehicle-pixels';
-const content=JSON.parse(readFileSync('content/r3.json','utf8')) as {cars:Car[]};
 test.use({reducedMotion:'reduce'});
 
 test('手机展厅仅显示立体车，能自定义换色和就地展开对应车型资料',async({page})=>{
@@ -155,7 +153,7 @@ test('更换车型后播放对应的全名音频，无需浏览器语音',async(
   };
  });
  const listen=page.getByRole('button',{name:'听车名',exact:true});
- for(const id of ['CAR05','CAR09','CAR160']){
+ for(const id of ['CAR05','CAR09','CAR201']){
   const car=content.cars.find(car=>car.id===id)!;
   await page.getByRole('searchbox',{name:'查找车型或品牌'}).fill(car.model);
   await page.getByRole('button',{name:`选择 ${car.name}，有独立立体模型`,exact:true}).click();
@@ -261,7 +259,7 @@ for (let offset = 0; offset < Math.max(1, paintCars.length); offset += 24) {
 
 test('分离车漆和贴图车身能真实显示三种漆面并还原原色',async({page})=>{
  test.setTimeout(90000);await page.setViewportSize({width:960,height:820});
- for(const id of ['CAR01','CAR160','CAR192']){
+ for(const id of ['CAR01','CAR201','CAR219']){
   await page.goto(`/#/cars/${id}`);const canvas=page.locator('.vehicle-webgl[data-ready=true]');
   await expect(canvas).toHaveAttribute('data-car',id,{timeout:45000});
   await page.getByRole('button',{name:'进入摄影棚'}).click();
