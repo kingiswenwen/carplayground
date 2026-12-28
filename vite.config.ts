@@ -11,11 +11,8 @@ export default defineConfig({
     name: 'reviewed-vehicle-assets',
     // Embed only tiny, transparent renders of reviewed cars in the lazy showroom
     // chunk. No extra request per bay or separate, stale catalogue to maintain.
-    resolveId(id) {
-      if (id === 'virtual:vehicle-thumbs') return '\0' + id;
-    },
     async load(id) {
-      if (id !== '\0virtual:vehicle-thumbs') return;
+      if (id !== path.resolve('src/visual/vehicle-thumbs.ts')) return;
       const entries = await Promise.all([...approvedIds].map(async car => {
         const file = path.resolve('public/media/rendered-cars', car.toLowerCase() + '-front-left.webp');
         this.addWatchFile(file);

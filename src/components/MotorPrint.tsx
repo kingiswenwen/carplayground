@@ -1,4 +1,4 @@
-import thumbs from 'virtual:vehicle-thumbs';
+import thumbs from '../visual/vehicle-thumbs';
 import {useState, useSyncExternalStore} from 'react';
 import {paintedPoster, paintedPreview, watchPreviews} from '../domain/paint-preview';
 import {vehiclePreview} from '../domain/vehicle-preview';

@@ -1,37 +1,51 @@
 import {assetUrl} from '../domain/content';
-import {vehicleModel} from '../domain/vehicle-models';
+import {vehicleModel, type VehicleModelSpec} from '../domain/vehicle-models';
 import {loadModelBytes} from './model-bytes';
 
-// Fetch the selected model while the renderer module loads. Ownership moves
-// to the renderer on first use. Never warm the other 67 models or reuse errors.
-function request(id: string) {
-  const spec = vehicleModel(id)!;
-  const controller = new AbortController();
-  const bytes = loadModelBytes(assetUrl('model-' + id), spec, controller.signal);
-  return {id, bytes, controller};
+// Only the selected car is retained. Route, poster and WebGL stage can all
+// ask for it while mounting, including React's development remount.
+type Download = {
+  id: string;
+  users: number;
+  controller: AbortController;
+  bytes: Promise<ArrayBuffer>;
+  expiry?: ReturnType<typeof setTimeout>;
+};
+let current: Download | undefined;
+
+function releaseSoon(item: Download, ms: number) {
+  if (current !== item || item.users) return;
+  clearTimeout(item.expiry);
+  item.expiry = setTimeout(() => {
+    if (current !== item) return;
+    current = undefined;
+    item.controller.abort();
+  }, ms);
 }
-let waiting: ReturnType<typeof request> | undefined;
+
+function acquire(spec: VehicleModelSpec) {
+  clearTimeout(current?.expiry);
+  if (current?.id === spec.id) return current;
+  current?.controller.abort();
+  const controller = new AbortController();
+  const bytes = loadModelBytes(assetUrl('model-' + spec.id), spec, controller.signal);
+  const item: Download = {id: spec.id, controller, bytes, users: 0};
+  current = item;
+  void bytes.catch(() => {
+    if (current === item) current = undefined;
+  });
+  return item;
+}
 
 export function warmModel(id: string) {
-  if (!vehicleModel(id)) return;
-  if (waiting?.id !== id) {
-    waiting?.controller.abort();
-    const started = waiting = request(id);
-    void started.bytes.catch(() => {
-      if (waiting === started) waiting = undefined;
-    });
-  }
-  const item = waiting;
-  return () => {
-    if (waiting === item) {
-      item.controller.abort();
-      waiting = undefined;
-    }
-  };
+  const spec = vehicleModel(id);
+  if (!spec) return;
+  const item = acquire(spec);
+  // Bound even abandoned speculative work (for example, a failed route import).
+  releaseSoon(item, 30000);
+  return () => releaseSoon(item, 750);
 }
 
-// At most one speculative download. A route change or actual selection can
-// take over the same request. Idle preloads never create a WebGL context.
 export function previewModel(id: string) {
   const connection = (navigator as Navigator & {connection?: {saveData?:boolean; effectiveType?:string}}).connection;
   if (document.hidden || connection?.saveData || /2g/.test(connection?.effectiveType ?? '')) return;
@@ -40,10 +54,19 @@ export function previewModel(id: string) {
 
 export async function showroomBytes(id: string, signal: AbortSignal) {
   signal.throwIfAborted();
-  const item = waiting?.id === id ? waiting : request(id);
-  if (waiting === item) waiting = undefined;
-  const cancel = () => item.controller.abort();
+  const item = acquire(vehicleModel(id)!);
+  item.users++;
+  const cancel = () => {
+    item.users--;
+    releaseSoon(item, 750);
+  };
   signal.addEventListener('abort', cancel, {once:true});
-  try {return await item.bytes;}
-  finally {signal.removeEventListener('abort', cancel);}
+  try {
+    const bytes = await item.bytes;
+    signal.throwIfAborted();
+    return bytes;
+  } finally {
+    signal.removeEventListener('abort', cancel);
+    if (!signal.aborted) cancel();
+  }
 }
