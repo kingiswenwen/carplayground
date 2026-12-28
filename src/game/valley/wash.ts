@@ -1,4 +1,3 @@
-import {nextToy} from '../playroom/shelf';
 import {clue} from '../../domain/experiments';
 import * as T from 'three';
 import {wetDeck} from './waterworks';
@@ -439,9 +438,6 @@ export async function wash(w: World) {
     down: touchBody,
     move: moveBody,
     up: releaseBody,
-    tap: () => {
-      if (w.finished && !w.story) w.go(nextToy('H03') ?? 'atlas');
-    },
     key: (key) => {
       if (held !== -1) release();
       heading = rotation + (key === 'ArrowRight' ? -0.36 : 0.36);
@@ -463,10 +459,7 @@ export async function wash(w: World) {
     selected = -1;
   };
   w.hint = () =>
-    clean() === 12 && !w.finished ? undefined : w.finished
-      ? w.story
-        ? undefined
-        : 'body'
+    clean() === 12 || w.finished ? undefined
       : soap() + clean() === 12
         ? 'shower'
         : selected === 0

@@ -17,6 +17,7 @@ export interface Callbacks {
   trials: (runs: Jump[]) => void;
   clues: (values: Clue[]) => void;
   coach: (cue: SpokenCue) => void;
+  bridgeReady: (green: boolean) => void;
   done: (note: string) => void;
   washPhase: (phase: 'soap' | 'rinse' | 'cloth' | 'drying' | 'done') => void;
   say: (note: string) => void;
@@ -57,9 +58,11 @@ type Use = Handle & {button: HTMLButtonElement; offset: number; pixel?: Screen};
 export type Memory = Record<string, unknown>;
 // Preserve elapsed foreground time on slower devices without making any
 // collision step larger than the original 56 ms bound. Render just once.
-export function advanceFrame(elapsed: number, step: (dt: number) => void) {
+export function advanceFrame(elapsed: number, step: (dt: number) => void, autoDrive = false) {
   const maxStep = 0.056;
-  const duration = clamp(elapsed, 0, 4 * maxStep);
+  // A software frame can take several seconds. Let self-driving cars
+  // catch up without skipping a turn, stop or collision between frames.
+  const duration = clamp(elapsed, 0, (autoDrive ? 10 : 4) * maxStep);
   const count = max(1, Math.ceil(duration / maxStep));
   for (let i = 0; i < count; i++) step(duration / count);
 }
@@ -120,6 +123,7 @@ export class World {
   readonly stopSignal = new AbortController();
   readonly quiet: boolean;
   private readonly onDemand: boolean;
+  private readonly slowDrive: boolean;
   readonly canvas: HTMLCanvasElement;
   readonly data: Memory = {};
   readonly gpu: T.WebGLRenderer;
@@ -194,6 +198,7 @@ export class World {
   paused = false;
   disposed = false;
   finished = false;
+  readonly replayed: boolean;
   time = 0;
   width = 1;
   height = 1;
@@ -219,7 +224,8 @@ export class World {
   ) {
     // Software rasterizers can queue seconds of background frames ahead of
     // the next pointer event. Navigation scenes only need redraws on changes.
-    this.onDemand = (r.weak && (id === 'welcome' || id === 'atlas')) ||
+    this.slowDrive = r.weak && (id === 'fork' || id === 'E01' || id === 'M01');
+    this.onDemand = this.slowDrive || (r.weak && (id === 'welcome' || id === 'atlas')) ||
       ((r.weak || r.portable) && ['fork', 'H03', 'creek', 'draw'].includes(id));
     this.quiet = this.onDemand || matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.gpu = r.gpu;
@@ -228,11 +234,15 @@ export class World {
     const v = loadValue<Memory>(this.draftKey, {});
     this.state = v && typeof v === 'object' && !Array.isArray(v) ? v : {};
     this.round = Math.floor(this.read('round', 0, 0, 9999));
-    // Only restart a completed scene once its result was taken back to the book.
-    if (story && this.state.solved === true && this.state.returned === true && this.state.dirty !== true) {
+    // A completed town stop starts a new round on the next visit. Never
+    // skip through old wins, discard unsaved marks or restart an open book.
+    const crossed = (id === 'creek' || id === 'draw') && this.state.arrived === true;
+    const complete = this.state.solved === true;
+    if (this.state.dirty !== true && (story ? complete && this.state.returned === true : complete || crossed)) {
       this.round = (this.round + 1) % 10000;
       this.state = {};
     }
+    this.replayed = !story && (complete || crossed || loadValue('flag/' + (id === 'draw' ? 'creek' : id), false));
     this.finished = this.state.solved === true && this.state.dirty !== true;
     this.fact = isCue(this.state.fact) ? this.state.fact : undefined;
     this.scene.environment = r.env.texture;
@@ -272,7 +282,9 @@ export class World {
   };
   update = (fn: (t: number, dt: number) => void) => this.ticks.push(fn);
   later = (s: number, fn: () => void) => {
-    this.timers.add({at: this.time + s, fn});
+    const timer = {at: this.time + s, fn};
+    this.timers.add(timer);
+    return () => { this.timers.delete(timer); };
   };
   invalidate = (shadow = false) => {
     this.updated = true;
@@ -646,15 +658,18 @@ export class World {
     const pixels = this.r.recovery
       ? 580000
       : this.r.weak
-        ? (this.onDemand ? 280000 : 460000)
+        ? (this.slowDrive ? 180000 : this.onDemand ? 280000 : 460000)
         : this.k.miniature
           ? 1220000
           : this.r.portable
             ? (this.onDemand ? 975000 : 1740000)
             : 2590000;
     const dpr = min(devicePixelRatio || 1, this.r.weak ? 1 : 2, Math.sqrt(pixels / (w * h))) * this.quality;
-    this.gpu.setPixelRatio(dpr);
-    this.gpu.setSize(w, h, false);
+    // A parked renderer already has a full-size drawing buffer. Avoid
+    // clearing/reallocating it twice on every station change.
+    const size = this.gpu.getSize(new T.Vector2());
+    if (size.x !== w || size.y !== h || this.gpu.getPixelRatio() !== dpr)
+      this.gpu.setDrawingBufferSize(w, h, dpr);
   };
   start() {
     this.canvas.dataset.place = this.id;
@@ -708,6 +723,21 @@ export class World {
       },
       opts,
     );
+    // Canvas clicks leave focus on the document. Forward unclaimed arrows
+    // to the same car as the keyboard-accessible control, once per key.
+    const driver = this.id === 'fork' ? 'driver' : this.id === 'trail' ? 'mover' : undefined;
+    if (driver) window.addEventListener('keydown', e => {
+      if (e.defaultPrevented || !e.key.startsWith('Arrow') || e.altKey || e.ctrlKey || e.metaKey ||
+          this.paused || this.grab || this.chasing || this.controls.inert ||
+          (e.target !== document.body && e.target !== this.canvas && e.target !== this.controls.parentElement)) return;
+      const car = this.events.get(driver);
+      if (!car?.key || car.button.hidden || !this.active(car)) return;
+      e.preventDefault();
+      if (e.repeat) return;
+      this.interact();
+      car.key(e.key);
+      this.moved();
+    }, opts);
     document.addEventListener('visibilitychange', this.visibility, opts);
     window.addEventListener('pagehide', this.save, opts);
     this.resizeObserver = new ResizeObserver(this.resize);
@@ -832,7 +862,7 @@ export class World {
     }
     this.last = now;
     try {
-      advanceFrame(elapsed, this.advance);
+      advanceFrame(elapsed, this.advance, this.slowDrive && !this.grab);
       this.tickHint();
       if (
         this.needsSave &&

@@ -359,7 +359,12 @@ export async function fork(w: World) {
     key: (key) => {
       if (key === 'ArrowLeft') route('creek');
       if (key === 'ArrowRight') route('M01');
-      if (key === 'ArrowUp') w.go('atlas');
+      if (!arriving && (key === 'ArrowUp' || key === 'ArrowDown')) {
+        planned.set(0, 0, key === 'ArrowUp' ? 0.88 : 4.58);
+        driving = true;
+        goTo = undefined;
+        w.cb.ring('roll');
+      }
     },
   });
   w.floorTap = (p) => {

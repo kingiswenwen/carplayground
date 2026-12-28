@@ -8,7 +8,7 @@ import harbourUrl from './assets/harbour.glb?url';
 import transitUrl from './assets/transit.glb?url';
 import miniaturesUrl from './assets/island-cars.glb?url';
 import coachUrl from './assets/pickup.glb?url';
-import {loadModelBytes} from '../../three/model-bytes';
+import {checkedModelBytes, loadModelBytes} from '../../three/model-bytes';
 
 export const PI = Math.PI,
   TAU = 2 * PI;
@@ -46,13 +46,28 @@ export function tile(
   return map;
 }
 
-let files: Promise<[HTMLImageElement, HTMLImageElement, ArrayBuffer]> | undefined;
+let files: [Promise<HTMLImageElement>, Promise<HTMLImageElement>, Promise<ArrayBuffer>] | undefined;
 // The CDN build pins the full-file hashes. Offline apps keep native asset URLs.
 const delivery: Record<string, {bytes: number; sha256: string}> = JSON.parse(
   import.meta.env.VITE_VALLEY_DELIVERY || '{}',
 );
 
 async function sceneBytes(name: string, url: string) {
+  // Keep the original path for dev, native URL schemes and older browsers.
+  if (import.meta.env.PROD && /^https?:$/.test(location.protocol) &&
+      typeof DecompressionStream !== 'undefined' && [coachUrl, harbourUrl, transitUrl].includes(url)) {
+    try {
+      const packed = await fetch(url + '.gzip.bin', {signal: AbortSignal.timeout(20000)});
+      if (packed.ok && packed.body) {
+        const stream = packed.body.pipeThrough(new DecompressionStream('gzip'));
+        const bytes = await new Response(stream).arrayBuffer();
+        return delivery[name] ? await checkedModelBytes(bytes, delivery[name]) : bytes;
+      }
+    } catch {
+      // Missing/corrupt compressed file or unsupported streaming. Retry
+      // through the standard, independently verified part loader below.
+    }
+  }
   if (delivery[name]) return loadModelBytes(url, delivery[name], new AbortController().signal, true);
   const response = await fetch(url);
   if (!response.ok) throw Error(name);
@@ -77,20 +92,18 @@ async function surfacePicture() {
 }
 
 async function materials() {
-  const pending = (files ??= Promise.all([
-    picture(skyUrl),
-    surfacePicture(),
-    sceneBytes('harbour.glb', harbourUrl),
-  ]));
+  // Decode models as their downloads finish, while the surface atlas
+  // is still in flight. Only the source bytes/images are shared by rooms.
+  const pending = (files ??= [picture(skyUrl), surfacePicture(), sceneBytes('harbour.glb', harbourUrl)]);
   try {
-    return await pending;
+    return await Promise.all([pending[0], pending[1], pending[2].then(parse)]);
   } catch (e) {
     if (files === pending) files = undefined;
     throw e;
   }
 }
 
-const parse = async (bytes: ArrayBuffer) => (await new GLTFLoader().parseAsync(bytes.slice(0), '')).scene;
+const parse = async (bytes: ArrayBuffer) => (await new GLTFLoader().parseAsync(bytes, '')).scene;
 let pickupBytes: Promise<ArrayBuffer> | undefined;
 async function fullPickup() {
   const pending = (pickupBytes ??= sceneBytes('pickup.glb', coachUrl));
@@ -109,7 +122,7 @@ export async function readPickup() {
 // textures, so do not decode or retain an extra copy of the pickup here.
 export async function showroomKit() {
   const [sky, atlas, harbour] = await materials();
-  return new Kit(sky, atlas, new T.Group(), await parse(harbour), new T.Group());
+  return new Kit(sky, atlas, new T.Group(), harbour, new T.Group());
 }
 let depot: Promise<ArrayBuffer> | undefined;
 async function busParts() {
@@ -150,17 +163,12 @@ export async function workshop(buses = false, map = false, compactProps = false)
     // These copies are only a few centimetres across on the twelve islands.
     // Do not clone full vehicle interiors or individual tread blocks per island.
     const [[sky, atlas, harbour], {miniature, coaches}] = await Promise.all([materials(), islandFleet()]);
-    return new Kit(sky, atlas, miniature, await parse(harbour), coaches, true);
+    return new Kit(sky, atlas, miniature, harbour, coaches, true);
   }
-  const [[sky, atlas, harbour], glb, fleet] = await Promise.all([
+  const [[sky, atlas, landmarks], model, transit] = await Promise.all([
     materials(),
-    fullPickup(),
-    buses ? busParts() : undefined,
-  ]);
-  const [model, landmarks, transit] = await Promise.all([
-    parse(glb),
-    parse(harbour),
-    fleet ? parse(fleet) : new T.Group(),
+    readPickup(),
+    buses ? busParts().then(parse) : new T.Group(),
   ]);
   return new Kit(sky, atlas, model, landmarks, transit, false, compactProps);
 }

@@ -3,7 +3,7 @@ import {tickets, toyHref, type ToyId} from '../../src/game/playroom/shelf';
 import {bridgeJourney} from './valley-flows';
 import {finishToy} from './workshop-helpers';
 
-test('默认三维开合桥放船、接熊并重玩 @smoke', async ({page}) => {
+test('默认三维开合桥放船、短推自动过桥到洗车房并重玩 @smoke', async ({page}) => {
   test.setTimeout(300000);
   await page.setViewportSize({width:640,height:390});
   await page.emulateMedia({reducedMotion:'reduce'});

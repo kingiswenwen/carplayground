@@ -70,3 +70,26 @@ test('地图、书架和家长区都可直达插花，完成和再玩独立于�
     await expect.poll(()=>page.evaluate(()=>location.hash)).toBe('#/'+path);
   }
 });
+
+test('单标签静音换讲述人，开声并刷新后仍用暖暖讲玩法', async ({page}) => {
+  const clips: string[] = [];
+  page.on('request', req => {
+    if (req.url().includes('.mp3')) clips.push(req.url());
+  });
+  await page.goto('/#/stories');
+  const picker = page.getByRole('group', {name: '选择并试听讲述人'});
+  const warm = picker.getByRole('button', {name: '暖暖', exact: true});
+  await picker.getByRole('button', {name: '薇薇', exact: true}).tap();
+  await warm.tap();
+  await expect(warm).toHaveAttribute('aria-pressed', 'true');
+  expect(clips).toEqual([]);
+  await picker.getByRole('button', {name: '开启声音'}).tap();
+  await expect(warm).toHaveAttribute('aria-pressed', 'true');
+  await page.reload();
+  await expect(warm).toHaveAttribute('aria-pressed', 'true');
+  await expect(sound(page)).toHaveAttribute('aria-pressed', 'true');
+  // A second tap on the narrator could mask a stale playback voice.
+  await page.getByRole('button', {name: '听一听怎么玩'}).tap();
+  await expect.poll(() => clips.some(url => url.includes('library-Serena'))).toBe(true);
+  expect(clips.every(url => !/library-(Vivian|Uncle_fu)/.test(url))).toBe(true);
+});

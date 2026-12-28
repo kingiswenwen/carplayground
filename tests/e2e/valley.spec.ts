@@ -15,6 +15,7 @@ test('路口直达双车库，换顺序停车，回到真实三维地图', async
   await scene(page, 'M01');
   await completed(page, false);
   await parkPair(page);
+  await scene(page, 'M02');
   await pause(page, '小镇地图');
   await scene(page, 'atlas');
   await expect(page.locator('.valley-access [data-action^="visit-"]:not([hidden])')).toHaveCount(12);
@@ -40,7 +41,8 @@ test('图鉴选 CAR10，带漆进洗车房，十二处都要擦完再冲净', as
   await expect(car).toHaveAttribute('data-model', 'CAR10');
   await state(page, {foam: 0, clean: 0});
   await washJourney(page);
-  await pause(page, '回到选车');
+  await scene(page, 'E01');
+  await page.goBack();
   await expect(page).toHaveURL(/#\/cars$/);
   await expect(search).toHaveValue('AMG GT');
   await expect(page.locator('.vehicle-views[data-ready=true]')).toHaveAttribute('data-car', 'CAR10', {
@@ -379,20 +381,20 @@ test.describe('触屏车库', () => {
 test.describe('平板触摸与车漆升级', () => {
   test.use({hasTouch: true, viewport: {width: 1032, height: 1376}});
 
-  test('过桥送小熊到家后，触屏没有补发点击也能打开暂停和重玩', async ({page}) => {
+  test('旧版接熊存档可重新过桥，触屏没有补发点击也能打开暂停和重玩', async ({page}) => {
     test.setTimeout(300000);
+    await page.addInitScript(() => {
+      localStorage.setItem('cartown-valley-v1/places/creek/town/pickup',
+        JSON.stringify({solved:true, arrived:true, x:5.69, bear:true, passes:1}));
+      localStorage.setItem('cartown-valley-v1/trip', JSON.stringify({model:'pickup', guest:true}));
+    });
     await page.goto('/#/explore/creek?car=pickup');
     await scene(page, 'creek');
+    await state(page, {x:-5.58, aboard:false, passes:0});
     await press(page, 'wheel');
     await state(page, {passes: 1, passing: false});
     await press(page, 'wheel');
-    await state(page, {angle: 0});
-    await tap(page, 'car');
-    await completed(page);
-    await press(page, 'bear');
-    await state(page, {aboard: true});
-    await press(page, 'car');
-    await state(page, {returned: true});
+    await state(page, {angle: 0, green:true});
 
     const pause = page.getByRole('button', {name: '暂停', exact: true});
     const rect = (await pause.boundingBox())!;
@@ -420,6 +422,8 @@ test.describe('平板触摸与车漆升级', () => {
     await completed(page, false);
     await scene(page, 'creek');
     await state(page, {returned: false, aboard: false, passes: 0});
+    await tap(page, 'car');
+    await scene(page, 'H03');
   });
 
   test('转动镜头和横竖屏切换后能触摸开桥、合桥和推车', async ({page}) => {
@@ -448,7 +452,7 @@ test.describe('平板触摸与车漆升级', () => {
     await touch('wheel');
     await state(page, {angle: 0});
     await touch('car');
-    await completed(page);
+    await scene(page, 'H03');
   });
 
   test('升级后保留旧车的自选漆色，等待新展车时也使用新车身', async ({page}) => {
@@ -570,6 +574,6 @@ test('在工具架上连续轻触四次，海绵和花洒都按顺序处理四�
   await fourTaps('shower');
   await state(page, {foam: 0, clean: 12, dry:false});
   await page.getByRole('button',{name:'毛巾擦干',exact:true}).click();
-  await state(page,{dry:true});
-  await completed(page);
+  await scene(page, 'E01');
+  await expect(page).toHaveURL(/play\/E01\?car=CAR201$/);
 });

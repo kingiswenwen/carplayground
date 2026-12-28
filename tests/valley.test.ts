@@ -54,6 +54,13 @@ describe('Shared spatial rules', () => {
     advanceFrame(60, (dt) => steps.push(dt));
     expect(steps).toEqual([0.056, 0.056, 0.056, 0.056]);
   });
+  it('bounds slow automatic driving while preserving the collision step', () => {
+    const steps: number[] = [];
+    advanceFrame(5, dt => steps.push(dt), true);
+    expect(steps).toHaveLength(10);
+    expect(Math.max(...steps)).toBeLessThanOrEqual(0.0561);
+    expect(steps.reduce((total, dt) => total + dt, 0)).toBeCloseTo(0.56);
+  });
   const empty = {car: -5.6, boat: -3.5, degree: 0, reach: 1.99};
   it('keeps both bridge leaves clear during the entire sweep', () => {
     expect(CLEAR).toBe(62);

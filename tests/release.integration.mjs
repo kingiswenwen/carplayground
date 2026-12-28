@@ -4,7 +4,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { execFileSync, spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { gzipSync } from 'node:zlib';
+import { gzipSync, gunzipSync } from 'node:zlib';
 import { sha256, verifyPackage, verifySourceTree } from '../scripts/release-lib.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const books=JSON.parse(await fs.readFile(path.join(root,'content/story-books.json'),'utf8'));
@@ -124,6 +124,11 @@ test('CDN scene assets reconstruct exactly and every upload fits the 512 KiB lim
     const index = JSON.parse(await fs.readFile(stem + '.parts.json', 'utf8'));
     const chunks = await Promise.all(index.parts.map(part => fs.readFile(path.join(path.dirname(stem), part.path))));
     assert.deepEqual(Buffer.concat(chunks), bytes);
+    if (name.endsWith('.glb')) {
+      const packed = await fs.readFile(stem + '.gzip.bin');
+      assert.ok(packed.length < bytes.length);
+      assert.deepEqual(gunzipSync(packed), bytes);
+    }
   }
 });
 test('模型渲染来源侧车随图片交付，孤立的来源文件不能混入发布包',async()=>{
