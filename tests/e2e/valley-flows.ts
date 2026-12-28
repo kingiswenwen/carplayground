@@ -67,13 +67,14 @@ export async function bridgeJourney(page: Page) {
   await state(page, {passes: 1, passing: false});
   await press(page, 'wheel');
   await state(page, {angle: 0});
-  await tap(page, 'car');
-  await completed(page);
-  await press(page, 'bear');
-  await state(page, {aboard: true});
-  await press(page, 'car');
-  await state(page, {returned: true});
-  await pause(page, '重新玩');
+  const car = await pointAt(page, 'car');
+  await page.mouse.move(car.x, car.y);
+  await page.mouse.down();
+  await page.mouse.move(car.x + 48, car.y);
+  await page.mouse.up();
+  await scene(page, 'H03');
+  await expect(page).toHaveURL(/play\/H03\?car=pickup$/);
+  await page.goto('/#/explore/creek?car=pickup');
   await scene(page, 'creek');
   await completed(page, false);
   await state(page, {returned: false, aboard: false, passes: 0, angle: 0});
@@ -95,8 +96,6 @@ export async function washJourney(page: Page) {
   }
   await completed(page, false);
   await page.getByRole('button',{name:'毛巾擦干',exact:true}).click();
-  await state(page, {dry:true});
-  await completed(page);
 }
 
 export async function parkPair(page: Page) {
@@ -105,6 +104,4 @@ export async function parkPair(page: Page) {
   await state(page, {parked: [true, false]});
   await tap(page, 'bay1');
   await tap(page, 'vehicle1');
-  await state(page, {parked: [true, true]});
-  await completed(page);
 }

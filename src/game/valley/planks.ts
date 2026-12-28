@@ -349,7 +349,9 @@ export async function planks(w: World) {
     priority: 4,
     down: driver.hold,
     move: driver.move,
-    up: driver.lift,
+    up: (e, cancel) => {
+      if (driver.lift(e, cancel) && !completed) pass(5.69);
+    },
     tap: () => pass(),
     key: (key) => pass(key === 'ArrowLeft' ? -5.69 : 5.69),
   });

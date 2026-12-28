@@ -2,7 +2,7 @@ import {clue} from '../../domain/experiments';
 import {recoveryScene} from './trackside';
 import * as T from 'three';
 import {World, type Gesture, type Pose} from './world';
-import {group, PI, cos, sin, vec, abs, clamp, lerp, damp, max, min, ivory, smoothstep} from './kit';
+import {group, PI, sin, vec, abs, clamp, lerp, damp, max, min, ivory, smoothstep} from './kit';
 import {player, pickup, type Motor, bump} from './motor';
 import {cable, hook, mudPool} from './rope';
 import {makeDirt, type DirtState} from './stains';
@@ -132,7 +132,9 @@ export async function tow(w: World) {
     grip = vec(),
     recoil = 0,
     help = false;
-  let free = amount >= 0.999;
+  // A quick drag can be saved on release before the next frame awards the
+  // win. Let the update finish that rescue once, including on a cold start.
+  let free = w.finished && amount >= 0.999;
   let angle = 0;
   const place = () => {
     const rescued = clamp((amount - 0.163) / 0.837, 0, 1);
@@ -154,7 +156,7 @@ export async function tow(w: World) {
   link.position.copy(attached ? ringPosition() : hookAt());
   const showRope = () => w.clues(clue('link', attached), clue('arrow', amount >= 0.163), clue('car', free));
   showRope();
-  if (free) w.cb.coach(w.story ? 'ropeFree' : 'towWash');
+  if (free) w.cb.coach('ropeFree');
   else if (attached) w.cb.coach(amount >= 0.163 ? 'ropeTight' : amount > 0 ? 'ropeSlack' : 'readyRope');
   const couple = () => {
     if (attached) return;
@@ -220,10 +222,7 @@ export async function tow(w: World) {
     tap: couple,
   });
   const pull = () => {
-    if (free) {
-      if (!w.story) w.go('H03');
-      return;
-    }
+    if (free) return;
     if (!attached) {
       if (help) couple();
       else {
@@ -295,7 +294,7 @@ export async function tow(w: World) {
   });
   w.bind({
     id: 'stuck',
-    label: '帮助泥坑里的车，脱困后去洗车',
+    label: '帮助泥坑里的车脱困',
     object: car.group,
     local: [0, 0.951, 0],
     priority: 1,
@@ -304,37 +303,8 @@ export async function tow(w: World) {
     up,
     tap: pull,
   });
-  const sign = group(scene, 1.94, 0.033, 2.861);
-  k.cyl(sign, 0, 0.495, 0, 0.466, 0.949, k.finish(0x139795, 0.225, 0.158), 0, 0, 0, 0.65);
-  k.ring(sign, 0, 0.961, 0, 0.66, 0.058, k.finish(0xd7f2e1, 0.19, 0.424), PI / 2);
-  k.ring(sign, 0, 0.051, 0, 0.47, 0.049, k.finish(0x104c54), PI / 2);
-  k.ring(sign, 0, 0.91, 0, 0.652, 0.034, k.finish(0xbcccd6, 0.23, 0.77), 0.63);
-  k.box(sign, 0.066, 1.196, 0, 0.823, 0.538, 0.617, 0xffb72e, 0.173, 0.069, 0, -0.369);
-  for (let j = 0; j < 9; j++)
-    k.ball(
-      sign,
-      0.467 * sin(j * 2.404),
-      1.002 + 0.224 * cos(j * 3),
-      0.371 * cos(j * 2.404),
-      0.156,
-      0.163,
-      0.155,
-      ivory,
-    );
-  k.ao(sign, 0, 0.034, 0, 2.64, 1.95);
-  k.bake(sign);
-  sign.visible = free && !w.story;
-  w.bind({
-    id: 'toWash',
-    label: '带着泥迹去手洗',
-    object: sign,
-    local: [0, 0.903, 0],
-    enabled: () => free,
-    priority: 3,
-    tap: () => w.go('H03'),
-  });
   w.captureState = () => ({amount, connected: attached, lead});
-  w.hint = () => (free ? (w.story ? undefined : 'toWash') : attached ? 'recovery' : help ? 'loop' : 'hook');
+  w.hint = () => (free ? undefined : attached ? 'recovery' : help ? 'loop' : 'hook');
   w.cameraPose = (): Pose =>
     w.portrait
       ? [clamp(12.49 / w.aspect, 19.21, 31.191), -1.32, 1.027, -0.397, 0.394, -0.07]
@@ -367,14 +337,9 @@ export async function tow(w: World) {
     const q = place();
     progress(t, car.group.position.x, amount, attached);
     if (attached) link.rotation.z = 0.982;
-    if (free) {
-      sign.position.set(w.portrait ? 0.762 : 1.865, 0.067, w.portrait ? 2.396 : 2.877);
-      sign.rotation.y = w.portrait ? -1.1 : 0.027;
-    }
     angle = damp(angle, q, 2.8, dt);
     if (amount >= 0.999 && !free) {
       free = true;
-      sign.visible = !w.story;
       w.trip.mud = 1;
       saveValue('places/H03/town/' + w.trip.model, null);
       showRope();

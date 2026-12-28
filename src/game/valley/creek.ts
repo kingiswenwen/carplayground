@@ -53,11 +53,17 @@ export function motorAlongBridge(w: World, car: Motor, x: number) {
   };
   const lift = (e: Gesture, cancel: boolean) => {
     step.held = false;
-    if (cancel || e.drag) {
-      step.auto = false;
-      step.target = step.x;
-      step.v = 0;
-    }
+    if (!cancel && !e.drag) return false;
+    step.auto = false;
+    step.target = step.x;
+    step.v = 0;
+    if (cancel) return false;
+    // A quick swipe can end before even one animation frame has run.
+    // Measure it along the projected road, including after rotating the view.
+    const start = w.worldToScreen(a), end = w.worldToScreen(b);
+    const dx = end.x - start.x, dy = end.y - start.y;
+    const forward = (e.p.x - e.first.x) * dx + (e.p.y - e.first.y) * dy;
+    return forward > 5 * Math.hypot(dx, dy);
   };
   const push = (target: number) => {
     step.target = clamp(target, a.x, b.x);
@@ -193,8 +199,7 @@ export async function creek(w: World) {
   if (occupied(guard.car, guard.reach) && floating(guard.boat)) guard.boat = -3.246;
   guard.degree = safeHeight(guard, guard.degree);
   const driver = motorAlongBridge(w, car, guard.car);
-  if (w.state.delivered === true && !w.story) w.trip.guest = false;
-  const guest = bridgeGuest(w, car, w.state.bear === true || (!w.story && w.trip.guest));
+  const guest = bridgeGuest(w, car, !!w.story && w.state.bear === true);
   let target = guard.degree,
     boatPass = w.read('passes', 0, 0, 100),
     direction = w.state.incoming === false ? -1 : 1;
@@ -351,14 +356,16 @@ export async function creek(w: World) {
       w.cb.ring('boat');
     },
   });
+  let waitingForDeck: number | undefined;
   const drive = (destination?: number) => {
+    waitingForDeck = undefined;
     if (guest.boarding) return;
     const x = guard.car;
-    if (guest.near && !guest.riding && !guest.delivered && destination === undefined) {
+    if (w.story && guest.near && !guest.riding && !guest.delivered && destination === undefined) {
       guest.mount();
       return;
     }
-    const end = destination ?? (x > 5.17 || guest.riding ? -5.691 : 5.691);
+    const end = destination ?? (w.story && (x > 5.17 || guest.riding) ? -5.691 : 5.691);
     if (guard.degree > 0 && abs(safeCar(guard, end) - end) > 0.03) {
       const limit = safeCar(guard, end);
       if (abs(limit - x) > 0.03) driver.push(limit);
@@ -366,36 +373,39 @@ export async function creek(w: World) {
         block('船还在桥下');
         return;
       }
-      if (w.gentle) {
+      if (w.gentle || target === 0) {
         adjust(0);
-        w.later(0.68, () => {
-          if (!w.grab && guard.degree < 0.001) driver.push(end);
-        });
+        waitingForDeck = end;
       } else block('先把桥放平');
     } else driver.push(end);
     w.cb.ring('roll');
   };
   w.bind({
     id: 'car',
-    label: '推车过桥或接小熊回家',
+    label: w.story ? '推车过桥或接小熊回家' : '向前推小车',
     object: car.group,
     priority: 2,
     local: [0, 1, 0],
-    down: driver.hold,
+    down: (e) => {
+      waitingForDeck = undefined;
+      driver.hold(e);
+    },
     move: driver.move,
-    up: driver.lift,
+    up: (e, cancel) => {
+      if (driver.lift(e, cancel) && !answered) drive(5.69);
+    },
     tap: () => drive(),
     key: (key) => drive(['ArrowRight', 'ArrowUp'].includes(key) ? 5.69 : -5.69),
   });
   w.bind({
     id: 'bear',
-    label: '邀请小熊上车',
+    label: w.story ? '邀请小熊上车' : '开到对岸小熊旁边',
     object: guest.actor.root,
     local: [0, 1.1, 0],
     priority: 3,
     enabled: () => !guest.delivered && !guest.riding,
     tap: () => {
-      if (!guest.mount()) drive(5.69);
+      if (!w.story || !guest.mount()) drive(5.69);
     },
   });
   w.floorTap = (p) => {
@@ -410,7 +420,7 @@ export async function creek(w: World) {
     }
   };
   w.hint = () =>
-    guest.near && !guest.riding && !guest.delivered
+    w.story && guest.near && !guest.riding && !guest.delivered
       ? 'bear'
       : guest.riding || motorBlocked()
         ? 'car'
@@ -423,19 +433,26 @@ export async function creek(w: World) {
     const old = guard.degree;
     target = safeHeight(guard, target);
     guard.degree = clearMotion(guard.degree, target, dt * (w.quiet ? 270 : 137));
-    if (old !== guard.degree) {
-      w.moved();
-      if (guard.degree === 0) {
-        w.cb.ring('snap');
-        w.cb.coach(guest.riding ? 'bearRide' : 'bridgeReady');
-      }
-    }
+    if (old !== guard.degree) w.moved();
     if (guard.degree >= CLEAR && old < CLEAR) w.cb.ring('boat');
     const wiggle = shake > 0 && t - shake < 0.28 ? sin((t - shake) * 46) * 0.054 : 0;
     // Both posts face drivers. A high bridge admits the boat, never a car.
     const green = guard.degree < 0.001 && !floating(guard.boat);
-    if (old === 0 && !green) w.cb.coach('creek');
+    // Dragging the wheel writes the angle between frames, so comparing
+    // the angles within this tick misses a drag all the way down to zero.
+    if (green !== w.data.green) {
+      w.cb.bridgeReady(green);
+      if (green && w.data.green === false) {
+        w.cb.ring('snap');
+        w.cb.coach(guest.riding ? 'bearRide' : 'bridgeReady');
+      } else if (!green && w.data.green === true) w.cb.coach('creek');
+    }
     if (floating(guard.boat) && !w.data.passing) w.cb.coach('boatWait');
+    if (target > 0) waitingForDeck = undefined;
+    if (green && waitingForDeck !== undefined) {
+      driver.push(waitingForDeck);
+      waitingForDeck = undefined;
+    }
     signal(guard.degree, t, green);
     const rad = (guard.degree * PI) / 180;
     arms[0].rotation.z = rad;
@@ -479,7 +496,7 @@ export async function creek(w: World) {
     if (!answered && guest.near) {
       answered = true;
       status();
-      w.cb.coach(guest.delivered ? 'overBridge' : guest.riding ? 'bearRide' : 'carClear');
+      w.cb.coach(!w.story || guest.delivered ? 'overBridge' : guest.riding ? 'bearRide' : 'carClear');
       w.done('小车通过了开合桥');
     }
     Object.assign(w.data, {

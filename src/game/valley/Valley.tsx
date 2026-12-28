@@ -27,7 +27,7 @@ import {atlas} from './atlas';
 import {fork} from './fork';
 import {wash} from './wash';
 import {tow} from './tow';
-import {useEffect, useLayoutEffect, useRef, useState, type RefObject} from 'react';
+import {useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type RefObject} from 'react';
 import {
   Orbit,
   ChevronLeft,
@@ -211,6 +211,8 @@ function Visit({
   const toy = id === 'draw' || id === 'trail' ? 'creek' : isToy(id) ? id : undefined;
   const next = toy && nextToy(toy);
   const onward = !storyPlay && toy ? href(next ?? 'atlas', trip.model) : undefined;
+  const bridge = id === 'creek' || id === 'draw';
+  const [bridgeReady, setBridgeReady] = useState(false);
   const relayHome = '#/stories/relay';
   const [station] = useState(() => relay && storyPlay ? stationNumberFor(storyPlay.choice.id) : 0);
   const nextPage = relay ? relayHome : continueHref;
@@ -249,6 +251,24 @@ function Visit({
   const leavingDirty = useRef(false),
     revision = useRef(0);
   const [leave, confirmLeave] = useState<{proceed: () => void; stay: () => void}>();
+  const destination = onward ?? nextPage;
+  const departing = continuable && !!destination;
+  const advance = () => {
+    if (!destination || !departing || paused || leave || error || leavingDirty.current) return;
+    recordPage();
+    window.location.replace(destination);
+  };
+  const autoAdvance = useEffectEvent(advance);
+  // The scene clock stops during pause and in the background. Keep the
+  // celebration skippable and cancel the pending hop when leaving or replaying.
+  useEffect(() => {
+    const world = instance.current;
+    if (!world || !ready || !departing || error) return;
+    const origin = window.location.hash;
+    return world.later(bridge ? 0 : story ? 3 : 1.6, () => {
+      if (window.location.hash === origin && instance.current === world) autoAdvance();
+    });
+  }, [ready, departing, bridge, story, error]);
   const prompt = storyPlay && id === 'E03' ? 'crossing' : question(id, storyPlay?.book.id);
   const [cue, setCue] = useState<SpokenCue | undefined>(prompt);
   useEffect(() => {
@@ -266,7 +286,7 @@ function Visit({
     : gardenStep === 'water' ? '5 / 5　给种子浇水' : undefined;
   const bridgeControl = useTouchButton(() => {
     const w = instance.current;
-    if (w && !paused && cue === 'bridgeReady' && w.data.green === true) {
+    if (w && !paused && w.data.green === true) {
       w.events.get('car')?.button.click();
     }
   });
@@ -379,11 +399,13 @@ function Visit({
           clues: showClues,
           trials: showTrials,
           coach: setCue,
+          bridgeReady: setBridgeReady,
           washPhase: setWashPhase,
           done: (msg) => {
             if (!live) return;
             saveValue('flag/' + (id === 'draw' ? 'creek' : id), true);
-            audio.label(storyPlay ? '太棒了！点书本，继续故事。' :
+            if (onward) trip.next = next ?? 'fork';
+            audio.label(storyPlay ? (relay ? '太棒了！继续故事接龙。' : '太棒了！去看故事结局。') :
               next ? '太棒了！下一站，' + tickets[next].title : '太棒了！回地图选一站吧。');
             const ending = finishCue(id, storyPlay?.choice);
             if (ending) setCue(ending);
@@ -450,7 +472,7 @@ function Visit({
         const ending = finishCue(id, storyPlay.choice);
         if (ending) setCue(ending);
       }
-      if (id !== 'welcome' && id !== 'atlas' && id !== 'fork') trip.next = id;
+      if (onward && !w.finished) trip.next = id;
       commit(trip);
       w.start();
       const visible = () => {
@@ -531,13 +553,13 @@ function Visit({
       data-complete={String(continuable)}
       data-route={route}
     >
-      <div ref={canvas} className="valley-screen" onPointerDown={sound.start} />
+      <div ref={canvas} className="valley-screen" inert={departing} onPointerDown={sound.start} />
       <div
         className="valley-access"
         ref={keys}
         role="group"
         aria-label={pocket}
-        inert={!ready || error || paused || !!leave}
+        inert={!ready || error || paused || !!leave || departing}
       />
       {!ready && !error && (
         <div className="town-loading" role="status" aria-label="小车正在出发">
@@ -617,12 +639,12 @@ function Visit({
           {(!clues.length || id === 'creek' || id === 'draw') && note && note !== lines.wheelMiss && !lines[cue].includes(note) && <small>{note}</small>}
         </button>
       )}
-      {ready && id === 'S02' && result && cue !== 'tryRecall' && cue !== 'wrongFriend' && (
+      {ready && !departing && id === 'S02' && result && cue !== 'tryRecall' && cue !== 'wrongFriend' && (
         <button type="button" className="recall-night" onClick={() => instance.current?.experiment?.(0)}>
           <RotateCcw /> 再躲一次
         </button>
       )}
-      {ready && !error && (id === 'S01' || id === 'P01') && (
+      {ready && !departing && !error && (id === 'S01' || id === 'P01') && (
         <RampPanel
           history={trials}
           onLaunch={(n) => {
@@ -631,7 +653,7 @@ function Visit({
           }}
         />
       )}
-      {ready && !paused && !error && !continuable && (id === 'creek' || id === 'draw') && cue === 'bridgeReady' && (
+      {ready && !paused && !error && !continuable && bridge && bridgeReady && (
         <button className="story-garden-action bridge-push" type="button" {...bridgeControl}>
           <Token kind="go" />推车过桥<ArrowRight aria-hidden="true" />
         </button>
@@ -648,13 +670,16 @@ function Visit({
           <Token kind="map" /><span>地图</span>
         </a>
       )}
-      {ready && !error && continuable && (nextPage || onward) && (
+      {ready && !error && departing && !bridge && (
         <div className="finish-board">
           <FinishBadge />
         <a className={storyPlay ? 'story-game-next' : 'activity-next'}
           aria-label={storyPlay && !relay ? '继续故事' : undefined}
-          href={onward ?? nextPage}
-          onClick={recordPage}
+          href={destination}
+          onClick={e => {
+            e.preventDefault();
+            advance();
+          }}
           onPointerDown={e => {
             if (e.isPrimary && e.pointerType === 'touch') continueTouch.current = {id: e.pointerId, x: e.clientX, y: e.clientY};
           }}

@@ -86,6 +86,12 @@ test('花圃完成后刷新仍能一键进入对应结局，接龙中途恢复�
   await expect(page.locator('.save-ride')).toHaveText('已放上绘本架');
 });
 
+test('花开后不点继续也会自动接回绘本结局',async({page})=>{
+  await garden(page);
+  await expect(page.locator('.picture-story')).toBeVisible({timeout:60000});
+  await ending(page);
+});
+
 test('花开后从暂停菜单回故事，不再返回重复任务',async({page})=>{
   await garden(page);
   await page.getByRole('button',{name:'暂停',exact:true}).tap();

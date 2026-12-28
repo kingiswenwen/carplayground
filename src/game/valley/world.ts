@@ -17,6 +17,7 @@ export interface Callbacks {
   trials: (runs: Jump[]) => void;
   clues: (values: Clue[]) => void;
   coach: (cue: SpokenCue) => void;
+  bridgeReady: (green: boolean) => void;
   done: (note: string) => void;
   washPhase: (phase: 'soap' | 'rinse' | 'cloth' | 'drying' | 'done') => void;
   say: (note: string) => void;
@@ -228,8 +229,11 @@ export class World {
     const v = loadValue<Memory>(this.draftKey, {});
     this.state = v && typeof v === 'object' && !Array.isArray(v) ? v : {};
     this.round = Math.floor(this.read('round', 0, 0, 9999));
-    // Only restart a completed scene once its result was taken back to the book.
-    if (story && this.state.solved === true && this.state.returned === true && this.state.dirty !== true) {
+    // A completed town stop starts a new round on the next visit. Never
+    // skip through old wins, discard unsaved marks or restart an open book.
+    const crossed = (id === 'creek' || id === 'draw') && this.state.arrived === true;
+    const complete = this.state.solved === true;
+    if (this.state.dirty !== true && (story ? complete && this.state.returned === true : complete || crossed)) {
       this.round = (this.round + 1) % 10000;
       this.state = {};
     }
@@ -272,7 +276,9 @@ export class World {
   };
   update = (fn: (t: number, dt: number) => void) => this.ticks.push(fn);
   later = (s: number, fn: () => void) => {
-    this.timers.add({at: this.time + s, fn});
+    const timer = {at: this.time + s, fn};
+    this.timers.add(timer);
+    return () => { this.timers.delete(timer); };
   };
   invalidate = (shadow = false) => {
     this.updated = true;
