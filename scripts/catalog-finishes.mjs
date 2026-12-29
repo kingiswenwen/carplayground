@@ -2,7 +2,31 @@ import {Accessor, getBounds} from '@gltf-transform/core';
 import * as T from 'three';
 
 // Linear RGB. Only named surfaces inspected on each source are changed.
+export const refinements = {
+ CAR14: 'Restored satin graphite Supra wheels and softened the door reflections.',
+ CAR66: 'Balanced the DB11 highlights along the flanks.',
+ CAR100: 'Smoothed the S800 door and rear quarter highlights.',
+ CAR105: 'Reduced faceting on the M4 doors and wheel arches.',
+ CAR143: 'Separated the P1 alloy spokes, brake discs and tire rubber with distinct finishes.',
+ CAR181: 'Smoothed the Fiat 500 side reflections while retaining the livery.',
+ CAR256: 'Softened the SL door and quarter panel reflections.',
+ CAR15: 'Smoothed the GR86 roof and deck reflections without moving panel edges.',
+ CAR32: 'Removed the intersecting inner Aventador windshield and smoothed the outer pane.',
+ CAR108: 'Smoothed the M6 bonnet highlights while preserving panel creases.',
+ CAR201: 'Smoothed the A6 door skins around the handles without moving the door seams.',
+ CAR213: 'Smoothed the X-Trail door reflections below the beltline.',
+ CAR228: 'Balanced the Elantra side-panel reflections along the factory creases.',
+ CAR237: 'Smoothed E39 door highlights and separated the graphite rims from the tires.',
+ CAR22: 'Tinted the Artura outer glazing for contrast against pale backgrounds.',
+ CAR141: 'Tinted the Roma outer glazing to separate the windows from the cabin.',
+ CAR247: 'Balanced the Bravo window and sunroof tint.',
+ CAR135: 'Separated the Trans Am roof decal from the underlying paint.',
+ CAR239: 'Smoothed the S10 window normals and adjusted the glazing finish.',
+ CAR233: 'Smoothed the Toro roof reflections while retaining the pressed ribs.',
+};
+
 export const repairs = {
+ ...refinements,
  CAR30: 'Smoothed the i8 body normals and restored dark glazing in place of opaque white glazing.',
  CAR140: 'Restored satin alloy shading on the five-spoke GTO rims.',
  CAR152: 'Reduced the green tint of the Lancer glass to retain a view of the interior.',
@@ -81,9 +105,231 @@ function fitForesterGlass(doc,scene){
  scene.addChild(doc.createNode('Forester glazing').setMesh(mesh));
 }
 
+// The Trans Am decal shares one primitive with the boot stripe. Lift only
+// the roof section along world Y, accounting for the quantized node transform.
+function separateRoofStripe(root, scene) {
+ const {min,max}=getBounds(scene);
+ const length=max[0]-min[0];
+ let moved=0;
+ for(const node of root.listNodes())for(const part of node.getMesh()?.listPrimitives()??[]){
+  if(part.getMaterial()?.getName()!=='decals')continue;
+  const world=new T.Matrix4().fromArray(node.getWorldMatrix()),local=world.clone().invert();
+  const position=part.getAttribute('POSITION');
+  for(let i=0;i<position.getCount();i++){
+   const v=new T.Vector3().fromArray(position.getElement(i,[])).applyMatrix4(world);
+   if(v.y<max[1]-.035*length)continue;
+   v.y+=length*.00055;
+   position.setElement(i,v.applyMatrix4(local).toArray());
+   moved++;
+  }
+ }
+ if(!moved)throw Error('Missing Trans Am roof stripe');
+}
+
+// Average adjacent, similarly facing normals without moving panel edges.
+function softenPanels(root,material,include){
+ for(const mesh of root.listMeshes())for(const part of mesh.listPrimitives()){
+  if(part.getMaterial()?.getName()!==material)continue;
+  const pos=part.getAttribute('POSITION'),normal=part.getAttribute('NORMAL');
+  const normals=Array.from({length:pos.getCount()},(_,i)=>new T.Vector3().fromArray(normal.getElement(i,[])).normalize());
+  const links=normals.map(()=>new Set());
+  const indices=part.getIndices().getArray();
+  for(let i=0;i<indices.length;i+=3){
+   for(let j=0;j<3;j++){
+    const a=indices[i+j],b=indices[i+(j+1)%3];
+    if(normals[a].dot(normals[b])>.87){links[a].add(b);links[b].add(a);}
+   }
+  }
+  let pass=normals;
+  for(let step=0;step<6;step++){
+   pass=pass.map((v,i)=>{
+    if(!links[i].size)return v;
+    const sum=v.clone().multiplyScalar(links[i].size);
+    for(const j of links[i])sum.add(pass[j]);
+    return sum.normalize();
+   });
+  }
+  for(let i=0;i<pass.length;i++){
+   if(!include(normals[i],pos.getElement(i,[])))continue;
+   normal.setElement(i,pass[i].toArray());
+  }
+ }
+}
+
+// Weight by triangle area so narrow bevels do not dominate broad panels.
+function weightNormals(root, material, include=()=>true){
+ for(const mesh of root.listMeshes())for(const part of mesh.listPrimitives()){
+  if(part.getMode()!==4 || part.getMaterial()?.getName()!==material)continue;
+  const pos=part.getAttribute('POSITION'),normal=part.getAttribute('NORMAL');
+  const geo=new T.BufferGeometry();
+  const xyz=new Float32Array(pos.getCount()*3);
+  for(let i=0;i<pos.getCount();i++)xyz.set(pos.getElement(i,[]),i*3);
+  geo.setAttribute('position',new T.BufferAttribute(xyz,3));
+  geo.setIndex(new T.BufferAttribute(part.getIndices().getArray(),1));
+  geo.computeVertexNormals();
+  for(let i=0;i<pos.getCount();i++){
+   const v=new T.Vector3().fromBufferAttribute(geo.getAttribute('normal'),i);
+   if(v.lengthSq() && include(v,part,i))normal.setElement(i,v.toArray());
+  }
+  geo.dispose();
+ }
+}
+
+// The SVJ windshield is a closed, very thin shell sharing a primitive with
+// four side windows. Its inner face crosses the outer pane along the rim.
+// Isolate only the connected pane straddling the centreline, then retain
+// the upward faces. The original glass material renders from both sides.
+function repairAventadorGlass(root){
+ const node=root.listNodes().find(n=>n.getName()==='Object_21');
+ const pane=node?.getMesh()?.listPrimitives().find(p=>p.getMaterial()?.getName()==='GLASS');
+ if(!pane?.getMaterial().getDoubleSided())throw Error('Missing double-sided SVJ glass');
+ const pos=pane.getAttribute('POSITION'),indices=pane.getIndices(),tris=indices.getArray();
+ const points=Array.from({length:pos.getCount()},(_,i)=>new T.Vector3().fromArray(pos.getElement(i,[])));
+ const links=points.map(()=>new Set()),windshield=new Set();
+ for(let i=0;i<tris.length;i+=3){
+  const [a,b,c]=tris.subarray(i,i+3);
+  links[a].add(b);links[b].add(c);links[c].add(a);
+  for(const vertex of [a,b,c])if(Math.abs(points[vertex].x)<.01)windshield.add(vertex);
+ }
+ for(const i of windshield)for(const j of links[i])windshield.add(j);
+ const keep=[],normal=new T.Vector3();
+ for(let i=0;i<tris.length;i+=3){
+  const [a,b,c]=tris.subarray(i,i+3);
+  if(windshield.has(a) && T.Triangle.getNormal(points[a],points[b],points[c],normal).y<.8)continue;
+  keep.push(a,b,c);
+ }
+ if(windshield.size!==66 || keep.length!==221*3)throw Error('Unexpected SVJ windshield topology');
+ pane.setIndices(indices.clone().setArray(new tris.constructor(keep)));
+ weightNormals(root,'GLASS',(_,part,i)=>part===pane && windshield.has(i));
+}
+
+// Fit the shallow door curvature measured on the A6's uninterrupted panels.
+// Taper at the arches and sills and leave the recessed handle faces alone.
+// These positions are local to the quantized Metallic mesh, on both sides.
+function smoothA6Doors(root){
+ const {smoothstep}=T.MathUtils;
+ for(const mesh of root.listMeshes())for(const part of mesh.listPrimitives()){
+  if(part.getMaterial()?.getName()!=='Metallic')continue;
+  const pos=part.getAttribute('POSITION'),normal=part.getAttribute('NORMAL');
+  for(let i=0;i<pos.getCount();i++){
+   const [x,y,z]=pos.getElement(i,[]);
+   const v=new T.Vector3().fromArray(normal.getElement(i,[]));
+   const blend=smoothstep(Math.abs(v.z),.86,.97)*smoothstep(.55-Math.abs(x),0,.13)
+     *smoothstep(Math.abs(z),.345,.365)*smoothstep(y,-.19,-.14)*(1-smoothstep(y,.002,.04));
+   if(!blend)continue;
+   const target=new T.Vector3(.024*x,1.25*(y+.085),Math.sign(z)).normalize();
+   normal.setElement(i,v.lerp(target,blend).normalize().toArray());
+  }
+ }
+}
+
+// The E39 has sparse triangles between the handles and side mouldings.
+// Fit the measured door curve in local coordinates (Y points down) and
+// blend into the original normals at the arches and recessed handle edges.
+function smoothE39Doors(root){
+ const {smoothstep}=T.MathUtils;
+ const panel=root.listMeshes().find(m=>m.getName()==='Object_33_body_0')?.listPrimitives()[0];
+ if(panel?.getMaterial()?.getName()!=='body')throw Error('Missing E39 body shell');
+ const pos=panel.getAttribute('POSITION'),normal=panel.getAttribute('NORMAL');
+ for(let i=0;i<pos.getCount();i++){
+  const [x,y,z]=pos.getElement(i,[]);
+  const v=new T.Vector3().fromArray(normal.getElement(i,[]));
+  const blend=smoothstep(Math.abs(v.x),.9,.975)*smoothstep(Math.abs(x),.385,.396)
+   *smoothstep(.54-Math.abs(z),0,.13)*smoothstep(y,-.01,.025)*(1-smoothstep(y,.18,.215));
+  if(!blend)continue;
+  const target=new T.Vector3(Math.sign(x),2.05*(y-.09),.045*z).normalize();
+  normal.setElement(i,v.lerp(target,blend).normalize().toArray());
+ }
+}
+
 export function repairSurfaces(id,doc,scene){
  const root=doc.getRoot();
  switch(id){
+  // Side panels face local X except on the M4, where they face Z.
+  case 'CAR14':
+   finish(root,'glossy_black.003',[.095,.109,.126],.27,.72);
+   weightNormals(root,'body.012',n=>Math.abs(n.x)>.87);
+   break;
+  case 'CAR66':
+   weightNormals(root,'amdb11',n=>Math.abs(n.x)>.86);
+   break;
+  case 'CAR100':
+   weightNormals(root,'EXT_paint',n=>Math.abs(n.x)>.86);
+   break;
+  case 'CAR105':
+   weightNormals(root,'M4xNME_Paint',n=>Math.abs(n.z)>.87);
+   softenPanels(root,'M4xNME_Paint',n=>Math.abs(n.z)>.89);
+   break;
+  case 'CAR143':
+   finish(root,'material',[.115,.134,.155],.27,.72);
+   finish(root,'Brake_Disk',[.07,.076,.08],.43,.62);
+   break;
+  case 'CAR181':
+   weightNormals(root,'CAR_Livrea',n=>Math.abs(n.x)>.85);
+   softenPanels(root,'CAR_Livrea',n=>Math.abs(n.x)>.89);
+   break;
+  case 'CAR256':
+   weightNormals(root,'SL63_paint',n=>Math.abs(n.x)>.86);
+   break;
+  // The quantized meshes use different local up axes. Limit the filter to
+  // upward-facing bodywork, leaving the pillars, door seams and trim intact.
+  case 'CAR15':
+   softenPanels(root,'Paint1Mtl',(n,p)=>n.y>.88 && p[1]>.1);
+   break;
+  case 'CAR32':
+   repairAventadorGlass(root);
+   break;
+  case 'CAR108':
+   weightNormals(root,'f06d_body',n=>n.z>.91);
+   break;
+  // The A6 uses Z across the car. The X-Trail and Elantra use X.
+  case 'CAR201':
+   smoothA6Doors(root);
+   break;
+  case 'CAR213':
+   weightNormals(root,'Car_Paint',n=>Math.abs(n.x)>.9);
+   break;
+  case 'CAR228':
+   weightNormals(root,'hHyundai_ElantraNRewardRecycled_2022Paint_Material1',n=>Math.abs(n.x)>.9);
+   break;
+  case 'CAR237':
+   weightNormals(root,'body',n=>n.y<-.9);
+   weightNormals(root,'black_glass');
+   weightNormals(root,'body',n=>Math.abs(n.x)>.88);
+   smoothE39Doors(root);
+   finish(root,'Scene_-_Root',[.085,.097,.113],.28,.72);
+   break;
+  case 'CAR22':
+  case 'CAR141': {
+   const name=id==='CAR22'?'McLaren_ArturaRewardRecycled_2022Window_Material':'Ferrari_RomaRewardRecycled_2020Window_Material';
+   const pane=finish(root,name,[.026,.052,.077],.16,.12,.56);
+   // Vertex alpha was exported as 0–3/255, cancelling the material tint.
+   for(const mesh of root.listMeshes())for(const part of mesh.listPrimitives()){
+    if(part.getMaterial()!==pane)continue;
+    const colors=part.getAttribute('COLOR_0');
+    for(let i=0;i<colors.getCount();i++){
+     const rgba=colors.getElement(i,[]);
+     rgba[3]=1;
+     colors.setElement(i,rgba);
+    }
+   }
+   pane.setExtension('KHR_materials_transmission',null);
+   break;
+  }
+  case 'CAR247':
+   finish(root,'Carro_Vidros',[.009,.023,.034],.2,.05,.73);
+   finish(root,'Carro_Vidros_1',[.008,.019,.026],.23,.04,.8);
+   break;
+  case 'CAR135':
+   separateRoofStripe(root,scene);
+   break;
+  case 'CAR239':
+   weightNormals(root,'windowglass');
+   finish(root,'windowglass',[.019,.039,.063],.24,.08,.76);
+   break;
+  case 'CAR233':
+   softenPanels(root,'primary.002',(n,p)=>p[1]>=.19 && n.y>=.8);
+   break;
   case 'CAR30':
    smoothPanels(root);
    finish(root,'Material.011',[.012,.023,.033],.14,.16);
