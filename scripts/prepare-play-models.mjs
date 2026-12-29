@@ -71,7 +71,7 @@ const protectedParts = {
  CAR66: /^amdb11(_roof|_glass|_rearglass)?$/,
  CAR89: /^WindowGlass$/,
  CAR100: /^(EXT_hubcaps|tires_mat|EXT_paint)$/,
- CAR105: /_Paint2|_Carbon1|_Colorable1|_red\./,
+ CAR105: /^M4xNME_Paint$|_Paint2|_Carbon1|_Colorable1|_red\./,
  CAR108: /^(f06d_body|quati_glass|quati_glass\.002)$/,
  CAR118: /^(Car_Body|Glass)$/,
  CAR125: /^(tinted_glass|glossblack)$/,
@@ -101,13 +101,15 @@ const protectedParts = {
 // deform at the default tolerance. These meshes can still shed triangles.
 const detailedParts = {
  CAR03: /^TwiXeR_992_wheels_chrome_1$/,
- CAR14: /^Front_Tire\.003$/,
+ CAR14: /^(Front_Tire\.003|glossy_black\.003)$/,
  CAR24: /^Wheel02lr00[89]\dMtl$/,
  CAR48: /^(a_carbon|senna_chrome)$/,
+ CAR143: /^(material|Brake_Disk)$/,
  CAR178: /Wildtrak_black$/,
  CAR201: /^Metallic$/,
  CAR205: /^DARK_GRAY$/,
  CAR228: /_Wheel1A_3D_3DWheel1_/,
+ CAR237: /^Scene_-_Root$/,
  CAR256: /^SL63_silver$/,
 };
 

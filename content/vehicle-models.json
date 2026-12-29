@@ -564,8 +564,8 @@
   {
     "id": "CAR66",
     "file": "media/models/car66.glb",
-    "bytes": 951636,
-    "sha256": "579e83140bb2759b11ed9d82cf71f13e3ffe9112f09f17a85b723cd935da0b3b",
+    "bytes": 951492,
+    "sha256": "78c8fc8d8be36989f287931838cf58c35d1c9a9f2cf3c2f2a313752cc579d5df",
     "color": "#508878",
     "rotationY": 0,
     "paintMaterials": [
@@ -582,13 +582,13 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/2d18dfd9db96bbf0d9cffa949deaf7f571388cbf/assets/aston-martin-db11.glb",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views. Balanced the DB11 highlights along the flanks."
     },
     "preservePaint": true,
     "catalogKey": "aston-martin/db11",
     "playFile": "media/models/play/car66.glb",
-    "playBytes": 589104,
-    "playSha256": "9c9272342734721892ab89545dd4dbfb0307aa0794b877a81b8aad10f26cb987"
+    "playBytes": 589048,
+    "playSha256": "6f23a98797d83bf003cb9c0f027e3c60519dfafc1d2c728ebb8bae2e8445cb0e"
   },
   {
     "id": "CAR85",
@@ -709,8 +709,8 @@
   {
     "id": "CAR100",
     "file": "media/models/car100.glb",
-    "bytes": 1528256,
-    "sha256": "3191ff7a6d5aff0ff80601f52c68d4c4b1584fd30bd762416e7fda4cee514329",
+    "bytes": 1528456,
+    "sha256": "80930f544b0a1a19b67761f1bf376d1430dd7d1dd774fcac927782d45b9ef55b",
     "color": "#de3830",
     "rotationY": 0,
     "paintMaterials": [
@@ -727,19 +727,19 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/2d18dfd9db96bbf0d9cffa949deaf7f571388cbf/assets/honda-s800.glb",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views. Smoothed the S800 door and rear quarter highlights."
     },
     "preservePaint": true,
     "catalogKey": "honda/s800",
     "playFile": "media/models/play/car100.glb",
-    "playBytes": 1103072,
-    "playSha256": "72dfa11c0031b9abc3ac4699876f1351249f812662a842a23352cf66e51b644a"
+    "playBytes": 1103132,
+    "playSha256": "d50de0b14bcede4815f19fb79d7432e5a80d7e44792231147635213775ae031b"
   },
   {
     "id": "CAR105",
     "file": "media/models/car105.glb",
-    "bytes": 2214536,
-    "sha256": "8c232ea65fa96f1af00f2cb0ff17134fbf0f85bc024a6526f7e2d85d839dbd1f",
+    "bytes": 2214376,
+    "sha256": "84c0af3d2b7ef0f77837d05c3cb26849252861bdf2c11f0fd4726d77b9caf7be",
     "color": "#7b929f",
     "rotationY": 0,
     "paintMaterials": [
@@ -756,13 +756,13 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/2d18dfd9db96bbf0d9cffa949deaf7f571388cbf/assets/bmw-m4-csl.glb",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Removed one isolated front-splitter triangle floating above the roof. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Removed one isolated front-splitter triangle floating above the roof. Calibrated PBR finishes and light response for the studio and road views. Reduced faceting on the M4 doors and wheel arches."
     },
     "preservePaint": true,
     "catalogKey": "bmw/m4",
     "playFile": "media/models/play/car105.glb",
-    "playBytes": 711252,
-    "playSha256": "106c0572da61b16c4a61247ba8b0f43654ca765c36f5ca43a7ffecda8c950cd6"
+    "playBytes": 782240,
+    "playSha256": "1a256c5d6f02b1d59458dcaecd43e2f11123b7056c131cf92d9ac1a416c9f7ac"
   },
   {
     "id": "CAR108",
@@ -1058,8 +1058,8 @@
   {
     "id": "CAR143",
     "file": "media/models/car143.glb",
-    "bytes": 2014628,
-    "sha256": "05c59b7b9d8a0fd803e04e95aafc7e95632b1e04fe3418b41b070e5497798ba8",
+    "bytes": 2014500,
+    "sha256": "e249064cef3148e5041ba2c9715876a43f923a18dc1caa9f2d212f32e7da6de5",
     "preservePaint": true,
     "color": "#e89524",
     "rotationY": 0,
@@ -1077,12 +1077,12 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/2d18dfd9db96bbf0d9cffa949deaf7f571388cbf/assets/mclaren-p1.glb",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views. Separated the P1 alloy spokes, brake discs and tire rubber with distinct finishes."
     },
     "catalogKey": "mclaren/p1",
     "playFile": "media/models/play/car143.glb",
-    "playBytes": 1229260,
-    "playSha256": "169292cf44e97f2482cf2308225e9a7cddc9452da168853b5e6ec448072d5206"
+    "playBytes": 1232656,
+    "playSha256": "389d4cc78fd47fa54f79f2d875512c8611de8cf1c1a13d2a7d67dc5613a73e10"
   },
   {
     "id": "CAR144",
@@ -1585,8 +1585,8 @@
   {
     "id": "CAR181",
     "file": "media/models/car181.glb",
-    "bytes": 1424328,
-    "sha256": "418f5db143a66448eb6f3f9658df2b0715298a665c827024d3d73ae4c5036c1a",
+    "bytes": 1424092,
+    "sha256": "ec5cb63d013cc33896a1517b57749d3316d22de8021d19df47927ab96e7aef02",
     "preservePaint": true,
     "color": "#d4d4cb",
     "rotationY": 0,
@@ -1604,12 +1604,12 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/2d18dfd9db96bbf0d9cffa949deaf7f571388cbf/assets/fiat-abarth-500.glb",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views. Smoothed the Fiat 500 side reflections while retaining the livery."
     },
     "catalogKey": "fiat/500",
     "playFile": "media/models/play/car181.glb",
-    "playBytes": 1096372,
-    "playSha256": "7d60a97b1dbaa73ad79480984ef8c757c66c3795be0b6d27f6a9ab7e1a478a59"
+    "playBytes": 1096128,
+    "playSha256": "6d810cfb3d5d51bc2f3f5663738afdf73240e04b96fbb6d93decf404f3d227ad"
   },
   {
     "id": "CAR182",
@@ -1849,8 +1849,8 @@
   {
     "id": "CAR14",
     "file": "media/models/car14.glb",
-    "bytes": 2480592,
-    "sha256": "41aa77af034a08ce4fcfc0d54e93c7841c71de599f9e70a66148ca3192a98b6c",
+    "bytes": 2484324,
+    "sha256": "088b871f5a50495048c1c938d09122eb4713193a3277a9516c751242babe22a9",
     "preservePaint": true,
     "color": "#e55017",
     "rotationY": 3.141592653589793,
@@ -1868,12 +1868,12 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/ReloadDesigner/Car-Viewer-Test/tree/3c61e52a5243d730705ecffebebf91c5f9d012fa/public/models/toyota/Supra/gr_supra",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views. Restored satin graphite Supra wheels and softened the door reflections."
     },
     "catalogKey": "toyota/supra",
     "playFile": "media/models/play/car14.glb",
-    "playBytes": 703804,
-    "playSha256": "024e16c4ff92b049377ad0e0788834d9b6140003d47adba7611d4725a5e42d14"
+    "playBytes": 742272,
+    "playSha256": "9203cb031e812777bf4196bdd089ee4f7261f83fc8b1839c4e613c9c256613cc"
   },
   {
     "id": "CAR15",
@@ -2894,8 +2894,8 @@
   {
     "id": "CAR237",
     "file": "media/models/car237.glb",
-    "bytes": 984744,
-    "sha256": "d996778edea50c5af5644b2be4d14190a9ccde6a946b315c947f1f7a881cf2ef",
+    "bytes": 984524,
+    "sha256": "757b5d6b0c497d12e61e927523efd85c43710b5e32ceadab0719c9a943fcdee8",
     "preservePaint": true,
     "color": "#91242a",
     "rotationY": 4.71238898038469,
@@ -2914,12 +2914,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/bmw-e39.glb",
       "mirrorSha256": "984a9daab49b5a31c45bbc284c657fa5898a010f2201c003358cb6b6f411751d",
-      "modifications": "Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Calibrated PBR finishes and light response for the studio and road views. Corrected the E39 sunroof and softened the reflections on the roof and boot."
+      "modifications": "Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Calibrated PBR finishes and light response for the studio and road views. Corrected the E39 sunroof and softened the reflections on the roof and boot. Smoothed E39 door highlights and separated the graphite rims from the tires."
     },
     "catalogKey": "bmw/5-series",
     "playFile": "media/models/play/car237.glb",
-    "playBytes": 681280,
-    "playSha256": "352f3de9b5f299c9c250cc210b6e2576082a790f43aa33b6173ebbf9072ee0d1"
+    "playBytes": 681060,
+    "playSha256": "baac6786a0ad0dcea67fab15a711aa1f344ba4e0b9862526831dc168bd6ad337"
   },
   {
     "id": "CAR238",
@@ -3372,8 +3372,8 @@
   {
     "id": "CAR256",
     "file": "media/models/car256.glb",
-    "bytes": 2595604,
-    "sha256": "f668d395e41ca892a50ad2e315c65878e43c26e6e24ad5c3340c6b5fb9e7b42a",
+    "bytes": 2595504,
+    "sha256": "567c0e980059a3352e48973e340597a45bb36b4930c8ab2fbd09660db4f2f9bf",
     "preservePaint": true,
     "color": "#d4972c",
     "rotationY": 1.5707963267948966,
@@ -3392,12 +3392,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/mercedes-benz-mersedes-sl63.glb",
       "mirrorSha256": "77ed72786fd7915fc8cea15dcec310e7e052269b8a04d491a8da2701a2641b80",
-      "modifications": "Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Calibrated PBR finishes and light response for the studio and road views. Softened the SL door and quarter panel reflections."
     },
     "catalogKey": "mercedes-benz/sl",
     "playFile": "media/models/play/car256.glb",
-    "playBytes": 1168140,
-    "playSha256": "799d11bc1984633a6b6becc2fe77b4d6544523c61449d6295449f09b872f6878"
+    "playBytes": 1168092,
+    "playSha256": "0072a0df658c73c5335b66180f5274cd45a4db9e8d3f57b915ea0882bb3084c8"
   },
   {
     "id": "CAR257",

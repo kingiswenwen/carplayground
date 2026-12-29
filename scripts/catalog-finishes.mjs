@@ -3,13 +3,20 @@ import * as T from 'three';
 
 // Linear RGB. Only named surfaces inspected on each source are changed.
 export const refinements = {
+ CAR14: 'Restored satin graphite Supra wheels and softened the door reflections.',
+ CAR66: 'Balanced the DB11 highlights along the flanks.',
+ CAR100: 'Smoothed the S800 door and rear quarter highlights.',
+ CAR105: 'Reduced faceting on the M4 doors and wheel arches.',
+ CAR143: 'Separated the P1 alloy spokes, brake discs and tire rubber with distinct finishes.',
+ CAR181: 'Smoothed the Fiat 500 side reflections while retaining the livery.',
+ CAR256: 'Softened the SL door and quarter panel reflections.',
  CAR15: 'Smoothed the GR86 roof and deck reflections without moving panel edges.',
  CAR32: 'Removed the intersecting inner Aventador windshield and smoothed the outer pane.',
  CAR108: 'Smoothed the M6 bonnet highlights while preserving panel creases.',
  CAR201: 'Smoothed the A6 door skins around the handles without moving the door seams.',
  CAR213: 'Smoothed the X-Trail door reflections below the beltline.',
  CAR228: 'Balanced the Elantra side-panel reflections along the factory creases.',
- CAR237: 'Corrected the E39 sunroof and softened the reflections on the roof and boot.',
+ CAR237: 'Smoothed E39 door highlights and separated the graphite rims from the tires.',
  CAR22: 'Tinted the Artura outer glazing for contrast against pale backgrounds.',
  CAR141: 'Tinted the Roma outer glazing to separate the windows from the cabin.',
  CAR247: 'Balanced the Bravo window and sunroof tint.',
@@ -152,7 +159,7 @@ function softenPanels(root,material,include){
 // Weight by triangle area so narrow bevels do not dominate broad panels.
 function weightNormals(root, material, include=()=>true){
  for(const mesh of root.listMeshes())for(const part of mesh.listPrimitives()){
-  if(part.getMaterial()?.getName()!==material)continue;
+  if(part.getMode()!==4 || part.getMaterial()?.getName()!==material)continue;
   const pos=part.getAttribute('POSITION'),normal=part.getAttribute('NORMAL');
   const geo=new T.BufferGeometry();
   const xyz=new Float32Array(pos.getCount()*3);
@@ -216,9 +223,54 @@ function smoothA6Doors(root){
  }
 }
 
+// The E39 has sparse triangles between the handles and side mouldings.
+// Fit the measured door curve in local coordinates (Y points down) and
+// blend into the original normals at the arches and recessed handle edges.
+function smoothE39Doors(root){
+ const {smoothstep}=T.MathUtils;
+ const panel=root.listMeshes().find(m=>m.getName()==='Object_33_body_0')?.listPrimitives()[0];
+ if(panel?.getMaterial()?.getName()!=='body')throw Error('Missing E39 body shell');
+ const pos=panel.getAttribute('POSITION'),normal=panel.getAttribute('NORMAL');
+ for(let i=0;i<pos.getCount();i++){
+  const [x,y,z]=pos.getElement(i,[]);
+  const v=new T.Vector3().fromArray(normal.getElement(i,[]));
+  const blend=smoothstep(Math.abs(v.x),.9,.975)*smoothstep(Math.abs(x),.385,.396)
+   *smoothstep(.54-Math.abs(z),0,.13)*smoothstep(y,-.01,.025)*(1-smoothstep(y,.18,.215));
+  if(!blend)continue;
+  const target=new T.Vector3(Math.sign(x),2.05*(y-.09),.045*z).normalize();
+  normal.setElement(i,v.lerp(target,blend).normalize().toArray());
+ }
+}
+
 export function repairSurfaces(id,doc,scene){
  const root=doc.getRoot();
  switch(id){
+  // Side panels face local X except on the M4, where they face Z.
+  case 'CAR14':
+   finish(root,'glossy_black.003',[.095,.109,.126],.27,.72);
+   weightNormals(root,'body.012',n=>Math.abs(n.x)>.87);
+   break;
+  case 'CAR66':
+   weightNormals(root,'amdb11',n=>Math.abs(n.x)>.86);
+   break;
+  case 'CAR100':
+   weightNormals(root,'EXT_paint',n=>Math.abs(n.x)>.86);
+   break;
+  case 'CAR105':
+   weightNormals(root,'M4xNME_Paint',n=>Math.abs(n.z)>.87);
+   softenPanels(root,'M4xNME_Paint',n=>Math.abs(n.z)>.89);
+   break;
+  case 'CAR143':
+   finish(root,'material',[.115,.134,.155],.27,.72);
+   finish(root,'Brake_Disk',[.07,.076,.08],.43,.62);
+   break;
+  case 'CAR181':
+   weightNormals(root,'CAR_Livrea',n=>Math.abs(n.x)>.85);
+   softenPanels(root,'CAR_Livrea',n=>Math.abs(n.x)>.89);
+   break;
+  case 'CAR256':
+   weightNormals(root,'SL63_paint',n=>Math.abs(n.x)>.86);
+   break;
   // The quantized meshes use different local up axes. Limit the filter to
   // upward-facing bodywork, leaving the pillars, door seams and trim intact.
   case 'CAR15':
@@ -243,6 +295,9 @@ export function repairSurfaces(id,doc,scene){
   case 'CAR237':
    weightNormals(root,'body',n=>n.y<-.9);
    weightNormals(root,'black_glass');
+   weightNormals(root,'body',n=>Math.abs(n.x)>.88);
+   smoothE39Doors(root);
+   finish(root,'Scene_-_Root',[.085,.097,.113],.28,.72);
    break;
   case 'CAR22':
   case 'CAR141': {

@@ -114,9 +114,16 @@
   {
     "id": "CAR14",
     "sourceUrl": "https://sketchfab.com/3d-models/toyota-supra-3d-model-free-41b83cfb912b4eab9af19a802bcf5ffc",
-    "inputSha256": "484387b6d6bacff3bcb2679f2d98bd8dac5dba7ebd4925b59f3f67c8ecef71bd",
-    "outputSha256": "41aa77af034a08ce4fcfc0d54e93c7841c71de599f9e70a66148ca3192a98b6c",
-    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "41aa77af034a08ce4fcfc0d54e93c7841c71de599f9e70a66148ca3192a98b6c",
+    "outputSha256": "088b871f5a50495048c1c938d09122eb4713193a3277a9516c751242babe22a9",
+    "operation": "Restored satin graphite Supra wheels and softened the door reflections.",
+    "previous": {
+      "id": "CAR14",
+      "sourceUrl": "https://sketchfab.com/3d-models/toyota-supra-3d-model-free-41b83cfb912b4eab9af19a802bcf5ffc",
+      "inputSha256": "484387b6d6bacff3bcb2679f2d98bd8dac5dba7ebd4925b59f3f67c8ecef71bd",
+      "outputSha256": "41aa77af034a08ce4fcfc0d54e93c7841c71de599f9e70a66148ca3192a98b6c",
+      "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR15",
@@ -261,9 +268,16 @@
   {
     "id": "CAR66",
     "sourceUrl": "https://sketchfab.com/3d-models/0ce56f01b1ff40b3a4e36bc56873dbc7",
-    "inputSha256": "dc353a887b80c84262996baa2ae795eeeb64bdd0e3d87c53c7434fbfe6ec4e2a",
-    "outputSha256": "579e83140bb2759b11ed9d82cf71f13e3ffe9112f09f17a85b723cd935da0b3b",
-    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "579e83140bb2759b11ed9d82cf71f13e3ffe9112f09f17a85b723cd935da0b3b",
+    "outputSha256": "78c8fc8d8be36989f287931838cf58c35d1c9a9f2cf3c2f2a313752cc579d5df",
+    "operation": "Balanced the DB11 highlights along the flanks.",
+    "previous": {
+      "id": "CAR66",
+      "sourceUrl": "https://sketchfab.com/3d-models/0ce56f01b1ff40b3a4e36bc56873dbc7",
+      "inputSha256": "dc353a887b80c84262996baa2ae795eeeb64bdd0e3d87c53c7434fbfe6ec4e2a",
+      "outputSha256": "579e83140bb2759b11ed9d82cf71f13e3ffe9112f09f17a85b723cd935da0b3b",
+      "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR85",
@@ -296,16 +310,30 @@
   {
     "id": "CAR100",
     "sourceUrl": "https://sketchfab.com/3d-models/none-fa6c6113f1e34d9baaff80b5b586a25d",
-    "inputSha256": "eeb5c3f0c28463361ef16b916b6fd334914bf820be1e88f6b3cc52c421600189",
-    "outputSha256": "3191ff7a6d5aff0ff80601f52c68d4c4b1584fd30bd762416e7fda4cee514329",
-    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "3191ff7a6d5aff0ff80601f52c68d4c4b1584fd30bd762416e7fda4cee514329",
+    "outputSha256": "80930f544b0a1a19b67761f1bf376d1430dd7d1dd774fcac927782d45b9ef55b",
+    "operation": "Smoothed the S800 door and rear quarter highlights.",
+    "previous": {
+      "id": "CAR100",
+      "sourceUrl": "https://sketchfab.com/3d-models/none-fa6c6113f1e34d9baaff80b5b586a25d",
+      "inputSha256": "eeb5c3f0c28463361ef16b916b6fd334914bf820be1e88f6b3cc52c421600189",
+      "outputSha256": "3191ff7a6d5aff0ff80601f52c68d4c4b1584fd30bd762416e7fda4cee514329",
+      "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR105",
     "sourceUrl": "https://sketchfab.com/3d-models/none-26d05968e63b4fc28205cbb9abb0ea41",
-    "inputSha256": "219be08a4a83e86bfd7b303be7fbacca09c09bdd3c3bd69db82c625e9fdc0d56",
-    "outputSha256": "8c232ea65fa96f1af00f2cb0ff17134fbf0f85bc024a6526f7e2d85d839dbd1f",
-    "operation": "Removed one isolated front-splitter triangle floating above the roof. Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "8c232ea65fa96f1af00f2cb0ff17134fbf0f85bc024a6526f7e2d85d839dbd1f",
+    "outputSha256": "84c0af3d2b7ef0f77837d05c3cb26849252861bdf2c11f0fd4726d77b9caf7be",
+    "operation": "Reduced faceting on the M4 doors and wheel arches.",
+    "previous": {
+      "id": "CAR105",
+      "sourceUrl": "https://sketchfab.com/3d-models/none-26d05968e63b4fc28205cbb9abb0ea41",
+      "inputSha256": "219be08a4a83e86bfd7b303be7fbacca09c09bdd3c3bd69db82c625e9fdc0d56",
+      "outputSha256": "8c232ea65fa96f1af00f2cb0ff17134fbf0f85bc024a6526f7e2d85d839dbd1f",
+      "operation": "Removed one isolated front-splitter triangle floating above the roof. Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR108",
@@ -394,9 +422,16 @@
   {
     "id": "CAR143",
     "sourceUrl": "https://sketchfab.com/3d-models/none-adae2edc721e4ce7b31c1d06a581e30a",
-    "inputSha256": "494bd37e943fff060e16b9a4c7e110a74c8343d6c08fea4659d7e4101bc893b6",
-    "outputSha256": "05c59b7b9d8a0fd803e04e95aafc7e95632b1e04fe3418b41b070e5497798ba8",
-    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "05c59b7b9d8a0fd803e04e95aafc7e95632b1e04fe3418b41b070e5497798ba8",
+    "outputSha256": "e249064cef3148e5041ba2c9715876a43f923a18dc1caa9f2d212f32e7da6de5",
+    "operation": "Separated the P1 alloy spokes, brake discs and tire rubber with distinct finishes.",
+    "previous": {
+      "id": "CAR143",
+      "sourceUrl": "https://sketchfab.com/3d-models/none-adae2edc721e4ce7b31c1d06a581e30a",
+      "inputSha256": "494bd37e943fff060e16b9a4c7e110a74c8343d6c08fea4659d7e4101bc893b6",
+      "outputSha256": "05c59b7b9d8a0fd803e04e95aafc7e95632b1e04fe3418b41b070e5497798ba8",
+      "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR144",
@@ -513,9 +548,16 @@
   {
     "id": "CAR181",
     "sourceUrl": "https://sketchfab.com/3d-models/none-b59a403dfa1d40318c1126e658f87c19",
-    "inputSha256": "f5cf1918908116f29940f23e24ccfbf4fd881da053e1402518e4a806bd55bcc5",
-    "outputSha256": "418f5db143a66448eb6f3f9658df2b0715298a665c827024d3d73ae4c5036c1a",
-    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "418f5db143a66448eb6f3f9658df2b0715298a665c827024d3d73ae4c5036c1a",
+    "outputSha256": "ec5cb63d013cc33896a1517b57749d3316d22de8021d19df47927ab96e7aef02",
+    "operation": "Smoothed the Fiat 500 side reflections while retaining the livery.",
+    "previous": {
+      "id": "CAR181",
+      "sourceUrl": "https://sketchfab.com/3d-models/none-b59a403dfa1d40318c1126e658f87c19",
+      "inputSha256": "f5cf1918908116f29940f23e24ccfbf4fd881da053e1402518e4a806bd55bcc5",
+      "outputSha256": "418f5db143a66448eb6f3f9658df2b0715298a665c827024d3d73ae4c5036c1a",
+      "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR185",
@@ -772,15 +814,22 @@
   {
     "id": "CAR237",
     "sourceUrl": "https://sketchfab.com/3d-models/bmw-e39-free-531a5a93da5d493d9918eb36f011c20d",
-    "inputSha256": "ea6f5f0af6bed9550864475e80bf5b6350778a4e0ca524ea6b9db11b35b02650",
-    "outputSha256": "d996778edea50c5af5644b2be4d14190a9ccde6a946b315c947f1f7a881cf2ef",
-    "operation": "Corrected the E39 sunroof and softened the reflections on the roof and boot.",
+    "inputSha256": "d996778edea50c5af5644b2be4d14190a9ccde6a946b315c947f1f7a881cf2ef",
+    "outputSha256": "757b5d6b0c497d12e61e927523efd85c43710b5e32ceadab0719c9a943fcdee8",
+    "operation": "Smoothed E39 door highlights and separated the graphite rims from the tires.",
     "previous": {
       "id": "CAR237",
       "sourceUrl": "https://sketchfab.com/3d-models/bmw-e39-free-531a5a93da5d493d9918eb36f011c20d",
-      "inputSha256": "6c24ec7a9713436a540e5e44b59d94fa32fadc41d467dda7cb288d57a26202d4",
-      "outputSha256": "ea6f5f0af6bed9550864475e80bf5b6350778a4e0ca524ea6b9db11b35b02650",
-      "operation": "Calibrated PBR finishes and light response for the studio and road views."
+      "inputSha256": "ea6f5f0af6bed9550864475e80bf5b6350778a4e0ca524ea6b9db11b35b02650",
+      "outputSha256": "d996778edea50c5af5644b2be4d14190a9ccde6a946b315c947f1f7a881cf2ef",
+      "operation": "Corrected the E39 sunroof and softened the reflections on the roof and boot.",
+      "previous": {
+        "id": "CAR237",
+        "sourceUrl": "https://sketchfab.com/3d-models/bmw-e39-free-531a5a93da5d493d9918eb36f011c20d",
+        "inputSha256": "6c24ec7a9713436a540e5e44b59d94fa32fadc41d467dda7cb288d57a26202d4",
+        "outputSha256": "ea6f5f0af6bed9550864475e80bf5b6350778a4e0ca524ea6b9db11b35b02650",
+        "operation": "Calibrated PBR finishes and light response for the studio and road views."
+      }
     }
   },
   {
@@ -898,9 +947,16 @@
   {
     "id": "CAR256",
     "sourceUrl": "https://sketchfab.com/3d-models/mersedes-benz-sl63-amg-free-f7a625e6f5de425e89e84ae2e92cad65",
-    "inputSha256": "08293aa2f43a87ef70e92b933a956e694e580f15b25613ff55267dd5c2a23b01",
-    "outputSha256": "f668d395e41ca892a50ad2e315c65878e43c26e6e24ad5c3340c6b5fb9e7b42a",
-    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "f668d395e41ca892a50ad2e315c65878e43c26e6e24ad5c3340c6b5fb9e7b42a",
+    "outputSha256": "567c0e980059a3352e48973e340597a45bb36b4930c8ab2fbd09660db4f2f9bf",
+    "operation": "Softened the SL door and quarter panel reflections.",
+    "previous": {
+      "id": "CAR256",
+      "sourceUrl": "https://sketchfab.com/3d-models/mersedes-benz-sl63-amg-free-f7a625e6f5de425e89e84ae2e92cad65",
+      "inputSha256": "08293aa2f43a87ef70e92b933a956e694e580f15b25613ff55267dd5c2a23b01",
+      "outputSha256": "f668d395e41ca892a50ad2e315c65878e43c26e6e24ad5c3340c6b5fb9e7b42a",
+      "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR257",

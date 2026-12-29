@@ -83,8 +83,8 @@
   {
     "id": "CAR14",
     "catalogKey": "toyota/supra",
-    "playSha256": "024e16c4ff92b049377ad0e0788834d9b6140003d47adba7611d4725a5e42d14",
-    "sha256": "41aa77af034a08ce4fcfc0d54e93c7841c71de599f9e70a66148ca3192a98b6c",
+    "playSha256": "9203cb031e812777bf4196bdd089ee4f7261f83fc8b1839c4e613c9c256613cc",
+    "sha256": "088b871f5a50495048c1c938d09122eb4713193a3277a9516c751242babe22a9",
     "display": true,
     "photoPage": "https://commons.wikimedia.org/wiki/File%3AToyota_GR_Supra_%2854487414218%29.jpg",
     "note": "双泡车顶、后轮拱隆起和短上翘车尾符合A90"
@@ -254,8 +254,8 @@
   {
     "id": "CAR66",
     "catalogKey": "aston-martin/db11",
-    "playSha256": "9c9272342734721892ab89545dd4dbfb0307aa0794b877a81b8aad10f26cb987",
-    "sha256": "579e83140bb2759b11ed9d82cf71f13e3ffe9112f09f17a85b723cd935da0b3b",
+    "playSha256": "6f23a98797d83bf003cb9c0f027e3c60519dfafc1d2c728ebb8bae2e8445cb0e",
+    "sha256": "78c8fc8d8be36989f287931838cf58c35d1c9a9f2cf3c2f2a313752cc579d5df",
     "display": true,
     "photoPage": "https://commons.wikimedia.org/wiki/File%3A2018_Aston_Martin_DB11_V8_Automatic_4.0_Front.jpg",
     "note": "长机盖、悬浮顶、前轮后翼饰条和尾灯轮廓一致"
@@ -299,8 +299,8 @@
   {
     "id": "CAR100",
     "catalogKey": "honda/s800",
-    "playSha256": "72dfa11c0031b9abc3ac4699876f1351249f812662a842a23352cf66e51b644a",
-    "sha256": "3191ff7a6d5aff0ff80601f52c68d4c4b1584fd30bd762416e7fda4cee514329",
+    "playSha256": "d50de0b14bcede4815f19fb79d7432e5a80d7e44792231147635213775ae031b",
+    "sha256": "80930f544b0a1a19b67761f1bf376d1430dd7d1dd774fcac927782d45b9ef55b",
     "display": true,
     "photoPage": "https://www.honda.co.uk/cars/world-of-honda/past/the-power-of-dreams.html",
     "note": "圆灯、镀铬保险杠和敞篷双座比例吻合"
@@ -308,8 +308,8 @@
   {
     "id": "CAR105",
     "catalogKey": "bmw/m4",
-    "playSha256": "106c0572da61b16c4a61247ba8b0f43654ca765c36f5ca43a7ffecda8c950cd6",
-    "sha256": "8c232ea65fa96f1af00f2cb0ff17134fbf0f85bc024a6526f7e2d85d839dbd1f",
+    "playSha256": "1a256c5d6f02b1d59458dcaecd43e2f11123b7056c131cf92d9ac1a416c9f7ac",
+    "sha256": "84c0af3d2b7ef0f77837d05c3cb26849252861bdf2c11f0fd4726d77b9caf7be",
     "display": true,
     "photoPage": "https://commons.wikimedia.org/wiki/File%3ABMW_M4_CSL_IMG_7638.jpg",
     "note": "纵向双肾、机盖双纹和上翘短尾对应CSL"
@@ -407,8 +407,8 @@
   {
     "id": "CAR143",
     "catalogKey": "mclaren/p1",
-    "playSha256": "169292cf44e97f2482cf2308225e9a7cddc9452da168853b5e6ec448072d5206",
-    "sha256": "05c59b7b9d8a0fd803e04e95aafc7e95632b1e04fe3418b41b070e5497798ba8",
+    "playSha256": "389d4cc78fd47fa54f79f2d875512c8611de8cf1c1a13d2a7d67dc5613a73e10",
+    "sha256": "e249064cef3148e5041ba2c9715876a43f923a18dc1caa9f2d212f32e7da6de5",
     "display": true,
     "photoPage": "https://www.autoforum.cz/bleskovky/mclaren-p1-jediny-cesky-kus-natocen-i-v-akci-video/",
     "note": "黑色侧风道呈弧形、座舱和尾部灯带布局相符"
@@ -569,8 +569,8 @@
   {
     "id": "CAR181",
     "catalogKey": "fiat/500",
-    "playSha256": "7d60a97b1dbaa73ad79480984ef8c757c66c3795be0b6d27f6a9ab7e1a478a59",
-    "sha256": "418f5db143a66448eb6f3f9658df2b0715298a665c827024d3d73ae4c5036c1a",
+    "playSha256": "6d810cfb3d5d51bc2f3f5663738afdf73240e04b96fbb6d93decf404f3d227ad",
+    "sha256": "ec5cb63d013cc33896a1517b57749d3316d22de8021d19df47927ab96e7aef02",
     "display": true,
     "photoPage": "https://www.automarin.gr/blog/Ta-kalytera-prosita-metaxeirismena-grigora-hatchbacks-pou-mporeite-na-apoktisete-car-gr-times-xaraktiristika",
     "note": "双圆灯、短车尾、侧裙条纹和车顶弧线吻合"
@@ -884,8 +884,8 @@
   {
     "id": "CAR237",
     "catalogKey": "bmw/5-series",
-    "playSha256": "352f3de9b5f299c9c250cc210b6e2576082a790f43aa33b6173ebbf9072ee0d1",
-    "sha256": "d996778edea50c5af5644b2be4d14190a9ccde6a946b315c947f1f7a881cf2ef",
+    "playSha256": "baac6786a0ad0dcea67fab15a711aa1f344ba4e0b9862526831dc168bd6ad337",
+    "sha256": "757b5d6b0c497d12e61e927523efd85c43710b5e32ceadab0719c9a943fcdee8",
     "display": true,
     "photoPage": "https://commons.wikimedia.org/wiki/File%3ABMW_E39_LCI_530i_Titanium_Silver_%281%29.jpg",
     "note": "长机盖、双肾、四圆灯和后侧窗拐角对应E39"
@@ -1028,8 +1028,8 @@
   {
     "id": "CAR256",
     "catalogKey": "mercedes-benz/sl",
-    "playSha256": "799d11bc1984633a6b6becc2fe77b4d6544523c61449d6295449f09b872f6878",
-    "sha256": "f668d395e41ca892a50ad2e315c65878e43c26e6e24ad5c3340c6b5fb9e7b42a",
+    "playSha256": "0072a0df658c73c5335b66180f5274cd45a4db9e8d3f57b915ea0882bb3084c8",
+    "sha256": "567c0e980059a3352e48973e340597a45bb36b4930c8ab2fbd09660db4f2f9bf",
     "display": true,
     "photoPage": "https://www.autogespot.com/mercedes-amg-sl-63-r232-2/2026/01/30",
     "note": "直瀑前格栅、低位大灯、敞篷双座和细长尾灯对应R232"

@@ -31,6 +31,7 @@ it('keeps the window panes, decals, wheel faces and panels that broke during roa
     ['CAR32', /^GLASS$/], ['CAR108', /^f06d_body$/], ['CAR118', /^Car_Body$/],
     ['CAR125', /^glossblack$/], ['CAR212', /^bodypaint$/], ['CAR237', /^black_glass$/],
     ['CAR43', /^material$/], ['CAR66', /^amdb11$/], ['CAR89', /^WindowGlass$/],
+    ['CAR105', /^M4xNME_Paint$/],
     ['CAR105', /^M4xNME_(Paint2|Carbon1)\.002$/], ['CAR135', /^decals$/],
     ['CAR171', /^glass\.1$/], ['CAR209', /^Interieur_texture$/], ['CAR233', /^primary\.002$/],
     ['CAR239', /^windowglass$/], ['CAR240', /RODACINZA|BRIDGESTONE/],
@@ -43,6 +44,29 @@ it('keeps the window panes, decals, wheel faces and panels that broke during roa
     expect(await count(model.playFile!), id).toEqual(await count(model.file));
   }
 }, 20000);
+
+it('keeps graphite spokes distinct from dark rubber and the P1 brake discs in both views', async () => {
+  const rims: [string, RegExp][] = [
+    ['CAR14', /^glossy_black\.003$/], ['CAR143', /^material$/], ['CAR237', /^Scene_-_Root$/],
+  ];
+  for (const [id, name] of rims) {
+    const car = vehicleModel(id)!;
+    for (const file of [car.file, car.playFile!]) {
+      const rim = (await surfaces(file, name))[0].getMaterial()!;
+      const red = rim.getBaseColorFactor()[0];
+      expect(red, file).toBeGreaterThan(.06);
+      expect(red, file).toBeLessThan(.2);
+      expect(rim.getMetallicFactor(), file).toBeGreaterThan(.55);
+      expect(rim.getRoughnessFactor(), file).toBeGreaterThan(.2);
+      expect(rim.getRoughnessFactor(), file).toBeLessThan(.4);
+      if (id === 'CAR143') {
+        const disc = (await surfaces(file, /^Brake_Disk$/))[0].getMaterial()!;
+        expect(disc.getRoughnessFactor()).toBeGreaterThan(rim.getRoughnessFactor());
+        expect(disc.getBaseColorFactor()[0]).toBeLessThan(red);
+      }
+    }
+  }
+});
 
 it('retains a two-sided paint shell on the MC20 and Bronco without the duplicate back layer', async () => {
   for (const id of ['CAR23', 'CAR178']) {
