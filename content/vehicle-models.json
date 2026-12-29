@@ -383,8 +383,8 @@
     "preservePaint": true,
     "catalogKey": "ferrari/f40",
     "playFile": "media/models/play/car43.glb",
-    "playBytes": 450120,
-    "playSha256": "f21382027419fbbe20c81031367997b0e91ea943f79600751d27b0e688e517e0"
+    "playBytes": 509624,
+    "playSha256": "3a34bffa44f97a30d332ceec8e1fcc20d5b28d11218aed4e222172739a0e62b8"
   },
   {
     "id": "CAR45",
@@ -587,8 +587,8 @@
     "preservePaint": true,
     "catalogKey": "aston-martin/db11",
     "playFile": "media/models/play/car66.glb",
-    "playBytes": 565728,
-    "playSha256": "ecf997412e38a589d8e8a33fa77918a33af5ecad736a9f6834d51363686b2040"
+    "playBytes": 589104,
+    "playSha256": "9c9272342734721892ab89545dd4dbfb0307aa0794b877a81b8aad10f26cb987"
   },
   {
     "id": "CAR85",
@@ -645,8 +645,8 @@
     "preservePaint": true,
     "catalogKey": "toyota/corolla",
     "playFile": "media/models/play/car89.glb",
-    "playBytes": 1278036,
-    "playSha256": "350c4243bb615a0d13b4429052326502dcc73634db3806290e9330c892848bcc"
+    "playBytes": 1281088,
+    "playSha256": "9c71073790266f71d3016b2b7b9bbd3284b98f1ccfe77494632368d51b1aa330"
   },
   {
     "id": "CAR98",
@@ -761,8 +761,8 @@
     "preservePaint": true,
     "catalogKey": "bmw/m4",
     "playFile": "media/models/play/car105.glb",
-    "playBytes": 646420,
-    "playSha256": "085c44e914efb6799b7b4f03e728381c30c543192f7fab5a5c223aaadad73f0f"
+    "playBytes": 711252,
+    "playSha256": "106c0572da61b16c4a61247ba8b0f43654ca765c36f5ca43a7ffecda8c950cd6"
   },
   {
     "id": "CAR108",
@@ -971,8 +971,8 @@
   {
     "id": "CAR135",
     "file": "media/models/car135.glb",
-    "bytes": 2325840,
-    "sha256": "0704cd058584a5ddea9475df1a74210d99c51035c7ef134c0490015edf732b1f",
+    "bytes": 2325792,
+    "sha256": "ce2bbc8e623a713b5c9e4620352e5fb319fdd202b51ca9e068ce52b77bff4cf0",
     "color": "#171a23",
     "rotationY": 3.141592653589793,
     "paintMaterials": [
@@ -989,13 +989,13 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/2d18dfd9db96bbf0d9cffa949deaf7f571388cbf/assets/pontiac-firebird-trans.glb",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views. Separated the Trans Am roof decal from the underlying paint."
     },
     "preservePaint": true,
     "catalogKey": "pontiac/firebird",
     "playFile": "media/models/play/car135.glb",
-    "playBytes": 983700,
-    "playSha256": "31f47147f516489f8e9cd8bf3cc3d43b5a3c54d5aa480c5df8680fac8b8df246"
+    "playBytes": 1098224,
+    "playSha256": "2349903718c2ac8c2eca3de2c40da497b4d127dd59395dae6e10d64965dfa9c5"
   },
   {
     "id": "CAR140",
@@ -1029,8 +1029,8 @@
   {
     "id": "CAR141",
     "file": "media/models/car141.glb",
-    "bytes": 2471156,
-    "sha256": "58a65240d4cacb472486b4a0c833268026dbc851be6e8cb19d73c24502fcd51e",
+    "bytes": 2471052,
+    "sha256": "a8ae4ae3893c79707980c55573504076094b3c6840cff7fc4d5bfdb90ff33557",
     "preservePaint": true,
     "color": "#304e70",
     "rotationY": 0,
@@ -1048,12 +1048,12 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/2d18dfd9db96bbf0d9cffa949deaf7f571388cbf/assets/ferrari-roma.glb",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views. Tinted the Roma outer glazing to separate the windows from the cabin."
     },
     "catalogKey": "ferrari/roma",
     "playFile": "media/models/play/car141.glb",
-    "playBytes": 1080204,
-    "playSha256": "0a44bebc6b4f208316a427fb6dfdf88f9aabe12c7b3ec82fa9a63ac7b7431ad5"
+    "playBytes": 1083916,
+    "playSha256": "eb5d5a2a2ff24d16c8c71a9137245ee4143cdfe676f0aea5ec0c820bbeffcf7b"
   },
   {
     "id": "CAR143",
@@ -1434,8 +1434,8 @@
     },
     "catalogKey": "tesla/model-3",
     "playFile": "media/models/play/car171.glb",
-    "playBytes": 632780,
-    "playSha256": "df4eb79df34fc29184ed73cfad388395c391c6a62eb44c6aaf4a886041ff1802"
+    "playBytes": 639016,
+    "playSha256": "4c29cbdddd091c38a17e6b54ab1d316d8b5cb3d4ba1e5638b26cb4cf1257a224"
   },
   {
     "id": "CAR172",
@@ -1579,8 +1579,8 @@
     },
     "catalogKey": "ford/bronco",
     "playFile": "media/models/play/car178.glb",
-    "playBytes": 562324,
-    "playSha256": "4d71de40169525fd9077e59184d76fb2d3b7d7bf615bb74efeb6d7768345b7a7"
+    "playBytes": 1164956,
+    "playSha256": "ab3f94bb7091acccbc34b8a46e3d7a2d8da40289edfbd93317c775f1270fad7b"
   },
   {
     "id": "CAR181",
@@ -1907,8 +1907,8 @@
   {
     "id": "CAR22",
     "file": "media/models/car22.glb",
-    "bytes": 2883384,
-    "sha256": "ff7c1a63fba94bc6a1ad887bbdcdfcdb33426f3ee4d351a8f88add336eca549a",
+    "bytes": 2883256,
+    "sha256": "6bd9abd49930a5ebcc153205d6321b438cad7c13a28a581652f50aa661328811",
     "preservePaint": true,
     "color": "#9fc82a",
     "rotationY": 0,
@@ -1926,12 +1926,12 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/Andregomes07/blah/blob/915a2a7c4e22e8e154b8afa5082470704c849662/blah/wwwroot/models/2023_mclaren_artura.glb",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views. Tinted the Artura outer glazing for contrast against pale backgrounds."
     },
     "catalogKey": "mclaren/artura",
     "playFile": "media/models/play/car22.glb",
-    "playBytes": 946916,
-    "playSha256": "3a1495f5a9545ed3c1801b9068cea082ce3e44c5e24982c77f57a050acaec264"
+    "playBytes": 955472,
+    "playSha256": "e087a5425fc7a49868a67160526e69d648e6fb0ee5d271c7fc206fe25389b6eb"
   },
   {
     "id": "CAR23",
@@ -1959,8 +1959,8 @@
     },
     "catalogKey": "maserati/mc20",
     "playFile": "media/models/play/car23.glb",
-    "playBytes": 610708,
-    "playSha256": "865a9095e74e99704e3006074f38cf5b15f09fd828783e402daf4f8ee2b282f2"
+    "playBytes": 695152,
+    "playSha256": "13d75af918d358c049d78544bc6897995cf955f4204925b83208c5c53f65c2c0"
   },
   {
     "id": "CAR26",
@@ -2198,8 +2198,8 @@
     },
     "catalogKey": "jeep/grand-cherokee",
     "playFile": "media/models/play/car209.glb",
-    "playBytes": 920512,
-    "playSha256": "bfcef0b0460197eeb9180cefc71025e613c715b21aa8a412ab8a8072dca0b34d"
+    "playBytes": 1177520,
+    "playSha256": "2daa40b90d9d7a9b757bce01ef04b331e80782cf90536606e5a0b90886346eb6"
   },
   {
     "id": "CAR210",
@@ -2776,8 +2776,8 @@
   {
     "id": "CAR233",
     "file": "media/models/car233.glb",
-    "bytes": 1229276,
-    "sha256": "ad7685784cc184e2be81d55c73b9bbacf7c2a9870a39783ab127986ee108c3c3",
+    "bytes": 1229356,
+    "sha256": "b22aa55bed414db35d41f65966e2dc7f178949aaf6b9b9ba1cd3d55bc76b2c82",
     "preservePaint": true,
     "color": "#305677",
     "rotationY": 0,
@@ -2796,12 +2796,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/fiat-toro.glb",
       "mirrorSha256": "8005a5eb0956d452e12b8c0c23562990f975e9819ab4ab875f1cf8c58370c350",
-      "modifications": "Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views. Smoothed the Toro roof reflections while retaining the pressed ribs."
     },
     "catalogKey": "fiat/toro",
     "playFile": "media/models/play/car233.glb",
-    "playBytes": 487660,
-    "playSha256": "afd6e2324edc40be00f87ce5aaad54a4cbbf54d072edec676619da0665a0ba7f"
+    "playBytes": 555792,
+    "playSha256": "a2a300c94063959f91ad92bc2935d251ab31d8f6068ef8eb4d3fd714498404ba"
   },
   {
     "id": "CAR234",
@@ -2954,8 +2954,8 @@
   {
     "id": "CAR239",
     "file": "media/models/car239.glb",
-    "bytes": 1117176,
-    "sha256": "935d614d0d0c0075d787bab071d97a00fb69d303a7696c45ae89b8ad0a7f5a63",
+    "bytes": 1116808,
+    "sha256": "62e6426540bc1b6cd0864be3df0b42e0bd93bac20aa6b54c05ede7bcf7e2899e",
     "preservePaint": true,
     "color": "#b44327",
     "rotationY": 1.5707963267948966,
@@ -2974,12 +2974,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/chevrolet-s10.glb",
       "mirrorSha256": "7f66c530216410404650f956da95f95efaf0b95e74324b939514ffdaa8d46134",
-      "modifications": "Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Calibrated PBR finishes and light response for the studio and road views. Smoothed the S10 window normals and adjusted the glazing finish."
     },
     "catalogKey": "chevrolet/s10",
     "playFile": "media/models/play/car239.glb",
-    "playBytes": 427772,
-    "playSha256": "75714d0f187c9f0bef4fcdd8d0e1050545617a881e52187e997164069021ccc0"
+    "playBytes": 437232,
+    "playSha256": "8c1903319814de95776871fedbe5579ad5210cd41edae01929a6984724abc625"
   },
   {
     "id": "CAR240",
@@ -3008,8 +3008,8 @@
     },
     "catalogKey": "chevrolet/cruze",
     "playFile": "media/models/play/car240.glb",
-    "playBytes": 694576,
-    "playSha256": "119ff7c6ab7427acacd3c28df88145aa983fcc6481343b86c32efa5e6eaddc48"
+    "playBytes": 960696,
+    "playSha256": "2e2bbed4483dd84fae5d37cf6d1654bc2ce7b1fbbb0a487edee1ddf2155cc69e"
   },
   {
     "id": "CAR241",
@@ -3164,8 +3164,8 @@
   {
     "id": "CAR247",
     "file": "media/models/car247.glb",
-    "bytes": 1058164,
-    "sha256": "9e8b7830023776ef5a1f7403e12f03ce76fa6c0bb1c21841b4d3f5d54bfd6ba9",
+    "bytes": 1058068,
+    "sha256": "15ca06bc15556bd90bf2d337e920d6cc543e31b9ed66ec2be93fd0a1b6737544",
     "preservePaint": true,
     "color": "#247770",
     "rotationY": 1.5707963267948966,
@@ -3184,12 +3184,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/fiat-bravo.glb",
       "mirrorSha256": "800989aedb775b28290a92d376a4f94b9c561eb3503f1dfce87b8139a6acf83d",
-      "modifications": "Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Calibrated PBR finishes and light response for the studio and road views. Balanced the Bravo window and sunroof tint."
     },
     "catalogKey": "fiat/bravo",
     "playFile": "media/models/play/car247.glb",
-    "playBytes": 559648,
-    "playSha256": "2c34740ce3426e1acd10b4f25b75a2c917fcb6fd9257a0441d641a53976441b3"
+    "playBytes": 563024,
+    "playSha256": "3369e7a750f0404d7272973dc99726ceaa9e1633462b0b1bc647a3dc251a8984"
   },
   {
     "id": "CAR248",
@@ -3366,8 +3366,8 @@
     },
     "catalogKey": "mercedes-benz/s-class",
     "playFile": "media/models/play/car255.glb",
-    "playBytes": 1312664,
-    "playSha256": "092fa5e3b66adbdea18e1f9340994e064d3a0bb31d3cf1bfc3e4219ccab53f5f"
+    "playBytes": 1395488,
+    "playSha256": "2d2b0158bdb31ac0a879a0b780819b177f86e7d2c79d6e2627df5bbdf6e7a395"
   },
   {
     "id": "CAR256",

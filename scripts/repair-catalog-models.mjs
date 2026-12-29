@@ -1,5 +1,5 @@
 /** Reproducible repairs for reviewed exporter defects, retaining each car's body. */
-import {repairs,repairSurfaces} from './catalog-finishes.mjs';
+import {repairs,refinements,repairSurfaces} from './catalog-finishes.mjs';
 import fs from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {NodeIO,Accessor} from '@gltf-transform/core';
@@ -22,14 +22,17 @@ const operations={
 };
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 let previous=[];try{previous=JSON.parse(await fs.readFile('content/model-preparation.json','utf8'));}catch{}
-const evidence=[];
+const evidence=new Map(previous.map(row=>[row.id,row]));
+const selected=process.argv.slice(2);
 for(const model of models){
- if(!operations[model.id])continue;
+ if(!operations[model.id]||(selected.length&&!selected.includes(model.id)))continue;
  const filename='public/'+model.file,before=await fs.readFile(filename),doc=await io.read(filename),root=doc.getRoot(),scene=root.listScenes()[0];
- const prepared=previous.find(row=>row.id===model.id&&row.outputSha256===hash(before));
- if(prepared){evidence.push(prepared);continue;}
- const expected=previous.find(row=>row.id===model.id);
- if(expected&&(expected.inputSha256!==hash(before)||expected.sourceUrl!==model.source.url))throw Error('Review changed source before applying exporter repairs: '+model.id);
+ const expected=evidence.get(model.id),inputSha256=hash(before);
+ const prepared=expected?.outputSha256===inputSha256;
+ const refine=prepared && refinements[model.id] && !expected.operation.includes(refinements[model.id]);
+ if(expected && (expected.sourceUrl!==model.source.url || (!prepared && expected.inputSha256!==inputSha256)))
+  throw Error('Review changed source before applying exporter repairs: '+model.id);
+ if(prepared&&!refine)continue;
  if(model.id==='CAR146')root.listNodes().find(n=>n.getName()==='ground')?.dispose();
  if(model.id==='CAR18')root.listNodes().find(n=>n.getName()==='pPlane23')?.dispose();
  if(model.id==='CAR155')for(const node of root.listNodes().filter(n=>n.getMesh())){
@@ -53,9 +56,12 @@ for(const model of models){
  const bytes=await fs.readFile(filename);model.bytes=bytes.length;model.sha256=hash(bytes);
  model.source.modifications+=' '+operations[model.id];
  const asset=release.assets.find(a=>a.id==='model-'+model.id);asset.sha256=model.sha256;asset.source+=' '+operations[model.id];
- evidence.push({id:model.id,sourceUrl:model.source.url,inputSha256:hash(before),outputSha256:model.sha256,operation:operations[model.id]});
+ evidence.set(model.id,{
+  id:model.id,sourceUrl:model.source.url,inputSha256,outputSha256:model.sha256,
+  operation:operations[model.id],previous:refine?expected:expected?.previous,
+ });
  console.log(model.id,operations[model.id]);
 }
 await fs.writeFile('content/vehicle-models.json',JSON.stringify(models,null,2)+'\n');
 await fs.writeFile('content/r3.json',JSON.stringify(release,null,2)+'\n');
-await fs.writeFile('content/model-preparation.json',JSON.stringify(evidence,null,2)+'\n');
+await fs.writeFile('content/model-preparation.json',JSON.stringify([...evidence.values()],null,2)+'\n');

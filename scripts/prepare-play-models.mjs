@@ -16,11 +16,72 @@ const statistics=[];
 // seams, arches and lights. Limit the geometric error on larger models too.
 const targetTriangles=42000;
 const maxRelativeError=0.003;
+
+// These exports contain back-to-back copies with opposite normals. Simplifying
+// both copies independently makes one break through the other. Keep one
+// triangle per matched pair and let the renderer shade its reverse side.
+function collapseBackfaces(part) {
+ const position = part.getAttribute('POSITION');
+ const indices = part.getIndices();
+ if (!indices || part.getMode() !== 4) return;
+ const points = new Map();
+ const ids = Array.from({length: position.getCount()}, (_, i) => {
+  const key = position.getElement(i, []).join(',');
+  if (!points.has(key)) points.set(key, points.size);
+  return points.get(key);
+ });
+ const pairs = new Map(), keep = [];
+ const source = indices.getArray();
+ for (let i = 0; i < source.length; i += 3) {
+  const a = ids[source[i]], b = ids[source[i+1]], c = ids[source[i+2]];
+  const key = [a,b,c].sort((x,y) => x-y).join(',');
+  const sign = Math.sign((a-b)*(b-c)*(c-a));
+  const other = pairs.get(key);
+  if (other && sign && sign === -other.sign) {
+   // Consistently choose the earlier authored vertex set, even after index reordering.
+   const sum = j => source[j] + source[j+1] + source[j+2];
+   if (sum(i) < sum(keep[other.slot])) keep[other.slot] = i;
+   pairs.delete(key);
+  } else {
+   pairs.set(key, {slot: keep.length, sign});
+   keep.push(i);
+  }
+ }
+ if (keep.length * 3 === source.length) return;
+ const out = new source.constructor(keep.length * 3);
+ keep.forEach((i,j) => out.set(source.subarray(i,i+3), j*3));
+ part.setIndices(indices.clone().setArray(out));
+ part.getMaterial().setDoubleSided(true);
+}
+
+// Preserve thin, layered surfaces and small window panes as authored. These
+// names are scoped to the reviewed cars; other cars retain their existing LOD.
+const protectedParts = {
+ CAR22: /Window/,
+ CAR23: /_(Bianco|Windows|BlackRoof|Tires|Chrome1|WindowsTrims)$/,
+ CAR43: /^(material|F40_Skin)$/,
+ CAR66: /^amdb11(_roof|_glass|_rearglass)?$/,
+ CAR89: /^WindowGlass$/,
+ CAR105: /_Paint2|_Carbon1|_Colorable1|_red\./,
+ CAR135: /^(body|decals)$/,
+ CAR141: /Window_Material$/,
+ CAR171: /^glass\./,
+ CAR178: /glasswindows|vitres|tyrewall|Carbonized_Grey/,
+ CAR209: /^(Body|Vitre.*|Interieur_texture)$/,
+ CAR233: /^primary\.002$/,
+ CAR239: /^windowglass$/,
+ CAR240: /RODACINZA|BRIDGESTONE|CUBORODA/,
+ CAR247: /Vidros/,
+ CAR255: /^sw221_paint$/,
+};
+
 // Preserve thin aerials and the silhouettes of separate parts. Position-only
 // decimation can also slide reflections or smear a texture across panel gaps.
-function simplifyRoadMesh(document, ratio) {
+function simplifyRoadMesh(document, ratio, id) {
  if (ratio >= 1) return;
  for (const mesh of document.getRoot().listMeshes()) for (const part of mesh.listPrimitives()) {
+  const name = part.getMaterial()?.getName() ?? '';
+  if (protectedParts[id]?.test(name)) continue;
   // If the source is already close to target, preserve small parts like aerials intact.
   if ((part.getIndices()?.getCount() ?? 0) < (ratio > 0.5 ? 1800 : 180)) continue;
   const simplifier = {
@@ -58,7 +119,9 @@ function simplifyRoadMesh(document, ratio) {
     return reduced[0].length ? reduced : [indices, 0];
    },
   };
-  simplifyPrimitive(part, {simplifier, ratio, error: maxRelativeError, lockBorder: false});
+  // The Bronco combines tread and trim in one black material.
+  const tread = id === 'CAR178' && name.endsWith('Wildtrak_black');
+  simplifyPrimitive(part, {simplifier, ratio, error: tread ? .0006 : maxRelativeError, lockBorder: false});
  }
 }
 for(const model of models){
@@ -67,10 +130,14 @@ for(const model of models){
  // Exported wire overlays can contain more edges than the solid car has faces.
  for(const mesh of document.getRoot().listMeshes())for(const primitive of mesh.listPrimitives())if(![4,5,6].includes(primitive.getMode()))mesh.removePrimitive(primitive);
  const triangles=document.getRoot().listScenes().reduce((sum,scene)=>sum+getSceneVertexCount(scene,VertexCountMethod.RENDER)/3,0);
+ if (model.id === 'CAR23' || model.id === 'CAR178') {
+  for (const mesh of document.getRoot().listMeshes())
+   for (const part of mesh.listPrimitives()) collapseBackfaces(part);
+ }
  // Budget the actual scene, including repeated wheels and other mesh instances.
  // Locking every UV border can leave a 300k-triangle source almost unchanged.
  await document.transform(flatten(),join(),weld());
- simplifyRoadMesh(document, targetTriangles / Math.max(1,triangles));
+ simplifyRoadMesh(document, targetTriangles / Math.max(1,triangles), model.id);
  await document.transform(prune(),textureCompress({encoder:sharp,targetFormat:'webp',resize:[512,512]}),meshopt({encoder:MeshoptEncoder,level:'medium'}));
  const output=`media/models/play/${model.id.toLowerCase()}.glb`;await fs.mkdir(path.dirname(path.join('public',output)),{recursive:true});
  await io.write(path.join('public',output),document);const bytes=await fs.readFile(path.join('public',output));const hash=createHash('sha256').update(bytes).digest('hex');
@@ -84,4 +151,5 @@ for(const model of models){
 await fs.writeFile('content/vehicle-models.json',JSON.stringify(models,null,2)+'\n');
 await fs.writeFile('content/r3.json',JSON.stringify(release,null,2)+'\n');
 let previous=[];try{previous=JSON.parse(await fs.readFile('content/model-lods.json','utf8'));}catch{}
-await fs.writeFile('content/model-lods.json',JSON.stringify([...previous.filter(row=>!statistics.some(current=>current.id===row.id)),...statistics],null,2)+'\n');
+const byId = new Map([...previous, ...statistics].map(row => [row.id, row]));
+await fs.writeFile('content/model-lods.json',JSON.stringify([...byId.values()],null,2)+'\n');

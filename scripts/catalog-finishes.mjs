@@ -2,7 +2,17 @@ import {Accessor, getBounds} from '@gltf-transform/core';
 import * as T from 'three';
 
 // Linear RGB. Only named surfaces inspected on each source are changed.
+export const refinements = {
+ CAR22: 'Tinted the Artura outer glazing for contrast against pale backgrounds.',
+ CAR141: 'Tinted the Roma outer glazing to separate the windows from the cabin.',
+ CAR247: 'Balanced the Bravo window and sunroof tint.',
+ CAR135: 'Separated the Trans Am roof decal from the underlying paint.',
+ CAR239: 'Smoothed the S10 window normals and adjusted the glazing finish.',
+ CAR233: 'Smoothed the Toro roof reflections while retaining the pressed ribs.',
+};
+
 export const repairs = {
+ ...refinements,
  CAR30: 'Smoothed the i8 body normals and restored dark glazing in place of opaque white glazing.',
  CAR140: 'Restored satin alloy shading on the five-spoke GTO rims.',
  CAR152: 'Reduced the green tint of the Lancer glass to retain a view of the interior.',
@@ -81,9 +91,111 @@ function fitForesterGlass(doc,scene){
  scene.addChild(doc.createNode('Forester glazing').setMesh(mesh));
 }
 
+// The Trans Am decal shares one primitive with the boot stripe. Lift only
+// the roof section along world Y, accounting for the quantized node transform.
+function separateRoofStripe(root, scene) {
+ const {min,max}=getBounds(scene);
+ const length=max[0]-min[0];
+ let moved=0;
+ for(const node of root.listNodes())for(const part of node.getMesh()?.listPrimitives()??[]){
+  if(part.getMaterial()?.getName()!=='decals')continue;
+  const world=new T.Matrix4().fromArray(node.getWorldMatrix()),local=world.clone().invert();
+  const position=part.getAttribute('POSITION');
+  for(let i=0;i<position.getCount();i++){
+   const v=new T.Vector3().fromArray(position.getElement(i,[])).applyMatrix4(world);
+   if(v.y<max[1]-.035*length)continue;
+   v.y+=length*.00055;
+   position.setElement(i,v.applyMatrix4(local).toArray());
+   moved++;
+  }
+ }
+ if(!moved)throw Error('Missing Trans Am roof stripe');
+}
+
+// Average nearby, similarly facing normals without moving the roof ribs.
+function softenRoof(root){
+ for(const mesh of root.listMeshes())for(const part of mesh.listPrimitives()){
+  if(part.getMaterial()?.getName()!=='primary.002')continue;
+  const pos=part.getAttribute('POSITION'),normal=part.getAttribute('NORMAL');
+  const normals=Array.from({length:pos.getCount()},(_,i)=>new T.Vector3().fromArray(normal.getElement(i,[])).normalize());
+  const links=normals.map(()=>new Set());
+  const indices=part.getIndices().getArray();
+  for(let i=0;i<indices.length;i+=3){
+   for(let j=0;j<3;j++){
+    const a=indices[i+j],b=indices[i+(j+1)%3];
+    if(normals[a].dot(normals[b])>.87){links[a].add(b);links[b].add(a);}
+   }
+  }
+  let pass=normals;
+  for(let step=0;step<6;step++){
+   pass=pass.map((v,i)=>{
+    if(!links[i].size)return v;
+    const sum=v.clone().multiplyScalar(links[i].size);
+    for(const j of links[i])sum.add(pass[j]);
+    return sum.normalize();
+   });
+  }
+  for(let i=0;i<pass.length;i++){
+   if(pos.getElement(i,[])[1]<.19 || normals[i].y<.8)continue;
+   normal.setElement(i,pass[i].toArray());
+  }
+ }
+}
+
+// The S10 exporter blends the narrow pane edges into the long windshield
+// triangles. Derive normals from the broad faces instead of the bevels.
+function smoothWindow(root){
+ for(const mesh of root.listMeshes())for(const part of mesh.listPrimitives()){
+  if(part.getMaterial()?.getName()!=='windowglass')continue;
+  const pos=part.getAttribute('POSITION'),normal=part.getAttribute('NORMAL');
+  const geo=new T.BufferGeometry();
+  const xyz=new Float32Array(pos.getCount()*3);
+  for(let i=0;i<pos.getCount();i++)xyz.set(pos.getElement(i,[]),i*3);
+  geo.setAttribute('position',new T.BufferAttribute(xyz,3));
+  geo.setIndex(new T.BufferAttribute(part.getIndices().getArray(),1));
+  geo.computeVertexNormals();
+  for(let i=0;i<pos.getCount();i++){
+   const v=new T.Vector3().fromBufferAttribute(geo.getAttribute('normal'),i);
+   if(v.lengthSq())normal.setElement(i,v.toArray());
+  }
+  geo.dispose();
+ }
+}
+
 export function repairSurfaces(id,doc,scene){
  const root=doc.getRoot();
  switch(id){
+  case 'CAR22':
+  case 'CAR141': {
+   const name=id==='CAR22'?'McLaren_ArturaRewardRecycled_2022Window_Material':'Ferrari_RomaRewardRecycled_2020Window_Material';
+   const pane=finish(root,name,[.026,.052,.077],.16,.12,.56);
+   // Vertex alpha was exported as 0–3/255, cancelling the material tint.
+   for(const mesh of root.listMeshes())for(const part of mesh.listPrimitives()){
+    if(part.getMaterial()!==pane)continue;
+    const colors=part.getAttribute('COLOR_0');
+    for(let i=0;i<colors.getCount();i++){
+     const rgba=colors.getElement(i,[]);
+     rgba[3]=1;
+     colors.setElement(i,rgba);
+    }
+   }
+   pane.setExtension('KHR_materials_transmission',null);
+   break;
+  }
+  case 'CAR247':
+   finish(root,'Carro_Vidros',[.009,.023,.034],.2,.05,.73);
+   finish(root,'Carro_Vidros_1',[.008,.019,.026],.23,.04,.8);
+   break;
+  case 'CAR135':
+   separateRoofStripe(root,scene);
+   break;
+  case 'CAR239':
+   smoothWindow(root);
+   finish(root,'windowglass',[.019,.039,.063],.24,.08,.76);
+   break;
+  case 'CAR233':
+   softenRoof(root);
+   break;
   case 'CAR30':
    smoothPanels(root);
    finish(root,'Material.011',[.012,.023,.033],.14,.16);

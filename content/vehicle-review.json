@@ -110,8 +110,8 @@
   {
     "id": "CAR22",
     "catalogKey": "mclaren/artura",
-    "playSha256": "3a1495f5a9545ed3c1801b9068cea082ce3e44c5e24982c77f57a050acaec264",
-    "sha256": "ff7c1a63fba94bc6a1ad887bbdcdfcdb33426f3ee4d351a8f88add336eca549a",
+    "playSha256": "e087a5425fc7a49868a67160526e69d648e6fb0ee5d271c7fc206fe25389b6eb",
+    "sha256": "6bd9abd49930a5ebcc153205d6321b438cad7c13a28a581652f50aa661328811",
     "display": true,
     "photoPage": "https://www.thedrive.com/car-reviews/2023-mclaren-artura-review-price-features-info",
     "note": "弯钩灯带、低车鼻和后肩三角进气口吻合"
@@ -119,7 +119,7 @@
   {
     "id": "CAR23",
     "catalogKey": "maserati/mc20",
-    "playSha256": "865a9095e74e99704e3006074f38cf5b15f09fd828783e402daf4f8ee2b282f2",
+    "playSha256": "13d75af918d358c049d78544bc6897995cf955f4204925b83208c5c53f65c2c0",
     "sha256": "62a26b149ff8fb75fdc42c28bb88d7fef3de78f1120a5befa67ed543b5ef9455",
     "display": true,
     "photoPage": "https://collectingcars.com/for-sale/2022-maserati-mc20-5",
@@ -191,7 +191,7 @@
   {
     "id": "CAR43",
     "catalogKey": "ferrari/f40",
-    "playSha256": "f21382027419fbbe20c81031367997b0e91ea943f79600751d27b0e688e517e0",
+    "playSha256": "3a34bffa44f97a30d332ceec8e1fcc20d5b28d11218aed4e222172739a0e62b8",
     "sha256": "ebb5116c894b7942591c5151f10976f1c8e7e876d449ef84a3b98e3948365a9c",
     "display": true,
     "photoPage": "https://www.autoglym.com/blog/the-15-most-iconic-car-colours",
@@ -254,7 +254,7 @@
   {
     "id": "CAR66",
     "catalogKey": "aston-martin/db11",
-    "playSha256": "ecf997412e38a589d8e8a33fa77918a33af5ecad736a9f6834d51363686b2040",
+    "playSha256": "9c9272342734721892ab89545dd4dbfb0307aa0794b877a81b8aad10f26cb987",
     "sha256": "579e83140bb2759b11ed9d82cf71f13e3ffe9112f09f17a85b723cd935da0b3b",
     "display": true,
     "photoPage": "https://commons.wikimedia.org/wiki/File%3A2018_Aston_Martin_DB11_V8_Automatic_4.0_Front.jpg",
@@ -272,7 +272,7 @@
   {
     "id": "CAR89",
     "catalogKey": "toyota/corolla",
-    "playSha256": "350c4243bb615a0d13b4429052326502dcc73634db3806290e9330c892848bcc",
+    "playSha256": "9c71073790266f71d3016b2b7b9bbd3284b98f1ccfe77494632368d51b1aa330",
     "sha256": "16596a6a7ecbe45dd266e61e7b4e5f543364335b318308907a30e482432eeaab",
     "display": true,
     "photoPage": "https://www.goo-net.com/usedcar/spread/goo/17/700102067530250712004.html",
@@ -308,7 +308,7 @@
   {
     "id": "CAR105",
     "catalogKey": "bmw/m4",
-    "playSha256": "085c44e914efb6799b7b4f03e728381c30c543192f7fab5a5c223aaadad73f0f",
+    "playSha256": "106c0572da61b16c4a61247ba8b0f43654ca765c36f5ca43a7ffecda8c950cd6",
     "sha256": "8c232ea65fa96f1af00f2cb0ff17134fbf0f85bc024a6526f7e2d85d839dbd1f",
     "display": true,
     "photoPage": "https://commons.wikimedia.org/wiki/File%3ABMW_M4_CSL_IMG_7638.jpg",
@@ -380,8 +380,8 @@
   {
     "id": "CAR135",
     "catalogKey": "pontiac/firebird",
-    "playSha256": "31f47147f516489f8e9cd8bf3cc3d43b5a3c54d5aa480c5df8680fac8b8df246",
-    "sha256": "0704cd058584a5ddea9475df1a74210d99c51035c7ef134c0490015edf732b1f",
+    "playSha256": "2349903718c2ac8c2eca3de2c40da497b4d127dd59395dae6e10d64965dfa9c5",
+    "sha256": "ce2bbc8e623a713b5c9e4620352e5fb319fdd202b51ca9e068ce52b77bff4cf0",
     "display": true,
     "photoPage": "https://puiinteriors.com/blog/the-1970-pontiac-firebird-an-american-muscle-car-at-its-finest/",
     "note": "长机盖、双格栅、隆起进气罩与二代Trans Am相符"
@@ -398,8 +398,8 @@
   {
     "id": "CAR141",
     "catalogKey": "ferrari/roma",
-    "playSha256": "0a44bebc6b4f208316a427fb6dfdf88f9aabe12c7b3ec82fa9a63ac7b7431ad5",
-    "sha256": "58a65240d4cacb472486b4a0c833268026dbc851be6e8cb19d73c24502fcd51e",
+    "playSha256": "eb5d5a2a2ff24d16c8c71a9137245ee4143cdfe676f0aea5ec0c820bbeffcf7b",
+    "sha256": "a8ae4ae3893c79707980c55573504076094b3c6840cff7fc4d5bfdb90ff33557",
     "display": true,
     "photoPage": "https://www.autogespot.com/ferrari-roma-2/2025/04/02",
     "note": "低位格栅、细长头灯与后移溜背座舱相符"
@@ -515,7 +515,7 @@
   {
     "id": "CAR171",
     "catalogKey": "tesla/model-3",
-    "playSha256": "df4eb79df34fc29184ed73cfad388395c391c6a62eb44c6aaf4a886041ff1802",
+    "playSha256": "4c29cbdddd091c38a17e6b54ab1d316d8b5cb3d4ba1e5638b26cb4cf1257a224",
     "sha256": "96ca8591517574e346e7185aef21a952a9f3d9673db833be07c071374ff1628b",
     "display": true,
     "photoPage": "https://commons.wikimedia.org/wiki/File%3ATesla_Model_3_Front_View.jpg",
@@ -560,7 +560,7 @@
   {
     "id": "CAR178",
     "catalogKey": "ford/bronco",
-    "playSha256": "4d71de40169525fd9077e59184d76fb2d3b7d7bf615bb74efeb6d7768345b7a7",
+    "playSha256": "ab3f94bb7091acccbc34b8a46e3d7a2d8da40289edfbd93317c775f1270fad7b",
     "sha256": "72388739025fd4de5d014ce1c0d6a3012d1591c2b0c607ddae7db75c9bf0d78c",
     "display": true,
     "photoPage": "https://www.edmunds.com/ford/bronco/2021/long-term-road-test/",
@@ -668,7 +668,7 @@
   {
     "id": "CAR209",
     "catalogKey": "jeep/grand-cherokee",
-    "playSha256": "bfcef0b0460197eeb9180cefc71025e613c715b21aa8a412ab8a8072dca0b34d",
+    "playSha256": "2daa40b90d9d7a9b757bce01ef04b331e80782cf90536606e5a0b90886346eb6",
     "sha256": "aa8ce07d1719992dac309d7e0dc234587a80ffaf7c8c2d932943618469b8f828",
     "display": true,
     "photoPage": "https://www.thedrive.com/news/feds-bust-major-car-theft-ring-they-say-stole-dozens-of-hellcats",
@@ -848,8 +848,8 @@
   {
     "id": "CAR233",
     "catalogKey": "fiat/toro",
-    "playSha256": "afd6e2324edc40be00f87ce5aaad54a4cbbf54d072edec676619da0665a0ba7f",
-    "sha256": "ad7685784cc184e2be81d55c73b9bbacf7c2a9870a39783ab127986ee108c3c3",
+    "playSha256": "a2a300c94063959f91ad92bc2935d251ab31d8f6068ef8eb4d3fd714498404ba",
+    "sha256": "b22aa55bed414db35d41f65966e2dc7f178949aaf6b9b9ba1cd3d55bc76b2c82",
     "display": true,
     "photoPage": "https://autoesporte.globo.com/carros/noticia/2016/12/quem-quiser-uma-fiat-toro-com-teto-solar-devera-esperar-ate-90-dias.ghtml",
     "note": "分体式前灯、双排座和货厢与座舱衔接的弧线符合Toro"
@@ -902,8 +902,8 @@
   {
     "id": "CAR239",
     "catalogKey": "chevrolet/s10",
-    "playSha256": "75714d0f187c9f0bef4fcdd8d0e1050545617a881e52187e997164069021ccc0",
-    "sha256": "935d614d0d0c0075d787bab071d97a00fb69d303a7696c45ae89b8ad0a7f5a63",
+    "playSha256": "8c1903319814de95776871fedbe5579ad5210cd41edae01929a6984724abc625",
+    "sha256": "62e6426540bc1b6cd0864be3df0b42e0bd93bac20aa6b54c05ede7bcf7e2899e",
     "display": true,
     "photoPage": "https://www.olx.com.br/autos-e-pecas/carros-vans-e-utilitarios/gm-chevrolet/s10/1996",
     "note": "早期短单排车头、矩形灯和长货箱与1996年S10相符"
@@ -911,7 +911,7 @@
   {
     "id": "CAR240",
     "catalogKey": "chevrolet/cruze",
-    "playSha256": "119ff7c6ab7427acacd3c28df88145aa983fcc6481343b86c32efa5e6eaddc48",
+    "playSha256": "2e2bbed4483dd84fae5d37cf6d1654bc2ce7b1fbbb0a487edee1ddf2155cc69e",
     "sha256": "c71b06ade4696f66d92ccd7ed00a0334b41b8838c2eaf912a9823e1a48f69960",
     "display": true,
     "photoPage": "https://www.car.blog.br/2019/09/chevrolet-cruze-ltz-2017-preco-consumo.html",
@@ -965,8 +965,8 @@
   {
     "id": "CAR247",
     "catalogKey": "fiat/bravo",
-    "playSha256": "2c34740ce3426e1acd10b4f25b75a2c917fcb6fd9257a0441d641a53976441b3",
-    "sha256": "9e8b7830023776ef5a1f7403e12f03ce76fa6c0bb1c21841b4d3f5d54bfd6ba9",
+    "playSha256": "3369e7a750f0404d7272973dc99726ceaa9e1633462b0b1bc647a3dc251a8984",
+    "sha256": "15ca06bc15556bd90bf2d337e920d6cc543e31b9ed66ec2be93fd0a1b6737544",
     "display": true,
     "photoPage": "https://www.media.stellantis.com/be-nl/fiat/press/fiat-bravo-2011-elegantie-technologie-en-ecologie",
     "note": "前灯外挑、短尾与后侧小窗、五门比例一致"
@@ -1019,7 +1019,7 @@
   {
     "id": "CAR255",
     "catalogKey": "mercedes-benz/s-class",
-    "playSha256": "092fa5e3b66adbdea18e1f9340994e064d3a0bb31d3cf1bfc3e4219ccab53f5f",
+    "playSha256": "2d2b0158bdb31ac0a879a0b780819b177f86e7d2c79d6e2627df5bbdf6e7a395",
     "sha256": "a45a670f045f8c6937afcbcb55426c896c085f2090f6d28bf4f89f51a924ce4c",
     "display": true,
     "photoPage": "https://commons.wikimedia.org/wiki/File%3AMercedes-Benz_S300_W221_%285922495295%29.jpg",

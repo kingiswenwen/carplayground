@@ -135,9 +135,16 @@
   {
     "id": "CAR22",
     "sourceUrl": "https://sketchfab.com/3d-models/2023-mclaren-artura-d393abd807f04d62b96b1bd82119b5d4",
-    "inputSha256": "c7842abb94f5b7314a5057c0d4884e182a96d994204ce9f3fb792d16392f0c49",
-    "outputSha256": "ff7c1a63fba94bc6a1ad887bbdcdfcdb33426f3ee4d351a8f88add336eca549a",
-    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "ff7c1a63fba94bc6a1ad887bbdcdfcdb33426f3ee4d351a8f88add336eca549a",
+    "outputSha256": "6bd9abd49930a5ebcc153205d6321b438cad7c13a28a581652f50aa661328811",
+    "operation": "Tinted the Artura outer glazing for contrast against pale backgrounds.",
+    "previous": {
+      "id": "CAR22",
+      "sourceUrl": "https://sketchfab.com/3d-models/2023-mclaren-artura-d393abd807f04d62b96b1bd82119b5d4",
+      "inputSha256": "c7842abb94f5b7314a5057c0d4884e182a96d994204ce9f3fb792d16392f0c49",
+      "outputSha256": "ff7c1a63fba94bc6a1ad887bbdcdfcdb33426f3ee4d351a8f88add336eca549a",
+      "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR23",
@@ -338,16 +345,30 @@
   {
     "id": "CAR135",
     "sourceUrl": "https://sketchfab.com/3d-models/none-192ee303d279425b974ccfe4eb3edfff",
-    "inputSha256": "5d2b16cf7df4e812a57141d736fdcbf6888eb70324d9925a8a14c1f3f98b23b6",
-    "outputSha256": "0704cd058584a5ddea9475df1a74210d99c51035c7ef134c0490015edf732b1f",
-    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "0704cd058584a5ddea9475df1a74210d99c51035c7ef134c0490015edf732b1f",
+    "outputSha256": "ce2bbc8e623a713b5c9e4620352e5fb319fdd202b51ca9e068ce52b77bff4cf0",
+    "operation": "Separated the Trans Am roof decal from the underlying paint.",
+    "previous": {
+      "id": "CAR135",
+      "sourceUrl": "https://sketchfab.com/3d-models/none-192ee303d279425b974ccfe4eb3edfff",
+      "inputSha256": "5d2b16cf7df4e812a57141d736fdcbf6888eb70324d9925a8a14c1f3f98b23b6",
+      "outputSha256": "0704cd058584a5ddea9475df1a74210d99c51035c7ef134c0490015edf732b1f",
+      "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR141",
     "sourceUrl": "https://sketchfab.com/3d-models/cbc0c13c0fb54fc8bbfa79a9ff99e3aa",
-    "inputSha256": "18f51a4159d278dae3079ee4a6483847bbfccf2ba9ca3d61e970db22bb745403",
-    "outputSha256": "58a65240d4cacb472486b4a0c833268026dbc851be6e8cb19d73c24502fcd51e",
-    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "58a65240d4cacb472486b4a0c833268026dbc851be6e8cb19d73c24502fcd51e",
+    "outputSha256": "a8ae4ae3893c79707980c55573504076094b3c6840cff7fc4d5bfdb90ff33557",
+    "operation": "Tinted the Roma outer glazing to separate the windows from the cabin.",
+    "previous": {
+      "id": "CAR141",
+      "sourceUrl": "https://sketchfab.com/3d-models/cbc0c13c0fb54fc8bbfa79a9ff99e3aa",
+      "inputSha256": "18f51a4159d278dae3079ee4a6483847bbfccf2ba9ca3d61e970db22bb745403",
+      "outputSha256": "58a65240d4cacb472486b4a0c833268026dbc851be6e8cb19d73c24502fcd51e",
+      "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR143",
@@ -674,9 +695,16 @@
   {
     "id": "CAR233",
     "sourceUrl": "https://sketchfab.com/3d-models/fiat-toro-824ea9935afc44d0bbf23b911b4dc6f9",
-    "inputSha256": "634b990ab6a65d38109dd84d4d5fad0740859b735d34e52959209ba3b9a03270",
-    "outputSha256": "ad7685784cc184e2be81d55c73b9bbacf7c2a9870a39783ab127986ee108c3c3",
-    "operation": "Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "ad7685784cc184e2be81d55c73b9bbacf7c2a9870a39783ab127986ee108c3c3",
+    "outputSha256": "b22aa55bed414db35d41f65966e2dc7f178949aaf6b9b9ba1cd3d55bc76b2c82",
+    "operation": "Smoothed the Toro roof reflections while retaining the pressed ribs.",
+    "previous": {
+      "id": "CAR233",
+      "sourceUrl": "https://sketchfab.com/3d-models/fiat-toro-824ea9935afc44d0bbf23b911b4dc6f9",
+      "inputSha256": "634b990ab6a65d38109dd84d4d5fad0740859b735d34e52959209ba3b9a03270",
+      "outputSha256": "ad7685784cc184e2be81d55c73b9bbacf7c2a9870a39783ab127986ee108c3c3",
+      "operation": "Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR234",
@@ -709,9 +737,16 @@
   {
     "id": "CAR239",
     "sourceUrl": "https://sketchfab.com/3d-models/chevrolet-s10-2c2fcccdd96948aaa655f936aa325f0d",
-    "inputSha256": "5444a5fe3a27d6fe07b468f0f115dd1847807268013529243431df878b6d70da",
-    "outputSha256": "935d614d0d0c0075d787bab071d97a00fb69d303a7696c45ae89b8ad0a7f5a63",
-    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "935d614d0d0c0075d787bab071d97a00fb69d303a7696c45ae89b8ad0a7f5a63",
+    "outputSha256": "62e6426540bc1b6cd0864be3df0b42e0bd93bac20aa6b54c05ede7bcf7e2899e",
+    "operation": "Smoothed the S10 window normals and adjusted the glazing finish.",
+    "previous": {
+      "id": "CAR239",
+      "sourceUrl": "https://sketchfab.com/3d-models/chevrolet-s10-2c2fcccdd96948aaa655f936aa325f0d",
+      "inputSha256": "5444a5fe3a27d6fe07b468f0f115dd1847807268013529243431df878b6d70da",
+      "outputSha256": "935d614d0d0c0075d787bab071d97a00fb69d303a7696c45ae89b8ad0a7f5a63",
+      "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR240",
@@ -758,9 +793,16 @@
   {
     "id": "CAR247",
     "sourceUrl": "https://sketchfab.com/3d-models/2011-fiat-bravo-e59c3d9c7eb34afeb9a96ada26110138",
-    "inputSha256": "3b720bd252c81869b38c64c625cb93484b950adadc41001e1d1742e45f2564bb",
-    "outputSha256": "9e8b7830023776ef5a1f7403e12f03ce76fa6c0bb1c21841b4d3f5d54bfd6ba9",
-    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "9e8b7830023776ef5a1f7403e12f03ce76fa6c0bb1c21841b4d3f5d54bfd6ba9",
+    "outputSha256": "15ca06bc15556bd90bf2d337e920d6cc543e31b9ed66ec2be93fd0a1b6737544",
+    "operation": "Balanced the Bravo window and sunroof tint.",
+    "previous": {
+      "id": "CAR247",
+      "sourceUrl": "https://sketchfab.com/3d-models/2011-fiat-bravo-e59c3d9c7eb34afeb9a96ada26110138",
+      "inputSha256": "3b720bd252c81869b38c64c625cb93484b950adadc41001e1d1742e45f2564bb",
+      "outputSha256": "9e8b7830023776ef5a1f7403e12f03ce76fa6c0bb1c21841b4d3f5d54bfd6ba9",
+      "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR248",
