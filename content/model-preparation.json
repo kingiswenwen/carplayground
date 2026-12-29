@@ -121,9 +121,16 @@
   {
     "id": "CAR15",
     "sourceUrl": "https://sketchfab.com/3d-models/toyota-gr86-zn8-4919d14eba9640599e838230e8e5ed74",
-    "inputSha256": "e0e5fc331c993332509441bd8b12906781a090c6f8a2254fcc31c064e4bd5ea0",
-    "outputSha256": "166aafa7f042942669b5ffe937df3c83ac4f87787ce1b2d88890ee8e0fa54e74",
-    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "166aafa7f042942669b5ffe937df3c83ac4f87787ce1b2d88890ee8e0fa54e74",
+    "outputSha256": "fb90e96507fcb10dc305ed573a5e0d0f684327ba516c9dcb3c6585714e154e12",
+    "operation": "Smoothed the GR86 roof and deck reflections without moving panel edges.",
+    "previous": {
+      "id": "CAR15",
+      "sourceUrl": "https://sketchfab.com/3d-models/toyota-gr86-zn8-4919d14eba9640599e838230e8e5ed74",
+      "inputSha256": "e0e5fc331c993332509441bd8b12906781a090c6f8a2254fcc31c064e4bd5ea0",
+      "outputSha256": "166aafa7f042942669b5ffe937df3c83ac4f87787ce1b2d88890ee8e0fa54e74",
+      "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR21",
@@ -184,9 +191,16 @@
   {
     "id": "CAR32",
     "sourceUrl": "https://sketchfab.com/3d-models/none-784e4656aca649cca55d6b18740a19b2",
-    "inputSha256": "4b3999620a36ed5bb8f5ebba2a38c6c972ca508446bb25aebf92263e6b5b18ac",
-    "outputSha256": "7c08834ca137383e124b63b3f0bd2b733dc5c24e998e430129983551bf8d13cd",
-    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "7c08834ca137383e124b63b3f0bd2b733dc5c24e998e430129983551bf8d13cd",
+    "outputSha256": "e6d87ced580160f0f4c6b57be942100631855490e8d70d2b70fec389de23b696",
+    "operation": "Removed the intersecting inner Aventador windshield and smoothed the outer pane.",
+    "previous": {
+      "id": "CAR32",
+      "sourceUrl": "https://sketchfab.com/3d-models/none-784e4656aca649cca55d6b18740a19b2",
+      "inputSha256": "4b3999620a36ed5bb8f5ebba2a38c6c972ca508446bb25aebf92263e6b5b18ac",
+      "outputSha256": "7c08834ca137383e124b63b3f0bd2b733dc5c24e998e430129983551bf8d13cd",
+      "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR39",
@@ -296,9 +310,16 @@
   {
     "id": "CAR108",
     "sourceUrl": "https://sketchfab.com/3d-models/none-f132152d91dd41bda8ae806ad6e4a5d2",
-    "inputSha256": "dc06c3eb056d83ac2539c40adeb58975190826c6a711a84d5bfda47693b9bc49",
-    "outputSha256": "4201d0d5568c37de9acd35c99db9023cbee3bc71eee6743a22ba8bca963ca783",
-    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "4201d0d5568c37de9acd35c99db9023cbee3bc71eee6743a22ba8bca963ca783",
+    "outputSha256": "89e784c70a121d4359cabeb37b191c9c45159dd4875c8c1c1b52b9628f3bb6c2",
+    "operation": "Smoothed the M6 bonnet highlights while preserving panel creases.",
+    "previous": {
+      "id": "CAR108",
+      "sourceUrl": "https://sketchfab.com/3d-models/none-f132152d91dd41bda8ae806ad6e4a5d2",
+      "inputSha256": "dc06c3eb056d83ac2539c40adeb58975190826c6a711a84d5bfda47693b9bc49",
+      "outputSha256": "4201d0d5568c37de9acd35c99db9023cbee3bc71eee6743a22ba8bca963ca783",
+      "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR111",
@@ -730,9 +751,16 @@
   {
     "id": "CAR237",
     "sourceUrl": "https://sketchfab.com/3d-models/bmw-e39-free-531a5a93da5d493d9918eb36f011c20d",
-    "inputSha256": "6c24ec7a9713436a540e5e44b59d94fa32fadc41d467dda7cb288d57a26202d4",
-    "outputSha256": "ea6f5f0af6bed9550864475e80bf5b6350778a4e0ca524ea6b9db11b35b02650",
-    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "ea6f5f0af6bed9550864475e80bf5b6350778a4e0ca524ea6b9db11b35b02650",
+    "outputSha256": "d996778edea50c5af5644b2be4d14190a9ccde6a946b315c947f1f7a881cf2ef",
+    "operation": "Corrected the E39 sunroof and softened the reflections on the roof and boot.",
+    "previous": {
+      "id": "CAR237",
+      "sourceUrl": "https://sketchfab.com/3d-models/bmw-e39-free-531a5a93da5d493d9918eb36f011c20d",
+      "inputSha256": "6c24ec7a9713436a540e5e44b59d94fa32fadc41d467dda7cb288d57a26202d4",
+      "outputSha256": "ea6f5f0af6bed9550864475e80bf5b6350778a4e0ca524ea6b9db11b35b02650",
+      "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR239",

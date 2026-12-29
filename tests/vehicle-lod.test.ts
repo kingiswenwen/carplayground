@@ -10,7 +10,8 @@ const io = new NodeIO().registerExtensions(ALL_EXTENSIONS)
 async function surfaces(file: string, material: RegExp) {
   await MeshoptDecoder.ready;
   const doc = await io.read('public/' + file);
-  const parts = doc.getRoot().listMeshes().flatMap(mesh => mesh.listPrimitives())
+  // Count each instance, including meshes expanded by the LOD flatten step.
+  const parts = doc.getRoot().listNodes().flatMap(node => node.getMesh()?.listPrimitives() ?? [])
     .filter(p => material.test(p.getMaterial()?.getName() ?? ''));
   expect(parts.length, file).toBeGreaterThan(0);
   return parts;
@@ -18,6 +19,9 @@ async function surfaces(file: string, material: RegExp) {
 
 it('keeps the window panes, decals, wheel faces and panels that broke during road simplification', async () => {
   const protectedParts: [string, RegExp][] = [
+    ['CAR09', /^Body_Color$/], ['CAR09', /^Black$/], ['CAR15', /^Paint1Mtl$/],
+    ['CAR32', /^GLASS$/], ['CAR108', /^f06d_body$/], ['CAR118', /^Car_Body$/],
+    ['CAR125', /^glossblack$/], ['CAR212', /^bodypaint$/], ['CAR237', /^black_glass$/],
     ['CAR43', /^material$/], ['CAR66', /^amdb11$/], ['CAR89', /^WindowGlass$/],
     ['CAR105', /^M4xNME_(Paint2|Carbon1)\.002$/], ['CAR135', /^decals$/],
     ['CAR171', /^glass\.1$/], ['CAR209', /^Interieur_texture$/], ['CAR233', /^primary\.002$/],
@@ -59,4 +63,19 @@ it('does not multiply the Artura and Roma glazing opacity by near-zero vertex al
       }
     }
   }
+});
+
+it('keeps the SVJ windshield as one outward-facing pane with double-sided shading', async () => {
+  const model = vehicleModel('CAR32')!;
+  const doc = await io.read('public/' + model.file);
+  const glass = doc.getRoot().listNodes().find(n => n.getName() === 'Object_21')!
+    .getMesh()!.listPrimitives().find(p => p.getMaterial()?.getName() === 'GLASS')!;
+  expect(glass.getMaterial()!.getDoubleSided()).toBe(true);
+  const positions = glass.getAttribute('POSITION')!;
+  const normals = glass.getAttribute('NORMAL')!;
+  const indices = new Set(glass.getIndices()!.getArray()!);
+  // The side windows in this same primitive lie outside the centre strip.
+  const centre = [...indices].filter(i => Math.abs(positions.getElement(i, [])[0]) < .15);
+  expect(centre.length).toBeGreaterThan(3);
+  for (const i of centre) expect(normals.getElement(i, [])[1]).toBeGreaterThan(.85);
 });
