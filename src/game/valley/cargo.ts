@@ -13,6 +13,26 @@ export const labels = {
   water: '水壶',
   paper: '彩纸',
 };
+
+// The order on the ticket is independent of the positions on the tray.
+// Reconstruct both from the round so a resumed trip keeps its original order.
+const orders: Record<string, [Parcel, Parcel, Parcel]> = {
+  E02: ['rabbit', 'bag', 'bear'],
+  C02: ['cake', 'apple', 'ball'],
+  C03: ['dinosaur', 'bear', 'ball'],
+  H01: ['bag', 'apple', 'dinosaur'],
+  L01: ['water', 'rabbit', 'ball'],
+  S03: ['paper', 'bag', 'apple'],
+};
+export function deliveryOrder(id: string, round: number) {
+  const items = [...orders[id]];
+  const first = id === 'C03' ? round % 3 : 0;
+  const wanted = [items[first], items[(first + 1) % 3]];
+  if ((id === 'H01' || id === 'L01') && round % 2) wanted.reverse();
+  items.push(...items.splice(0, (round + 1) % 3));
+  return {items, wanted, capacity: wanted.length};
+}
+
 export function parcel(k: Kit, parent: T.Object3D, item: Parcel) {
   const {cyl, ball, box, ring, pipe, finish} = k;
   const g = group(parent);

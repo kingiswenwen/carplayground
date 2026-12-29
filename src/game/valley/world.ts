@@ -1,3 +1,4 @@
+import type {ToyId} from '../playroom/shelf';
 import type {Jump} from './ramp';
 import type {Clue} from '../../domain/experiments';
 import {isCue, type Cue, type SpokenCue} from '../../domain/discovery';
@@ -14,6 +15,8 @@ import {field} from './meadow';
 export type Screen = {x: number; y: number};
 export type Pose = [distance: number, yaw: number, elevation: number, tx: number, ty: number, tz: number];
 export interface Callbacks {
+  mission: (text: string) => void;
+  visit: (id: ToyId) => void;
   trials: (runs: Jump[]) => void;
   clues: (values: Clue[]) => void;
   coach: (cue: SpokenCue) => void;
@@ -221,6 +224,7 @@ export class World {
     readonly gentle: boolean,
     readonly story: string,
     readonly relay = false,
+    readonly challenge = false,
   ) {
     // Software rasterizers can queue seconds of background frames ahead of
     // the next pointer event. Navigation scenes only need redraws on changes.
@@ -230,7 +234,7 @@ export class World {
     this.quiet = this.onDemand || matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.gpu = r.gpu;
     this.canvas = r.gpu.domElement;
-    this.draftKey = 'places/' + id + '/' + (relay ? 'relay/' : '') + (story || 'town') + '/' + trip.model;
+    this.draftKey = 'places/' + id + '/' + (relay ? 'relay/' : '') + (story || (challenge ? 'challenge' : 'town')) + '/' + trip.model;
     const v = loadValue<Memory>(this.draftKey, {});
     this.state = v && typeof v === 'object' && !Array.isArray(v) ? v : {};
     this.round = Math.floor(this.read('round', 0, 0, 9999));

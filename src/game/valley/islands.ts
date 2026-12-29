@@ -1,4 +1,5 @@
 import * as T from 'three';
+import type {Region} from './regions';
 import type {World} from './world';
 import {PI, TAU, group, sin, cos, dice, max, min, ivory, clamp, type Kit} from './kit';
 import {cypress, headland, lagoon} from './coast';
@@ -190,7 +191,7 @@ function ship(k: Kit, root: T.Group, x: number, z: number, r: number, yaw: numbe
   return g;
 }
 
-export function harbourMap(w: World, entries: Island[], detail: boolean, books: boolean) {
+export function harbourMap(w: World, entries: Island[], detail: boolean, books: boolean, region: Region['id']) {
   const {k, scene} = w,
     n = entries.length;
   const world = group(scene);
@@ -206,7 +207,8 @@ export function harbourMap(w: World, entries: Island[], detail: boolean, books: 
   });
   const surroundings = group(world);
   if (!books) {
-    lagoon(w, world, sea, 190);
+    const water = {bay: 0xffffff, port: 0xb5dbff, isle: 0xca99ff};
+    lagoon(w, world, sea, 190, water[region]);
     for (let i = 0; i < 21; i++) {
       const a = (i * TAU) / 21 + 0.028 * sin(i * 4.13);
       const r = i % 3 ? 14.731 : 16.372;
@@ -237,7 +239,7 @@ export function harbourMap(w: World, entries: Island[], detail: boolean, books: 
   k.sun.shadow.radius = 1.93;
   const align = () => {
     const tall = w.aspect < 0.86,
-      wide = w.aspect > 1.92;
+      wide = w.aspect > 1.92 || (!books && w.aspect > 1.44 && w.height <= 500);
     const cols = detail ? (n < 4 ? (tall ? 1 : n) : tall ? 2 : Math.ceil(n / 2)) : tall ? 3 : wide ? 6 : 4;
     const rows = Math.ceil(n / cols);
     pitch = books ? 0.812 : tall ? 0.891 : detail ? 0.672 : 0.772;
@@ -264,6 +266,7 @@ export function harbourMap(w: World, entries: Island[], detail: boolean, books: 
         x += 0.359 * sin(row * 3.171 + 0.812) + 0.203 * cos(i * 3.09);
         y += 0.295 * cos(i * 3.142 + row * 0.75) + 0.215;
         if (!detail && w.aspect < 0.662) y *= 1.12;
+        if (!detail && !tall && w.height <= 375) y += 0.38;
       }
       const scale = 1 / (1 + (y * cos(pitch)) / (frameSize * sin(pitch)));
       const height = books ? 0 : scale * (0.103 + 0.134 * sin(i * 4.6));

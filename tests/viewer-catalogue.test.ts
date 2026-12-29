@@ -4,6 +4,7 @@ import {content} from '../src/domain/content';
 import {vehicleModels} from '../src/domain/vehicle-models';
 import {vehiclePreview} from '../src/domain/vehicle-preview';
 import {viewerPaintSelection} from '../src/three/ViewerPaint';
+import registeredModels from '../content/vehicle-models.json';
 
 describe('every catalogue car has a matching cover and usable viewer paint surfaces',()=>{
  it('uses registered previews derived from each actual model',()=>{
@@ -27,8 +28,10 @@ describe('every catalogue car has a matching cover and usable viewer paint surfa
     for(const polygon of polygons){expect(polygon.length,spec.id).toBeGreaterThanOrEqual(3);for(const point of polygon){expect(point).toHaveLength(2);for(const coordinate of point){expect(coordinate).toBeGreaterThanOrEqual(0);expect(coordinate).toBeLessThanOrEqual(1);}}}
    }
   }
-  const masked = vehicleModels.filter(spec=>!spec.paintMaterials.length);
-  expect(masked.map(model=>model.id)).toEqual(['CAR217','CAR234']);
+  expect(vehicleModels.every(spec=>spec.paintMaterials.length>0)).toBe(true);
+  // Keep the original texture-mask regression independent of showroom availability.
+  const masked = registeredModels.filter(spec=>['CAR217','CAR234'].includes(spec.id));
+  expect(masked).toHaveLength(2);
   for (const spec of masked) expect(viewerPaintSelection(spec).mode).toBe('masked');
  });
 });

@@ -3,7 +3,8 @@ import Dexie, {type Transaction} from 'dexie';
 import {afterAll, expect, it} from 'vitest';
 import {makeBackup, parseBackup, replaceBackup, clearLocalData} from '../src/services/backup';
 import {queueSessionResult, retryPendingResults, hasPendingResults} from '../src/services/pending-session-results';
-import {content} from '../src/domain/content';
+import {content, selectableCarIds} from '../src/domain/content';
+import registry from '../content/r3.json';
 import {db, type SessionResult, type Profile} from '../src/services/storage';
 
 it('替换前恢复副本必须对应清空前的数据，不能遗漏排队的并发写入', async () => {
@@ -50,16 +51,23 @@ it('准备替换前导出失败时不替换档案，也不覆盖原恢复副本'
   expect(await db.recovery.get('before-import')).toEqual(recovery);
 });
 
-it('三十辆车的收藏、会话与作品都能导出和恢复，未知车仍拒绝', async () => {
+it('旧版 200 款车的收藏、最近使用和作品仍能恢复，选车只显示在展车型', async () => {
   await clearLocalData();
   const now=new Date().toISOString();
-  await db.favorites.bulkPut(content.cars.map(car=>({carId:car.id,at:now})));
-  await db.recent.bulkPut(content.cars.map(car=>({carId:car.id,at:now})));
+  const rows=registry.cars.map(car=>({carId:car.id,at:now}));
+  await db.favorites.bulkPut(rows);
+  await db.recent.bulkPut(rows);
   await db.sessions.put({id:'car30',activityId:'M01',activityVersion:1,contentReleaseId:content.id,carIds:['CAR30'],difficulty:'gentle',locale:'zh-CN',audioEnabled:false,startedAt:now,state:'completed',hints:0,durationMs:100,endedAt:now});
   await db.creations.put({id:'car30-art',kind:'poster',carId:'CAR30',background:'#e4edda',caption:'',marks:[],createdAt:now,version:1});
-  const backup=await makeBackup();expect(backup.favorites).toHaveLength(content.cars.length);expect(backup.recent).toHaveLength(content.cars.length);
+  const backup=await makeBackup();
   await replaceBackup(parseBackup(JSON.stringify(backup)));
-  expect((await makeBackup()).creations[0].carId).toBe('CAR30');
+  const restored=await makeBackup();
+  for(const records of [restored.favorites, restored.recent]){
+    expect(records).toHaveLength(200);
+    expect(new Set(selectableCarIds(records.map(row=>row.carId)))).toEqual(new Set(content.cars.map(car=>car.id)));
+  }
+  expect(restored.creations[0].carId).toBe('CAR30');
+  expect(restored.sessions[0].carIds).toEqual(['CAR30']);
   const bad=structuredClone(backup);bad.favorites[0].carId='CAR999';expect(()=>parseBackup(JSON.stringify(bad))).toThrow();
 });
 

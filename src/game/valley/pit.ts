@@ -6,6 +6,7 @@ import {group, clamp, cos, sin, PI, TAU, vec, ease, ivory, abs, max, min} from '
 import {player, pickup, bump} from './motor';
 import {badge} from './friends';
 import {patio} from './buildings';
+import {turnOrder} from './turn-order';
 
 export async function workshopGame(w: World) {
   const {k, scene} = w,
@@ -128,7 +129,9 @@ export async function workshopGame(w: World) {
   }
   if (used.every((v) => v >= 0)) level = baseHeight;
   car.place(x, 0, 0, level);
-  const home = (i: number) => pairIndex(i, w.round + 1);
+  const layout = w.challenge ? Math.floor(w.round / 2) : w.round;
+  const home = (i: number) => pairIndex(i, layout + 1);
+  const turns = turnOrder(w, big ? [0, 1] : [1, 0], (j) => used[j] >= 0);
   const label = (i: number) => (i === 0 ? '星星' : '叶子');
   let selected = -1,
     selectedHub = -1;
@@ -179,7 +182,12 @@ export async function workshopGame(w: World) {
   w.onResize = positions;
   const lower = () => used.every((i) => i >= 0);
   function showMatch() {
-    w.clues(...[0, 1].map((j) => clue(j === 0 ? 'star' : 'leaf', used[j] >= 0, selectedHub === j)));
+    const next = turns.next();
+    w.clues(...turns.order.map((j) =>
+      clue(j === 0 ? 'star' : 'leaf', used[j] >= 0, (w.challenge ? next : selectedHub) === j),
+    ));
+    if (w.challenge) w.cb.mission(next < 0 ? '点小车，试跑一下'
+      : (next === turns.order[0] ? '先装' : '再装') + (next === 0 ? '星星后轮' : '叶子前轮'));
     w.data.pick = selected;
     w.data.axle = selectedHub;
     w.invalidate(true);
@@ -191,6 +199,7 @@ export async function workshopGame(w: World) {
   else if (used.some((i) => i >= 0)) w.cb.coach('oneWheel');
   function mount(i: number, j: number) {
     if (j < 0 || used.includes(i) || used[j] >= 0) return;
+    if (!turns.accept(home(i))) return;
     if (home(i) !== j) {
       selected = i;
       selectedHub = -1;
@@ -248,7 +257,7 @@ export async function workshopGame(w: World) {
       },
       tap: () => {
         if (selectedHub >= 0) mount(i, selectedHub);
-        else {
+        else if (turns.accept(home(i))) {
           selected = i;
           showMatch();
           w.cb.ring('tap');
@@ -263,7 +272,7 @@ export async function workshopGame(w: World) {
       enabled: () => used[i] < 0,
       tap: () => {
         if (selected >= 0) mount(selected, i);
-        else {
+        else if (turns.accept(i)) {
           selectedHub = i;
           showMatch();
           w.cb.ring('tap');
@@ -307,7 +316,7 @@ export async function workshopGame(w: World) {
         ? 'axle' + home(selected)
         : selectedHub >= 0
           ? 'tire' + home(selectedHub)
-          : 'tire' + (used.includes(0) ? 1 : 0);
+          : 'tire' + (w.challenge ? home(turns.next()) : used.includes(0) ? 1 : 0);
   w.captureState = () => ({mounted: used, ran: finished});
   const marker = badge(k, kit, 2.808, 2.145, -1.958, 'star', ivory, 0.78);
   marker.rotation.y = -0.29;

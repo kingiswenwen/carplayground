@@ -10,6 +10,7 @@ import {friend, flag} from './friends';
 import {cottage} from './buildings';
 import {Garden, fence, treeLine, landscape} from './meadow';
 import {clearMotion} from './routines';
+import {turnOrder} from './turn-order';
 export async function crossing(w: World) {
   const {scene, k} = w,
     {box, cyl, ball, finish} = k,
@@ -94,27 +95,44 @@ export async function crossing(w: World) {
     return Number.isFinite(value) ? clamp(value, 0, 1) : 0;
   });
   const goals = [...walks];
+  const turns = turnOrder(w, w.id === 'D01' ? [1, 0, 2] : [0, 1, 2], (i) => walks[i] === 1);
+  const stopEach = w.challenge && parade;
   let walk = parade ? 1 : Math.min(...walks),
-    clear = walk >= 1,
+    clear = stopEach ? w.state.released === true : walk >= 1,
     count = Math.round(w.read('runs', 0, 0, n));
   let waiting = false,
     selected = Math.min(n - 1, count);
   const report = () => {
     if (parade) w.clues(...fleet.map((_, i) => clue('car', i < count)));
+    else if (w.challenge) w.clues(
+      clue('car', waiting || clear, !waiting && !clear),
+      ...walks.map((pos, i) => clue('duck', pos === 1, waiting && turns.ready(i))),
+      clue('arrow', count === 1, clear),
+    );
     else w.clues(...walks.map((pos) => clue('duck', pos === 1)), clue('car', count === 1));
+    if (!w.challenge || count === n) return;
+    if (clear) w.cb.mission(parade ? '绿灯亮了，彩车出发' : '点绿灯，让小车通过');
+    else if (!waiting) w.cb.mission('点' + (parade ? '第' + (count + 1) + '辆彩车' : '小车') + '，停在白线前');
+    else if (parade) w.cb.mission('车停稳了，点信号灯放行');
+    else w.cb.mission('点' + ['左边', '中间', '右边'][turns.next()] + '的小鸭过街');
   };
-  report();
   const cueForCrossing = () =>
     crossingCue(parade, w.id === 'E03' && !w.story, walks.filter((v) => v === 1).length, count);
   w.cb.coach(cueForCrossing());
   const active = () => fleet[selected];
   const limit = () => (clear ? end : -1.962 - active().reach);
   let x = count === n ? end : w.read('x', begin, begin, limit()),
-    goal = x,
+    goal = stopEach && clear ? end : x,
     held = false,
     offset = 0,
     arriving = 0;
+  if (w.challenge && !clear && x >= limit() - 0.055) waiting = true;
+  report();
   const follow = (index?: number) => {
+    if (w.challenge) {
+      if (!waiting || index === undefined) return w.cb.ring('stop');
+      if (!turns.accept(index)) return;
+    }
     w.remember(waiting ? 'carWait' : index === undefined ? 'together' : 'ducksLead');
     goals.forEach((_, i) => {
       if (index === undefined || index === i) goals[i] = 1;
@@ -128,7 +146,7 @@ export async function crossing(w: World) {
       walk = parade ? 1 : 0;
       walks.fill(0);
       goals.fill(0);
-      clear = parade;
+      clear = parade && !stopEach;
       count = selected = 0;
       report();
       w.fact = undefined;
@@ -138,16 +156,25 @@ export async function crossing(w: World) {
       return;
     }
     if (arriving) return;
-    if (!clear && abs(x - limit()) < 0.094) {
+    if (!clear && (w.challenge ? waiting : abs(x - limit()) < 0.094)) {
       bump(w, active());
-      w.cb.coach(w.id === 'E03' && !w.story ? 'wordStop' : 'redLight');
+      if (!parade) w.cb.coach(w.id === 'E03' && !w.story ? 'wordStop' : 'redLight');
       return;
     }
     goal = limit();
     w.cb.ring('roll');
     w.moved();
   };
-  const pick = () => (clear ? send() : follow());
+  const pick = () => {
+    if (w.challenge && !clear) {
+      if (!parade || !waiting) return w.cb.ring('stop');
+      clear = true;
+      waiting = false;
+      report();
+    }
+    if (clear) send();
+    else follow();
+  };
   w.bind({
     id: 'signal',
     label: '切换放行信号',
@@ -167,9 +194,11 @@ export async function crossing(w: World) {
       radius: 32,
       priority: 2,
       down: () => {
+        if (w.challenge && (!waiting || !turns.ready(i))) return;
         goals[i] = walks[i];
       },
       move: (e) => {
+        if (w.challenge && (!waiting || !turns.ready(i))) return;
         const p = w.axis(e.p, vec(0, 0, -3.743), vec(0, 0, 4.785));
         w.remember(waiting ? 'carWait' : 'ducksLead');
         goals[i] = walks[i] = clamp(p, 0, 0.999);
@@ -200,11 +229,13 @@ export async function crossing(w: World) {
       local: [0, 1.136, 0],
       enabled: () => i === selected && !arriving,
       down: (e) => {
+        if (w.challenge && waiting) return;
         held = true;
         offset = x - pos(e.first);
         goal = x;
       },
       move: (e) => {
+        if (!held) return;
         x = goal = clamp(pos(e.p) + offset, begin, limit());
         w.moved();
       },
@@ -214,6 +245,7 @@ export async function crossing(w: World) {
       },
       tap: send,
       key: (key) => {
+        if (w.challenge && waiting) return;
         if (key === 'ArrowLeft') goal = begin;
         else send();
       },
@@ -226,8 +258,17 @@ export async function crossing(w: World) {
           [18.974, 0.219 - clamp((x + 5) / 11, 0, 1) * 0.398, 0.472, -0.135 + x * 0.051, 1.135, 0.219],
           1.446,
         );
-  w.hint = () => (count === n ? undefined : clear ? 'signal' : 'duck' + walks.findIndex((v) => v < 1));
-  w.captureState = () => ({x, flock: walk, ducks: walks, runs: count});
+  w.hint = () => {
+    if (count === n || arriving) return;
+    if (w.challenge && !clear && !waiting) return 'cross' + selected;
+    return clear || parade ? 'signal' : 'duck' + turns.next();
+  };
+  // While a departing parade car animates off-screen, the saved run count
+  // already belongs to the next car. Restore that car behind the line.
+  w.captureState = () => ({
+    x: stopEach && arriving ? begin : x, flock: walk, ducks: walks, runs: count,
+    ...(stopEach ? {released: clear} : {}),
+  });
   w.update((time, dt) => {
     const before = walks.filter((v) => v === 1).length;
     walks.forEach((v, i) => {
@@ -235,25 +276,24 @@ export async function crossing(w: World) {
       if (v !== walks[i]) w.moved();
     });
     const crossed = walks.filter((v) => v === 1).length;
-    if (crossed !== before) {
+    if (crossed !== before && crossed < walks.length) {
       report();
-      if (crossed < 3) {
-        w.cb.coach(cueForCrossing());
-        w.say('到了 ' + crossed + ' 只，还有 ' + (3 - crossed) + ' 只');
-      }
+      w.cb.coach(cueForCrossing());
+      w.say('到了 ' + crossed + ' 只，还有 ' + (3 - crossed) + ' 只');
     }
     walk = parade ? 1 : Math.min(...walks);
-    if (walk === 1 && !clear) {
+    if (!parade && walk === 1 && !clear) {
       w.cb.coach(cueForCrossing());
       clear = true;
       waiting = false;
+      report();
       w.cb.ring('snap');
       w.say('最后一只小鸭也走出了车道');
       w.moved();
     }
     ducklings.forEach(({toy, shadow}, i) => {
       const p = ease(walks[i]);
-      const a = (i - 1) * 0.843 + 0.045 * sin(time * 2.69 + i);
+      const a = (i - 1) * (w.challenge ? 1.095 : 0.843) + 0.045 * sin(time * 2.69 + i);
       const z = -3.21 - i * 0.258 + p * (6.695 + i * 0.289);
       const h = z >= -2.155 && z <= 2.161 ? 0.123 : 0.043;
       toy.root.position.set(a, h, z);
@@ -279,9 +319,10 @@ export async function crossing(w: World) {
       x = clearMotion(x, goal, dt * 4.886);
       w.moved();
     }
-    if (!clear && x >= limit() - 0.055 && !waiting) {
+    if (!clear && x >= limit() - 0.055 && !waiting && !arriving && (!w.challenge || !held)) {
       waiting = true;
-      w.cb.coach(w.id === 'E03' && !w.story ? 'wordStop' : 'redLight');
+      if (!parade) w.cb.coach(w.id === 'E03' && !w.story ? 'wordStop' : 'redLight');
+      if (w.challenge) report();
       w.say('小车停在白线前');
       w.cb.ring('stop');
     }
@@ -294,6 +335,7 @@ export async function crossing(w: World) {
     }
     if (!held && clear && x >= end && !arriving && count < n) {
       count++;
+      if (stopEach && count < n) clear = false;
       report();
       w.cb.coach(cueForCrossing());
       if (count >= n) w.done(parade ? '三辆彩车都到了' : '车停在线前，等小鸭过街后再出发');

@@ -28,7 +28,7 @@ afterEach(() => {audio.stop(); vi.restoreAllMocks(); vi.unstubAllGlobals();});
 
 it('音频上下文无法恢复时结束队列并显示可重试提示', async () => {
   vi.spyOn(Howler.ctx, 'resume').mockRejectedValueOnce(new Error('Suspended audio context'));
-  await audio.play('vehicle-name-CAR05', 'vehicle-name-CAR09');
+  await audio.play('vehicle-name-CAR10', 'vehicle-name-CAR09');
   expect(audio.getError()).toContain('点“重听”再试一次');
   expect(harness.clips).toHaveLength(1);
   expect(harness.clips[0].unload).toHaveBeenCalledOnce();
@@ -36,7 +36,7 @@ it('音频上下文无法恢复时结束队列并显示可重试提示', async (
 
 it('取消仍在加载的声音会结束播放队列，不依赖Howler稍后发出stop事件', async () => {
   let settled = false;
-  const pending = audio.play('vehicle-name-CAR05', 'vehicle-name-CAR09').then(() => {settled = true;});
+  const pending = audio.play('vehicle-name-CAR10', 'vehicle-name-CAR09').then(() => {settled = true;});
   const clip = harness.clips[0];
   audio.stop();
   await new Promise(resolve => setTimeout(resolve, 0));
@@ -47,9 +47,9 @@ it('取消仍在加载的声音会结束播放队列，不依赖Howler稍后发�
 });
 
 it('旧声音迟到的结束或错误不会影响新队列，也不会显示旧错误', async () => {
-  const previous = audio.play('vehicle-name-CAR05', 'vehicle-name-CAR09');
+  const previous = audio.play('vehicle-name-CAR10', 'vehicle-name-CAR09');
   const old = harness.clips[0];
-  const next = audio.play('vehicle-name-CAR05');
+  const next = audio.play('vehicle-name-CAR10');
   old.options.onloaderror?.(1, 'late failure');
   old.options.onend?.(1);
   await previous;
@@ -63,10 +63,10 @@ it('旧声音迟到的结束或错误不会影响新队列，也不会显示旧�
 
 
 it('先完整结束一段录音，才播放下一段', async () => {
-  const pending = audio.play('vehicle-name-CAR05', 'vehicle-name-CAR09');
+  const pending = audio.play('vehicle-name-CAR10', 'vehicle-name-CAR09');
   await Promise.resolve();
   expect(harness.clips).toHaveLength(1);
-  expect(harness.clips[0].options.src).toEqual([expect.stringContaining('vehicle-name-CAR05')]);
+  expect(harness.clips[0].options.src).toEqual([expect.stringContaining('vehicle-name-CAR10')]);
   expect(harness.clips[0].stop).not.toHaveBeenCalled();
   harness.clips[0].options.onend?.(1);
   await new Promise(resolve => setTimeout(resolve, 0));
@@ -90,17 +90,17 @@ it('指定录音不存在时提示重试，不会调用设备声音', async () =
 it('静音时手动点听、连读、车名和自动引导都不创建播放器', async () => {
   audio.setEnabled(false);
   const started = vi.fn();
-  await audio.playRequested('vehicle-name-CAR05', 'vehicle-name-CAR09');
+  await audio.playRequested('vehicle-name-CAR10', 'vehicle-name-CAR09');
   expect(audio.getError()).toContain('开启声音');
   await audio.readPages(['talk-ST01-0'], started);
-  await audio.playRequestedClip('vehicle-name-CAR05', {onPlay: started, onError: vi.fn()});
-  await audio.play('vehicle-name-CAR05');
+  await audio.playRequestedClip('vehicle-name-CAR10', {onPlay: started, onError: vi.fn()});
+  await audio.play('vehicle-name-CAR10');
   expect(started).not.toHaveBeenCalled();
   expect(harness.clips).toHaveLength(0);
 });
 
 it('主动点听加载期间静音后，迟到声音不能恢复播放或继续队列', async () => {
-  const requested = audio.playRequested('vehicle-name-CAR05','vehicle-name-CAR09');
+  const requested = audio.playRequested('vehicle-name-CAR10','vehicle-name-CAR09');
   const clip = harness.clips[0];
   audio.setEnabled(false);
   clip.options.onend?.(1);
@@ -115,7 +115,7 @@ it('开启声音后试听优先于同一时刻的自动朗读', async () => {
   audio.setEnabled(false);
   audio.setEnabled(true, true);
   const requested = audio.playRequested('talk-preview');
-  await audio.play('vehicle-name-CAR05');
+  await audio.play('vehicle-name-CAR10');
   expect(harness.clips).toHaveLength(1);
   harness.clips[0].options.onend?.(1);
   await requested;

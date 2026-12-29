@@ -1,10 +1,11 @@
+import {approvedIds} from '../../content/showroom.mjs';
 import {expect,test} from '@playwright/test';
 import {scene, state, press, parkPair, tap} from './valley-flows';
 
 test.use({viewport:{width:402,height:874},hasTouch:true,reducedMotion:'reduce'});
 test.setTimeout(150000);
 
-test('首次开声，点岛和子关报名字，停车庆祝后回地图插旗',async({page})=>{
+test('首次开声，点岛直接进站报名字，停车庆祝后回地图插旗',async({page})=>{
   // Software WebGL renders multiple scenes here. Keep each interaction deadline unchanged.
   test.slow(!!process.env.CI, 'Multi-scene WebGL on the CI software renderer');
   await page.addInitScript(()=>{
@@ -23,17 +24,8 @@ test('首次开声，点岛和子关报名字，停车庆祝后回地图插旗',
   await expect(speaker).toHaveAttribute('aria-pressed','true');
   await page.locator('.home-map').tap();
   await scene(page,'atlas');
-  const names:string[]=[];
-  page.on('request',r=>{
-    const key = r.url().match(/\/(island-M01|pickPlace)-Serena/);
-    if (key) names.push(key[1]);
-  });
-  await page.locator('[data-action=visit-M01]').tap();
-  await expect.poll(()=>names.slice(0,2), {timeout:20000}).toEqual(['island-M01','pickPlace']);
-  await state(page,{area:'garage'});
-  const icons=page.locator('.map-picture');
-  await expect(icons).toHaveCount(6);
-  expect(await icons.evaluateAll(items=>new Set(items.map(el=>el.getAttribute('src'))).size)).toBe(6);
+  await state(page,{region:'bay'});
+  await expect(page.locator('.town-regions [aria-current=page]')).toContainText('发现湾');
   await page.locator('[data-action=visit-E01]').tap();
   const surface=await scene(page,'E01');
   await expect(surface).toHaveAttribute('data-model','CAR10');
@@ -44,10 +36,13 @@ test('首次开声，点岛和子关报名字，停车庆祝后回地图插旗',
   expect(await page.evaluate(()=>Reflect.get(window,'kidLabels'))).toEqual(['彩旗小车库','太棒了！下一站，小车换个家']);
   await page.locator('.play-map').tap();
   await scene(page,'atlas');
-  await expect(page.locator('[data-action=visit-M01] .map-flag')).toBeVisible();
-  await page.locator('[data-action=visit-M01]').tap();
-  await state(page,{area:'garage'});
+  await expect(page.locator('[data-action=visit-M01] .map-flag')).toHaveCount(0);
   await expect(page.locator('[data-action=visit-E01] .map-flag')).toBeVisible();
+  await page.locator('[data-action=visit-E01]').tap();
+  await page.locator('.town-again .bonus').tap();
+  await scene(page,'E01');
+  await expect(page.locator('.town-mission')).toContainText('新挑战');
+  await expect(page.locator('.valley')).toHaveAttribute('data-challenge','true');
   await page.goto('/#/explore');
   await scene(page,'welcome');
   await speaker.tap();
@@ -92,10 +87,11 @@ test('从书架重新打开读过的绘本从第一幕开始，刷新保留本�
   for(const img of await pictures.all()) expect((await img.boundingBox())!.width).toBeGreaterThan(74);
 });
 
-test('九种颜色可筛选，清除后恢复 在展车型',async({page})=>{
+test('有车的颜色可筛选，清除后恢复全部在展车型',async({page})=>{
   await page.goto('/#/cars');
   const chips=page.locator('.colour-hunt button');
-  await expect(chips).toHaveCount(9);
+  await expect(chips).toHaveCount(7);
+  await expect(page.locator('.colour-hunt [aria-label=紫色],.colour-hunt [aria-label=黑色]')).toHaveCount(0);
   let count=0;
   for (const chip of await chips.all()){
     await chip.tap();
@@ -104,9 +100,9 @@ test('九种颜色可筛选，清除后恢复 在展车型',async({page})=>{
     expect(n).toBeGreaterThan(0);
     count+=n;
   }
-  expect(count).toBe(68);
+  expect(count).toBe(approvedIds.size);
   await page.getByRole('button',{name:'清除筛选'}).tap();
-  await expect(page.locator('.car-gallery-card')).toHaveCount(68);
+  await expect(page.locator('.car-gallery-card')).toHaveCount(approvedIds.size);
 });
 
 test('声音写入中断时，刷新还原最后一次选择并补写',async({page})=>{

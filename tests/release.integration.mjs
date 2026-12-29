@@ -6,6 +6,7 @@ import { execFileSync, spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { gzipSync, gunzipSync } from 'node:zlib';
 import { sha256, verifyPackage, verifySourceTree } from '../scripts/release-lib.mjs';
+import {approvedIds, visibleAsset} from '../content/showroom.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const books=JSON.parse(await fs.readFile(path.join(root,'content/story-books.json'),'utf8'));
 const recordings=JSON.parse(await fs.readFile(path.join(root,'content/voice-recordings.json'),'utf8'));
@@ -92,6 +93,8 @@ test('当前审阅包记录用户设备豁免，仍保留其他发布条件',asy
 });
 test('large models ship in bounded parts that reconstruct the source hash',async()=>{
  const manifest=await verifyPackage(first),content=JSON.parse(await fs.readFile(path.join(first,'site','content',manifest.contentReleaseId,'manifest.json'),'utf8'));
+ assert.deepEqual(new Set(content.cars.map(car=>car.id)),approvedIds);
+ assert.deepEqual(manifest.files.filter(file=>!visibleAsset(file.path)).map(file=>file.path),[]);
  const models=content.assets.filter(a=>a.kind==='model'&&a.delivery);assert.ok(models.length>20);
  for(const asset of models){
   const location='media/'+content.id+'/'+asset.delivery.path.replace(/^media\//,''),info=JSON.parse(await fs.readFile(path.join(first,'site',location),'utf8')),parts=[];
@@ -133,7 +136,10 @@ test('CDN scene assets reconstruct exactly and every upload fits the 512 KiB lim
 });
 test('模型渲染来源侧车随图片交付，孤立的来源文件不能混入发布包',async()=>{
  const manifest=await verifyPackage(first),origins=manifest.files.filter(file=>file.path.endsWith('.webp.json'));
- assert.ok(origins.length>=101);
+ const renders=JSON.parse(await fs.readFile(path.join(root,'content/model-renders.json'),'utf8'));
+ const registered=renders.flatMap(row=>row.origins??[]).map(origin=>origin.path).filter(visibleAsset);
+ assert.ok(registered.length>0);
+ assert.deepEqual(origins.map(file=>file.path.replace('media/'+manifest.contentReleaseId+'/','media/')).sort(),registered.sort());
  for(const origin of origins){assert.ok(manifest.files.some(file=>file.path===origin.path.slice(0,-5)));assert.match(JSON.parse(await fs.readFile(path.join(first,'site',origin.path),'utf8')).prompt,/^Origin:/);}
  await withCopy(first,'orphan-origin',async folder=>{
   const file={...origins[0],path:origins[0].path.replace(/car\d{2,3}-/,'car999-')},bytes=await fs.readFile(path.join(first,'site',origins[0].path));
@@ -154,7 +160,7 @@ test('前进与回滚改变入口版本，保留旧版本脚本和全部媒体',
       const voiceAssets = manifest.files.filter(file => file.path.startsWith(`releases/${id}/assets/voices/`));
       for (const [directory, hashes, mime] of [
         ['pages', storyMedia.art, 'image/webp'],
-        ['talk', storyMedia.audio, 'audio/mpeg'],
+        ['talk', Object.fromEntries(Object.entries(storyMedia.audio).filter(([name])=>visibleAsset(name))), 'audio/mpeg'],
       ]) {
         const prefix = `releases/${id}/assets/${directory}/`;
         const files = manifest.files.filter(f => f.path.startsWith(prefix));

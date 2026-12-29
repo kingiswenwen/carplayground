@@ -9,6 +9,18 @@ import {startupImports} from './scripts/startup-imports.ts';
 import {devSecurity, privateWatchIgnored} from './scripts/dev-security.ts';
 export default defineConfig({
   plugins: [devSecurity(), react(), startupImports(), {
+    name: 'reviewed-vehicle-recordings',
+    enforce: 'pre',
+    apply: 'build',
+    // The two lazy voice catalogues glob every MP3, outside public/media.
+    // Keep the source archive intact without emitting retired car names.
+    load(id) {
+      const name = path.basename(id);
+      if (/^(?:vehicle-)?name-CAR\d+[-\w]*\.mp3(?:\?|$)/.test(name) && !visibleAsset(name)) {
+        return 'export default undefined';
+      }
+    },
+  }, {
     name: 'reviewed-vehicle-assets',
     // Embed only tiny, transparent renders of reviewed cars in the lazy showroom
     // chunk. No extra request per bay or separate, stale catalogue to maintain.

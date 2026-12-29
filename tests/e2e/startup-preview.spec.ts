@@ -1,3 +1,4 @@
+import {approvedIds} from '../../content/showroom.mjs';
 import {expect,test} from '@playwright/test';
 test('立体引擎仍在下载时已显示同车型预览，准备完成才允许立体观察 @smoke',async({page})=>{
  test.setTimeout(60000);
@@ -33,9 +34,9 @@ test('大图延迟时全部展台仍有各自的预览，只预取当前大车',
   try {
     await page.goto('/#/cars/CAR03',{waitUntil:'domcontentloaded'});
     const cards=page.locator('.car-gallery-card img');
-    await expect(cards).toHaveCount(68);
+    await expect(cards).toHaveCount(approvedIds.size);
     const thumbs = await cards.evaluateAll(imgs=>imgs.map(i=>getComputedStyle(i).backgroundImage));
-    expect(new Set(thumbs).size).toBe(68);
+    expect(new Set(thumbs).size).toBe(approvedIds.size);
     expect(thumbs.every(t=>t.includes('data:image/webp;base64,'))).toBe(true);
     await expect(page.locator('.vehicle-webgl[data-ready=true]')).toHaveAttribute('data-car','CAR03',{timeout:45000});
     expect(requests).toHaveLength(1);

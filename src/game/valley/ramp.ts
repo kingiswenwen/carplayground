@@ -46,6 +46,27 @@ export function rollAfterImpact(jump: Jump, elapsed: number) {
   const f = clamp(elapsed / jump.coast, 0, 1);
   return jump.impact + (jump.landing - jump.impact) * f * (2 - f);
 }
+type FlagRange = [number, number];
+function flagRange(a: Jump, b: Jump): FlagRange {
+  return [Math.min(a.landing, b.landing), Math.max(a.landing, b.landing)];
+}
+const between = (x: number, [low, high]: FlagRange) => x > low && x < high;
+// Some flag pairs fall outside all three preset strengths. Compute a reachable
+// tap assist from the actual surface physics, including quantised distances.
+export function middlePull(range: FlagRange, sand: boolean) {
+  const middle = (range[0] + range[1]) / 2;
+  let pull: number | undefined,
+    distance = Infinity;
+  for (let force = 0; force <= 125; force++) {
+    const {landing} = makeJump(force, sand);
+    const error = Math.abs(landing - middle);
+    if (between(landing, range) && error < distance) {
+      pull = force;
+      distance = error;
+    }
+  }
+  return pull;
+}
 const rampY = (x: number) => 0.12 + 1.212 * clamp((x + 5.038) / 3.655, 0, 1) ** 2;
 export async function ramp(w: World) {
   const {scene, k} = w,
@@ -178,14 +199,18 @@ export async function ramp(w: World) {
   const extra = flag(k, scene, 0, -1.43, 0, gold).g;
   extra.scale.setScalar(0.74);
   extra.visible = false;
-  let targetRange: [number, number] | undefined;
-  if (w.finished && history.length === 2 && history[0].sand === history[1].sand) {
-    targetRange = [
-      Math.min(history[0].landing, history[1].landing),
-      Math.max(history[0].landing, history[1].landing),
-    ];
+  const compareRoads = w.id === 'P01';
+  let targetRange: FlagRange | undefined;
+  if (history.length === 2) {
+    const [a, b] = history;
+    const matched = rampCue(compareRoads, a, b) === (compareRoads ? 'sand' : 'far');
+    if ((w.finished && a.sand === b.sand) || (w.challenge && matched)) targetRange = flagRange(a, b);
   }
-  const flags = () => w.clues(clue('flag', !!history[0]), clue('flag', !!history[1]));
+  const flags = () => {
+    const pair = [clue('flag', !!history[0]), clue('flag', w.challenge ? !!targetRange : !!history[1])];
+    if (w.challenge) pair.push(clue('flag', w.fact === 'betweenAgain', !!targetRange && w.fact !== 'betweenAgain'));
+    w.clues(...pair);
+  };
   w.cb.trials([...history]);
   flags();
   let sand = typeof w.state.sand === 'boolean' ? w.state.sand : w.id === 'P01',
@@ -198,16 +223,41 @@ export async function ramp(w: World) {
     touchdown = -5,
     last = 0;
   let springX = -40;
+  let assist: number | undefined;
+  let misses = w.read('misses', 0, 0, 2);
+  const mission = (attempt?: Jump) => {
+    if (!w.challenge) return;
+    const lastTrial = history.at(-1);
+    if (targetRange) {
+      assist = middlePull(targetRange, sand);
+      if (assist === undefined) w.cb.mission(sand ? '换成硬路，再跳到两旗之间' : '换成沙地，再跳到两旗之间');
+      else if (!attempt) w.cb.mission(misses >= 2 ? '点小车，试试中间的力气' : '调一调力气，跳到两旗之间');
+      else if (between(attempt.landing, targetRange)) w.cb.mission('正好停在两旗之间');
+      else {
+        misses++;
+        if (misses >= 2) w.cb.mission('点小车，试试中间的力气');
+        else w.cb.mission(attempt.landing <= targetRange[0] ? '再用力一点，试试两旗之间' : '轻一点，试试两旗之间');
+      }
+    } else if (!lastTrial) {
+      w.cb.mission(compareRoads ? '先跳一次，记住力气' : '先跳一次，插下第一面旗');
+    } else if (compareRoads) {
+      w.cb.mission(lastTrial.sand === sand ? '换个路面，保持力气不变' : '点小车，用刚才的力气跳');
+    } else {
+      w.cb.mission(lastTrial.sand === sand ? '路面不变，换个力气再跳' : '换回刚才的路面，再调力气');
+    }
+  };
   function surface(s: boolean) {
     if (busy) return;
     const lastTrial = history.at(-1);
     if (lastTrial) {
       if (targetRange) w.cb.coach(w.fact === 'betweenAgain' ? 'between' : 'trackLater');
+      else if (w.challenge && !compareRoads) w.cb.coach('again');
       else if (s !== lastTrial.sand) w.cb.coach('selectForce');
       else if (history.length === 1) w.cb.coach(w.id === 'P01' ? 'swap' : 'again');
       else w.cb.coach(rampCue(w.id === 'P01', history[0], lastTrial));
     }
     sand = s;
+    mission();
     platform.material = sand ? earth : road;
     w.cb.ring('wood');
     w.moved();
@@ -275,6 +325,11 @@ export async function ramp(w: World) {
     } else if (e.drag) launch(pull);
   }
   const pop = () => {
+    if (w.challenge && targetRange) {
+      if (assist === undefined) surface(!sand);
+      else launch(assist);
+      return;
+    }
     const last = history.at(-1);
     // A tap after switching surfaces reproduces the previous spring compression.
     launch(last && last.sand !== sand ? last.pull : last?.pull === 87 ? 44 : 87);
@@ -302,19 +357,18 @@ export async function ramp(w: World) {
       launch(force);
     }
   };
-  w.captureState = () => ({history, sand});
-  w.hint = () =>
-    busy
-      ? undefined
-      : !history.length
-        ? 'car'
-        : history.length === 1 && w.id === 'P01' && history[0].sand === sand
-          ? sand
-            ? 'asphalt'
-            : 'sand'
-          : history.length === 1
-            ? 'car'
-            : undefined;
+  w.captureState = () => w.challenge ? {history, sand, misses} : {history, sand};
+  w.hint = () => {
+    if (busy || w.finished) return;
+    const swap = sand ? 'asphalt' : 'sand';
+    if (w.challenge && targetRange) return assist === undefined ? swap : 'car';
+    const prior = history.at(-1);
+    if (!prior) return 'car';
+    if (!w.challenge && history.length === 2) return;
+    if (compareRoads && prior.sand === sand) return swap;
+    if (w.challenge && !compareRoads && prior.sand !== sand) return swap;
+    return 'car';
+  };
   w.cameraPose = (): Pose =>
     w.portrait
       ? [clamp(18.257 / w.aspect, 21.331, 46), -1.326, 1.017, 0, 0.701, 1.194]
@@ -372,13 +426,13 @@ export async function ramp(w: World) {
             extra.visible = true;
             extra.position.x = flight.landing;
           }
-          flags();
           w.cb.trials(history.map((trial) => ({...trial})));
           w.cb.ring('tap');
           landed = true;
           touchdown = t;
-          const cue = targetRange
-            ? flight.landing > targetRange[0] && flight.landing < targetRange[1]
+          const aiming = !!targetRange;
+          let cue = targetRange
+            ? between(flight.landing, targetRange)
               ? 'between'
               : 'beyond'
             : history.length < 2
@@ -387,16 +441,20 @@ export async function ramp(w: World) {
                 : 'again'
               : rampCue(w.id === 'P01', history[0], flight);
 
+          if (w.challenge && (cue === 'far' || cue === 'sand')) {
+            targetRange = flagRange(history[0], history[1]);
+            cue = 'trackLater';
+          }
           if (cue === 'between') w.fact = 'betweenAgain';
+          flags();
+          mission(aiming ? flight : undefined);
           w.cb.coach(cue);
           w.say(lines[cue]);
+          if (w.challenge && cue === 'between') w.done('小车停在两面小旗之间');
           if (cue === 'far' || cue === 'sand') {
             w.fact = history[0].landing > history[1].landing ? 'pullFirst' : 'pullSecond';
             if (w.story && cue === 'far') {
-              targetRange = [
-                Math.min(history[0].landing, history[1].landing),
-                Math.max(history[0].landing, history[1].landing),
-              ];
+              targetRange = flagRange(history[0], history[1]);
               w.later(4.8, () => {
                 if (!busy && targetRange && flight === history[1]) w.cb.coach('trackLater');
               });
