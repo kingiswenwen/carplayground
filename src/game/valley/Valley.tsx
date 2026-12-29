@@ -57,7 +57,7 @@ import {db, safely, type Mark, type Settings} from '../../services/storage';
 import {useTouchButton} from '../../hooks/useTouchButton';
 import {useLearningSession} from '../../hooks/useLearningSession';
 import type {TownLeaveGuard} from '../../hooks/useTownNavigation';
-import {activityFor, isToy, nextToy, tickets, type ToyId} from '../playroom/shelf';
+import {activityFor, isToy, tickets, type ToyId} from '../playroom/shelf';
 import {rememberStoryPlay} from '../../services/pending-story-progress';
 import type {StoryPlay} from '../v2/story-workshop';
 import {commit, href, loadValue, readTrip, originalToy, routeToValley, saveValue, type LocationId} from './trip';
@@ -65,6 +65,9 @@ import {showroomKit, workshop} from './kit';
 import {World, type Renderer, acquireRenderer, releaseRenderer} from './world';
 import {creek} from './creek';
 import {parking} from './parking';
+import {Again, RegionMap} from './RegionMap';
+import {award, earned, mapRegion, nextStop, regionFor} from './regions';
+import {Think} from './Think';
 import './valley.css';
 
 type Props = {
@@ -198,9 +201,6 @@ function Visit({
   const [washPhase, setWashPhase] = useState<'soap'|'rinse'|'cloth'|'drying'|'done'>('soap');
   const rinseDone = id === 'H03' && (washPhase === 'cloth' || washPhase === 'drying');
   const dryControl = useTouchButton(() => instance.current?.dryCar?.());
-  useEffect(() => {
-    if (id === 'H03' && washPhase === 'cloth' && ready && !paused) audio.label('点毛巾，把小车擦干。');
-  }, [id, washPhase, ready, paused]);
   const [shot] = useState(newSessionId);
   const [artSaved, keep] = useState(false);
   const journal = useRef<ReturnType<typeof useLearningSession> | null>(null);
@@ -211,19 +211,32 @@ function Visit({
   const [continuable, allow] = useState(false);
 
   const toy = id === 'draw' || id === 'trail' ? 'creek' : isToy(id) ? id : undefined;
-  const next = toy && nextToy(toy);
+  const query = new URLSearchParams(route.split('?')[1]);
+  const region = toy ? regionFor(toy) : mapRegion(query);
+  const overview = id === 'atlas' && !query.has('area') && route.split('?')[0] === '/explore/atlas';
+  const [challenge] = useState(() => !!toy && !storyPlay && id !== 'trail' &&
+    query.get('challenge') === '1' && earned(toy, trip.model));
+  useEffect(() => {
+    if (!challenge && id === 'H03' && washPhase === 'cloth' && ready && !paused) audio.label('点毛巾，把小车擦干。');
+  }, [challenge, id, washPhase, ready, paused]);
+  const [mission, setMission] = useState('');
+  const [again, setAgain] = useState<ToyId>();
+  const [puzzle, setPuzzle] = useState<ToyId>();
+  const [thinking, setThinking] = useState(false);
+  const inPuzzles = useRef(false);
+  const next = !challenge && toy ? nextStop(toy) : undefined;
   const onward = !storyPlay && toy ? href(next ?? 'atlas', trip.model) : undefined;
   const bridge = id === 'creek' || id === 'draw';
   // The bridge hands off immediately. Keep the last stop reachable on
   // arrival (including refresh) without holding up the automatic journey.
   const [previous] = useState(() => {
-    if (!from || storyPlay || (!isToy(id) && id !== 'atlas')) return;
+    if (!from || storyPlay || challenge || !isToy(id)) return;
     const [path, query] = from.split('?');
     const origin = routeToValley(path);
     const stop = origin === 'draw' ? 'creek' : origin;
-    if (!stop || !isToy(stop) || (nextToy(stop) ?? 'atlas') !== id) return;
+    if (!stop || !isToy(stop) || nextStop(stop) !== id) return;
     const params = new URLSearchParams(query);
-    if (params.has('story') || (params.get('car') ?? trip.model) !== trip.model) return;
+    if (params.has('story') || params.has('challenge') || (params.get('car') ?? trip.model) !== trip.model) return;
     if (loadValue('flag/' + stop, false)) return stop;
   });
   const [bridgeReady, setBridgeReady] = useState(false);
@@ -268,7 +281,7 @@ function Visit({
   const destination = onward ?? nextPage;
   const departing = continuable && !!destination;
   const advance = () => {
-    if (!destination || !departing || paused || leave || error || leavingDirty.current) return;
+    if (!destination || !departing || paused || again || puzzle || leave || error || leavingDirty.current) return;
     recordPage();
     window.location.replace(destination);
   };
@@ -310,7 +323,13 @@ function Visit({
       w.events.get(gardenStep)?.button.click();
     }
   });
-  const repeatClue = useSpokenClue(cue, ready && !rinseDone && !error && !paused && !leave && settings.sound);
+  const repeatClue = useSpokenClue(cue, ready && !challenge && !puzzle && !again && !thinking &&
+    !rinseDone && !error && !paused && !leave && settings.sound);
+  useEffect(() => {
+    if (!challenge || !ready || !mission || !settings.sound || paused || continuable || again || puzzle) return;
+    const timer = setTimeout(() => audio.label(mission), 130);
+    return () => { clearTimeout(timer); cancelLabel(); };
+  }, [challenge, ready, mission, settings.sound, paused, continuable, again, puzzle]);
   const hold = useRef<ReturnType<typeof setTimeout>>(undefined);
   const modal = useRef<HTMLDialogElement>(null);
   const pause = () => {
@@ -356,14 +375,14 @@ function Visit({
       dismiss: () => confirmLeave(undefined),
     };
     const onkey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && !family && !leave && !modal.current?.open) setPaused(true);
+      if (e.key === 'Escape' && !again && !puzzle && !family && !leave && !modal.current?.open) setPaused(true);
     };
     document.addEventListener('keydown', onkey);
     return () => {
       document.removeEventListener('keydown', onkey);
       beforeLeave.current = null;
     };
-  }, [beforeLeave, leave, family]);
+  }, [beforeLeave, leave, family, again, puzzle]);
   // A showroom can allocate its WebGL canvas in a layout effect. Release the
   // departing town surface during unmount, before that allocation happens.
   useLayoutEffect(() => {
@@ -410,6 +429,18 @@ function Visit({
         keys.current!,
         {
           say,
+          mission: setMission,
+          visit: (stop) => {
+            if (inPuzzles.current) {
+              setPuzzle(stop);
+            } else if (earned(stop, trip.model)) {
+              setAgain(stop);
+            } else {
+              if (overview) audio.island(stop, stop === 'creek' ? '开合桥' : tickets[stop].title);
+              else audio.label(tickets[stop].title);
+              w?.go(stop);
+            }
+          },
           clues: showClues,
           trials: showTrials,
           coach: setCue,
@@ -417,12 +448,17 @@ function Visit({
           washPhase: setWashPhase,
           done: (msg) => {
             if (!live) return;
-            saveValue('flag/' + (id === 'draw' ? 'creek' : id), true);
-            if (onward) trip.next = next ?? 'fork';
+            if (toy && id !== 'trail') award(toy, challenge ? 'challenge' : 'flag');
+            if (onward) {
+              trip.next = next ?? 'fork';
+              trip.challenge = false;
+            }
             audio.label(storyPlay ? (relay ? '太棒了！继续故事接龙。' : '太棒了！去看故事结局。') :
               next ? '太棒了！下一站，' + tickets[next].title : '太棒了！回地图选一站吧。');
             const ending = finishCue(id, storyPlay?.choice);
-            if (ending) setCue(ending);
+            if (challenge && id === 'S02') setCue('rightFriend');
+            else if (challenge && id === 'H02') setCue('bearHome');
+            else if (ending) setCue(ending);
             const fact = w?.fact;
             complete(fact ? lines[fact] + msg : msg);
             say(msg);
@@ -472,6 +508,7 @@ function Visit({
         settings.difficulty === 'gentle',
         story,
         relay,
+        challenge,
       );
       allow(w.finished);
       if (storyPlay) {
@@ -490,7 +527,11 @@ function Visit({
         const ending = finishCue(id, storyPlay.choice);
         if (ending) setCue(ending);
       }
-      if (onward && !w.finished) trip.next = id;
+      if (overview || (onward && id !== 'trail')) saveValue('region', region.id);
+      if (onward && !w.finished) {
+        trip.next = id;
+        trip.challenge = challenge;
+      }
       commit(trip);
       w.start();
       const visible = () => {
@@ -528,14 +569,21 @@ function Visit({
   }, [error]);
   useLayoutEffect(() => {
     const hold = paused || !!leave;
-    instance.current?.pause(hold);
+    instance.current?.pause(hold || !!again || !!puzzle);
     const d = modal.current;
     if (hold && !d?.open) d?.showModal();
     if (!hold && d?.open) d.close();
-  }, [paused, leave, ready]);
+  }, [paused, leave, ready, again, puzzle]);
   const cancelLeave = () => {
     leave?.stay();
     confirmLeave(undefined);
+  };
+  const playAgain = (bonus: boolean) => {
+    if (!again) return;
+    const target = href(again, trip.model) + (bonus ? '&challenge=1' : '');
+    setAgain(undefined);
+    if (again === toy && id !== 'trail' && bonus === challenge) handleReplay();
+    else window.location.hash = target;
   };
   const replayStop = !departing && previous;
   const replayControl = useTouchButton(() => {
@@ -577,6 +625,9 @@ function Visit({
       data-voice={cue}
       data-complete={String(continuable)}
       data-route={route}
+      data-region={overview ? region.id : undefined}
+      data-puzzles={thinking || undefined}
+      data-challenge={challenge || undefined}
     >
       <div ref={canvas} className="valley-screen" inert={departing} onPointerDown={sound.start} />
       <div
@@ -622,6 +673,22 @@ function Visit({
           {looking ? <RotateCcw /> : <Orbit />}
         </button>
       )}
+      {ready && overview && !error && (
+        <RegionMap region={region} model={trip.model} thinking={thinking} toggle={() => {
+          inPuzzles.current = !thinking;
+          setThinking(!thinking);
+          audio.label(thinking ? '回到游戏' : '想一想。点一座小岛，试试它的题目。');
+        }}/>
+      )}
+      {again && <Again id={again} model={trip.model} close={() => setAgain(undefined)}
+        play={playAgain} think={() => {setPuzzle(again); setAgain(undefined);}} />}
+      {puzzle && <Think id={puzzle} sound={settings.sound} onClose={() => setPuzzle(undefined)}
+        onComplete={() => {
+          award(puzzle, 'think');
+          const marker = instance.current?.events.get('visit-' + puzzle);
+          if (marker) marker.button.dataset.puzzle = 'done';
+          setPuzzle(undefined);
+        }}/>}
       {ready && id === 'atlas' && (
         <a
           className="valley-disc atlas-return" data-short="返回"
@@ -653,15 +720,17 @@ function Visit({
         </button>
       )}
       {ready && cue && id !== 'atlas' && id !== 'welcome' && !error && (
-        <button type="button" className="valley-question" onClick={rinseDone ? () => audio.label('点毛巾，把小车擦干。') : repeatClue}>
-          {id === 'H03' && !continuable && <span className="wash-progress">{washPhase === 'soap' ? '1 / 3　海绵起泡' : washPhase === 'rinse' ? '2 / 3　花洒冲洗' : '3 / 3　毛巾擦干'}</span>}
+        <button type="button" className="valley-question" onClick={challenge && mission && !continuable ? () => audio.label(mission) :
+            rinseDone ? () => audio.label('点毛巾，把小车擦干。') : repeatClue}>
+          {challenge && mission && !continuable && <span className="town-mission" role="status">新挑战 · {mission}</span>}
+          {!challenge && id === 'H03' && !continuable && <span className="wash-progress">{washPhase === 'soap' ? '1 / 3　海绵起泡' : washPhase === 'rinse' ? '2 / 3　花洒冲洗' : '3 / 3　毛巾擦干'}</span>}
           {storyPlay && <span className="story-game-step">{chapter}{continuable && ' · 已完成'}</span>}
           {settings.sound ? <Volume2 size={19} /> : <VolumeX size={19} />}
           {clues.length > 0 && <Clues items={clues} />}
-          <span className="town-phrase">
+          {(!challenge || !mission || continuable) && <span className="town-phrase">
             {rinseDone ? (washPhase === 'cloth' ? '冲好啦，点毛巾擦干小车。' : '正在擦干小车…') : note === lines.wheelMiss ? note : cue === 'forkRoad' ? '推车去桥边、车库，或点地图' : lines[cue]}
-          </span>
-          {(!clues.length || id === 'creek' || id === 'draw') && note && note !== lines.wheelMiss && !lines[cue].includes(note) && <small>{note}</small>}
+          </span>}
+          {!challenge && (!clues.length || id === 'creek' || id === 'draw') && note && note !== lines.wheelMiss && !lines[cue].includes(note) && <small>{note}</small>}
         </button>
       )}
       {ready && !departing && id === 'S02' && result && cue !== 'tryRecall' && cue !== 'wrongFriend' && (
@@ -694,6 +763,12 @@ function Visit({
         <a className="play-map" aria-label="回地图" href={href('atlas',trip.model)}>
           <Token kind="map" /><span>地图</span>
         </a>
+      )}
+      {ready && !paused && !error && !storyPlay && !challenge && toy && id !== 'trail' &&
+        (replayStop || continuable || instance.current?.replayed) && (
+        <button type="button" className="play-bonus" onClick={() => setAgain(replayStop || toy)}>
+          <Sparkles aria-hidden="true"/>新挑战
+        </button>
       )}
       {ready && !paused && !error && !storyPlay && (replayStop ||
         ((isToy(id) || bridge) && (continuable || instance.current?.replayed))) && (
@@ -802,7 +877,7 @@ function Visit({
             </button>
             {id === 'welcome' ? (
               trip.next !== 'fork' && (
-                <a className="valley-disc" data-caption="继续" aria-label="继续上一次的游戏" href={href(trip.next, trip.model)}>
+                <a className="valley-disc" data-caption="继续" aria-label="继续上一次的游戏" href={href(trip.next, trip.model) + (trip.challenge ? '&challenge=1' : '')}>
                   <Play />
                 </a>
               )

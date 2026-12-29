@@ -26,10 +26,26 @@ export function readDeck(raw: unknown) {
     }
   return result;
 }
+
+const plankNames = ['太阳', '星星', '叶子'];
+export function plankPattern(round: number) {
+  const pattern = [1, 2, 0].map((i) => (i + round) % 3);
+  return round % 2 ? pattern.reverse() : pattern;
+}
+
+// Each switch also turns its successor. The last switch turns by itself,
+// so repairing the first crooked tile always leaves earlier tiles intact.
+export function turnLinkedRoad(deck: readonly number[], index: number) {
+  return deck.map((tile, i) => i === index || i === index + 1 ? (tile < 0 ? i : -1) : tile);
+}
+
 export async function planks(w: World) {
   const {k, scene} = w,
     {box, cyl, ring, finish, timber} = k;
   const pivot = w.id === 'T03';
+  const linked = w.challenge && pivot;
+  const roundTrip = w.challenge && w.id === 'H02';
+  const pattern = w.challenge && w.id === 'T02' ? plankPattern(w.round) : undefined;
   riverBank(w);
   const {straps} = workBridge(w);
   const crane = w.id === 'H02' ? derrick(w) : null;
@@ -48,12 +64,32 @@ export async function planks(w: World) {
   const metal = finish(0xafaba5, 0.34, 0.69);
   const segment = (JOINT * 2) / 3,
     span = pivot ? 0.675 : 0.962;
-  const deck = readDeck(w.state.slots);
-  if (pivot && !Array.isArray(w.state.slots) && w.round > 0) {
+  const deck = readDeck(w.state.slots).map((tile, index) => {
+    if (linked && tile !== index) return -1;
+    if (pattern && tile !== pattern[index]) return -1;
+    return tile;
+  });
+  if (linked && !Array.isArray(w.state.slots)) {
+    // A mix of straight and crooked sections, all needing at least two taps.
+    const initial = [[-1, 1, 2], [0, -1, 2], [-1, -1, -1]][w.round % 3];
+    deck.splice(0, 3, ...initial);
+  } else if (pivot && !Array.isArray(w.state.slots) && w.round > 0) {
     const straight = w.round % 3;
     deck[straight] = straight;
   }
   function showDeck() {
+    const gap = deck.indexOf(-1);
+    if (pattern) {
+      w.clues(...pattern.map((tile, index) => clue(deckSymbols[tile], deck[index] === tile, index === gap)));
+      w.cb.mission(gap < 0 ? '桥搭好了，推车过河' : '照图铺桥，下一块放' + plankNames[pattern[gap]]);
+      return;
+    }
+    if (linked) {
+      w.clues(...deck.map((tile, index) => clue('arrow', tile >= 0, index === gap)));
+      w.cb.mission(gap < 0 ? '白线连通了，推车过河' : gap === 2 ? '最后一块可以单独转' : '点一块，下一块也会转');
+      return;
+    }
+    if (roundTrip) w.cb.mission(gap < 0 ? '推车过桥去接小熊' : '铺好三块板，去接小熊');
     w.clues(...deck.map((i) => clue(pivot ? 'arrow' : i < 0 ? 'plank' : deckSymbols[i], i >= 0)));
   }
   showDeck();
@@ -186,8 +222,10 @@ export async function planks(w: World) {
       }
     sockets.push(socket);
   }
-  const driver = motorAlongBridge(w, car, w.read('x', -5.601, -5.69, 5.69));
+  const driver = motorAlongBridge(w, car,
+    w.challenge && gaps ? -5.601 : w.read('x', -5.601, -5.69, 5.69));
   let moving = -1,
+    neighbour = -1,
     held = -1,
     from = -1,
     focus = -1,
@@ -195,7 +233,8 @@ export async function planks(w: World) {
     selectedTime = -1,
     completed = false;
   const pickupPosition = vec();
-  const locked = (i: number) => boardInUse(i, driver.step.x, car.length * 0.5 - 0.114);
+  const locked = (i: number) => (w.challenge && driver.step.x > -5.128) ||
+    boardInUse(i, driver.step.x, car.length * 0.5 - 0.114);
   const light = (i: number) => {
     planks[i].against = w.time;
     w.cb.ring('tap');
@@ -206,6 +245,7 @@ export async function planks(w: World) {
     return deck[index] === -1 || index === from ? index : -1;
   }
   function place(i: number, index: number) {
+    if (moving >= 0) return;
     const old = deck.indexOf(i);
     if (old >= 0 && locked(old)) {
       light(i);
@@ -214,8 +254,27 @@ export async function planks(w: World) {
       return;
     }
     if (index !== -1 && deck[index] !== -1 && index !== old) return;
-    if (old !== -1) deck[old] = -1;
-    if (index >= 0) deck[index] = i;
+    if (pattern && index !== -1 && pattern[index] !== i) {
+      const tile = planks[i];
+      tile.root.position.copy(tile.temp);
+      tile.root.rotation.set(0, 0, 0);
+      tile.against = w.time;
+      w.cb.ring('stop');
+      w.say('这一格要放' + plankNames[pattern[index]]);
+      return;
+    }
+    if (linked) {
+      deck.splice(0, 3, ...turnLinkedRoad(deck, i));
+      if (i < 2) {
+        neighbour = i + 1;
+        const next = planks[neighbour];
+        next.occupied = deck[neighbour] >= 0;
+        next.align = next.occupied ? 0 : PI / 2;
+      }
+    } else {
+      if (old !== -1) deck[old] = -1;
+      if (index >= 0) deck[index] = i;
+    }
     const tile = planks[i];
     pickupPosition.copy(tile.root.position);
     tile.occupied = index >= 0;
@@ -306,7 +365,7 @@ export async function planks(w: World) {
   planks.forEach(({root}, i) => {
     w.bind({
       id: 'board' + i,
-      label: pivot ? '旋转第' + (i + 1) + '个路块' : '拿起' + ['太阳', '星星', '叶子'][i] + '木板',
+      label: pivot ? '旋转第' + (i + 1) + '个路块' : '拿起' + plankNames[i] + '木板',
       object: root,
       priority: 2,
       down: () => hold(i),
@@ -322,6 +381,9 @@ export async function planks(w: World) {
       },
     });
   });
+  const crossingLimit = (x: number) =>
+    w.challenge && (deck.includes(-1) || moving >= 0) ? driver.step.x
+      : continuousDeck(deck, driver.step.x, x, car.axle);
   const pass = (goal?: number) => {
     if (moving >= 0 || guest.boarding) return;
     if (!pivot && guest.near && !guest.riding && !guest.delivered && !goal) {
@@ -329,8 +391,8 @@ export async function planks(w: World) {
       return;
     }
     const x = driver.step.x,
-      end = goal ?? (x > 5.1 || guest.riding ? -5.69 : 5.69);
-    const edge = continuousDeck(deck, x, end, car.axle);
+      end = goal ?? ((!roundTrip && x > 5.1) || guest.riding ? -5.69 : 5.69);
+    const edge = crossingLimit(end);
     if (abs(edge - x) < 0.04) {
       w.cb.coach(pivot ? 'turn' : 'gapAhead');
       w.say('前轮停在空槽前');
@@ -350,7 +412,14 @@ export async function planks(w: World) {
     down: driver.hold,
     move: driver.move,
     up: (e, cancel) => {
-      if (driver.lift(e, cancel) && !completed) pass(5.69);
+      const forward = driver.lift(e, cancel);
+      if (completed || cancel || !e.drag) return;
+      if (roundTrip && guest.riding) {
+        // A quick swipe can end between frames. Compare in road coordinates
+        // so the return gesture also works on the rotated portrait map.
+        const along = (p: Gesture['p']) => w.axis(p, driver.a, driver.b);
+        if (along(e.first) - along(e.p) > 0.03) pass(-5.69);
+      } else if (forward) pass(5.69);
     },
     tap: () => pass(),
     key: (key) => pass(key === 'ArrowLeft' ? -5.69 : 5.69),
@@ -394,20 +463,31 @@ export async function planks(w: World) {
   });
   w.hint = () => {
     const i = planks.findIndex((c) => !c.occupied);
+    if (pattern && i >= 0) return 'board' + pattern[deck.indexOf(-1)];
     return i >= 0 ? 'board' + i : guest.near && !guest.riding && !pivot ? 'bear' : 'car';
   };
   let struck = -1;
+  let pickupStep = '';
   w.update((t, dt) => {
-    travel = driver.tick(dt, (x) => continuousDeck(deck, driver.step.x, x, car.axle));
+    travel = driver.tick(dt, crossingLimit);
     if (!pivot) guest.tick(t, driver.step.x, dt);
+    if (roundTrip && !deck.includes(-1)) {
+      const step = guest.delivered ? '小熊到家了' : guest.riding ? '点小车，送小熊回去'
+        : guest.near ? '点小熊，请它上车' : '推车过桥去接小熊';
+      if (pickupStep !== step) {
+        pickupStep = step;
+        w.cb.mission(step);
+        if (guest.near && !guest.riding) w.cb.coach('carClear');
+      }
+    }
     const under = Math.floor((driver.step.x + car.axle + JOINT) / segment);
     if (under !== struck && under >= 0 && under < 3 && deck[under] >= 0 && w.story.startsWith('ST10')) {
       w.cb.ring(['wood', 'tap', 'snap'][deck[under]]);
     }
     struck = under;
-    if (!completed && driver.step.x > 5.128) {
+    if (!completed && (roundTrip ? guest.delivered && !guest.boarding : driver.step.x > 5.128)) {
       if (!pivot) w.remember((['sunCenter', 'starCenter', 'leafCenter'] as const)[deck[1]]);
-      w.done(pivot ? '路接好了，找到了风筝' : '桥面连通，小车过河了');
+      w.done(roundTrip ? '往返过桥，小熊到家了' : pivot ? '路接好了，找到了风筝' : '桥面连通，小车过河了');
       completed = true;
     }
     const elapsed = clamp((t - selectedTime) / (w.quiet ? 0.042 : crane ? 0.871 : 0.591), 0, 1);
@@ -418,10 +498,11 @@ export async function planks(w: World) {
         g = tile.root;
       sockets[i].visible = !pivot && focus === i;
       if (i !== held) {
-        if (i === moving) {
+        if (i === moving || i === neighbour) {
           const u = clamp((elapsed - 0.134) / 0.732, 0, 1);
           const f = u * u * (3 - 2 * u);
-          g.position.lerpVectors(pickupPosition, tile.temp, f);
+          if (i === moving) g.position.lerpVectors(pickupPosition, tile.temp, f);
+          else g.position.copy(tile.temp);
           g.position.y += sin(elapsed * PI) * (pivot ? 0.526 : crane ? 1.596 : 1.221);
           if (!pivot) g.rotation.z = sin(PI * elapsed) * 0.123;
           if (crane && elapsed > 0.89) g.rotation.z = 0;
@@ -429,7 +510,8 @@ export async function planks(w: World) {
           g.rotation.z = damp(g.rotation.z, 0, 21, dt);
           g.rotation.y = damp(g.rotation.y, tile.align, 16, dt);
           if (elapsed === 1) {
-            moving = -1;
+            if (i === moving) moving = -1;
+            else neighbour = -1;
             g.position.copy(tile.temp);
             g.rotation.set(0, tile.align, 0);
           }

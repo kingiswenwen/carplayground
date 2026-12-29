@@ -11,6 +11,19 @@ import {Garden, fence, landscape, treeLine} from './meadow';
 import {cottage} from './buildings';
 import {clearMotion} from './routines';
 import {saveValue} from './trip';
+
+const taut = 0.163;
+const clear = 0.999;
+
+const taskText = {
+  attach: '把红钩扣到车尾的圆环上',
+  tighten: '轻拉拖车，让绳子变直',
+  check: '绳子直了，点红钩检查一下',
+  pull: '红钩扣牢了，继续拉拖车',
+  release: '小车到干地了，点红钩松绳',
+  done: '小车脱困啦',
+};
+
 function crane(w: World, car: Motor) {
   const k = w.k,
     {box, cyl, ring, finish, pipe} = k;
@@ -121,8 +134,12 @@ export async function tow(w: World) {
   const cleanX = -0.831,
     stuckX = 3.791,
     firstX = -3.689;
+  const savedPull = w.state.connected === true ? w.read('amount', 0, 0, 1) : 0;
+  let checked = !w.challenge || (w.state.checked === true && savedPull >= taut);
+  // Stop at a straight rope for the hook check, even on a long drag or queued taps.
+  const limit = () => checked ? 1 : taut;
   let attached = w.state.connected === true,
-    amount = attached ? w.read('amount', 0, 0, 1) : 0,
+    amount = min(savedPull, limit()),
     goal = amount;
   let lead = w.read('lead', firstX, -4.19, -2.41),
     to = lead;
@@ -134,10 +151,21 @@ export async function tow(w: World) {
     help = false;
   // A quick drag can be saved on release before the next frame awards the
   // win. Let the update finish that rescue once, including on a cold start.
-  let free = w.finished && amount >= 0.999;
+  let free = w.finished && amount >= clear;
+  const dispatch = w.id === 'D03';
+  const task = () => {
+    if (free) return 'done';
+    if (!attached) return 'attach';
+    if (amount < taut) return 'tighten';
+    if (!checked) return 'check';
+    if (amount < clear) return 'pull';
+    return dispatch ? 'release' : 'done';
+  };
+  const inspecting = () => w.challenge && task() === 'check';
+  const releasing = () => w.challenge && task() === 'release';
   let angle = 0;
   const place = () => {
-    const rescued = clamp((amount - 0.163) / 0.837, 0, 1);
+    const rescued = clamp((amount - taut) / (1 - taut), 0, 1);
     const q = lerp(stuckX, cleanX, rescued);
     const sx = lerp(lead, -5.719, rescued);
     truck.place(sx, -0.214, PI, 0.005);
@@ -154,10 +182,31 @@ export async function tow(w: World) {
   const ringPosition = () => hitch.localToWorld(vec(-0.13, 0, 0));
   const hookAt = () => boom.anchor().add(vec(0.193, -1.469, 0.121));
   link.position.copy(attached ? ringPosition() : hookAt());
-  const showRope = () => w.clues(clue('link', attached), clue('arrow', amount >= 0.163), clue('car', free));
+  const showRope = () => {
+    const flags = [clue('link', attached), clue('arrow', amount >= taut)];
+    if (w.challenge) {
+      flags.push(clue('link', checked, inspecting()), clue('car', amount >= clear));
+      if (dispatch) flags.push(clue('link', free, releasing()));
+      w.cb.mission(taskText[task()]);
+    } else flags.push(clue('car', free));
+    w.clues(...flags);
+  };
+  const finish = () => {
+    free = true;
+    if (!w.challenge) {
+      w.trip.mud = 1;
+      saveValue('places/H03/town/' + w.trip.model, null);
+    }
+    showRope();
+    w.cb.coach('ropeFree');
+    w.done(w.challenge && dispatch ? '小车脱困，红钩松开了' : '小车从泥坑里出来了');
+    w.cb.ring('snap');
+    bump(w, car);
+  };
   showRope();
   if (free) w.cb.coach('ropeFree');
-  else if (attached) w.cb.coach(amount >= 0.163 ? 'ropeTight' : amount > 0 ? 'ropeSlack' : 'readyRope');
+  else if (attached && !inspecting() && !releasing())
+    w.cb.coach(amount >= taut ? 'ropeTight' : amount > 0 ? 'ropeSlack' : 'readyRope');
   const couple = () => {
     if (attached) return;
     attached = true;
@@ -221,6 +270,35 @@ export async function tow(w: World) {
     enabled: () => !attached,
     tap: couple,
   });
+  if (w.challenge) {
+    w.bind({
+      id: 'check-hook',
+      label: '检查拉直的绳子和红钩',
+      object: link,
+      priority: 5,
+      radius: 33,
+      enabled: inspecting,
+      tap: () => {
+        if (!inspecting()) return;
+        checked = true;
+        showRope();
+        w.cb.coach('ropeTight');
+        w.cb.ring('snap');
+        w.moved();
+      },
+    });
+    if (dispatch) w.bind({
+      id: 'release-hook',
+      label: '小车到干地后松开红钩',
+      object: link,
+      priority: 5,
+      radius: 33,
+      enabled: releasing,
+      tap: () => {
+        if (releasing()) finish();
+      },
+    });
+  }
   const pull = () => {
     if (free) return;
     if (!attached) {
@@ -233,7 +311,7 @@ export async function tow(w: World) {
       return;
     }
     w.remember('firstTug');
-    goal = min(1, goal + 0.365);
+    goal = min(limit(), goal + 0.365);
     w.cb.ring('crank');
     w.moved();
   };
@@ -249,7 +327,7 @@ export async function tow(w: World) {
   const move = (e: Gesture) => {
     const dx = grip.x - e.point(0.417).x;
     if (attached && !free)
-      goal = clamp(grabProgress + max(0, dx) / (w.portrait ? 4.375 : 4.63), grabProgress, 1);
+      goal = clamp(grabProgress + max(0, dx) / (w.portrait ? 4.375 : 4.63), grabProgress, limit());
     if (!attached) {
       lead = to = clamp(grabProgress - dx, -4.19, -2.41);
     }
@@ -267,8 +345,8 @@ export async function tow(w: World) {
       if (e.drag) {
         w.remember(goal > 0.995 ? 'dragged' : 'firstTug');
         amount = goal;
-        if (amount > 0.163 && amount < 0.999) w.cb.coach('keepPulling');
-        w.say('松手后可以接着拉');
+        if (amount > taut && amount < clear) w.cb.coach('keepPulling');
+        w.say(inspecting() || releasing() ? taskText[task()] : '松手后可以接着拉');
       } else goal = Math.max(queuedPull, amount);
       w.moved();
     }
@@ -303,8 +381,9 @@ export async function tow(w: World) {
     up,
     tap: pull,
   });
-  w.captureState = () => ({amount, connected: attached, lead});
-  w.hint = () => (free ? undefined : attached ? 'recovery' : help ? 'loop' : 'hook');
+  w.captureState = () => ({amount, connected: attached, lead, ...(w.challenge && {checked})});
+  w.hint = () => free ? undefined : inspecting() ? 'check-hook' : releasing() ? 'release-hook'
+    : attached ? 'recovery' : help ? 'loop' : 'hook';
   w.cameraPose = (): Pose =>
     w.portrait
       ? [clamp(12.49 / w.aspect, 19.21, 31.191), -1.32, 1.027, -0.397, 0.394, -0.07]
@@ -319,7 +398,8 @@ export async function tow(w: World) {
           ],
           1.438,
         );
-  let wasTight = amount >= 0.163;
+  let wasTight = amount >= taut;
+  let wasReleasing = releasing();
   w.update((t, dt) => {
     const previous = amount,
       old = lead;
@@ -328,28 +408,26 @@ export async function tow(w: World) {
       amount = clearMotion(amount, goal, dt * (pressed === 2 ? max(2.72, 12 * abs(goal - amount)) : 0.294));
     if (pressed === 2 && amount > goal && !free) amount = goal;
     if (old !== lead || previous !== amount) w.moved();
-    if (attached && amount > 0 && amount < 0.163 && previous === 0) w.cb.coach('ropeSlack');
-    if (wasTight !== amount >= 0.163) {
+    if (attached && amount > 0 && amount < taut && previous === 0) w.cb.coach('ropeSlack');
+    if (wasTight !== (amount >= taut)) {
       wasTight = !wasTight;
       showRope();
-      w.cb.coach(wasTight ? 'ropeTight' : 'ropeSlack');
+      if (inspecting()) w.cb.ring('snap');
+      else w.cb.coach(wasTight ? 'ropeTight' : 'ropeSlack');
+    }
+    if (wasReleasing !== releasing()) {
+      wasReleasing = releasing();
+      showRope();
+      if (wasReleasing) w.cb.ring('snap');
     }
     const q = place();
     progress(t, car.group.position.x, amount, attached);
     if (attached) link.rotation.z = 0.982;
     angle = damp(angle, q, 2.8, dt);
-    if (amount >= 0.999 && !free) {
-      free = true;
-      w.trip.mud = 1;
-      saveValue('places/H03/town/' + w.trip.model, null);
-      showRope();
-      w.cb.coach('ropeFree');
-      w.done('小车从泥坑里出来了');
-      w.cb.ring('snap');
-      bump(w, car);
-    }
+    if (amount >= clear && !free && !releasing() && (!w.challenge || pressed !== 2)) finish();
+    const detached = w.challenge && dispatch && free;
     if (pressed !== 1) {
-      const rest = attached ? ringPosition().add(vec(-0.19, 0.15, 0.05)) : hookAt();
+      const rest = attached && !detached ? ringPosition().add(vec(-0.19, 0.15, 0.05)) : hookAt();
       const a = 1 - Math.exp(-dt * (glide > 0 ? 14 : 21));
       const distance = link.position.distanceTo(rest);
       if (distance > 0.002) {
@@ -362,7 +440,7 @@ export async function tow(w: World) {
           (!w.quiet ? sin(t * 2.49) * 0.114 : 0) +
           (t - recoil < 0.41 ? 0.156 * sin((t - recoil) * 21) : 0);
       }
-      pin.rotation.z = attached ? 0.665 : 0.992;
+      pin.rotation.z = attached && checked && !detached ? 0.665 : 0.992;
       glide = max(0, glide - dt * 5);
     }
     const a = boom.anchor(),
@@ -370,15 +448,16 @@ export async function tow(w: World) {
     line.hang(
       a,
       b,
-      attached ? (1 - smoothstep(amount, 0, 0.163)) * 0.719 + 0.615 * smoothstep(amount, 0.958, 1) : 0.177,
+      attached && !detached ? (1 - smoothstep(amount, 0, taut)) * 0.719 + 0.615 * smoothstep(amount, 0.958, 1) : 0.177,
     );
     dog.animate(t, free, false, w.quiet);
     boom.tick(t, amount, !free);
-    spot.visible = !attached && (help || caught || w.idle > 3.62);
+    spot.visible = inspecting() || releasing() || (!attached && (help || caught || w.idle > 3.62));
     Object.assign(w.data, {
-      connected: attached,
+      ...(w.challenge && {checked, task: task()}),
+      connected: attached && !detached,
       progress: Math.round(amount * 1000) / 1000,
-      tight: amount >= 0.163 && !free,
+      tight: amount >= taut && !free && !releasing(),
       truck: Math.round(truck.group.position.x * 100) / 100,
       car: Math.round(car.group.position.x * 100) / 100,
       out: free,

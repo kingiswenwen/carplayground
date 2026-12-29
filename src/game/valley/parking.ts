@@ -9,6 +9,7 @@ import {group, PI, vec, cos, damp, max, min, abs, clamp, sin, ivory} from './kit
 import {laneX, parkingStop, road, sill, touching, touchesWall} from './parking-lot';
 import {flag} from './friends';
 import {clearMotion} from './routines';
+import {turnOrder} from './turn-order';
 
 export function parkView(w: World, approach = 0): Pose {
   if (w.portrait) return [clamp(23.39 / w.aspect, 27.4, 65.735), -0.007, 0.652, 0, 0.862, 1.69];
@@ -73,7 +74,10 @@ export async function parking(w: World) {
   k.bake(base);
   // Long buses must always use the longer garage. The equally sized bays
   // exchange their cars' badges on replay, so memorising the direction fails.
-  const destination = (i: number) => pairIndex(i, long ? 0 : w.round);
+  // In the challenge alternate the order every round and the layout every
+  // other round. Alternating both together would always pick the same car.
+  const layout = w.challenge ? Math.floor(w.round / 2) : w.round;
+  const destination = (i: number) => pairIndex(i, long ? 0 : layout);
   const state = cars.map((car, i) => {
     const home = destination(i);
     const paths = [0, 1].map((j) => road(i, j, parkingStop(car.axle, car.radius, sizes[j])));
@@ -95,13 +99,28 @@ export async function parking(w: World) {
       vel: 0,
       brake: 0,
       blocked: false,
-      docked: p >= path.length - 0.017 && home === lane,
+      // An interrupted challenge can be a fraction of a step away from
+      // parking. Keep that last car movable until it actually reached the stop.
+      docked: home === lane && (w.challenge ? p === path.length : p >= path.length - 0.017),
     };
   });
   const door: number[] = [0, 1].map((i) => (state[destination(i)].docked ? 1 : 0));
-  const feedback = () => w.clues(...state.map((s) => clue(s.home === 0 ? 'star' : 'leaf', s.docked)));
+  const first = w.id === 'M01' || w.id === 'D02' ? 1 : 0;
+  const turns = turnOrder(w, [destination(first), destination(1 - first)], (i) => state[i].docked);
+  const feedback = () => {
+    const next = turns.next();
+    w.clues(...turns.order.map((i) =>
+      clue(state[i].home === 0 ? 'star' : 'leaf', state[i].docked, w.challenge && next === i),
+    ));
+    if (w.challenge && next >= 0) {
+      const name = long ? ['长巴士', '短车'] : ['星星车', '叶子车'];
+      w.cb.mission((next === turns.order[0] ? '先送' : '再送') + name[state[next].home] + '入库');
+    }
+  };
   feedback();
-  const progressCue = () => parkingCue(state.filter((s) => s.docked).length, night, long, w.id === 'E01');
+  const progressCue = () => w.challenge && w.id === 'E01' && turns.next() >= 0
+    ? state[turns.next()].home === 0 ? 'wordStar' : 'wordLeaf'
+    : parkingCue(state.filter((s) => s.docked).length, night, long, w.id === 'E01');
   w.cb.coach(progressCue());
   let chosen = -1,
     garage = -1,
@@ -157,6 +176,7 @@ export async function parking(w: World) {
     w.moved();
   };
   const pickCar = (i: number) => {
+    if (!turns.accept(i)) return;
     const s = live(i);
     if (s.docked || (s.p > 0.01 && s.goal === s.p && s.lane !== s.home && garage < 0)) {
       back(i);
@@ -180,7 +200,9 @@ export async function parking(w: World) {
     w.cb.ring('tap');
   };
   const pickDoor = (i: number) => {
+    if (chosen < 0 && !turns.accept(destination(i))) return;
     if (live(destination(i)).docked) {
+      if (w.challenge) return;
       back(destination(i));
       return;
     }
@@ -199,6 +221,7 @@ export async function parking(w: World) {
     w.cb.ring('tap');
   };
   const start = (i: number, e: Gesture) => {
+    if (!turns.ready(i)) return;
     dragging = i;
     const s = live(i);
     s.goal = s.p;
@@ -207,6 +230,7 @@ export async function parking(w: World) {
     pointer.copy(e.point());
   };
   const move = (i: number, e: Gesture) => {
+    if (dragging !== i || !turns.ready(i)) return;
     const s = live(i),
       q = e.point(),
       delta = q.clone().sub(pointer);
@@ -248,7 +272,12 @@ export async function parking(w: World) {
     w.moved();
   };
   const release = (i: number, e: Gesture, cancel: boolean) => {
+    if (dragging !== i) {
+      if (e.drag && !cancel) w.cb.ring('stop');
+      return;
+    }
     dragging = -1;
+    if (!turns.ready(i)) return;
     const s = live(i);
     if (cancel) {
       s.vel = 0;
@@ -283,6 +312,7 @@ export async function parking(w: World) {
       up: (e, c) => release(i, e, c),
       tap: () => pickCar(i),
       key: (key) => {
+        if (!turns.accept(i)) return;
         if (key === 'ArrowDown') back(i);
         else if (key === 'ArrowRight') route(i, 1);
         else if (key === 'ArrowLeft') route(i, 0);
@@ -311,7 +341,7 @@ export async function parking(w: World) {
     else if (chosen >= 0 && state[chosen].p > 0.1) back(chosen);
   };
   w.hint = () => {
-    const n = state.findIndex((s) => !s.docked);
+    const n = turns.next();
     if (n < 0 || locked() !== -1) return;
     return chosen >= 0
       ? 'bay' + destination(chosen)
@@ -424,9 +454,15 @@ function stencil(w: World) {
   patio(w);
   markingYard(w);
   const finished = Array.from({length: 3}, (_, i) => w.state['pad' + i] === true);
+  const turns = turnOrder(w, [1, 2, 0], (i) => finished[i]);
+  const symbols = ['star', 'leaf', 'sun'] as const;
   function showSpaces() {
     const count = finished.filter(Boolean).length;
-    w.clues(...finished.map((done) => clue('car', done)));
+    const next = turns.next();
+    w.clues(...turns.order.map((i) =>
+      clue(w.challenge ? symbols[i] : 'car', finished[i], w.challenge && i === next),
+    ));
+    if (w.challenge && next >= 0) w.cb.mission('画' + ['左边的星星', '中间的叶子', '右边的太阳'][next] + '车位');
     w.cb.coach((['spaces', 'oneSpace', 'twoSpaces', 'did-spaces'] as const)[count]);
   }
   showSpaces();
@@ -465,6 +501,7 @@ function stencil(w: World) {
     const mark = seal(k, p, 0, 0.092, 0, emblems[i], 0.543, signColors[i]);
     mark.rotation.x = -PI / 2;
     const move = (e: Gesture) => {
+      if (!turns.ready(i)) return;
       stages[i] = clamp((e.point(0.41).z + 3.958) / 4.613, 0, 1);
       if (stages[i] > 0.917) wet[i] = true;
       w.moved();
@@ -478,6 +515,7 @@ function stencil(w: World) {
       enabled: () => !wet[i],
       move,
       tap: () => {
+        if (!turns.accept(i)) return;
         wet[i] = true;
         w.cb.ring('roll');
       },
@@ -489,7 +527,7 @@ function stencil(w: World) {
       local: [0, 0.273, 0.212],
       enabled: () => !wet[i],
       tap: () => {
-        wet[i] = true;
+        if (turns.accept(i)) wet[i] = true;
       },
     });
     w.bind({
@@ -498,6 +536,7 @@ function stencil(w: World) {
       object: auto.group,
       local: [0, 1, 0],
       tap: () => {
+        if (!turns.accept(i)) return;
         if (!wet[i]) wet[i] = true;
         else if (finished[i]) {
           finished[i] = false;
@@ -511,8 +550,8 @@ function stencil(w: World) {
     return {roll, stripe, auto, x};
   });
   w.hint = () => {
-    const n = wet.indexOf(false);
-    return n < 0 ? undefined : 'roller' + n;
+    const n = w.challenge ? turns.next() : wet.indexOf(false);
+    return n < 0 || wet[n] ? undefined : 'roller' + n;
   };
   w.cameraPose = () =>
     w.portrait

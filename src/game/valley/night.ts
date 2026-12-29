@@ -71,8 +71,13 @@ export async function night(w: World) {
     Array.isArray(data.seen) ? data.seen.filter((i) => Number.isInteger(i) && i >= 0 && i < 3) : [],
   );
   const order = friendNames.map((_, i) => (i + w.round) % 3);
-  const showFriends = () => w.clues(...order.map((kind, i) => clue(friendNames[kind], seen.has(i))));
-  if (seen.size === 3 && !w.story) seen.clear();
+  const showFriends = () => {
+    w.clues(...order.map((kind, i) => clue(friendNames[kind], seen.has(i))));
+    if (w.challenge && seen.size < 3)
+      w.cb.mission(seen.size ? `再照亮${3 - seen.size}位，记住第一位` : '照亮三位朋友，记住第一位');
+  };
+  // The saved discovery order also identifies the first hiding place.
+  if (seen.size === 3 && !w.story && !w.challenge) seen.clear();
   showFriends();
   if (seen.size) w.cb.coach(seen.size === 3 ? 'foundAll' : seen.size === 2 ? 'foundTwo' : 'foundOne');
   const friends = order.map((kind, i) => {
@@ -134,7 +139,8 @@ export async function night(w: World) {
     dir = vec();
   const focus = vec(w.read('fx', 1.526, -6.17, 6.17), 0.723, w.read('fz', 0.762, -4.3, 1.91));
   const target = focus.clone();
-  let remembering = false;
+  let remembering = false,
+    needsHint = false;
   const uncover = (i: number) => {
     if (!remembering) return;
     const first = seen.values().next().value;
@@ -142,12 +148,19 @@ export async function night(w: World) {
       remembering = false;
       w.cb.coach('rightFriend');
       showFriends();
-      w.cb.ring('snap');
+      if (w.challenge) {
+        w.cb.mission('找到第一位朋友啦');
+        w.done('记住了第一位朋友藏在哪里');
+      } else w.cb.ring('snap');
     } else {
       const peek = friends[i];
       peek.blind.visible = false;
       peek.a.root.visible = true;
       w.cb.coach('wrongFriend');
+      if (w.challenge) {
+        needsHint = true;
+        w.cb.mission('换个树丛，再找找第一位');
+      }
       w.later(1.4, () => {
         if (remembering) {
           peek.a.root.visible = false;
@@ -158,9 +171,9 @@ export async function night(w: World) {
     }
     w.moved();
   };
-  w.experiment = () => {
+  const recall = () => {
     const first = seen.values().next().value;
-    if (remembering || first === undefined || seen.size < 3) return;
+    if (remembering || first === undefined || seen.size < 3 || (w.challenge && w.finished)) return;
     remembering = true;
     for (const item of friends) {
       item.a.root.visible = false;
@@ -168,8 +181,11 @@ export async function night(w: World) {
     }
     w.clues(clue(friendNames[order[first]]));
     w.cb.coach('tryRecall');
+    if (w.challenge) w.cb.mission('点树丛，找出最先照亮的朋友');
     w.moved();
   };
+  w.experiment = recall;
+  if (w.challenge && seen.size === 3) recall();
   let next = -1,
     active = false;
   const pointAt = (v: T.Vector3) => {
@@ -249,7 +265,10 @@ export async function night(w: World) {
   );
   w.floorTap = aim;
   w.emptyDown = {object: scene, id: 'woods', label: '照亮树林', down: move, move, up: (e) => aim(e.p)};
-  w.hint = () => (seen.size < 3 ? 'lamp' : undefined);
+  w.hint = () => {
+    if (seen.size < 3) return 'lamp';
+    if (remembering && needsHint) return 'bush' + seen.values().next().value;
+  };
   w.captureState = () => ({fx: focus.x, fz: focus.z, seen: [...seen]});
   w.cameraPose = (): Pose =>
     w.portrait
@@ -287,7 +306,13 @@ export async function night(w: World) {
         w.cb.coach(seen.size === 1 ? 'foundOne' : seen.size === 2 ? 'foundTwo' : 'foundAll');
         w.say(`找到了 ${seen.size} 位，还藏着 ${3 - seen.size} 位`);
         w.moved();
-        if (seen.size === 3) w.done('三位朋友都找到了');
+        if (seen.size === 3) {
+          if (w.challenge) {
+            // Let the last star light up before the bushes hide everyone.
+            w.cb.mission('找齐了，记住他们的位置');
+            w.later(1.4, recall);
+          } else w.done('三位朋友都找到了');
+        }
       }
       if (!remembering) {
         a.root.visible = true;

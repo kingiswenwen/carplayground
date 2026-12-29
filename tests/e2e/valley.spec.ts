@@ -20,9 +20,10 @@ test('路口直达双车库，换顺序停车，回到真实三维地图', async
   await scene(page, 'atlas');
   await expect(page.locator('.valley-access [data-action^="visit-"]:not([hidden])')).toHaveCount(12);
   await tap(page, 'visit-M01');
-  await state(page, {area: 'garage'});
-  await tap(page, 'visit-back');
-  await state(page, {area: 'town'});
+  await expect(page.locator('.town-again .bonus')).toContainText('车库排队');
+  await page.getByRole('button', {name: '关闭', exact: true}).click();
+  await state(page, {area: 'town', region: 'bay'});
+  await expect(action(page, 'visit-M01').locator('.map-flag')).toBeVisible();
 });
 
 test('图鉴选 CAR10，带漆进洗车房，十二处都要擦完再冲净', async ({page}) => {
@@ -109,10 +110,10 @@ test('从静止开场选车、换漆、拍照，全程使用同一展台和作�
   const surface = page.locator('canvas.vehicle-webgl');
   const before = await surface.elementHandle();
   await page.getByRole('button', {name: '下一辆车', exact: true}).click();
-  await expect(exhibit).toHaveAttribute('data-car', 'CAR216', {timeout: 60000});
+  await expect(exhibit).toHaveAttribute('data-car', 'CAR213', {timeout: 60000});
   expect(await surface.evaluate((c, first) => c === first, before)).toBe(true);
   await page.getByRole('button', {name: '抽一辆惊喜车'}).click();
-  await expect(exhibit).toHaveAttribute('data-car', /^CAR(?!216$)\d+$/, {timeout: 60000});
+  await expect(exhibit).toHaveAttribute('data-car', /^CAR(?!213$)\d+$/, {timeout: 60000});
   const choice = await exhibit.getAttribute('data-car');
   await page.getByRole('button', {name: '打开车漆盒'}).click();
   await page.getByRole('button', {name: '立体车试红色', exact: true}).click();
@@ -230,11 +231,11 @@ test.describe('触屏车库', () => {
   test('开场进入车库先释放旧画布，选车和路口中断后只自动恢复一次', async ({page}) => {
     test.setTimeout(300000);
     await page.addInitScript((coat) => {
-      localStorage.setItem('cartown-valley-v1/coat/CAR171', JSON.stringify(coat));
+      localStorage.setItem('cartown-valley-v1/coat/CAR228', JSON.stringify(coat));
     }, {...paintColor('#f08b2c'), finish: 'gloss'});
-    await page.goto('/#/explore?car=CAR171');
+    await page.goto('/#/explore?car=CAR228');
     const home = await scene(page, 'welcome');
-    await expect(home).toHaveAttribute('data-model', 'CAR171');
+    await expect(home).toHaveAttribute('data-model', 'CAR228');
     await home.evaluate((node) => {
       const previous = (node as HTMLCanvasElement).getContext('webgl2')!;
       const proto = HTMLCanvasElement.prototype;
@@ -250,7 +251,7 @@ test.describe('触屏车库', () => {
     await page.getByRole('button', {name: '挑一辆车', exact: true}).tap();
     const studio = page.locator('canvas.vehicle-webgl[data-ready=true]');
     const checkCar = async () => {
-      await expect(studio).toHaveAttribute('data-car', 'CAR171', {timeout: 60000});
+      await expect(studio).toHaveAttribute('data-car', 'CAR228', {timeout: 60000});
       await expect(studio).toHaveAttribute('data-paint', '#f08b2c');
       await expect(page.locator('canvas.vehicle-webgl')).toHaveCount(1);
     };
@@ -271,7 +272,7 @@ test.describe('触屏车库', () => {
     const fork = await scene(page, 'fork');
     await fork.dispatchEvent('webglcontextlost');
     const rebuilt = page.locator('canvas.valley-play[data-render-mode=recovery][data-ready=true]');
-    await expect(rebuilt).toHaveAttribute('data-model', 'CAR171', {timeout: 60000});
+    await expect(rebuilt).toHaveAttribute('data-model', 'CAR228', {timeout: 60000});
     await expect(action(page, 'river')).toBeInViewport({timeout: 20000});
     await expect(page.locator('canvas')).toHaveCount(1);
   });
@@ -286,11 +287,11 @@ test.describe('触屏车库', () => {
     const shown = (id: string) => expect(current).toHaveAttribute('data-car', id, {timeout: 45000});
     await shown('pickup');
     await next.tap();
-    await shown('CAR216');
-    await next.tap();
     await shown('CAR213');
+    await next.tap();
+    await shown('CAR163');
     await prev.tap();
-    await shown('CAR216');
+    await shown('CAR213');
     const point = (await next.boundingBox())!;
     const touch = {
       pointerType: 'touch',
@@ -302,13 +303,13 @@ test.describe('触屏车库', () => {
     };
     await next.dispatchEvent('pointerdown', touch);
     await next.dispatchEvent('pointerup', {...touch, clientX: point.x - 84});
-    await shown('CAR216');
-    await next.press('Enter');
     await shown('CAR213');
+    await next.press('Enter');
+    await shown('CAR163');
     // A touch can deliver just the pointer pair, with no mouse event.
     await next.dispatchEvent('pointerdown', touch);
     await next.dispatchEvent('pointerup', touch);
-    await shown('CAR163');
+    await shown('CAR181');
   });
   test('车架和车带预览随真实漆面切换，重新打开和还原原色也一致', async ({page}) => {
     test.setTimeout(170000);
@@ -524,7 +525,7 @@ test.describe('平板触摸与车漆升级', () => {
 
 test('开场三枚按钮只收到触摸按下、松开，也能各进入一次并带上选车', async ({page}) => {
   test.setTimeout(300000);
-  const entry = '/#/explore?car=CAR171';
+  const entry = '/#/explore?car=CAR228';
   await page.goto(entry);
   for (const [title, destination] of [
     ['出发去小镇', 'fork'],
@@ -541,19 +542,19 @@ test('开场三枚按钮只收到触摸按下、松开，也能各进入一次�
     await button.dispatchEvent('pointerdown', finger);
     await button.dispatchEvent('pointercancel', finger);
     await button.dispatchEvent('pointerup', finger);
-    await expect(page).toHaveURL(/#\/explore\?car=CAR171$/);
+    await expect(page).toHaveURL(/#\/explore\?car=CAR228$/);
     await button.dispatchEvent('pointerdown', finger);
     await button.dispatchEvent('pointerup', finger);
-    await expect(page).toHaveURL(new RegExp('#/explore/' + destination + '[?]car=CAR171$'), {timeout: 15000});
+    await expect(page).toHaveURL(new RegExp('#/explore/' + destination + '[?]car=CAR228$'), {timeout: 15000});
     if (destination === 'motors') {
-      await expect(page.locator('.vehicle-webgl[data-ready=true]')).toHaveAttribute('data-car', 'CAR171', {timeout: 60000});
+      await expect(page.locator('.vehicle-webgl[data-ready=true]')).toHaveAttribute('data-car', 'CAR228', {timeout: 60000});
     } else {
       const car = page.locator('canvas.valley-play[data-ready=true]');
       await expect(car).toHaveAttribute('data-place', destination, {timeout: 60000});
-      await expect(car).toHaveAttribute('data-model', 'CAR171');
+      await expect(car).toHaveAttribute('data-model', 'CAR228');
     }
     await page.goBack();
-    await expect(page).toHaveURL(/#\/explore\?car=CAR171$/);
+    await expect(page).toHaveURL(/#\/explore\?car=CAR228$/);
   }
 });
 

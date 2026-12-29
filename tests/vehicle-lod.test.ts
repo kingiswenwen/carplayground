@@ -2,7 +2,10 @@ import {expect, it} from 'vitest';
 import {NodeIO} from '@gltf-transform/core';
 import {ALL_EXTENSIONS} from '@gltf-transform/extensions';
 import {MeshoptDecoder} from 'meshoptimizer';
-import {vehicleModel} from '../src/domain/vehicle-models';
+import models from '../content/vehicle-models.json';
+
+// Verify registered assets even when a later exhibition rotates them out.
+const vehicleModel = (id: string) => models.find(model => model.id === id);
 
 const io = new NodeIO().registerExtensions(ALL_EXTENSIONS)
   .registerDependencies({'meshopt.decoder': MeshoptDecoder});

@@ -190,8 +190,10 @@ export async function creek(w: World) {
   const car = await player(w, 0.917);
   const {arms, tug, wheel} = bridge;
   carry(w, car);
+  let boatPass = w.read('passes', 0, 0, 100);
+  const boatFirst = () => w.challenge && boatPass < 1;
   const guard = {
-    car: w.read('x', -5.583, -5.69, 5.69),
+    car: boatFirst() ? -5.583 : w.read('x', -5.583, -5.69, 5.69),
     reach: max(car.length * 0.5, car.reach),
     boat: w.read('boat', -3.468, -3.5, 3.5),
     degree: w.read('angle', 0, 0, MAX_ANGLE),
@@ -201,7 +203,6 @@ export async function creek(w: World) {
   const driver = motorAlongBridge(w, car, guard.car);
   const guest = bridgeGuest(w, car, !!w.story && w.state.bear === true);
   let target = guard.degree,
-    boatPass = w.read('passes', 0, 0, 100),
     direction = w.state.incoming === false ? -1 : 1;
   let docked = guard.boat * direction >= 3.483;
   let cam = 0,
@@ -228,17 +229,27 @@ export async function creek(w: World) {
     passes: boatPass,
     arrived: answered,
   });
-  const status = () => w.clues(clue('boat', boatPass > 0), clue('car', answered));
+  const greenLight = () => !boatFirst() && guard.degree < 0.001 && !floating(guard.boat);
+  const status = () => {
+    w.clues(clue('boat', boatPass > 0, boatFirst()), clue('car', answered, w.challenge && !answered && !boatFirst()));
+    if (!w.challenge) return;
+    w.cb.mission(
+      floating(guard.boat) ? '等船尾离开桥下'
+        : boatFirst() ? '转红轮，开桥让船先走'
+          : greenLight() ? '绿灯亮了，推车过桥' : '再转红轮，把桥放平',
+    );
+  };
   status();
   if (guest.delivered) w.cb.coach('bearHome');
   else if (guest.riding) w.cb.coach('bearRide');
   else if (floating(guard.boat)) w.cb.coach('boatWait');
+  else if (boatFirst()) w.cb.coach('creek');
   else if (guard.degree > 0) w.cb.coach('lowerBridge');
   else if (guard.car > 5.17) w.cb.coach('carClear');
   else if (boatPass) w.cb.coach('bridgeReady');
   const motorBlocked = () => occupied(guard.car, guard.reach);
   const block = (msg: string) => {
-    w.cb.coach(motorBlocked() ? 'carOnBridge' : floating(guard.boat) ? 'boatWait' : 'lowerBridge');
+    w.cb.coach(motorBlocked() ? 'carOnBridge' : floating(guard.boat) ? 'boatWait' : boatFirst() ? 'creek' : 'lowerBridge');
     w.say(msg);
     w.cb.ring('stop');
     shake = w.time;
@@ -360,6 +371,10 @@ export async function creek(w: World) {
   const drive = (destination?: number) => {
     waitingForDeck = undefined;
     if (guest.boarding) return;
+    if (w.challenge && !greenLight()) {
+      block(floating(guard.boat) ? '船还在桥下' : boatFirst() ? '先让小船过去' : '先把桥放平');
+      return;
+    }
     const x = guard.car;
     if (w.story && guest.near && !guest.riding && !guest.delivered && destination === undefined) {
       guest.mount();
@@ -390,7 +405,9 @@ export async function creek(w: World) {
       waitingForDeck = undefined;
       driver.hold(e);
     },
-    move: driver.move,
+    move: (e) => {
+      if (!w.challenge || greenLight()) driver.move(e);
+    },
     up: (e, cancel) => {
       if (driver.lift(e, cancel) && !answered) drive(5.69);
     },
@@ -437,7 +454,7 @@ export async function creek(w: World) {
     if (guard.degree >= CLEAR && old < CLEAR) w.cb.ring('boat');
     const wiggle = shake > 0 && t - shake < 0.28 ? sin((t - shake) * 46) * 0.054 : 0;
     // Both posts face drivers. A high bridge admits the boat, never a car.
-    const green = guard.degree < 0.001 && !floating(guard.boat);
+    const green = greenLight();
     // Dragging the wheel writes the angle between frames, so comparing
     // the angles within this tick misses a drag all the way down to zero.
     if (green !== w.data.green) {
@@ -447,7 +464,6 @@ export async function creek(w: World) {
         w.cb.coach(guest.riding ? 'bearRide' : 'bridgeReady');
       } else if (!green && w.data.green === true) w.cb.coach('creek');
     }
-    if (floating(guard.boat) && !w.data.passing) w.cb.coach('boatWait');
     if (target > 0) waitingForDeck = undefined;
     if (green && waitingForDeck !== undefined) {
       driver.push(waitingForDeck);
@@ -484,6 +500,8 @@ export async function creek(w: World) {
         }
       }
     }
+    if (floating(guard.boat) && !w.data.passing) w.cb.coach('boatWait');
+    if (w.challenge && (green !== w.data.green || floating(guard.boat) !== w.data.passing)) status();
     tug.position.z = guard.boat;
     tug.position.x = 0.046 * sin(t * 0.959);
     tug.position.y = -1.073 + (w.quiet ? 0 : 0.022 * cos(2.36 * t));
@@ -493,11 +511,11 @@ export async function creek(w: World) {
     cam = driver.tick(dt, (x) => safeCar(guard, x));
     guard.car = driver.step.x;
     guest.tick(t, guard.car, dt);
-    if (!answered && guest.near) {
+    if (!answered && guest.near && !boatFirst()) {
       answered = true;
       status();
       w.cb.coach(!w.story || guest.delivered ? 'overBridge' : guest.riding ? 'bearRide' : 'carClear');
-      w.done('小车通过了开合桥');
+      w.done(w.challenge ? '小船先走，小车也顺利过桥了' : '小车通过了开合桥');
     }
     Object.assign(w.data, {
       green,

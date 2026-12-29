@@ -4,6 +4,7 @@ import {vehicleTypeLine} from '../domain/voice-lines';
 import {vehicleClip} from '../domain/narrators';
 
 import {colorFamily, swatches} from '../domain/car-colour';
+import {watchPreviews} from '../domain/paint-preview';
 import {href, commit, readTrip, factoryPaint, originalToy} from '../game/valley/trip';
 import '../styles/marina.css';
 
@@ -236,6 +237,9 @@ const defaultCatalogue = {
   newOnly: false,
 };
 type CatalogueState = typeof defaultCatalogue;
+function showroomColors() {
+  return new Map(vehicleModels.map(({id, color}) => [id, colorFamily(factoryPaint(id) ?? color)]));
+}
 const catalogueByEntry = new Map<string, CatalogueState>();
 function catalogueEntry() {
   const id = history.state?.townNavigationEntry;
@@ -269,9 +273,20 @@ export function Showroom({
   detail,
   backToGarage,
 }: ShowroomProps) {
-  const [catalogue, setCatalogue] = useState<CatalogueState>(readCatalogue);
+  const [catalogue, setCatalogue] = useState<CatalogueState>(() => {
+    const saved = readCatalogue();
+    // A browser back entry can still point to a brand or a model that left the showroom.
+    if ((saved.chosen && saved.chosen !== originalToy && !vehicleModel(saved.chosen)) ||
+        !content.cars.some(c => (saved.brand === 'all' || c.brand === saved.brand) &&
+          (saved.origin === 'all' || brandOrigin(c.brand) === saved.origin))) return defaultCatalogue;
+    return saved;
+  });
   const latestCatalogue = useRef(catalogue);
-  const {brand, origin, query, newOnly = false, shape = '', color = ''} = catalogue;
+  const {brand, origin, query, newOnly = false, shape = ''} = catalogue;
+  const [colors, setColors] = useState(showroomColors);
+  useEffect(() => watchPreviews(() => setColors(showroomColors())), []);
+  const offeredColors = new Set<string>(colors.values());
+  const color = offeredColors.has(catalogue.color) ? catalogue.color : '';
   const updateCatalogue = (patch: Partial<CatalogueState>) => {
     const next = {...latestCatalogue.current, ...patch};
     latestCatalogue.current = next;
@@ -329,12 +344,12 @@ export function Showroom({
   const [recent, setRecent] = useState<string[]>([]);
   useEffect(() => {
     void safely(() => db.recent.toArray(), [], 'recent:read').then((rows) =>
-      setRecent(rows.sort((a, b) => b.at.localeCompare(a.at)).slice(0, 8).map(row => row.carId)),
+      setRecent(selectableCarIds(rows.sort((a, b) => b.at.localeCompare(a.at)).map(row => row.carId)).slice(0, 8)),
     );
   }, []);
   const preferred = new Set([
     ...favorites, ...recent,
-    'CAR216', 'CAR213', 'CAR163', 'CAR219', 'CAR171', 'CAR181', 'CAR217', 'CAR201',
+    'CAR213', 'CAR163', 'CAR181', 'CAR201', 'CAR228', 'CAR205', 'CAR178', 'CAR212',
   ]);
   const ranks = new Map([...preferred].map((key, index) => [key, index]));
   const rank = (key: string) => ranks.get(key) ?? preferred.size;
@@ -355,7 +370,7 @@ export function Showroom({
   ];
   const filtered = filterCatalogue(selection, {brand, origin, query}).filter(
     (c) => (!shape || vehicleProfiles.find((profile) => profile.id === c.id)?.bodyStyle.includes(shape)) &&
-      (!color || colorFamily(factoryPaint(c.id) ?? vehicleModel(c.id)!.color) === color),
+      (!color || colors.get(c.id) === color),
   );
   const clearFilters = () => updateCatalogue({...defaultCatalogue, chosen: id});
   const choose = (choice: string) => {
@@ -500,7 +515,7 @@ export function Showroom({
           />
         </div>
         <div className="colour-hunt" role="group" aria-label="按颜色找车">
-          {swatches.map(([name,hex]) => <button key={name} type="button" aria-label={name}
+          {swatches.filter(([name]) => offeredColors.has(name)).map(([name,hex]) => <button key={name} type="button" aria-label={name}
             aria-pressed={color === name} title={name} onClick={() => {
               const next = color === name ? '' : name;
               updateCatalogue({color: next});

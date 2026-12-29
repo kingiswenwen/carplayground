@@ -1,7 +1,7 @@
 {
-  "id": "r50-town-0.20.6",
+  "id": "r51-town-0.21.0",
   "schemaVersion": 2,
-  "appVersion": "0.20.6",
+  "appVersion": "0.21.0",
   "car": {
     "id": "CAR01",
     "brand": "Lamborghini",
@@ -10,9 +10,9 @@
     "status": "reviewed",
     "reference": "https://www.lamborghini.com/en-en/models/revuelto-models/revuelto",
     "images": {
-      "white": "play-CAR15-side",
-      "red": "render-CAR140-side",
-      "blue": "play-CAR23-side"
+      "white": "render-CAR07-side",
+      "red": "render-CAR09-side",
+      "blue": "render-CAR24-side"
     },
     "hotspots": [
       {

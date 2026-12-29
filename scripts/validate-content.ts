@@ -25,7 +25,7 @@ for(const row of review){
      !play || play.sha256!==row.playSha256 || row.display!==approvedIds.has(row.id) || !row.note.trim() ||
      !/^https?:\/\//.test(row.photoPage)) throw Error('模型有变，需重新对照实车 '+row.id);
 }
-console.log('展厅实车复核通过 '+visible.cars.length+' 款，暂不展示 '+(review.length-visible.cars.length)+' 款。');
+console.log('登记 '+review.length+' 款，展厅与玩法上架 '+visible.cars.length+' 款，下架 '+(review.length-visible.cars.length)+' 款。');
 
 const profileIds=new Set(profiles.map(profile=>profile.id));
 if(profiles.length!==content.cars.length||profileIds.size!==profiles.length)throw Error('车型资料清单缺失或重复');
@@ -119,7 +119,7 @@ for(const car of content.cars){
   }
  }
 }
-console.log(`内容 ${content.id} 验证通过：${content.cars.length} 款车型 / ${content.activities.length} 活动，透明度、引用、来源、文件与 SHA-256 一致。`);
+console.log(`内容 ${content.id} 验证通过：${visible.cars.length} 款在展车型 / ${visible.activities.length} 活动，透明度、引用、来源、文件与 SHA-256 一致。`);
 
 const models=JSON.parse(await fs.readFile('content/vehicle-models.json','utf8')) as {id:string;catalogKey:string;file:string;sha256:string;bytes:number;playFile?:string;playBytes?:number;playSha256?:string;source:{origin?:string;designSha256?:string;url:string;author:string;license:string;licenseUrl:string;modifications:string}}[];
 if(models.length!==content.cars.length||content.cars.some(c=>!models.some(m=>m.id===c.id))||new Set(models.map(m=>m.id)).size!==models.length)throw Error('车型模型记录缺失或重复');
@@ -150,7 +150,7 @@ for(const model of models){
  if(model.playFile){const lod=await fs.readFile(path.join('public',model.playFile));if(lod.length!==model.playBytes||createHash('sha256').update(lod).digest('hex')!==model.playSha256||!content.assets.some(a=>a.id==='model-play-'+model.id&&a.sha256===model.playSha256))throw Error('玩法模型哈希不一致 '+model.id);}
  const gltf=JSON.parse(b.subarray(20,20+b.readUInt32LE(12)).toString());if((gltf.buffers||[]).some((b:{uri?:string})=>b.uri)||(gltf.images||[]).some((i:{uri?:string})=>i.uri))throw Error('模型含外部运行时依赖 '+model.id);
 }
-console.log(`${models.length}款独立车型GLB、来源署名与文件哈希一致。`);
+console.log(`源档案 ${models.length} 款独立车型 GLB、来源署名与文件哈希一致。`);
 
 const turnarounds=JSON.parse(await fs.readFile('content/car-turnarounds-production.json','utf8')) as {id:string;tool:string;generatedFile:string;sheetSha256:string;prompt:string;views:{id:string;image:string}[]}[];
 if(turnarounds.length!==sources.length||new Set(turnarounds.map(s=>s.id)).size!==turnarounds.length||new Set(turnarounds.map(s=>s.generatedFile)).size!==turnarounds.length||new Set(turnarounds.map(s=>s.sheetSha256)).size!==turnarounds.length)throw Error('保留跑车需要独立生成的多角度车辆记录');

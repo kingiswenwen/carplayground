@@ -80,11 +80,11 @@ export function cypress(k: Kit, g: T.Object3D, x: number, y: number, z: number, 
 }
 
 // Broad colour gradients survive the defocus pass and do not cost extra lights.
-export function lagoon(w: World, root: T.Object3D, y: number, size = 80) {
+export function lagoon(w: World, root: T.Object3D, y: number, size = 80, tint = 0xffffff) {
   const {k} = w;
   const geom = new T.PlaneGeometry(size, size, 1, 1).rotateX(-PI / 2);
   const time = {value: 0};
-  const material = new T.MeshStandardMaterial({roughness: 0.381, metalness: 0.096, color: 0x58d1cf});
+  const material = new T.MeshStandardMaterial({roughness: 0.381, metalness: 0.096, color: tint});
   material.onBeforeCompile = (sh) => {
     sh.uniforms.tide = time;
     sh.vertexShader =
@@ -98,7 +98,7 @@ export function lagoon(w: World, root: T.Object3D, y: number, size = 80) {
       float a=coast.y*8.+.51*sin(coast.x*3.4+tide*.37)+1.3*cos(coast.y*3.+coast.x*1.21);
       float wave=sin(a-tide)+.61*sin(13.*coast.y+2.*cos(coast.x*.81)+tide*.81);
       float glint=smoothstep(1.45,1.61,wave);
-      diffuseColor.rgb=mix(vec3(.017,.162,.321),vec3(.02,.44,.416),.44+.284*sin(.19*coast.y+.29*coast.x)+.091*wave);
+      diffuseColor.rgb*=mix(vec3(.017,.162,.321),vec3(.02,.44,.416),.44+.284*sin(.19*coast.y+.29*coast.x)+.091*wave);
       diffuseColor.rgb+=vec3(.47,.76,.81)*glint*.53;
     `,
       );

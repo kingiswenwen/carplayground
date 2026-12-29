@@ -4,7 +4,7 @@ import {cargoPlan, clue} from '../../domain/experiments';
 import * as T from 'three';
 import {World, type Gesture, type Pose} from './world';
 import {group, clamp, vec, sin, PI, max, min, abs, ivory, fir, gold, TAU, ease, damp} from './kit';
-import {parcel, parasol, labels} from './cargo';
+import {deliveryOrder, parcel, parasol, labels} from './cargo';
 import {friend, badge} from './friends';
 import {player, bump} from './motor';
 import {patio, cottage} from './buildings';
@@ -195,7 +195,10 @@ export async function picnic(w: World) {
   const rain = w.id === 'S03',
     ride = w.story.startsWith('ST07') && w.id === 'E02',
     plants = w.story.startsWith('ST09') && w.id === 'C02';
-  const {items: list, wanted, capacity: need} = cargoPlan(w.id, plants, w.round);
+  const {items: list, wanted, capacity: need} = w.challenge
+    ? deliveryOrder(w.id, w.round)
+    : cargoPlan(w.id, plants, w.round);
+  const reverse = w.challenge && (w.id === 'H01' || w.id === 'L01');
   const requested = (i: number) => !wanted.length || wanted.includes(list[i]);
   const visitors = w.id === 'C03';
   const car = await player(w, 1);
@@ -276,9 +279,30 @@ export async function picnic(w: World) {
   const arrived = () => x > end - 0.267;
   const kind = plants ? 'seeds' : ride ? 'theatre' : rain ? 'rain' : 'outing';
   const cues = () => tripCues(kind, lit, covered);
-  const invitation = question(w.id, w.story.split('-')[0])!;
+  const invitation = w.challenge && rain ? 'go-cover'
+    : w.challenge && visitors ? 'differentCargo'
+    : w.challenge && w.id === 'H01' ? 'go-bank'
+    : question(w.id, w.story.split('-')[0])!;
   const ready = () => onboard() >= need && (!rain || covered);
+  const nextUnload = () => list.indexOf(wanted[need - total() - 1]);
+  let atMat = arrived();
   const manifest = () => {
+    if (w.challenge) {
+      const order = reverse && arrived() ? [...wanted].reverse() : wanted;
+      const count = reverse && arrived() ? total() : onboard() + total();
+      const icons = order.map((item, i) => clue(item, i < count, i === count && (!rain || covered)));
+      if (rain) icons.unshift(clue('umbrella', covered, !covered));
+      w.clues(...icons);
+      if (total() === need) return w.cb.mission('两件都送到了！');
+      if (rain && !covered) return w.cb.mission('先点雨伞，再装彩纸');
+      if (arrived()) {
+        if (!reverse) return w.cb.mission('点野餐垫，请它们下车');
+        return w.cb.mission(count ? '再取' + labels[order[count]] : '先取最后装的' + labels[order[count]]);
+      }
+      if (ready()) return w.cb.mission('装齐了，推车去野餐垫');
+      const second = '再点' + labels[wanted[1]];
+      return w.cb.mission(onboard() ? second : '先点' + labels[wanted[0]] + '，' + second);
+    }
     const icons = packages.flatMap(({state}, i) => (requested(i) ? [clue(list[i], state !== 0)] : []));
     if (rain) icons.push(clue('umbrella', covered));
     if (ride) icons.push(clue('lamp', lit));
@@ -288,7 +312,7 @@ export async function picnic(w: World) {
   const seat = (i: number) => {
     const seatNumber = wanted.indexOf(list[i]);
     const side = need === 1 ? 0 : (seatNumber - (need - 1) / 2) * 0.72;
-    const a = vec(-1.339, 1.149, side);
+    const a = vec(-1.339 - (reverse ? side : 0), 1.149, side);
     if (need === 1) a.z = 0;
     return car.body.localToWorld(a);
   };
@@ -302,6 +326,8 @@ export async function picnic(w: World) {
     w.moved();
   }
   function speakLoad() {
+    if (w.challenge && rain && covered && !onboard()) return w.cb.coach('umbrellaFirst');
+    if (w.challenge && arrived()) return w.cb.coach(cues().arrival);
     if (!onboard()) return w.cb.coach(invitation);
     if (onboard() < need) return w.cb.coach('needOne');
     if (arrived()) return w.cb.coach(cues().arrival);
@@ -312,12 +338,12 @@ export async function picnic(w: World) {
   }
   function load(i: number) {
     if (packages[i].state !== 0 || x > start + 0.55 || settling || goal !== x) return;
-    if (!requested(i)) {
+    if (!requested(i) || (w.challenge && ((rain && !covered) || list[i] !== wanted[onboard()]))) {
       const p = packages[i];
       p.at = w.time;
       p.from.copy(p.home);
       w.cb.ring('stop');
-      if (onboard()) speakLoad();
+      if (w.challenge || onboard()) speakLoad();
       else
         w.cb.coach(
           plants
@@ -328,7 +354,7 @@ export async function picnic(w: World) {
                 ? 'chooseOther'
                 : 'differentCargo',
         );
-      w.say(labels[list[i]] + '留在这儿');
+      w.say(w.challenge && requested(i) ? '先看看亮起的图案' : labels[list[i]] + '留在这儿');
       w.moved();
       return;
     }
@@ -346,8 +372,24 @@ export async function picnic(w: World) {
     w.say(labels[list[i]] + '坐稳了');
   }
   let settling = 0;
-  const unload = () => {
-    if (!arrived() || !ready()) return;
+  const unload = (item?: number) => {
+    if (!arrived() || !onboard()) return;
+    if (reverse) {
+      // The last item loaded is nearest the tailgate. A tap on the mat is
+      // the large-target alternative when two packages overlap on screen.
+      const next = nextUnload();
+      if (item !== undefined && item !== next) {
+        w.cb.ring('stop');
+        w.say('先拿最后装的那件');
+        return;
+      }
+      goal = x;
+      select(next, 2);
+      w.cb.ring('snap');
+      if (total() === need) settling = w.time + 0.51;
+      return;
+    }
+    if (!ready()) return;
     for (let i = 0; i < packages.length; i++)
       if (packages[i].state === 1) {
         if (visitors)
@@ -362,12 +404,13 @@ export async function picnic(w: World) {
   };
   if (plants && total()) {
     bed?.show();
-  } else if (total() && !w.state.unloading)
+  } else if (reverse && total() && onboard()) speakLoad();
+  else if (total() && !w.state.unloading)
     w.cb.coach(rain ? 'did-cover' : ride ? 'did-ride' : w.id === 'C02' ? 'cakeDone' : 'arrived');
   // Reading a delivered parcel from storage isn't a new delivery. A tab
   // closed during the short unloading animation may still need to finish.
   else if (total() && w.state.unloading === true) settling = 0.51;
-  else if (onboard()) speakLoad();
+  else if (onboard() || w.challenge) speakLoad();
   const toggle = () => {
     if (covered) return;
     covered = true;
@@ -403,7 +446,7 @@ export async function picnic(w: World) {
     }
     if (!ready()) {
       bump(w, car);
-      w.say(rain && onboard() ? '给纸撑把小伞' : '先把想带的东西放上车');
+      w.say(rain && !covered && (onboard() || w.challenge) ? '给纸撑把小伞' : '先把想带的东西放上车');
       speakLoad();
       return;
     }
@@ -438,8 +481,8 @@ export async function picnic(w: World) {
     },
     tap: go,
     key: (key) => {
-      if (key === 'ArrowLeft') goal = start;
-      else go();
+      if (key !== 'ArrowLeft') go();
+      else if (!(reverse && total())) goal = start;
     },
   });
   w.bind({
@@ -509,10 +552,11 @@ export async function picnic(w: World) {
           distance = Math.hypot(q.x - e.p.x, q.y - e.p.y);
         const t = w.ground(e.p, 0.132);
         if (carried === 1 && t.x > 1.135 && t.z > 1.381) {
-          unload();
+          unload(i);
           return;
         }
         if (carried === 1 && t.x < -0.451 && t.z > 1.599) {
+          if (w.challenge && (x > start + 0.55 || list[i] !== wanted[onboard() - 1])) return;
           select(i, 0);
           speakLoad();
           return;
@@ -523,7 +567,7 @@ export async function picnic(w: World) {
         )
           load(i);
       },
-      tap: () => (packages[i].state === 0 ? load(i) : arrived() ? unload() : go()),
+      tap: () => (packages[i].state === 0 ? load(i) : arrived() ? unload(i) : go()),
     }),
   );
   const lamp = group(car.group, 1.831, 0.946, 0.511);
@@ -534,6 +578,12 @@ export async function picnic(w: World) {
   const dry = vec(-1.242, 0.108, 3.275);
   const canopy = vec();
   w.hint = () => {
+    if (w.challenge) {
+      if (total() === need) return;
+      if (rain && !covered) return 'umbrella';
+      if (arrived()) return reverse ? 'cargo' + nextUnload() : 'mat';
+      return ready() ? 'car' : 'cargo' + list.indexOf(wanted[onboard()]);
+    }
     if (plants && total()) return bed?.hint();
     if (total() >= need && w.story) return;
     if (total() >= need && arrived() && !onboard()) return 'car';
@@ -570,6 +620,11 @@ export async function picnic(w: World) {
   w.update((t, dt) => {
     const prev = x;
     x = clearMotion(x, goal, dt * 4.079);
+    if (w.challenge && atMat !== arrived()) {
+      atMat = arrived();
+      manifest();
+      speakLoad();
+    }
     if (x !== prev) {
       if (x === end && onboard()) w.cb.coach(cues().arrival);
       if (ride && x >= 0 && !lit) w.cb.coach('nightRide');

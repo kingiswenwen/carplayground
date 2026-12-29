@@ -9,6 +9,7 @@ export type DriveState = {
   mud: number;
   guest: boolean;
   next: LocationId;
+  challenge?: boolean;
 };
 export const key = 'cartown-valley-v1';
 export const originalToy = 'pickup';
@@ -73,6 +74,7 @@ export function readTrip(explicit?: string | null) {
     guest: model === data.model && data.guest === true,
     next: last && (isToy(last) || last === 'draw' || last === 'trail') ? last : 'fork',
   };
+  if (data.challenge === true && last && isToy(last)) trip.challenge = true;
   return trip;
 }
 export function commit(t: DriveState) {
