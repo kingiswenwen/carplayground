@@ -1,5 +1,6 @@
 import {expect, it} from 'vitest';
-import {NodeIO} from '@gltf-transform/core';
+import {getBounds, NodeIO} from '@gltf-transform/core';
+import {Matrix4, Vector3} from 'three';
 import {ALL_EXTENSIONS} from '@gltf-transform/extensions';
 import {MeshoptDecoder} from 'meshoptimizer';
 import models from '../content/vehicle-models.json';
@@ -50,6 +51,7 @@ it('keeps the window panes, decals, wheel faces and panels that broke during roa
 
 it('keeps graphite spokes distinct from dark rubber and the P1 brake discs in both views', async () => {
   const rims: [string, RegExp][] = [
+    ['CAR48', /^CarTown_Graphite$/], ['CAR178', /^CarTown_Graphite$/],
     ['CAR01', /^material$/], ['CAR09', /^CarTown_Graphite$/], ['CAR205', /^CarTown_Graphite$/], ['CAR212', /^CarTown_Graphite$/],
     ['CAR14', /^glossy_black\.003$/], ['CAR143', /^material$/], ['CAR237', /^Scene_-_Root$/],
   ];
@@ -69,6 +71,38 @@ it('keeps graphite spokes distinct from dark rubber and the P1 brake discs in bo
         expect(disc.getBaseColorFactor()[0]).toBeLessThan(red);
       }
     }
+  }
+});
+
+it('restricts Bronco alloy to the four road wheels and the tailgate spare', async () => {
+  await MeshoptDecoder.ready;
+  const car = vehicleModel('CAR178')!;
+  for (const file of [car.file, car.playFile!]) {
+    const root = (await io.read('public/' + file)).getRoot();
+    const {min, max} = getBounds(root.listScenes()[0]);
+    const center = new Vector3(...min).lerp(new Vector3(...max), .5);
+    const faces = new Set<string>();
+    for (const node of root.listNodes()) {
+      const world = new Matrix4().fromArray(node.getWorldMatrix());
+      for (const part of node.getMesh()?.listPrimitives() ?? []) {
+        if (part.getMaterial()?.getName() !== 'CarTown_Graphite') continue;
+        const pos = part.getAttribute('POSITION')!;
+        for (const i of new Set(part.getIndices()!.getArray()!)) {
+          const point = new Vector3().fromArray(pos.getElement(i, [0, 0, 0]));
+          const {x, y, z} = point.applyMatrix4(world).sub(center).divideScalar(max[2] - min[2]);
+          if (z < -.46) {
+            if (Math.hypot(x, y - .033) > .052) throw Error('Metal on spare tire');
+            faces.add('spare');
+          } else {
+            const front = z > 0;
+            const radius = Math.hypot(z - (front ? .34 : -.281), y + (front ? .11 : .104));
+            if (Math.abs(x) < .17 || radius > .052) throw Error('Metal outside wheel face');
+            faces.add((front ? 'front' : 'rear') + (x < 0 ? 'L' : 'R'));
+          }
+        }
+      }
+    }
+    expect(faces, file).toEqual(new Set(['frontL', 'frontR', 'rearL', 'rearR', 'spare']));
   }
 });
 

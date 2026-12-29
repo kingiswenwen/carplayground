@@ -11,11 +11,11 @@
   },
   {
     "id": "CAR03",
-    "sourceModelSha256": "9f819699efd60a3aa9495994c235a29ad4027cf95abc452bcf57e4c2f1666399",
-    "playSha256": "dd46e73d93492d774696c50d195014a8f68df7e423cc914866c3446ceaeb902b",
+    "sourceModelSha256": "2a4d8554b52a70b8083a942282a795cd2821fe23f26923cc635a270cbac8564e",
+    "playSha256": "b7ebf0719534db7cff88abc468b81d37af40081fb1a201875420a3404f32da6f",
     "inputTriangles": 246786,
     "outputTriangles": 79813,
-    "bytes": 1246868,
+    "bytes": 1269632,
     "targetTriangles": 42000,
     "maxRelativeError": 0.003
   },
@@ -141,11 +141,11 @@
   },
   {
     "id": "CAR48",
-    "sourceModelSha256": "b57b54b0a4f58f0c7fccc454d26c5b4f81f822b69d801fc27a74a08620ad71b8",
-    "playSha256": "6aa0210db50fb583e0ed7c5823df83aac4125015e3c548177db88340d063f4ca",
+    "sourceModelSha256": "0c3109e18f379c0ba35bea7316a9d4f7c69377110481c6c88e0dbbf096f06e9e",
+    "playSha256": "c333ce8e2b694552fa4ff028d873d610dd8d3d9fe29c3da72cca579f61af0b7e",
     "inputTriangles": 234028,
-    "outputTriangles": 75398,
-    "bytes": 820964,
+    "outputTriangles": 80065,
+    "bytes": 870284,
     "targetTriangles": 42000,
     "maxRelativeError": 0.003
   },
@@ -531,11 +531,11 @@
   },
   {
     "id": "CAR178",
-    "sourceModelSha256": "72388739025fd4de5d014ce1c0d6a3012d1591c2b0c607ddae7db75c9bf0d78c",
-    "playSha256": "ab3f94bb7091acccbc34b8a46e3d7a2d8da40289edfbd93317c775f1270fad7b",
+    "sourceModelSha256": "ff1eb390629b7b795b0ca8e8e5623e277a908ff1b3491a45dd0536fe07881b15",
+    "playSha256": "7a0e51dde8a1af693021d621a3fe8cfe23d3b4c33be93117c05f787381bc9968",
     "inputTriangles": 304490,
-    "outputTriangles": 92247,
-    "bytes": 1164956,
+    "outputTriangles": 92429,
+    "bytes": 1168128,
     "targetTriangles": 42000,
     "maxRelativeError": 0.003
   },

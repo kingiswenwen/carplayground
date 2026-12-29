@@ -5,6 +5,9 @@ import * as T from 'three';
 // Linear RGB. Only named surfaces inspected on each source are changed.
 export const refinements = {
  CAR01: 'Separated Revuelto spokes from the rotors and smoothed the side reflections.',
+ CAR03: 'Restored the GT3 RS rear light strip and separated the alloy wheels, brake discs and rubber.',
+ CAR48: 'Reduced mirror glare on the Senna carbon trim and separated the alloy spokes from the tires.',
+ CAR178: 'Isolated the four Bronco rim faces and tailgate spare from the black rubber and trim.',
  CAR07: 'Removed duplicate Jesko bonnet-camera hood instances and balanced the wheel and door finishes.',
  CAR21: 'Separated the Cayman headlamp and rear lenses from the tinted cabin glass and smoothed the doors.',
  CAR163: 'Restored the Golf rear lens color, reduced wheel glare and smoothed the quarter panels.',
@@ -357,6 +360,42 @@ function separateCaymanLenses(doc){
  pane.setIndices(subset(groups.window));
 }
 
+// The Bronco rims, rubber and body trim share a single black material.
+// Work in the source scene, in units of overall length. The spare faces
+// backwards, so its face lies in XY rather than the road wheels' YZ plane.
+function separateBroncoRims(doc,scene){
+ const root=doc.getRoot(),{min,max}=getBounds(scene);
+ const center=new T.Vector3().fromArray(min).lerp(new T.Vector3().fromArray(max),.5);
+ const alloy=doc.createMaterial('CarTown_Graphite').setBaseColorFactor([.084,.098,.117,1])
+  .setMetallicFactor(.68).setRoughnessFactor(.32);
+ for(const node of root.listNodes()){
+  const mesh=node.getMesh();
+  for(const part of mesh?.listPrimitives()??[]){
+   if(part.getMaterial()?.getName()!=='021_Ford_Bronco_Wildtrak_black')continue;
+   const world=new T.Matrix4().fromArray(node.getWorldMatrix());
+   const pos=part.getAttribute('POSITION'),v=new T.Vector3();
+   const face=Array.from({length:pos.getCount()},(_,i)=>{
+    v.fromArray(pos.getElement(i,[])).applyMatrix4(world).sub(center).divideScalar(max[2]-min[2]);
+    if(v.z<-.47)return Math.hypot(v.x,v.y-.0328)<.0502;
+    if(Math.abs(v.x)<.178)return false;
+    const front=v.z>0;
+    return Math.hypot(v.z-(front ? .3402 : -.2814),v.y+(front ? .1099 : .1035))<.0502;
+   });
+   const index=part.getIndices(),tri=index.getArray(),rims=[],trim=[];
+   for(let i=0;i<tri.length;i+=3){
+    const a=tri[i],b=tri[i+1],c=tri[i+2];
+    (face[a]&&face[b]&&face[c]?rims:trim).push(a,b,c);
+   }
+   if(!rims.length)continue;
+   // Keep the shared vertex attributes, but release the old unsplit index buffer.
+   const rimIndices=index.clone().setArray(new tri.constructor(rims));
+   mesh.addPrimitive(part.clone().setMaterial(alloy).setIndices(rimIndices));
+   part.setIndices(index.clone().setArray(new tri.constructor(trim)));
+   if(index.listParents().length===1)index.dispose();
+  }
+ }
+}
+
 export function repairSurfaces(id,doc,scene){
  const root=doc.getRoot();
  switch(id){
@@ -364,6 +403,28 @@ export function repairSurfaces(id,doc,scene){
    finish(root,'material',[.108,.123,.147],.27,.76);
    finish(root,'Brake_rotor',[.52,.55,.58],.44,.58);
    weightNormals(root,'Body',n=>Math.abs(n.y)>.9);
+   break;
+  case 'CAR03':
+   finish(root,'TwiXeR_992_taillight_running.001',[.62,.009,.016],.23,.18);
+   finish(root,'TwiXeR_992_antichrome.002',[.49,.009,.015],.19,.14,.48);
+   finish(root,'TwiXeR_992_wheels_chrome_1',[.135,.155,.18],.28,.7);
+   finish(root,'amdb11_brake.002',[.105,.113,.122],.44,.66);
+   finish(root,'Scene_-_Root.002',[.012,.014,.018],.82,.02);
+   weightNormals(root,'TwiXeR_992_carPaint.003',n=>Math.abs(n.x)>.9);
+   break;
+  case 'CAR48': {
+   const wheel=root.listMeshes().find(m=>m.getName()==='euansenna_wheel1paint_senna_raceparts_0');
+   const rim=wheel?.listPrimitives().find(p=>p.getMaterial()?.getName()==='senna_raceparts');
+   if(!rim)throw Error('Missing Senna rim');
+   rim.setMaterial(doc.createMaterial('CarTown_Graphite').setBaseColorFactor([.13,.147,.17,1])
+    .setMetallicFactor(.74).setRoughnessFactor(.28));
+   finish(root,'a_carbon',[.022,.026,.034],.31,.31);
+   finish(root,'Scene_-_Root.002',[.012,.014,.018],.82,.02);
+   weightNormals(root,'sennapaintmain',n=>Math.abs(n.x)>.9);
+   break;
+  }
+  case 'CAR178':
+   separateBroncoRims(doc,scene);
    break;
   case 'CAR07':
    removeJeskoHoodCopies(root);

@@ -11,8 +11,8 @@
   {
     "id": "CAR03",
     "catalogKey": "porsche/911",
-    "playSha256": "dd46e73d93492d774696c50d195014a8f68df7e423cc914866c3446ceaeb902b",
-    "sha256": "9f819699efd60a3aa9495994c235a29ad4027cf95abc452bcf57e4c2f1666399",
+    "playSha256": "b7ebf0719534db7cff88abc468b81d37af40081fb1a201875420a3404f32da6f",
+    "sha256": "2a4d8554b52a70b8083a942282a795cd2821fe23f26923cc635a270cbac8564e",
     "display": true,
     "photoPage": "https://www.autogespot.de/porsche-992-gt3-rs-mki-weissach-package-2/2026/09/27",
     "note": "圆灯、前盖双风道及天鹅颈尾翼对应992 GT3 RS"
@@ -209,8 +209,8 @@
   {
     "id": "CAR48",
     "catalogKey": "mclaren/senna",
-    "playSha256": "6aa0210db50fb583e0ed7c5823df83aac4125015e3c548177db88340d063f4ca",
-    "sha256": "b57b54b0a4f58f0c7fccc454d26c5b4f81f822b69d801fc27a74a08620ad71b8",
+    "playSha256": "c333ce8e2b694552fa4ff028d873d610dd8d3d9fe29c3da72cca579f61af0b7e",
+    "sha256": "0c3109e18f379c0ba35bea7316a9d4f7c69377110481c6c88e0dbbf096f06e9e",
     "display": true,
     "photoPage": "https://www.autogespot.com/mclaren-senna/2026/03/29",
     "note": "双层车鼻、门下透明区轮廓、超高后翼与Senna相符"
@@ -560,8 +560,8 @@
   {
     "id": "CAR178",
     "catalogKey": "ford/bronco",
-    "playSha256": "ab3f94bb7091acccbc34b8a46e3d7a2d8da40289edfbd93317c775f1270fad7b",
-    "sha256": "72388739025fd4de5d014ce1c0d6a3012d1591c2b0c607ddae7db75c9bf0d78c",
+    "playSha256": "7a0e51dde8a1af693021d621a3fe8cfe23d3b4c33be93117c05f787381bc9968",
+    "sha256": "ff1eb390629b7b795b0ca8e8e5623e277a908ff1b3491a45dd0536fe07881b15",
     "display": true,
     "photoPage": "https://www.edmunds.com/ford/bronco/2021/long-term-road-test/",
     "note": "圆灯横格栅、黑色硬顶、四门方车身及外挂备胎对应"

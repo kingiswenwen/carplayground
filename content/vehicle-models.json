@@ -34,8 +34,8 @@
   {
     "id": "CAR03",
     "file": "media/models/car03.glb",
-    "bytes": 4935900,
-    "sha256": "9f819699efd60a3aa9495994c235a29ad4027cf95abc452bcf57e4c2f1666399",
+    "bytes": 4939076,
+    "sha256": "2a4d8554b52a70b8083a942282a795cd2821fe23f26923cc635a270cbac8564e",
     "color": "#17a26a",
     "rotationY": 1.5707963267948966,
     "paintMaterials": [
@@ -52,13 +52,13 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/2d18dfd9db96bbf0d9cffa949deaf7f571388cbf/assets/porsche-gt3-rs.glb",
-      "modifications": "Mirror optimized mesh topology and meshopt compression. App uniformly scales, positions and recolors specified paint materials; original proportions retained. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Mirror optimized mesh topology and meshopt compression. App uniformly scales, positions and recolors specified paint materials; original proportions retained. Calibrated PBR finishes and light response for the studio and road views. Restored the GT3 RS rear light strip and separated the alloy wheels, brake discs and rubber."
     },
     "excludedNodes": [],
     "recalculateNormals": false,
     "playFile": "media/models/play/car03.glb",
-    "playBytes": 1246868,
-    "playSha256": "dd46e73d93492d774696c50d195014a8f68df7e423cc914866c3446ceaeb902b",
+    "playBytes": 1269632,
+    "playSha256": "b7ebf0719534db7cff88abc468b81d37af40081fb1a201875420a3404f32da6f",
     "catalogKey": "porsche/911",
     "preservePaint": true
   },
@@ -418,8 +418,8 @@
   {
     "id": "CAR48",
     "file": "media/models/car48.glb",
-    "bytes": 2037044,
-    "sha256": "b57b54b0a4f58f0c7fccc454d26c5b4f81f822b69d801fc27a74a08620ad71b8",
+    "bytes": 2037188,
+    "sha256": "0c3109e18f379c0ba35bea7316a9d4f7c69377110481c6c88e0dbbf096f06e9e",
     "color": "#2455c4",
     "rotationY": 0,
     "paintMaterials": [
@@ -437,13 +437,13 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/2d18dfd9db96bbf0d9cffa949deaf7f571388cbf/assets/mclaren-senna.glb",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views. Reduced mirror glare on the Senna carbon trim and separated the alloy spokes from the tires."
     },
     "preservePaint": true,
     "catalogKey": "mclaren/senna",
     "playFile": "media/models/play/car48.glb",
-    "playBytes": 820964,
-    "playSha256": "6aa0210db50fb583e0ed7c5823df83aac4125015e3c548177db88340d063f4ca"
+    "playBytes": 870284,
+    "playSha256": "c333ce8e2b694552fa4ff028d873d610dd8d3d9fe29c3da72cca579f61af0b7e"
   },
   {
     "id": "CAR56",
@@ -1556,8 +1556,8 @@
   {
     "id": "CAR178",
     "file": "media/models/car178.glb",
-    "bytes": 2848176,
-    "sha256": "72388739025fd4de5d014ce1c0d6a3012d1591c2b0c607ddae7db75c9bf0d78c",
+    "bytes": 2963244,
+    "sha256": "ff1eb390629b7b795b0ca8e8e5623e277a908ff1b3491a45dd0536fe07881b15",
     "preservePaint": true,
     "color": "#ca7130",
     "rotationY": 0,
@@ -1575,12 +1575,12 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/2d18dfd9db96bbf0d9cffa949deaf7f571388cbf/assets/ford-bronco.glb",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views. Isolated the four Bronco rim faces and tailgate spare from the black rubber and trim."
     },
     "catalogKey": "ford/bronco",
     "playFile": "media/models/play/car178.glb",
-    "playBytes": 1164956,
-    "playSha256": "ab3f94bb7091acccbc34b8a46e3d7a2d8da40289edfbd93317c775f1270fad7b"
+    "playBytes": 1168128,
+    "playSha256": "7a0e51dde8a1af693021d621a3fe8cfe23d3b4c33be93117c05f787381bc9968"
   },
   {
     "id": "CAR181",
