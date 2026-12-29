@@ -8,6 +8,19 @@ import {makeDirt, type DirtState} from './stains';
 import {type Gesture, World, shortAngle, type Pose, type Screen} from './world';
 import {clearMotion} from './routines';
 
+const washTasks = [
+  {step: 0, tool: 1, message: '用花洒淋湿全车'},
+  {step: 1, tool: 0, message: '用海绵擦出泡泡'},
+  {step: 2, tool: 1, message: '用花洒冲掉泡泡'},
+  {step: 3, tool: -1, message: '点毛巾擦干小车'},
+] as const;
+
+// Advance the whole car together. The least-washed mark dictates the next
+// step after a tap, partial stroke or reload.
+function washTask(stages: readonly DirtState[]) {
+  return washTasks[Math.min(...stages)];
+}
+
 export async function wash(w: World) {
   const {k, scene} = w;
   const bay = bathhouse(w);
@@ -169,15 +182,25 @@ export async function wash(w: World) {
   };
   const refresh = () => {
     const count = clean();
+    const task = w.challenge ? washTask(stages) : undefined;
+    if (task) {
+      w.cb.mission(`${task.step + 1} / 4　${task.message}`);
+      w.data.step = task.step;
+    }
     // Four visible groups correspond to the four panels a tap can wash.
     w.clues(
       ...[0, 3, 6, 9].map((i) => {
         const states = stages.slice(i, i + 3),
           clear = states.every((n) => n === 3);
+        if (task && task.step < 3) {
+          const done = states.every(n => n > task.step);
+          return clue(task.step === 1 ? 'soap' : task.step === 2 ? 'shine' : 'waterDrop',
+            done, !done && states.some(n => n > task.step));
+        }
         return clue(clear ? 'shine' : states.includes(2) ? 'soap' : 'waterDrop', clear, states.includes(1));
       }),
     );
-    w.trip.mud = 1 - count / 12;
+    if (!w.challenge) w.trip.mud = 1 - count / 12;
     Object.assign(w.data, {
       wet: wet(),
       foam: soap(),
@@ -196,12 +219,17 @@ export async function wash(w: World) {
   };
   function dab(i: number, tool: number) {
     if (i < 0 || tool < 0 || stages[i] === 3) return;
+    if (w.challenge) {
+      const task = washTask(stages);
+      if (tool !== task.tool || stages[i] !== task.step) return;
+    }
     if (!mud.apply(i, tool === 0)) return;
     w.remember(tool === 0 ? 'soapFirst' : 'wetFirst');
-    w.cb.coach(tool === 0 ? 'soap' : stages[i] === 1 ? 'waterOnly' : clean() >= 9 ? 'washBack' : 'rinse');
+    if (!w.challenge)
+      w.cb.coach(tool === 0 ? 'soap' : stages[i] === 1 ? 'waterOnly' : clean() >= 9 ? 'washBack' : 'rinse');
     spritz(car.group.localToWorld(mud.contacts[i].clone()), tool === 0);
     if (tool === 0) w.say('揉出泡沫了');
-    else if (stages[i] === 1) w.say('泥打湿了，试试海绵');
+    else if (stages[i] === 1) w.say(w.challenge ? '这块泥湿了' : '泥打湿了，试试海绵');
     else w.say('露出车漆了');
     w.cb.ring(tool === 0 ? 'rub' : 'water');
     refresh();
@@ -234,7 +262,9 @@ export async function wash(w: World) {
   const nearest = (q: Screen) => {
     let d = Infinity,
       n = -1;
+    const step = w.challenge ? washTask(stages).step : undefined;
     for (let i = 0; i < 12; i++) {
+      if (step !== undefined && stages[i] !== step) continue;
       if (!exposed(i) || stages[i] === 3 || (selected === 0 && stages[i] === 2)) continue;
       const p = w.screen(mud.marks[i].origin);
       const rad = Math.hypot(q.x - p.x, q.y - p.y);
@@ -281,8 +311,8 @@ export async function wash(w: World) {
     w.invalidate(true);
   }
   let pendingPass = 0;
-  // One visit can use four sponge strokes and four rinses. Continue from
-  // the actual surface state when each stroke finishes, even on slow frames.
+  // The challenge adds four soaking strokes to the eight original ones.
+  // Recheck the actual surface when each stroke finishes, even on slow frames.
   const queuedTools: number[] = [];
   const release = () => {
     queuedTools.length = 0;
@@ -312,6 +342,12 @@ export async function wash(w: World) {
   const choose = (tool: number) => {
     selected = tool;
     last = tool;
+    const task = w.challenge ? washTask(stages) : undefined;
+    if (task && task.tool !== tool) {
+      w.say(task.message);
+      w.cb.ring('stop');
+      return;
+    }
     // Four short strokes follow the body panels, starting with the visible door.
     const passes = [
       [0, 1, 2],
@@ -319,8 +355,9 @@ export async function wash(w: World) {
       [6, 7, 8],
       [9, 10, 11],
     ];
-    const action =
-      tool === 0
+    const action = task
+      ? passes.map(a => a.filter(i => stages[i] === task.step))
+      : tool === 0
         ? passes.map((a) => a.filter((i) => stages[i] < 2))
         : passes.map((a) => a.filter((i) => stages[i] === 2));
     const next =
@@ -372,7 +409,7 @@ export async function wash(w: World) {
         if (held === i) release();
       },
       tap: () => {
-        if (held !== -1 || w.finished || clean() === 12 || queuedTools.length >= 7) return;
+        if (held !== -1 || w.finished || clean() === 12 || queuedTools.length >= (w.challenge ? 11 : 7)) return;
         queuedTools.push(i);
         continueWashing();
       },
@@ -418,6 +455,7 @@ export async function wash(w: World) {
       w.moved();
     } else scrubAt(e.p);
   };
+  const nextTool = (i: number) => w.challenge ? washTask(stages).tool : stages[i] === 2 ? 1 : 0;
   const releaseBody = (e: Gesture, cancel: boolean) => {
     const finger = selected;
     release();
@@ -425,7 +463,7 @@ export async function wash(w: World) {
     if (w.finished) return;
     const choice = nearest(e.p);
     if (finger < 0 && choice.n >= 0 && choice.d < Math.min(w.width, w.height) * 0.185) {
-      direct(choice.n, stages[choice.n] === 2 ? 1 : 0);
+      direct(choice.n, nextTool(choice.n));
       return;
     }
     if (choice.n >= 0 && choice.d < 0.16 * w.width) direct(choice.n, finger);
@@ -451,20 +489,19 @@ export async function wash(w: World) {
       enabled: () => stages[i] !== 3,
       hit: () => false,
       radius: 0,
-      tap: () => direct(i, selected >= 0 ? selected : stages[i] === 2 ? 1 : 0),
+      tap: () => direct(i, selected >= 0 ? selected : nextTool(i)),
     });
   });
   w.floorTap = () => {
     release();
     selected = -1;
   };
-  w.hint = () =>
-    clean() === 12 || w.finished ? undefined
-      : soap() + clean() === 12
-        ? 'shower'
-        : selected === 0
-          ? 'mud' + stages.findIndex((n) => n < 2)
-          : 'sponge';
+  w.hint = () => {
+    if (w.finished || clean() === 12) return;
+    if (w.challenge) return washTask(stages).tool === 1 ? 'shower' : 'sponge';
+    if (soap() + clean() === 12) return 'shower';
+    return selected === 0 ? 'mud' + stages.findIndex(n => n < 2) : 'sponge';
+  };
   w.captureState = () => ({rotation: Math.atan2(sin(rotation), cos(rotation)), dirt: [...stages], rinsed: clean() === 12});
   w.cameraPose = (): Pose => {
     // Keep the tool docks still from the first interactive frame.
@@ -481,6 +518,7 @@ export async function wash(w: World) {
   };
   refresh();
   if (w.finished) {w.data.dry = true; w.cb.coach('washFinish');}
+  else if (w.challenge) w.cb.coach('wash');
   else if (soap()) w.cb.coach('soap');
   else if (wet()) w.cb.coach('waterOnly');
   else if (clean()) w.cb.coach('washBack');

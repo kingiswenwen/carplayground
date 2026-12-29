@@ -1,0 +1,35 @@
+import {expect, test} from '@playwright/test';
+import {action, scene, state} from './valley-flows';
+
+test.use({hasTouch: true, reducedMotion:'reduce', viewport:{width:402,height:874}});
+test('三个年龄区独立选关，思考题答错可重试，刷新后保留板块和答题进度', async ({page}) => {
+  test.setTimeout(210000);
+  await page.goto('/#/explore/atlas?car=CAR10');
+  await scene(page, 'atlas');
+  await state(page, {region:'bay'});
+  await expect(action(page, 'visit-H03')).toBeVisible();
+  await page.locator('.town-regions [data-region=port]').tap();
+  await state(page, {region:'port'});
+  await expect(action(page, 'visit-C02')).toBeVisible();
+  await expect(action(page, 'visit-H03')).toHaveCount(0);
+  await page.locator('.town-regions [data-region=isle]').tap();
+  await state(page, {region:'isle'});
+  await expect(action(page, 'visit-S01')).toBeVisible();
+  await page.locator('.town-think').tap();
+  await action(page, 'visit-S01').tap();
+  const choices = page.locator('.think-answers button');
+  await expect(choices).toHaveCount(3);
+  await choices.filter({hasNotText:'只改拉的距离'}).first().tap();
+  await expect(page.locator('[data-selected=retry]')).toBeVisible();
+  await choices.filter({hasText:'只改拉的距离'}).tap();
+  await page.getByRole('button', {name:'继续', exact:true}).tap();
+  await expect(page.locator('.town-think')).toContainText('1/10');
+  await page.goto('/#/explore/atlas?car=CAR10');
+  await page.reload();
+  await scene(page, 'atlas');
+  await state(page, {region:'isle'});
+  await expect(page.locator('.town-think')).toContainText('1/10');
+  await expect(action(page, 'visit-S01').locator('.map-flag')).toHaveCount(0);
+  await action(page, 'visit-S01').tap();
+  await expect(await scene(page, 'S01')).toHaveAttribute('data-model','CAR10');
+});

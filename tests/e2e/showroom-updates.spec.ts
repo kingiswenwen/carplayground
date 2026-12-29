@@ -54,12 +54,12 @@ test('手机展厅仅显示立体车，能自定义换色和就地展开对应�
  await expect(canvas).toHaveAttribute('data-paint','#ffffff');
  await paints.getByRole('button',{name:'还原原色',exact:true}).click();
  await expect(canvas).toHaveAttribute('data-paint','original');
- await page.getByRole('button',{name:/选择.*Chiron Profilée/}).click();
+ await page.getByRole('button',{name:/选择.*Jesko Attack/}).click();
  await expect(details).toHaveAttribute('aria-expanded','false');
  await details.click();
- await expect(profile).toContainText('布加迪 Chiron Profilée');
- await expect(profile).toContainText('只造了一辆');
- await expect(profile.getByRole('link',{name:'查看车型资料'})).toHaveAttribute('href',/bugatti\.com.*chiron-profilee/);
+ await expect(profile).toContainText('科尼赛克 Jesko Attack');
+ await expect(profile).toContainText('大尾翼');
+ await expect(profile.getByRole('link',{name:'查看车型资料'})).toHaveAttribute('href',/koenigsegg\.com.*jesko-attack/);
  await expect(page).toHaveURL(/#\/cars$/);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
@@ -153,7 +153,7 @@ test('更换车型后播放对应的全名音频，无需浏览器语音',async(
   };
  });
  const listen=page.getByRole('button',{name:'听车名',exact:true});
- for(const id of ['CAR05','CAR09','CAR201']){
+ for(const id of ['CAR10','CAR09','CAR201']){
   const car=content.cars.find(car=>car.id===id)!;
   await page.getByRole('searchbox',{name:'查找车型或品牌'}).fill(car.model);
   await page.getByRole('button',{name:`选择 ${car.name}，有独立立体模型`,exact:true}).click();
@@ -171,10 +171,10 @@ test('自定义品牌和发源地面板可以搜索、键盘选择和退出 @smo
  await page.setViewportSize({width:390,height:844});await page.goto('/#/cars');
  await expect(page.locator('.garage-filters select')).toHaveCount(0);
  const brand=page.getByRole('combobox',{name:'按汽车品牌筛选'});await brand.click();
- await page.getByRole('searchbox',{name:'搜索品牌',exact:true}).fill('Ferrari');
+ await page.getByRole('searchbox',{name:'搜索品牌',exact:true}).fill('Lamborghini');
  await page.getByRole('searchbox',{name:'搜索品牌',exact:true}).press('ArrowDown');
- await page.getByRole('option',{name:'法拉利',exact:true}).press('Enter');
- await expect(brand).toContainText('法拉利');await expect(brand).toBeFocused();
+ await page.getByRole('option',{name:'兰博基尼',exact:true}).press('Enter');
+ await expect(brand).toContainText('兰博基尼');await expect(brand).toBeFocused();
  await page.getByRole('combobox',{name:'按品牌发源地筛选'}).click();
  await page.getByRole('searchbox',{name:'搜索品牌发源地'}).fill('意大利');
  await page.getByRole('option',{name:'意大利',exact:true}).click();
@@ -186,7 +186,7 @@ test('自定义品牌和发源地面板可以搜索、键盘选择和退出 @smo
 test('慢速换车先清除旧帧，快速切换后只显示最后选中的车型 @smoke',async({page})=>{
  test.setTimeout(90000);
  let release!:()=>void;const pending=new Promise<void>(resolve=>{release=resolve;});
- const pattern=/\/(?:models\/car0[35]\.glb[^/?]*|rendered-cars\/car05-front-left\.webp)(?:\?|$)/;
+ const pattern=/\/(?:models\/car0[37]\.glb[^/?]*|rendered-cars\/car07-front-left\.webp)(?:\?|$)/;
  await page.route(pattern,async route=>{await pending;await route.continue().catch(()=>{});});
  try{
   await page.goto('/#/cars');
@@ -198,13 +198,13 @@ test('慢速换车先清除旧帧，快速切换后只显示最后选中的车�
   await expect.poll(()=>poster.evaluate(img=>(img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
   await expect(page.locator('.vehicle-webgl')).toBeHidden();
   await expect(page.locator('.model-paints')).toHaveCount(0);
-  await page.getByRole('button',{name:/选择.*Chiron Profil/}).click();
-  await expect(poster).toHaveAttribute('src',/car05-front-left\.webp/);
+  await page.getByRole('button',{name:/选择.*Jesko Attack/}).click();
+  await expect(poster).toHaveAttribute('src',/car07-front-left\.webp/);
   // The new image must not retain the previous decoded bitmap while loading.
   expect(await poster.evaluate(img=>(img as HTMLImageElement).naturalWidth)).toBe(0);
   await expect(page.locator('.vehicle-webgl')).toBeHidden();
   release();await page.unroute(pattern);
-  await expect(page.locator('.vehicle-webgl[data-ready=true]')).toHaveAttribute('data-car','CAR05',{timeout:45000});
+  await expect(page.locator('.vehicle-webgl[data-ready=true]')).toHaveAttribute('data-car','CAR07',{timeout:45000});
   await expect(poster).toHaveCount(0);
  }finally{release();}
 });
@@ -257,9 +257,9 @@ for (let offset = 0; offset < Math.max(1, paintCars.length); offset += 24) {
  });
 }
 
-test('分离车漆和贴图车身能真实显示三种漆面并还原原色',async({page})=>{
+test('多款车身能真实显示三种漆面并还原原色',async({page})=>{
  test.setTimeout(90000);await page.setViewportSize({width:960,height:820});
- for(const id of ['CAR01','CAR201','CAR219']){
+ for(const id of ['CAR01','CAR201','CAR213']){
   await page.goto(`/#/cars/${id}`);const canvas=page.locator('.vehicle-webgl[data-ready=true]');
   await expect(canvas).toHaveAttribute('data-car',id,{timeout:45000});
   await page.getByRole('button',{name:'进入摄影棚'}).click();

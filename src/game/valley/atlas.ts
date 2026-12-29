@@ -1,7 +1,7 @@
 import * as T from 'three';
 import {audio} from '../../services/audio';
 import {symbolPreview} from '../../visual/play-symbols';
-import {loadValue} from './trip';
+import {captions, earned, mapRegion, type Region} from './regions';
 import {World} from './world';
 import {group, cos, sin, PI, ivory, lagoon, scarlet, gold, fir, workshop, type Kit} from './kit';
 import {badge, flag, friend} from './friends';
@@ -40,20 +40,7 @@ const pictograms: Record<ToyId, string> = {
   A02:'palette', A01:'star', C01:'flower',
 };
 type Place = LocationId | 'books' | 'back';
-const overview: Place[] = [
-  'creek',
-  'M01',
-  'H03',
-  'L02',
-  'T01',
-  'S01',
-  'S02',
-  'E03',
-  'E02',
-  'A02',
-  'trail',
-  'books',
-];
+const overview = (region: Region): Place[] => [...region.stops, 'trail', 'books'];
 export function areaHref(name: string, model: string) {
   return href('atlas', model) + '&area=' + name;
 }
@@ -295,7 +282,7 @@ export function miniature(
 // Keep one set of overview meshes for quick returns. Each visit gets its own
 // input handlers, camera and animations. World.dispose releases GPU allocations.
 type Display = {base: T.Group; model: T.Group};
-let overviewModels: Display[] | undefined;
+let overviewModels: {region: Region; models: Display[]} | undefined;
 let expiry: ReturnType<typeof setTimeout> | undefined;
 function forgetOverview() {
   overviewModels = undefined;
@@ -317,6 +304,8 @@ export function prepareOverview() {
   let stopped = false;
   let idle: number | undefined;
   let kit: Kit | undefined;
+  const region = mapRegion(new URLSearchParams());
+  const places = overview(region);
   const models: Display[] = [];
   const stop = () => {
     stopped = true;
@@ -324,7 +313,7 @@ export function prepareOverview() {
     kit?.dispose(kit.pickup);
     kit = undefined;
     if (models.length && !overviewModels) {
-      overviewModels = models;
+      overviewModels = {region, models};
       expiry = setTimeout(forgetOverview, 20000);
     }
   };
@@ -332,12 +321,12 @@ export function prepareOverview() {
     if (!kit || stopped || document.hidden) return stop();
     const i = models.length;
     try {
-      models.push(display(kit, overview[i], i, false, false));
+      models.push(display(kit, places[i], i, false, false));
     } catch {
       // Normal map entry can retry the unprepared islands.
       return stop();
     }
-    if (models.length === overview.length) stop();
+    if (models.length === places.length) stop();
     else idle = requestIdleCallback(next);
   }
   void workshop(false, true).then(result => {
@@ -351,7 +340,9 @@ export function prepareOverview() {
 export async function atlas(w: World) {
   const [path, q = ''] = location.hash.split('?');
   const district = getTownPlace(path.split('/')[2] || '');
-  const choice = new URLSearchParams(q).get('area') || '';
+  const params = new URLSearchParams(q);
+  const choice = params.get('area') || '';
+  const region = mapRegion(params);
   const station = Object.hasOwn(byStation, choice) ? (choice as Station) : undefined;
   const books = choice === 'shelf';
   const detail = !!district || !!station;
@@ -360,12 +351,12 @@ export async function atlas(w: World) {
     ? [...district.activities, ...(district.id === 'studio' ? ['books' as const] : []), 'back']
     : station
       ? [...byStation[station], 'back']
-      : overview;
+      : overview(region);
   const n = list.length;
   const {k, scene} = w;
   const little = group(scene);
   const reusable = !books && !detail && !w.r.recovery;
-  const previous = reusable ? overviewModels : undefined;
+  const previous = reusable && overviewModels?.region === region ? overviewModels.models : undefined;
   if (reusable || w.r.recovery) {
     clearTimeout(expiry);
     forgetOverview();
@@ -414,11 +405,14 @@ export async function atlas(w: World) {
         k.put(front, new T.PlaneGeometry(2.761, 2.154), paint, 0, 0, 0.359);
       }
     }
-    const caption = books ? storyBooks[i].title : !detail ? [
-      '开合桥', '停车', '洗车', '救援', '装轮胎', '坡道',
-      '探照灯', '过马路', '野餐', '画画', '兜风', '绘本',
-    ][i] : id === 'back' ? '返回' : spoken(id);
+    const caption = books ? storyBooks[i].title : id === 'back' ? '返回'
+      : id === 'trail' ? '兜风' : id === 'books' ? '绘本'
+      : !detail && isToy(id) ? captions[id] : spoken(id);
     const trigger = () => {
+      if (!books && isToy(id)) {
+        w.cb.visit(id);
+        return;
+      }
       if (!books && !detail) audio.island(id, caption);
       else audio.label(caption);
       if (books) {
@@ -433,10 +427,6 @@ export async function atlas(w: World) {
         w.go('atlas');
         return;
       }
-      if (isToy(id) && !detail && byStation[tickets[id].station].length > 1) {
-        window.location.hash = areaHref(tickets[id].station, w.trip.model);
-        return;
-      }
       w.go(id);
     };
     const marker = w.bind({
@@ -447,6 +437,7 @@ export async function atlas(w: World) {
       tap: trigger,
     });
     marker.button.dataset.caption = caption;
+    if (!books && isToy(id)) marker.button.dataset.puzzle = earned(id, w.trip.model, 'think') ? 'done' : 'new';
     if (books) marker.button.classList.add('shelf-book');
     if (detail && isToy(id)) {
       const picture = document.createElement('img');
@@ -455,13 +446,12 @@ export async function atlas(w: World) {
       picture.src = symbolPreview(pictograms[id]);
       marker.button.append(picture);
     }
-    const groupIds = !detail && isToy(id) ? byStation[tickets[id].station] : [id];
-    if (!books && groupIds.some(place => loadValue('flag/' + place, false) ||
-        loadValue<{solved?: boolean}>('places/' + place + '/town/' + w.trip.model, {})?.solved)) {
+    if (!books && isToy(id) && earned(id, w.trip.model)) {
+      const bonus = earned(id, w.trip.model, 'challenge');
       const flag = document.createElement('span');
-      flag.className = 'map-flag';
+      flag.className = 'map-flag' + (bonus ? ' bonus' : '');
       flag.setAttribute('aria-hidden','true');
-      marker.button.setAttribute('aria-description', '已玩过');
+      marker.button.setAttribute('aria-description', bonus ? '已完成新挑战' : '已通关，点开选新挑战');
       marker.button.append(flag);
     }
     if (marker.button.dataset.caption) {
@@ -474,10 +464,10 @@ export async function atlas(w: World) {
   });
   if (reusable) w.hooks.push(() => {
     if (w.gpu.getContext().isContextLost()) return;
-    overviewModels = entries;
+    overviewModels = {region, models: entries};
     expiry = setTimeout(forgetOverview, 20000);
   });
-  harbourMap(w, entries, detail, books);
+  harbourMap(w, entries, detail, books, detail || books ? 'bay' : region.id);
   w.hint = () => (books ? undefined : 'visit-' + entries[Math.floor(w.time / 8) % n].id);
-  Object.assign(w.data, {area: books ? 'shelf' : (district?.id ?? station ?? 'town'), places: list});
+  Object.assign(w.data, {area: books ? 'shelf' : (district?.id ?? station ?? 'town'), region: region.id, places: list});
 }

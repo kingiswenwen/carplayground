@@ -1,10 +1,12 @@
 import reviews from '../content/vehicle-review.json';
-import {approvedIds,approvedModel} from '../content/showroom.mjs';
+import {approvedIds,approvedModel,visibleAsset} from '../content/showroom.mjs';
 import {releaseSchema} from '../src/domain/content-schema';
-import {describe,it,expect} from 'vitest';
+import {describe,it,expect,vi} from 'vitest';
 import {content,getCar,historicalCarIds,selectableCarIds,getDisplayCar} from '../src/domain/content';
 import identities from '../content/vehicle-identities.json';
-import {vehicleModels} from '../src/domain/vehicle-models';
+import {vehicleModels, savedModelCredit} from '../src/domain/vehicle-models';
+import {activeCar} from '../src/domain/active-car';
+import {key, readTrip} from '../src/game/valley/trip';
 describe('production model catalogue identity',()=>{
  it('retains only independently modeled vehicles and excludes retired families from every selectable activity',()=>{
   const removed = new Set([
@@ -13,7 +15,15 @@ describe('production model catalogue identity',()=>{
    ...reviews.filter(row=>!row.display).map(row=>row.id),
    ...identities.retired.filter(row=>row.reason.startsWith('quality-')).map(row=>row.id)
   ]);
-  expect(content.cars).toHaveLength(68);
+  expect(reviews).toHaveLength(200);
+  expect(content.cars.map(c=>c.id)).toEqual([
+    'CAR01','CAR03','CAR07','CAR09','CAR10','CAR14','CAR21','CAR24',
+    'CAR48','CAR66','CAR100','CAR105','CAR143','CAR163','CAR178','CAR181',
+    'CAR201','CAR205','CAR212','CAR213','CAR228','CAR237','CAR256','CAR340',
+  ]);
+  expect(content.assets.every(asset=>visibleAsset(asset.id)&&visibleAsset(asset.path))).toBe(true);
+  expect(Object.keys(content.speech).every(visibleAsset)).toBe(true);
+  expect(content.activities.every(a=>a.carIds.length===content.cars.length)).toBe(true);
   expect(new Set(content.cars.map(c=>c.id))).toEqual(new Set(vehicleModels.map(m=>m.id)));
   for(const id of removed){
    expect(historicalCarIds).toContain(id);
@@ -31,10 +41,22 @@ describe('production model catalogue identity',()=>{
  it('rejects renamed copies with another id and prevents model family reclassification',()=>{
   for(const field of ['id','model','catalogKey','productionStatus','reference'] as const){const changed=structuredClone(content);Reflect.set(changed.cars[1],field,field==='id'?'CAR999':field==='productionStatus'?'concept':changed.cars[0][field]);expect(releaseSchema.safeParse(changed).success,field).toBe(false);}
  });
- it('collapses active favorite aliases and skips retired families',()=>{expect(selectableCarIds(['CAR32','CAR33','CAR35','CAR72','CAR78','CAR103'])).toEqual(['CAR32','CAR108']);});
+ it('collapses active favorite aliases and skips retired families',()=>{expect(selectableCarIds(['CAR03','CAR51','CAR49','CAR32','CAR33','CAR35','CAR72','CAR78','CAR103'])).toEqual(['CAR03','CAR48']);});
+ it('keeps the saved trip destination and original photo attribution when a selected car leaves the gallery',()=>{
+  const original = JSON.stringify({model:'CAR216',guest:true,mud:1,next:'H03'});
+  const getItem = (name:string) => name===key+'/trip' ? original : name==='carplayground-active-car-v1' ? 'CAR216' : null;
+  vi.stubGlobal('localStorage',{getItem});
+  try {
+   expect(activeCar()).toBe('CAR01');
+   expect(readTrip()).toMatchObject({model:'pickup',guest:false,mud:0,next:'H03'});
+   expect(readTrip('CAR216')).toEqual(readTrip());
+   expect(readTrip('CAR213')).toMatchObject({model:'CAR213',guest:false,mud:0,next:'H03'});
+   expect(savedModelCredit('CAR216')?.author).toBeTruthy();
+  } finally { vi.unstubAllGlobals(); }
+ });
  it('retires the 720S and 750S without assigning their identities to another vehicle',()=>{for(const id of ['CAR04','CAR46']){expect(vehicleModels.some(m=>m.id===id)).toBe(false);expect(getCar(id)).toBeUndefined();}});
  it('keeps old duplicate links in the original family while removing concepts from selection',()=>{
-  expect(getCar('CAR33')?.id).toBe('CAR32');expect(getCar('CAR103')?.id).toBe('CAR108');expect(getCar('CAR78')).toBeUndefined();expect(getCar('CAR35')).toBeUndefined();expect(getCar('CAR134')).toBeUndefined();
+  expect(getCar('CAR51')?.id).toBe('CAR03');expect(getCar('CAR33')).toBeUndefined();expect(getCar('CAR103')).toBeUndefined();expect(getCar('CAR78')).toBeUndefined();expect(getCar('CAR35')).toBeUndefined();expect(getCar('CAR134')).toBeUndefined();
   for(const row of identities.retired){expect(historicalCarIds).toContain(row.id);expect(content.cars.some(c=>c.id===row.id)).toBe(false);if(row.replacement)expect(getCar(row.id)?.id).toBe(approvedIds.has(row.replacement)?row.replacement:undefined);}
  });
 });

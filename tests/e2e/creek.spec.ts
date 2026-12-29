@@ -29,10 +29,10 @@ async function point(stage: Locator, x: number, y: number) {
 test.describe('溪谷触摸', () => {
   test.use({viewport:{width:320,height:720}, hasTouch:true, reducedMotion:'reduce'});
   test('新车第一次点泥坑只走一趟，停在手指下不会触发第二次点击',async({page})=>{
-    await page.addInitScript(() => localStorage.setItem('carplayground-active-car-v1', 'CAR217'));
+    await page.addInitScript(() => localStorage.setItem('carplayground-active-car-v1', 'CAR181'));
     await page.goto('/?classic=1#/explore');
     const mat = page.locator('.mat-field');
-    await expect(mat.locator('.mat-car image')).toHaveAttribute('href',/car217/i);
+    await expect(mat.locator('.mat-car image')).toHaveAttribute('href',/car181/i);
     await toyButton(page,'开进泥坑').tap();
     await expect(mat).toHaveAttribute('data-muddy','true');
     await toyButton(page,'开去冲水').tap();

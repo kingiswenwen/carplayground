@@ -276,7 +276,7 @@ export async function art(w: World) {
         ring(target, 0, 0, 0, 0.63, 0.066, finish(0x155767), PI / 2);
         const star = badge(k, target, 0, 0.03, 0, 'star', gold, 0.84);
         star.rotation.x = -PI / 2;
-        return {u, v, star};
+        return {u, v, star, target};
       })
     : [];
   let reached = 0,
@@ -295,16 +295,28 @@ export async function art(w: World) {
       reached = hits.filter(Boolean).length;
       w.clues(...hits.map((hit) => clue('flag', hit)));
       w.cb.coach(reached === 2 ? 'pointsDone' : reached ? 'missedPoint' : 'makeRoad');
+      if (w.challenge)
+        w.cb.mission(['推车，让轮印穿过两个圈', '还差一个圈，接着画', '连好两个圈了，点相机保存'][reached]);
     } else {
       const run = pattern(entries);
-      const ordered = entries.slice(-Math.min(run.length, 4));
-      repeated = entries.some(
+      const end = entries.findIndex(
         (_, i) =>
           i >= 3 &&
           entries[i].shape === entries[i - 2].shape &&
           entries[i - 1].shape === entries[i - 3].shape &&
           entries[i].shape !== entries[i - 1].shape,
       );
+      repeated = end >= 0;
+      const ordered = w.challenge && repeated
+        ? entries.slice(end - 3, end + 1)
+        : entries.slice(-Math.min(run.length, 4));
+      if (w.challenge)
+        w.cb.mission(
+          repeated ? '花边接好了，点相机保存'
+            : run.length === 3 ? '再盖一次第二种图案'
+              : run.length === 2 ? '再按同样的顺序盖两下'
+                : run.length === 1 ? '换一种图案，接着盖' : '选两种印章，轮流盖四下',
+        );
       w.clues(
         ...Array.from({length: 4}, (_, i) => {
           const icon = ordered[i]?.shape;
@@ -463,6 +475,25 @@ export async function art(w: World) {
     },
     key: keyMove,
   });
+  // A tap and a keyboard activation follow the same continuous path as a drag.
+  // The marks, not the button press, decide whether the tyre crossed the ring.
+  if (w.challenge) waypoint.forEach(({u, v, target, star}, i) => {
+    const visit = () => paintTo(vec(u, thickness, v), true);
+    w.bind({
+      id: 'circle' + i,
+      label: '推车穿过第' + (i + 1) + '个圈',
+      object: target,
+      enabled: () => !star.visible,
+      priority: 2,
+      down: sheetDown,
+      move: drawStroke,
+      up: (e, cancelled) => {
+        if (cancelled || e.drag) stopStroke(e, cancelled);
+        else visit();
+      },
+      activate: visit,
+    });
+  });
   pots.forEach(({g}, i) => {
     w.bind({
       id: 'ink' + i,
@@ -524,7 +555,7 @@ export async function art(w: World) {
       w.cb.ring('snap');
       inspect();
       const qualifies = letter ? printed === 3 : route ? reached === 2 : repeated;
-      if (qualifies || !w.story) {
+      if (qualifies || (!w.story && !w.challenge)) {
         if (letter) w.fact = entries[0].color === paintColors[0] ? 'firstRed' : 'firstTeal';
         else if (!tracks && repeated) w.fact = 'repeatPattern';
         else if (tracks)
@@ -535,12 +566,14 @@ export async function art(w: World) {
         if (w.finished) w.cb.done('相机拍下了作品');
         else w.done('相机拍下了作品');
       } else {
-        w.cb.coach(letter ? 'finishInk' : route ? 'finishRoad' : 'stampAgain');
+        w.cb.coach(letter ? 'finishInk' : route ? 'finishRoad' : w.challenge ? 'studio' : 'stampAgain');
+        if (w.challenge) w.cb.mission(route ? '画存好了，连上两个圈再拍' : '画存好了，轮流盖四下再拍');
         w.say('画已经保存，还可以接着画');
       }
       w.moved();
     } else {
       w.cb.coach('saveMiss');
+      if (w.challenge) w.cb.mission('画还在，再点一次相机');
       w.say('这次拍照没有保存，请再按相机');
     }
   };
@@ -570,6 +603,7 @@ export async function art(w: World) {
     },
   });
   w.hint = () => {
+    if (w.challenge && route && reached < 2) return 'circle' + waypoint.findIndex(({star}) => !star.visible);
     if (!entries.length) return letter ? 'ink0' : tracks ? 'pen' : 'paper';
     if (letter && printed !== 3) return printed === 1 ? 'ink1' : 'ink0';
     if (route && reached !== 2) return 'pen';

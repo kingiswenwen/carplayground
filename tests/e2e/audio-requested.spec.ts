@@ -113,10 +113,10 @@ test('旧的音色偏好能迁移到新绘本，独立的讲述人选择可以�
   await verifyPlayback('听这一幕', /ST01-0-Uncle_fu(?:-[\w-]+)?\.mp3$/);
   await page.goto('/?classic=1#/play/H01?car=CAR01');
   await verifyPlayback('听玩法', /toy-H01-male(?:-[\w-]{8})?\.mp3$/);
-  await page.goto('/#/cars/CAR269');
+  await page.goto('/#/cars/CAR181');
   await page.getByRole('banner').getByRole('button',{name:'开启声音'}).click();
   await verifyPlayback('听车身类型：小型掀背车', /type-5c0f-578b-6380-80cc-8f66-male(?:-[\w-]+)?\.mp3$/);
-  await verifyPlayback('听车名', /vehicle-name-CAR269-male(?:-[\w-]+)?\.mp3$/);
+  await verifyPlayback('听车名', /vehicle-name-CAR181-male(?:-[\w-]+)?\.mp3$/);
 
   await page.getByRole('banner').getByRole('button',{name:'关闭声音'}).click();
   await page.goto('/#/parent');
@@ -137,8 +137,8 @@ test('旧的音色偏好能迁移到新绘本，独立的讲述人选择可以�
   await preference.selectOption('narrator');
   await page.reload();
   await expect(preference).toHaveValue('narrator');
-  await page.goto('/#/cars/CAR269');
+  await page.goto('/#/cars/CAR181');
   await page.getByRole('banner').getByRole('button',{name:'开启声音'}).click();
   await verifyPlayback('听车身类型：小型掀背车', /type-5c0f-578b-6380-80cc-8f66-Vivian(?:-[\w-]+)?\.mp3$/);
-  await verifyPlayback('听车名', /vehicle-name-CAR269-Vivian(?:-[\w-]+)?\.mp3$/);
+  await verifyPlayback('听车名', /vehicle-name-CAR181-Vivian(?:-[\w-]+)?\.mp3$/);
 });

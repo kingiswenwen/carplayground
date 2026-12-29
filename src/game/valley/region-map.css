@@ -1,0 +1,136 @@
+.town-regions, .town-route, .valley .town-think {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  z-index: 3;
+  color: #fff8d8;
+  font: 850 clamp(14px, 2vmin, 20px)/1.15 system-ui;
+}
+.town-regions, .town-route {
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.town-regions {
+  gap: clamp(4px, 1.1vmin, 14px);
+  top: max(12px, env(safe-area-inset-top));
+}
+.town-regions a, .valley .town-think, .town-again button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4em;
+  min-height: 46px;
+  color: #fffae7;
+  border: 2px solid #fff3bb;
+  border-radius: 18px;
+  padding: .3em .8em;
+  background: linear-gradient(#197d84,#0a485e);
+  box-shadow: 0 3px #073f56, 0 5px 9px #16344059;
+  text-decoration: none;
+  touch-action: manipulation;
+}
+.town-regions a {min-width: clamp(95px, 14vw, 168px);text-align:center}
+.town-regions svg {width:1.55em;height:1.55em;stroke-width:2.6}
+.town-regions small {display:block;font-size:max(11px,.68em);margin-top:2px}
+.town-regions a[aria-current], .valley .town-think[aria-pressed=true], .town-again button.bonus {
+  color: #603008;
+  background: linear-gradient(#fff8ab, #ffbc39);
+  box-shadow: inset 0 2px #fff9d6, 0 3px #ae500d, 0 6px 9px #16344059;
+}
+.town-route {
+  top: calc(max(12px, env(safe-area-inset-top)) + clamp(58px, 6.8vmin, 74px));
+  gap: .85em;
+  border-radius: 18px;
+  background: #093f57ec;
+  padding: 5px 13px;
+  font-size: clamp(12px, 1.65vmin, 16px);
+  pointer-events: none;
+}
+.town-route span {display:flex;align-items:center;gap:.27em}
+.town-route svg {width:1.1em;height:1.1em;color:#ffdd69;fill:#fab428}
+.next-region {color:#fff3a6;pointer-events:auto;padding:.4em}
+.valley .town-think {
+  bottom: max(16px, calc(env(safe-area-inset-bottom) + 8px));
+  left: max(14px, env(safe-area-inset-left));
+}
+.town-think small {font-size:.8em}
+.town-think svg {width:1.4em;color:#ffe97b;fill:#f69324}
+.town-think[aria-pressed=true] svg {color:#6d3814}
+.map-flag.bonus {background:linear-gradient(#7c3d9d 67%,transparent 67%)}
+.map-flag.bonus::after {content:'✦'}
+.valley[data-puzzles=true] .valley-access button[data-puzzle] .entry-label {
+  color: #63320b;
+  background: #ffdf7e;
+  text-shadow: none;
+}
+.valley[data-puzzles=true] .valley-access button[data-puzzle] .entry-label::before {content:'? ';font-weight:950}
+.valley[data-puzzles=true] .valley-access button[data-puzzle=done] .entry-label::before {content:'✓ '}
+.valley[data-puzzles=true] .map-flag {display:none}
+.valley .town-again {
+  width: min(380px, 92vw);
+  padding: clamp(14px,3vmin,26px);
+  color: #143f50;
+  border-radius: 30px;
+  border: 4px solid #fff8d1;
+  background: #fff7da;
+  box-shadow: 0 5px #b67733, 0 16px 45px #042d4480;
+  text-align: center;
+  max-height: 93svh;
+  overflow: auto;
+  touch-action: pan-y;
+}
+.town-again::backdrop {background:#08364296}
+.town-again[open] {display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.town-again header, .town-again button.bonus {grid-column:1/-1}
+.town-again header {display:flex;align-items:center;justify-content:space-between}
+.town-again h2 {font:900 clamp(19px,4vmin,26px)/1.2 system-ui;margin:0}
+.town-again button {font:900 17px/1.2 system-ui;min-height:54px;padding:6px}
+.town-again header button {border-radius:50%;width:44px;min-height:44px}
+.town-again button.bonus {font-size:24px;min-height:78px}
+.town-again button.bonus svg {width:36px;height:36px}
+.town-again small {display:block;font-size:16px;margin-top:3px}
+.valley .town-mission {display:block;color:#ffdf75;text-wrap:balance}
+.valley .town-mission + .town-clues {margin-top:4px}
+@media (max-width: 785px) {
+  .town-regions a {min-width:84px;padding:5px 10px}
+  .town-regions svg {display:none}
+  .town-regions {left:calc(50% + 26px)}
+}
+@media (max-width: 480px) {
+  .valley[data-region] .valley-disc.atlas-return {top:auto;left:auto;right:max(14px, env(safe-area-inset-right));bottom:max(16px,calc(env(safe-area-inset-bottom) + 8px))}
+  .valley[data-region] .valley-disc.map-listen {right:calc(max(14px, env(safe-area-inset-right)) + 18vw);bottom:max(16px,calc(env(safe-area-inset-bottom) + 8px))}
+  .town-regions {left:50%;width:calc(100% - 128px);justify-content:center}
+  .town-regions a {min-width:0;flex:1 1 0;padding:4px 1px;font-size:clamp(12px,3.5vw,16px);border-radius:14px}
+  .town-route {gap:7px;font-size:12px;padding:5px 9px}
+  .town-route:has(.next-region) .town-goal {display:none}
+  .valley .town-think {padding:5px 8px;gap:4px;font-size:13px}
+  .valley .town-think svg {display:none}
+  .valley[data-region] .story-garden-action.flower-map {padding:6px 10px;min-height:46px;left:45%;font-size:14px;gap:3px}
+}
+@media (max-height: 500px) and (min-width:481px) {
+  .town-regions {top:6px}
+  .town-regions a {font-size:13px;min-height:44px;padding:3px 9px}
+  .town-route {top:auto;left:auto;right:76px;transform:none;bottom:14px;font-size:12px;gap:7px}
+  .town-route .town-goal {display:none}
+  .valley .town-think {min-height:44px;bottom:8px;padding:4px 9px}
+  .valley .valley-disc.map-listen {bottom:12px}
+  .valley[data-region] .story-garden-action.flower-map {min-height:44px;font-size:14px}
+}
+.valley .play-bonus {
+  position:absolute;z-index:3;top:calc(max(13px,env(safe-area-inset-top)) + clamp(45px,6.93vmin,58px) + 104px);
+  right:max(10px,env(safe-area-inset-right));display:flex;flex-direction:column;align-items:center;gap:3px;
+  min-width:58px;min-height:48px;padding:6px;
+  background:linear-gradient(#9453b2,#5d327d);color:#fffbe4;
+  border:2px solid #fff5d5;border-radius:16px;box-shadow:0 3px #41215b,0 6px 10px #3b240e44;
+  font:900 clamp(12px,1.8vmin,16px)/1.2 system-ui;touch-action:manipulation;
+}
+.play-bonus svg {width:20px;height:20px;color:#ffda72}
+
+@media (max-width: 355px) {
+  .valley[data-region] .flower-map svg {display:none}
+}
+@media (min-width: 481px) and (max-width: 620px) {
+  .valley .town-think svg, .valley .flower-map svg {display:none}
+  .town-route {gap:4px;padding-inline:6px}
+}
