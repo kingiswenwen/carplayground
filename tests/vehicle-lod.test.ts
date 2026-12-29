@@ -23,7 +23,8 @@ async function surfaces(file: string, material: RegExp) {
 it('keeps the window panes, decals, wheel faces and panels that broke during road simplification', async () => {
   const protectedParts: [string, RegExp][] = [
     ['CAR03', /_carPaint\.003$/], ['CAR10', /^Material\.001$/], ['CAR14', /^Glass\.013$/],
-    ['CAR24', /^Wheel02lr0011Mtl$/], ['CAR48', /^senna_glass$/], ['CAR100', /^EXT_hubcaps$/],
+    ['CAR24', /^Wheel02lr0011Mtl$/], ['CAR24', /^Wheel02lr0091Mtl$/],
+    ['CAR212', /^G-class_glass_tint$/], ['CAR48', /^senna_glass$/], ['CAR100', /^EXT_hubcaps$/],
     ['CAR143', /^Carpaint$/], ['CAR181', /^CAR_Cerchione$/], ['CAR201', /^CarTown_Alloy$/],
     ['CAR205', /^M_glass$/], ['CAR213', /^Car_Paint$/], ['CAR228', /2022Paint_Material1$/],
     ['CAR256', /^SL63_paint$/], ['CAR340', /^tyre_sidewall$/],
@@ -47,6 +48,7 @@ it('keeps the window panes, decals, wheel faces and panels that broke during roa
 
 it('keeps graphite spokes distinct from dark rubber and the P1 brake discs in both views', async () => {
   const rims: [string, RegExp][] = [
+    ['CAR09', /^CarTown_Graphite$/], ['CAR205', /^CarTown_Graphite$/], ['CAR212', /^CarTown_Graphite$/],
     ['CAR14', /^glossy_black\.003$/], ['CAR143', /^material$/], ['CAR237', /^Scene_-_Root$/],
   ];
   for (const [id, name] of rims) {
@@ -65,6 +67,40 @@ it('keeps graphite spokes distinct from dark rubber and the P1 brake discs in bo
         expect(disc.getBaseColorFactor()[0]).toBeLessThan(red);
       }
     }
+  }
+});
+
+it('uses the same translucent glass on both rear doors of the G-Class', async () => {
+  await MeshoptDecoder.ready;
+  const doc = await io.read('public/' + vehicleModel('CAR212')!.file);
+  const panes = doc.getRoot().listMeshes().filter(mesh => /doorglass_R[LR]_tint/.test(mesh.getName()));
+  expect(panes).toHaveLength(2);
+  for (const pane of panes) {
+    const glass = pane.listPrimitives()[0].getMaterial()!;
+    expect(glass.getName()).toBe('G-class_glass_tint');
+    expect(glass.getAlphaMode()).toBe('BLEND');
+    expect(glass.getMetallicFactor()).toBeLessThan(.3);
+  }
+});
+
+it('keeps the Emira front badge and bezel together outside the brake disc', async () => {
+  const car = vehicleModel('CAR24')!;
+  for (const file of [car.file, car.playFile!]) {
+    const wheel = (await surfaces(file, /^Wheel02lr0091Mtl$/))[0];
+    const pos = wheel.getAttribute('POSITION')!;
+    const uv = wheel.getAttribute('TEXCOORD_0')!;
+    const badge: number[] = [], bezel: number[] = [];
+    for (const i of new Set(wheel.getIndices()!.getArray()!)) {
+      const [x, y, z] = pos.getElement(i, [0, 0, 0]);
+      if (x <= 0 || Math.hypot(y - .78973, z) >= .02) continue;
+      const [u, v] = uv.getElement(i, [0, 0]);
+      if (u < .34 && v > 1.03 && v < 1.24) badge.push(x);
+      if (u > .91 && u < .96 && v > 1.4 && v < 1.46) bezel.push(x);
+    }
+    expect(badge.length, file).toBeGreaterThanOrEqual(3);
+    expect(bezel.length, file).toBeGreaterThanOrEqual(3);
+    expect(Math.min(...badge, ...bezel), file).toBeGreaterThan(.535);
+    expect(Math.max(...badge, ...bezel), file).toBeLessThan(.54);
   }
 });
 

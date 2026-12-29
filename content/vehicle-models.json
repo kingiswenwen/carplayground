@@ -123,8 +123,8 @@
   {
     "id": "CAR10",
     "file": "media/models/car10.glb",
-    "bytes": 2873368,
-    "sha256": "bec6c4d0a33520fc32740f7674607eed4bbe12f2c29eeff9580bc2b39a68a148",
+    "bytes": 2872444,
+    "sha256": "b9e13abbf5db9b6ad619bc6354854183cc812d76aa35a67fd606ff0778902752",
     "color": "#a71337",
     "rotationY": 3.141592653589793,
     "paintMaterials": [
@@ -139,15 +139,15 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/2d18dfd9db96bbf0d9cffa949deaf7f571388cbf/assets/mercedes-benz-amg-gt.glb",
-      "modifications": "Mirror optimized mesh topology and meshopt compression. App uniformly scales, positions and recolors specified paint materials; original proportions retained. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Mirror optimized mesh topology and meshopt compression. App uniformly scales, positions and recolors specified paint materials; original proportions retained. Calibrated PBR finishes and light response for the studio and road views. Reduced glare on the AMG GT brake discs and alloy spokes."
     },
     "excludedNodes": [
       "Object_4"
     ],
     "recalculateNormals": false,
     "playFile": "media/models/play/car10.glb",
-    "playBytes": 781320,
-    "playSha256": "cddc83e89555c96dcd00f5b084029a98abdf0bb9c501cd6a9972c941b2bf0de7",
+    "playBytes": 805592,
+    "playSha256": "34379a5d46a87adbc185bd2bc60efdfe56949e5284cdad9c2411a7310c515120",
     "catalogKey": "mercedes-benz/amg-gt",
     "preservePaint": true
   },
@@ -185,8 +185,8 @@
   {
     "id": "CAR24",
     "file": "media/models/car24.glb",
-    "bytes": 3128420,
-    "sha256": "e72fcf7a58006652f07459c137c2e96dac54c78a6e8557c302c7fa2e21dcef24",
+    "bytes": 3128880,
+    "sha256": "e9e3844a0cc1db34a81759662571e485efdada5802bd9e1b48adf547ebc137c8",
     "preservePaint": true,
     "color": "#1263bd",
     "rotationY": 3.141592653589793,
@@ -205,12 +205,12 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://mirror.traines.eu/sketchfab-backup/35/353d4768b2d74a7f888567e18952bcb1.zip",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views. Reseated the recessed Emira front wheel cap and softened the side highlights."
     },
     "catalogKey": "lotus/emira",
     "playFile": "media/models/play/car24.glb",
-    "playBytes": 2082228,
-    "playSha256": "0f101e4fb85aaa06a61ce09d5d5216dfbd31cc93fb16d726fb8868fa7657fd97"
+    "playBytes": 2109440,
+    "playSha256": "226a640851a9c8aeadda85ed950dde00ed587854ba19ce4ecdfd537ada87abca"
   },
   {
     "id": "CAR29",
@@ -1672,8 +1672,8 @@
   {
     "id": "CAR09",
     "file": "media/models/car09.glb",
-    "bytes": 2256072,
-    "sha256": "075f08aa0e21f3ff795a775152200d0bfb4ce435e505c6f01efb2a89e61b8188",
+    "bytes": 2267720,
+    "sha256": "50d05022b8033a67a06be93e07097d1c58cd2414a47d8a511d9d7047c28c2fd1",
     "preservePaint": true,
     "color": "#c42629",
     "rotationY": 3.141592653589793,
@@ -1691,12 +1691,12 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/2d18dfd9db96bbf0d9cffa949deaf7f571388cbf/assets/chevrolet-corvette-c8.glb",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views. Separated the Corvette graphite spokes from the centre badges and smoothed the doors."
     },
     "catalogKey": "chevrolet/corvette",
     "playFile": "media/models/play/car09.glb",
-    "playBytes": 1332808,
-    "playSha256": "b9803fe250c60c9829c1dad87472811382f913edf9fc95ba657ab5f2c9cc9a00"
+    "playBytes": 1339388,
+    "playSha256": "9ef39faaec2870978243d8a18f554a32eb45bf240137c2d98d07de73127ad410"
   },
   {
     "id": "CAR07",
@@ -2084,8 +2084,8 @@
   {
     "id": "CAR205",
     "file": "media/models/car205.glb",
-    "bytes": 1399116,
-    "sha256": "4e7667e6f17ff104c61d75bb0ece6ffc92469178aa850e6b7dd874bc1afaec3b",
+    "bytes": 1399156,
+    "sha256": "a2beba8c7029849b8daf08335936080b728009742f1791638078a669188d9db0",
     "preservePaint": true,
     "color": "#206aa1",
     "rotationY": 1.5707963267948966,
@@ -2103,13 +2103,13 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/chevrolet-silverado.glb",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Additional credit supplied by author: https://vk.com/album-84830094_265110560. Calibrated PBR finishes and light response for the studio and road views.",
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Additional credit supplied by author: https://vk.com/album-84830094_265110560. Calibrated PBR finishes and light response for the studio and road views. Separated the Silverado wheel finish from the dark trim and smoothed the doors.",
       "mirrorSha256": "bb9031248135c533aab88fdb7ed0551a5720100548845cee790d5842c723eeed"
     },
     "catalogKey": "chevrolet/silverado",
     "playFile": "media/models/play/car205.glb",
-    "playBytes": 748500,
-    "playSha256": "064f4325c0ed02d0106e06faebc0c25df44507c403adbd77b96e48804c2a83ad"
+    "playBytes": 756288,
+    "playSha256": "b1be885c03229124cd0246ab494c72d63a7af9bf613bb17876da535b1f60e149"
   },
   {
     "id": "CAR206",
@@ -2234,8 +2234,8 @@
   {
     "id": "CAR212",
     "file": "media/models/car212.glb",
-    "bytes": 4165820,
-    "sha256": "859ba400aa6ff889952df04e733ff0f97ab90bd8c2a0b3096b146cb455917fbd",
+    "bytes": 4166348,
+    "sha256": "9ddb4677e65e1414e5f1a36ba88d620fbad2f3e2e17b2f2a13c8f2cffebb3ea5",
     "preservePaint": true,
     "color": "#a61828",
     "rotationY": 1.5707963267948966,
@@ -2253,13 +2253,13 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/mercedes-benz-mersedes-g63.glb",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views.",
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views. Restored the G-Class left rear window tint, isolated the rims and smoothed the door panels.",
       "mirrorSha256": "d56394074773deeadd11ca4179a1318cc3493f66c24162181e135b3613a6aa5e"
     },
     "catalogKey": "mercedes-benz/g-class",
     "playFile": "media/models/play/car212.glb",
-    "playBytes": 1723744,
-    "playSha256": "55db9ebce99a56ed48ea422fdd45a549ad671a3358bf17d8ec1942c3564bf748"
+    "playBytes": 1739476,
+    "playSha256": "de053f90faa42f778a8a1b0e0540b04e54f0882898b91d341484270522ae5254"
   },
   {
     "id": "CAR213",
@@ -5753,8 +5753,8 @@
   {
     "id": "CAR340",
     "file": "media/models/car340.glb",
-    "bytes": 2361188,
-    "sha256": "e66a2cafdf7284ef1dc2f08e5ba6c220e42c049a37b951f029bca032bca43231",
+    "bytes": 2361104,
+    "sha256": "4c24482b8362179f39614fd9ec9f9b9a2c6f2a02dafd176d903c3fa4e304dc0c",
     "preservePaint": true,
     "color": "#164189",
     "rotationY": 0,
@@ -5774,12 +5774,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/pontiac-bonneville-hardtop.glb",
       "mirrorSha256": "364a8347941e18b2b416bfbc3ee5c07a093c7ab28f435dd9aadc5d8d34ba789f",
-      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering."
+      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Restored rubber tire shading and reduced metallic glare on the Bonneville glazing."
     },
     "catalogKey": "pontiac/bonneville",
     "playFile": "media/models/play/car340.glb",
-    "playBytes": 1258692,
-    "playSha256": "218506b5c7a012e792b5a2bd0a264de8af560a1076a4fb54576b772a0475c2b6"
+    "playBytes": 1260456,
+    "playSha256": "ae6ba39ad2cf74fe4124b6f082483b26f93ae60edbfbd65fd0d4d7779fd42deb"
   },
   {
     "id": "CAR341",

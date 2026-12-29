@@ -1,8 +1,15 @@
+import {EXTMeshoptCompression} from '@gltf-transform/extensions';
 import {Accessor, getBounds} from '@gltf-transform/core';
 import * as T from 'three';
 
 // Linear RGB. Only named surfaces inspected on each source are changed.
 export const refinements = {
+ CAR09: 'Separated the Corvette graphite spokes from the centre badges and smoothed the doors.',
+ CAR10: 'Reduced glare on the AMG GT brake discs and alloy spokes.',
+ CAR24: 'Reseated the recessed Emira front wheel cap and softened the side highlights.',
+ CAR205: 'Separated the Silverado wheel finish from the dark trim and smoothed the doors.',
+ CAR212: 'Restored the G-Class left rear window tint, isolated the rims and smoothed the door panels.',
+ CAR340: 'Restored rubber tire shading and reduced metallic glare on the Bonneville glazing.',
  CAR14: 'Restored satin graphite Supra wheels and softened the door reflections.',
  CAR66: 'Balanced the DB11 highlights along the flanks.',
  CAR100: 'Smoothed the S800 door and rear quarter highlights.',
@@ -242,9 +249,97 @@ function smoothE39Doors(root){
  }
 }
 
+// Both models reuse the wheel material for trim. Only the four wheel
+// meshes should receive the alloy finish.
+function separateRims(doc,pattern,source){
+ const rims=doc.getRoot().listMeshes().filter(m=>pattern.test(m.getName()))
+  .flatMap(m=>m.listPrimitives()).filter(p=>p.getMaterial()?.getName()===source);
+ if(rims.length!==4)throw Error('Unexpected rim set: '+source);
+ const alloy=doc.createMaterial('CarTown_Graphite').setBaseColorFactor([.095,.109,.13,1])
+  .setMetallicFactor(.73).setRoughnessFactor(.29);
+ for(const rim of rims)rim.setMaterial(alloy);
+}
+
+// The C8's four instances share one rim mesh. Keep the original textured
+// centre badges, separating only the black swatch used by the spokes.
+function separateCorvetteSpokes(doc){
+ const wheel=doc.getRoot().listMeshes().find(m=>m.getName()==='Front Right Wheel_Rim_0');
+ const rim=wheel?.listPrimitives().find(p=>p.getMaterial()?.getName()==='material');
+ if(!rim)throw Error('Missing Corvette rim');
+ const uv=rim.getAttribute('TEXCOORD_0'),index=rim.getIndices(),indices=index.getArray();
+ const spokes=[],badges=[];
+ for(let i=0;i<indices.length;i+=3){
+  const triangle=indices.subarray(i,i+3);
+  const dark=triangle.filter(j=>{
+   const [u,v]=uv.getElement(j,[]);
+   return u>.7 && v>.38;
+  });
+  if(dark.length===3)spokes.push(...triangle);
+  else if(!dark.length)badges.push(...triangle);
+  else throw Error('Unexpected Corvette rim UV seam');
+ }
+ if(badges.length!==96 || !spokes.length)throw Error('Unexpected Corvette rim atlas');
+ const alloy=doc.createMaterial('CarTown_Graphite').setBaseColorFactor([.105,.122,.145,1])
+  .setMetallicFactor(.72).setRoughnessFactor(.28);
+ const face=rim.clone().setMaterial(alloy);
+ face.setIndices(index.clone().setArray(new indices.constructor(spokes)));
+ rim.setIndices(index.clone().setArray(new indices.constructor(badges)));
+ wheel.addPrimitive(face);
+}
+
+// The Emira's right front cap sits behind the brake disc. The bezel and
+// badge use separate UV islands. Move both to match the opposite cap, allowing
+// for the offset of the wheel pair from the source mesh origin.
+function alignEmiraCap(root){
+ const wheel=root.listNodes().find(n=>n.getName()==='Object_53')?.getMesh();
+ const part=wheel?.listPrimitives().find(p=>p.getMaterial()?.getName()==='Wheel02lr0091Mtl');
+ if(!part)throw Error('Missing Emira wheel assembly');
+ const pos=part.getAttribute('POSITION'),cap=[];
+ for(let i=0;i<pos.getCount();i++){
+  const [x,y,z]=pos.getElement(i,[]);
+  if(Math.abs(x-.4901)<.002 && Math.hypot(y-.78973,z)<.02)cap.push(i);
+ }
+ if(cap.length!==74)throw Error('Unexpected Emira wheel cap');
+ for(const i of cap){
+  const [x,y,z]=pos.getElement(i,[]);
+  pos.setElement(i,[x+.0475,y,z+.00165]);
+ }
+}
+
 export function repairSurfaces(id,doc,scene){
  const root=doc.getRoot();
  switch(id){
+  case 'CAR09':
+   separateCorvetteSpokes(doc);
+   weightNormals(root,'Body_Color',n=>Math.abs(n.x)>.9);
+   break;
+  case 'CAR10':
+   // Keep the source's octahedral normal compression on this dense mesh.
+   doc.createExtension(EXTMeshoptCompression).setEncoderOptions({method:EXTMeshoptCompression.EncoderMethod.FILTER});
+   finish(root,'Material.008',[.065,.074,.083],.45,.67);
+   finish(root,'Material.009',[.19,.213,.24],.31,.78);
+   break;
+  case 'CAR24':
+   alignEmiraCap(root);
+   for(const paint of ['Paint0011Mtl','Paint0021Mtl'])weightNormals(root,paint,n=>Math.abs(n.x)>.88);
+   break;
+  case 'CAR205':
+   separateRims(doc,/^Object_(9|13|21|27)\.001_DARK_GRAY_0$/,'DARK_GRAY');
+   weightNormals(root,'M_Body_paint.002',n=>Math.abs(n.y)>.9);
+   break;
+  case 'CAR212': {
+   const pane=root.listMeshes().find(m=>m.getName()==='G-class_doorglass_RL_tint_ExtWindows_0');
+   const glass=root.listMaterials().find(m=>m.getName()==='G-class_glass_tint');
+   if(!pane || !glass)throw Error('Missing G-Class side glazing');
+   pane.listPrimitives()[0].setMaterial(glass);
+   separateRims(doc,/^_wheel_(rr|lr|lf|rf)_+SUB\d_gt_35_0$/,'G900_rocket_urus_27__PAINT_2_0');
+   weightNormals(root,'bodypaint',n=>Math.abs(n.x)>.92);
+   break;
+  }
+  case 'CAR340':
+   finish(root,'chrome2__env_6_spec_trans',[.032,.068,.107],.16,.12,.58);
+   for(const rubber of ['tyre_tre','tyre_sidewall'])finish(root,rubber,[1,1,1],.84,0);
+   break;
   // Side panels face local X except on the M4, where they face Z.
   case 'CAR14':
    finish(root,'glossy_black.003',[.095,.109,.126],.27,.72);

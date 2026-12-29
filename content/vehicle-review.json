@@ -56,8 +56,8 @@
   {
     "id": "CAR09",
     "catalogKey": "chevrolet/corvette",
-    "playSha256": "b9803fe250c60c9829c1dad87472811382f913edf9fc95ba657ab5f2c9cc9a00",
-    "sha256": "075f08aa0e21f3ff795a775152200d0bfb4ce435e505c6f01efb2a89e61b8188",
+    "playSha256": "9ef39faaec2870978243d8a18f554a32eb45bf240137c2d98d07de73127ad410",
+    "sha256": "50d05022b8033a67a06be93e07097d1c58cd2414a47d8a511d9d7047c28c2fd1",
     "display": true,
     "photoPage": "https://www.alvolante.it/news/corvette-c8-stingray-prezzi-italia-375387",
     "note": "中置座舱、折角侧进气口和分体尾灯对应C8"
@@ -65,8 +65,8 @@
   {
     "id": "CAR10",
     "catalogKey": "mercedes-benz/amg-gt",
-    "playSha256": "cddc83e89555c96dcd00f5b084029a98abdf0bb9c501cd6a9972c941b2bf0de7",
-    "sha256": "bec6c4d0a33520fc32740f7674607eed4bbe12f2c29eeff9580bc2b39a68a148",
+    "playSha256": "34379a5d46a87adbc185bd2bc60efdfe56949e5284cdad9c2411a7310c515120",
+    "sha256": "b9e13abbf5db9b6ad619bc6354854183cc812d76aa35a67fd606ff0778902752",
     "display": true,
     "photoPage": "https://www.autogespot.com/mercedes-amg-gt-2017-1/2017/08/27",
     "note": "长机盖、后移硬顶座舱和前轮后散热口符合初代GT"
@@ -128,8 +128,8 @@
   {
     "id": "CAR24",
     "catalogKey": "lotus/emira",
-    "playSha256": "0f101e4fb85aaa06a61ce09d5d5216dfbd31cc93fb16d726fb8868fa7657fd97",
-    "sha256": "e72fcf7a58006652f07459c137c2e96dac54c78a6e8557c302c7fa2e21dcef24",
+    "playSha256": "226a640851a9c8aeadda85ed950dde00ed587854ba19ce4ecdfd537ada87abca",
+    "sha256": "e9e3844a0cc1db34a81759662571e485efdada5802bd9e1b48adf547ebc137c8",
     "display": true,
     "photoPage": "https://www.thedrive.com/new-cars/2023-lotus-emira-review-lotus-grows-up-and-just-in-time",
     "note": "纵向头灯、座舱黑顶及后翼子板开孔相符"
@@ -641,8 +641,8 @@
   {
     "id": "CAR205",
     "catalogKey": "chevrolet/silverado",
-    "playSha256": "064f4325c0ed02d0106e06faebc0c25df44507c403adbd77b96e48804c2a83ad",
-    "sha256": "4e7667e6f17ff104c61d75bb0ece6ffc92469178aa850e6b7dd874bc1afaec3b",
+    "playSha256": "b1be885c03229124cd0246ab494c72d63a7af9bf613bb17876da535b1f60e149",
+    "sha256": "a2beba8c7029849b8daf08335936080b728009742f1791638078a669188d9db0",
     "display": true,
     "photoPage": "https://en.wikipedia.org/wiki/List_of_pickup_trucks",
     "note": "分体前灯、斜撑式货箱前壁和四门比例对应电动版"
@@ -686,8 +686,8 @@
   {
     "id": "CAR212",
     "catalogKey": "mercedes-benz/g-class",
-    "playSha256": "55db9ebce99a56ed48ea422fdd45a549ad671a3358bf17d8ec1942c3564bf748",
-    "sha256": "859ba400aa6ff889952df04e733ff0f97ab90bd8c2a0b3096b146cb455917fbd",
+    "playSha256": "de053f90faa42f778a8a1b0e0540b04e54f0882898b91d341484270522ae5254",
+    "sha256": "9ddb4677e65e1414e5f1a36ba88d620fbad2f3e2e17b2f2a13c8f2cffebb3ea5",
     "display": true,
     "photoPage": "https://commons.wikimedia.org/wiki/File%3AMercedes-AMG_G_63_%2851856977905%29.jpg",
     "note": "平直车顶、圆灯、外露门铰和尾部备胎均对应"
@@ -1712,8 +1712,8 @@
   {
     "id": "CAR340",
     "catalogKey": "pontiac/bonneville",
-    "playSha256": "218506b5c7a012e792b5a2bd0a264de8af560a1076a4fb54576b772a0475c2b6",
-    "sha256": "e66a2cafdf7284ef1dc2f08e5ba6c220e42c049a37b951f029bca032bca43231",
+    "playSha256": "ae6ba39ad2cf74fe4124b6f082483b26f93ae60edbfbd65fd0d4d7779fd42deb",
+    "sha256": "4c24482b8362179f39614fd9ec9f9b9a2c6f2a02dafd176d903c3fa4e304dc0c",
     "display": true,
     "photoPage": "https://commons.wikimedia.org/wiki/File%3A1958_Pontiac_Bonneville_photo2.JPG",
     "note": "双色长车身、侧面不锈钢饰带、双圆灯和尾鳍符合1958年硬顶版"

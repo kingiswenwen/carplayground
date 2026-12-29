@@ -64,7 +64,7 @@ const protectedParts = {
  CAR15: /^(Paint1Mtl|Wind1Mtl)$/,
  CAR22: /Window/,
  CAR23: /_(Bianco|Windows|BlackRoof|Tires|Chrome1|WindowsTrims)$/,
- CAR24: /^(Paint(001|002)?1Mtl|Glass0021Mtl|Wheel02lr00[15]1Mtl)$/,
+ CAR24: /^(Paint(001|002)?1Mtl|Glass0021Mtl|Wheel02lr00[159]1Mtl)$/,
  CAR32: /^(CARROSSERIE|GLASS)$/,
  CAR43: /^(material|F40_Skin)$/,
  CAR48: /^(sennapaintmain|sennapaint|senna_glass)$/,
@@ -94,20 +94,23 @@ const protectedParts = {
  CAR247: /Vidros/,
  CAR255: /^sw221_paint$/,
  CAR256: /^SL63_(paint|tinted-glass|brakelight|reverselight)$/,
- CAR340: /^(tyre_sidewall|tyre_tre|white_body__prim_env_6_spec)$/,
+ CAR340: /^(tyre_sidewall|tyre_tre|chrome2__env_6_spec_trans|white_body__prim_env_6_spec)$/,
 };
 
 // Tighten the error limit on dense rims, trim and body panels that visibly
 // deform at the default tolerance. These meshes can still shed triangles.
 const detailedParts = {
  CAR03: /^TwiXeR_992_wheels_chrome_1$/,
+ CAR09: /^CarTown_Graphite$/,
+ CAR10: /^Material\.009$/,
  CAR14: /^(Front_Tire\.003|glossy_black\.003)$/,
  CAR24: /^Wheel02lr00[89]\dMtl$/,
  CAR48: /^(a_carbon|senna_chrome)$/,
  CAR143: /^(material|Brake_Disk)$/,
  CAR178: /Wildtrak_black$/,
  CAR201: /^Metallic$/,
- CAR205: /^DARK_GRAY$/,
+ CAR205: /^(DARK_GRAY|CarTown_Graphite)$/,
+ CAR212: /^CarTown_Graphite$/,
  CAR228: /_Wheel1A_3D_3DWheel1_/,
  CAR237: /^Scene_-_Root$/,
  CAR256: /^SL63_silver$/,
