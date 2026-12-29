@@ -2,8 +2,8 @@
   {
     "id": "CAR01",
     "catalogKey": "lamborghini/revuelto",
-    "playSha256": "6f8088fb81b176c95fd62cb4a008521f4a7e60030e2c73328d1aff621eb295bb",
-    "sha256": "a4da000a688ae14aeef533b31860a815da18ed7361bc661b3239050d9707a9fe",
+    "playSha256": "3d30ca5ceb4c9d78110b182cbe245a80a2f87227b16a89b73eeafd8dc02554b1",
+    "sha256": "957c067d6cb128ee34b00e76d01bde9d7b78799ecbc3dcab4cd0f5d764dce7f0",
     "display": true,
     "photoPage": "https://www.autoblog.nl/spot/2024/10/lamborghini-revueltos",
     "note": "低楔形车头、Y形前灯区和车门后折角进气口吻合"
@@ -38,8 +38,8 @@
   {
     "id": "CAR07",
     "catalogKey": "koenigsegg/jesko",
-    "playSha256": "17aa84fee0bf2c2d46375b624c4f9276619c5a46bea6ebfee5bf409b8bb1454d",
-    "sha256": "dade0f29509aa31a7658a037f2c36f5dc28db3b81a886b3a34b8faae02e67ec8",
+    "playSha256": "17eaa98e9871f82854036d211885b584f2168823f1df3ea1f00925aa4f40d1e9",
+    "sha256": "1140d4bad8990543a5fd92d4603c5108f5d3f230e8b80080ed82a18e1fb43ce2",
     "display": true,
     "photoPage": "https://www.autogespot.lt/koenigsegg-jesko-attack/2025/05/24",
     "note": "座舱水滴轮廓、前唇、侧进气口和高置尾翼一致"
@@ -101,8 +101,8 @@
   {
     "id": "CAR21",
     "catalogKey": "porsche/718-cayman",
-    "playSha256": "748878d1c787e0977fd08d577da64e5f4fd0259d8f196377b9a96852cf37f0e4",
-    "sha256": "ea6cc1c96a9a60a7e41ef96dead8e75745ce9f7bac72feead4568b14479e80b9",
+    "playSha256": "8c6d42bd93c16bb0529766f5a870d5e937a433323138d6ba047b94d0272d2f13",
+    "sha256": "c8188cc390ddafd949fa5ead54f6d807405a33ba63d3c454baef21445df4e80e",
     "display": true,
     "photoPage": "https://collectingcars.com/for-sale/2020-porsche-718-cayman-gt4-7",
     "note": "固定翼、前杠风口及侧进气口与718 Cayman GT4相符"
@@ -479,8 +479,8 @@
   {
     "id": "CAR163",
     "catalogKey": "volkswagen/golf",
-    "playSha256": "42a982be5536b2c9fe63d0d5e404bd6f2b6609a75ba3c5405a9d7d034dbb812f",
-    "sha256": "0a2200bcefcc006fc37dc0d7b6b7c6a591a1a211319b2ffe5787c822248e40fe",
+    "playSha256": "c8c842e431e53ae70204543d2e3d2e6bcc316e7fcf7f9ebb20609a3e8215a3b0",
+    "sha256": "d7da5cccfb1a6d032dba95441ef26a794d6aa55d045baf69417d06bda1dd6f13",
     "display": true,
     "photoPage": "https://commons.wikimedia.org/wiki/File%3AVolkswagen_Golf_GTI_%28Mk_VIII%29_Washington_DC_Metro_Area%2C_USA_%283%29.jpg",
     "note": "细上格栅、整幅下进气口、五门短尾与Mk8相符"

@@ -4,6 +4,10 @@ import * as T from 'three';
 
 // Linear RGB. Only named surfaces inspected on each source are changed.
 export const refinements = {
+ CAR01: 'Separated Revuelto spokes from the rotors and smoothed the side reflections.',
+ CAR07: 'Removed duplicate Jesko bonnet-camera hood instances and balanced the wheel and door finishes.',
+ CAR21: 'Separated the Cayman headlamp and rear lenses from the tinted cabin glass and smoothed the doors.',
+ CAR163: 'Restored the Golf rear lens color, reduced wheel glare and smoothed the quarter panels.',
  CAR09: 'Separated the Corvette graphite spokes from the centre badges and smoothed the doors.',
  CAR10: 'Reduced glare on the AMG GT brake discs and alloy spokes.',
  CAR24: 'Reseated the recessed Emira front wheel cap and softened the side highlights.',
@@ -306,9 +310,80 @@ function alignEmiraCap(root){
  }
 }
 
+// The Jesko source contains a second copy of the hood for a bonnet camera.
+// Remove only instances whose mesh and transform match the visible hood.
+function removeJeskoHoodCopies(root){
+ const nodes=root.listNodes();
+ const copies=nodes.filter(n=>n.getMesh() && n.getName().startsWith('jesko:LOD_A_BONNETCAM_HOOD_'));
+ if(copies.length!==3)throw Error('Unexpected Jesko bonnet camera layout');
+ for(const copy of copies){
+  const original=nodes.find(n=>n.getName()===copy.getName().replace('BONNETCAM_',''));
+  if(original?.getMesh()!==copy.getMesh() ||
+     !new T.Matrix4().fromArray(original.getWorldMatrix()).equals(new T.Matrix4().fromArray(copy.getWorldMatrix())))
+   throw Error('Jesko hood instances no longer match');
+  copy.dispose();
+ }
+}
+
+// The Cayman shares one tinted window material across the cabin and both
+// sets of lights. Separate only complete lens triangles in local mesh space.
+function separateCaymanLenses(doc){
+ const mesh=doc.getRoot().listMeshes().find(m=>m.getName().startsWith('Window_Geo_lodA_Porsche_718CaymanGT4_2020Window_'));
+ const pane=mesh?.listPrimitives().find(p=>p.getMaterial()?.getName()==='Porsche_718CaymanGT4_2020Window_Material');
+ if(!pane)throw Error('Missing Cayman outer glass');
+ const pos=pane.getAttribute('POSITION'),index=pane.getIndices(),indices=index.getArray();
+ const groups={window:[],front:[],tail:[]};
+ function region(i){
+  const [x,y,z]=pos.getElement(i,[]);
+  if(z>.65)return 'front';
+  if(z<-.7 && y<.03 && Math.abs(x)>.22)return 'tail';
+  return 'window';
+ }
+ for(let i=0;i<indices.length;i+=3){
+  const a=indices[i],b=indices[i+1],c=indices[i+2],key=region(a);
+  if(region(b)!==key || region(c)!==key)throw Error('Unexpected Cayman lens boundary');
+  groups[key].push(a,b,c);
+ }
+ const subset=values=>index.clone().setArray(new indices.constructor(values));
+ for(const [key,name,color] of [
+  ['front','CarTown_ClearLens',[.72,.82,.94,.19]],
+  ['tail','CarTown_RedLens',[.43,.006,.014,.61]],
+ ]){
+  if(!groups[key].length)throw Error('Missing Cayman lens: '+key);
+  const lens=pane.getMaterial().clone().setName(name).setBaseColorFactor(color)
+   .setRoughnessFactor(.18).setMetallicFactor(.08);
+  mesh.addPrimitive(pane.clone().setMaterial(lens).setIndices(subset(groups[key])));
+ }
+ pane.setIndices(subset(groups.window));
+}
+
 export function repairSurfaces(id,doc,scene){
  const root=doc.getRoot();
  switch(id){
+  case 'CAR01':
+   finish(root,'material',[.108,.123,.147],.27,.76);
+   finish(root,'Brake_rotor',[.52,.55,.58],.44,.58);
+   weightNormals(root,'Body',n=>Math.abs(n.y)>.9);
+   break;
+  case 'CAR07':
+   removeJeskoHoodCopies(root);
+   finish(root,'jeskoVehicle_Exterior_mm_wheel1',[.98,.98,.98],.26,.6);
+   finish(root,'jeskoVehicle_Exterior_mm_tyre1',[.21,.21,.21],.8,.02);
+   weightNormals(root,'jeskoVehicle_Exterior_mm_ext1',n=>Math.abs(n.x)>.88);
+   break;
+  case 'CAR21':
+   separateCaymanLenses(doc);
+   // The RGB reflector atlas has no alpha channel. Draw the backing
+   // before the transparent lenses, even when viewed from the side.
+   finish(root,'Porsche_718CaymanGT4_2020LightA_Material',[1,1,1],.2,.72).setAlphaMode('OPAQUE');
+   weightNormals(root,'Porsche_718CaymanGT4_2020Paint_Material',n=>Math.abs(n.x)>.89);
+   break;
+  case 'CAR163':
+   finish(root,'Meshesuntitleduniqueid1500201Mtl',[.39,.027,.04],.21,.16,.5);
+   finish(root,'Meshesuntitleduniqueid1500191Mtl',[.36,.009,.018],.24,.34);
+   finish(root,'Meshesuntitleduniqueid10560021Mtl',[.76,.8,.85],.26,.74);
+   weightNormals(root,'Meshesuntitleduniqueid1500011Mtl',n=>Math.abs(n.x)>.9);
+   break;
   case 'CAR09':
    separateCorvetteSpokes(doc);
    weightNormals(root,'Body_Color',n=>Math.abs(n.x)>.9);

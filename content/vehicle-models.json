@@ -2,8 +2,8 @@
   {
     "id": "CAR01",
     "file": "media/models/car01.glb",
-    "bytes": 2955508,
-    "sha256": "a4da000a688ae14aeef533b31860a815da18ed7361bc661b3239050d9707a9fe",
+    "bytes": 2955152,
+    "sha256": "957c067d6cb128ee34b00e76d01bde9d7b78799ecbc3dcab4cd0f5d764dce7f0",
     "color": "#f3ad0d",
     "rotationY": 1.5707963267948966,
     "paintMaterials": [
@@ -21,13 +21,13 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/2d18dfd9db96bbf0d9cffa949deaf7f571388cbf/assets/lamborghini-revuelto.glb",
-      "modifications": "Mirror optimized mesh topology and meshopt compression. App uniformly scales, positions and recolors specified paint materials; original proportions retained. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Mirror optimized mesh topology and meshopt compression. App uniformly scales, positions and recolors specified paint materials; original proportions retained. Calibrated PBR finishes and light response for the studio and road views. Separated Revuelto spokes from the rotors and smoothed the side reflections."
     },
     "excludedNodes": [],
     "recalculateNormals": true,
     "playFile": "media/models/play/car01.glb",
-    "playBytes": 606636,
-    "playSha256": "6f8088fb81b176c95fd62cb4a008521f4a7e60030e2c73328d1aff621eb295bb",
+    "playBytes": 609828,
+    "playSha256": "3d30ca5ceb4c9d78110b182cbe245a80a2f87227b16a89b73eeafd8dc02554b1",
     "catalogKey": "lamborghini/revuelto",
     "preservePaint": true
   },
@@ -1293,8 +1293,8 @@
   {
     "id": "CAR163",
     "file": "media/models/car163.glb",
-    "bytes": 945784,
-    "sha256": "0a2200bcefcc006fc37dc0d7b6b7c6a591a1a211319b2ffe5787c822248e40fe",
+    "bytes": 946300,
+    "sha256": "d7da5cccfb1a6d032dba95441ef26a794d6aa55d045baf69417d06bda1dd6f13",
     "preservePaint": true,
     "color": "#e0ab21",
     "rotationY": 3.141592653589793,
@@ -1312,12 +1312,12 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/2d18dfd9db96bbf0d9cffa949deaf7f571388cbf/assets/vw-golf.glb",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views. Restored the Golf rear lens color, reduced wheel glare and smoothed the quarter panels."
     },
     "catalogKey": "volkswagen/golf",
     "playFile": "media/models/play/car163.glb",
-    "playBytes": 775260,
-    "playSha256": "42a982be5536b2c9fe63d0d5e404bd6f2b6609a75ba3c5405a9d7d034dbb812f"
+    "playBytes": 800748,
+    "playSha256": "c8c842e431e53ae70204543d2e3d2e6bcc316e7fcf7f9ebb20609a3e8215a3b0"
   },
   {
     "id": "CAR165",
@@ -1701,8 +1701,8 @@
   {
     "id": "CAR07",
     "file": "media/models/car07.glb",
-    "bytes": 1424908,
-    "sha256": "dade0f29509aa31a7658a037f2c36f5dc28db3b81a886b3a34b8faae02e67ec8",
+    "bytes": 1424172,
+    "sha256": "1140d4bad8990543a5fd92d4603c5108f5d3f230e8b80080ed82a18e1fb43ce2",
     "preservePaint": true,
     "color": "#e9edeb",
     "rotationY": 0,
@@ -1720,18 +1720,18 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/2d18dfd9db96bbf0d9cffa949deaf7f571388cbf/assets/koenigsegg-jesko.glb",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views. Removed duplicate Jesko bonnet-camera hood instances and balanced the wheel and door finishes."
     },
     "catalogKey": "koenigsegg/jesko",
     "playFile": "media/models/play/car07.glb",
-    "playBytes": 1020744,
-    "playSha256": "17aa84fee0bf2c2d46375b624c4f9276619c5a46bea6ebfee5bf409b8bb1454d"
+    "playBytes": 1057912,
+    "playSha256": "17eaa98e9871f82854036d211885b584f2168823f1df3ea1f00925aa4f40d1e9"
   },
   {
     "id": "CAR21",
     "file": "media/models/car21.glb",
-    "bytes": 2279860,
-    "sha256": "ea6cc1c96a9a60a7e41ef96dead8e75745ce9f7bac72feead4568b14479e80b9",
+    "bytes": 2282256,
+    "sha256": "c8188cc390ddafd949fa5ead54f6d807405a33ba63d3c454baef21445df4e80e",
     "preservePaint": true,
     "color": "#ecd04c",
     "rotationY": 0,
@@ -1750,12 +1750,12 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/2d18dfd9db96bbf0d9cffa949deaf7f571388cbf/assets/porsche-718-cayman.glb",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views. Separated the Cayman headlamp and rear lenses from the tinted cabin glass and smoothed the doors."
     },
     "catalogKey": "porsche/718-cayman",
     "playFile": "media/models/play/car21.glb",
-    "playBytes": 886132,
-    "playSha256": "748878d1c787e0977fd08d577da64e5f4fd0259d8f196377b9a96852cf37f0e4"
+    "playBytes": 928780,
+    "playSha256": "8c6d42bd93c16bb0529766f5a870d5e937a433323138d6ba047b94d0272d2f13"
   },
   {
     "id": "CAR185",

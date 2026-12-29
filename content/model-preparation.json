@@ -51,9 +51,16 @@
   {
     "id": "CAR01",
     "sourceUrl": "https://sketchfab.com/3d-models/free-lamborghini-revuelto-cf52245eb68f48daa909c7ad2a8deaa3",
-    "inputSha256": "47f148ba4efb0b9bb7c7b7e810f2e0557a616bd33bbbe1381a6015fe12b79809",
-    "outputSha256": "a4da000a688ae14aeef533b31860a815da18ed7361bc661b3239050d9707a9fe",
-    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "a4da000a688ae14aeef533b31860a815da18ed7361bc661b3239050d9707a9fe",
+    "outputSha256": "957c067d6cb128ee34b00e76d01bde9d7b78799ecbc3dcab4cd0f5d764dce7f0",
+    "operation": "Separated Revuelto spokes from the rotors and smoothed the side reflections.",
+    "previous": {
+      "id": "CAR01",
+      "sourceUrl": "https://sketchfab.com/3d-models/free-lamborghini-revuelto-cf52245eb68f48daa909c7ad2a8deaa3",
+      "inputSha256": "47f148ba4efb0b9bb7c7b7e810f2e0557a616bd33bbbe1381a6015fe12b79809",
+      "outputSha256": "a4da000a688ae14aeef533b31860a815da18ed7361bc661b3239050d9707a9fe",
+      "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR03",
@@ -79,9 +86,16 @@
   {
     "id": "CAR07",
     "sourceUrl": "https://sketchfab.com/3d-models/none-c657f51fb0db43e38fea172dfa385287",
-    "inputSha256": "bca3b74d33fbce627dd95e66080a9b4a0b0c75597abbc9c2c5eeb29bbd2032e9",
-    "outputSha256": "dade0f29509aa31a7658a037f2c36f5dc28db3b81a886b3a34b8faae02e67ec8",
-    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "dade0f29509aa31a7658a037f2c36f5dc28db3b81a886b3a34b8faae02e67ec8",
+    "outputSha256": "1140d4bad8990543a5fd92d4603c5108f5d3f230e8b80080ed82a18e1fb43ce2",
+    "operation": "Removed duplicate Jesko bonnet-camera hood instances and balanced the wheel and door finishes.",
+    "previous": {
+      "id": "CAR07",
+      "sourceUrl": "https://sketchfab.com/3d-models/none-c657f51fb0db43e38fea172dfa385287",
+      "inputSha256": "bca3b74d33fbce627dd95e66080a9b4a0b0c75597abbc9c2c5eeb29bbd2032e9",
+      "outputSha256": "dade0f29509aa31a7658a037f2c36f5dc28db3b81a886b3a34b8faae02e67ec8",
+      "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR08",
@@ -156,9 +170,16 @@
   {
     "id": "CAR21",
     "sourceUrl": "https://sketchfab.com/3d-models/none-0b210ff1ee3e4f75acf3fd31e6b1b298",
-    "inputSha256": "e81a587d96005c89a7880a24c26a172fdb91fe5859f7badaa0f057bc826683e7",
-    "outputSha256": "ea6cc1c96a9a60a7e41ef96dead8e75745ce9f7bac72feead4568b14479e80b9",
-    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "ea6cc1c96a9a60a7e41ef96dead8e75745ce9f7bac72feead4568b14479e80b9",
+    "outputSha256": "c8188cc390ddafd949fa5ead54f6d807405a33ba63d3c454baef21445df4e80e",
+    "operation": "Separated the Cayman headlamp and rear lenses from the tinted cabin glass and smoothed the doors.",
+    "previous": {
+      "id": "CAR21",
+      "sourceUrl": "https://sketchfab.com/3d-models/none-0b210ff1ee3e4f75acf3fd31e6b1b298",
+      "inputSha256": "e81a587d96005c89a7880a24c26a172fdb91fe5859f7badaa0f057bc826683e7",
+      "outputSha256": "ea6cc1c96a9a60a7e41ef96dead8e75745ce9f7bac72feead4568b14479e80b9",
+      "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR22",
@@ -499,9 +520,16 @@
   {
     "id": "CAR163",
     "sourceUrl": "https://sketchfab.com/3d-models/e87d7c0f8937481db236529beb5ecab7",
-    "inputSha256": "2402c9f9631020012344baa560767c9ffe333f62b8326a9cd623e11720241d8f",
-    "outputSha256": "0a2200bcefcc006fc37dc0d7b6b7c6a591a1a211319b2ffe5787c822248e40fe",
-    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "0a2200bcefcc006fc37dc0d7b6b7c6a591a1a211319b2ffe5787c822248e40fe",
+    "outputSha256": "d7da5cccfb1a6d032dba95441ef26a794d6aa55d045baf69417d06bda1dd6f13",
+    "operation": "Restored the Golf rear lens color, reduced wheel glare and smoothed the quarter panels.",
+    "previous": {
+      "id": "CAR163",
+      "sourceUrl": "https://sketchfab.com/3d-models/e87d7c0f8937481db236529beb5ecab7",
+      "inputSha256": "2402c9f9631020012344baa560767c9ffe333f62b8326a9cd623e11720241d8f",
+      "outputSha256": "0a2200bcefcc006fc37dc0d7b6b7c6a591a1a211319b2ffe5787c822248e40fe",
+      "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR165",

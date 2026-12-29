@@ -22,6 +22,8 @@ async function surfaces(file: string, material: RegExp) {
 
 it('keeps the window panes, decals, wheel faces and panels that broke during road simplification', async () => {
   const protectedParts: [string, RegExp][] = [
+    ['CAR07', /_mm_ext1$/], ['CAR07', /_mm_wheel1$/], ['CAR21', /2020Paint_Material$/],
+    ['CAR163', /1500011Mtl$/], ['CAR163', /1500201Mtl$/],
     ['CAR03', /_carPaint\.003$/], ['CAR10', /^Material\.001$/], ['CAR14', /^Glass\.013$/],
     ['CAR24', /^Wheel02lr0011Mtl$/], ['CAR24', /^Wheel02lr0091Mtl$/],
     ['CAR212', /^G-class_glass_tint$/], ['CAR48', /^senna_glass$/], ['CAR100', /^EXT_hubcaps$/],
@@ -48,7 +50,7 @@ it('keeps the window panes, decals, wheel faces and panels that broke during roa
 
 it('keeps graphite spokes distinct from dark rubber and the P1 brake discs in both views', async () => {
   const rims: [string, RegExp][] = [
-    ['CAR09', /^CarTown_Graphite$/], ['CAR205', /^CarTown_Graphite$/], ['CAR212', /^CarTown_Graphite$/],
+    ['CAR01', /^material$/], ['CAR09', /^CarTown_Graphite$/], ['CAR205', /^CarTown_Graphite$/], ['CAR212', /^CarTown_Graphite$/],
     ['CAR14', /^glossy_black\.003$/], ['CAR143', /^material$/], ['CAR237', /^Scene_-_Root$/],
   ];
   for (const [id, name] of rims) {
@@ -67,6 +69,42 @@ it('keeps graphite spokes distinct from dark rubber and the P1 brake discs in bo
         expect(disc.getBaseColorFactor()[0]).toBeLessThan(red);
       }
     }
+  }
+});
+
+it('renders the Jesko hood, badge and trim once and retains the bonnet camera body details', async () => {
+  await MeshoptDecoder.ready;
+  const doc = await io.read('public/' + vehicleModel('CAR07')!.file);
+  const nodes = doc.getRoot().listNodes().filter(n => n.getMesh());
+  const hood = nodes.filter(n => n.getName().startsWith('jesko:LOD_A_HOOD_'));
+  expect(hood).toHaveLength(3);
+  for (const panel of hood) {
+    expect(nodes.filter(n => n.getMesh() === panel.getMesh())).toHaveLength(1);
+  }
+  expect(nodes.some(n => n.getName().includes('BONNETCAM_BODY_mm_misc'))).toBe(true);
+});
+
+it('keeps Cayman lamp covers separate from the cabin glass in both models', async () => {
+  const car = vehicleModel('CAR21')!;
+  await MeshoptDecoder.ready;
+  for (const file of [car.file, car.playFile!]) {
+    const doc = await io.read('public/' + file);
+    const parts = doc.getRoot().listMeshes().flatMap(m => m.listPrimitives());
+    const glass = (name: string, triangles: number) => {
+      const panes = parts.filter(p => p.getMaterial()?.getName() === name);
+      expect(panes.reduce((sum, p) => sum + p.getIndices()!.getCount(), 0), file).toBe(3 * triangles);
+      const material = panes[0].getMaterial()!;
+      expect(material.getAlphaMode()).toBe('BLEND');
+      return material.getBaseColorFactor();
+    };
+    const front = glass('CarTown_ClearLens', 244);
+    const rear = glass('CarTown_RedLens', 99);
+    const cabin = glass('Porsche_718CaymanGT4_2020Window_Material', 509);
+    expect(front[3]).toBeLessThan(cabin[3]);
+    expect(rear[0]).toBeGreaterThan(4 * rear[2]);
+    expect(cabin[2]).toBeGreaterThan(cabin[0]);
+    const backing = doc.getRoot().listMaterials().find(m => m.getName().endsWith('2020LightA_Material'));
+    expect(backing?.getAlphaMode()).toBe('OPAQUE');
   }
 });
 

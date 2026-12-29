@@ -58,10 +58,12 @@ function collapseBackfaces(part) {
 // names are scoped to the reviewed cars; other cars retain their existing LOD.
 const protectedParts = {
  CAR03: /^TwiXeR_992_(carPaint\.003|carbon_roof\.001|glass\.004|blackGlass\.001)$/,
+ CAR07: /^jeskoVehicle_Exterior_mm_(ext|windows|wheel|tyre)1$/,
  CAR09: /^(Body_Color|Black|Windshield|Other_Glasses_than_Windshield)$/,
  CAR10: /^Material(\.001|\.032)?$/,
  CAR14: /^(body\.012|Glass\.013|glass\.018|tailight\.001)$/,
  CAR15: /^(Paint1Mtl|Wind1Mtl)$/,
+ CAR21: /2020(Paint|Window)_Material$|^CarTown_(Clear|Red)Lens$/,
  CAR22: /Window/,
  CAR23: /_(Bianco|Windows|BlackRoof|Tires|Chrome1|WindowsTrims)$/,
  CAR24: /^(Paint(001|002)?1Mtl|Glass0021Mtl|Wheel02lr00[159]1Mtl)$/,
@@ -78,6 +80,7 @@ const protectedParts = {
  CAR135: /^(body|decals)$/,
  CAR141: /Window_Material$/,
  CAR143: /^(Carpaint|Carpaint_Black|Carbon_Mult50|Windows_alpha|Tyre)$/,
+ CAR163: /^Meshesuntitleduniqueid(1500011|1500081|1500201|10560021)Mtl$/,
  CAR171: /^glass\./,
  CAR178: /glasswindows|vitres|tyrewall|Carbonized_Grey/,
  CAR181: /^(CAR_Livrea|CAR_Cerchione|CAR_GommaBattistrada|DAMAGE_GLASS)$/,
