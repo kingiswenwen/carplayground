@@ -57,8 +57,8 @@
     "excludedNodes": [],
     "recalculateNormals": false,
     "playFile": "media/models/play/car03.glb",
-    "playBytes": 1071176,
-    "playSha256": "2c8c687fe2733ef1ba3bab29581ac8fd4a05e8864570b70acb7a2f0a2cae5154",
+    "playBytes": 1246868,
+    "playSha256": "dd46e73d93492d774696c50d195014a8f68df7e423cc914866c3446ceaeb902b",
     "catalogKey": "porsche/911",
     "preservePaint": true
   },
@@ -146,8 +146,8 @@
     ],
     "recalculateNormals": false,
     "playFile": "media/models/play/car10.glb",
-    "playBytes": 673788,
-    "playSha256": "e3ec208a2eb3b65f410d6b25ce2c2d1744f366a0d8cc3dbb8b27ec4b92fcb040",
+    "playBytes": 781320,
+    "playSha256": "cddc83e89555c96dcd00f5b084029a98abdf0bb9c501cd6a9972c941b2bf0de7",
     "catalogKey": "mercedes-benz/amg-gt",
     "preservePaint": true
   },
@@ -209,8 +209,8 @@
     },
     "catalogKey": "lotus/emira",
     "playFile": "media/models/play/car24.glb",
-    "playBytes": 1850636,
-    "playSha256": "03cc265d7bcfcc4ca083866c165eac21372d0cb4adb689c5aa263e940988e3f4"
+    "playBytes": 2082228,
+    "playSha256": "0f101e4fb85aaa06a61ce09d5d5216dfbd31cc93fb16d726fb8868fa7657fd97"
   },
   {
     "id": "CAR29",
@@ -442,8 +442,8 @@
     "preservePaint": true,
     "catalogKey": "mclaren/senna",
     "playFile": "media/models/play/car48.glb",
-    "playBytes": 568032,
-    "playSha256": "f99185aadccbcaf1f2212011b2e4dc058e04b90a90b8318eaa473722952719fa"
+    "playBytes": 820964,
+    "playSha256": "6aa0210db50fb583e0ed7c5823df83aac4125015e3c548177db88340d063f4ca"
   },
   {
     "id": "CAR56",
@@ -732,8 +732,8 @@
     "preservePaint": true,
     "catalogKey": "honda/s800",
     "playFile": "media/models/play/car100.glb",
-    "playBytes": 1062376,
-    "playSha256": "c460d7ba0e10cb693074adc7f7002ed866807bf1f6d95162cde21add4b4c78f5"
+    "playBytes": 1103072,
+    "playSha256": "72dfa11c0031b9abc3ac4699876f1351249f812662a842a23352cf66e51b644a"
   },
   {
     "id": "CAR105",
@@ -1081,8 +1081,8 @@
     },
     "catalogKey": "mclaren/p1",
     "playFile": "media/models/play/car143.glb",
-    "playBytes": 1096028,
-    "playSha256": "19023a13a5b32e52956716fb6ada7535a25891e236cd40e6c5c66d64d3051f7e"
+    "playBytes": 1229260,
+    "playSha256": "169292cf44e97f2482cf2308225e9a7cddc9452da168853b5e6ec448072d5206"
   },
   {
     "id": "CAR144",
@@ -1608,8 +1608,8 @@
     },
     "catalogKey": "fiat/500",
     "playFile": "media/models/play/car181.glb",
-    "playBytes": 1042796,
-    "playSha256": "9a41bc94143eb5bba00d5308f473a148fc443f45b9e43c18605afe95a57d1a83"
+    "playBytes": 1096372,
+    "playSha256": "7d60a97b1dbaa73ad79480984ef8c757c66c3795be0b6d27f6a9ab7e1a478a59"
   },
   {
     "id": "CAR182",
@@ -1872,8 +1872,8 @@
     },
     "catalogKey": "toyota/supra",
     "playFile": "media/models/play/car14.glb",
-    "playBytes": 470532,
-    "playSha256": "80fb7bb25631a511a5b16cfe6353d5c54f784ab90528e4c34846f5d015f08374"
+    "playBytes": 703804,
+    "playSha256": "024e16c4ff92b049377ad0e0788834d9b6140003d47adba7611d4725a5e42d14"
   },
   {
     "id": "CAR15",
@@ -1994,8 +1994,8 @@
   {
     "id": "CAR201",
     "file": "media/models/car201.glb",
-    "bytes": 1429040,
-    "sha256": "0146d19c3eb2c194dba05c70c5b81a8e4cd321ca33c3a6fda6db7b8ebc852c2e",
+    "bytes": 1428872,
+    "sha256": "0d8b916a745b637e612c2812c21576fcfc8c3beae4db087a9f95072ed31b4c01",
     "preservePaint": true,
     "color": "#185091",
     "rotationY": 0,
@@ -2013,13 +2013,13 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/audi-a6.glb",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views.",
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views. Smoothed the A6 door skins around the handles without moving the door seams.",
       "mirrorSha256": "b502f6089f62ca08ca5eb9ecb3faf828286e9327427a1c7702a4f8aea4229497"
     },
     "catalogKey": "audi/a6",
     "playFile": "media/models/play/car201.glb",
-    "playBytes": 608332,
-    "playSha256": "05779a52cd135e59ba687d7fcb9d2d6f6c0ba39c7be4fc72097ed1b47ce42c9b"
+    "playBytes": 634420,
+    "playSha256": "5e2760ae3db9aac8053ae60ef58a0e6cc20eaa303d3f93e3a212527d8ff7c8a5"
   },
   {
     "id": "CAR202",
@@ -2108,8 +2108,8 @@
     },
     "catalogKey": "chevrolet/silverado",
     "playFile": "media/models/play/car205.glb",
-    "playBytes": 574516,
-    "playSha256": "a5a7951a18c850305af111b20f431efc19cf415b0fbd301092314872973c686d"
+    "playBytes": 748500,
+    "playSha256": "064f4325c0ed02d0106e06faebc0c25df44507c403adbd77b96e48804c2a83ad"
   },
   {
     "id": "CAR206",
@@ -2264,8 +2264,8 @@
   {
     "id": "CAR213",
     "file": "media/models/car213.glb",
-    "bytes": 1568392,
-    "sha256": "aeb2839b3c18641dc2ec3592fbe51cff213d052fca6673bc061cdd28ce4ba4b8",
+    "bytes": 1568320,
+    "sha256": "c61e3fe726ae7ab01e3afcd6dbdaafee85bfa1fd9fdbc7494db317de2177de2c",
     "preservePaint": true,
     "color": "#c2b392",
     "rotationY": 1.5707963267948966,
@@ -2283,13 +2283,13 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/nissan-x-trail.glb",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Additional credit supplied by author: https://3dwarehouse.sketchup.com/user/u2e1cd68e-d595-4d99-9454-7258360a0f19/NURIEZARCH. Calibrated PBR finishes and light response for the studio and road views.",
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Additional credit supplied by author: https://3dwarehouse.sketchup.com/user/u2e1cd68e-d595-4d99-9454-7258360a0f19/NURIEZARCH. Calibrated PBR finishes and light response for the studio and road views. Smoothed the X-Trail door reflections below the beltline.",
       "mirrorSha256": "c7bf7cc7bef92d73ea38ac23648f0821e1380cacaef9c0fcf96365dcfa7075ba"
     },
     "catalogKey": "nissan/x-trail",
     "playFile": "media/models/play/car213.glb",
-    "playBytes": 1080244,
-    "playSha256": "1487433ddf0d8a9bcee74a2fe175fa5c125b552ccebba078f365458611aa9a3e"
+    "playBytes": 1128940,
+    "playSha256": "7102b60bf5aae0a6eebf784151d41b47da51a87703e7aac527c6aa08f492d6fb"
   },
   {
     "id": "CAR214",
@@ -2654,8 +2654,8 @@
   {
     "id": "CAR228",
     "file": "media/models/car228.glb",
-    "bytes": 3136640,
-    "sha256": "13a098d0edf69596c6f3d2d2d201bd571f2d51059ec445f9f50c0c3091b53079",
+    "bytes": 3137044,
+    "sha256": "878c4163b0231504d85fff9d347ac45e17b9fc4c3268f7e138e9cbcb48fc0ad9",
     "preservePaint": true,
     "color": "#73b2d1",
     "rotationY": 1.5707963267948966,
@@ -2674,12 +2674,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/hyundai-elantra.glb",
       "mirrorSha256": "c589ac95fc77a87d152dabe3d5e7231524b08b437384228da46f4fa377ebcffc",
-      "modifications": "Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Calibrated PBR finishes and light response for the studio and road views. Balanced the Elantra side-panel reflections along the factory creases."
     },
     "catalogKey": "hyundai/elantra",
     "playFile": "media/models/play/car228.glb",
-    "playBytes": 1217592,
-    "playSha256": "c6afac91f70bc06f51b7e9b86b3eff45eb891b089d1c483345f1a5e63b54c991"
+    "playBytes": 1316864,
+    "playSha256": "4510950a6d08ed71a754f8a1827ecedabbea7b6974ed7639f7b6a12a6e729afa"
   },
   {
     "id": "CAR230",
@@ -3396,8 +3396,8 @@
     },
     "catalogKey": "mercedes-benz/sl",
     "playFile": "media/models/play/car256.glb",
-    "playBytes": 1058580,
-    "playSha256": "821165d92fd66f26e856340541fc9cb6b4ccffa42bb1e5b1f5c18e7168ca56cd"
+    "playBytes": 1168140,
+    "playSha256": "799d11bc1984633a6b6becc2fe77b4d6544523c61449d6295449f09b872f6878"
   },
   {
     "id": "CAR257",
@@ -5778,8 +5778,8 @@
     },
     "catalogKey": "pontiac/bonneville",
     "playFile": "media/models/play/car340.glb",
-    "playBytes": 1135196,
-    "playSha256": "07e40631856d545d4871cf742a0e5c9868037e7fb281efc6b314116deafdc03e"
+    "playBytes": 1258692,
+    "playSha256": "218506b5c7a012e792b5a2bd0a264de8af560a1076a4fb54576b772a0475c2b6"
   },
   {
     "id": "CAR341",

@@ -57,30 +57,58 @@ function collapseBackfaces(part) {
 // Preserve thin, layered surfaces and small window panes as authored. These
 // names are scoped to the reviewed cars; other cars retain their existing LOD.
 const protectedParts = {
+ CAR03: /^TwiXeR_992_(carPaint\.003|carbon_roof\.001|glass\.004|blackGlass\.001)$/,
  CAR09: /^(Body_Color|Black|Windshield|Other_Glasses_than_Windshield)$/,
+ CAR10: /^Material(\.001|\.032)?$/,
+ CAR14: /^(body\.012|Glass\.013|glass\.018|tailight\.001)$/,
  CAR15: /^(Paint1Mtl|Wind1Mtl)$/,
  CAR22: /Window/,
  CAR23: /_(Bianco|Windows|BlackRoof|Tires|Chrome1|WindowsTrims)$/,
+ CAR24: /^(Paint(001|002)?1Mtl|Glass0021Mtl|Wheel02lr00[15]1Mtl)$/,
  CAR32: /^(CARROSSERIE|GLASS)$/,
  CAR43: /^(material|F40_Skin)$/,
+ CAR48: /^(sennapaintmain|sennapaint|senna_glass)$/,
  CAR66: /^amdb11(_roof|_glass|_rearglass)?$/,
  CAR89: /^WindowGlass$/,
+ CAR100: /^(EXT_hubcaps|tires_mat|EXT_paint)$/,
  CAR105: /_Paint2|_Carbon1|_Colorable1|_red\./,
  CAR108: /^(f06d_body|quati_glass|quati_glass\.002)$/,
  CAR118: /^(Car_Body|Glass)$/,
  CAR125: /^(tinted_glass|glossblack)$/,
  CAR135: /^(body|decals)$/,
  CAR141: /Window_Material$/,
+ CAR143: /^(Carpaint|Carpaint_Black|Carbon_Mult50|Windows_alpha|Tyre)$/,
  CAR171: /^glass\./,
  CAR178: /glasswindows|vitres|tyrewall|Carbonized_Grey/,
+ CAR181: /^(CAR_Livrea|CAR_Cerchione|CAR_GommaBattistrada|DAMAGE_GLASS)$/,
+ CAR201: /^(CarTown_Alloy|CarTown_Sidewall|Translucent)$/,
+ CAR205: /^(M_Body_paint\.002|M_glass|NEUMA|Black_Paint)$/,
  CAR209: /^(Body|Vitre.*|Interieur_texture)$/,
  CAR212: /^(bodypaint|G-class_glass|G-class_glass_tint)$/,
+ CAR213: /^(Car_Paint|xtluntaiB1)$/,
+ CAR228: /2022(Paint|Window)_Material1$/,
  CAR233: /^primary\.002$/,
  CAR237: /^(body|black_glass|window)$/,
  CAR239: /^windowglass$/,
  CAR240: /RODACINZA|BRIDGESTONE|CUBORODA/,
  CAR247: /Vidros/,
  CAR255: /^sw221_paint$/,
+ CAR256: /^SL63_(paint|tinted-glass|brakelight|reverselight)$/,
+ CAR340: /^(tyre_sidewall|tyre_tre|white_body__prim_env_6_spec)$/,
+};
+
+// Tighten the error limit on dense rims, trim and body panels that visibly
+// deform at the default tolerance. These meshes can still shed triangles.
+const detailedParts = {
+ CAR03: /^TwiXeR_992_wheels_chrome_1$/,
+ CAR14: /^Front_Tire\.003$/,
+ CAR24: /^Wheel02lr00[89]\dMtl$/,
+ CAR48: /^(a_carbon|senna_chrome)$/,
+ CAR178: /Wildtrak_black$/,
+ CAR201: /^Metallic$/,
+ CAR205: /^DARK_GRAY$/,
+ CAR228: /_Wheel1A_3D_3DWheel1_/,
+ CAR256: /^SL63_silver$/,
 };
 
 // Preserve thin aerials and the silhouettes of separate parts. Position-only
@@ -127,9 +155,8 @@ function simplifyRoadMesh(document, ratio, id) {
     return reduced[0].length ? reduced : [indices, 0];
    },
   };
-  // The Bronco combines tread and trim in one black material.
-  const tread = id === 'CAR178' && name.endsWith('Wildtrak_black');
-  simplifyPrimitive(part, {simplifier, ratio, error: tread ? .0006 : maxRelativeError, lockBorder: false});
+  const detailed = detailedParts[id]?.test(name);
+  simplifyPrimitive(part, {simplifier, ratio, error: detailed ? .0006 : maxRelativeError, lockBorder: false});
  }
 }
 for(const model of models){

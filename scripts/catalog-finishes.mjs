@@ -6,6 +6,9 @@ export const refinements = {
  CAR15: 'Smoothed the GR86 roof and deck reflections without moving panel edges.',
  CAR32: 'Removed the intersecting inner Aventador windshield and smoothed the outer pane.',
  CAR108: 'Smoothed the M6 bonnet highlights while preserving panel creases.',
+ CAR201: 'Smoothed the A6 door skins around the handles without moving the door seams.',
+ CAR213: 'Smoothed the X-Trail door reflections below the beltline.',
+ CAR228: 'Balanced the Elantra side-panel reflections along the factory creases.',
  CAR237: 'Corrected the E39 sunroof and softened the reflections on the roof and boot.',
  CAR22: 'Tinted the Artura outer glazing for contrast against pale backgrounds.',
  CAR141: 'Tinted the Roma outer glazing to separate the windows from the cabin.',
@@ -193,6 +196,26 @@ function repairAventadorGlass(root){
  weightNormals(root,'GLASS',(_,part,i)=>part===pane && windshield.has(i));
 }
 
+// Fit the shallow door curvature measured on the A6's uninterrupted panels.
+// Taper at the arches and sills and leave the recessed handle faces alone.
+// These positions are local to the quantized Metallic mesh, on both sides.
+function smoothA6Doors(root){
+ const {smoothstep}=T.MathUtils;
+ for(const mesh of root.listMeshes())for(const part of mesh.listPrimitives()){
+  if(part.getMaterial()?.getName()!=='Metallic')continue;
+  const pos=part.getAttribute('POSITION'),normal=part.getAttribute('NORMAL');
+  for(let i=0;i<pos.getCount();i++){
+   const [x,y,z]=pos.getElement(i,[]);
+   const v=new T.Vector3().fromArray(normal.getElement(i,[]));
+   const blend=smoothstep(Math.abs(v.z),.86,.97)*smoothstep(.55-Math.abs(x),0,.13)
+     *smoothstep(Math.abs(z),.345,.365)*smoothstep(y,-.19,-.14)*(1-smoothstep(y,.002,.04));
+   if(!blend)continue;
+   const target=new T.Vector3(.024*x,1.25*(y+.085),Math.sign(z)).normalize();
+   normal.setElement(i,v.lerp(target,blend).normalize().toArray());
+  }
+ }
+}
+
 export function repairSurfaces(id,doc,scene){
  const root=doc.getRoot();
  switch(id){
@@ -206,6 +229,16 @@ export function repairSurfaces(id,doc,scene){
    break;
   case 'CAR108':
    weightNormals(root,'f06d_body',n=>n.z>.91);
+   break;
+  // The A6 uses Z across the car. The X-Trail and Elantra use X.
+  case 'CAR201':
+   smoothA6Doors(root);
+   break;
+  case 'CAR213':
+   weightNormals(root,'Car_Paint',n=>Math.abs(n.x)>.9);
+   break;
+  case 'CAR228':
+   weightNormals(root,'hHyundai_ElantraNRewardRecycled_2022Paint_Material1',n=>Math.abs(n.x)>.9);
    break;
   case 'CAR237':
    weightNormals(root,'body',n=>n.y<-.9);

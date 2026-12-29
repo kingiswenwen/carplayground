@@ -22,6 +22,11 @@ async function surfaces(file: string, material: RegExp) {
 
 it('keeps the window panes, decals, wheel faces and panels that broke during road simplification', async () => {
   const protectedParts: [string, RegExp][] = [
+    ['CAR03', /_carPaint\.003$/], ['CAR10', /^Material\.001$/], ['CAR14', /^Glass\.013$/],
+    ['CAR24', /^Wheel02lr0011Mtl$/], ['CAR48', /^senna_glass$/], ['CAR100', /^EXT_hubcaps$/],
+    ['CAR143', /^Carpaint$/], ['CAR181', /^CAR_Cerchione$/], ['CAR201', /^CarTown_Alloy$/],
+    ['CAR205', /^M_glass$/], ['CAR213', /^Car_Paint$/], ['CAR228', /2022Paint_Material1$/],
+    ['CAR256', /^SL63_paint$/], ['CAR340', /^tyre_sidewall$/],
     ['CAR09', /^Body_Color$/], ['CAR09', /^Black$/], ['CAR15', /^Paint1Mtl$/],
     ['CAR32', /^GLASS$/], ['CAR108', /^f06d_body$/], ['CAR118', /^Car_Body$/],
     ['CAR125', /^glossblack$/], ['CAR212', /^bodypaint$/], ['CAR237', /^black_glass$/],
@@ -81,4 +86,24 @@ it('keeps the SVJ windshield as one outward-facing pane with double-sided shadin
   const centre = [...indices].filter(i => Math.abs(positions.getElement(i, [])[0]) < .15);
   expect(centre.length).toBeGreaterThan(3);
   for (const i of centre) expect(normals.getElement(i, [])[1]).toBeGreaterThan(.85);
+});
+
+it('keeps the reflections below both A6 door handles free of large normal jumps', async () => {
+  const parts = await surfaces(vehicleModel('CAR201')!.file, /^Metallic$/);
+  for (const side of [-1, 1]) {
+    const slopes: number[] = [];
+    for (const part of parts) {
+      const positions = part.getAttribute('POSITION')!;
+      const normals = part.getAttribute('NORMAL')!;
+      for (let i = 0; i < positions.getCount(); i++) {
+        const [x, y, z] = positions.getElement(i, [0, 0, 0]);
+        const [nx, , nz] = normals.getElement(i, [0, 0, 0]);
+        // Sample only the broad door skin, leaving seams and handles out.
+        if (Math.abs(x) < .39 && y < -.02 && y > -.13 && z * side > .365 && nz * side > .92)
+          slopes.push(Math.abs(nx));
+      }
+    }
+    expect(slopes.length).toBeGreaterThan(60);
+    expect(slopes.filter(x => x > .05).length / slopes.length).toBeLessThan(.05);
+  }
 });

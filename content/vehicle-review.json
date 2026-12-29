@@ -11,7 +11,7 @@
   {
     "id": "CAR03",
     "catalogKey": "porsche/911",
-    "playSha256": "2c8c687fe2733ef1ba3bab29581ac8fd4a05e8864570b70acb7a2f0a2cae5154",
+    "playSha256": "dd46e73d93492d774696c50d195014a8f68df7e423cc914866c3446ceaeb902b",
     "sha256": "9f819699efd60a3aa9495994c235a29ad4027cf95abc452bcf57e4c2f1666399",
     "display": true,
     "photoPage": "https://www.autogespot.de/porsche-992-gt3-rs-mki-weissach-package-2/2026/09/27",
@@ -65,7 +65,7 @@
   {
     "id": "CAR10",
     "catalogKey": "mercedes-benz/amg-gt",
-    "playSha256": "e3ec208a2eb3b65f410d6b25ce2c2d1744f366a0d8cc3dbb8b27ec4b92fcb040",
+    "playSha256": "cddc83e89555c96dcd00f5b084029a98abdf0bb9c501cd6a9972c941b2bf0de7",
     "sha256": "bec6c4d0a33520fc32740f7674607eed4bbe12f2c29eeff9580bc2b39a68a148",
     "display": true,
     "photoPage": "https://www.autogespot.com/mercedes-amg-gt-2017-1/2017/08/27",
@@ -83,7 +83,7 @@
   {
     "id": "CAR14",
     "catalogKey": "toyota/supra",
-    "playSha256": "80fb7bb25631a511a5b16cfe6353d5c54f784ab90528e4c34846f5d015f08374",
+    "playSha256": "024e16c4ff92b049377ad0e0788834d9b6140003d47adba7611d4725a5e42d14",
     "sha256": "41aa77af034a08ce4fcfc0d54e93c7841c71de599f9e70a66148ca3192a98b6c",
     "display": true,
     "photoPage": "https://commons.wikimedia.org/wiki/File%3AToyota_GR_Supra_%2854487414218%29.jpg",
@@ -128,7 +128,7 @@
   {
     "id": "CAR24",
     "catalogKey": "lotus/emira",
-    "playSha256": "03cc265d7bcfcc4ca083866c165eac21372d0cb4adb689c5aa263e940988e3f4",
+    "playSha256": "0f101e4fb85aaa06a61ce09d5d5216dfbd31cc93fb16d726fb8868fa7657fd97",
     "sha256": "e72fcf7a58006652f07459c137c2e96dac54c78a6e8557c302c7fa2e21dcef24",
     "display": true,
     "photoPage": "https://www.thedrive.com/new-cars/2023-lotus-emira-review-lotus-grows-up-and-just-in-time",
@@ -209,7 +209,7 @@
   {
     "id": "CAR48",
     "catalogKey": "mclaren/senna",
-    "playSha256": "f99185aadccbcaf1f2212011b2e4dc058e04b90a90b8318eaa473722952719fa",
+    "playSha256": "6aa0210db50fb583e0ed7c5823df83aac4125015e3c548177db88340d063f4ca",
     "sha256": "b57b54b0a4f58f0c7fccc454d26c5b4f81f822b69d801fc27a74a08620ad71b8",
     "display": true,
     "photoPage": "https://www.autogespot.com/mclaren-senna/2026/03/29",
@@ -299,7 +299,7 @@
   {
     "id": "CAR100",
     "catalogKey": "honda/s800",
-    "playSha256": "c460d7ba0e10cb693074adc7f7002ed866807bf1f6d95162cde21add4b4c78f5",
+    "playSha256": "72dfa11c0031b9abc3ac4699876f1351249f812662a842a23352cf66e51b644a",
     "sha256": "3191ff7a6d5aff0ff80601f52c68d4c4b1584fd30bd762416e7fda4cee514329",
     "display": true,
     "photoPage": "https://www.honda.co.uk/cars/world-of-honda/past/the-power-of-dreams.html",
@@ -407,7 +407,7 @@
   {
     "id": "CAR143",
     "catalogKey": "mclaren/p1",
-    "playSha256": "19023a13a5b32e52956716fb6ada7535a25891e236cd40e6c5c66d64d3051f7e",
+    "playSha256": "169292cf44e97f2482cf2308225e9a7cddc9452da168853b5e6ec448072d5206",
     "sha256": "05c59b7b9d8a0fd803e04e95aafc7e95632b1e04fe3418b41b070e5497798ba8",
     "display": true,
     "photoPage": "https://www.autoforum.cz/bleskovky/mclaren-p1-jediny-cesky-kus-natocen-i-v-akci-video/",
@@ -569,7 +569,7 @@
   {
     "id": "CAR181",
     "catalogKey": "fiat/500",
-    "playSha256": "9a41bc94143eb5bba00d5308f473a148fc443f45b9e43c18605afe95a57d1a83",
+    "playSha256": "7d60a97b1dbaa73ad79480984ef8c757c66c3795be0b6d27f6a9ab7e1a478a59",
     "sha256": "418f5db143a66448eb6f3f9658df2b0715298a665c827024d3d73ae4c5036c1a",
     "display": true,
     "photoPage": "https://www.automarin.gr/blog/Ta-kalytera-prosita-metaxeirismena-grigora-hatchbacks-pou-mporeite-na-apoktisete-car-gr-times-xaraktiristika",
@@ -614,8 +614,8 @@
   {
     "id": "CAR201",
     "catalogKey": "audi/a6",
-    "playSha256": "05779a52cd135e59ba687d7fcb9d2d6f6c0ba39c7be4fc72097ed1b47ce42c9b",
-    "sha256": "0146d19c3eb2c194dba05c70c5b81a8e4cd321ca33c3a6fda6db7b8ebc852c2e",
+    "playSha256": "5e2760ae3db9aac8053ae60ef58a0e6cc20eaa303d3f93e3a212527d8ff7c8a5",
+    "sha256": "0d8b916a745b637e612c2812c21576fcfc8c3beae4db087a9f95072ed31b4c01",
     "display": true,
     "photoPage": "https://commons.wikimedia.org/wiki/File%3AAudi_A6_40_TDI_S_Line_C8_Mythos_Black_Metallic_%284%29.jpg",
     "note": "六边形格栅、侧窗收角和横向镀铬尾饰条对应C8"
@@ -641,7 +641,7 @@
   {
     "id": "CAR205",
     "catalogKey": "chevrolet/silverado",
-    "playSha256": "a5a7951a18c850305af111b20f431efc19cf415b0fbd301092314872973c686d",
+    "playSha256": "064f4325c0ed02d0106e06faebc0c25df44507c403adbd77b96e48804c2a83ad",
     "sha256": "4e7667e6f17ff104c61d75bb0ece6ffc92469178aa850e6b7dd874bc1afaec3b",
     "display": true,
     "photoPage": "https://en.wikipedia.org/wiki/List_of_pickup_trucks",
@@ -695,8 +695,8 @@
   {
     "id": "CAR213",
     "catalogKey": "nissan/x-trail",
-    "playSha256": "1487433ddf0d8a9bcee74a2fe175fa5c125b552ccebba078f365458611aa9a3e",
-    "sha256": "aeb2839b3c18641dc2ec3592fbe51cff213d052fca6673bc061cdd28ce4ba4b8",
+    "playSha256": "7102b60bf5aae0a6eebf784151d41b47da51a87703e7aac527c6aa08f492d6fb",
+    "sha256": "c61e3fe726ae7ab01e3afcd6dbdaafee85bfa1fd9fdbc7494db317de2177de2c",
     "display": true,
     "photoPage": "https://en.wikipedia.org/wiki/Dongfeng_Nissan",
     "note": "分层前灯、V形中网、悬浮车顶和后窗折角对应T33"
@@ -812,8 +812,8 @@
   {
     "id": "CAR228",
     "catalogKey": "hyundai/elantra",
-    "playSha256": "c6afac91f70bc06f51b7e9b86b3eff45eb891b089d1c483345f1a5e63b54c991",
-    "sha256": "13a098d0edf69596c6f3d2d2d201bd571f2d51059ec445f9f50c0c3091b53079",
+    "playSha256": "4510950a6d08ed71a754f8a1827ecedabbea7b6974ed7639f7b6a12a6e729afa",
+    "sha256": "878c4163b0231504d85fff9d347ac45e17b9fc4c3268f7e138e9cbcb48fc0ad9",
     "display": true,
     "photoPage": "https://www.drivearabia.com/news/2021/07/26/2022-hyundai-elantra-n-sports-sedan-plays-in-shrinking-segment/",
     "note": "折线车侧、黑色格栅、红色下沿及小尾翼符合伊兰特N"
@@ -1028,7 +1028,7 @@
   {
     "id": "CAR256",
     "catalogKey": "mercedes-benz/sl",
-    "playSha256": "821165d92fd66f26e856340541fc9cb6b4ccffa42bb1e5b1f5c18e7168ca56cd",
+    "playSha256": "799d11bc1984633a6b6becc2fe77b4d6544523c61449d6295449f09b872f6878",
     "sha256": "f668d395e41ca892a50ad2e315c65878e43c26e6e24ad5c3340c6b5fb9e7b42a",
     "display": true,
     "photoPage": "https://www.autogespot.com/mercedes-amg-sl-63-r232-2/2026/01/30",
@@ -1712,7 +1712,7 @@
   {
     "id": "CAR340",
     "catalogKey": "pontiac/bonneville",
-    "playSha256": "07e40631856d545d4871cf742a0e5c9868037e7fb281efc6b314116deafdc03e",
+    "playSha256": "218506b5c7a012e792b5a2bd0a264de8af560a1076a4fb54576b772a0475c2b6",
     "sha256": "e66a2cafdf7284ef1dc2f08e5ba6c220e42c049a37b951f029bca032bca43231",
     "display": true,
     "photoPage": "https://commons.wikimedia.org/wiki/File%3A1958_Pontiac_Bonneville_photo2.JPG",

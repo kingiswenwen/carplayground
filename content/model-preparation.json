@@ -541,9 +541,16 @@
   {
     "id": "CAR201",
     "sourceUrl": "https://sketchfab.com/3d-models/04925f2cea0c4090a58d13d88e3f16d9",
-    "inputSha256": "a5509977b3facaf83329356894b7ec6621ac48fee33cd374247544a8f16f7b2d",
-    "outputSha256": "0146d19c3eb2c194dba05c70c5b81a8e4cd321ca33c3a6fda6db7b8ebc852c2e",
-    "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "0146d19c3eb2c194dba05c70c5b81a8e4cd321ca33c3a6fda6db7b8ebc852c2e",
+    "outputSha256": "0d8b916a745b637e612c2812c21576fcfc8c3beae4db087a9f95072ed31b4c01",
+    "operation": "Smoothed the A6 door skins around the handles without moving the door seams.",
+    "previous": {
+      "id": "CAR201",
+      "sourceUrl": "https://sketchfab.com/3d-models/04925f2cea0c4090a58d13d88e3f16d9",
+      "inputSha256": "a5509977b3facaf83329356894b7ec6621ac48fee33cd374247544a8f16f7b2d",
+      "outputSha256": "0146d19c3eb2c194dba05c70c5b81a8e4cd321ca33c3a6fda6db7b8ebc852c2e",
+      "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR202",
@@ -604,9 +611,16 @@
   {
     "id": "CAR213",
     "sourceUrl": "https://sketchfab.com/3d-models/f9f2cbdacac74ee7acfe1c731195ccaa",
-    "inputSha256": "44462c87da524656fa5535ba5a8d5258a028167c9dc5afddf99e42a70e556ffa",
-    "outputSha256": "aeb2839b3c18641dc2ec3592fbe51cff213d052fca6673bc061cdd28ce4ba4b8",
-    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "aeb2839b3c18641dc2ec3592fbe51cff213d052fca6673bc061cdd28ce4ba4b8",
+    "outputSha256": "c61e3fe726ae7ab01e3afcd6dbdaafee85bfa1fd9fdbc7494db317de2177de2c",
+    "operation": "Smoothed the X-Trail door reflections below the beltline.",
+    "previous": {
+      "id": "CAR213",
+      "sourceUrl": "https://sketchfab.com/3d-models/f9f2cbdacac74ee7acfe1c731195ccaa",
+      "inputSha256": "44462c87da524656fa5535ba5a8d5258a028167c9dc5afddf99e42a70e556ffa",
+      "outputSha256": "aeb2839b3c18641dc2ec3592fbe51cff213d052fca6673bc061cdd28ce4ba4b8",
+      "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR215",
@@ -688,9 +702,16 @@
   {
     "id": "CAR228",
     "sourceUrl": "https://sketchfab.com/3d-models/2021-2023-hyundai-elantra-n-673a4a83715d411ba713c0c270cdf93f",
-    "inputSha256": "4a9a8adcf97644692cc2dde57ebfa7ae7f1109d1767233ffcad16f7cee52e6f9",
-    "outputSha256": "13a098d0edf69596c6f3d2d2d201bd571f2d51059ec445f9f50c0c3091b53079",
-    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "13a098d0edf69596c6f3d2d2d201bd571f2d51059ec445f9f50c0c3091b53079",
+    "outputSha256": "878c4163b0231504d85fff9d347ac45e17b9fc4c3268f7e138e9cbcb48fc0ad9",
+    "operation": "Balanced the Elantra side-panel reflections along the factory creases.",
+    "previous": {
+      "id": "CAR228",
+      "sourceUrl": "https://sketchfab.com/3d-models/2021-2023-hyundai-elantra-n-673a4a83715d411ba713c0c270cdf93f",
+      "inputSha256": "4a9a8adcf97644692cc2dde57ebfa7ae7f1109d1767233ffcad16f7cee52e6f9",
+      "outputSha256": "13a098d0edf69596c6f3d2d2d201bd571f2d51059ec445f9f50c0c3091b53079",
+      "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR230",
