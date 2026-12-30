@@ -1,3 +1,4 @@
+import {catalogWheelIds} from './catalog-wheels.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
@@ -57,6 +58,7 @@ function collapseBackfaces(part) {
 // Preserve thin, layered surfaces and small window panes as authored. These
 // names are scoped to the reviewed cars; other cars retain their existing LOD.
 const protectedParts = {
+ ...Object.fromEntries(catalogWheelIds.map(id=>[id,/^CarTown_(Spokes|Rim|Cap)$/])),
  CAR03: /^TwiXeR_992_(carPaint\.003|carbon_roof\.001|glass\.004|blackGlass\.001)$/,
  CAR07: /^jeskoVehicle_Exterior_mm_(ext|windows|wheel|tyre)1$/,
  CAR09: /^(Body_Color|Black|Windshield|Other_Glasses_than_Windshield)$/,

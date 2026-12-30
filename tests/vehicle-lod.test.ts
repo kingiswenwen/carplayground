@@ -57,6 +57,23 @@ it('keeps the window panes, decals, wheel faces and panels that broke during roa
   }
 }, 20000);
 
+it('keeps each fitted wheel face intact when simplifying the car for driving', async () => {
+  for (const id of ['CAR26','CAR65','CAR85','CAR98','CAR99','CAR140','CAR216','CAR217','CAR219']) {
+    const model = vehicleModel(id)!;
+    const faces = async (file: string) => {
+      const parts = await surfaces(file, /^CarTown_(Spokes|Rim|Cap)$/);
+      const counts: Record<string, number> = {};
+      for (const part of parts) {
+        const name = part.getMaterial()!.getName();
+        counts[name] = (counts[name] ?? 0) + part.getIndices()!.getCount();
+      }
+      expect(Object.keys(counts).sort(), id).toEqual(['CarTown_Cap', 'CarTown_Rim', 'CarTown_Spokes']);
+      return counts;
+    };
+    expect(await faces(model.playFile!), id).toEqual(await faces(model.file));
+  }
+});
+
 it('keeps graphite spokes distinct from dark rubber and the P1 brake discs in both views', async () => {
   const rims: [string, RegExp][] = [
     ['CAR48', /^CarTown_Graphite$/], ['CAR178', /^CarTown_Graphite$/],

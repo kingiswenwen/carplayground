@@ -1,9 +1,19 @@
 import {EXTMeshoptCompression} from '@gltf-transform/extensions';
 import {Accessor, getBounds} from '@gltf-transform/core';
 import * as T from 'three';
+import {fitCatalogWheels,catalogWheelIds} from './catalog-wheels.mjs';
 
 // Linear RGB. Only named surfaces inspected on each source are changed.
 export const refinements = {
+ CAR26: 'Fitted forked F-Type wheel faces and brake backing plates, and softened the dark glazing.',
+ CAR65: 'Fitted nine swept graphite CCX spokes with a central locking cap.',
+ CAR85: 'Rebuilt the MR2 wheel faces with five swept satin spokes and a beveled lip.',
+ CAR98: 'Fitted ten ivory Integra spokes with four fasteners and adjusted window tint.',
+ CAR99: 'Fitted tapered five-spoke NSX wheel faces with a machined rim.',
+ CAR140: 'Rebuilt the GTO wheels with a stepped lip, broad star spokes and yellow center caps.',
+ CAR216: 'Fitted wide Prius aero spokes and replaced the bright yellow caliper finish with steel.',
+ CAR217: 'Fitted ten slim graphite GR Yaris spokes and red brake calipers.',
+ CAR219: 'Fitted six pairs of swept V60 spokes and blue center caps.',
  CAR01: 'Separated Revuelto spokes from the rotors and smoothed the side reflections.',
  CAR03: 'Restored the GT3 RS rear light strip and separated the alloy wheels, brake discs and rubber.',
  CAR48: 'Reduced mirror glare on the Senna carbon trim and separated the alloy spokes from the tires.',
@@ -58,7 +68,6 @@ export const refinements = {
 export const repairs = {
  ...refinements,
  CAR30: 'Smoothed the i8 body normals and restored dark glazing in place of opaque white glazing.',
- CAR140: 'Restored satin alloy shading on the five-spoke GTO rims.',
  CAR152: 'Reduced the green tint of the Lancer glass to retain a view of the interior.',
  CAR182: 'Separated the X5 glazing, pearl paint and wheel finishes.',
  CAR214: 'Added fitted game glazing to the open Forester window frames and toned the silver wheels.',
@@ -582,6 +591,7 @@ function lampCover(doc,red=false){
 
 export function repairSurfaces(id,doc,scene){
  const root=doc.getRoot();
+ if(catalogWheelIds.includes(id))fitCatalogWheels(id,doc);
  switch(id){
   case 'CAR01':
    finish(root,'material',[.108,.123,.147],.27,.76);
@@ -846,8 +856,20 @@ export function repairSurfaces(id,doc,scene){
    finish(root,'Material.002',[.19,.21,.235],.28,.45);
    finish(root,'Material.021',[.012,.014,.016],.8,0);
    break;
+  case 'CAR26':
+   finish(root,'glass',[.023,.047,.067],.17,.09,.65);
+   break;
+  case 'CAR98':
+   finish(root,'glass',[.028,.056,.08],.17,.1,.56);
+   break;
   case 'CAR140':
    finish(root,'Gto84fenderr1Mtl',[.255,.27,.295],.29,.68);
+   break;
+  case 'CAR216':
+   finish(root,'CarTown_Honey',[.12,.135,.155],.43,.64);
+   break;
+  case 'CAR217':
+   finish(root,'CarTown_Honey',[.52,.013,.007],.28,.32);
    break;
   case 'CAR152':
    finish(root,'windows',[.022,.045,.046],.16,.1,.58);

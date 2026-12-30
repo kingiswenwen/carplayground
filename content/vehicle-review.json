@@ -137,8 +137,8 @@
   {
     "id": "CAR26",
     "catalogKey": "jaguar/f-type",
-    "playSha256": "91287888438dbb0144fb931c58c65e758139a7fcf9c5c6ccd8c8a98241285524",
-    "sha256": "f5a44575189c4746fa2849c1be04034d0db623568b2fabec3624e1005dbac0eb",
+    "playSha256": "1898cd628cbf39361927b508649feaa896286b504d9f165cb709eee6f7094b6e",
+    "sha256": "01c1edb3e0e3bc783c6a510971e61df63703ad9012a54084dd8fd63de25b9040",
     "display": false,
     "photoPage": "https://carsandbids.com/auctions/KVGwlpbL/2015-jaguar-f-type-r-coupe",
     "note": "纵向前灯、前轮侧鳃和双门掀背曲线能与早期F-Type对应。本轮复核发现侧窗遮住座舱，前格栅近乎纯黑，轮圈采用通用替换件"
@@ -245,8 +245,8 @@
   {
     "id": "CAR65",
     "catalogKey": "koenigsegg/ccx",
-    "playSha256": "da15d510eb22584f3bf289184b3cefda4310af9381fb0730996c8caf10467966",
-    "sha256": "4d94b1c6218a6991165b48e336c97e447aecaf9f5a8e32d1f606445509817a75",
+    "playSha256": "aeee2408f35da2bff0f9b6c9a09dfcad483e6b4fc2681eee84baccc49c0bc38f",
+    "sha256": "b35ad3c68de26a4b354fae43765d266c820b8e63383625751459d5905fc30d59",
     "display": false,
     "photoPage": "https://www.eggregistry.com/registry/master-list/7040",
     "note": "可拆顶、弧形风挡、横长侧风道和尾灯布置对应。本轮复核发现侧风道与门板过渡生硬，前唇棱角明显，替换轮圈与其他车型雷同"
@@ -263,8 +263,8 @@
   {
     "id": "CAR85",
     "catalogKey": "toyota/mr2",
-    "playSha256": "234359f29a9af9ff4c8fc2344ce66716244460b15e22a094553692246a39eef7",
-    "sha256": "84927ee3be42118a68e7f4065656edbb7d572de647caa299cdcce5e46dc6b3f8",
+    "playSha256": "8c1b9b7750930c1584cc4ecfda5fe1c1ba6eac6d77c070256c5f485f6728dc6b",
+    "sha256": "468a951dd3672d4da03beadc9031f8b900f1cbc0d13a5dc8b1ed58b535a0d0bd",
     "display": false,
     "photoPage": "https://minkara.carview.co.jp/userid/1988224/blog/45189550/",
     "note": "跳灯缝、门后独立进气口和短尾翼符合W20。本轮复核发现前杠开口边缘呈锯齿状，跳灯缝很浅，替换轮圈缺少车型特点"
@@ -281,8 +281,8 @@
   {
     "id": "CAR98",
     "catalogKey": "honda/integra",
-    "playSha256": "ebee08988d03a85114efb2c9730ec774d13da3de0a8890be2017fb38e4a7d0fd",
-    "sha256": "d6b177512e2a17f32c9d80bb02b15b10b1b092a06d22c69cde964264e24968b1",
+    "playSha256": "704d38d7f4f98e35a1a2f9924b077e52ca68e3d549dee44b8aec265ecd6838bf",
+    "sha256": "21864afc215b4669a0d32463ba4d099aeddc2aaa470a37052f522cbe2a5643f7",
     "display": false,
     "photoPage": "https://www.carscoops.com/2021/10/you-wont-find-many-honda-integra-type-r-sedans-like-this-in-the-u-s/",
     "note": "放大可见四门接缝与两只侧门把手，细窄双灯和尾翼符合DB8。本轮复核发现整片深色车窗遮住内饰，前轮拱棱角突出，轮圈与 MR2 等车重复"
@@ -290,8 +290,8 @@
   {
     "id": "CAR99",
     "catalogKey": "honda/nsx",
-    "playSha256": "9b339868007ded6518538b954e14d876eef77df0e671fc61884cc8cc6110a362",
-    "sha256": "b6646a8190fbc245f100e6417586829a67a20a24035f226aaaae86b37fed97f4",
+    "playSha256": "8334cc04396c4db4d9a078695e77239dfbbbbd80186f848b9c889f8f65a7ad03",
+    "sha256": "3580d6399cff807f86f9bde42bb85c672585e7a079f6b8990394b2e4c0446bc0",
     "display": false,
     "photoPage": "https://commons.wikimedia.org/wiki/File%3AHonda_NSX.jpg",
     "note": "黑顶、跳灯轮廓、门后进气口和桥形尾翼对应早期NSX。本轮复核发现车鼻灯带、侧进气口细节较少，轮圈与 CCX 等车重复"
@@ -389,8 +389,8 @@
   {
     "id": "CAR140",
     "catalogKey": "ferrari/288-gto",
-    "playSha256": "d2637a4f44b62371e845c927304385dc929727748e669a6f42408407d95e44f3",
-    "sha256": "a96a2630c26c6698e826f7c7ddf98c5b717cd6ddefb5bc58b80e278e16d2d59e",
+    "playSha256": "0a0c55e52a8bad023fb5884fa902b0b1d1da417892954d147636e58dd81748df",
+    "sha256": "56829a73be1785a54a747d82fdc951e069f9de58d3bd61b523f2c4a33562514c",
     "display": false,
     "photoPage": "https://petrolicious.com/blogs/articles/niki-lauda-s-ferrari-288gto-is-a-museum-quality-mechanical-marvel",
     "note": "后轮后方三条斜鳃、四圆灯和后窗下通风孔可辨。本轮复核发现前灯与前格栅过于扁平，替换的五辐轮圈与 MR2 等车重复"
@@ -722,8 +722,8 @@
   {
     "id": "CAR216",
     "catalogKey": "toyota/prius",
-    "playSha256": "6169d1945a9608928eaac2591d00b9add9465021f17b15d7626f23496e7481af",
-    "sha256": "af768b9b1a26ab7fdcbcf521686803e88b6df703d8d28713c0bca9f0a468eaa4",
+    "playSha256": "4b85b291fe0390e1ce6b09a1719607cffa2b5ab014043a157859f48e725622ff",
+    "sha256": "2b70647f590583c574bbac7c8f229db44eb9fdb87191b2f87edb8860a1ce2733",
     "display": false,
     "photoPage": "https://commons.wikimedia.org/wiki/File%3A2012_Toyota_Prius_--_06-18-2012.JPG",
     "note": "单弧车顶、前侧小三角窗和双层后玻璃对应三代普锐斯。本轮复核发现轮拱和前杠块面明显，头灯模糊，通用轮圈搭配醒目的黄色卡钳"
@@ -731,8 +731,8 @@
   {
     "id": "CAR217",
     "catalogKey": "toyota/yaris",
-    "playSha256": "ae0660be1d03a8302487561d08dfdb3a26fae5c6311741e709588fce7b77f2fe",
-    "sha256": "d8e7a12fce10a48aec83d1b08c432b7b05f6f7a88098c20673094d56fa2b2db6",
+    "playSha256": "1e851bf26c28fbb8f880bb911be6bfcdd47a54fafb655d8f48f8f7eac426d59e",
+    "sha256": "bb95cdd29efbc43e792322557f811805486176e8613fa2409ede19eafef42aba",
     "display": false,
     "photoPage": "https://commons.wikimedia.org/wiki/File%3A2024_Toyota_GR_Yaris_RZ_High_Performance_in_Super_White_II%2C_front_left.jpg",
     "note": "三门宽后肩、前杠大进气口和短后窗对应GR。本轮复核发现前灯和进气口过于扁平，轮圈、卡钳与普锐斯等车重复"
@@ -749,8 +749,8 @@
   {
     "id": "CAR219",
     "catalogKey": "volvo/v60",
-    "playSha256": "c6adb2d52bcd27d341d54907aeff9fd00adff8b249653d014b1fed9ceece33b0",
-    "sha256": "362041d72584a601764a43526d2da42df29a60bb88bd22b719aaf4d69637d2d0",
+    "playSha256": "867584a7bd6bb7236c5da21de9c1a207ecca11ae00b22d84e581799bf0c2a626",
+    "sha256": "bc0e54152b559bd1d57e2b55600148deaf3c95360d35e1fe0cdb5cd0f5a500a9",
     "display": false,
     "photoPage": "https://www.aftonbladet.se/bil/a/m6e8z4/volvos-kraftkombi",
     "note": "上扬尾灯、长顶短后悬和前灯形状符合这一代V60。本轮复核发现车窗遮住座舱，门缝和灯腔细节不足，替换轮圈缺少车型特点"

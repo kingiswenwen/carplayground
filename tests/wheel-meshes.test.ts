@@ -81,6 +81,7 @@ it('keeps every triangle and the parked silhouette when articulating all 200 roa
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
   try {
     expect(vehicleModels).toHaveLength(200);
+    const refitted = new Set(['CAR26','CAR65','CAR85','CAR98','CAR99','CAR140','CAR216','CAR217','CAR219']);
     for (const spec of vehicleModels) {
       const bytes = await readFile('public/' + (spec.playFile ?? spec.file));
       const {scene: root} = await loader.parseAsync(Uint8Array.from(bytes).buffer, '');
@@ -111,6 +112,18 @@ it('keeps every triangle and the parked silhouette when articulating all 200 roa
         expect(Math.sign(hub.position.x), spec.id).toBe(i < 2 ? -1 : 1);
         if (frontCentre !== undefined && i >= 2)
           expect(Math.abs(hub.position.x - frontCentre), spec.id + ' front wheel').toBeLessThan(0.016);
+        if (refitted.has(spec.id)) {
+          // A parked wheel can look complete even if its face stays on the body when it turns.
+          const mounts = new Map(hub.children.flatMap(child =>
+            child instanceof T.Mesh ? [[child.material.name, child] as const] : []));
+          for (const name of ['CarTown_Spokes', 'CarTown_Cap', 'CarTown_Rim', 'CarTown_Barrel', 'CarTown_Rubber']) {
+            expect(mounts.has(name), spec.id + ' wheel ' + i + ' ' + name).toBe(true);
+          }
+          const center = (name: string) => new T.Box3().setFromObject(mounts.get(name)!, true).getCenter(new T.Vector3());
+          const cap = center('CarTown_Cap'), tire = center('CarTown_Rubber');
+          expect(Math.hypot(cap.x - tire.x, cap.y - tire.y), spec.id).toBeLessThan(.005);
+          expect(Math.abs(cap.z), spec.id).toBeGreaterThan(Math.abs(tire.z));
+        }
         expect(tyre.max.y, spec.id).toBeLessThan(1.182);
         expect(tyre.getSize(new T.Vector3()).z, spec.id).toBeLessThan(0.69);
       });

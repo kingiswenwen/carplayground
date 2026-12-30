@@ -535,8 +535,8 @@
   {
     "id": "CAR65",
     "file": "media/models/car65.glb",
-    "bytes": 873488,
-    "sha256": "4d94b1c6218a6991165b48e336c97e447aecaf9f5a8e32d1f606445509817a75",
+    "bytes": 778840,
+    "sha256": "b35ad3c68de26a4b354fae43765d266c820b8e63383625751459d5905fc30d59",
     "color": "#95766a",
     "rotationY": 0,
     "paintMaterials": [
@@ -553,13 +553,13 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/2d18dfd9db96bbf0d9cffa949deaf7f571388cbf/assets/koenigsegg-ccx-no.glb",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Presentation ground and two caption planes omitted from the app and derived renders. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Presentation ground and two caption planes omitted from the app and derived renders. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views. Fitted nine swept graphite CCX spokes with a central locking cap."
     },
     "preservePaint": true,
     "catalogKey": "koenigsegg/ccx",
     "playFile": "media/models/play/car65.glb",
-    "playBytes": 564416,
-    "playSha256": "da15d510eb22584f3bf289184b3cefda4310af9381fb0730996c8caf10467966"
+    "playBytes": 561840,
+    "playSha256": "aeee2408f35da2bff0f9b6c9a09dfcad483e6b4fc2681eee84baccc49c0bc38f"
   },
   {
     "id": "CAR66",
@@ -593,8 +593,8 @@
   {
     "id": "CAR85",
     "file": "media/models/car85.glb",
-    "bytes": 541204,
-    "sha256": "84927ee3be42118a68e7f4065656edbb7d572de647caa299cdcce5e46dc6b3f8",
+    "bytes": 461096,
+    "sha256": "468a951dd3672d4da03beadc9031f8b900f1cbc0d13a5dc8b1ed58b535a0d0bd",
     "color": "#135769",
     "rotationY": 0,
     "paintMaterials": [
@@ -611,13 +611,13 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/2d18dfd9db96bbf0d9cffa949deaf7f571388cbf/assets/toyota-mr2-w20.glb",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views. Rebuilt the MR2 wheel faces with five swept satin spokes and a beveled lip."
     },
     "preservePaint": true,
     "catalogKey": "toyota/mr2",
     "playFile": "media/models/play/car85.glb",
-    "playBytes": 417976,
-    "playSha256": "234359f29a9af9ff4c8fc2344ce66716244460b15e22a094553692246a39eef7"
+    "playBytes": 401560,
+    "playSha256": "8c1b9b7750930c1584cc4ecfda5fe1c1ba6eac6d77c070256c5f485f6728dc6b"
   },
   {
     "id": "CAR89",
@@ -651,8 +651,8 @@
   {
     "id": "CAR98",
     "file": "media/models/car98.glb",
-    "bytes": 578844,
-    "sha256": "d6b177512e2a17f32c9d80bb02b15b10b1b092a06d22c69cde964264e24968b1",
+    "bytes": 500712,
+    "sha256": "21864afc215b4669a0d32463ba4d099aeddc2aaa470a37052f522cbe2a5643f7",
     "color": "#e5e3d4",
     "rotationY": 0,
     "paintMaterials": [
@@ -669,19 +669,19 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/2d18dfd9db96bbf0d9cffa949deaf7f571388cbf/assets/honda-integra-db8.glb",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views. Fitted ten ivory Integra spokes with four fasteners and adjusted window tint."
     },
     "preservePaint": true,
     "catalogKey": "honda/integra",
     "playFile": "media/models/play/car98.glb",
-    "playBytes": 449728,
-    "playSha256": "ebee08988d03a85114efb2c9730ec774d13da3de0a8890be2017fb38e4a7d0fd"
+    "playBytes": 435592,
+    "playSha256": "704d38d7f4f98e35a1a2f9924b077e52ca68e3d549dee44b8aec265ecd6838bf"
   },
   {
     "id": "CAR99",
     "file": "media/models/car99.glb",
-    "bytes": 705240,
-    "sha256": "b6646a8190fbc245f100e6417586829a67a20a24035f226aaaae86b37fed97f4",
+    "bytes": 615332,
+    "sha256": "3580d6399cff807f86f9bde42bb85c672585e7a079f6b8990394b2e4c0446bc0",
     "color": "#c82428",
     "rotationY": 0,
     "paintMaterials": [
@@ -698,13 +698,13 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/2d18dfd9db96bbf0d9cffa949deaf7f571388cbf/assets/honda-nsx.glb",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views. Fitted tapered five-spoke NSX wheel faces with a machined rim."
     },
     "preservePaint": true,
     "catalogKey": "honda/nsx",
     "playFile": "media/models/play/car99.glb",
-    "playBytes": 443656,
-    "playSha256": "9b339868007ded6518538b954e14d876eef77df0e671fc61884cc8cc6110a362"
+    "playBytes": 431220,
+    "playSha256": "8334cc04396c4db4d9a078695e77239dfbbbbd80186f848b9c889f8f65a7ad03"
   },
   {
     "id": "CAR100",
@@ -1000,8 +1000,8 @@
   {
     "id": "CAR140",
     "file": "media/models/car140.glb",
-    "bytes": 1312044,
-    "sha256": "a96a2630c26c6698e826f7c7ddf98c5b717cd6ddefb5bc58b80e278e16d2d59e",
+    "bytes": 1231500,
+    "sha256": "56829a73be1785a54a747d82fdc951e069f9de58d3bd61b523f2c4a33562514c",
     "preservePaint": true,
     "color": "#be2526",
     "rotationY": 0,
@@ -1019,12 +1019,12 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/2d18dfd9db96bbf0d9cffa949deaf7f571388cbf/assets/ferrari-288-gto.glb",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Restored satin alloy shading on the five-spoke GTO rims. Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Restored satin alloy shading on the five-spoke GTO rims. Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views. Rebuilt the GTO wheels with a stepped lip, broad star spokes and yellow center caps."
     },
     "catalogKey": "ferrari/288-gto",
     "playFile": "media/models/play/car140.glb",
-    "playBytes": 722848,
-    "playSha256": "d2637a4f44b62371e845c927304385dc929727748e669a6f42408407d95e44f3"
+    "playBytes": 727248,
+    "playSha256": "0a0c55e52a8bad023fb5884fa902b0b1d1da417892954d147636e58dd81748df"
   },
   {
     "id": "CAR141",
@@ -1965,8 +1965,8 @@
   {
     "id": "CAR26",
     "file": "media/models/car26.glb",
-    "bytes": 840780,
-    "sha256": "f5a44575189c4746fa2849c1be04034d0db623568b2fabec3624e1005dbac0eb",
+    "bytes": 746452,
+    "sha256": "01c1edb3e0e3bc783c6a510971e61df63703ad9012a54084dd8fd63de25b9040",
     "preservePaint": true,
     "color": "#197668",
     "rotationY": 0,
@@ -1984,12 +1984,12 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://huggingface.co/datasets/allenai/objaverse/blob/main/glbs/000-036/4dde0628c79c479eb6b71d82248afaa4.glb",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views. Fitted forked F-Type wheel faces and brake backing plates, and softened the dark glazing."
     },
     "catalogKey": "jaguar/f-type",
     "playFile": "media/models/play/car26.glb",
-    "playBytes": 428376,
-    "playSha256": "91287888438dbb0144fb931c58c65e758139a7fcf9c5c6ccd8c8a98241285524"
+    "playBytes": 425604,
+    "playSha256": "1898cd628cbf39361927b508649feaa896286b504d9f165cb709eee6f7094b6e"
   },
   {
     "id": "CAR201",
@@ -2356,8 +2356,8 @@
   {
     "id": "CAR216",
     "file": "media/models/car216.glb",
-    "bytes": 1141060,
-    "sha256": "af768b9b1a26ab7fdcbcf521686803e88b6df703d8d28713c0bca9f0a468eaa4",
+    "bytes": 1053900,
+    "sha256": "2b70647f590583c574bbac7c8f229db44eb9fdb87191b2f87edb8860a1ce2733",
     "preservePaint": true,
     "color": "#87b6ac",
     "rotationY": 0,
@@ -2375,19 +2375,19 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/toyota-prius.glb",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views.",
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views. Fitted wide Prius aero spokes and replaced the bright yellow caliper finish with steel.",
       "mirrorSha256": "9095a5576b159f1798167217950600c6775997521e2f0e8a6c40039612db32c2"
     },
     "catalogKey": "toyota/prius",
     "playFile": "media/models/play/car216.glb",
-    "playBytes": 829704,
-    "playSha256": "6169d1945a9608928eaac2591d00b9add9465021f17b15d7626f23496e7481af"
+    "playBytes": 820744,
+    "playSha256": "4b85b291fe0390e1ce6b09a1719607cffa2b5ab014043a157859f48e725622ff"
   },
   {
     "id": "CAR217",
     "file": "media/models/car217.glb",
-    "bytes": 1014476,
-    "sha256": "d8e7a12fce10a48aec83d1b08c432b7b05f6f7a88098c20673094d56fa2b2db6",
+    "bytes": 921540,
+    "sha256": "bb95cdd29efbc43e792322557f811805486176e8613fa2409ede19eafef42aba",
     "preservePaint": true,
     "color": "#d5d9df",
     "rotationY": 0,
@@ -2403,13 +2403,13 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/toyota-yaris.glb",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Retained masked paint atlas; calibrated surfaces outside shared UV regions.",
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Retained masked paint atlas; calibrated surfaces outside shared UV regions. Fitted ten slim graphite GR Yaris spokes and red brake calipers.",
       "mirrorSha256": "72950d75629e230a5ed96f0bd0a995888c3a0ab6cc75729e2b64520628b2171f"
     },
     "catalogKey": "toyota/yaris",
     "playFile": "media/models/play/car217.glb",
-    "playBytes": 721124,
-    "playSha256": "ae0660be1d03a8302487561d08dfdb3a26fae5c6311741e709588fce7b77f2fe"
+    "playBytes": 720540,
+    "playSha256": "1e851bf26c28fbb8f880bb911be6bfcdd47a54fafb655d8f48f8f7eac426d59e"
   },
   {
     "id": "CAR218",
@@ -2444,8 +2444,8 @@
   {
     "id": "CAR219",
     "file": "media/models/car219.glb",
-    "bytes": 590448,
-    "sha256": "362041d72584a601764a43526d2da42df29a60bb88bd22b719aaf4d69637d2d0",
+    "bytes": 510008,
+    "sha256": "bc0e54152b559bd1d57e2b55600148deaf3c95360d35e1fe0cdb5cd0f5a500a9",
     "preservePaint": true,
     "color": "#246fa7",
     "rotationY": 0,
@@ -2463,13 +2463,13 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/volvo-v60.glb",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views.",
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views. Fitted six pairs of swept V60 spokes and blue center caps.",
       "mirrorSha256": "2808e756b72a5af76cdc25a6144d73f3488bd6e79b08ea8485c37dcb814d8676"
     },
     "catalogKey": "volvo/v60",
     "playFile": "media/models/play/car219.glb",
-    "playBytes": 466964,
-    "playSha256": "c6adb2d52bcd27d341d54907aeff9fd00adff8b249653d014b1fed9ceece33b0"
+    "playBytes": 451252,
+    "playSha256": "867584a7bd6bb7236c5da21de9c1a207ecca11ae00b22d84e581799bf0c2a626"
   },
   {
     "id": "CAR220",
