@@ -86,9 +86,16 @@
   {
     "id": "CAR05",
     "sourceUrl": "https://sketchfab.com/3d-models/6da5092ee455446cb050e4c6b4a3ac05",
-    "inputSha256": "5a288a8125f9f4d3ef3d01a7da1e57804a3df97edc99550a7e7ccf67eef0d1ba",
-    "outputSha256": "1ee0a165237621df32e9964d7caba87f3d311677d04148bd34bca9f65a96dcd9",
-    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "1ee0a165237621df32e9964d7caba87f3d311677d04148bd34bca9f65a96dcd9",
+    "outputSha256": "e98a79a99e484580a679e20fbd08cf98e8b84a62e46cf27ff627a946ace9e2bf",
+    "operation": "Fitted Chiron brake rotors, hubs and calipers behind the original spokes and reduced the splitter glare.",
+    "previous": {
+      "id": "CAR05",
+      "sourceUrl": "https://sketchfab.com/3d-models/6da5092ee455446cb050e4c6b4a3ac05",
+      "inputSha256": "5a288a8125f9f4d3ef3d01a7da1e57804a3df97edc99550a7e7ccf67eef0d1ba",
+      "outputSha256": "1ee0a165237621df32e9964d7caba87f3d311677d04148bd34bca9f65a96dcd9",
+      "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR06",
@@ -310,9 +317,16 @@
   {
     "id": "CAR56",
     "sourceUrl": "https://sketchfab.com/3d-models/none-ec8eebcdbf534bbba151375b9992f6d7",
-    "inputSha256": "bcc14bab580dc2920e59a97f84c29402b33466b272055e2e9f32f3f278ae73c7",
-    "outputSha256": "a3309d290c9a3a2dc72b522e16eb7cb493033b4581b2ab9fdf6f4a046b849ffb",
-    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "a3309d290c9a3a2dc72b522e16eb7cb493033b4581b2ab9fdf6f4a046b849ffb",
+    "outputSha256": "4fecdfd597b3fc901c0ebb2aa37a3198497d04f21d116208684481f51fc8659c",
+    "operation": "Separated the 918 rear lamp covers and fitted a curved dark insert between them.",
+    "previous": {
+      "id": "CAR56",
+      "sourceUrl": "https://sketchfab.com/3d-models/none-ec8eebcdbf534bbba151375b9992f6d7",
+      "inputSha256": "bcc14bab580dc2920e59a97f84c29402b33466b272055e2e9f32f3f278ae73c7",
+      "outputSha256": "a3309d290c9a3a2dc72b522e16eb7cb493033b4581b2ab9fdf6f4a046b849ffb",
+      "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR60",
@@ -646,9 +660,16 @@
   {
     "id": "CAR172",
     "sourceUrl": "https://sketchfab.com/3d-models/d215f87bfd55479fa68683e545a0785b",
-    "inputSha256": "802271ac9c8e2ca6809d548dea0aea5a299a7af81afb4716332020495a87db72",
-    "outputSha256": "d684101e3f9d4b96340f342d3de96246bee7acbbbbc9a62b70c1660541b0762a",
-    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "d684101e3f9d4b96340f342d3de96246bee7acbbbbc9a62b70c1660541b0762a",
+    "outputSha256": "32d0b2043cc2a1bdb92d557746bf01b261d0b8ac26f80f768aec8c2c3fe72157",
+    "operation": "Separated Escalade wheels from bright trim and smoothed side reflections.",
+    "previous": {
+      "id": "CAR172",
+      "sourceUrl": "https://sketchfab.com/3d-models/d215f87bfd55479fa68683e545a0785b",
+      "inputSha256": "802271ac9c8e2ca6809d548dea0aea5a299a7af81afb4716332020495a87db72",
+      "outputSha256": "d684101e3f9d4b96340f342d3de96246bee7acbbbbc9a62b70c1660541b0762a",
+      "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR173",
@@ -674,9 +695,16 @@
   {
     "id": "CAR177",
     "sourceUrl": "https://sketchfab.com/3d-models/b4edfa2fd5cc48ada679352215e0105e",
-    "inputSha256": "75d2c97f991364213e9d8690aed8969ce67d99d910f6033e1506cef514ae5a54",
-    "outputSha256": "1a8008626f2d274725296781878c850430366c18829b2d2202331fbaac8ced46",
-    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "1a8008626f2d274725296781878c850430366c18829b2d2202331fbaac8ced46",
+    "outputSha256": "241077872ea56bdab49a6c5672b87064ece96ebeb5dd82b0016f84b7b0190276",
+    "operation": "Separated ES wheels from chrome details, adjusted the grille and softened the side reflections.",
+    "previous": {
+      "id": "CAR177",
+      "sourceUrl": "https://sketchfab.com/3d-models/b4edfa2fd5cc48ada679352215e0105e",
+      "inputSha256": "75d2c97f991364213e9d8690aed8969ce67d99d910f6033e1506cef514ae5a54",
+      "outputSha256": "1a8008626f2d274725296781878c850430366c18829b2d2202331fbaac8ced46",
+      "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR178",
@@ -716,9 +744,16 @@
   {
     "id": "CAR192",
     "sourceUrl": "https://sketchfab.com/3d-models/8d30880667524cf3abb9e3e66c5299b5",
-    "inputSha256": "36aac1cc350b4eff13fe4ba8b5312b39142ff2f3f8e6acf1019d9891c448ef00",
-    "outputSha256": "fde6e717f6b0bbd74a9b8b8ee1d7b7c339d2e44b5fdbb6ea89495fea4f8d6755",
-    "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Separated vertex colours into independent body, glass, lamps and trims. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "fde6e717f6b0bbd74a9b8b8ee1d7b7c339d2e44b5fdbb6ea89495fea4f8d6755",
+    "outputSha256": "0c4d7109296018a71e07a03b380943325fbe3d0e324e8c884edefe403c3a8188",
+    "operation": "Matched the Dolphin windscreen sections and refined headlight and body reflections.",
+    "previous": {
+      "id": "CAR192",
+      "sourceUrl": "https://sketchfab.com/3d-models/8d30880667524cf3abb9e3e66c5299b5",
+      "inputSha256": "36aac1cc350b4eff13fe4ba8b5312b39142ff2f3f8e6acf1019d9891c448ef00",
+      "outputSha256": "fde6e717f6b0bbd74a9b8b8ee1d7b7c339d2e44b5fdbb6ea89495fea4f8d6755",
+      "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Separated vertex colours into independent body, glass, lamps and trims. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR194",
@@ -877,9 +912,16 @@
   {
     "id": "CAR218",
     "sourceUrl": "https://sketchfab.com/3d-models/fc46a721e21440a2a641750007942a13",
-    "inputSha256": "066de09558ef49977cc841640e0e8b59fcbb1d06f88a95368f42c6d1b2250803",
-    "outputSha256": "47275e939f191afbaaf89b3bc672a917e82a2050541f4b7bc2ebca4064d53e26",
-    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "47275e939f191afbaaf89b3bc672a917e82a2050541f4b7bc2ebca4064d53e26",
+    "outputSha256": "1b4c833f13009e7826a1478e0e9cdd8a78c253367a36b4e1ba799ebbba971fdc",
+    "operation": "Separated Tiguan windows from the lighting atlas and smoothed the door highlights.",
+    "previous": {
+      "id": "CAR218",
+      "sourceUrl": "https://sketchfab.com/3d-models/fc46a721e21440a2a641750007942a13",
+      "inputSha256": "066de09558ef49977cc841640e0e8b59fcbb1d06f88a95368f42c6d1b2250803",
+      "outputSha256": "47275e939f191afbaaf89b3bc672a917e82a2050541f4b7bc2ebca4064d53e26",
+      "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR219",
@@ -919,9 +961,16 @@
   {
     "id": "CAR223",
     "sourceUrl": "https://sketchfab.com/3d-models/5142078aebec406688e19401985050ec",
-    "inputSha256": "a101adbf0579f9330048c80d6d1d8fad833de66a5b199fa6faa0bd418a766cde",
-    "outputSha256": "e37646b7f12900968cdb7f36196add3a9ba249ac0155240d6a6baf6750a7dd0d",
-    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "e37646b7f12900968cdb7f36196add3a9ba249ac0155240d6a6baf6750a7dd0d",
+    "outputSha256": "d77f3ecae575f76f6ebde42f6f529c8b6bd5edf12876ebcdc8ccb03a9c88b794",
+    "operation": "Separated X3 windows from the headlights and refined the alloy rims.",
+    "previous": {
+      "id": "CAR223",
+      "sourceUrl": "https://sketchfab.com/3d-models/5142078aebec406688e19401985050ec",
+      "inputSha256": "a101adbf0579f9330048c80d6d1d8fad833de66a5b199fa6faa0bd418a766cde",
+      "outputSha256": "e37646b7f12900968cdb7f36196add3a9ba249ac0155240d6a6baf6750a7dd0d",
+      "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR224",
@@ -975,9 +1024,16 @@
   {
     "id": "CAR232",
     "sourceUrl": "https://sketchfab.com/3d-models/2019-chevrolet-blazer-premier-1d47b347a3a7455eb3e0b5167fa96959",
-    "inputSha256": "f1d93885a777502706160a619a0d43315253a3c31b662164ceaf2685645aaf2f",
-    "outputSha256": "1224a202ca91f30a2f136a37f105ee4a5da083640a197978387b808d9340c817",
-    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "1224a202ca91f30a2f136a37f105ee4a5da083640a197978387b808d9340c817",
+    "outputSha256": "311a81bdb132625a5c028b94073dfd801d69cc7c4f732358b81dba4cc40e151b",
+    "operation": "Balanced Blazer wheel, brake and tail lamp materials and smoothed the sides.",
+    "previous": {
+      "id": "CAR232",
+      "sourceUrl": "https://sketchfab.com/3d-models/2019-chevrolet-blazer-premier-1d47b347a3a7455eb3e0b5167fa96959",
+      "inputSha256": "f1d93885a777502706160a619a0d43315253a3c31b662164ceaf2685645aaf2f",
+      "outputSha256": "1224a202ca91f30a2f136a37f105ee4a5da083640a197978387b808d9340c817",
+      "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR233",
@@ -1010,9 +1066,16 @@
   {
     "id": "CAR235",
     "sourceUrl": "https://sketchfab.com/3d-models/2004-audi-a8-42-quattro-d3-dcd10d441a574bf79d3a30f94d9750a9",
-    "inputSha256": "37b075c36e88a2aa9dd2d28a737fc41f2f264313116ee71350ce85619994f76a",
-    "outputSha256": "75dec24c40364a554a95f8710664b6e386a9b3b482edd126ca327ae6bc930f63",
-    "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "75dec24c40364a554a95f8710664b6e386a9b3b482edd126ca327ae6bc930f63",
+    "outputSha256": "4bbb9d22dc4a3a25a5d5edc787390d5d6e4e11bbb56d06611504a71901c46bc3",
+    "operation": "Separated A8 headlight covers from the windows and reduced trim glare.",
+    "previous": {
+      "id": "CAR235",
+      "sourceUrl": "https://sketchfab.com/3d-models/2004-audi-a8-42-quattro-d3-dcd10d441a574bf79d3a30f94d9750a9",
+      "inputSha256": "37b075c36e88a2aa9dd2d28a737fc41f2f264313116ee71350ce85619994f76a",
+      "outputSha256": "75dec24c40364a554a95f8710664b6e386a9b3b482edd126ca327ae6bc930f63",
+      "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR236",

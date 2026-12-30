@@ -47,6 +47,10 @@ it('keeps the window panes, decals, wheel faces and panels that broke during roa
     ['CAR174', /^CarTown_(Clear|Red)Lens$/], ['CAR202', /^CarTown_(Clear|Red)Lens$/],
     ['CAR224', /^CarTown_ClearLens$/], ['CAR244', /^(Rleft1Mtl|CarTown_TailBand)$/],
     ['CAR265', /^(glass_darkB\.001|CarTown_WheelWell)$/], ['CAR266', /^vpc_v1_006_09$/],
+    ['CAR05', /^CarTown_(Rotor|Hub|Caliper)$/], ['CAR56', /^CarTown_(RearPanel|RedLens)$/],
+    ['CAR177', /^CarTown_Grille$/], ['CAR192', /^(Piano|BlackGlass|Headlight)$/],
+    ['CAR218', /^CarTown_Window$/], ['CAR223', /^CarTown_ClearLens$/],
+    ['CAR232', /^RED_GLASS$/], ['CAR235', /^CarTown_ClearLens$/],
     ['CAR247', /Vidros/], ['CAR255', /^sw221_paint$/],
   ];
   for (const [id, name] of protectedParts) {
@@ -266,6 +270,37 @@ it('keeps tinted cabin windows separate from the 570S, RS Q8 and 206 lamp covers
         }
       }
       expect(seen, file).toEqual(new Set(['CarTown_Window', lens]));
+    }
+  }
+});
+
+it('confines the Tiguan windows and X3 and A8 headlamp covers to the intended panels', async () => {
+  await MeshoptDecoder.ready;
+  for (const [id, name, axis, limit] of [
+    ['CAR218', 'CarTown_Window', 'y', .045],
+    ['CAR223', 'CarTown_ClearLens', 'z', .37],
+    ['CAR235', 'CarTown_ClearLens', 'x', .39],
+  ] as const) {
+    const model = vehicleModel(id)!;
+    for (const file of [model.file, model.playFile!]) {
+      const root = (await io.read('public/' + file)).getRoot();
+      const {min, max} = getBounds(root.listScenes()[0]);
+      const center = new Vector3(...min).lerp(new Vector3(...max), .5);
+      const length = Math.max(max[0] - min[0], max[2] - min[2]);
+      const bounds = new Box3();
+      for (const node of root.listNodes()) {
+        const world = new Matrix4().fromArray(node.getWorldMatrix());
+        for (const part of node.getMesh()?.listPrimitives() ?? []) {
+          if (part.getMaterial()?.getName() !== name) continue;
+          const positions = part.getAttribute('POSITION')!;
+          for (const i of new Set(part.getIndices()!.getArray()!)) {
+            const point = new Vector3().fromArray(positions.getElement(i, [0, 0, 0])).applyMatrix4(world);
+            bounds.expandByPoint(point.sub(center).divideScalar(length));
+          }
+        }
+      }
+      expect(bounds.isEmpty(), file).toBe(false);
+      expect(bounds.min[axis], file).toBeGreaterThan(limit);
     }
   }
 });

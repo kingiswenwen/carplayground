@@ -1,3 +1,4 @@
+import {fitChironBrakes,fitSpyderPanel,smoothDolphinGlass} from './catalog-details.mjs';
 import {EXTMeshoptCompression} from '@gltf-transform/extensions';
 import {Accessor, getBounds} from '@gltf-transform/core';
 import * as T from 'three';
@@ -14,6 +15,15 @@ export const refinements = {
  CAR216: 'Fitted wide Prius aero spokes and replaced the bright yellow caliper finish with steel.',
  CAR217: 'Fitted ten slim graphite GR Yaris spokes and red brake calipers.',
  CAR219: 'Fitted six pairs of swept V60 spokes and blue center caps.',
+ CAR05: 'Fitted Chiron brake rotors, hubs and calipers behind the original spokes and reduced the splitter glare.',
+ CAR56: 'Separated the 918 rear lamp covers and fitted a curved dark insert between them.',
+ CAR172: 'Separated Escalade wheels from bright trim and smoothed side reflections.',
+ CAR177: 'Separated ES wheels from chrome details, adjusted the grille and softened the side reflections.',
+ CAR192: 'Matched the Dolphin windscreen sections and refined headlight and body reflections.',
+ CAR218: 'Separated Tiguan windows from the lighting atlas and smoothed the door highlights.',
+ CAR223: 'Separated X3 windows from the headlights and refined the alloy rims.',
+ CAR232: 'Balanced Blazer wheel, brake and tail lamp materials and smoothed the sides.',
+ CAR235: 'Separated A8 headlight covers from the windows and reduced trim glare.',
  CAR01: 'Separated Revuelto spokes from the rotors and smoothed the side reflections.',
  CAR03: 'Restored the GT3 RS rear light strip and separated the alloy wheels, brake discs and rubber.',
  CAR48: 'Reduced mirror glare on the Senna carbon trim and separated the alloy spokes from the tires.',
@@ -491,10 +501,10 @@ function splitFinish(doc,scene,name,select,material,wholeParts=false){
 
 // The cabin and lamps share a material on these exports. Leave the
 // original texture and transmission properties on the lamp covers.
-function separateWindows(doc,scene,name,isWindow,opacity){
+function separateWindows(doc,scene,name,isWindow,opacity,wholeParts=false){
  const glass=doc.createMaterial('CarTown_Window').setDoubleSided(true).setAlphaMode('BLEND')
   .setBaseColorFactor([.022,.047,.075,opacity]).setRoughnessFactor(.18).setMetallicFactor(.09);
- splitFinish(doc,scene,name,isWindow,glass);
+ splitFinish(doc,scene,name,isWindow,glass,wholeParts);
 }
 
 // All four E30 components pivot about the hub. Leave the rear axle
@@ -593,6 +603,62 @@ export function repairSurfaces(id,doc,scene){
  const root=doc.getRoot();
  if(catalogWheelIds.includes(id))fitCatalogWheels(id,doc);
  switch(id){
+  case 'CAR05':
+   fitChironBrakes(doc,scene);
+   finish(root,'Rin1Mtl',[.088,.103,.14],.3,.76);
+   finish(root,'Meshpart5Mtl',[.009,.018,.038],.3,.42);
+   break;
+  case 'CAR56':
+   fitSpyderPanel(doc,scene);
+   splitFinish(doc,scene,'P918_bump_rear_ok.001',p=>p.z<-.38,lampCover(doc,true));
+   finish(root,'P918_gril.0',[.012,.017,.024],.48,.36);
+   break;
+  case 'CAR172':
+   splitFinish(doc,scene,'chrome',p=>Math.abs(p.x)>.16 &&
+    Math.hypot(Math.abs(p.z-.031)-.285,p.y+.105)<.057,
+    doc.createMaterial('CarTown_Graphite').setBaseColorFactor([.165,.185,.216,1])
+     .setMetallicFactor(.72).setRoughnessFactor(.3).setDoubleSided(true),true);
+   finish(root,'chrome',[.35,.39,.44],.27,.77);
+   weightNormals(root,'car_body',n=>Math.abs(n.x)>.89);
+   break;
+  case 'CAR177':
+   splitFinish(doc,scene,'ChromeRl1Mtl',p=>Math.abs(p.x)>.168 &&
+    Math.hypot(Math.abs(p.z-.009)-.287,p.y+.075)<.053,
+    doc.createMaterial('CarTown_Graphite').setBaseColorFactor([.152,.173,.211,1])
+     .setMetallicFactor(.72).setRoughnessFactor(.31).setDoubleSided(true),true);
+   splitFinish(doc,scene,'Part1Mtl',p=>p.z>.43 && p.y>-.105 && p.y<.031 && Math.abs(p.x)<.124,
+    doc.createMaterial('CarTown_Grille').setBaseColorFactor([.035,.043,.054,1])
+     .setMetallicFactor(.59).setRoughnessFactor(.35).setDoubleSided(true),true);
+   finish(root,'Steelie1Mtl',[.127,.143,.161],.4,.65);
+   weightNormals(root,'Meshpart1Mtl',n=>Math.abs(n.x)>.87);
+   break;
+  case 'CAR192':
+   finish(root,'Headlight',[.178,.244,.32],.21,.39);
+   finish(root,'Piano',[.014,.033,.065],.18,.19);
+   smoothDolphinGlass(doc,scene);
+   weightNormals(root,'Paint',n=>Math.abs(n.z)>.87);
+   break;
+  case 'CAR218':
+   separateWindows(doc,scene,'Index_0_2',p=>p.y>.048 && Math.abs(p.x)<.18,.66,true);
+   weightNormals(root,'Paint_Color',n=>Math.abs(n.x)>.89);
+   break;
+  case 'CAR223':
+   splitFinish(doc,scene,'Carro_Vidros',p=>p.y<.033 && p.z>.34,lampCover(doc));
+   finish(root,'Carro_Vidros',[.017,.039,.065],.19,.09,.56);
+   finish(root,'Carro_Roda',[.205,.228,.262],.29,.72);
+   break;
+  case 'CAR232':
+   finish(root,'B4W_aluminiumbrushed',[.2,.227,.263],.29,.71);
+   finish(root,'B4W_brushedmetal__discbrake',[.165,.184,.213],.45,.6);
+   finish(root,'RED_GLASS',[.34,.006,.014],.19,.14,.66);
+   weightNormals(root,'B4W_carpaint',n=>Math.abs(n.x)>.9);
+   break;
+  case 'CAR235':
+   splitFinish(doc,scene,'Translucent',p=>p.x>.39,lampCover(doc));
+   finish(root,'Translucent',[.016,.033,.055],.18,.08,.74);
+   finish(root,'Meshpart9Mtl',[.364,.398,.431],.26,.76);
+   weightNormals(root,'Meshpart17Mtl',n=>Math.abs(n.z)>.9);
+   break;
   case 'CAR01':
    finish(root,'material',[.108,.123,.147],.27,.76);
    finish(root,'Brake_rotor',[.52,.55,.58],.44,.58);
