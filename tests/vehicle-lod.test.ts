@@ -39,6 +39,10 @@ it('keeps the window panes, decals, wheel faces and panels that broke during roa
     ['CAR105', /^M4xNME_(Paint2|Carbon1)\.002$/], ['CAR135', /^decals$/],
     ['CAR171', /^glass\.1$/], ['CAR209', /^Interieur_texture$/], ['CAR233', /^primary\.002$/],
     ['CAR239', /^windowglass$/], ['CAR240', /RODACINZA|BRIDGESTONE/],
+    ['CAR144', /^CarTown_Window$/], ['CAR158', /^car_glass$/],
+    ['CAR203', /^CarTown_Window$/], ['CAR234', /^Glass\.001$/],
+    ['CAR236', /^Carpaint_Pearl_Orange$/], ['CAR254', /^body$/],
+    ['CAR261', /^CarTown_Window$/], ['CAR261', /^CarTown_FogLamp$/], ['CAR274', /^Carroserie$/],
     ['CAR247', /Vidros/], ['CAR255', /^sw221_paint$/],
   ];
   for (const [id, name] of protectedParts) {
@@ -201,6 +205,46 @@ it('does not multiply the Artura and Roma glazing opacity by near-zero vertex al
         expect(opacity).toBeGreaterThan(.3);
         expect(opacity).toBeLessThan(.9);
       }
+    }
+  }
+});
+
+it('keeps tinted cabin windows separate from the 570S, RS Q8 and 206 lamp covers', async () => {
+  await MeshoptDecoder.ready;
+  for (const [id, lens] of [
+    ['CAR144', 'glass'], ['CAR203', 'Translucent'], ['CAR261', 'Matte__82000000__env_5_spec_trans'],
+  ]) {
+    const model = vehicleModel(id)!;
+    for (const file of [model.file, model.playFile!]) {
+      const doc = await io.read('public/' + file);
+      const root = doc.getRoot();
+      const {min, max} = getBounds(root.listScenes()[0]);
+      const middle = (min[2] + max[2]) / 2;
+      const length = max[2] - min[2];
+      const seen = new Set<string>();
+      for (const node of root.listNodes()) {
+        const world = new Matrix4().fromArray(node.getWorldMatrix());
+        for (const part of node.getMesh()?.listPrimitives() ?? []) {
+          const material = part.getMaterial()!;
+          const name = material.getName();
+          if (name !== 'CarTown_Window' && name !== lens) continue;
+          seen.add(name);
+          if (name === 'CarTown_Window') {
+            expect(material.getAlphaMode()).toBe('BLEND');
+            expect(material.getBaseColorFactor()[3]).toBeGreaterThan(.35);
+            expect(material.getBaseColorFactor()[3]).toBeLessThan(.8);
+          }
+          const positions = part.getAttribute('POSITION')!;
+          // Split primitives may still share a position buffer. Check referenced vertices only.
+          const endDistances = Array.from(new Set(part.getIndices()!.getArray()!), i => {
+            const point = new Vector3().fromArray(positions.getElement(i, [0, 0, 0])).applyMatrix4(world);
+            return Math.abs(point.z - middle) / length;
+          });
+          if (name === lens) expect(Math.min(...endDistances), file).toBeGreaterThan(.35);
+          else expect(Math.min(...endDistances), file).toBeLessThan(.35);
+        }
+      }
+      expect(seen, file).toEqual(new Set(['CarTown_Window', lens]));
     }
   }
 });

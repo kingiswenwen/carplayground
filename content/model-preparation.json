@@ -492,9 +492,16 @@
   {
     "id": "CAR144",
     "sourceUrl": "https://sketchfab.com/3d-models/a504090e516f44608e35160953b61fcd",
-    "inputSha256": "8af8f869359ba3190963036147ff95c83a8ea47562ceb0b92d9c63ca98025c26",
-    "outputSha256": "11237606dfd05d23b14007d9f3e49bd67357f543900a0e464eabc09eb45c223a",
-    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "11237606dfd05d23b14007d9f3e49bd67357f543900a0e464eabc09eb45c223a",
+    "outputSha256": "73f96865a2562d765df7bc809613615e93a6a2b25cdc3b30871df249f98d0cde",
+    "operation": "Isolated the 570S cabin glazing from the lamp lenses and balanced the alloy spoke finish.",
+    "previous": {
+      "id": "CAR144",
+      "sourceUrl": "https://sketchfab.com/3d-models/a504090e516f44608e35160953b61fcd",
+      "inputSha256": "8af8f869359ba3190963036147ff95c83a8ea47562ceb0b92d9c63ca98025c26",
+      "outputSha256": "11237606dfd05d23b14007d9f3e49bd67357f543900a0e464eabc09eb45c223a",
+      "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR147",
@@ -513,9 +520,16 @@
   {
     "id": "CAR158",
     "sourceUrl": "https://sketchfab.com/3d-models/1a2f117c8f1b4324b5a5dd70d38d396b",
-    "inputSha256": "9e0bc2be418dbd8e6b62d4430203be2e7d790a58ea4944b9ae3cfac75b142fdf",
-    "outputSha256": "1820b246e9ed53aff70c01033667f742ead7aa24d7cb6b2296987a04edac2883",
-    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "1820b246e9ed53aff70c01033667f742ead7aa24d7cb6b2296987a04edac2883",
+    "outputSha256": "337c1f07c3b28469b40cf8c47f8b629da341993ee383b7f78e39e1ea0d8f2fc2",
+    "operation": "Reduced Phantom chrome glare and smoothed the side panels and rear pillars.",
+    "previous": {
+      "id": "CAR158",
+      "sourceUrl": "https://sketchfab.com/3d-models/1a2f117c8f1b4324b5a5dd70d38d396b",
+      "inputSha256": "9e0bc2be418dbd8e6b62d4430203be2e7d790a58ea4944b9ae3cfac75b142fdf",
+      "outputSha256": "1820b246e9ed53aff70c01033667f742ead7aa24d7cb6b2296987a04edac2883",
+      "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR160",
@@ -674,9 +688,16 @@
   {
     "id": "CAR203",
     "sourceUrl": "https://sketchfab.com/3d-models/c30b4a6ec479473a814d030da10e97a8",
-    "inputSha256": "e467cb0093d7a1b066c51dcb2d34429a28c1a603bfc73dbaefac2fea187eda0b",
-    "outputSha256": "ff2de45b76ee7710ef96d6d88371b6611e03035cc1129f7d6d8b2dec62c8278b",
-    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "ff2de45b76ee7710ef96d6d88371b6611e03035cc1129f7d6d8b2dec62c8278b",
+    "outputSha256": "e31f984e8c3e5a73cd093321d077f7e68c31b67235e4000b9c6583c81ccd0559",
+    "operation": "Separated RS Q8 windows from headlights and smoothed the door reflections.",
+    "previous": {
+      "id": "CAR203",
+      "sourceUrl": "https://sketchfab.com/3d-models/c30b4a6ec479473a814d030da10e97a8",
+      "inputSha256": "e467cb0093d7a1b066c51dcb2d34429a28c1a603bfc73dbaefac2fea187eda0b",
+      "outputSha256": "ff2de45b76ee7710ef96d6d88371b6611e03035cc1129f7d6d8b2dec62c8278b",
+      "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR205",
@@ -877,9 +898,16 @@
   {
     "id": "CAR234",
     "sourceUrl": "https://sketchfab.com/3d-models/audi-a4-b55-avant-2f6aea1435bd4ad093146c019c8e0fb6",
-    "inputSha256": "6e1fa1c454cdc65c4e578af239d27876a024166f33a57f074a027b4c4627e50a",
-    "outputSha256": "dea180cfe9d99015f11e5a1aa2cdfabe18a6b179dc183d8588a9c7ac62cd44bd",
-    "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Retained masked paint atlas; calibrated surfaces outside shared UV regions."
+    "inputSha256": "dea180cfe9d99015f11e5a1aa2cdfabe18a6b179dc183d8588a9c7ac62cd44bd",
+    "outputSha256": "14c8b2c0cdd18524e97dbe32a58fa69f7065f56ea570fe4136881d78e5f91255",
+    "operation": "Neutralized the A4 Avant window tint and softened the door reflections.",
+    "previous": {
+      "id": "CAR234",
+      "sourceUrl": "https://sketchfab.com/3d-models/audi-a4-b55-avant-2f6aea1435bd4ad093146c019c8e0fb6",
+      "inputSha256": "6e1fa1c454cdc65c4e578af239d27876a024166f33a57f074a027b4c4627e50a",
+      "outputSha256": "dea180cfe9d99015f11e5a1aa2cdfabe18a6b179dc183d8588a9c7ac62cd44bd",
+      "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Retained masked paint atlas; calibrated surfaces outside shared UV regions."
+    }
   },
   {
     "id": "CAR235",
@@ -891,9 +919,16 @@
   {
     "id": "CAR236",
     "sourceUrl": "https://sketchfab.com/3d-models/audi-q3-sportback-a0159b9bee094c2d8f9b9d5694c94f45",
-    "inputSha256": "4b752c54432ff13c1e4054330c226fcfe582a22bf55c7b1a998f4fe643fe3bfb",
-    "outputSha256": "0f769cbccb1c0f7666af076b256236d176305d405b7351ab3180a575df31eb98",
-    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "0f769cbccb1c0f7666af076b256236d176305d405b7351ab3180a575df31eb98",
+    "outputSha256": "054d4544f29cc9014fbadb98d8572e98c4cdfdbcdb98eca84679ff4fd5d612f0",
+    "operation": "Softened Q3 Sportback door highlights and smoothed the side windows.",
+    "previous": {
+      "id": "CAR236",
+      "sourceUrl": "https://sketchfab.com/3d-models/audi-q3-sportback-a0159b9bee094c2d8f9b9d5694c94f45",
+      "inputSha256": "4b752c54432ff13c1e4054330c226fcfe582a22bf55c7b1a998f4fe643fe3bfb",
+      "outputSha256": "0f769cbccb1c0f7666af076b256236d176305d405b7351ab3180a575df31eb98",
+      "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR237",
@@ -1017,9 +1052,16 @@
   {
     "id": "CAR254",
     "sourceUrl": "https://sketchfab.com/3d-models/mercedes-benz-170s-free-model-0e105d035e4f47f2b42ca6a430b9960a",
-    "inputSha256": "a5435a8e29d71a422dce9e04267fd05c5abb03102d182f715015cb4931697bde",
-    "outputSha256": "b583c886696096ce7fa34b8843c67d31ea78b67a652fbf197d2a8225f5900587",
-    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "b583c886696096ce7fa34b8843c67d31ea78b67a652fbf197d2a8225f5900587",
+    "outputSha256": "ea6db227cefe944781de01e62b8e754d69a794421d8960941bbf7e34d2d57aa8",
+    "operation": "Restored transparent 170 S glazing, green wheel paint and smoother door reflections.",
+    "previous": {
+      "id": "CAR254",
+      "sourceUrl": "https://sketchfab.com/3d-models/mercedes-benz-170s-free-model-0e105d035e4f47f2b42ca6a430b9960a",
+      "inputSha256": "a5435a8e29d71a422dce9e04267fd05c5abb03102d182f715015cb4931697bde",
+      "outputSha256": "b583c886696096ce7fa34b8843c67d31ea78b67a652fbf197d2a8225f5900587",
+      "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR255",
@@ -1052,9 +1094,16 @@
   {
     "id": "CAR261",
     "sourceUrl": "https://sketchfab.com/3d-models/peugeot-206-44ac8a85939f4e3089649d4712275886",
-    "inputSha256": "ad3194de23f0fc6d23801840d3db5c3634b8f1c97bbb50ed3146df6c1f90c7dd",
-    "outputSha256": "7a1667bb5433bf1faa9f2af513d13897cc4dac93a2b3977229a74673a13850d4",
-    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "7a1667bb5433bf1faa9f2af513d13897cc4dac93a2b3977229a74673a13850d4",
+    "outputSha256": "7225debfd3de83bbe37bd662228be0b9585340483e6df3dc6a7713d5b48e0ff2",
+    "operation": "Separated 206 windows from headlights and restored fog lamp, rim and brake finishes.",
+    "previous": {
+      "id": "CAR261",
+      "sourceUrl": "https://sketchfab.com/3d-models/peugeot-206-44ac8a85939f4e3089649d4712275886",
+      "inputSha256": "ad3194de23f0fc6d23801840d3db5c3634b8f1c97bbb50ed3146df6c1f90c7dd",
+      "outputSha256": "7a1667bb5433bf1faa9f2af513d13897cc4dac93a2b3977229a74673a13850d4",
+      "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR264",
@@ -1115,9 +1164,16 @@
   {
     "id": "CAR274",
     "sourceUrl": "https://sketchfab.com/3d-models/renault-clio-williams-1dad7e4438c74f3b8bac1ab72acd78ed",
-    "inputSha256": "913c041bdb2ebae9f7bad0ff4a66f149936eb705855e74fefe3e9ffeee45b92c",
-    "outputSha256": "fe8073f9d5d1bb93157a3cb819f5298f8606bcc43a2e8f5c48764e5e9770fc9b",
-    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "fe8073f9d5d1bb93157a3cb819f5298f8606bcc43a2e8f5c48764e5e9770fc9b",
+    "outputSha256": "fafe43fac5ac99cf4a3d096028741776ff118842737e64c9efaf32b31e93dc96",
+    "operation": "Smoothed Clio Williams side and bonnet highlights and reduced headlight glare.",
+    "previous": {
+      "id": "CAR274",
+      "sourceUrl": "https://sketchfab.com/3d-models/renault-clio-williams-1dad7e4438c74f3b8bac1ab72acd78ed",
+      "inputSha256": "913c041bdb2ebae9f7bad0ff4a66f149936eb705855e74fefe3e9ffeee45b92c",
+      "outputSha256": "fe8073f9d5d1bb93157a3cb819f5298f8606bcc43a2e8f5c48764e5e9770fc9b",
+      "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR275",

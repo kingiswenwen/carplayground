@@ -36,6 +36,14 @@ export const refinements = {
  CAR247: 'Balanced the Bravo window and sunroof tint.',
  CAR135: 'Separated the Trans Am roof decal from the underlying paint.',
  CAR239: 'Smoothed the S10 window normals and adjusted the glazing finish.',
+ CAR144: 'Isolated the 570S cabin glazing from the lamp lenses and balanced the alloy spoke finish.',
+ CAR158: 'Reduced Phantom chrome glare and smoothed the side panels and rear pillars.',
+ CAR203: 'Separated RS Q8 windows from headlights and smoothed the door reflections.',
+ CAR234: 'Neutralized the A4 Avant window tint and softened the door reflections.',
+ CAR236: 'Softened Q3 Sportback door highlights and smoothed the side windows.',
+ CAR254: 'Restored transparent 170 S glazing, green wheel paint and smoother door reflections.',
+ CAR261: 'Separated 206 windows from headlights and restored fog lamp, rim and brake finishes.',
+ CAR274: 'Smoothed Clio Williams side and bonnet highlights and reduced headlight glare.',
  CAR233: 'Smoothed the Toro roof reflections while retaining the pressed ribs.',
 };
 
@@ -237,6 +245,25 @@ function smoothA6Doors(root){
  }
 }
 
+// Q3 local Z is up. Large triangles run from the handles to the sill.
+// Blend the outward normals into a shallow curve over the door skins only.
+function smoothQ3Doors(root){
+ const {smoothstep}=T.MathUtils;
+ for(const mesh of root.listMeshes())for(const part of mesh.listPrimitives()){
+  if(part.getMaterial()?.getName()!=='Carpaint_Pearl_Orange')continue;
+  const pos=part.getAttribute('POSITION'),normal=part.getAttribute('NORMAL');
+  for(let i=0;i<pos.getCount();i++){
+   const [x,y,z]=pos.getElement(i,[]);
+   const v=new T.Vector3().fromArray(normal.getElement(i,[]));
+   const blend=smoothstep(v.y*Math.sign(y),.86,.96)*smoothstep(Math.abs(y),.376,.397)
+    *(1-smoothstep(Math.abs(x),.36,.47))*smoothstep(z,-.25,-.2)*(1-smoothstep(z,-.012,.027));
+   if(!blend)continue;
+   const target=new T.Vector3(-.06*x,Math.sign(y),1.06*(z+.105)).normalize();
+   normal.setElement(i,v.lerp(target,blend).normalize().toArray());
+  }
+ }
+}
+
 // The E39 has sparse triangles between the handles and side mouldings.
 // Fit the measured door curve in local coordinates (Y points down) and
 // blend into the original normals at the arches and recessed handle edges.
@@ -394,6 +421,49 @@ function separateBroncoRims(doc,scene){
    if(index.listParents().length===1)index.dispose();
   }
  }
+}
+
+// Classify in scene coordinates relative to the car length. Only split
+// along measured gaps, never through a triangle or across a shared edge.
+function splitFinish(doc,scene,name,select,material){
+ const {min,max}=getBounds(scene);
+ const center=new T.Vector3().fromArray(min).lerp(new T.Vector3().fromArray(max),.5);
+ const length=Math.max(max[0]-min[0],max[2]-min[2]);
+ let selectedCount=0,originalCount=0;
+ for(const node of doc.getRoot().listNodes()){
+  const mesh=node.getMesh();
+  for(const part of mesh?.listPrimitives()??[]){
+   if(part.getMaterial()?.getName()!==name)continue;
+   const world=new T.Matrix4().fromArray(node.getWorldMatrix());
+   const pos=part.getAttribute('POSITION');
+   const chosen=Array.from({length:pos.getCount()},(_,i)=>select(
+    new T.Vector3().fromArray(pos.getElement(i,[])).applyMatrix4(world).sub(center).divideScalar(length)
+   ));
+   const index=part.getIndices(),tri=index.getArray(),selected=[],original=[];
+   for(let i=0;i<tri.length;i+=3){
+    const a=tri[i],b=tri[i+1],c=tri[i+2];
+    if(chosen[a]!==chosen[b] || chosen[a]!==chosen[c])throw Error('Unexpected material boundary: '+name);
+    (chosen[a]?selected:original).push(a,b,c);
+   }
+   selectedCount+=selected.length;
+   originalCount+=original.length;
+   if(!selected.length)continue;
+   if(!original.length){part.setMaterial(material);continue;}
+   const subset=values=>index.clone().setArray(new tri.constructor(values));
+   mesh.addPrimitive(part.clone().setMaterial(material).setIndices(subset(selected)));
+   part.setIndices(subset(original));
+   if(index.listParents().length===1)index.dispose();
+  }
+ }
+ if(!selectedCount || !originalCount)throw Error('Missing material region: '+name);
+}
+
+// The cabin and lamps share a material on these exports. Leave the
+// original texture and transmission properties on the lamp covers.
+function separateWindows(doc,scene,name,isWindow,opacity){
+ const glass=doc.createMaterial('CarTown_Window').setDoubleSided(true).setAlphaMode('BLEND')
+  .setBaseColorFactor([.022,.047,.075,opacity]).setRoughnessFactor(.18).setMetallicFactor(.09);
+ splitFinish(doc,scene,name,isWindow,glass);
 }
 
 export function repairSurfaces(id,doc,scene){
@@ -557,6 +627,48 @@ export function repairSurfaces(id,doc,scene){
   case 'CAR239':
    weightNormals(root,'windowglass');
    finish(root,'windowglass',[.019,.039,.063],.24,.08,.76);
+   break;
+  case 'CAR144':
+   separateWindows(doc,scene,'glass',p=>Math.abs(p.z)<.32,.43);
+   finish(root,'material',[.08,.094,.116],.29,.69);
+   break;
+  case 'CAR158':
+   finish(root,'mettal_in_w',[.32,.352,.386],.31,.79);
+   finish(root,'mettal_in',[.32,.352,.386],.31,.79);
+   finish(root,'car_glass',[.018,.04,.063],.18,.08,.7);
+   weightNormals(root,'car_body_in',n=>Math.abs(n.x)>.88);
+   break;
+  case 'CAR203':
+   separateWindows(doc,scene,'Translucent',p=>p.y>.04,.66);
+   weightNormals(root,'Metallic',n=>Math.abs(n.x)>.89);
+   break;
+  case 'CAR234':
+   finish(root,'Glass.001',[.027,.051,.072],.18,.09,.62).setBaseColorTexture(null);
+   weightNormals(root,'hull.001',n=>Math.abs(n.z)>.9);
+   break;
+  case 'CAR236':
+   weightNormals(root,'Carpaint_Pearl_Orange',n=>Math.abs(n.y)>.88);
+   smoothQ3Doors(root);
+   weightNormals(root,'glass_w');
+   break;
+  case 'CAR254':
+   finish(root,'glass',[.026,.054,.073],.15,.08,.49)
+    .setBaseColorTexture(null).setExtension('KHR_materials_transmission',null);
+   finish(root,'tire_metal',[.026,.094,.061],.32,.52);
+   softenPanels(root,'body',n=>Math.abs(n.x)>.88);
+   break;
+  case 'CAR261':
+   separateWindows(doc,scene,'Matte__82000000__env_5_spec_trans',p=>p.y>.015,.64);
+   // The two low fog lamp faces share black trim with the upper grille.
+   splitFinish(doc,scene,'Matte__6E000000__env_5_spec_trans',p=>p.y<-.07,
+    doc.createMaterial('CarTown_FogLamp').setBaseColorFactor([.23,.265,.3,1])
+     .setMetallicFactor(.56).setRoughnessFactor(.24));
+   finish(root,'wheel__env_5_spec',[.26,.287,.324],.32,.69);
+   finish(root,'disk',[.114,.128,.149],.46,.6);
+   break;
+  case 'CAR274':
+   softenPanels(root,'Carroserie',n=>Math.abs(n.x)>.88 || n.z<-.9);
+   finish(root,'Phares_AV',[.57,.65,.73],.21,.1);
    break;
   case 'CAR233':
    softenPanels(root,'primary.002',(n,p)=>p[1]>=.19 && n.y>=.8);

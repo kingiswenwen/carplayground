@@ -1087,8 +1087,8 @@
   {
     "id": "CAR144",
     "file": "media/models/car144.glb",
-    "bytes": 1040008,
-    "sha256": "11237606dfd05d23b14007d9f3e49bd67357f543900a0e464eabc09eb45c223a",
+    "bytes": 1040336,
+    "sha256": "73f96865a2562d765df7bc809613615e93a6a2b25cdc3b30871df249f98d0cde",
     "preservePaint": true,
     "color": "#1a9ac6",
     "rotationY": 0,
@@ -1106,12 +1106,12 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/2d18dfd9db96bbf0d9cffa949deaf7f571388cbf/assets/mclaren-570s.glb",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views. Isolated the 570S cabin glazing from the lamp lenses and balanced the alloy spoke finish."
     },
     "catalogKey": "mclaren/570s",
     "playFile": "media/models/play/car144.glb",
-    "playBytes": 958288,
-    "playSha256": "9161404d42076a0b4bc91521beac38e754f9736da2f1684aa19a65989b4cc30a"
+    "playBytes": 957880,
+    "playSha256": "0df40f0e7b6e36150dcb8e43280ee7e8c51abc1a19bd81a532814b852407a419"
   },
   {
     "id": "CAR147",
@@ -1204,8 +1204,8 @@
   {
     "id": "CAR158",
     "file": "media/models/car158.glb",
-    "bytes": 1065480,
-    "sha256": "1820b246e9ed53aff70c01033667f742ead7aa24d7cb6b2296987a04edac2883",
+    "bytes": 1064832,
+    "sha256": "337c1f07c3b28469b40cf8c47f8b629da341993ee383b7f78e39e1ea0d8f2fc2",
     "preservePaint": true,
     "color": "#202531",
     "rotationY": 0,
@@ -1223,12 +1223,12 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/2d18dfd9db96bbf0d9cffa949deaf7f571388cbf/assets/rolls-royce-phantom.glb",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views. Reduced Phantom chrome glare and smoothed the side panels and rear pillars."
     },
     "catalogKey": "rolls-royce/phantom",
     "playFile": "media/models/play/car158.glb",
-    "playBytes": 596048,
-    "playSha256": "1bdedc6fd7b3132646e889cb5624a2394aa13f73b745cf4ba030b0e3c3845c1c"
+    "playBytes": 598232,
+    "playSha256": "62d8cdcb05be045ae036821e28bb8628eb6d46cb1d54f0deb1ed995525dc9845"
   },
   {
     "id": "CAR160",
@@ -2054,8 +2054,8 @@
   {
     "id": "CAR203",
     "file": "media/models/car203.glb",
-    "bytes": 972968,
-    "sha256": "ff2de45b76ee7710ef96d6d88371b6611e03035cc1129f7d6d8b2dec62c8278b",
+    "bytes": 973160,
+    "sha256": "e31f984e8c3e5a73cd093321d077f7e68c31b67235e4000b9c6583c81ccd0559",
     "preservePaint": true,
     "color": "#197866",
     "rotationY": -1.5707963267948966,
@@ -2073,13 +2073,13 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/audi-q8.glb",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views.",
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views. Separated RS Q8 windows from headlights and smoothed the door reflections.",
       "mirrorSha256": "24bda475121f10820cec7d7fe28671a0e1870b326fb049923b7fb8a23e75e762"
     },
     "catalogKey": "audi/q8",
     "playFile": "media/models/play/car203.glb",
-    "playBytes": 691228,
-    "playSha256": "5853b1d6804f35520c65f4b465fc78363b494e5fafdb86cddf143e0ed31ea473"
+    "playBytes": 726852,
+    "playSha256": "56c23a777bb1ed36f57063153bc7a4b043694fa5185edb8892af9bf2a75f9222"
   },
   {
     "id": "CAR205",
@@ -2806,8 +2806,8 @@
   {
     "id": "CAR234",
     "file": "media/models/car234.glb",
-    "bytes": 807596,
-    "sha256": "dea180cfe9d99015f11e5a1aa2cdfabe18a6b179dc183d8588a9c7ac62cd44bd",
+    "bytes": 807396,
+    "sha256": "14c8b2c0cdd18524e97dbe32a58fa69f7065f56ea570fe4136881d78e5f91255",
     "preservePaint": true,
     "color": "#152f5a",
     "rotationY": 0,
@@ -2824,12 +2824,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/audi-a4.glb",
       "mirrorSha256": "97a6e9167cf7f0c21350f79efed41a576e529744460d68dcf0503bc4c7fe7cb1",
-      "modifications": "Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Retained masked paint atlas; calibrated surfaces outside shared UV regions."
+      "modifications": "Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Retained masked paint atlas; calibrated surfaces outside shared UV regions. Neutralized the A4 Avant window tint and softened the door reflections."
     },
     "catalogKey": "audi/a4",
     "playFile": "media/models/play/car234.glb",
-    "playBytes": 590340,
-    "playSha256": "8e11e454142dd6db8ca4b95cc0be2fe0d0dd0f21702c6eedcd4206b661009cdc"
+    "playBytes": 584604,
+    "playSha256": "494fe2083a91fe694a0b681c6a5aede3317c588260f0516d097171607d4fccde"
   },
   {
     "id": "CAR235",
@@ -2864,8 +2864,8 @@
   {
     "id": "CAR236",
     "file": "media/models/car236.glb",
-    "bytes": 654592,
-    "sha256": "0f769cbccb1c0f7666af076b256236d176305d405b7351ab3180a575df31eb98",
+    "bytes": 654020,
+    "sha256": "054d4544f29cc9014fbadb98d8572e98c4cdfdbcdb98eca84679ff4fd5d612f0",
     "preservePaint": true,
     "color": "#254976",
     "rotationY": 3.141592653589793,
@@ -2884,12 +2884,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/audi-q3.glb",
       "mirrorSha256": "387ef357dda5a8f723cd5ca4610374b63ebda1f46884744df6194608d5a3ca5b",
-      "modifications": "Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Calibrated PBR finishes and light response for the studio and road views. Softened Q3 Sportback door highlights and smoothed the side windows."
     },
     "catalogKey": "audi/q3",
     "playFile": "media/models/play/car236.glb",
-    "playBytes": 394280,
-    "playSha256": "8f4ca2e64272c37179eb31d644ef32e55764eeaa618153c2c1a2728a533d8d62"
+    "playBytes": 412368,
+    "playSha256": "e0044eb4ea3e704e2719e8abde2088e2e392bb5aba4cd453a11b9d4a5c5e2c07"
   },
   {
     "id": "CAR237",
@@ -3312,8 +3312,8 @@
   {
     "id": "CAR254",
     "file": "media/models/car254.glb",
-    "bytes": 1641204,
-    "sha256": "b583c886696096ce7fa34b8843c67d31ea78b67a652fbf197d2a8225f5900587",
+    "bytes": 1640756,
+    "sha256": "ea6db227cefe944781de01e62b8e754d69a794421d8960941bbf7e34d2d57aa8",
     "preservePaint": true,
     "color": "#317158",
     "rotationY": 1.5707963267948966,
@@ -3332,12 +3332,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/mercedes-benz-170s-model.glb",
       "mirrorSha256": "65c8ad19d0578931941bacb6709e8a1006419737428261f6939056681afd29a4",
-      "modifications": "Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Calibrated PBR finishes and light response for the studio and road views. Restored transparent 170 S glazing, green wheel paint and smoother door reflections."
     },
     "catalogKey": "mercedes-benz/170-s",
     "playFile": "media/models/play/car254.glb",
-    "playBytes": 972360,
-    "playSha256": "331f537e5239d5c8735b22081151b68fd2bc6527817022b95fbbbbfb46d6cdc6"
+    "playBytes": 1006748,
+    "playSha256": "b6ad23a343269b18e93cbbe52e9a034667c743fce189e75420aea36af4e96466"
   },
   {
     "id": "CAR255",
@@ -3433,8 +3433,8 @@
   {
     "id": "CAR261",
     "file": "media/models/car261.glb",
-    "bytes": 670244,
-    "sha256": "7a1667bb5433bf1faa9f2af513d13897cc4dac93a2b3977229a74673a13850d4",
+    "bytes": 670644,
+    "sha256": "7225debfd3de83bbe37bd662228be0b9585340483e6df3dc6a7713d5b48e0ff2",
     "preservePaint": true,
     "color": "#6eac33",
     "rotationY": 1.5707963267948966,
@@ -3454,12 +3454,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/peugeot-206.glb",
       "mirrorSha256": "c6f017d9f06115110932dc4269243aaee6c947a08897528cdd25b4b1f1fba2eb",
-      "modifications": "Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Calibrated PBR finishes and light response for the studio and road views. Separated 206 windows from headlights and restored fog lamp, rim and brake finishes."
     },
     "catalogKey": "peugeot/206",
     "playFile": "media/models/play/car261.glb",
-    "playBytes": 455772,
-    "playSha256": "f5eaca4529e73679adabe2177187a9ca89439e8175af98c42a6d15354d093494"
+    "playBytes": 458280,
+    "playSha256": "5835702026312392fd77868a94a1e2a3c1dc351ad178c941c6f2bce9ff11f785"
   },
   {
     "id": "CAR264",
@@ -3712,8 +3712,8 @@
   {
     "id": "CAR274",
     "file": "media/models/car274.glb",
-    "bytes": 1240468,
-    "sha256": "fe8073f9d5d1bb93157a3cb819f5298f8606bcc43a2e8f5c48764e5e9770fc9b",
+    "bytes": 1239996,
+    "sha256": "fafe43fac5ac99cf4a3d096028741776ff118842737e64c9efaf32b31e93dc96",
     "preservePaint": true,
     "color": "#265590",
     "rotationY": 1.5707963267948966,
@@ -3732,12 +3732,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/renault-clio.glb",
       "mirrorSha256": "1a307643dccc44b4fa5217143477487952b00ea94ca4fce664ebf42bc25255f1",
-      "modifications": "Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Calibrated PBR finishes and light response for the studio and road views. Smoothed Clio Williams side and bonnet highlights and reduced headlight glare."
     },
     "catalogKey": "renault/clio",
     "playFile": "media/models/play/car274.glb",
-    "playBytes": 763332,
-    "playSha256": "9f7574f4d4ff4daf5f02bc00bf80c5c7a91cd1085ae70564d1cd3980b2e89922"
+    "playBytes": 819416,
+    "playSha256": "f339eac4d5aae3068a7d16ef223111ac858960e4a056c86e129cd602ef5e1467"
   },
   {
     "id": "CAR275",
