@@ -51,6 +51,11 @@ it('keeps the window panes, decals, wheel faces and panels that broke during roa
     ['CAR177', /^CarTown_Grille$/], ['CAR192', /^(Piano|BlackGlass|Headlight)$/],
     ['CAR218', /^CarTown_Window$/], ['CAR223', /^CarTown_ClearLens$/],
     ['CAR232', /^RED_GLASS$/], ['CAR235', /^CarTown_ClearLens$/],
+    ['CAR147', /^CarTown_(Rotor|ClearLens|RedLens)$/], ['CAR206', /^winshield$/],
+    ['CAR273', /^(0137_Black|CarTown_Window)$/], ['CAR275', /^CarTown_Window$/],
+    ['CAR320', /^darkgray$/], ['CAR339', /^CarTown_(Window|ClearLens)$/],
+    ['CAR342', /^(material_11|stTon|CarTown_ClearLens)$/], ['CAR343', /^object_11$/],
+    ['CAR344', /_(Windows|HeadLightsGlass|BrakeLightsGlass)$/], ['CAR345', /^CarTown_(Window|RedLens|ClearLens)$/],
     ['CAR247', /Vidros/], ['CAR255', /^sw221_paint$/],
   ];
   for (const [id, name] of protectedParts) {
@@ -274,10 +279,18 @@ it('keeps tinted cabin windows separate from the 570S, RS Q8 and 206 lamp covers
   }
 });
 
-it('confines the Tiguan windows and X3 and A8 headlamp covers to the intended panels', async () => {
+it('confines window panes and headlamp covers to their intended panels', async () => {
   await MeshoptDecoder.ready;
   for (const [id, name, axis, limit] of [
+    ['CAR147', 'CarTown_ClearLens', 'z', .43],
+    ['CAR206', 'CarTown_ClearLens', 'z', .36],
     ['CAR218', 'CarTown_Window', 'y', .045],
+    ['CAR273', 'CarTown_Window', 'y', .06],
+    ['CAR275', 'CarTown_Window', 'y', .04],
+    ['CAR339', 'CarTown_Window', 'y', .025],
+    ['CAR339', 'CarTown_ClearLens', 'x', .35],
+    ['CAR342', 'CarTown_ClearLens', 'x', .4],
+    ['CAR345', 'CarTown_Window', 'y', .04],
     ['CAR223', 'CarTown_ClearLens', 'z', .37],
     ['CAR235', 'CarTown_ClearLens', 'x', .39],
   ] as const) {
@@ -302,6 +315,40 @@ it('confines the Tiguan windows and X3 and A8 headlamp covers to the intended pa
       expect(bounds.isEmpty(), file).toBe(false);
       expect(bounds.min[axis], file).toBeGreaterThan(limit);
     }
+  }
+});
+
+it('keeps the 405 seals textured and separates the four large panes in both versions', async () => {
+  const model = vehicleModel('CAR275')!;
+  for (const file of [model.file, model.playFile!]) {
+    const seals = await surfaces(file, /^1994_405_Plastic$/);
+    for (const part of seals) expect(part.getMaterial()!.getBaseColorTexture()).toBeTruthy();
+    const panes = await surfaces(file, /^CarTown_Window$/);
+    let count = 0;
+    for (const part of panes) {
+      const material = part.getMaterial()!;
+      expect(material.getAlphaMode()).toBe('BLEND');
+      expect(material.getBaseColorTexture()).toBeNull();
+      const indices = part.getIndices()!.getArray()!;
+      const links = new Map<number, Set<number>>();
+      for (let i = 0; i < indices.length; i += 3) {
+        const face = Array.from(indices.slice(i, i + 3));
+        for (const v of face) {
+          if (!links.has(v)) links.set(v, new Set());
+          for (const w of face) links.get(v)!.add(w);
+        }
+      }
+      for (const seed of links.keys()) {
+        const pane = new Set([seed]);
+        for (const v of pane) {
+          for (const w of links.get(v)!) pane.add(w);
+          links.delete(v);
+        }
+        expect(pane.size).toBeGreaterThan(20);
+        count++;
+      }
+    }
+    expect(count, file).toBe(4);
   }
 });
 

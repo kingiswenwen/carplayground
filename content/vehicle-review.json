@@ -425,8 +425,8 @@
   {
     "id": "CAR147",
     "catalogKey": "aston-martin/valour",
-    "playSha256": "100fb15c8040d0510b1806935bf00aa98c1663512b060841d8906e66579b92a6",
-    "sha256": "1da0b49e5f49ad8af886d4b98c007676eafbacf780407b24ab7934ab66a35412",
+    "playSha256": "09f29665c4a79cc6420eb8efdea767a3857d4d45a0b808663611d44733e2f07a",
+    "sha256": "a59ffe265d5272166f6bda242fd56b3376db558b6bb3079048e5d4669249b3a5",
     "display": false,
     "photoPage": "https://exclusivecarregistry.com/details/aston-martin/valour/83250",
     "note": "头灯、机盖隆起与前进气口的细节不及实拍，尾窗百叶近似平面刻线"
@@ -650,8 +650,8 @@
   {
     "id": "CAR206",
     "catalogKey": "honda/cr-v",
-    "playSha256": "67eb8b3f295d8934013fffef55bd71d3680d543f7f5cf9d853be33d714ae4a04",
-    "sha256": "5ccb0589c4261439b9749be0682c5031841c7397d9055793826c729108c29269",
+    "playSha256": "3ffb56f8ad2bff4c9b41ddb7e94caf01de7f5cd4be752faf769bf0b2d89387b0",
+    "sha256": "431d75f7a71ae4653b90aa036a69be35af46b729c93e5a712f3a84f151994e8b",
     "display": false,
     "photoPage": "https://automotive24.com.ua/article/honda-cr-v-2025-proti-konkurentiv-velike-porivniannia-kompaktnix-krosoveriv",
     "note": "虽有CR-V的格栅和尾灯轮廓，但车窗全黑、门板缺少层次，侧面过于简化"
@@ -1118,8 +1118,8 @@
   {
     "id": "CAR273",
     "catalogKey": "chevrolet/spin",
-    "playSha256": "62a17fa4b95ddc5724d59a6b35ac4e9e6c7322c702112c908a9cbd5f3ab1dafe",
-    "sha256": "4c8b07f24c911e7142e444b4e30ef079f31c722001c38b0c4c538556c70f8608",
+    "playSha256": "0aae60faaa9ead7dd2ca6cfe0c138a1e200f83671b50514285b1b35e4bf01697",
+    "sha256": "fc370dbebcc49dc8b70f8e77e1f706c2760c991b5b4f2eaf14a3172f56f1f5af",
     "display": false,
     "photoPage": "https://commons.wikimedia.org/wiki/File%3AChevrolet_Spin_1.8_LTZ_2018_%2825755637497%29.jpg",
     "note": "乘员舱高顶符合，但前脸有破碎色块、门板折面严重"
@@ -1136,8 +1136,8 @@
   {
     "id": "CAR275",
     "catalogKey": "peugeot/405",
-    "playSha256": "0471a6592765ee22c40831b511df72a1e374eede55b2f1e805cefaae68443eaf",
-    "sha256": "3c10344b99ddc8a628e8fcfa829515ff6875bdc1f9acc6f8278bf6b44d6e5066",
+    "playSha256": "35952e6d46139346cd09c08b9cfb769dda07cb35d01ad20bc4d191d7998e95c9",
+    "sha256": "8d4c6a500dd952415e5d8f83f0b476f13b694029e317dfe931d6687ce462cdcd",
     "display": false,
     "photoPage": "https://techzle.com/peugeot-405-1994-enthusiast-wanted",
     "note": "车窗大面积不透光，前后灯和格栅简化为色条"
@@ -1532,8 +1532,8 @@
   {
     "id": "CAR320",
     "catalogKey": "ford/focus",
-    "playSha256": "c467063e402dcf0fa2350f83f2730c48b6442e843014d17baa1aa3fa9350a4e5",
-    "sha256": "b4a373916c0eca621e1471415e30caf07e26f1404acb64f335e40a233d5782a5",
+    "playSha256": "6ea2182ca94f39fe3e6342752a42f9724fb713786b63e8913a3dd7e82396d408",
+    "sha256": "ade700dbfc5ce1ef1fe241c2ef3ae4569a6e6aaf202f2f48a3c87a54cb759f96",
     "display": false,
     "photoPage": "https://commons.wikimedia.org/wiki/File%3AFord_Focus_I_Stufenheck_front_20101015.jpg",
     "note": "对照初代三厢福克斯，前灯、尾灯和轮组过度简化，玻璃纯黑"
@@ -1703,8 +1703,8 @@
   {
     "id": "CAR339",
     "catalogKey": "nissan/tiida",
-    "playSha256": "d84bf42ac5886b4c51c57532e9ab26be19766194b9b7bf6e1f7ae3d88fb93311",
-    "sha256": "de1376f0ee3aa149add6a0b21754a4d70f3311663ba4d116c473500d5b05ce9e",
+    "playSha256": "af1629be036bbb4b5dbb211fb2161c6af75448f13ef541918004545ebc7e397e",
+    "sha256": "c99b06038b4309c9bb84e34209652f547e35c44f22348ca54c2c23c6da17cf6d",
     "display": false,
     "photoPage": "https://commons.wikimedia.org/wiki/File%3ANissan_Tiida_C12_China_2012-04-28.jpg",
     "note": "对照2011款骐达，灯仓与尾灯近纯色，车窗深黑，通用轮圈细节不足"
@@ -1730,8 +1730,8 @@
   {
     "id": "CAR342",
     "catalogKey": "renault/logan",
-    "playSha256": "b5d7485b7527650fa2a923e63120c4faa93e7e6b8e9b9a1938e96faa86bf8b17",
-    "sha256": "586456a56911cb1d2ff0654cbcf31323c1b049b60aaafdca5bb5c742ca84dbb2",
+    "playSha256": "2f62e0dd96d27aedf5630ae664cb9a3a907254f541f2172b19cb6e880c0c7d10",
+    "sha256": "5b1cbee477964e0d168cce4c5858a351b2f76c399e73849424e9022f60908a45",
     "display": false,
     "photoPage": "https://commons.wikimedia.org/wiki/File%3ARenault_Logan.jpg",
     "note": "车门与轮眉有突兀折面，灯组、玻璃和后牌照缺少层次"
@@ -1739,8 +1739,8 @@
   {
     "id": "CAR343",
     "catalogKey": "renault/twingo",
-    "playSha256": "9265ae47f6820967fdad71293a960542f262c32f461835050789fae311bef3da",
-    "sha256": "b4131936d0cc76ad523c1a1bf34c2ab33e753626362a1122e8542ab8aa323e03",
+    "playSha256": "c35d6c77d709ad4819deb4c573bb24b3a6e132d20798f2c01941c90ab9253a36",
+    "sha256": "a23906d6323e6308d4fbfa57f4de0898ef7ba6fff360a9a365e5b520e8d8d655",
     "display": false,
     "photoPage": "https://commons.wikimedia.org/wiki/File%3ARenault_Twingo_%2846741780471%29.jpg",
     "note": "半圆前灯可辨，但整片黑窗、车门、轮毂和后灯过度简化"
@@ -1748,8 +1748,8 @@
   {
     "id": "CAR344",
     "catalogKey": "toyota/corolla-cross",
-    "playSha256": "d9801fc1db38a52df86924e8e48e3fa6e7c8a16393d49d6e48a443309b02f42b",
-    "sha256": "84e95af7740303320e74a687b9e1fe7cbf6c2d48be412517a40cb0f1c5406886",
+    "playSha256": "0939582c214cfb2aca29f80e65ac44d8e405c8f1dd351940d7974b3d2fd6162f",
+    "sha256": "24edb6bf3120f99f03b05b583831d29bd5d4fb67bcac79adef66f0b0b30062b3",
     "display": false,
     "photoPage": "https://en.wikipedia.org/wiki/Toyota_Corolla_Cross",
     "note": "车门及后侧围出现不自然凹折，车窗无内景，下格栅缺乏细节"
@@ -1757,8 +1757,8 @@
   {
     "id": "CAR345",
     "catalogKey": "volkswagen/apollo",
-    "playSha256": "a201ca9bade727ab1b3b83df8b2d968af965d090f0dfddfd5ba2e10198ddd86b",
-    "sha256": "1b5dd14b705da4c9e9f4c3178fab792df1aa88b5ece8f60dc5e67943dcb19fcd",
+    "playSha256": "1ffdf3b866dfc9d90d71347942df99fbc29ff0ccc2ebc53fb28cc2afb1865b1e",
+    "sha256": "e1716b74c4e9370ab8732f4ba7a57d528deb68f1a1177c0bebab35196cfaf2e3",
     "display": false,
     "photoPage": "https://amfimport.com.br/veiculo/volkswagen-apollo-18-gls-8v-gasolina-2p-manual-1991-1992/28172",
     "note": "车头被压成直线，格栅灯具及尾部近乎没有细节，源标题混用Verona"

@@ -106,12 +106,13 @@ it('keeps every triangle and the parked silhouette when articulating all 200 roa
       expect(parked.min.distanceTo(box.min), spec.id).toBeLessThan(0.0001);
       expect(parked.max.distanceTo(box.max), spec.id).toBeLessThan(0.0001);
       hubs!.forEach((hub, i) => {
-        if (['CAR05', 'CAR172', 'CAR177'].includes(spec.id)) {
+        if (['CAR05', 'CAR147', 'CAR172', 'CAR177'].includes(spec.id)) {
           const materials = new Set<string>();
           hub.traverse((part) => {
             if (part instanceof T.Mesh) materials.add(part.material.name);
           });
-          const expected = spec.id === 'CAR05' ? ['Rotor', 'Caliper', 'Hub'] : ['Graphite'];
+          const expected = spec.id === 'CAR05' ? ['Rotor', 'Caliper', 'Hub']
+            : spec.id === 'CAR147' ? ['Graphite', 'Rotor'] : ['Graphite'];
           for (const name of expected) expect(materials, spec.id + ' wheel ' + i).toContain('CarTown_' + name);
         }
         const tyre = new T.Box3().setFromObject(hub, true);

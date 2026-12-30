@@ -1116,8 +1116,8 @@
   {
     "id": "CAR147",
     "file": "media/models/car147.glb",
-    "bytes": 2672452,
-    "sha256": "1da0b49e5f49ad8af886d4b98c007676eafbacf780407b24ab7934ab66a35412",
+    "bytes": 2679948,
+    "sha256": "a59ffe265d5272166f6bda242fd56b3376db558b6bb3079048e5d4669249b3a5",
     "preservePaint": true,
     "color": "#82bcba",
     "rotationY": 0,
@@ -1136,12 +1136,12 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/2d18dfd9db96bbf0d9cffa949deaf7f571388cbf/assets/aston-martin-valour.glb",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views. Isolated Valour spokes and brake discs from the tire atlas and separated the front and rear lamp covers."
     },
     "catalogKey": "aston-martin/valour",
     "playFile": "media/models/play/car147.glb",
-    "playBytes": 984108,
-    "playSha256": "100fb15c8040d0510b1806935bf00aa98c1663512b060841d8906e66579b92a6"
+    "playBytes": 902252,
+    "playSha256": "09f29665c4a79cc6420eb8efdea767a3857d4d45a0b808663611d44733e2f07a"
   },
   {
     "id": "CAR149",
@@ -2114,8 +2114,8 @@
   {
     "id": "CAR206",
     "file": "media/models/car206.glb",
-    "bytes": 509140,
-    "sha256": "5ccb0589c4261439b9749be0682c5031841c7397d9055793826c729108c29269",
+    "bytes": 509848,
+    "sha256": "431d75f7a71ae4653b90aa036a69be35af46b729c93e5a712f3a84f151994e8b",
     "preservePaint": true,
     "color": "#7a2136",
     "rotationY": 1.5707963267948966,
@@ -2133,13 +2133,13 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/honda-cr-v.glb",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views.",
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views. Restored a reflective tint to CR-V windows and separated the headlight covers.",
       "mirrorSha256": "891c4d543d4ab53da52ce7d556aa033f7ee6eafe6f568a102dc634f108aa8777"
     },
     "catalogKey": "honda/cr-v",
     "playFile": "media/models/play/car206.glb",
-    "playBytes": 488112,
-    "playSha256": "67eb8b3f295d8934013fffef55bd71d3680d543f7f5cf9d853be33d714ae4a04"
+    "playBytes": 489628,
+    "playSha256": "3ffb56f8ad2bff4c9b41ddb7e94caf01de7f5cd4be752faf769bf0b2d89387b0"
   },
   {
     "id": "CAR208",
@@ -3676,8 +3676,8 @@
   {
     "id": "CAR273",
     "file": "media/models/car273.glb",
-    "bytes": 961116,
-    "sha256": "4c8b07f24c911e7142e444b4e30ef079f31c722001c38b0c4c538556c70f8608",
+    "bytes": 967552,
+    "sha256": "fc370dbebcc49dc8b70f8e77e1f706c2760c991b5b4f2eaf14a3172f56f1f5af",
     "preservePaint": true,
     "color": "#5a535c",
     "rotationY": 0,
@@ -3702,12 +3702,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/chevrolet-spin.glb",
       "mirrorSha256": "ef7de770cba79239c6c14326197958ac9b7fc866742b1850a7584b7910a0c689",
-      "modifications": "Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views. Separated Spin windows, matched the rear quarter patch to the paint and toned down the grille and headlamps."
     },
     "catalogKey": "chevrolet/spin",
     "playFile": "media/models/play/car273.glb",
-    "playBytes": 550584,
-    "playSha256": "62a17fa4b95ddc5724d59a6b35ac4e9e6c7322c702112c908a9cbd5f3ab1dafe"
+    "playBytes": 555108,
+    "playSha256": "0aae60faaa9ead7dd2ca6cfe0c138a1e200f83671b50514285b1b35e4bf01697"
   },
   {
     "id": "CAR274",
@@ -3742,8 +3742,8 @@
   {
     "id": "CAR275",
     "file": "media/models/car275.glb",
-    "bytes": 658300,
-    "sha256": "3c10344b99ddc8a628e8fcfa829515ff6875bdc1f9acc6f8278bf6b44d6e5066",
+    "bytes": 660592,
+    "sha256": "8d4c6a500dd952415e5d8f83f0b476f13b694029e317dfe931d6687ce462cdcd",
     "preservePaint": true,
     "color": "#27766d",
     "rotationY": 0,
@@ -3762,12 +3762,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/peugeot-405.glb",
       "mirrorSha256": "6b4464f83c3707476dd90c6f688c651a1840be6d1b55aa2cdb99dbf87fbff6fa",
-      "modifications": "Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Removed collision geometry and the baked presentation shadow plane. Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Removed collision geometry and the baked presentation shadow plane. Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views. Separated the four 405 panes from their seals and softened the headlamp texture."
     },
     "catalogKey": "peugeot/405",
     "playFile": "media/models/play/car275.glb",
-    "playBytes": 577180,
-    "playSha256": "0471a6592765ee22c40831b511df72a1e374eede55b2f1e805cefaae68443eaf"
+    "playBytes": 578412,
+    "playSha256": "35952e6d46139346cd09c08b9cfb769dda07cb35d01ad20bc4d191d7998e95c9"
   },
   {
     "id": "CAR277",
@@ -5135,8 +5135,8 @@
   {
     "id": "CAR320",
     "file": "media/models/car320.glb",
-    "bytes": 731972,
-    "sha256": "b4a373916c0eca621e1471415e30caf07e26f1404acb64f335e40a233d5782a5",
+    "bytes": 732416,
+    "sha256": "ade700dbfc5ce1ef1fe241c2ef3ae4569a6e6aaf202f2f48a3c87a54cb759f96",
     "preservePaint": true,
     "color": "#264780",
     "rotationY": 0,
@@ -5155,12 +5155,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/ford-focus.glb",
       "mirrorSha256": "5fa8ef049173baacd7484a2513d208225fb8fe760e24841ee65d235e1e343124",
-      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies. Restored Focus window reflections and adjusted the headlight and rear lens finishes."
     },
     "catalogKey": "ford/focus",
     "playFile": "media/models/play/car320.glb",
-    "playBytes": 370632,
-    "playSha256": "c467063e402dcf0fa2350f83f2730c48b6442e843014d17baa1aa3fa9350a4e5"
+    "playBytes": 374744,
+    "playSha256": "6ea2182ca94f39fe3e6342752a42f9724fb713786b63e8913a3dd7e82396d408"
   },
   {
     "id": "CAR321",
@@ -5723,8 +5723,8 @@
   {
     "id": "CAR339",
     "file": "media/models/car339.glb",
-    "bytes": 778816,
-    "sha256": "de1376f0ee3aa149add6a0b21754a4d70f3311663ba4d116c473500d5b05ce9e",
+    "bytes": 779668,
+    "sha256": "c99b06038b4309c9bb84e34209652f547e35c44f22348ca54c2c23c6da17cf6d",
     "preservePaint": true,
     "color": "#b28041",
     "rotationY": 0,
@@ -5743,12 +5743,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/nissan-tiida.glb",
       "mirrorSha256": "7403e64dfbc5e6db87db923c7422d239fbd8b01ce1469f1b7fd3ec1cd27beee4",
-      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies. Separated Tiida glazing from the dark lamp covers and adjusted the surrounds."
     },
     "catalogKey": "nissan/tiida",
     "playFile": "media/models/play/car339.glb",
-    "playBytes": 558964,
-    "playSha256": "d84bf42ac5886b4c51c57532e9ab26be19766194b9b7bf6e1f7ae3d88fb93311"
+    "playBytes": 561260,
+    "playSha256": "af1629be036bbb4b5dbb211fb2161c6af75448f13ef541918004545ebc7e397e"
   },
   {
     "id": "CAR340",
@@ -5814,8 +5814,8 @@
   {
     "id": "CAR342",
     "file": "media/models/car342.glb",
-    "bytes": 995432,
-    "sha256": "586456a56911cb1d2ff0654cbcf31323c1b049b60aaafdca5bb5c742ca84dbb2",
+    "bytes": 995516,
+    "sha256": "5b1cbee477964e0d168cce4c5858a351b2f76c399e73849424e9022f60908a45",
     "preservePaint": true,
     "color": "#93382e",
     "rotationY": 0,
@@ -5834,18 +5834,18 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/renault-logan.glb",
       "mirrorSha256": "2aa5b3c370a8745683bb6ed95d25abaf7d96a43206de2797fb52f6ea1f625cb5",
-      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies. Matched Logan front and rear glazing and separated headlamp covers from metallic trim."
     },
     "catalogKey": "renault/logan",
     "playFile": "media/models/play/car342.glb",
-    "playBytes": 404256,
-    "playSha256": "b5d7485b7527650fa2a923e63120c4faa93e7e6b8e9b9a1938e96faa86bf8b17"
+    "playBytes": 417260,
+    "playSha256": "2f62e0dd96d27aedf5630ae664cb9a3a907254f541f2172b19cb6e880c0c7d10"
   },
   {
     "id": "CAR343",
     "file": "media/models/car343.glb",
-    "bytes": 632852,
-    "sha256": "b4131936d0cc76ad523c1a1bf34c2ab33e753626362a1122e8542ab8aa323e03",
+    "bytes": 633824,
+    "sha256": "a23906d6323e6308d4fbfa57f4de0898ef7ba6fff360a9a365e5b520e8d8d655",
     "preservePaint": true,
     "color": "#428cc4",
     "rotationY": 0,
@@ -5864,18 +5864,18 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/renault-twingo.glb",
       "mirrorSha256": "d80e380c09c9b50aa6808b84327377fa3b755e8b5c8ed98f62e2ded4ff3aee47",
-      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies. Replaced the black Twingo window texture with reflective glazing and corrected the blue sill."
     },
     "catalogKey": "renault/twingo",
     "playFile": "media/models/play/car343.glb",
-    "playBytes": 450168,
-    "playSha256": "9265ae47f6820967fdad71293a960542f262c32f461835050789fae311bef3da"
+    "playBytes": 455620,
+    "playSha256": "c35d6c77d709ad4819deb4c573bb24b3a6e132d20798f2c01941c90ab9253a36"
   },
   {
     "id": "CAR344",
     "file": "media/models/car344.glb",
-    "bytes": 1222980,
-    "sha256": "84e95af7740303320e74a687b9e1fe7cbf6c2d48be412517a40cb0f1c5406886",
+    "bytes": 1222816,
+    "sha256": "24edb6bf3120f99f03b05b583831d29bd5d4fb67bcac79adef66f0b0b30062b3",
     "preservePaint": true,
     "color": "#356c72",
     "rotationY": 0,
@@ -5896,18 +5896,18 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/toyota-corolla-cross.glb",
       "mirrorSha256": "bbafded5432913132a62211f3a564de4a54f9a12caf5bc634029b0e51acb8873",
-      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering."
+      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Separated Corolla Cross window and trim finishes and brightened the dark lamp covers."
     },
     "catalogKey": "toyota/corolla-cross",
     "playFile": "media/models/play/car344.glb",
-    "playBytes": 389632,
-    "playSha256": "d9801fc1db38a52df86924e8e48e3fa6e7c8a16393d49d6e48a443309b02f42b"
+    "playBytes": 444540,
+    "playSha256": "0939582c214cfb2aca29f80e65ac44d8e405c8f1dd351940d7974b3d2fd6162f"
   },
   {
     "id": "CAR345",
     "file": "media/models/car345.glb",
-    "bytes": 546352,
-    "sha256": "1b5dd14b705da4c9e9f4c3178fab792df1aa88b5ece8f60dc5e67943dcb19fcd",
+    "bytes": 548312,
+    "sha256": "e1716b74c4e9370ab8732f4ba7a57d528deb68f1a1177c0bebab35196cfaf2e3",
     "preservePaint": true,
     "color": "#e3aa1f",
     "rotationY": 0,
@@ -5926,12 +5926,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/volkswagen-apollo.glb",
       "mirrorSha256": "ec1f0da630bfcd56bd58023f3fcfe6525578ccf0187a7cb572f33b51d271732a",
-      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies. Separated Apollo glazing, restored rear light and indicator colors and matched the trunk patch to the paint."
     },
     "catalogKey": "volkswagen/apollo",
     "playFile": "media/models/play/car345.glb",
-    "playBytes": 443272,
-    "playSha256": "a201ca9bade727ab1b3b83df8b2d968af965d090f0dfddfd5ba2e10198ddd86b"
+    "playBytes": 445372,
+    "playSha256": "1ffdf3b866dfc9d90d71347942df99fbc29ff0ccc2ebc53fb28cc2afb1865b1e"
   },
   {
     "id": "CAR346",

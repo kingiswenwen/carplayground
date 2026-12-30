@@ -6,6 +6,16 @@ import {fitCatalogWheels,catalogWheelIds} from './catalog-wheels.mjs';
 
 // Linear RGB. Only named surfaces inspected on each source are changed.
 export const refinements = {
+ CAR147: 'Isolated Valour spokes and brake discs from the tire atlas and separated the front and rear lamp covers.',
+ CAR206: 'Restored a reflective tint to CR-V windows and separated the headlight covers.',
+ CAR273: 'Separated Spin windows, matched the rear quarter patch to the paint and toned down the grille and headlamps.',
+ CAR275: 'Separated the four 405 panes from their seals and softened the headlamp texture.',
+ CAR320: 'Restored Focus window reflections and adjusted the headlight and rear lens finishes.',
+ CAR339: 'Separated Tiida glazing from the dark lamp covers and adjusted the surrounds.',
+ CAR342: 'Matched Logan front and rear glazing and separated headlamp covers from metallic trim.',
+ CAR343: 'Replaced the black Twingo window texture with reflective glazing and corrected the blue sill.',
+ CAR344: 'Separated Corolla Cross window and trim finishes and brightened the dark lamp covers.',
+ CAR345: 'Separated Apollo glazing, restored rear light and indicator colors and matched the trunk patch to the paint.',
  CAR26: 'Fitted forked F-Type wheel faces and brake backing plates, and softened the dark glazing.',
  CAR65: 'Fitted nine swept graphite CCX spokes with a central locking cap.',
  CAR85: 'Rebuilt the MR2 wheel faces with five swept satin spokes and a beveled lip.',
@@ -452,7 +462,7 @@ function separateBroncoRims(doc,scene){
 
 // Classify in scene coordinates relative to the car length. Only split
 // along measured gaps, never through a triangle or across a shared edge.
-function splitFinish(doc,scene,name,select,material,wholeParts=false){
+function splitFinish(doc,scene,name,select,material,wholeParts=false,minArea=0){
  const {min,max}=getBounds(scene);
  const center=new T.Vector3().fromArray(min).lerp(new T.Vector3().fromArray(max),.5);
  const length=Math.max(max[0]-min[0],max[2]-min[2]);
@@ -463,11 +473,10 @@ function splitFinish(doc,scene,name,select,material,wholeParts=false){
    if(part.getMaterial()?.getName()!==name)continue;
    const world=new T.Matrix4().fromArray(node.getWorldMatrix());
    const pos=part.getAttribute('POSITION');
-   const chosen=Array.from({length:pos.getCount()},(_,i)=>select(
-    new T.Vector3().fromArray(pos.getElement(i,[])).applyMatrix4(world).sub(center).divideScalar(length)
-   ));
+   const point=i=>new T.Vector3().fromArray(pos.getElement(i,[])).applyMatrix4(world).sub(center).divideScalar(length);
+   const chosen=Array.from({length:pos.getCount()},(_,i)=>select(point(i)));
    const index=part.getIndices(),tri=index.getArray(),selected=[],original=[];
-   if(wholeParts){
+   if(wholeParts || minArea){
     // A selection box can cross unrelated trim. Exclude the entire
     // connected component if any of its vertices lie outside the box.
     const links=chosen.map(()=>[]);
@@ -479,6 +488,26 @@ function splitFinish(doc,scene,name,select,material,wholeParts=false){
     for(let i=0;i<chosen.length;i++)if(!chosen[i])pending.push(i);
     while(pending.length){
      for(const j of links[pending.pop()])if(chosen[j]){chosen[j]=false;pending.push(j);}
+    }
+    // Thin seals can share both a texture and a bounding box with a pane.
+    // Accumulate each triangle once in units of squared car length.
+    if(minArea){
+     const area=new Float64Array(pos.getCount()),seen=new Set();
+     for(let i=0;i<tri.length;i+=3){
+      const a=tri[i];
+      if(chosen[a])area[a]+=new T.Triangle(point(a),point(tri[i+1]),point(tri[i+2])).getArea();
+     }
+     for(const start of tri){
+      if(!chosen[start] || seen.has(start))continue;
+      const group=new Set([start]);
+      let total=0;
+      for(const i of group){
+       seen.add(i);
+       total+=area[i];
+       for(const j of links[i])group.add(j);
+      }
+      if(total<minArea)for(const i of group)chosen[i]=false;
+     }
     }
    }
    for(let i=0;i<tri.length;i+=3){
@@ -501,10 +530,11 @@ function splitFinish(doc,scene,name,select,material,wholeParts=false){
 
 // The cabin and lamps share a material on these exports. Leave the
 // original texture and transmission properties on the lamp covers.
-function separateWindows(doc,scene,name,isWindow,opacity,wholeParts=false){
+function separateWindows(doc,scene,name,isWindow,opacity,wholeParts=false,minArea=0){
  const glass=doc.createMaterial('CarTown_Window').setDoubleSided(true).setAlphaMode('BLEND')
   .setBaseColorFactor([.022,.047,.075,opacity]).setRoughnessFactor(.18).setMetallicFactor(.09);
- splitFinish(doc,scene,name,isWindow,glass,wholeParts);
+ splitFinish(doc,scene,name,isWindow,glass,wholeParts,minArea);
+ return glass;
 }
 
 // All four E30 components pivot about the hub. Leave the rear axle
@@ -603,6 +633,92 @@ export function repairSurfaces(id,doc,scene){
  const root=doc.getRoot();
  if(catalogWheelIds.includes(id))fitCatalogWheels(id,doc);
  switch(id){
+  case 'CAR147': {
+   const prefix='aAstonMartin_Valour_2024',wheel=prefix+'_Wheel1A_3D_3DWheel1A_Material1';
+   // The front and rear axles have different centres in the source frame.
+   const radius=p=>p.z>0?Math.hypot(p.z-.2905,p.y+.061):Math.hypot(p.z+.298,p.y+.058);
+   splitFinish(doc,scene,wheel,p=>Math.abs(p.x)>.188 && radius(p)<.064,
+    doc.createMaterial('CarTown_Graphite').setBaseColorFactor([.203,.227,.263,1])
+     .setMetallicFactor(.72).setRoughnessFactor(.29).setDoubleSided(true),true);
+   splitFinish(doc,scene,wheel,p=>Math.abs(p.x)>.175 && Math.abs(p.x)<.191 && radius(p)<.048,
+    doc.createMaterial('CarTown_Rotor').setBaseColorFactor([.15,.165,.188,1])
+     .setMetallicFactor(.56).setRoughnessFactor(.46).setDoubleSided(true),true);
+   splitFinish(doc,scene,prefix+'Window_Material1',p=>p.z>.41,lampCover(doc),true);
+   splitFinish(doc,scene,prefix+'Window_Material1',p=>p.z<-.42 && Math.abs(p.x)>.1,lampCover(doc,true),true);
+   break;
+  }
+  case 'CAR206':
+   finish(root,'winshield',[.021,.04,.066],.19,.085,.94);
+   splitFinish(doc,scene,'GlassClear',p=>p.z>.36,lampCover(doc),true);
+   finish(root,'chromeRim.Turbo',[.26,.29,.325],.29,.72);
+   break;
+  case 'CAR273': {
+   const glass=separateWindows(doc,scene,'Color_0095',p=>p.y>.06,.72,true);
+   splitFinish(doc,scene,'Color_0099',p=>p.x<-.42 && p.y>.07 && Math.abs(p.z)<.125,glass,true);
+   // The left rear door patch was exported as white trim. Share the
+   // original paint so it will also follow the selected body colour.
+   splitFinish(doc,scene,'Material',p=>p.x<-.29 && p.y>.04 && p.y<.08 && p.z>.16,
+    root.listMaterials().find(m=>m.getName()==='Color_D20'),true);
+   finish(root,'Material',[.072,.084,.105],.36,.41);
+   // The source has no liner behind the rear lights. Dark privacy glass
+   // keeps their red backs from showing through the rear side windows.
+   finish(root,'0137_Black',[.019,.037,.059],.19,.09,.96);
+   for(const name of ['Translucent_Glass_Block_Light','Translucent_Glass_Block_Light5','Translucent_Resin_Crush_Gray4'])
+    finish(root,name,[.16,.209,.26],.26,.51);
+   finish(root,'Metal_Corrogated_Shiny2',[.14,.163,.193],.3,.68);
+   weightNormals(root,'Color_D20',n=>Math.abs(n.z)>.88);
+   break;
+  }
+  case 'CAR275':
+   separateWindows(doc,scene,'1994_405_Plastic',p=>p.y>.035,.7,true,.02);
+   finish(root,'1994_405_Light',[.54,.62,.72],.23,.36).setEmissiveFactor([.084,.097,.11]);
+   break;
+  case 'CAR320':
+   finish(root,'darkgray',[.019,.038,.063],.18,.09,.96);
+   finish(root,'default',[.257,.32,.405],.23,.42);
+   finish(root,'material',[.39,.008,.014],.22,.22);
+   weightNormals(root,'bluteal',n=>Math.abs(n.z)>.89);
+   break;
+  case 'CAR339':
+   separateWindows(doc,scene,'phong1',p=>p.y>.025 && p.x<.28,.72,true,.0006);
+   splitFinish(doc,scene,'phong1',p=>p.x>.33,lampCover(doc),true);
+   finish(root,'surr_glass',[.008,.013,.021],.32,.13);
+   finish(root,'red_glass',[.42,.004,.008],.21,.15,.74);
+   break;
+  case 'CAR342':
+   for(const name of ['material_11','stTon'])finish(root,name,[.024,.048,.074],.2,.09,.74);
+   splitFinish(doc,scene,'material_7',p=>p.x>.34,lampCover(doc),true);
+   finish(root,'hrom',[.38,.42,.48],.26,.73);
+   finish(root,'fari',[.32,.395,.461],.22,.45);
+   weightNormals(root,'kuzov',n=>Math.abs(n.z)>.88);
+   break;
+  case 'CAR343':
+   finish(root,'object_11',[.023,.047,.078],.18,.09,.67).setBaseColorTexture(null);
+   finish(root,'object_17',[.025,.034,.046],.5,.13);
+   weightNormals(root,'object_15',n=>Math.abs(n.z)>.9);
+   break;
+  case 'CAR344': {
+   const prefix='2020_Toyota_Corolla_Cross_';
+   finish(root,prefix+'Windows',[.022,.042,.07],.18,.09,.95);
+   finish(root,prefix+'WindowsTrims',[.009,.014,.02],.33,.13);
+   finish(root,prefix+'HeadLightsGlass',[.32,.438,.57],.17,.13,.33);
+   finish(root,prefix+'BrakeLightsGlass',[.415,.009,.012],.19,.11,.44);
+   finish(root,prefix+'Rims1',[.265,.293,.323],.3,.71);
+   break;
+  }
+  case 'CAR345':
+   separateWindows(doc,scene,'black__spec',p=>p.y>.04,.68,true,.004);
+   splitFinish(doc,scene,'som__spec',p=>p.x<-.478 && Math.abs(p.z)>.096 && Math.abs(p.z)<.12,
+    lampCover(doc),true);
+   splitFinish(doc,scene,'som__spec',p=>p.x<-.45,lampCover(doc,true),true);
+   for(const mesh of root.listMeshes())for(const part of mesh.listPrimitives()){
+    if(part.getMaterial()?.getName()==='apollo__spec')
+     part.setMaterial(root.listMaterials().find(m=>m.getName()==='corzinha__prim_spec'));
+   }
+   finish(root,'farois__spec',[.75,.23,.025],.25,.2);
+   for(const name of ['vehiclelights128__spec_FL','vehiclelights128__spec_FR'])
+    finish(root,name,[.36,.435,.505],.24,.41);
+   break;
   case 'CAR05':
    fitChironBrakes(doc,scene);
    finish(root,'Rin1Mtl',[.088,.103,.14],.3,.76);
