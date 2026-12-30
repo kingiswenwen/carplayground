@@ -796,8 +796,8 @@
   {
     "id": "CAR111",
     "file": "media/models/car111.glb",
-    "bytes": 1453256,
-    "sha256": "298130bf4fb6ae6db85eee3b125106b1d01777e8fd13c8549492699f08c89ca6",
+    "bytes": 1453128,
+    "sha256": "a61623f2dfc7f2b705a886665f55e7f80746b620a4f1e1902efcc37e1dc154d1",
     "color": "#ac2531",
     "rotationY": 0,
     "paintMaterials": [
@@ -814,13 +814,13 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/2d18dfd9db96bbf0d9cffa949deaf7f571388cbf/assets/bmw-m3-e30.glb",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views. Straightened the E30 front wheels and brakes together, separated rear lenses and smoothed the side panels."
     },
     "preservePaint": true,
     "catalogKey": "bmw/m3",
     "playFile": "media/models/play/car111.glb",
-    "playBytes": 991744,
-    "playSha256": "fa443c57a35af3538b506198881a90cd2f28c2a662427163169628ccac5ea711"
+    "playBytes": 976696,
+    "playSha256": "fdeac577c00ce58de7318b84d3a23918be155318ec3e24dfdec2717259bd5cea"
   },
   {
     "id": "CAR113",
@@ -1380,8 +1380,8 @@
   {
     "id": "CAR169",
     "file": "media/models/car169.glb",
-    "bytes": 3133164,
-    "sha256": "641ec89fe183f0a2e2e2e34b80baa53522407e78e33abba6f01e3422d3525c2f",
+    "bytes": 3132748,
+    "sha256": "5471d97b345229195db320edc5fb687f8dc7fa66d484692b0850b75028c28833",
     "preservePaint": true,
     "color": "#435367",
     "rotationY": 0,
@@ -1399,12 +1399,12 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/2d18dfd9db96bbf0d9cffa949deaf7f571388cbf/assets/toyota-crown-athlete.glb",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views. Corrected Crown wheel camber and fender clearance, toned down alloy glare and lightened headlamp covers."
     },
     "catalogKey": "toyota/crown",
     "playFile": "media/models/play/car169.glb",
-    "playBytes": 994184,
-    "playSha256": "05fa25a7d3a1e1d53958426d74d430b28ee04740b14ce49dc3a7bb3488b89998"
+    "playBytes": 1023224,
+    "playSha256": "99063575cea241e54ef6135d384fdac8a9a5d1540b2a9f2680e2b9432d11950a"
   },
   {
     "id": "CAR171",
@@ -1498,8 +1498,8 @@
   {
     "id": "CAR174",
     "file": "media/models/car174.glb",
-    "bytes": 2140060,
-    "sha256": "f6326ffb09c2d6e1fe5ac25b7eff24e87b065318b2d6b6c45f0471fb1093b1b6",
+    "bytes": 2141444,
+    "sha256": "171de3b0fad052bc8d7798f15f46746b7d506dc8c77c464ac9e9d04a375c2b94",
     "preservePaint": true,
     "color": "#345954",
     "rotationY": 0,
@@ -1517,12 +1517,12 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/2d18dfd9db96bbf0d9cffa949deaf7f571388cbf/assets/land-rover-range-rover.glb",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views. Separated Range Rover front and rear lenses from the cabin glass and smoothed the door panels."
     },
     "catalogKey": "land-rover/range-rover",
     "playFile": "media/models/play/car174.glb",
-    "playBytes": 1205308,
-    "playSha256": "10bda495dbc85379b2f3e4116b116232f75e84307ac05fb548f16191f64b900d"
+    "playBytes": 1213360,
+    "playSha256": "8bfe5d9e6b509972aff7b456ae622e039f4b0813fe7c8298727c86a17b6733eb"
   },
   {
     "id": "CAR177",
@@ -2024,8 +2024,8 @@
   {
     "id": "CAR202",
     "file": "media/models/car202.glb",
-    "bytes": 740004,
-    "sha256": "f1d3e909e1a48a81d5dc2015f8d988e2e8ac1ec6534c7f475c80279ef351bff6",
+    "bytes": 741896,
+    "sha256": "cb3f880e8839cb99f2c73d2b85aec85afd0a7d2699357c4db1d41854da6fa316",
     "preservePaint": true,
     "color": "#525e6c",
     "rotationY": 0,
@@ -2043,13 +2043,13 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/audi-q7.glb",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views.",
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views. Separated Q7 front and rear lamp covers from the cabin glass and softened side reflections.",
       "mirrorSha256": "8f40bd0d2fc6028c8e20dc7ad23cb39084ecf97ac2d730262b95cd9518e87ec9"
     },
     "catalogKey": "audi/q7",
     "playFile": "media/models/play/car202.glb",
-    "playBytes": 410200,
-    "playSha256": "88c565e519c95e2d1ce1a610fe7034f219204af99533572390177d2a6f25df87"
+    "playBytes": 418380,
+    "playSha256": "0439f2f54b3ab7d67e61c92cc826fa2a12d0dafd8ef5c7336cc10ed03b850c98"
   },
   {
     "id": "CAR203",
@@ -2594,8 +2594,8 @@
   {
     "id": "CAR224",
     "file": "media/models/car224.glb",
-    "bytes": 855124,
-    "sha256": "d29b87b6e158fb606e8bd9088ca31081170c4f148680bc3ca296eec459e67402",
+    "bytes": 855444,
+    "sha256": "1e0d0bba23e469ad38c2510902ecf20d5f90fdfa6d721591fad4564086b31743",
     "preservePaint": true,
     "color": "#192d43",
     "rotationY": -3.141592653589793,
@@ -2613,13 +2613,13 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/bmw-7-series-f01.glb",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views.",
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views. Cleared the 7 Series headlight covers and reduced wheel glare.",
       "mirrorSha256": "1433f548cd23d5687981c8095d9125a8199d02d0d598747a944288ecfc4b34f4"
     },
     "catalogKey": "bmw/7-series",
     "playFile": "media/models/play/car224.glb",
-    "playBytes": 573248,
-    "playSha256": "c6338b9cbbae7f38063ea17aab35a885b29c50f64dd2f73ebbbd288202105b49"
+    "playBytes": 578108,
+    "playSha256": "ccbc4a7a238c294c73c6bd029bfc441b70fd65222dc7af350fcf4ad6cea57d33"
   },
   {
     "id": "CAR225",
@@ -3074,8 +3074,8 @@
   {
     "id": "CAR244",
     "file": "media/models/car244.glb",
-    "bytes": 806464,
-    "sha256": "e867422dd696aaa66d49822a22412c3457a44da2b1a6c09786bab2563f19e2dc",
+    "bytes": 816732,
+    "sha256": "e86a5db89cfc6e6b818be29df37d3087b5746782375205809521509e8ac63a4c",
     "preservePaint": true,
     "color": "#bd2029",
     "rotationY": 1.5707963267948966,
@@ -3094,12 +3094,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/dodge-durango.glb",
       "mirrorSha256": "1eb488f42905601b0cc3ae32ade0124bbfc1013f65b1fa4b00f09646350acff6",
-      "modifications": "Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Calibrated PBR finishes and light response for the studio and road views. Separated Durango lamp covers, tinted the cabin glazing and restored the red rear light strip and separated alloy rims from black trim."
     },
     "catalogKey": "dodge/durango",
     "playFile": "media/models/play/car244.glb",
-    "playBytes": 557628,
-    "playSha256": "2babccfac95469c6fc4e3e269be6826be2e9c8300a7dd8d6c26fafda8292e73d"
+    "playBytes": 584244,
+    "playSha256": "d4d67e3697f750a3c8eee4c73a430f3274a8876591beceb3a6e917dafbf52a90"
   },
   {
     "id": "CAR245",
@@ -3494,8 +3494,8 @@
   {
     "id": "CAR265",
     "file": "media/models/car265.glb",
-    "bytes": 1329832,
-    "sha256": "62c5fabc39089ad8e806c65d7aea2c84f0292f7b747336f494b5f4d4dcecb0af",
+    "bytes": 1332136,
+    "sha256": "ee263ccbd888c1162feb33c43245536708b7cf0ea8ffe64707726de0129672e7",
     "preservePaint": true,
     "color": "#a8b6ac",
     "rotationY": 0,
@@ -3514,18 +3514,18 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/suzuki-s-cross.glb",
       "mirrorSha256": "90dee8b24e993f5a15bd9713e355e8f5209e95c829e4dfcb06d76b06a73016ac",
-      "modifications": "Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Calibrated PBR finishes and light response for the studio and road views. Rebuilt both S-Cross side window sets from the complete panes and removed overlapping inner glass and fitted rear wheel arch liners."
     },
     "catalogKey": "suzuki/s-cross",
     "playFile": "media/models/play/car265.glb",
-    "playBytes": 612360,
-    "playSha256": "bacdc9fee47fea06d426a92aba781e8e68a4dd168b09693aa545dbb834a2e573"
+    "playBytes": 615748,
+    "playSha256": "87a1056bfcd82c883d847868ffa0ee2500ba9146e84383b7bbed42ac53309f8d"
   },
   {
     "id": "CAR266",
     "file": "media/models/car266.glb",
-    "bytes": 1276624,
-    "sha256": "4d54e5619ef974dada6347338bb40fe5716ce952765809c38a31bacca9bb5db1",
+    "bytes": 1276576,
+    "sha256": "77b2188eb0afa5b27467cd20004605e48bcbb649fb56610074cba1187682fc98",
     "preservePaint": true,
     "color": "#b4452a",
     "rotationY": 1.5707963267948966,
@@ -3544,12 +3544,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/toyota-hilux.glb",
       "mirrorSha256": "231a8262217c1a16483d1558a79f2811ecec35d4cd0dc7ace959e4710db81c92",
-      "modifications": "Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Calibrated PBR finishes and light response for the studio and road views. Separated Hilux tail lamps visually from the paint and refined alloy and headlight finishes."
     },
     "catalogKey": "toyota/hilux",
     "playFile": "media/models/play/car266.glb",
-    "playBytes": 293492,
-    "playSha256": "eeab5f8174ec40934339c7fff772fd44452a20b5a2a6db6d419d365aa87aee4e"
+    "playBytes": 327596,
+    "playSha256": "f0c69048980180ae0f4e2ce5056aa17c95fe355243f66d79042501c466bc4294"
   },
   {
     "id": "CAR267",

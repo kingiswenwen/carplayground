@@ -326,8 +326,8 @@
   {
     "id": "CAR111",
     "catalogKey": "bmw/m3",
-    "playSha256": "fa443c57a35af3538b506198881a90cd2f28c2a662427163169628ccac5ea711",
-    "sha256": "298130bf4fb6ae6db85eee3b125106b1d01777e8fd13c8549492699f08c89ca6",
+    "playSha256": "fdeac577c00ce58de7318b84d3a23918be155318ec3e24dfdec2717259bd5cea",
+    "sha256": "a61623f2dfc7f2b705a886665f55e7f80746b620a4f1e1902efcc37e1dc154d1",
     "display": false,
     "photoPage": "https://www.press.bmwgroup.com/global/photo/compilation/T0321670EN/new-film-%E2%80%9Cthe-drop%E2%80%9D-again-invites-the-global-bmw-m-community-to-%E2%80%9Cm-town%E2%80%9D?language=en",
     "note": "前轮固定在明显转向的姿态，尾灯接近白色，后翼子板和车门出现不自然折面"
@@ -506,8 +506,8 @@
   {
     "id": "CAR169",
     "catalogKey": "toyota/crown",
-    "playSha256": "05fa25a7d3a1e1d53958426d74d430b28ee04740b14ce49dc3a7bb3488b89998",
-    "sha256": "641ec89fe183f0a2e2e2e34b80baa53522407e78e33abba6f01e3422d3525c2f",
+    "playSha256": "99063575cea241e54ef6135d384fdac8a9a5d1540b2a9f2680e2b9432d11950a",
+    "sha256": "5471d97b345229195db320edc5fb687f8dc7fa66d484692b0850b75028c28833",
     "display": false,
     "photoPage": "https://www.autowear.jp/install/seatcover/details/106",
     "note": "车身明显降低，轮胎上缘被轮眉遮住，白色轮圈及低姿态与实拍不同"
@@ -542,8 +542,8 @@
   {
     "id": "CAR174",
     "catalogKey": "land-rover/range-rover",
-    "playSha256": "10bda495dbc85379b2f3e4116b116232f75e84307ac05fb548f16191f64b900d",
-    "sha256": "f6326ffb09c2d6e1fe5ac25b7eff24e87b065318b2d6b6c45f0471fb1093b1b6",
+    "playSha256": "8bfe5d9e6b509972aff7b456ae622e039f4b0813fe7c8298727c86a17b6733eb",
+    "sha256": "171de3b0fad052bc8d7798f15f46746b7d506dc8c77c464ac9e9d04a375c2b94",
     "display": false,
     "photoPage": "https://commons.wikimedia.org/wiki/File%3ALand_rover_Range_Rover_L322_black_%281%29.jpg",
     "note": "车头和尾灯缺少分色，翼子板及侧面门板有不自然的棱角"
@@ -623,8 +623,8 @@
   {
     "id": "CAR202",
     "catalogKey": "audi/q7",
-    "playSha256": "88c565e519c95e2d1ce1a610fe7034f219204af99533572390177d2a6f25df87",
-    "sha256": "f1d3e909e1a48a81d5dc2015f8d988e2e8ac1ec6534c7f475c80279ef351bff6",
+    "playSha256": "0439f2f54b3ab7d67e61c92cc826fa2a12d0dafd8ef5c7336cc10ed03b850c98",
+    "sha256": "cb3f880e8839cb99f2c73d2b85aec85afd0a7d2699357c4db1d41854da6fa316",
     "display": false,
     "photoPage": "https://commons.wikimedia.org/wiki/File%3A2015_Audi_Q7_%284M%29_3.0_TDI_wagon_%282016-08-27%29.jpg",
     "note": "灰色玻璃和灯组缺乏层次，尾灯偏暗，车身折角生硬"
@@ -794,8 +794,8 @@
   {
     "id": "CAR224",
     "catalogKey": "bmw/7-series",
-    "playSha256": "c6338b9cbbae7f38063ea17aab35a885b29c50f64dd2f73ebbbd288202105b49",
-    "sha256": "d29b87b6e158fb606e8bd9088ca31081170c4f148680bc3ca296eec459e67402",
+    "playSha256": "ccbc4a7a238c294c73c6bd029bfc441b70fd65222dc7af350fcf4ad6cea57d33",
+    "sha256": "1e0d0bba23e469ad38c2510902ecf20d5f90fdfa6d721591fad4564086b31743",
     "display": false,
     "photoPage": "https://commons.wikimedia.org/wiki/Category%3ABMW_F01",
     "note": "低位双肾、长后门、侧装饰条和尾灯轮廓相符。本轮复核发现前灯与深色车漆几乎融为一体，轮圈像白色扇片，轮毂中心缺少细节"
@@ -938,8 +938,8 @@
   {
     "id": "CAR244",
     "catalogKey": "dodge/durango",
-    "playSha256": "2babccfac95469c6fc4e3e269be6826be2e9c8300a7dd8d6c26fafda8292e73d",
-    "sha256": "e867422dd696aaa66d49822a22412c3457a44da2b1a6c09786bab2563f19e2dc",
+    "playSha256": "d4d67e3697f750a3c8eee4c73a430f3274a8876591beceb3a6e917dafbf52a90",
+    "sha256": "e86a5db89cfc6e6b818be29df37d3087b5746782375205809521509e8ac63a4c",
     "display": false,
     "photoPage": "https://gtspirit.com/2020/03/19/review-2020-dodge-durango-srt-392/",
     "note": "全黑灯面及玻璃，前杠风口和贯穿尾灯分区不完整"
@@ -1064,8 +1064,8 @@
   {
     "id": "CAR265",
     "catalogKey": "suzuki/s-cross",
-    "playSha256": "bacdc9fee47fea06d426a92aba781e8e68a4dd168b09693aa545dbb834a2e573",
-    "sha256": "62c5fabc39089ad8e806c65d7aea2c84f0292f7b747336f494b5f4d4dcecb0af",
+    "playSha256": "87a1056bfcd82c883d847868ffa0ee2500ba9146e84383b7bbed42ac53309f8d",
+    "sha256": "ee263ccbd888c1162feb33c43245536708b7cf0ea8ffe64707726de0129672e7",
     "display": false,
     "photoPage": "https://www.fahrzeugbilder.de/bild/pkw~suzuki~sx4-s-cross/227195/suzuki-s-cross-baureihe-ab-2020-farbe.html",
     "note": "风挡不透明、侧窗却像缺了玻璃，车轮与车身接合处粗糙"
@@ -1073,8 +1073,8 @@
   {
     "id": "CAR266",
     "catalogKey": "toyota/hilux",
-    "playSha256": "eeab5f8174ec40934339c7fff772fd44452a20b5a2a6db6d419d365aa87aee4e",
-    "sha256": "4d54e5619ef974dada6347338bb40fe5716ce952765809c38a31bacca9bb5db1",
+    "playSha256": "f0c69048980180ae0f4e2ce5056aa17c95fe355243f66d79042501c466bc4294",
+    "sha256": "77b2188eb0afa5b27467cd20004605e48bcbb649fb56610074cba1187682fc98",
     "display": false,
     "photoPage": "https://prendo.ar/vehiculos/81af19b9-1306-4c9d-a573-c1deb19b79e6",
     "note": "双排货箱比例接近，但尾灯和车尾与漆面一体、窗框缺少细节"

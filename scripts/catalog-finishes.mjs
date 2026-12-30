@@ -44,6 +44,14 @@ export const refinements = {
  CAR254: 'Restored transparent 170 S glazing, green wheel paint and smoother door reflections.',
  CAR261: 'Separated 206 windows from headlights and restored fog lamp, rim and brake finishes.',
  CAR274: 'Smoothed Clio Williams side and bonnet highlights and reduced headlight glare.',
+ CAR111: 'Straightened the E30 front wheels and brakes together, separated rear lenses and smoothed the side panels.',
+ CAR169: 'Corrected Crown wheel camber and fender clearance, toned down alloy glare and lightened headlamp covers.',
+ CAR174: 'Separated Range Rover front and rear lenses from the cabin glass and smoothed the door panels.',
+ CAR202: 'Separated Q7 front and rear lamp covers from the cabin glass and softened side reflections.',
+ CAR224: 'Cleared the 7 Series headlight covers and reduced wheel glare.',
+ CAR244: 'Separated Durango lamp covers, tinted the cabin glazing and restored the red rear light strip and separated alloy rims from black trim.',
+ CAR265: 'Rebuilt both S-Cross side window sets from the complete panes and removed overlapping inner glass and fitted rear wheel arch liners.',
+ CAR266: 'Separated Hilux tail lamps visually from the paint and refined alloy and headlight finishes.',
  CAR233: 'Smoothed the Toro roof reflections while retaining the pressed ribs.',
 };
 
@@ -425,7 +433,7 @@ function separateBroncoRims(doc,scene){
 
 // Classify in scene coordinates relative to the car length. Only split
 // along measured gaps, never through a triangle or across a shared edge.
-function splitFinish(doc,scene,name,select,material){
+function splitFinish(doc,scene,name,select,material,wholeParts=false){
  const {min,max}=getBounds(scene);
  const center=new T.Vector3().fromArray(min).lerp(new T.Vector3().fromArray(max),.5);
  const length=Math.max(max[0]-min[0],max[2]-min[2]);
@@ -440,6 +448,20 @@ function splitFinish(doc,scene,name,select,material){
     new T.Vector3().fromArray(pos.getElement(i,[])).applyMatrix4(world).sub(center).divideScalar(length)
    ));
    const index=part.getIndices(),tri=index.getArray(),selected=[],original=[];
+   if(wholeParts){
+    // A selection box can cross unrelated trim. Exclude the entire
+    // connected component if any of its vertices lie outside the box.
+    const links=chosen.map(()=>[]);
+    for(let i=0;i<tri.length;i+=3){
+     const [a,b,c]=tri.subarray(i,i+3);
+     links[a].push(b,c);links[b].push(a,c);links[c].push(a,b);
+    }
+    const pending=[];
+    for(let i=0;i<chosen.length;i++)if(!chosen[i])pending.push(i);
+    while(pending.length){
+     for(const j of links[pending.pop()])if(chosen[j]){chosen[j]=false;pending.push(j);}
+    }
+   }
    for(let i=0;i<tri.length;i+=3){
     const a=tri[i],b=tri[i+1],c=tri[i+2];
     if(chosen[a]!==chosen[b] || chosen[a]!==chosen[c])throw Error('Unexpected material boundary: '+name);
@@ -464,6 +486,98 @@ function separateWindows(doc,scene,name,isWindow,opacity){
  const glass=doc.createMaterial('CarTown_Window').setDoubleSided(true).setAlphaMode('BLEND')
   .setBaseColorFactor([.022,.047,.075,opacity]).setRoughnessFactor(.18).setMetallicFactor(.09);
  splitFinish(doc,scene,name,isWindow,glass);
+}
+
+// All four E30 components pivot about the hub. Leave the rear axle
+// and the nested logo transforms alone.
+function straightenE30(root){
+ const front=root.listNodes().filter(node=>
+  /^(BMW_E30_M3_(RIM|TIRE)|Brake_disc|Brembo_Calipers)(\.002)?_\d+$/.test(node.getName())
+  && node.getTranslation()[2]>1);
+ if(front.length!==8)throw Error('Unexpected E30 front axle');
+ for(const node of front)node.setRotation([0,0,0,1]);
+}
+
+// The Crown export stores the centre caps/rims and tires/brakes in
+// separate sibling groups, in centimetres. Move both halves together.
+function setCrownStance(root){
+ const groups=root.listNodes().filter(node=>/^(s210_wheel_18x8(\.00[123])?|Object_4\.00[1-4])$/.test(node.getName()));
+ if(groups.length!==8)throw Error('Unexpected Crown wheel assembly');
+ for(const node of groups){
+  const [x,y,z]=node.getTranslation();
+  node.setTranslation([x,y-7,z]).setRotation([-Math.SQRT1_2,0,0,Math.SQRT1_2]);
+ }
+}
+
+// The S-Cross has closed, overlapping glazing shells. One side also
+// lacks the upper rear door pane. Local X=0 bisects the side window mesh.
+function rebuildSCrossGlass(doc){
+ const root=doc.getRoot(),name='glass_darkB.001';
+ const glass=finish(root,name,[.024,.049,.071],.2,.09,.63);
+ glass.setExtension('KHR_materials_clearcoat',null);
+ for(const [nodeName,axis,sign] of [['Object_114','x',1],['Object_162','z',1],['Object_172','z',-1]]){
+  const node=root.listNodes().find(n=>n.getName()===nodeName);
+  const part=node?.getMesh()?.listPrimitives().find(p=>p.getMaterial()===glass);
+  if(!part)throw Error('Missing S-Cross window '+nodeName);
+  const pos=part.getAttribute('POSITION'),index=part.getIndices(),tri=index.getArray();
+  const vertices=Array.from({length:pos.getCount()},(_,i)=>new T.Vector3().fromArray(pos.getElement(i,[])));
+  const outer=[],face=new T.Vector3();
+  for(let i=0;i<tri.length;i+=3){
+   const a=tri[i],b=tri[i+1],c=tri[i+2];
+   if(axis==='x' && vertices[a].x<0)continue;
+   T.Triangle.getNormal(vertices[a],vertices[b],vertices[c],face);
+   if(face[axis]*sign>.4)outer.push(a,b,c);
+  }
+  if(!outer.length)throw Error('Missing outer pane '+nodeName);
+  index.setArray(new tri.constructor(outer));
+  if(axis==='x'){
+   const mirror=doc.createNode('CarTown_MirroredWindows').setMesh(node.getMesh())
+    .setTranslation(node.getTranslation()).setRotation(node.getRotation());
+   const [x,y,z]=node.getScale();
+   node.getParentNode().addChild(mirror.setScale([-x,y,z]));
+  }
+ }
+ weightNormals(root,name);
+}
+
+// A curved liner behind each rear tire closes the view through the
+// opposite arch. Coordinates are relative to the unrotated S-Cross body.
+function fitSCrossLiners(doc,scene){
+ const {min,max}=getBounds(scene),length=max[0]-min[0];
+ const center=new T.Vector3(...min).lerp(new T.Vector3(...max),.5);
+ const positions=[],indices=[],segments=24;
+ for(const side of [-1,1]){
+  const hub=positions.length/3;
+  const vertex=(x,y,z)=>positions.push(center.x+x*length,center.y+y*length,center.z+side*z*length);
+  const axle=side>0?-.325:-.32;
+  vertex(axle,-.132,.132);
+  for(let i=0;i<=segments;i++){
+   const angle=(Math.PI+.24)*i/segments,x=axle+.103*Math.cos(angle),y=-.132+.1*Math.sin(angle);
+   vertex(x,y,.132);vertex(x,y,.205);
+   if(!i)continue;
+   const a=hub+2*i-1;
+   indices.push(hub,a,a+2,a,a+1,a+2,a+1,a+3,a+2);
+  }
+ }
+ const buffer=doc.getRoot().listBuffers()[0];
+ const liner=doc.createMaterial('CarTown_WheelWell').setDoubleSided(true)
+  .setBaseColorFactor([.009,.013,.019,1]).setRoughnessFactor(.92).setMetallicFactor(0);
+ const part=doc.createPrimitive().setMaterial(liner)
+  .setAttribute('POSITION',doc.createAccessor().setType(Accessor.Type.VEC3).setArray(new Float32Array(positions)).setBuffer(buffer))
+  .setIndices(doc.createAccessor().setType(Accessor.Type.SCALAR).setArray(new Uint16Array(indices)).setBuffer(buffer));
+ scene.addChild(doc.createNode('Rear arch liners').setMesh(doc.createMesh().addPrimitive(part)));
+ const geometry=new T.BufferGeometry();
+ geometry.setAttribute('position',new T.Float32BufferAttribute(positions,3));
+ geometry.setIndex(indices);geometry.computeVertexNormals();
+ part.setAttribute('NORMAL',doc.createAccessor().setType(Accessor.Type.VEC3)
+  .setArray(geometry.getAttribute('normal').array).setBuffer(buffer));
+ geometry.dispose();
+}
+
+function lampCover(doc,red=false){
+ return doc.createMaterial(red?'CarTown_RedLens':'CarTown_ClearLens')
+  .setBaseColorFactor(red?[.49,.006,.013,.76]:[.42,.57,.72,.29])
+  .setAlphaMode('BLEND').setDoubleSided(true).setMetallicFactor(.12).setRoughnessFactor(.17);
 }
 
 export function repairSurfaces(id,doc,scene){
@@ -669,6 +783,58 @@ export function repairSurfaces(id,doc,scene){
   case 'CAR274':
    softenPanels(root,'Carroserie',n=>Math.abs(n.x)>.88 || n.z<-.9);
    finish(root,'Phares_AV',[.57,.65,.73],.21,.1);
+   break;
+  case 'CAR111':
+   straightenE30(root);
+   splitFinish(doc,scene,'BMW_E30_M3_LENS',p=>p.z<-.4,lampCover(doc,true));
+   weightNormals(root,'BMW_E30_M3_PAINT',n=>Math.abs(n.x)>.89);
+   break;
+  case 'CAR169':
+   setCrownStance(root);
+   finish(root,'etk_wheel_03a',[.17,.19,.23],.3,.72);
+   finish(root,'s210_lights_glass',[.22,.31,.42],.15,.12,.33);
+   break;
+  case 'CAR174':
+   splitFinish(doc,scene,'Faraglass1Mtl',p=>p.y<.04 && p.x<-.4,lampCover(doc,true));
+   splitFinish(doc,scene,'Faraglass1Mtl',p=>p.y<.04,lampCover(doc));
+   weightNormals(root,'PaintFl1Mtl',n=>Math.abs(n.z)>.89);
+   break;
+  case 'CAR202':
+   splitFinish(doc,scene,'glass',p=>p.y<.053 && p.x<-.4,lampCover(doc,true));
+   splitFinish(doc,scene,'glass',p=>p.y<.053,lampCover(doc));
+   finish(root,'glass',[.013,.031,.048],.19,.08,.69);
+   weightNormals(root,'varnish',n=>Math.abs(n.z)>.9);
+   break;
+  case 'CAR224':
+   splitFinish(doc,scene,'Translucent_Glass_Gray',p=>p.y<.035,lampCover(doc));
+   finish(root,'M_0131_Silver',[.158,.182,.217],.32,.73);
+   finish(root,'M_0132_LightGray',[.109,.127,.156],.39,.68);
+   break;
+  case 'CAR244':
+   splitFinish(doc,scene,'Meshpart19Mtl',p=>p.y<.035,lampCover(doc));
+   finish(root,'Meshpart19Mtl',[.026,.053,.079],.18,.09,.56);
+   finish(root,'01Mtl',[.026,.053,.079],.18,.09,.56);
+   finish(root,'Rleft1Mtl',[.59,.004,.011],.19,.17);
+   splitFinish(doc,scene,'05Mtl',p=>p.z<0,lampCover(doc,true));
+   // Brake1Mtl is shared by the grille, trim, wheels and rear light band.
+   splitFinish(doc,scene,'Brake1Mtl',p=>p.z<-.41 && p.y>.011 && p.y<.056,
+    doc.createMaterial('CarTown_TailBand').setDoubleSided(true)
+     .setBaseColorFactor([.32,.003,.008,1]).setMetallicFactor(.24).setRoughnessFactor(.24),true);
+   splitFinish(doc,scene,'Brake1Mtl',p=>{
+    const front=p.z>0;
+    return Math.abs(p.x)>.145 && Math.hypot(p.z-(front ? .322 : -.27),p.y+(front ? .094 : .096))<.056;
+   },doc.createMaterial('CarTown_Graphite').setDoubleSided(true)
+    .setBaseColorFactor([.09,.105,.125,1]).setMetallicFactor(.7).setRoughnessFactor(.28),true);
+   weightNormals(root,'Meshpart12Mtl',n=>Math.abs(n.x)>.9);
+   break;
+  case 'CAR265':
+   rebuildSCrossGlass(doc);
+   fitSCrossLiners(doc,scene);
+   break;
+  case 'CAR266':
+   finish(root,'vpc_v1_006_09',[.37,.003,.008],.21,.15,.79);
+   finish(root,'vpc_v1_006_25',[.16,.187,.216],.3,.72);
+   finish(root,'vpc_v1_006_18',[.32,.39,.48],.28,.46);
    break;
   case 'CAR233':
    softenPanels(root,'primary.002',(n,p)=>p[1]>=.19 && n.y>=.8);

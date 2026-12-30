@@ -1,6 +1,6 @@
 import {expect, it} from 'vitest';
 import {getBounds, NodeIO} from '@gltf-transform/core';
-import {Matrix4, Vector3} from 'three';
+import {Box3, Matrix4, Vector3} from 'three';
 import {ALL_EXTENSIONS} from '@gltf-transform/extensions';
 import {MeshoptDecoder} from 'meshoptimizer';
 import models from '../content/vehicle-models.json';
@@ -43,6 +43,10 @@ it('keeps the window panes, decals, wheel faces and panels that broke during roa
     ['CAR203', /^CarTown_Window$/], ['CAR234', /^Glass\.001$/],
     ['CAR236', /^Carpaint_Pearl_Orange$/], ['CAR254', /^body$/],
     ['CAR261', /^CarTown_Window$/], ['CAR261', /^CarTown_FogLamp$/], ['CAR274', /^Carroserie$/],
+    ['CAR111', /^CarTown_RedLens$/], ['CAR169', /^s210_lights_glass$/],
+    ['CAR174', /^CarTown_(Clear|Red)Lens$/], ['CAR202', /^CarTown_(Clear|Red)Lens$/],
+    ['CAR224', /^CarTown_ClearLens$/], ['CAR244', /^(Rleft1Mtl|CarTown_TailBand)$/],
+    ['CAR265', /^(glass_darkB\.001|CarTown_WheelWell)$/], ['CAR266', /^vpc_v1_006_09$/],
     ['CAR247', /Vidros/], ['CAR255', /^sw221_paint$/],
   ];
   for (const [id, name] of protectedParts) {
@@ -245,6 +249,46 @@ it('keeps tinted cabin windows separate from the 570S, RS Q8 and 206 lamp covers
         }
       }
       expect(seen, file).toEqual(new Set(['CarTown_Window', lens]));
+    }
+  }
+});
+
+it('keeps the E30 wheels straight and the Crown body clear of the road in both models', async () => {
+  await MeshoptDecoder.ready;
+  for (const [id, tire, body] of [
+    ['CAR111', 'BMW_E30_M3_TIRE', 'BMW_E30_M3_PAINT'],
+    ['CAR169', 'Scene_-_Root.002', 's210_body'],
+  ]) {
+    const model = vehicleModel(id)!;
+    for (const file of [model.file, model.playFile!]) {
+      const root = (await io.read('public/' + file)).getRoot();
+      const {min, max} = getBounds(root.listScenes()[0]);
+      // Both sources use Z for length. Road meshes can merge all four tires.
+      const length = max[2] - min[2];
+      const center = new Vector3(...min).lerp(new Vector3(...max), .5);
+      const tires = Array.from({length: 4}, () => new Box3());
+      const paint = new Box3();
+      for (const node of root.listNodes()) {
+        const world = new Matrix4().fromArray(node.getWorldMatrix());
+        for (const part of node.getMesh()?.listPrimitives() ?? []) {
+          const name = part.getMaterial()?.getName();
+          if (name !== tire && name !== body) continue;
+          const positions = part.getAttribute('POSITION')!;
+          for (const j of new Set(part.getIndices()!.getArray()!)) {
+            const p = new Vector3().fromArray(positions.getElement(j, [0, 0, 0])).applyMatrix4(world);
+            const quadrant = (p.z > center.z ? 2 : 0) + (p.x > center.x ? 1 : 0);
+            (name === tire ? tires[quadrant] : paint).expandByPoint(p);
+          }
+        }
+      }
+      for (const wheel of tires) {
+        const size = wheel.getSize(new Vector3()).divideScalar(length);
+        expect(size.x, file).toBeGreaterThan(.05);
+        expect(size.x, file).toBeLessThan(.066);
+        expect(size.z, file).toBeCloseTo(size.y, 2);
+        expect((wheel.min.y - min[1]) / length, file).toBeLessThan(.002);
+      }
+      if (id === 'CAR169') expect((paint.min.y - min[1]) / length, file).toBeCloseTo(.042, 2);
     }
   }
 });
