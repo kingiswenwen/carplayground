@@ -58,7 +58,6 @@ function collapseBackfaces(part) {
 // Preserve thin, layered surfaces and small window panes as authored. These
 // names are scoped to the reviewed cars; other cars retain their existing LOD.
 const protectedParts = {
- ...Object.fromEntries(catalogWheelIds.map(id=>[id,/^CarTown_(Spokes|Rim|Cap)$/])),
  CAR03: /^TwiXeR_992_(carPaint\.003|carbon_roof\.001|glass\.004|blackGlass\.001)$/,
  CAR05: /^(Rin1Mtl|CarTown_(Rotor|Hub|Caliper))$/,
  CAR07: /^jeskoVehicle_Exterior_mm_(ext|windows|wheel|tyre)1$/,
@@ -74,6 +73,7 @@ const protectedParts = {
  CAR43: /^(material|F40_Skin)$/,
  CAR48: /^(sennapaintmain|sennapaint|senna_glass)$/,
  CAR56: /^CarTown_(RearPanel|RedLens)$/,
+ CAR60: /^M_Glass_Hitam$/,
  CAR66: /^amdb11(_roof|_glass|_rearglass)?$/,
  CAR89: /^WindowGlass$/,
  CAR100: /^(EXT_hubcaps|tires_mat|EXT_paint)$/,
@@ -81,14 +81,18 @@ const protectedParts = {
  CAR108: /^(f06d_body|quati_glass|quati_glass\.002)$/,
  CAR111: /^(BMW_E30_M3_(WINDOWS|LENS)|CarTown_RedLens)$/,
  CAR118: /^(Car_Body|Glass)$/,
+ CAR120: /^(CarTown_Barrel|CarTown_Reflector|Glace|Material\.001)$/,
  CAR125: /^(tinted_glass|glossblack)$/,
  CAR135: /^(body|decals)$/,
  CAR141: /Window_Material$/,
  CAR143: /^(Carpaint|Carpaint_Black|Carbon_Mult50|Windows_alpha|Tyre)$/,
  CAR144: /^(carpaint|CarTown_Window)$/,
  CAR147: /^CarTown_(Rotor|ClearLens|RedLens)$/,
+ CAR149: /^(generic_windows_2|CarTown_(Barrel|ClearLens|RedLens))$/,
  CAR158: /^car_glass$/,
+ CAR160: /^(CarTown_Barrel|Headlight|Tail)$/,
  CAR163: /^Meshesuntitleduniqueid(1500011|1500081|1500201|10560021)Mtl$/,
+ CAR165: /^(CarTown_Barrel|M_2022_Suzuki_Swift_SWIFT_ZP_EX_PARTS_GLASS_MAT)$/,
  CAR169: /^s210_lights_glass$/,
  CAR171: /^glass\./,
  CAR174: /^(Faraglass1Mtl|CarTown_(Clear|Red)Lens)$/,
@@ -105,6 +109,7 @@ const protectedParts = {
  CAR212: /^(bodypaint|G-class_glass|G-class_glass_tint)$/,
  CAR213: /^(Car_Paint|xtluntaiB1)$/,
  CAR218: /^CarTown_Window$/,
+ CAR222: /^(vidrios|CarTown_(Barrel|ClearLens|RedLens|Grille))$/,
  CAR223: /^(Carro_Vidros|CarTown_ClearLens)$/,
  CAR224: /^(Translucent_Glass_Gray|CarTown_ClearLens)$/,
  CAR228: /2022(Paint|Window)_Material1$/,
@@ -124,10 +129,14 @@ const protectedParts = {
  CAR261: /^CarTown_Window$/,
  CAR265: /^(glass_darkB\.001|CarTown_WheelWell)$/,
  CAR266: /^vpc_v1_006_09$/,
+ CAR267: /^(CarTown_(Barrel|Window)|Headlight|Tail)$/,
  CAR273: /^(0137_Black|CarTown_Window|Translucent_Glass_Block_Light5?)$/,
  CAR274: /^(Carroserie|Vitres|Phares_AV)$/,
  CAR275: /^(CarTown_Window|1994_405_Light)$/,
+ CAR305: /^(CarTown_Barrel|Material__(298|363|440))$/,
+ CAR306: /^(CarTown_Barrel|Tail|BlackGlass)$/,
  CAR320: /^(darkgray|default|White_lights)$/,
+ CAR333: /^(CarTown_(Barrel|Grille)|MeshesrangeRoverVelarobject00[347]1Mtl)$/,
  CAR339: /^CarTown_(Window|ClearLens)$/,
  CAR340: /^(tyre_sidewall|tyre_tre|chrome2__env_6_spec_trans|white_body__prim_env_6_spec)$/,
  CAR342: /^(material_11|stTon|fari|CarTown_ClearLens)$/,
@@ -168,6 +177,7 @@ function simplifyRoadMesh(document, ratio, id) {
  if (ratio >= 1) return;
  for (const mesh of document.getRoot().listMeshes()) for (const part of mesh.listPrimitives()) {
   const name = part.getMaterial()?.getName() ?? '';
+  if (catalogWheelIds.includes(id) && /^CarTown_(Spokes|Rim|Cap)$/.test(name)) continue;
   if (protectedParts[id]?.test(name)) continue;
   // If the source is already close to target, preserve small parts like aerials intact.
   if ((part.getIndices()?.getCount() ?? 0) < (ratio > 0.5 ? 1800 : 180)) continue;

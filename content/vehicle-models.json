@@ -477,8 +477,8 @@
   {
     "id": "CAR60",
     "file": "media/models/car60.glb",
-    "bytes": 770908,
-    "sha256": "01dab7afbfbe6f01f79ca6d59c010a94ea94e53eaa8e119708e9b9e5c423d522",
+    "bytes": 674836,
+    "sha256": "99076d69e55fe93466d7b220e6bcc1405c5338a3f28b7d860ff05ebdae2d58c1",
     "color": "#bd1428",
     "rotationY": 0,
     "paintMaterials": [
@@ -495,13 +495,13 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/2d18dfd9db96bbf0d9cffa949deaf7f571388cbf/assets/bugatti-veyron.glb",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views. Fitted ten satin Veyron spokes and softened the body reflections and glass tint."
     },
     "preservePaint": true,
     "catalogKey": "bugatti/veyron",
     "playFile": "media/models/play/car60.glb",
-    "playBytes": 433936,
-    "playSha256": "61b5e3d036453adcfa17b9513eac0680c2b81304cb8a9b6e7d2b9764934404aa"
+    "playBytes": 424932,
+    "playSha256": "fad2c22986bbe9d4324f6bb5a8672e6bd58742ed78a7828359da9e16f7b1701d"
   },
   {
     "id": "CAR62",
@@ -913,8 +913,8 @@
   {
     "id": "CAR120",
     "file": "media/models/car120.glb",
-    "bytes": 584536,
-    "sha256": "2349300b51b002f25337b877c62ef40dae25222f318d88e5cf687719b42770f4",
+    "bytes": 510964,
+    "sha256": "7cb10e9f698b4a1e330c9700143e2b52233ff026d944dd336c1ffca52c92cd3f",
     "color": "#71317e",
     "rotationY": 0,
     "paintMaterials": [
@@ -931,13 +931,13 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/2d18dfd9db96bbf0d9cffa949deaf7f571388cbf/assets/dodge-challenger.glb",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views. Fitted five pairs of graphite Challenger spokes and separated the circular lamp reflectors from the black trim."
     },
     "preservePaint": true,
     "catalogKey": "dodge/challenger",
     "playFile": "media/models/play/car120.glb",
-    "playBytes": 435724,
-    "playSha256": "9255049ebe8444232bd3a497d3f63bdf6e1da89a85d6291d2dbae1c82906121c"
+    "playBytes": 425520,
+    "playSha256": "47b5dc3b0b0f3afaf56c827ca31cb0d3b6796eb4d6ee8630410deaa5fdc38bf3"
   },
   {
     "id": "CAR125",
@@ -1146,8 +1146,8 @@
   {
     "id": "CAR149",
     "file": "media/models/car149.glb",
-    "bytes": 1786284,
-    "sha256": "9e22a120200b905dd2f5609c8a83d6fd8b20904158e54e2e72fbd91e51b28970",
+    "bytes": 1708812,
+    "sha256": "b3093aecef0e98118a3fe035d6347e460b86e250d4af2201c52eefc5f660f723",
     "preservePaint": true,
     "color": "#648d9b",
     "rotationY": 0,
@@ -1165,12 +1165,12 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/2d18dfd9db96bbf0d9cffa949deaf7f571388cbf/assets/porsche-taycan.glb",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views. Fitted swept two-tone Taycan aero blades and separated the lamp covers from the cabin glazing."
     },
     "catalogKey": "porsche/taycan",
     "playFile": "media/models/play/car149.glb",
-    "playBytes": 951368,
-    "playSha256": "dde2f1445ceddca695340df03a2e8efce892866313e5325bf95f5431d9390176"
+    "playBytes": 976788,
+    "playSha256": "4576405bdf6c4f063afe48f5fa18554448b45b608254fd618efe5184645f87c9"
   },
   {
     "id": "CAR152",
@@ -1233,8 +1233,8 @@
   {
     "id": "CAR160",
     "file": "media/models/car160.glb",
-    "bytes": 1306676,
-    "sha256": "b0879565637d7a596403730930c3b0d128221d02a32603951c7b4b49a401205f",
+    "bytes": 1222980,
+    "sha256": "ac61407d1ea37639015b5d8dce3f8002ac31436ff04d09fb507e138b44004168",
     "preservePaint": true,
     "color": "#618db3",
     "rotationY": 0,
@@ -1254,12 +1254,12 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/2d18dfd9db96bbf0d9cffa949deaf7f571388cbf/assets/byd-seal.glb",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Separated vertex colours into independent body, glass, lamps and trims. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Separated vertex colours into independent body, glass, lamps and trims. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views. Fitted paired swept Seal spokes and smoothed the quarter and door reflections."
     },
     "catalogKey": "byd/seal",
     "playFile": "media/models/play/car160.glb",
-    "playBytes": 515564,
-    "playSha256": "28706c71f8e4b6ca6ebf69afbcd70ca2fbb9e11208dc8b6f20ce3b9420b09a86"
+    "playBytes": 539144,
+    "playSha256": "7295dee6fe1c32a179f882f682ce37d61ddfed01de92f2db3dee94a1cdafda50"
   },
   {
     "id": "CAR161",
@@ -1322,8 +1322,8 @@
   {
     "id": "CAR165",
     "file": "media/models/car165.glb",
-    "bytes": 2408232,
-    "sha256": "cc08c45dccd5d2d2497a27f1b55f3074ce7504dc43f3ef4cc438a3d86ed65f0d",
+    "bytes": 2313608,
+    "sha256": "fa4e8ed128814984508e67cde77b51eddc0ad762c2dc65b81694a3d8b28aca2b",
     "preservePaint": true,
     "color": "#b32136",
     "rotationY": 0,
@@ -1341,12 +1341,12 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/2d18dfd9db96bbf0d9cffa949deaf7f571388cbf/assets/suzuki-swift.glb",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views. Fitted eight Swift spokes with four fasteners, lightened the lens covers and softened the wheel arch reflections."
     },
     "catalogKey": "suzuki/swift",
     "playFile": "media/models/play/car165.glb",
-    "playBytes": 695804,
-    "playSha256": "d57a7089b6e652d6feb07d764ed2f4e79ee951eadd9301e97961760f75a259fc"
+    "playBytes": 719588,
+    "playSha256": "6103fb51355f12884ea345a0d36ed49be0c38f7ca0ec775f946d1fbca981e775"
   },
   {
     "id": "CAR168",
@@ -2534,8 +2534,8 @@
   {
     "id": "CAR222",
     "file": "media/models/car222.glb",
-    "bytes": 545672,
-    "sha256": "f73e61c2e37d3092dcdf313d60d7c67a5d3c8abcb68f194bdd4ce3ded39ac049",
+    "bytes": 465620,
+    "sha256": "3d884bd6cb18973ef128781113e1a4c41c2feedb2e153c7e18cd6ea387cc11c6",
     "preservePaint": true,
     "color": "#95303b",
     "rotationY": 0,
@@ -2553,13 +2553,13 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/toyota-camry.glb",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views.",
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views. Fitted seven Camry spokes, separated the grille bars from the body paint and restored distinct front and rear lenses.",
       "mirrorSha256": "1693b0965296df75697fab3034d3f630e036ed09bf4e29a23847b6eab258a3cb"
     },
     "catalogKey": "toyota/camry",
     "playFile": "media/models/play/car222.glb",
-    "playBytes": 392396,
-    "playSha256": "e7a673b0d1d648c8119a523091ffd17f38246a3d2354d4f7dfd68991f6c27481"
+    "playBytes": 385024,
+    "playSha256": "3dfa14834294aeaa6eb9423366ad22a743e26f605c380f1da0aa080898348c53"
   },
   {
     "id": "CAR223",
@@ -3554,8 +3554,8 @@
   {
     "id": "CAR267",
     "file": "media/models/car267.glb",
-    "bytes": 1311036,
-    "sha256": "df786ee225e6052e634ee4d64ff968bde757db74e53068efc19619d3c57f9fcb",
+    "bytes": 1216160,
+    "sha256": "b2114c515a4f67c3ab0a57228c4c53afdf9d4f97610af497987cde1dcbfcafa1",
     "preservePaint": true,
     "color": "#1d577c",
     "rotationY": 0,
@@ -3576,12 +3576,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/volvo-xc60.glb",
       "mirrorSha256": "8897b5da6e184b5dba61a446157e7bb9d51a14e02aba8098443005af09881463",
-      "modifications": "Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Separated vertex colours into independent body, glass, lamps and trims. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Separated vertex colours into independent body, glass, lamps and trims. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views. Fitted five machined XC60 spokes, balanced the lights and smoothed the side panels and all six window reflections."
     },
     "catalogKey": "volvo/xc60",
     "playFile": "media/models/play/car267.glb",
-    "playBytes": 479860,
-    "playSha256": "702879d1dea29cbb810f131ec9a206c2ae3db17d63758d2f2c92a41168774d83"
+    "playBytes": 499508,
+    "playSha256": "12f56b6c37e79ec8c22549f1c10b2a40ca2e2f58595d06fc1199fcb1d22531d8"
   },
   {
     "id": "CAR269",
@@ -4664,8 +4664,8 @@
   {
     "id": "CAR305",
     "file": "media/models/car305.glb",
-    "bytes": 702728,
-    "sha256": "9894993e89ca79a10f918c9bcb5ee001170a49104c0f5e342c811be2eb62d236",
+    "bytes": 614196,
+    "sha256": "d22af764877efb92073fc79aec7baf2b346d97229153e30d444bfba35d788802",
     "preservePaint": true,
     "color": "#2e6287",
     "rotationY": 0,
@@ -4684,18 +4684,18 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/audi-a3.glb",
       "mirrorSha256": "520d96c323f61d6cee52964b986310933e82a62634c036d8d4f241b340d93d17",
-      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies. Fitted broad five-spoke A3 wheels and adjusted the headlamp covers and window tint."
     },
     "catalogKey": "audi/a3",
     "playFile": "media/models/play/car305.glb",
-    "playBytes": 607872,
-    "playSha256": "f4ace126ed45fefe73dc11c20622a4f9fbaf0702cf520ada20b1a28dedd2b3fd"
+    "playBytes": 576268,
+    "playSha256": "6e5d61e45826717341526c3fb0740d73c450574be4b3a595898b7ab726daaaf2"
   },
   {
     "id": "CAR306",
     "file": "media/models/car306.glb",
-    "bytes": 1365568,
-    "sha256": "0148df35f334a2ef2350346af34e09e820dedb5c2037934d54b0cf2cc1feeab7",
+    "bytes": 1282552,
+    "sha256": "b26819e87e191046ad0338f3e8b1580a7b7b901afae5ad851a9bca086929396d",
     "preservePaint": true,
     "color": "#385b78",
     "rotationY": 0,
@@ -4716,12 +4716,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/bmw-x7.glb",
       "mirrorSha256": "5e669566db9c24ca0ee7c0048d82f568236442c7c9228005ece5359a1c816300",
-      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies. Separated vertex colours into bodywork, trim and glazing."
+      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies. Separated vertex colours into bodywork, trim and glazing. Fitted ten pairs of machined X7 spokes and adjusted the window, trim and headlamp contrast."
     },
     "catalogKey": "bmw/x7",
     "playFile": "media/models/play/car306.glb",
-    "playBytes": 547244,
-    "playSha256": "885428425d2943f7917ba9c5bd3618a6d799cf36ca190d61065ba57ec3ed5f57"
+    "playBytes": 586048,
+    "playSha256": "fa6039b3f0c35b6dd2ff16f359ccba335ef0e45bcd3a48805146aa4258852690"
   },
   {
     "id": "CAR307",
@@ -5543,8 +5543,8 @@
   {
     "id": "CAR333",
     "file": "media/models/car333.glb",
-    "bytes": 617504,
-    "sha256": "26170613f0ef8954e385977bfda2be32017e323a41676a4b887502a71e94e372",
+    "bytes": 543272,
+    "sha256": "0765689fccaa23638e3b7db458c4a6e4fdd9b6d162bad93f78e74cc807281577",
     "preservePaint": true,
     "color": "#7d8c92",
     "rotationY": 0,
@@ -5563,12 +5563,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/land-rover-range-rover-velar.glb",
       "mirrorSha256": "7540a43571fe19bc7cb6b351b23dcf0e48f38f39321de3e8492cde4fc69d5bdc",
-      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies. Fitted seven split Velar spokes, toned down the headlights and grille and separated window and roof reflections."
     },
     "catalogKey": "land-rover/range-rover-velar",
     "playFile": "media/models/play/car333.glb",
-    "playBytes": 432288,
-    "playSha256": "cd5a76f8788c649012485342b9add73f1868a667008e8bebd55450108a92d8ba"
+    "playBytes": 443316,
+    "playSha256": "99b27174cf9352c68f95517b5c8e2c3002cae042004021dee9c0f9386e948536"
   },
   {
     "id": "CAR334",

@@ -1,3 +1,4 @@
+import {backedWheels, fittedWheels} from './fitted-wheels';
 import {it, expect, vi} from 'vitest';
 import * as T from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
@@ -81,7 +82,6 @@ it('keeps every triangle and the parked silhouette when articulating all 200 roa
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
   try {
     expect(vehicleModels).toHaveLength(200);
-    const refitted = new Set(['CAR26','CAR65','CAR85','CAR98','CAR99','CAR140','CAR216','CAR217','CAR219']);
     for (const spec of vehicleModels) {
       const bytes = await readFile('public/' + (spec.playFile ?? spec.file));
       const {scene: root} = await loader.parseAsync(Uint8Array.from(bytes).buffer, '');
@@ -121,7 +121,7 @@ it('keeps every triangle and the parked silhouette when articulating all 200 roa
         expect(Math.sign(hub.position.x), spec.id).toBe(i < 2 ? -1 : 1);
         if (frontCentre !== undefined && i >= 2)
           expect(Math.abs(hub.position.x - frontCentre), spec.id + ' front wheel').toBeLessThan(0.016);
-        if (refitted.has(spec.id)) {
+        if (fittedWheels.has(spec.id)) {
           // A parked wheel can look complete even if its face stays on the body when it turns.
           const mounts = new Map(hub.children.flatMap(child =>
             child instanceof T.Mesh ? [[child.material.name, child] as const] : []));
@@ -132,6 +132,19 @@ it('keeps every triangle and the parked silhouette when articulating all 200 roa
           const cap = center('CarTown_Cap'), tire = center('CarTown_Rubber');
           expect(Math.hypot(cap.x - tire.x, cap.y - tire.y), spec.id).toBeLessThan(.005);
           expect(Math.abs(cap.z), spec.id).toBeGreaterThan(Math.abs(tire.z));
+          if (backedWheels.has(spec.id)) {
+            // Sample the gap in the actual driving mesh. A missing face behind
+            // the disc lets the road show through even with all spokes present.
+            const barrel = mounts.get('CarTown_Barrel')!;
+            const radius = new T.Box3().setFromObject(barrel, true).getSize(new T.Vector3()).y / 2;
+            const side = Math.sign(tire.z);
+            for (let j = 0; j < 12; j++) {
+              const angle = Math.PI * j / 6;
+              const origin = new T.Vector3(.8 * radius * Math.cos(angle), .8 * radius * Math.sin(angle), side).add(tire);
+              const ray = new T.Raycaster(origin, new T.Vector3(0, 0, -side));
+              expect(ray.intersectObject(barrel).length, spec.id + ' wheel ' + i).toBeGreaterThan(0);
+            }
+          }
         }
         expect(tyre.max.y, spec.id).toBeLessThan(1.182);
         expect(tyre.getSize(new T.Vector3()).z, spec.id).toBeLessThan(0.69);

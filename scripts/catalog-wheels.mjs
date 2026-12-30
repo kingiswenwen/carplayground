@@ -6,6 +6,26 @@ import * as T from 'three';
 // Radial dimensions are fractions of the rim radius, depth uses tire radius.
 const graphite=[.095,.115,.145],silver=[.39,.44,.5],satin=[.24,.27,.31];
 const designs={
+ CAR60:{count:10,metal:satin,lip:.099,cap:[.4,.017,.014],
+  blade:[[.205,.052,0,.24],[.47,.041,0,.277],[.915,.055,0,.288]]},
+ CAR120:{backplate:true,count:5,metal:graphite,fork:.245,lip:.094,
+  blade:[[.2,.061,0,.252],[.52,.071,0,.282],[.92,.072,0,.29]]},
+ CAR149:{backplate:true,count:5,metal:[.038,.048,.062],machined:true,cap:[.32,.075,.019],lip:.062,
+  blade:[[.2,.089,0,.255],[.47,.122,.08,.285],[.74,.21,.165,.302],[.938,.24,.19,.296]]},
+ CAR160:{backplate:true,count:5,metal:graphite,machined:true,fork:.285,
+  blade:[[.2,.055,0,.24],[.53,.057,-.095,.282],[.92,.085,-.16,.293]]},
+ CAR165:{backplate:true,count:8,metal:satin,bolts:4,lip:.112,
+  blade:[[.19,.071,0,.252],[.57,.051,.07,.29],[.914,.062,.17,.288]]},
+ CAR222:{backplate:true,count:7,metal:silver,lip:.085,
+  blade:[[.195,.078,0,.253],[.51,.074,0,.301],[.93,.128,0,.289]]},
+ CAR267:{backplate:true,count:5,metal:[.05,.065,.09],machined:true,cap:[.012,.057,.13],
+  blade:[[.2,.108,0,.255],[.45,.12,-.04,.284],[.78,.095,-.023,.295],[.935,.143,.012,.29]]},
+ CAR305:{backplate:true,count:5,metal:satin,lip:.105,
+  blade:[[.204,.11,0,.247],[.55,.155,0,.268],[.925,.17,0,.302]]},
+ CAR306:{backplate:true,count:10,metal:graphite,machined:true,fork:.132,
+  blade:[[.204,.027,0,.244],[.565,.024,0,.277],[.937,.044,0,.293]]},
+ CAR333:{backplate:true,count:7,metal:[.18,.211,.26],fork:.19,cap:[.018,.08,.049],
+  blade:[[.201,.04,0,.251],[.54,.036,.038,.292],[.94,.062,.095,.29]]},
  CAR85:{count:5,metal:satin,blade:[[.19,.12,0,.25],[.54,.105,.08,.29],[.95,.15,.12,.285]]},
  CAR98:{count:10,metal:[.76,.73,.63],paint:true,bolts:4,
   blade:[[.23,.064,0,.264],[.6,.048,0,.295],[.96,.056,0,.288]]},
@@ -48,11 +68,12 @@ function surface(){return {xyz:[],indices:[]};}
 function buildFace({center,rim,depth},design,{spokes,barrel,trim,cap}){
  const side=Math.sign(center.z);
  // A strip runs from hub to edge. Mirror the winding on the far side.
- function strip(target,rows,closed=false){
+ function strip(target,rows,closed=false,skipEdge=-1){
   const base=target.xyz.length/3,width=rows[0].length;
   for(const row of rows)for(const [x,y,z] of row)
    target.xyz.push(center.x+x*rim,center.y+y*rim,center.z+side*z*depth);
   for(let j=1;j<rows.length;j++)for(let k=0;k<(closed?width:width-1);k++){
+   if(k===skipEdge)continue;
    const a=base+(j-1)*width+k,b=base+(j-1)*width+(k+1)%width;
    if(side>0)target.indices.push(a,a+width,b,b,a+width,b+width);
    else target.indices.push(a,b,a+width,b,b+width,a+width);
@@ -77,7 +98,7 @@ function buildFace({center,rim,depth},design,{spokes,barrel,trim,cap}){
  }
  const inner=1-(design.lip??.075);
  ring(barrel,[[inner,-.235],[inner,.22],[inner,.285],[1,.285],[1,-.235]]);
- // The F-Type has an open wheel well behind the rotor.
+ // Close the gap between the disc and barrel on cars with an open wheel well.
  if(design.backplate)ring(barrel,[[.68,-.035],[inner+.01,-.035]]);
  ring(trim,[[inner-.014,.22],[inner-.014,.28],[inner,.304],[.974,.314],[1,.306],[1,.268]]);
  ring(spokes,[[.09,.296],[.222,.296],[.26,.269],[.26,.178],[.09,.178]],28);
@@ -97,7 +118,12 @@ function buildFace({center,rim,depth},design,{spokes,barrel,trim,cap}){
    return [[-w,z-.069],[-w,z-.018],[-.78*w,z],[.78*w,z],[w,z-.018],[w,z-.069]]
     .map(([t,h])=>[r*c-(t+offset)*s,r*s+(t+offset)*c,h]);
   });
-  strip(spokes,rows,true);
+  // On two-tone rims the flat face belongs to the bright trim. Keep its
+  // edges coincident with the bevel without doubling the face underneath.
+  if(design.machined){
+   strip(spokes,rows,true,2);
+   strip(trim,rows.map(row=>row.slice(2,4)));
+  }else strip(spokes,rows,true);
  }
 }
 

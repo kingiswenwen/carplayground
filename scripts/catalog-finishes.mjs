@@ -6,6 +6,16 @@ import {fitCatalogWheels,catalogWheelIds} from './catalog-wheels.mjs';
 
 // Linear RGB. Only named surfaces inspected on each source are changed.
 export const refinements = {
+ CAR60: 'Fitted ten satin Veyron spokes and softened the body reflections and glass tint.',
+ CAR120: 'Fitted five pairs of graphite Challenger spokes and separated the circular lamp reflectors from the black trim.',
+ CAR149: 'Fitted swept two-tone Taycan aero blades and separated the lamp covers from the cabin glazing.',
+ CAR160: 'Fitted paired swept Seal spokes and smoothed the quarter and door reflections.',
+ CAR165: 'Fitted eight Swift spokes with four fasteners, lightened the lens covers and softened the wheel arch reflections.',
+ CAR222: 'Fitted seven Camry spokes, separated the grille bars from the body paint and restored distinct front and rear lenses.',
+ CAR267: 'Fitted five machined XC60 spokes, balanced the lights and smoothed the side panels and all six window reflections.',
+ CAR305: 'Fitted broad five-spoke A3 wheels and adjusted the headlamp covers and window tint.',
+ CAR306: 'Fitted ten pairs of machined X7 spokes and adjusted the window, trim and headlamp contrast.',
+ CAR333: 'Fitted seven split Velar spokes, toned down the headlights and grille and separated window and roof reflections.',
  CAR147: 'Isolated Valour spokes and brake discs from the tire atlas and separated the front and rear lamp covers.',
  CAR206: 'Restored a reflective tint to CR-V windows and separated the headlight covers.',
  CAR273: 'Separated Spin windows, matched the rear quarter patch to the paint and toned down the grille and headlamps.',
@@ -629,10 +639,103 @@ function lampCover(doc,red=false){
   .setAlphaMode('BLEND').setDoubleSided(true).setMetallicFactor(.12).setRoughnessFactor(.17);
 }
 
+// The XC60 has a sharp zigzag in the middle of both rear door windows.
+// Fit one shallow curve across the six side panes, leaving the seals,
+// pillars, mirrors and windscreen on the original material.
+function smoothXC60Windows(doc,scene){
+ const glass=separateWindows(doc,scene,'BlackGlass',
+  p=>p.x>-.35 && p.x<.14 && p.y>.052 && Math.abs(p.z)>.12,.91,true,.005);
+ glass.setRoughnessFactor(.225);
+ const {min,max}=getBounds(scene),center=new T.Vector3(...min).lerp(new T.Vector3(...max),.5);
+ for(const node of doc.getRoot().listNodes())for(const part of node.getMesh()?.listPrimitives()??[]){
+  if(part.getMaterial()!==glass)continue;
+  const world=new T.Matrix4().fromArray(node.getWorldMatrix());
+  const toWorld=new T.Matrix3().getNormalMatrix(world),toLocal=toWorld.clone().invert();
+  const pos=part.getAttribute('POSITION'),normal=part.getAttribute('NORMAL');
+  for(const i of new Set(part.getIndices().getArray())){
+   const {x,y,z}=new T.Vector3(...pos.getElement(i,[])).applyMatrix4(world).sub(center).divideScalar(max[0]-min[0]);
+   const target=new T.Vector3(.27*(x+.075),.24+1.95*y,Math.sign(z));
+   const original=new T.Vector3(...normal.getElement(i,[])).applyMatrix3(toWorld);
+   if(original.dot(target)<0)target.negate();
+   normal.setElement(i,target.applyMatrix3(toLocal).normalize().toArray());
+  }
+ }
+}
+
 export function repairSurfaces(id,doc,scene){
  const root=doc.getRoot();
  if(catalogWheelIds.includes(id))fitCatalogWheels(id,doc);
  switch(id){
+  case 'CAR60':
+   finish(root,'M_Glass_Hitam',[.021,.044,.071],.19,.09,.88);
+   finish(root,'M_Black_Metallic',[.019,.023,.032],.25,.49);
+   weightNormals(root,'M_Metalic_Orange',n=>Math.abs(n.z)>.87);
+   break;
+  case 'CAR120':
+   finish(root,'Material.001',[.022,.046,.076],.19,.09,.91);
+   // The four headlight bowls share a black finish with the window trim and exhausts.
+   splitFinish(doc,scene,'Chrom',p=>p.x>.437 && p.y>-.024 && Math.abs(p.z)>.09,
+    doc.createMaterial('CarTown_Reflector').setBaseColorFactor([.36,.412,.48,1])
+     .setMetallicFactor(.71).setRoughnessFactor(.26).setDoubleSided(true),true);
+   finish(root,'Glace',[.35,.457,.57],.18,.11,.29);
+   finish(root,'Material.003',[.36,.42,.48],.24,.62).setEmissiveFactor([.025,.03,.035]);
+   finish(root,'Material.006',[.4,.006,.013],.26,.21).setEmissiveFactor([.038,.002,.001]);
+   finish(root,'CarTown_Brake',[.45,.014,.008],.32,.34);
+   break;
+  case 'CAR149':
+   splitFinish(doc,scene,'generic_windows_2',p=>p.x>.365,lampCover(doc),true);
+   splitFinish(doc,scene,'generic_windows_2',p=>p.x<-.37 && p.y<.05,lampCover(doc,true),true);
+   finish(root,'generic_windows_2',[.37,.504,.635],.17,.08,.91);
+   finish(root,'CarTown_Brake',[.49,.019,.009],.32,.38);
+   break;
+  case 'CAR160':
+  case 'CAR267':
+  case 'CAR306':
+   if(id!=='CAR267')finish(root,'BlackGlass',[.022,.043,.069],.19,.09,.93);
+   finish(root,'Headlight',[.294,.382,.46],.22,.44).setEmissiveFactor([.03,.042,.053]);
+   finish(root,'Tail',[.39,.007,.014],.22,.18);
+   weightNormals(root,'Paint',n=>Math.abs(n.z)>.86);
+   softenPanels(root,'Paint',n=>Math.abs(n.z)>.87);
+   if(id==='CAR267')smoothXC60Windows(doc,scene);
+   if(id==='CAR160')finish(root,'CarTown_Brake',[.23,.245,.27],.39,.61);
+   break;
+  case 'CAR165': {
+   const prefix='M_2022_Suzuki_Swift_';
+   finish(root,prefix+'SWIFT_Z_EX_LIGHTS_HEADLIGHT_GLASS_MAT',[.264,.34,.416],.19,.11,.29);
+   finish(root,prefix+'SWIFT_Z_EX_LIGHTS_WHITE_BULB_MAT',[.46,.52,.58],.26,.53);
+   finish(root,'CarTown_Honey',[.095,.108,.13],.39,.59);
+   weightNormals(root,prefix+'Pearl_Ablaze_Red',n=>Math.abs(n.z)>.85);
+   softenPanels(root,prefix+'Pearl_Ablaze_Red',n=>Math.abs(n.z)>.87);
+   break;
+  }
+  case 'CAR222':
+   // Keep the adjacent bumper painted. Only the loose grille components
+   // between the two headlights fit completely within this recess.
+   splitFinish(doc,scene,'CAMRY',p=>p.x>.444 && p.y>-.041 && p.y<.004 && Math.abs(p.z)<.097,
+    doc.createMaterial('CarTown_Grille').setBaseColorFactor([.288,.327,.369,1])
+     .setMetallicFactor(.74).setRoughnessFactor(.26).setDoubleSided(true),true);
+   splitFinish(doc,scene,'vidrios',p=>p.x>.36,lampCover(doc),true);
+   splitFinish(doc,scene,'vidrios',p=>p.x<-.4 && p.y<.052,lampCover(doc,true),true);
+   finish(root,'CarTown_Brake',[.14,.155,.175],.43,.57);
+   break;
+  case 'CAR305':
+   finish(root,'Material__298',[.29,.364,.439],.18,.12,.31);
+   for(const name of ['Material__363','Material__440'])finish(root,name,[.021,.042,.068],.19,.09,.75);
+   finish(root,'CarTown_Brake',[.17,.178,.2],.39,.56);
+   weightNormals(root,'paint',n=>Math.abs(n.z)>.87);
+   break;
+  case 'CAR333': {
+   const prefix='MeshesrangeRoverVelarobject';
+   finish(root,prefix+'0031Mtl',[.022,.046,.074],.18,.09,.94);
+   finish(root,prefix+'0021Mtl',[.008,.012,.019],.27,.24);
+   finish(root,prefix+'0041Mtl',[.335,.41,.493],.21,.35).setEmissiveFactor([.018,.023,.027]);
+   splitFinish(doc,scene,prefix+'0081Mtl',p=>p.x>.44 && p.y>-.01 && Math.abs(p.z)<.101,
+    doc.createMaterial('CarTown_Grille').setBaseColorFactor([.167,.186,.208,1])
+     .setMetallicFactor(.66).setRoughnessFactor(.31).setDoubleSided(true),true);
+   finish(root,prefix+'0071Mtl',[.35,.006,.011],.19,.16);
+   weightNormals(root,prefix+'0001Mtl',n=>Math.abs(n.z)>.87);
+   break;
+  }
   case 'CAR147': {
    const prefix='aAstonMartin_Valour_2024',wheel=prefix+'_Wheel1A_3D_3DWheel1A_Material1';
    // The front and rear axles have different centres in the source frame.

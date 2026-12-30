@@ -227,8 +227,8 @@
   {
     "id": "CAR60",
     "catalogKey": "bugatti/veyron",
-    "playSha256": "61b5e3d036453adcfa17b9513eac0680c2b81304cb8a9b6e7d2b9764934404aa",
-    "sha256": "01dab7afbfbe6f01f79ca6d59c010a94ea94e53eaa8e119708e9b9e5c423d522",
+    "playSha256": "fad2c22986bbe9d4324f6bb5a8672e6bd58742ed78a7828359da9e16f7b1701d",
+    "sha256": "99076d69e55fe93466d7b220e6bcc1405c5338a3f28b7d860ff05ebdae2d58c1",
     "display": false,
     "photoPage": "https://www.autogespot.com/bugatti-veyron-164-super-sport-edition-merveilleux/2017/08/30",
     "note": "车头和翼子板多边形明显，轮毂、窗线和前格栅还原不足"
@@ -362,8 +362,8 @@
   {
     "id": "CAR120",
     "catalogKey": "dodge/challenger",
-    "playSha256": "9255049ebe8444232bd3a497d3f63bdf6e1da89a85d6291d2dbae1c82906121c",
-    "sha256": "2349300b51b002f25337b877c62ef40dae25222f318d88e5cf687719b42770f4",
+    "playSha256": "47b5dc3b0b0f3afaf56c827ca31cb0d3b6796eb4d6ee8630410deaa5fdc38bf3",
+    "sha256": "7cb10e9f698b4a1e330c9700143e2b52233ff026d944dd336c1ffca52c92cd3f",
     "display": false,
     "photoPage": "https://commons.wikimedia.org/wiki/File%3ADodge_Challenger_SRT_Hellcat_%2851669357467%29.jpg",
     "note": "车窗全黑、前灯近乎不可见，车侧缺少车门与把手细节"
@@ -434,8 +434,8 @@
   {
     "id": "CAR149",
     "catalogKey": "porsche/taycan",
-    "playSha256": "dde2f1445ceddca695340df03a2e8efce892866313e5325bf95f5431d9390176",
-    "sha256": "9e22a120200b905dd2f5609c8a83d6fd8b20904158e54e2e72fbd91e51b28970",
+    "playSha256": "4576405bdf6c4f063afe48f5fa18554448b45b608254fd618efe5184645f87c9",
+    "sha256": "b3093aecef0e98118a3fe035d6347e460b86e250d4af2201c52eefc5f660f723",
     "display": false,
     "photoPage": "https://commons.wikimedia.org/wiki/File%3APorsche_Taycan_Turbo_S_IMG_3471.jpg",
     "note": "车头轮廓接近，轮组与车身接合、玻璃层次不足。来源标题含另一款游戏名，出处待核"
@@ -461,8 +461,8 @@
   {
     "id": "CAR160",
     "catalogKey": "byd/seal",
-    "playSha256": "28706c71f8e4b6ca6ebf69afbcd70ca2fbb9e11208dc8b6f20ce3b9420b09a86",
-    "sha256": "b0879565637d7a596403730930c3b0d128221d02a32603951c7b4b49a401205f",
+    "playSha256": "7295dee6fe1c32a179f882f682ce37d61ddfed01de92f2db3dee94a1cdafda50",
+    "sha256": "ac61407d1ea37639015b5d8dce3f8002ac31436ff04d09fb507e138b44004168",
     "display": false,
     "photoPage": "https://autobible.euro.cz/clanky/test-byd-seal-awd/",
     "note": "轮廓能认出海豹，但后轮上方和尾灯内侧出现不自然凹折，灯罩细节不足"
@@ -488,8 +488,8 @@
   {
     "id": "CAR165",
     "catalogKey": "suzuki/swift",
-    "playSha256": "d57a7089b6e652d6feb07d764ed2f4e79ee951eadd9301e97961760f75a259fc",
-    "sha256": "cc08c45dccd5d2d2497a27f1b55f3074ce7504dc43f3ef4cc438a3d86ed65f0d",
+    "playSha256": "6103fb51355f12884ea345a0d36ed49be0c38f7ca0ec775f946d1fbca981e775",
+    "sha256": "fa4e8ed128814984508e67cde77b51eddc0ad762c2dc65b81694a3d8b28aca2b",
     "display": false,
     "photoPage": "https://www.eurekar.co.uk/articles/2020-01-18/suzuki-swift-sport",
     "note": "前翼子板、油箱盖及后轮拱出现成片三角凹陷，轮组缺少细节"
@@ -776,8 +776,8 @@
   {
     "id": "CAR222",
     "catalogKey": "toyota/camry",
-    "playSha256": "e7a673b0d1d648c8119a523091ffd17f38246a3d2354d4f7dfd68991f6c27481",
-    "sha256": "f73e61c2e37d3092dcdf313d60d7c67a5d3c8abcb68f194bdd4ce3ded39ac049",
+    "playSha256": "3dfa14834294aeaa6eb9423366ad22a743e26f605c380f1da0aa080898348c53",
+    "sha256": "3d884bd6cb18973ef128781113e1a4c41c2feedb2e153c7e18cd6ea387cc11c6",
     "display": false,
     "photoPage": "https://commons.wikimedia.org/wiki/File%3ATOYOTA_CAMRY_%28XV40%2C_ASIA%29_China.jpg",
     "note": "前格栅和后灯与车漆近乎同色，前脸缺少实车的镀铬及灯体层次"
@@ -1082,8 +1082,8 @@
   {
     "id": "CAR267",
     "catalogKey": "volvo/xc60",
-    "playSha256": "702879d1dea29cbb810f131ec9a206c2ae3db17d63758d2f2c92a41168774d83",
-    "sha256": "df786ee225e6052e634ee4d64ff968bde757db74e53068efc19619d3c57f9fcb",
+    "playSha256": "12f56b6c37e79ec8c22549f1c10b2a40ca2e2f58595d06fc1199fcb1d22531d8",
+    "sha256": "b2114c515a4f67c3ab0a57228c4c53afdf9d4f97610af497987cde1dcbfcafa1",
     "display": false,
     "photoPage": "https://www.volvocars.com/us/l/osd-usmilitary/",
     "note": "门板与后窗出现锯齿状反光，车头灯带与前杠结构不够清楚"
@@ -1397,8 +1397,8 @@
   {
     "id": "CAR305",
     "catalogKey": "audi/a3",
-    "playSha256": "f4ace126ed45fefe73dc11c20622a4f9fbaf0702cf520ada20b1a28dedd2b3fd",
-    "sha256": "9894993e89ca79a10f918c9bcb5ee001170a49104c0f5e342c811be2eb62d236",
+    "playSha256": "6e5d61e45826717341526c3fb0740d73c450574be4b3a595898b7ab726daaaf2",
+    "sha256": "d22af764877efb92073fc79aec7baf2b346d97229153e30d444bfba35d788802",
     "display": false,
     "photoPage": "https://commons.wikimedia.org/wiki/File%3AAudi_A3_8P_1.9TDI_2.Facelift_front.jpg",
     "note": "头灯、格栅和轮圈材质平面，车侧门缝与玻璃边界粗糙"
@@ -1406,8 +1406,8 @@
   {
     "id": "CAR306",
     "catalogKey": "bmw/x7",
-    "playSha256": "885428425d2943f7917ba9c5bd3618a6d799cf36ca190d61065ba57ec3ed5f57",
-    "sha256": "0148df35f334a2ef2350346af34e09e820dedb5c2037934d54b0cf2cc1feeab7",
+    "playSha256": "fa6039b3f0c35b6dd2ff16f359ccba335ef0e45bcd3a48805146aa4258852690",
+    "sha256": "b26819e87e191046ad0338f3e8b1580a7b7b901afae5ad851a9bca086929396d",
     "display": false,
     "photoPage": "https://storage.googleapis.com/hfcgodldsfyqoythrkblog/pros-and-cons-of-bmw-x7.html",
     "note": "车窗连成深色平面，车门分割弱，分体灯及格栅细节不足"
@@ -1649,8 +1649,8 @@
   {
     "id": "CAR333",
     "catalogKey": "land-rover/range-rover-velar",
-    "playSha256": "cd5a76f8788c649012485342b9add73f1868a667008e8bebd55450108a92d8ba",
-    "sha256": "26170613f0ef8954e385977bfda2be32017e323a41676a4b887502a71e94e372",
+    "playSha256": "99b27174cf9352c68f95517b5c8e2c3002cae042004021dee9c0f9386e948536",
+    "sha256": "0765689fccaa23638e3b7db458c4a6e4fdd9b6d162bad93f78e74cc807281577",
     "display": false,
     "photoPage": "https://commons.wikimedia.org/wiki/File%3ALand_Rover_Range_Rover_Velar_D300_L560_white_%281%29.jpg",
     "note": "双色车顶和前后灯基本可辨，但车窗近乎实心，门板与轮拱有不自然折面"

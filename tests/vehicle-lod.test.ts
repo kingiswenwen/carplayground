@@ -1,3 +1,4 @@
+import {fittedWheels} from './fitted-wheels';
 import {expect, it} from 'vitest';
 import {getBounds, NodeIO} from '@gltf-transform/core';
 import {Box3, Matrix4, Vector3} from 'three';
@@ -56,6 +57,9 @@ it('keeps the window panes, decals, wheel faces and panels that broke during roa
     ['CAR320', /^darkgray$/], ['CAR339', /^CarTown_(Window|ClearLens)$/],
     ['CAR342', /^(material_11|stTon|CarTown_ClearLens)$/], ['CAR343', /^object_11$/],
     ['CAR344', /_(Windows|HeadLightsGlass|BrakeLightsGlass)$/], ['CAR345', /^CarTown_(Window|RedLens|ClearLens)$/],
+    ['CAR120', /^CarTown_Reflector$/], ['CAR149', /^CarTown_(ClearLens|RedLens)$/],
+    ['CAR222', /^CarTown_Grille$/], ['CAR222', /^CarTown_(ClearLens|RedLens)$/],
+    ['CAR267', /^CarTown_Window$/], ['CAR333', /^CarTown_Grille$/],
     ['CAR247', /Vidros/], ['CAR255', /^sw221_paint$/],
   ];
   for (const [id, name] of protectedParts) {
@@ -67,7 +71,7 @@ it('keeps the window panes, decals, wheel faces and panels that broke during roa
 }, 20000);
 
 it('keeps each fitted wheel face intact when simplifying the car for driving', async () => {
-  for (const id of ['CAR26','CAR65','CAR85','CAR98','CAR99','CAR140','CAR216','CAR217','CAR219']) {
+  for (const id of fittedWheels) {
     const model = vehicleModel(id)!;
     const faces = async (file: string) => {
       const parts = await surfaces(file, /^CarTown_(Spokes|Rim|Cap)$/);
@@ -80,6 +84,28 @@ it('keeps each fitted wheel face intact when simplifying the car for driving', a
       return counts;
     };
     expect(await faces(model.playFile!), id).toEqual(await faces(model.file));
+  }
+});
+
+it('joins both edges of each machined face to its spoke after quantization', async () => {
+  // Four wheels, two bevel edges on each blade, one vertex per profile row.
+  for (const [id, blades, rows] of [
+    ['CAR149', 5, 4], ['CAR160', 10, 3], ['CAR267', 5, 4], ['CAR306', 20, 3],
+  ] as const) {
+    const model = vehicleModel(id)!;
+    for (const file of [model.file, model.playFile!]) {
+      const parts = await surfaces(file, /^CarTown_(Spokes|Rim)$/);
+      const seams = new Set<string>();
+      const faces = new Set<string>();
+      for (const part of parts) {
+        const points = part.getMaterial()!.getName() === 'CarTown_Rim' ? faces : seams;
+        const pos = part.getAttribute('POSITION')!;
+        for (const i of new Set(part.getIndices()!.getArray()!)) {
+          points.add(pos.getElement(i, [0, 0, 0]).join(','));
+        }
+      }
+      expect([...faces].filter(point => seams.has(point)), file).toHaveLength(4 * 2 * blades * rows);
+    }
   }
 });
 
@@ -279,13 +305,19 @@ it('keeps tinted cabin windows separate from the 570S, RS Q8 and 206 lamp covers
   }
 });
 
-it('confines window panes and headlamp covers to their intended panels', async () => {
+it('confines glazing, grille bars and reflectors to their intended panels', async () => {
   await MeshoptDecoder.ready;
   for (const [id, name, axis, limit] of [
+    ['CAR120', 'CarTown_Reflector', 'x', .44],
     ['CAR147', 'CarTown_ClearLens', 'z', .43],
+    ['CAR149', 'CarTown_ClearLens', 'x', .38],
+    ['CAR222', 'CarTown_Grille', 'x', .44],
+    ['CAR222', 'CarTown_ClearLens', 'x', .36],
     ['CAR206', 'CarTown_ClearLens', 'z', .36],
     ['CAR218', 'CarTown_Window', 'y', .045],
+    ['CAR267', 'CarTown_Window', 'y', .052],
     ['CAR273', 'CarTown_Window', 'y', .06],
+    ['CAR333', 'CarTown_Grille', 'x', .44],
     ['CAR275', 'CarTown_Window', 'y', .04],
     ['CAR339', 'CarTown_Window', 'y', .025],
     ['CAR339', 'CarTown_ClearLens', 'x', .35],

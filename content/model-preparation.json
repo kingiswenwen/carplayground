@@ -331,9 +331,16 @@
   {
     "id": "CAR60",
     "sourceUrl": "https://sketchfab.com/3d-models/0ee4c65face949efa4500deb17c79150",
-    "inputSha256": "b2897602346f6a2d1410e9b30e4eeb62f3e60371414f671cc58200d733788e88",
-    "outputSha256": "01dab7afbfbe6f01f79ca6d59c010a94ea94e53eaa8e119708e9b9e5c423d522",
-    "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "01dab7afbfbe6f01f79ca6d59c010a94ea94e53eaa8e119708e9b9e5c423d522",
+    "outputSha256": "99076d69e55fe93466d7b220e6bcc1405c5338a3f28b7d860ff05ebdae2d58c1",
+    "operation": "Fitted ten satin Veyron spokes and softened the body reflections and glass tint.",
+    "previous": {
+      "id": "CAR60",
+      "sourceUrl": "https://sketchfab.com/3d-models/0ee4c65face949efa4500deb17c79150",
+      "inputSha256": "b2897602346f6a2d1410e9b30e4eeb62f3e60371414f671cc58200d733788e88",
+      "outputSha256": "01dab7afbfbe6f01f79ca6d59c010a94ea94e53eaa8e119708e9b9e5c423d522",
+      "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR62",
@@ -499,9 +506,16 @@
   {
     "id": "CAR120",
     "sourceUrl": "https://sketchfab.com/3d-models/38a1fd572beb433fa2d26d8c1070c8fa",
-    "inputSha256": "1c9761755894944867cb7f48fe66441bbc78f96d3f1e70b58ee365825f494ead",
-    "outputSha256": "2349300b51b002f25337b877c62ef40dae25222f318d88e5cf687719b42770f4",
-    "operation": "Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "2349300b51b002f25337b877c62ef40dae25222f318d88e5cf687719b42770f4",
+    "outputSha256": "7cb10e9f698b4a1e330c9700143e2b52233ff026d944dd336c1ffca52c92cd3f",
+    "operation": "Fitted five pairs of graphite Challenger spokes and separated the circular lamp reflectors from the black trim.",
+    "previous": {
+      "id": "CAR120",
+      "sourceUrl": "https://sketchfab.com/3d-models/38a1fd572beb433fa2d26d8c1070c8fa",
+      "inputSha256": "1c9761755894944867cb7f48fe66441bbc78f96d3f1e70b58ee365825f494ead",
+      "outputSha256": "2349300b51b002f25337b877c62ef40dae25222f318d88e5cf687719b42770f4",
+      "operation": "Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR125",
@@ -583,9 +597,16 @@
   {
     "id": "CAR149",
     "sourceUrl": "https://sketchfab.com/3d-models/05d7951204e84686ba12625c66d7a8b7",
-    "inputSha256": "b8c5574bbddb72ac1d5448a8eda6ac670c1c0b2a9ed3537510c893e240aed8c4",
-    "outputSha256": "9e22a120200b905dd2f5609c8a83d6fd8b20904158e54e2e72fbd91e51b28970",
-    "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "9e22a120200b905dd2f5609c8a83d6fd8b20904158e54e2e72fbd91e51b28970",
+    "outputSha256": "b3093aecef0e98118a3fe035d6347e460b86e250d4af2201c52eefc5f660f723",
+    "operation": "Fitted swept two-tone Taycan aero blades and separated the lamp covers from the cabin glazing.",
+    "previous": {
+      "id": "CAR149",
+      "sourceUrl": "https://sketchfab.com/3d-models/05d7951204e84686ba12625c66d7a8b7",
+      "inputSha256": "b8c5574bbddb72ac1d5448a8eda6ac670c1c0b2a9ed3537510c893e240aed8c4",
+      "outputSha256": "9e22a120200b905dd2f5609c8a83d6fd8b20904158e54e2e72fbd91e51b28970",
+      "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR158",
@@ -604,9 +625,16 @@
   {
     "id": "CAR160",
     "sourceUrl": "https://sketchfab.com/3d-models/96ec5c34852f4c3090a755d4445f5e98",
-    "inputSha256": "b85d5612f6cae9e6c0c7b47a832423aa5d004fb90c36bc2c4ef3a5fcb8bb4893",
-    "outputSha256": "b0879565637d7a596403730930c3b0d128221d02a32603951c7b4b49a401205f",
-    "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Separated vertex colours into independent body, glass, lamps and trims. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "b0879565637d7a596403730930c3b0d128221d02a32603951c7b4b49a401205f",
+    "outputSha256": "ac61407d1ea37639015b5d8dce3f8002ac31436ff04d09fb507e138b44004168",
+    "operation": "Fitted paired swept Seal spokes and smoothed the quarter and door reflections.",
+    "previous": {
+      "id": "CAR160",
+      "sourceUrl": "https://sketchfab.com/3d-models/96ec5c34852f4c3090a755d4445f5e98",
+      "inputSha256": "b85d5612f6cae9e6c0c7b47a832423aa5d004fb90c36bc2c4ef3a5fcb8bb4893",
+      "outputSha256": "b0879565637d7a596403730930c3b0d128221d02a32603951c7b4b49a401205f",
+      "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Separated vertex colours into independent body, glass, lamps and trims. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR161",
@@ -632,9 +660,16 @@
   {
     "id": "CAR165",
     "sourceUrl": "https://sketchfab.com/3d-models/218c3c0c6afd4d0eb343bd50d8868fd0",
-    "inputSha256": "7a89e1728aa489f537a25a2f63597e395acd73e3a64a11929dbe82a226c7c8bb",
-    "outputSha256": "cc08c45dccd5d2d2497a27f1b55f3074ce7504dc43f3ef4cc438a3d86ed65f0d",
-    "operation": "Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "cc08c45dccd5d2d2497a27f1b55f3074ce7504dc43f3ef4cc438a3d86ed65f0d",
+    "outputSha256": "fa4e8ed128814984508e67cde77b51eddc0ad762c2dc65b81694a3d8b28aca2b",
+    "operation": "Fitted eight Swift spokes with four fasteners, lightened the lens covers and softened the wheel arch reflections.",
+    "previous": {
+      "id": "CAR165",
+      "sourceUrl": "https://sketchfab.com/3d-models/218c3c0c6afd4d0eb343bd50d8868fd0",
+      "inputSha256": "7a89e1728aa489f537a25a2f63597e395acd73e3a64a11929dbe82a226c7c8bb",
+      "outputSha256": "cc08c45dccd5d2d2497a27f1b55f3074ce7504dc43f3ef4cc438a3d86ed65f0d",
+      "operation": "Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR168",
@@ -968,9 +1003,16 @@
   {
     "id": "CAR222",
     "sourceUrl": "https://sketchfab.com/3d-models/560c174d073f4a10bb153ded41ada8c9",
-    "inputSha256": "c2074bcdc04e7565d1f0ebebe805b00b2b219416f35b5d49fd0f03ea9a6bb9f9",
-    "outputSha256": "f73e61c2e37d3092dcdf313d60d7c67a5d3c8abcb68f194bdd4ce3ded39ac049",
-    "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "f73e61c2e37d3092dcdf313d60d7c67a5d3c8abcb68f194bdd4ce3ded39ac049",
+    "outputSha256": "3d884bd6cb18973ef128781113e1a4c41c2feedb2e153c7e18cd6ea387cc11c6",
+    "operation": "Fitted seven Camry spokes, separated the grille bars from the body paint and restored distinct front and rear lenses.",
+    "previous": {
+      "id": "CAR222",
+      "sourceUrl": "https://sketchfab.com/3d-models/560c174d073f4a10bb153ded41ada8c9",
+      "inputSha256": "c2074bcdc04e7565d1f0ebebe805b00b2b219416f35b5d49fd0f03ea9a6bb9f9",
+      "outputSha256": "f73e61c2e37d3092dcdf313d60d7c67a5d3c8abcb68f194bdd4ce3ded39ac049",
+      "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR223",
@@ -1325,9 +1367,16 @@
   {
     "id": "CAR267",
     "sourceUrl": "https://sketchfab.com/3d-models/2023-volvo-xc60-recharge-c35ef02fd38b48adadc17f117a4a518c",
-    "inputSha256": "d17e3f5a4ffa1bc1de1b9622c8ada06284b1e5f2d38b4ce3705d007e79bd6e05",
-    "outputSha256": "df786ee225e6052e634ee4d64ff968bde757db74e53068efc19619d3c57f9fcb",
-    "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Separated vertex colours into independent body, glass, lamps and trims. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "df786ee225e6052e634ee4d64ff968bde757db74e53068efc19619d3c57f9fcb",
+    "outputSha256": "b2114c515a4f67c3ab0a57228c4c53afdf9d4f97610af497987cde1dcbfcafa1",
+    "operation": "Fitted five machined XC60 spokes, balanced the lights and smoothed the side panels and all six window reflections.",
+    "previous": {
+      "id": "CAR267",
+      "sourceUrl": "https://sketchfab.com/3d-models/2023-volvo-xc60-recharge-c35ef02fd38b48adadc17f117a4a518c",
+      "inputSha256": "d17e3f5a4ffa1bc1de1b9622c8ada06284b1e5f2d38b4ce3705d007e79bd6e05",
+      "outputSha256": "df786ee225e6052e634ee4d64ff968bde757db74e53068efc19619d3c57f9fcb",
+      "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Separated vertex colours into independent body, glass, lamps and trims. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR269",
@@ -1444,16 +1493,30 @@
   {
     "id": "CAR305",
     "sourceUrl": "https://sketchfab.com/3d-models/audi-a3-32-dsg-quattro-type-8p-070e6a27527a433baae83f55a40df536",
-    "inputSha256": "520d96c323f61d6cee52964b986310933e82a62634c036d8d4f241b340d93d17",
-    "outputSha256": "9894993e89ca79a10f918c9bcb5ee001170a49104c0f5e342c811be2eb62d236",
-    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+    "inputSha256": "9894993e89ca79a10f918c9bcb5ee001170a49104c0f5e342c811be2eb62d236",
+    "outputSha256": "d22af764877efb92073fc79aec7baf2b346d97229153e30d444bfba35d788802",
+    "operation": "Fitted broad five-spoke A3 wheels and adjusted the headlamp covers and window tint.",
+    "previous": {
+      "id": "CAR305",
+      "sourceUrl": "https://sketchfab.com/3d-models/audi-a3-32-dsg-quattro-type-8p-070e6a27527a433baae83f55a40df536",
+      "inputSha256": "520d96c323f61d6cee52964b986310933e82a62634c036d8d4f241b340d93d17",
+      "outputSha256": "9894993e89ca79a10f918c9bcb5ee001170a49104c0f5e342c811be2eb62d236",
+      "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+    }
   },
   {
     "id": "CAR306",
     "sourceUrl": "https://sketchfab.com/3d-models/2022-bmw-x7-m60i-lci-05fe5fcdec714aa7b23b226c0aec51ad",
-    "inputSha256": "5e669566db9c24ca0ee7c0048d82f568236442c7c9228005ece5359a1c816300",
-    "outputSha256": "0148df35f334a2ef2350346af34e09e820dedb5c2037934d54b0cf2cc1feeab7",
-    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies. Separated vertex colours into bodywork, trim and glazing."
+    "inputSha256": "0148df35f334a2ef2350346af34e09e820dedb5c2037934d54b0cf2cc1feeab7",
+    "outputSha256": "b26819e87e191046ad0338f3e8b1580a7b7b901afae5ad851a9bca086929396d",
+    "operation": "Fitted ten pairs of machined X7 spokes and adjusted the window, trim and headlamp contrast.",
+    "previous": {
+      "id": "CAR306",
+      "sourceUrl": "https://sketchfab.com/3d-models/2022-bmw-x7-m60i-lci-05fe5fcdec714aa7b23b226c0aec51ad",
+      "inputSha256": "5e669566db9c24ca0ee7c0048d82f568236442c7c9228005ece5359a1c816300",
+      "outputSha256": "0148df35f334a2ef2350346af34e09e820dedb5c2037934d54b0cf2cc1feeab7",
+      "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies. Separated vertex colours into bodywork, trim and glazing."
+    }
   },
   {
     "id": "CAR307",
@@ -1647,9 +1710,16 @@
   {
     "id": "CAR333",
     "sourceUrl": "https://sketchfab.com/3d-models/land-rover-range-rover-velar-494c03e056674423a8ca2e2af0c01eef",
-    "inputSha256": "7540a43571fe19bc7cb6b351b23dcf0e48f38f39321de3e8492cde4fc69d5bdc",
-    "outputSha256": "26170613f0ef8954e385977bfda2be32017e323a41676a4b887502a71e94e372",
-    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+    "inputSha256": "26170613f0ef8954e385977bfda2be32017e323a41676a4b887502a71e94e372",
+    "outputSha256": "0765689fccaa23638e3b7db458c4a6e4fdd9b6d162bad93f78e74cc807281577",
+    "operation": "Fitted seven split Velar spokes, toned down the headlights and grille and separated window and roof reflections.",
+    "previous": {
+      "id": "CAR333",
+      "sourceUrl": "https://sketchfab.com/3d-models/land-rover-range-rover-velar-494c03e056674423a8ca2e2af0c01eef",
+      "inputSha256": "7540a43571fe19bc7cb6b351b23dcf0e48f38f39321de3e8492cde4fc69d5bdc",
+      "outputSha256": "26170613f0ef8954e385977bfda2be32017e323a41676a4b887502a71e94e372",
+      "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+    }
   },
   {
     "id": "CAR334",
