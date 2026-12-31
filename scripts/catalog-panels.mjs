@@ -4,9 +4,10 @@ import {detailFrame} from './catalog-details.mjs';
 
 // Project panel gaps and fittings onto the actual coachwork. Coordinates
 // are thousandths of car length. On the tail, u is Z. On a side it is X.
+// For a horizontal deck, the two drawing coordinates are X and Z.
 // Only use the inspected surface(s) so a badge cannot pull a seam outwards.
 export function panelSurface(doc,scene,axis,sign,materials,minDepth){
- const {center,unit}=detailFrame(doc,scene),lateral=axis==='x'?'z':'x';
+ const {center,unit}=detailFrame(doc,scene),lateral=axis==='x'?'z':'x',up=axis==='y'?'z':'y';
  const triangles=[];
  for(const node of doc.getRoot().listNodes())for(const part of node.getMesh()?.listPrimitives()??[]){
   if(!materials.includes(part.getMaterial()?.getName()))continue;
@@ -14,7 +15,7 @@ export function panelSurface(doc,scene,axis,sign,materials,minDepth){
   const pos=part.getAttribute('POSITION'),indices=part.getIndices().getArray();
   const points=Array.from({length:pos.getCount()},(_,i)=>{
    const p=new T.Vector3(...pos.getElement(i,[])).applyMatrix4(world).sub(center).divideScalar(unit);
-   return new T.Vector3(p[lateral],p.y,p[axis]*sign);
+   return new T.Vector3(p[lateral],p[up],p[axis]*sign);
   });
   for(let j=0;j<indices.length;j+=3){
    const a=points[indices[j]],b=points[indices[j+1]],c=points[indices[j+2]];
@@ -36,8 +37,11 @@ export function panelSurface(doc,scene,axis,sign,materials,minDepth){
    depth=Math.max(depth,s*a.z+w*b.z+(1-s-w)*c.z);
   }
   if(depth<minDepth)throw Error(`Missing panel at ${axis} ${u},${y} on ${materials.join(',')}`);
-  return new T.Vector3().setY(y).setComponent(axis==='x'?0:2,sign*(depth+offset))
-   .setComponent(axis==='x'?2:0,u);
+  const p=new T.Vector3();
+  p[axis]=sign*(depth+offset);
+  p[lateral]=u;
+  p[up]=y;
+  return p;
  }
  // Narrow jambs need to follow the curve around both corners. Sample
  // both edges of a strip rather than placing a flat decal over the panel.
@@ -58,6 +62,7 @@ export function panelSurface(doc,scene,axis,sign,materials,minDepth){
   const p=point(u,y,offset);
   const box=new RoundedBoxGeometry(w,h,d,1,radius);
   if(axis==='x')box.rotateY(Math.PI/2);
+  if(axis==='y')box.rotateX(Math.PI/2);
   return box.translate(...p);
  }
  return {point,line,block};

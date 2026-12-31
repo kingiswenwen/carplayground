@@ -30,16 +30,30 @@
   {
     "id": "CAR152",
     "sourceUrl": "https://sketchfab.com/3d-models/none-c3d5dcd8ff724bc88c46760d92fc5188",
-    "inputSha256": "f1f23cf723450e42e0882714396d1a7f0579c32949cc5e69524c1b0e6f4f8591",
-    "outputSha256": "3733d840767ef3558f8f1cf4aabf36ebb886658fe58d45d8a819101dc9d6f335",
-    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "3733d840767ef3558f8f1cf4aabf36ebb886658fe58d45d8a819101dc9d6f335",
+    "outputSha256": "3865e36d91a192cf77a57030d92b46941567d7107971da9bd53139812f16e867",
+    "operation": "Fitted grille slats over both Lancer intakes, separated the lights from the windows and distinguished the brake discs from the alloys.",
+    "previous": {
+      "id": "CAR152",
+      "sourceUrl": "https://sketchfab.com/3d-models/none-c3d5dcd8ff724bc88c46760d92fc5188",
+      "inputSha256": "f1f23cf723450e42e0882714396d1a7f0579c32949cc5e69524c1b0e6f4f8591",
+      "outputSha256": "3733d840767ef3558f8f1cf4aabf36ebb886658fe58d45d8a819101dc9d6f335",
+      "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR182",
     "sourceUrl": "https://sketchfab.com/3d-models/9b211d525797457e988c903f67d0b753",
-    "inputSha256": "94976b598c7bfb5d4232a5c2b101199db66662d89a76646979213f81822db578",
-    "outputSha256": "a6b9c5c4f7b901a6280a7c2156851c96f191017d7f00beaba04a347a86f600cb",
-    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "a6b9c5c4f7b901a6280a7c2156851c96f191017d7f00beaba04a347a86f600cb",
+    "outputSha256": "91dcfa08cdfc49f5214b99fea4ab9ca8325938fb848689287325c5531b9ed283",
+    "operation": "Removed the X5 exporter line overlays and matched reverse faces. Fitted the missing curved rear glass, separated the lamp covers and softened body highlights.",
+    "previous": {
+      "id": "CAR182",
+      "sourceUrl": "https://sketchfab.com/3d-models/9b211d525797457e988c903f67d0b753",
+      "inputSha256": "94976b598c7bfb5d4232a5c2b101199db66662d89a76646979213f81822db578",
+      "outputSha256": "a6b9c5c4f7b901a6280a7c2156851c96f191017d7f00beaba04a347a86f600cb",
+      "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR214",
@@ -51,9 +65,16 @@
   {
     "id": "CAR238",
     "sourceUrl": "https://sketchfab.com/3d-models/bmw-x1-2013-302b32456b054dbdb5b72a08aca2bb80",
-    "inputSha256": "921e8e245989ae89bb4510af18591fb827d225b76e2610f9fff9255e0f881e44",
-    "outputSha256": "9a2d09dddf90874d81437effd0b2808b540d69915637139bdeed041a74e43269",
-    "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "9a2d09dddf90874d81437effd0b2808b540d69915637139bdeed041a74e43269",
+    "outputSha256": "80f48a6c2fab187ff7cbd620becdc7473c20aec06ed8af273b4e5fd115684b9f",
+    "operation": "Recessed and darkened the individual X1 grille slats, detailed the fog lamps, separated the lamp lenses and smoothed the fender and door highlights.",
+    "previous": {
+      "id": "CAR238",
+      "sourceUrl": "https://sketchfab.com/3d-models/bmw-x1-2013-302b32456b054dbdb5b72a08aca2bb80",
+      "inputSha256": "921e8e245989ae89bb4510af18591fb827d225b76e2610f9fff9255e0f881e44",
+      "outputSha256": "9a2d09dddf90874d81437effd0b2808b540d69915637139bdeed041a74e43269",
+      "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR277",
@@ -555,9 +576,16 @@
   {
     "id": "CAR113",
     "sourceUrl": "https://sketchfab.com/3d-models/505241c829c540a4921533000736904e",
-    "inputSha256": "c7ab99f3bf729361300d2efeeeb296c9c9f6d64d5b23408ed4979e6ef6ceafb8",
-    "outputSha256": "516be08edc39a8f3dc369c0c14ba860c82457421b144452cc0bdaee81b7a0309",
-    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "516be08edc39a8f3dc369c0c14ba860c82457421b144452cc0bdaee81b7a0309",
+    "outputSha256": "d7faf58e2372492bc0418295426b549aa83c8c0a6889d6ca00118a8552603f77",
+    "operation": "Removed two stray sill dots on the 300 SL, separated the three side louvers on each wing and restored the headlamp bowls and glass.",
+    "previous": {
+      "id": "CAR113",
+      "sourceUrl": "https://sketchfab.com/3d-models/505241c829c540a4921533000736904e",
+      "inputSha256": "c7ab99f3bf729361300d2efeeeb296c9c9f6d64d5b23408ed4979e6ef6ceafb8",
+      "outputSha256": "516be08edc39a8f3dc369c0c14ba860c82457421b144452cc0bdaee81b7a0309",
+      "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR118",
@@ -569,9 +597,16 @@
   {
     "id": "CAR119",
     "sourceUrl": "https://sketchfab.com/3d-models/789b0af67d994306b967facf75ab2e01",
-    "inputSha256": "4020ed8617096c16acc921489d211399d0686905a36a742733571a3d621b8b3d",
-    "outputSha256": "d2507eef0a39f198722e286ea5d309235b19726823f230daa707943136e993d1",
-    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "d2507eef0a39f198722e286ea5d309235b19726823f230daa707943136e993d1",
+    "outputSha256": "5b51d7c5a4a39a88da683382c3969c1c4e5080b2ab801bc91a2fd2be9ab353c6",
+    "operation": "Opened the paired headlamp shutters of the Camaro, retained the grille and fitted round lenses and bezels above the front bumper.",
+    "previous": {
+      "id": "CAR119",
+      "sourceUrl": "https://sketchfab.com/3d-models/789b0af67d994306b967facf75ab2e01",
+      "inputSha256": "4020ed8617096c16acc921489d211399d0686905a36a742733571a3d621b8b3d",
+      "outputSha256": "d2507eef0a39f198722e286ea5d309235b19726823f230daa707943136e993d1",
+      "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR120",
@@ -709,9 +744,16 @@
   {
     "id": "CAR161",
     "sourceUrl": "https://sketchfab.com/3d-models/none-b9604dd71c6546ec842702682019492a",
-    "inputSha256": "1b12603a2814160d65bf56273e6743573cbfa11b0965f31b47b2141a19c1fcc3",
-    "outputSha256": "15f8657273ba6c744569d8fa708009f5885fcc9955a37abe34644f3f462d3253",
-    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "15f8657273ba6c744569d8fa708009f5885fcc9955a37abe34644f3f462d3253",
+    "outputSha256": "d616ba2407d06797f411b54d7511af649d87b22bee3f2a0f3d479f236b5be2a0",
+    "operation": "Separated the Civic rear light banks, indicators and clear reversing lenses, with distinct headlamp covers and satin wheels.",
+    "previous": {
+      "id": "CAR161",
+      "sourceUrl": "https://sketchfab.com/3d-models/none-b9604dd71c6546ec842702682019492a",
+      "inputSha256": "1b12603a2814160d65bf56273e6743573cbfa11b0965f31b47b2141a19c1fcc3",
+      "outputSha256": "15f8657273ba6c744569d8fa708009f5885fcc9955a37abe34644f3f462d3253",
+      "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR163",
@@ -744,9 +786,16 @@
   {
     "id": "CAR168",
     "sourceUrl": "https://sketchfab.com/3d-models/08296bc950364621b6174a3078bb19e0",
-    "inputSha256": "0d8419fc10ac19ddaa834184b2a19ae1a77051ea8f7447b84bd2afe37b67d0db",
-    "outputSha256": "2121dbc164162e2c4c674602131dca4a79d586c96048c9a09b547d343c508c1a",
-    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "2121dbc164162e2c4c674602131dca4a79d586c96048c9a09b547d343c508c1a",
+    "outputSha256": "f6a80a121fec7da7efed908baa055eefc74c8745b29effb3b8f580c40bd51702",
+    "operation": "Fitted two rows of seats, trim, dash and steering wheel behind the Impreza glazing. Softened the door reflections and restored the red lamp lenses.",
+    "previous": {
+      "id": "CAR168",
+      "sourceUrl": "https://sketchfab.com/3d-models/08296bc950364621b6174a3078bb19e0",
+      "inputSha256": "0d8419fc10ac19ddaa834184b2a19ae1a77051ea8f7447b84bd2afe37b67d0db",
+      "outputSha256": "2121dbc164162e2c4c674602131dca4a79d586c96048c9a09b547d343c508c1a",
+      "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR169",
@@ -786,9 +835,16 @@
   {
     "id": "CAR173",
     "sourceUrl": "https://sketchfab.com/3d-models/none-2c60afeb98c3492f8007ac509de7698b",
-    "inputSha256": "550d4857a481f5c019416a02f4c31544e8782eb2ab1dfc2aae3499b82df211cb",
-    "outputSha256": "2b6ce9de73c7f33e5b0ea28d962755ef2476cbed5f951f8e5068984846db7c04",
-    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "2b6ce9de73c7f33e5b0ea28d962755ef2476cbed5f951f8e5068984846db7c04",
+    "outputSha256": "d637f4cdc9331488093143cd3a82482da70ff252fd3deebad650b1511948578e",
+    "operation": "Separated the Skylark waterfall grille and wheel trim from the bumpers. Fitted reflector bowls beneath the fluted headlight glass.",
+    "previous": {
+      "id": "CAR173",
+      "sourceUrl": "https://sketchfab.com/3d-models/none-2c60afeb98c3492f8007ac509de7698b",
+      "inputSha256": "550d4857a481f5c019416a02f4c31544e8782eb2ab1dfc2aae3499b82df211cb",
+      "outputSha256": "2b6ce9de73c7f33e5b0ea28d962755ef2476cbed5f951f8e5068984846db7c04",
+      "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR174",
@@ -849,9 +905,16 @@
   {
     "id": "CAR185",
     "sourceUrl": "https://sketchfab.com/3d-models/none-8ea03b3cbb9f439ea82a68ddbeb5f6ae",
-    "inputSha256": "f7a054cfa0fc51265693e097a0aefa09037b7fbee1dcaab34e692acc64235bf3",
-    "outputSha256": "58f81e4c2ad61cea111ef8b90f1c0764b5fe8841da52e694f20101e4a90aadba",
-    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "58f81e4c2ad61cea111ef8b90f1c0764b5fe8841da52e694f20101e4a90aadba",
+    "outputSha256": "0ea7f18eee76a5567449602ea58de63185ef34f1560617e87615002bf1f31e95",
+    "operation": "Restored the Fiat Spider windscreen and upholstered seats, set the rear lamp colors and shaded the vent openings on the engine lid.",
+    "previous": {
+      "id": "CAR185",
+      "sourceUrl": "https://sketchfab.com/3d-models/none-8ea03b3cbb9f439ea82a68ddbeb5f6ae",
+      "inputSha256": "f7a054cfa0fc51265693e097a0aefa09037b7fbee1dcaab34e692acc64235bf3",
+      "outputSha256": "58f81e4c2ad61cea111ef8b90f1c0764b5fe8841da52e694f20101e4a90aadba",
+      "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR192",
@@ -1073,9 +1136,16 @@
   {
     "id": "CAR221",
     "sourceUrl": "https://sketchfab.com/3d-models/none-820387a848a8449eb6565ff35e74388a",
-    "inputSha256": "d51d6c11a42510f6daf6e3a835ee752f90c17ad9fc3ebdc61d2b10988251ae6c",
-    "outputSha256": "a6a5f573fbbb15982596391861eba53f9b14c6047d50fe56eb0048ceffd5f423",
-    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "a6a5f573fbbb15982596391861eba53f9b14c6047d50fe56eb0048ceffd5f423",
+    "outputSha256": "aa52c605c8a9416ab3fef34dfa3f84f50008d1ecd62be40878e1a736dac060c1",
+    "operation": "Fitted E-Class door seams and grille supports, separated the brake rotors and tinted the lamp covers and side glass.",
+    "previous": {
+      "id": "CAR221",
+      "sourceUrl": "https://sketchfab.com/3d-models/none-820387a848a8449eb6565ff35e74388a",
+      "inputSha256": "d51d6c11a42510f6daf6e3a835ee752f90c17ad9fc3ebdc61d2b10988251ae6c",
+      "outputSha256": "a6a5f573fbbb15982596391861eba53f9b14c6047d50fe56eb0048ceffd5f423",
+      "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR222",

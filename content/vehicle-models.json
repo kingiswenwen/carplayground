@@ -825,8 +825,8 @@
   {
     "id": "CAR113",
     "file": "media/models/car113.glb",
-    "bytes": 297560,
-    "sha256": "516be08edc39a8f3dc369c0c14ba860c82457421b144452cc0bdaee81b7a0309",
+    "bytes": 319472,
+    "sha256": "d7faf58e2372492bc0418295426b549aa83c8c0a6889d6ca00118a8552603f77",
     "color": "#b1bdc7",
     "rotationY": 0,
     "paintMaterials": [
@@ -843,13 +843,13 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/2d18dfd9db96bbf0d9cffa949deaf7f571388cbf/assets/mercedes-300sl.glb",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views. Removed two stray sill dots on the 300 SL, separated the three side louvers on each wing and restored the headlamp bowls and glass."
     },
     "preservePaint": true,
     "catalogKey": "mercedes-benz/300-sl",
     "playFile": "media/models/play/car113.glb",
-    "playBytes": 357640,
-    "playSha256": "879a7ca3ff5e9c6c409a722a0ffafccf8e50a6d1f9248d5e0667aec606c9f81f"
+    "playBytes": 374040,
+    "playSha256": "e9334d3617d6679ad7c071fbf7fd49aa25f232ae8d8ac155073e4f6b585da297"
   },
   {
     "id": "CAR118",
@@ -883,8 +883,8 @@
   {
     "id": "CAR119",
     "file": "media/models/car119.glb",
-    "bytes": 804776,
-    "sha256": "d2507eef0a39f198722e286ea5d309235b19726823f230daa707943136e993d1",
+    "bytes": 840112,
+    "sha256": "5b51d7c5a4a39a88da683382c3969c1c4e5080b2ab801bc91a2fd2be9ab353c6",
     "color": "#626a6d",
     "rotationY": 0,
     "paintMaterials": [
@@ -902,13 +902,13 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/2d18dfd9db96bbf0d9cffa949deaf7f571388cbf/assets/chevrolet-camaro.glb",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views. Opened the paired headlamp shutters of the Camaro, retained the grille and fitted round lenses and bezels above the front bumper."
     },
     "preservePaint": true,
     "catalogKey": "chevrolet/camaro",
     "playFile": "media/models/play/car119.glb",
-    "playBytes": 722376,
-    "playSha256": "3a98b9b33405b185e25dfbc0d35cec4414dc14ba42b7accaf3fd3c08486fbcf9"
+    "playBytes": 721840,
+    "playSha256": "3ec909487086354a44fc81438122eff7a2477486bfbb5038705b51b04f772ee5"
   },
   {
     "id": "CAR120",
@@ -1175,8 +1175,8 @@
   {
     "id": "CAR152",
     "file": "media/models/car152.glb",
-    "bytes": 1130496,
-    "sha256": "3733d840767ef3558f8f1cf4aabf36ebb886658fe58d45d8a819101dc9d6f335",
+    "bytes": 1141112,
+    "sha256": "3865e36d91a192cf77a57030d92b46941567d7107971da9bd53139812f16e867",
     "preservePaint": true,
     "color": "#c4392e",
     "rotationY": 0,
@@ -1194,12 +1194,12 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/2d18dfd9db96bbf0d9cffa949deaf7f571388cbf/assets/mitsubishi-lancer-evolution.glb",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Reduced the green tint of the Lancer glass to retain a view of the interior. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Reduced the green tint of the Lancer glass to retain a view of the interior. Calibrated PBR finishes and light response for the studio and road views. Fitted grille slats over both Lancer intakes, separated the lights from the windows and distinguished the brake discs from the alloys."
     },
     "catalogKey": "mitsubishi/lancer-evolution",
     "playFile": "media/models/play/car152.glb",
-    "playBytes": 921104,
-    "playSha256": "1d4e310d984a2fcd19a63046f9ab1c38761db5f42f2e8c73679048944a2f9099"
+    "playBytes": 923560,
+    "playSha256": "0b804fccaf40403cce63650641e85ed78ea7bde318b856d8f6cabd930fcece70"
   },
   {
     "id": "CAR158",
@@ -1264,8 +1264,8 @@
   {
     "id": "CAR161",
     "file": "media/models/car161.glb",
-    "bytes": 1058372,
-    "sha256": "15f8657273ba6c744569d8fa708009f5885fcc9955a37abe34644f3f462d3253",
+    "bytes": 1064380,
+    "sha256": "d616ba2407d06797f411b54d7511af649d87b22bee3f2a0f3d479f236b5be2a0",
     "preservePaint": true,
     "color": "#f2ead4",
     "rotationY": 0,
@@ -1283,12 +1283,12 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/2d18dfd9db96bbf0d9cffa949deaf7f571388cbf/assets/honda-civic-type.glb",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views. Separated the Civic rear light banks, indicators and clear reversing lenses, with distinct headlamp covers and satin wheels."
     },
     "catalogKey": "honda/civic",
     "playFile": "media/models/play/car161.glb",
-    "playBytes": 667072,
-    "playSha256": "0584d4b271ebb71afbee34c81052a026047b8a93fed00f5c1f234fce594c6c31"
+    "playBytes": 679312,
+    "playSha256": "fa513c2fadb41fa7a0c6a2ff8bcb15faaefdfad5374f1d63f5f496feefc10fc9"
   },
   {
     "id": "CAR163",
@@ -1351,8 +1351,8 @@
   {
     "id": "CAR168",
     "file": "media/models/car168.glb",
-    "bytes": 346364,
-    "sha256": "2121dbc164162e2c4c674602131dca4a79d586c96048c9a09b547d343c508c1a",
+    "bytes": 575164,
+    "sha256": "f6a80a121fec7da7efed908baa055eefc74c8745b29effb3b8f580c40bd51702",
     "preservePaint": true,
     "color": "#21509d",
     "rotationY": 0,
@@ -1370,12 +1370,12 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/2d18dfd9db96bbf0d9cffa949deaf7f571388cbf/assets/subaru-impreza.glb",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views. Fitted two rows of seats, trim, dash and steering wheel behind the Impreza glazing. Softened the door reflections and restored the red lamp lenses."
     },
     "catalogKey": "subaru/impreza",
     "playFile": "media/models/play/car168.glb",
-    "playBytes": 384548,
-    "playSha256": "00be9bac9499de664e6af66c0d017aa787ca0aeedf126439643ab1ab5b6eae78"
+    "playBytes": 397872,
+    "playSha256": "3678e505c55a635d714503521e42d2aa825c5a7aef9e913127a45325791abf40"
   },
   {
     "id": "CAR169",
@@ -1469,8 +1469,8 @@
   {
     "id": "CAR173",
     "file": "media/models/car173.glb",
-    "bytes": 1262396,
-    "sha256": "2b6ce9de73c7f33e5b0ea28d962755ef2476cbed5f951f8e5068984846db7c04",
+    "bytes": 1272516,
+    "sha256": "d637f4cdc9331488093143cd3a82482da70ff252fd3deebad650b1511948578e",
     "preservePaint": true,
     "color": "#144677",
     "rotationY": 0,
@@ -1488,12 +1488,12 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/2d18dfd9db96bbf0d9cffa949deaf7f571388cbf/assets/buick-skylark-convertible.glb",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views. Separated the Skylark waterfall grille and wheel trim from the bumpers. Fitted reflector bowls beneath the fluted headlight glass."
     },
     "catalogKey": "buick/skylark",
     "playFile": "media/models/play/car173.glb",
-    "playBytes": 508884,
-    "playSha256": "fa926a0c2e5a8efedc3493b9e4c16db3e36d1bc1076bb9df18d4bd3be211f5c4"
+    "playBytes": 600004,
+    "playSha256": "076bce3df9d7ec01195bdd6b651573f5f69c9c4ede1b6637be97c066a5183c70"
   },
   {
     "id": "CAR174",
@@ -1614,8 +1614,8 @@
   {
     "id": "CAR182",
     "file": "media/models/car182.glb",
-    "bytes": 4733208,
-    "sha256": "a6b9c5c4f7b901a6280a7c2156851c96f191017d7f00beaba04a347a86f600cb",
+    "bytes": 2079792,
+    "sha256": "91dcfa08cdfc49f5214b99fea4ab9ca8325938fb848689287325c5531b9ed283",
     "preservePaint": true,
     "color": "#1a5984",
     "rotationY": 0,
@@ -1633,12 +1633,12 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/2d18dfd9db96bbf0d9cffa949deaf7f571388cbf/assets/bmw-x5.glb",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Separated the X5 glazing, pearl paint and wheel finishes. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Separated the X5 glazing, pearl paint and wheel finishes. Calibrated PBR finishes and light response for the studio and road views. Removed the X5 exporter line overlays and matched reverse faces. Fitted the missing curved rear glass, separated the lamp covers and softened body highlights."
     },
     "catalogKey": "bmw/x5",
     "playFile": "media/models/play/car182.glb",
-    "playBytes": 663108,
-    "playSha256": "11480d9e3f6f2a4ff415efca1badbb7616aa0ed2c3b204e3ab9862c86218b311"
+    "playBytes": 877760,
+    "playSha256": "121b8dbce21b9c5b8c7a9199373257bc6f6be5393fa98f97259506b63039a33f"
   },
   {
     "id": "CAR08",
@@ -1760,8 +1760,8 @@
   {
     "id": "CAR185",
     "file": "media/models/car185.glb",
-    "bytes": 1588716,
-    "sha256": "58f81e4c2ad61cea111ef8b90f1c0764b5fe8841da52e694f20101e4a90aadba",
+    "bytes": 1595952,
+    "sha256": "0ea7f18eee76a5567449602ea58de63185ef34f1560617e87615002bf1f31e95",
     "preservePaint": true,
     "color": "#b7212a",
     "rotationY": 3.141592653589793,
@@ -1779,12 +1779,12 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/2d18dfd9db96bbf0d9cffa949deaf7f571388cbf/assets/fiat-850-spider.glb",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views. Restored the Fiat Spider windscreen and upholstered seats, set the rear lamp colors and shaded the vent openings on the engine lid."
     },
     "catalogKey": "fiat/850",
     "playFile": "media/models/play/car185.glb",
-    "playBytes": 1086568,
-    "playSha256": "9a00083c0a3ccca53aac94349eb07a4762ce1c9b1a80dbb8697fd9f3580090e9"
+    "playBytes": 1090244,
+    "playSha256": "0e7d1742d4c1d06681692742dac3d5cf0a28f995136bf775e8546cdcdf6e09f9"
   },
   {
     "id": "CAR192",
@@ -2504,8 +2504,8 @@
   {
     "id": "CAR221",
     "file": "media/models/car221.glb",
-    "bytes": 2007868,
-    "sha256": "a6a5f573fbbb15982596391861eba53f9b14c6047d50fe56eb0048ceffd5f423",
+    "bytes": 2031344,
+    "sha256": "aa52c605c8a9416ab3fef34dfa3f84f50008d1ecd62be40878e1a736dac060c1",
     "preservePaint": true,
     "color": "#6c859e",
     "rotationY": -3.141592653589793,
@@ -2523,13 +2523,13 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/mercedes-benz-mersedes-e-class.glb",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views.",
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views. Fitted E-Class door seams and grille supports, separated the brake rotors and tinted the lamp covers and side glass.",
       "mirrorSha256": "b144089a3baffaf9d9a0ae857f69c9804f6e74ea5dd790612503f734c7fe08f8"
     },
     "catalogKey": "mercedes-benz/e-class",
     "playFile": "media/models/play/car221.glb",
-    "playBytes": 646032,
-    "playSha256": "5e5beace31394c8d5b56dfaefe1a330c85831a32738b6f9e62cd41fcd664dc78"
+    "playBytes": 657024,
+    "playSha256": "88d2faa590c65b4d061d4b54495aa6007adf878407319cf95658b69bb06bd3b1"
   },
   {
     "id": "CAR222",
@@ -2924,8 +2924,8 @@
   {
     "id": "CAR238",
     "file": "media/models/car238.glb",
-    "bytes": 532380,
-    "sha256": "9a2d09dddf90874d81437effd0b2808b540d69915637139bdeed041a74e43269",
+    "bytes": 555212,
+    "sha256": "80f48a6c2fab187ff7cbd620becdc7473c20aec06ed8af273b4e5fd115684b9f",
     "preservePaint": true,
     "color": "#d7562e",
     "rotationY": 0,
@@ -2944,12 +2944,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/bmw-x1.glb",
       "mirrorSha256": "e8285463531538d9ae68816f6bf657fb65b64847f2507aa226b676085345da64",
-      "modifications": "Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Adjusted X1 glass tint and alloy reflections. Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Adjusted X1 glass tint and alloy reflections. Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Calibrated PBR finishes and light response for the studio and road views. Recessed and darkened the individual X1 grille slats, detailed the fog lamps, separated the lamp lenses and smoothed the fender and door highlights."
     },
     "catalogKey": "bmw/x1",
     "playFile": "media/models/play/car238.glb",
-    "playBytes": 435736,
-    "playSha256": "e694ef4c118822741988bf89774a36abfd30ef1cff34e35dc1a2e738057f1b8d"
+    "playBytes": 441880,
+    "playSha256": "38c95b097992c1e170bdad530cc7c0fc6a9ac6ec7a963d143944a76f045f6480"
   },
   {
     "id": "CAR239",

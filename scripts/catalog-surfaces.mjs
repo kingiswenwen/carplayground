@@ -198,3 +198,41 @@ export function removeComponents(root,nodeName,within,expectedVertices){
  compactPrimitive(part);
  if(idx.listParents().length===1)idx.dispose();
 }
+
+// These exports contain back-to-back copies with opposite normals. Simplifying
+// both copies independently makes one break through the other. Keep one
+// triangle per matched pair and let the renderer shade its reverse side.
+export function collapseBackfaces(part) {
+ const position = part.getAttribute('POSITION');
+ const indices = part.getIndices();
+ if (!indices || part.getMode() !== 4) return;
+ const points = new Map();
+ const ids = Array.from({length: position.getCount()}, (_, i) => {
+  const key = position.getElement(i, []).join(',');
+  if (!points.has(key)) points.set(key, points.size);
+  return points.get(key);
+ });
+ const pairs = new Map(), keep = [];
+ const source = indices.getArray();
+ for (let i = 0; i < source.length; i += 3) {
+  const a = ids[source[i]], b = ids[source[i+1]], c = ids[source[i+2]];
+  const key = [a,b,c].sort((x,y) => x-y).join(',');
+  const sign = Math.sign((a-b)*(b-c)*(c-a));
+  const other = pairs.get(key);
+  if (other && sign && sign === -other.sign) {
+   // Consistently choose the earlier authored vertex set, even after index reordering.
+   const sum = j => source[j] + source[j+1] + source[j+2];
+   if (sum(i) < sum(keep[other.slot])) keep[other.slot] = i;
+   pairs.delete(key);
+  } else {
+   pairs.set(key, {slot: keep.length, sign});
+   keep.push(i);
+  }
+ }
+ if (keep.length * 3 === source.length) return;
+ const out = new source.constructor(keep.length * 3);
+ keep.forEach((i,j) => out.set(source.subarray(i,i+3), j*3));
+ part.setIndices(indices.clone().setArray(out));
+ if (indices.listParents().length === 1) indices.dispose();
+ part.getMaterial().setDoubleSided(true);
+}

@@ -1,3 +1,4 @@
+import {classicRepairs,repairClassic} from './catalog-classics.mjs';
 import {utilityRepairs,repairUtility} from './catalog-utility.mjs';
 import {finish,softenPanels,weightNormals,splitFinish,separateWindows,lampCover} from './catalog-surfaces.mjs';
 import {sportsRepairs,repairSports} from './catalog-sports.mjs';
@@ -10,6 +11,7 @@ import {fitCatalogWheels,catalogWheelIds} from './catalog-wheels.mjs';
 // Linear RGB. Only named surfaces inspected on each source are changed.
 export const refinements = {
  ...sportsRepairs,
+ ...classicRepairs,
  ...utilityRepairs,
  CAR60: 'Fitted ten satin Veyron spokes and softened the body reflections and glass tint.',
  CAR120: 'Fitted five pairs of graphite Challenger spokes and separated the circular lamp reflectors from the black trim.',
@@ -102,10 +104,7 @@ export const refinements = {
 
 export const repairs = {
  ...refinements,
- CAR152: 'Reduced the green tint of the Lancer glass to retain a view of the interior.',
- CAR182: 'Separated the X5 glazing, pearl paint and wheel finishes.',
  CAR214: 'Added fitted game glazing to the open Forester window frames and toned the silver wheels.',
- CAR238: 'Adjusted X1 glass tint and alloy reflections.',
 };
 
 // CAR214 has a sunroof but lacks the glass between its window pillars. The
@@ -508,6 +507,7 @@ function smoothXC60Windows(doc,scene){
 export function repairSurfaces(id,doc,scene){
  const root=doc.getRoot();
  if(catalogWheelIds.includes(id))fitCatalogWheels(id,doc);
+ if(Object.hasOwn(classicRepairs,id))return repairClassic(id,doc,scene);
  if(Object.hasOwn(utilityRepairs,id))return repairUtility(id,doc,scene);
  if(Object.hasOwn(sportsRepairs,id))return repairSports(id,doc,scene);
  switch(id){
@@ -994,22 +994,9 @@ export function repairSurfaces(id,doc,scene){
   case 'CAR217':
    finish(root,'CarTown_Honey',[.52,.013,.007],.28,.32);
    break;
-  case 'CAR152':
-   finish(root,'windows',[.022,.045,.046],.16,.1,.58);
-   break;
-  case 'CAR182':
-   finish(root,'Windows',[.025,.044,.055],.14,.1,.68);
-   finish(root,'Marina_Bay_Blue_Metallic',[.68,.725,.79],.28,.32);
-   finish(root,'Rims1',[.18,.205,.22],.3,.72);
-   break;
   case 'CAR214':
    fitForesterGlass(doc,scene);
    finish(root,'0131_Silver',[.29,.32,.35],.3,.65);
-   break;
-  case 'CAR238':
-   finish(root,'Material_0',[.54,.022,.013],.27,.32);
-   finish(root,'Material_8',[.025,.046,.061],.14,.12,.66);
-   finish(root,'Material_1',[.255,.285,.315],.28,.64);
    break;
  }
 }
