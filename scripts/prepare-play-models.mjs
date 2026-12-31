@@ -58,6 +58,16 @@ function collapseBackfaces(part) {
 // Preserve thin, layered surfaces and small window panes as authored. These
 // names are scoped to the reviewed cars; other cars retain their existing LOD.
 const protectedParts = {
+ CAR225: /^(glass|front_lamps|CarTown_(ClearLens|RedLens|DoorGap|Hinge|HingePin|SlidingDoor|Barrel))$/,
+ CAR231: /^(CGphong[18]SG1|CarTown_(ClearLens|DoorGap|Hinge|HingePin|Barrel))$/,
+ CAR245: /^CarTown_(Barrel|Grille|Tailgate|ClearLens)$/,
+ CAR264: /^CarTown_(Barrel|Grille|Reflector|RedLens|ClearLens)$/,
+ CAR277: /^(Glass[123]|CarTown_(Barrel|Tailgate|Grille|ClearLens))$/,
+ CAR329: /^CarTown_(Barrel|Reflector|HeadlightRim|HeadlightSocket|Projector)$/,
+ CAR331: /^CarTown_(Barrel|DoorGap|Seal|Steel)$/,
+ CAR337: /^(Material\.014|CarTown_(Barrel|Indicator|LensRibs|ReversingLamp|ClearLens))$/,
+ CAR257: /^(Translucent_Glass_Gray_1|CarTown_(DoorGap|Hinge|HingePin|Barrel|SlidingDoor))$/,
+ CAR310: /^(material_5|CarTown_(ClearLens|Seal|Barrel|SlidingDoor|Hatch))$/,
  CAR06: /^(pag_glass|pag_runninglight|CarTown_(Red|Clear)Lens)$/,
  CAR08: /^(GlassMtl|GlassRed|CarTown_(Red|Clear)Lens)$/,
  CAR31: /^(GLASS|Material\.00[678]|CarTown_(Cockpit|Seats|Upholstery))$/,
@@ -158,6 +168,16 @@ const protectedParts = {
 // Tighten the error limit on dense rims, trim and body panels that visibly
 // deform at the default tolerance. These meshes can still shed triangles.
 const detailedParts = {
+ CAR225: /^varnish$/,
+ CAR231: /^CGphong5SG1$/,
+ CAR245: /^1___Default$/,
+ CAR264: /^varnish$/,
+ CAR277: /^Navara$/,
+ CAR329: /^jeep-mainbody$/,
+ CAR331: /^CarTown_(RedLens|Indicator)$/,
+ CAR337: /^Material$/,
+ CAR257: /^CarTown_ClearLens$/,
+ CAR310: /^material_3$/,
  CAR06: /^(PAG_HUAYRA_PAINT|pag_wheels_b)$/,
  CAR08: /^(OEMPaint|Wheel[12]A)$/,
  CAR31: /^CARO$/,

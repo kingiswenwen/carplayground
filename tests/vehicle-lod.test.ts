@@ -70,42 +70,39 @@ it('keeps the window panes, decals, wheel faces and panels that broke during roa
   }
 }, 20000);
 
-it('keeps each fitted wheel face intact when simplifying the car for driving', async () => {
-  for (const id of fittedWheels) {
-    const model = vehicleModel(id)!;
-    const faces = async (file: string) => {
-      const parts = await surfaces(file, /^CarTown_(Spokes|Rim|Cap)$/);
-      const counts: Record<string, number> = {};
-      for (const part of parts) {
-        const name = part.getMaterial()!.getName();
-        counts[name] = (counts[name] ?? 0) + part.getIndices()!.getCount();
-      }
-      expect(Object.keys(counts).sort(), id).toEqual(['CarTown_Cap', 'CarTown_Rim', 'CarTown_Spokes']);
-      return counts;
-    };
-    expect(await faces(model.playFile!), id).toEqual(await faces(model.file));
-  }
+it.each([...fittedWheels])('keeps the fitted wheel faces on %s intact in the driving mesh', async id => {
+  const model = vehicleModel(id)!;
+  const faces = async (file: string) => {
+    const parts = await surfaces(file, /^CarTown_(Spokes|Rim|Cap)$/);
+    const counts: Record<string, number> = {};
+    for (const part of parts) {
+      const name = part.getMaterial()!.getName();
+      counts[name] = (counts[name] ?? 0) + part.getIndices()!.getCount();
+    }
+    expect(Object.keys(counts).sort(), id).toEqual(['CarTown_Cap', 'CarTown_Rim', 'CarTown_Spokes']);
+    return counts;
+  };
+  expect(await faces(model.playFile!), id).toEqual(await faces(model.file));
 });
 
-it('joins both edges of each machined face to its spoke after quantization', async () => {
-  // Four wheels, two bevel edges on each blade, one vertex per profile row.
-  for (const [id, blades, rows] of [
-    ['CAR149', 5, 4], ['CAR160', 10, 3], ['CAR267', 5, 4], ['CAR306', 20, 3],
-  ] as const) {
-    const model = vehicleModel(id)!;
-    for (const file of [model.file, model.playFile!]) {
-      const parts = await surfaces(file, /^CarTown_(Spokes|Rim)$/);
-      const seams = new Set<string>();
-      const faces = new Set<string>();
-      for (const part of parts) {
-        const points = part.getMaterial()!.getName() === 'CarTown_Rim' ? faces : seams;
-        const pos = part.getAttribute('POSITION')!;
-        for (const i of new Set(part.getIndices()!.getArray()!)) {
-          points.add(pos.getElement(i, [0, 0, 0]).join(','));
-        }
+// Four wheels, two bevel edges on each blade, one vertex per profile row.
+it.each([
+  ['CAR30', 5, 4], ['CAR149', 5, 4], ['CAR160', 10, 3], ['CAR245', 8, 4],
+  ['CAR264', 10, 4], ['CAR267', 5, 4], ['CAR306', 20, 3], ['CAR329', 5, 4],
+] as const)('joins both edges of each machined face on %s after quantization', async (id, blades, rows) => {
+  const model = vehicleModel(id)!;
+  for (const file of [model.file, model.playFile!]) {
+    const parts = await surfaces(file, /^CarTown_(Spokes|Rim)$/);
+    const seams = new Set<string>();
+    const faces = new Set<string>();
+    for (const part of parts) {
+      const points = part.getMaterial()!.getName() === 'CarTown_Rim' ? faces : seams;
+      const pos = part.getAttribute('POSITION')!;
+      for (const i of new Set(part.getIndices()!.getArray()!)) {
+        points.add(pos.getElement(i, [0, 0, 0]).join(','));
       }
-      expect([...faces].filter(point => seams.has(point)), file).toHaveLength(4 * 2 * blades * rows);
     }
+    expect([...faces].filter(point => seams.has(point)), file).toHaveLength(4 * 2 * blades * rows);
   }
 });
 

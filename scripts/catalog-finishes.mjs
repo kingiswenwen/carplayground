@@ -1,3 +1,4 @@
+import {utilityRepairs,repairUtility} from './catalog-utility.mjs';
 import {finish,softenPanels,weightNormals,splitFinish,separateWindows,lampCover} from './catalog-surfaces.mjs';
 import {sportsRepairs,repairSports} from './catalog-sports.mjs';
 import {fitChironBrakes,fitSpyderPanel,smoothDolphinGlass} from './catalog-details.mjs';
@@ -9,6 +10,7 @@ import {fitCatalogWheels,catalogWheelIds} from './catalog-wheels.mjs';
 // Linear RGB. Only named surfaces inspected on each source are changed.
 export const refinements = {
  ...sportsRepairs,
+ ...utilityRepairs,
  CAR60: 'Fitted ten satin Veyron spokes and softened the body reflections and glass tint.',
  CAR120: 'Fitted five pairs of graphite Challenger spokes and separated the circular lamp reflectors from the black trim.',
  CAR149: 'Fitted swept two-tone Taycan aero blades and separated the lamp covers from the cabin glazing.',
@@ -104,7 +106,6 @@ export const repairs = {
  CAR182: 'Separated the X5 glazing, pearl paint and wheel finishes.',
  CAR214: 'Added fitted game glazing to the open Forester window frames and toned the silver wheels.',
  CAR238: 'Adjusted X1 glass tint and alloy reflections.',
- CAR277: 'Separated Frontier glazing, alloy, rubber and step finishes.',
 };
 
 // CAR214 has a sunroof but lacks the glass between its window pillars. The
@@ -507,6 +508,7 @@ function smoothXC60Windows(doc,scene){
 export function repairSurfaces(id,doc,scene){
  const root=doc.getRoot();
  if(catalogWheelIds.includes(id))fitCatalogWheels(id,doc);
+ if(Object.hasOwn(utilityRepairs,id))return repairUtility(id,doc,scene);
  if(Object.hasOwn(sportsRepairs,id))return repairSports(id,doc,scene);
  switch(id){
   case 'CAR60':
@@ -1008,12 +1010,6 @@ export function repairSurfaces(id,doc,scene){
    finish(root,'Material_0',[.54,.022,.013],.27,.32);
    finish(root,'Material_8',[.025,.046,.061],.14,.12,.66);
    finish(root,'Material_1',[.255,.285,.315],.28,.64);
-   break;
-  case 'CAR277':
-   finish(root,'Glass1',[.018,.037,.054],.16,.12,.62);
-   finish(root,'material',[.21,.235,.25],.34,.7);
-   for(const name of ['mat97','mat98','mat101','mat102','mat105','mat106','mat109','mat110'])finish(root,name,[.012,.014,.016],.79,0);
-   for(let n=43;n<=50;n++)finish(root,'mat'+n,[.27,.29,.32],.32,.68);
    break;
  }
 }

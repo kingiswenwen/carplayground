@@ -129,6 +129,16 @@ it('keeps every triangle and the parked silhouette when articulating all 200 roa
             expect(mounts.has(name), spec.id + ' wheel ' + i + ' ' + name).toBe(true);
           }
           const center = (name: string) => new T.Box3().setFromObject(mounts.get(name)!, true).getCenter(new T.Vector3());
+          if (spec.id === 'CAR245') {
+            expect(mounts.has('CarTown_TwinTire'), 'Ram rear axle only').toBe(i < 2);
+            if (i < 2) {
+              const outer = new T.Box3().setFromObject(mounts.get('CarTown_Rubber')!, true);
+              const inner = new T.Box3().setFromObject(mounts.get('CarTown_TwinTire')!, true);
+              expect(Math.abs(inner.min.y - outer.min.y)).toBeLessThan(.005);
+              expect(inner.intersectsBox(outer)).toBe(false);
+              expect(Math.abs(center('CarTown_TwinTire').z)).toBeLessThan(Math.abs(center('CarTown_Rubber').z));
+            }
+          }
           const cap = center('CarTown_Cap'), tire = center('CarTown_Rubber');
           expect(Math.hypot(cap.x - tire.x, cap.y - tire.y), spec.id).toBeLessThan(.005);
           expect(Math.abs(cap.z), spec.id).toBeGreaterThan(Math.abs(tire.z));

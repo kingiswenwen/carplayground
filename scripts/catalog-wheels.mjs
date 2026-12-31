@@ -1,11 +1,38 @@
 import {Accessor} from '@gltf-transform/core';
+import {compactPrimitive} from '@gltf-transform/functions';
+import {keepCompleteComponents} from './catalog-surfaces.mjs';
 import * as T from 'three';
 
 // Original game wheel designs, fitted to the installed tires. Each section
 // gives distance from the hub, half-width, sweep angle and face depth.
 // Radial dimensions are fractions of the rim radius, depth uses tire radius.
 const graphite=[.095,.115,.145],silver=[.39,.44,.5],satin=[.24,.27,.31];
+// Tall commercial tires have a smaller bead and separate tread blocks.
+// The pressed steel dishes use a raised center and a ring of vent slots.
+const utilityDesigns={
+ CAR225:{dish:true,count:10,metal:[.305,.336,.377],lip:.106,
+  blade:[[.44,.109,0,.263],[.575,.092,0,.247],[.694,.097,0,.23],[.805,.161,0,.259]]},
+ CAR231:{count:6,bolts:6,metal:silver,lip:.126,
+  blade:[[.19,.121,0,.263],[.41,.117,0,.284],[.74,.142,0,.301],[.92,.185,0,.276]]},
+ CAR245:{dually:true,count:8,bolts:8,metal:satin,machined:true,lip:.145,
+  blade:[[.2,.063,0,.26],[.52,.104,0,.292],[.72,.092,0,.264],[.9,.138,0,.28]]},
+ CAR257:{dish:true,count:12,bolts:6,metal:[.204,.231,.268],lip:.102,
+  blade:[[.44,.095,0,.265],[.57,.084,0,.243],[.722,.078,0,.239],[.806,.122,0,.255]]},
+ CAR264:{count:5,metal:graphite,machined:true,fork:.247,cap:[.16,.186,.209],
+  blade:[[.19,.067,0,.254],[.45,.067,.036,.271],[.71,.074,.05,.296],[.95,.101,.041,.291]]},
+ CAR277:{count:6,bolts:6,metal:satin,fork:.156,lip:.091,
+  blade:[[.2,.063,0,.254],[.565,.076,-.056,.299],[.925,.081,-.094,.278]]},
+ CAR310:{dish:true,count:8,bolts:4,metal:[.515,.526,.488],lip:.087,
+  blade:[[.44,.118,0,.274],[.58,.096,0,.244],[.706,.108,0,.229],[.803,.175,0,.266]]},
+ CAR329:{count:5,metal:[.054,.06,.071],lip:.118,machined:true,
+  blade:[[.214,.096,0,.26],[.45,.135,0,.29],[.665,.167,0,.275],[.916,.189,0,.302]]},
+ CAR331:{dish:true,count:5,metal:[.594,.572,.494],paint:true,lip:.115,
+  blade:[[.432,.206,0,.257],[.607,.214,0,.245],[.695,.202,0,.232],[.829,.282,0,.256]]},
+ CAR337:{count:6,bolts:6,metal:[.278,.306,.34],lip:.146,cap:[.17,.021,.022],
+  blade:[[.195,.109,0,.265],[.472,.146,0,.292],[.701,.121,0,.27],[.89,.149,0,.283]]},
+};
 const designs={
+ ...Object.fromEntries(Object.entries(utilityDesigns).map(([id,d])=>[id,{...d,tread:true,backplate:true}])),
  CAR30:{backplate:true,count:5,metal:[.036,.051,.076],machined:true,cap:[.012,.138,.31],lip:.06,
   blade:[[.2,.102,0,.243],[.44,.147,.106,.266],[.74,.166,.222,.308],[.953,.216,.286,.292]]},
  CAR60:{count:10,metal:satin,lip:.099,cap:[.4,.017,.014],
@@ -48,21 +75,64 @@ export const catalogWheelIds=Object.keys(designs);
 
 // In these exports all four wheels share one mesh. Measure each tire
 // separately, including staggered front/rear diameters and widths.
-function tireSeats(rubber){
+function corner(v){return (v.x>0?2:0)+(v.z>0?1:0);}
+
+function tireSeats(rubber,tread){
  const pos=rubber.getAttribute('POSITION');
  const corners=Array.from({length:4},()=>[]);
  for(let i=0;i<pos.getCount();i++){
   const v=new T.Vector3().fromArray(pos.getElement(i,[]));
-  corners[(v.x>0?2:0)+(v.z>0?1:0)].push(v);
+  corners[corner(v)].push(v);
  }
  return corners.map(points=>{
   const box=new T.Box3().setFromPoints(points),center=box.getCenter(new T.Vector3());
   const size=box.getSize(new T.Vector3()),radius=size.y/2;
   const opening=Math.min(...points.map(p=>Math.hypot(p.x-center.x,p.y-center.y)));
-  if(!radius || Math.abs(size.x-size.y)>.01*radius || opening<.6*radius || opening>.75*radius)
+  const tolerance=tread ? .08 : .01,bead=tread ? .54 : .6;
+  if(!radius || Math.abs(size.x-size.y)>tolerance*radius || opening<bead*radius || opening>.75*radius)
    throw Error('Unexpected catalog tire profile');
   return {center,rim:opening+.045*radius,depth:size.z/.608};
  });
+}
+
+// On these exports the old face, caliper and rotor share one primitive.
+// Keep complete components behind the hub, removing only the rim shell.
+function retainBrakes(part,seats){
+ const pos=part.getAttribute('POSITION'),index=part.getIndices(),tri=index.getArray();
+ const keep=Array.from({length:pos.getCount()},(_,i)=>{
+  const v=new T.Vector3(...pos.getElement(i,[])),{center,depth}=seats[corner(v)];
+  return (v.z-center.z)*Math.sign(center.z)<.175*depth;
+ });
+ keepCompleteComponents(keep,tri);
+ const brakes=tri.filter(i=>keep[i]);
+ if(!brakes.length || brakes.length===tri.length)throw Error('Unexpected brake and rim layout');
+ part.setIndices(index.clone().setArray(brakes));
+ compactPrimitive(part);
+ if(index.listParents().length===1)index.dispose();
+}
+
+// The Ram's flared bed was exported with the track of a single rear tire.
+// Local +X is the rear axle. Move the whole assembly, including the caliper,
+// once per distinct buffer, then fit the inner tires to the same tread radius.
+function fitDualTires(mesh,rubber){
+ const positions=new Set(mesh.listPrimitives().map(p=>p.getAttribute('POSITION')));
+ for(const pos of positions)for(let i=0;i<pos.getCount();i++){
+  const [x,y,z]=pos.getElement(i,[]);
+  if(x>0)pos.setElement(i,[x,y,z+Math.sign(z)*.027]);
+ }
+ const source=rubber.getAttribute('POSITION'),tri=rubber.getIndices();
+ const rear=tri.getArray().filter(i=>source.getElement(i,[])[0]>0);
+ if(!rear.length || rear.length%3)throw Error('Unexpected rear tread layout');
+ const inner=rubber.clone().setIndices(tri.clone().setArray(rear))
+  .setMaterial(rubber.getMaterial().clone().setName('CarTown_TwinTire'));
+ compactPrimitive(inner);
+ const pos=inner.getAttribute('POSITION');
+ for(let i=0;i<pos.getCount();i++){
+  const [x,y,z]=pos.getElement(i,[]);
+  // Leave a gap of 0.006 between adjacent sidewalls.
+  pos.setElement(i,[x,y,z-Math.sign(z)*.107]);
+ }
+ mesh.addPrimitive(inner);
 }
 
 function surface(){return {xyz:[],indices:[]};}
@@ -100,11 +170,19 @@ function buildFace({center,rim,depth},design,{spokes,barrel,trim,cap}){
  }
  const inner=1-(design.lip??.075);
  ring(barrel,[[inner,-.235],[inner,.22],[inner,.285],[1,.285],[1,-.235]]);
+ if(design.dually && center.x>0){
+  // Inner barrel and hub span the two rims without a second outward face.
+  ring(barrel,[[0,-.862],[.63,-.862],[.84,-.905],[1,-.905],[1,-.22]]);
+ }
  // Close the gap between the disc and barrel on cars with an open wheel well.
  if(design.backplate)ring(barrel,[[.68,-.035],[inner+.01,-.035]]);
  ring(trim,[[inner-.014,.22],[inner-.014,.28],[inner,.304],[.974,.314],[1,.306],[1,.268]]);
  ring(spokes,[[.09,.296],[.222,.296],[.26,.269],[.26,.178],[.09,.178]],28);
  ring(cap,[[0,.32],[.096,.32],[.114,.307],[.114,.28]],24);
+ if(design.dish){
+  ring(spokes,[[.217,.276],[.299,.291],[.414,.295],[.486,.271],[.515,.23],[.505,.189]]);
+  ring(spokes,[[.735,.205],[.756,.244],[.823,.272],[inner,.278],[inner+.012,.244]]);
+ }
  const bolts=design.bolts??5;
  for(let i=0;i<bolts;i++){
   const a=(i+.5)*2*Math.PI/bolts,x=.172*Math.cos(a),y=.172*Math.sin(a);
@@ -134,11 +212,14 @@ export function fitCatalogWheels(id,doc){
  const mesh=root.listNodes().find(n=>n.getName()==='Rear_Right_wheel')?.getMesh();
  const rubber=mesh?.listPrimitives().find(p=>p.getMaterial()?.getName()==='CarTown_Rubber');
  if(!design || !rubber)throw Error('Missing inspected wheel set '+id);
+ if(design.dually)fitDualTires(mesh,rubber);
  const surfaces={spokes:surface(),barrel:surface(),trim:surface(),cap:surface()};
- for(const seat of tireSeats(rubber))buildFace(seat,design,surfaces);
+ const seats=tireSeats(rubber,design.tread);
+ for(const seat of seats)buildFace(seat,design,surfaces);
  // Keep the rubber, sidewalls, disc, caliper and liner in their source positions.
  for(const p of mesh.listPrimitives()){
   const material=p.getMaterial();
+  if(design.tread && material.getName()==='CarTown_Steel')retainBrakes(p,seats);
   if(!/^CarTown_(Alloy|BlackChrome|Chrome|Shadow|Night)$/.test(material.getName()))continue;
   const fields=[...p.listAttributes(),p.getIndices()];
   p.dispose();

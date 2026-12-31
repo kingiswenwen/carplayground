@@ -803,8 +803,8 @@
   {
     "id": "CAR225",
     "catalogKey": "fiat/ducato",
-    "playSha256": "6d954c611ce52a05b946ce6ae44073b21161b6c569eecac21759f2adf71662c4",
-    "sha256": "a56bf05ed7d2db8ff520aa9273d174efe7bb55dd7f52bf786df68b413f77f02f",
+    "playSha256": "9342a800f19cb28ae25d2c7c2574811449523d0a5f0074a616f5fa08e579877e",
+    "sha256": "a6e311f5eaff797125d94eab17edcd063ecc596c0932b837031db3eaf4e801f4",
     "display": false,
     "photoPage": "https://www.njuskalo.hr/dostavna-vozila/fiat-ducato-2.3-multijet-130-l3h2-oglas-28624914",
     "note": "短轴外形可辨，后门、铰链和尾灯缺少必要结构，车身大块纯色"
@@ -830,8 +830,8 @@
   {
     "id": "CAR231",
     "catalogKey": "chevrolet/express",
-    "playSha256": "3ff4aa8ff8b6eef7e0cd0654f5131f15abfd353f0ce6712d4d965f151d17d6b6",
-    "sha256": "42c5547fb4a926bc0772eb3ae6e9bfc3f9c73d0bf9cda7ba17226208e20568fb",
+    "playSha256": "bcbaa70ac24425a3b420d06ec95b4f9f5706de2ce73b0c1b4d37a22121cae0f2",
+    "sha256": "2e505bb6b4fb29a90ad32ede67d9432e77f3bd2c07af21015dfd136600ea6d25",
     "display": false,
     "photoPage": "https://www.edmunds.com/chevrolet/express-cargo/2003/",
     "note": "后部车顶出现黑色包边，后门缝和灯具分色明显缺失"
@@ -947,8 +947,8 @@
   {
     "id": "CAR245",
     "catalogKey": "dodge/ram-3500",
-    "playSha256": "d477eddc8092f8f1d2d35a4ce8612389a7c878707762d55b14eafbce8d1e2cc4",
-    "sha256": "66fcc29c283669aefa452d1a21830aee105bac0c98efbb4daf7a1a9bd6face82",
+    "playSha256": "03a729845b51c3177d772adf314d4f2f06d3a095b34feb4c04f31a8d52711a35",
+    "sha256": "2225be2732e55ff7741dcb17192b96a5f4bc916aaba63c7006c2c45c8fe4ace7",
     "display": false,
     "photoPage": "https://www.fahrzeugbilder.de/bild/nutzfahrzeuge~dodge~ram-2/41853/dodge-ram-3500-heavy-duty-pickup.html",
     "note": "后轮拱保留了外扩轮廓，但车头灯组、中网与轮圈层次不足"
@@ -1037,8 +1037,8 @@
   {
     "id": "CAR257",
     "catalogKey": "mercedes-benz/sprinter",
-    "playSha256": "9135a658976d7170176b7fcd4dabbe7972d0a2408bb4b6773948e6ceeac30ec9",
-    "sha256": "ddbfbca606a763026eae31a2a65c53c7f423bd1a4dfd31cb64dcb221103b5e8e",
+    "playSha256": "e56233dad2f58fff031fe3fb098789931876c7880f1487998a18735673b24ea4",
+    "sha256": "a431cc4fdbfcb0957b3e7b5c8a33aa7842cd137f58cb4b475a8c68a0e1beb68e",
     "display": false,
     "photoPage": "https://commons.wikimedia.org/wiki/File%3A2005_Mercedes-Benz_Sprinter_311_CDi_MWB_2.1_Front.jpg",
     "note": "侧窗直接贴在大块车身上，尾门与轮组细节过度简化"
@@ -1055,8 +1055,8 @@
   {
     "id": "CAR264",
     "catalogKey": "dacia/duster",
-    "playSha256": "4aa2df4802fde36d45aeb1208a49b4a60552fe6049e37984e4b6112ad1fb798c",
-    "sha256": "b86452e6ec42da0efe2f006cce6af750367300aeba41931fa5e11d4c76ca85bd",
+    "playSha256": "c710564cff9851dd52e531d2b113923c72e639b00807f95b681bb367ecea4b24",
+    "sha256": "9a257fb61aff7501396fb21bf4ec5faa1f705a18eb792ab41186043262d8a40c",
     "display": false,
     "photoPage": "https://motorgiga.com/dacia/duster/fotos/fotos-dacia-duster-suv-todocamino-2011/228235",
     "note": "车顶行李架、车窗、门槛和前脸块面化，尾灯与车身混色"
@@ -1145,8 +1145,8 @@
   {
     "id": "CAR277",
     "catalogKey": "nissan/frontier",
-    "playSha256": "76fe49489dab5582e1c39f64092c8c090b3c420f0b358b6dafa6e3b1d2cad621",
-    "sha256": "796db112b94c1ead83134729b7727de2a20e21fd3b403c7c51cbbffe05a51e6c",
+    "playSha256": "55ddb59a3f3aeb5e567274cc81299a02962481f6d83a50e2af4f740264a93917",
+    "sha256": "cc354aba51d241c00e0ad2ea491882c38b0c3fb3c99f0204ae5d6034632dd033",
     "display": false,
     "photoPage": "https://gucars.com/used-car-sale/NISSAN-FRONTIER%20NAVARA-2014/48262",
     "note": "前后保险杠和侧面棱角生硬，车窗和中网与车漆缺乏边界"
@@ -1442,8 +1442,8 @@
   {
     "id": "CAR310",
     "catalogKey": "chevrolet/damas",
-    "playSha256": "be338934fd126010fb1ecfee4d650104135b81bd9082c969066f04213e4853c9",
-    "sha256": "fe5fdfe3996dff0004f068282824ccdff507e42515019c5ea48e2d87db82eb7f",
+    "playSha256": "8d505ada317be88ff6e3709c85de5e904e367f63759e9a5c76f4649830e9a5f2",
+    "sha256": "65e75cf14e409dcb00091c0505d13d0310777d057633f888f7440f9b77ade212",
     "display": false,
     "photoPage": "https://commons.wikimedia.org/wiki/File%3AChevrolet_Damas_vans_in_Bukhara.jpg",
     "note": "头灯像黑色凹槽，侧窗、车轮与车门分件过度简化"
@@ -1613,8 +1613,8 @@
   {
     "id": "CAR329",
     "catalogKey": "jeep/liberty",
-    "playSha256": "aff177531a04f9b17e79603bf04453b167a3570c6dc52eb6751567dcf6e17d6b",
-    "sha256": "133f00ee380615d2e15ec0e020e9392f29484770b2ad06e034295f6c20bcc32b",
+    "playSha256": "0e15b1241be6b9d7de349d9184559f12665292c3637b1683ccc800c28fa62691",
+    "sha256": "ab170909ba5d3b6aaf56279722b83a04b6188189144ff02f09ba85546f9062b3",
     "display": false,
     "photoPage": "https://www.victorymotorsofcolorado.com/inventory/2006-jeep-liberty-renegade/271010",
     "note": "有改装格栅与黑色大包围，立柱和车窗方块化，缺失原厂分区"
@@ -1631,8 +1631,8 @@
   {
     "id": "CAR331",
     "catalogKey": "land-rover/defender",
-    "playSha256": "d8e64ed12614776c88d02f22fb79e99e6f03e953804c52aee0988edb337ca1b5",
-    "sha256": "f4e64e5a5713509e9760111a6c432037012b9c5d09bedbaade262bb2fa034515",
+    "playSha256": "be32a8e6b69dcff142a3232eff6ce46b20f69448ca1df7ee4888737dc844bc43",
+    "sha256": "a79d7734aab3514f9857da886bdca033040d012ae7353b8a8fbe892b8d55562f",
     "display": false,
     "photoPage": "https://www.classic.com/veh/1995-land-rover-defender-110-300tdi-5-speed-salldhm68ma962641-n2b6Arn/",
     "note": "对照老款卫士110，车窗成片，车身、轮拱及格栅均为简单几何块"
@@ -1685,8 +1685,8 @@
   {
     "id": "CAR337",
     "catalogKey": "mitsubishi/pajero",
-    "playSha256": "b2a65b7a76c6a27ddd3fa67e5907dc067cd0c362ac40467679f190dc10a8efc3",
-    "sha256": "7e7d2b124b72fe4a5e3e566e9b4c282a072d31c4c7f4df0f9244656c02caa6c3",
+    "playSha256": "7c10c93886533a7f81c83ec1a52b8c285c583c940c925631e29c0d7f52f56da0",
+    "sha256": "db1885fd86ad2d18da8f1efc5c9626baa1c1165b0532a9946838e3af5f7f97d3",
     "display": false,
     "photoPage": "https://www.classic.com/veh/1998-mitsubishi-pajero-v254501419-n3xmVAW/",
     "note": "短轴和外挂备胎相符，但轮拱和门窗为直切块面，尾灯细节不足"

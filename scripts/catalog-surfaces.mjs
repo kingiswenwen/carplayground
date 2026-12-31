@@ -59,7 +59,7 @@ export function weightNormals(root, material, include=()=>true){
  }
 }
 
-function keepCompleteComponents(chosen,tri){
+export function keepCompleteComponents(chosen,tri){
  // A selection box can cross unrelated trim. Exclude the entire
  // connected component if any of its vertices lie outside the box.
  const links=chosen.map(()=>[]);

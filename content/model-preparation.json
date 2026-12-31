@@ -58,9 +58,16 @@
   {
     "id": "CAR277",
     "sourceUrl": "https://sketchfab.com/3d-models/nissan-frontiernavara-144b72c190b54463a29e0fe0075824fa",
-    "inputSha256": "10e78224eb7959f76f02d468645e91a91b276b05a2f63eed79fb22a5e2700503",
-    "outputSha256": "796db112b94c1ead83134729b7727de2a20e21fd3b403c7c51cbbffe05a51e6c",
-    "operation": "Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "796db112b94c1ead83134729b7727de2a20e21fd3b403c7c51cbbffe05a51e6c",
+    "outputSha256": "cc354aba51d241c00e0ad2ea491882c38b0c3fb3c99f0204ae5d6034632dd033",
+    "operation": "Fitted six twin spokes, added grille vanes and a tailgate seam to the Frontier and separated the glazing from the lamps.",
+    "previous": {
+      "id": "CAR277",
+      "sourceUrl": "https://sketchfab.com/3d-models/nissan-frontiernavara-144b72c190b54463a29e0fe0075824fa",
+      "inputSha256": "10e78224eb7959f76f02d468645e91a91b276b05a2f63eed79fb22a5e2700503",
+      "outputSha256": "796db112b94c1ead83134729b7727de2a20e21fd3b403c7c51cbbffe05a51e6c",
+      "operation": "Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR01",
@@ -1115,9 +1122,16 @@
   {
     "id": "CAR225",
     "sourceUrl": "https://sketchfab.com/3d-models/2014-fiat-ducato-8a651ad182414bb0a8b6c6d8d5bd7c01",
-    "inputSha256": "4a45c558d7806c08f4fb4e3722af8ebb6ed2d457a2f432d8c991ba11f4c762d3",
-    "outputSha256": "a56bf05ed7d2db8ff520aa9273d174efe7bb55dd7f52bf786df68b413f77f02f",
-    "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "a56bf05ed7d2db8ff520aa9273d174efe7bb55dd7f52bf786df68b413f77f02f",
+    "outputSha256": "a6e311f5eaff797125d94eab17edcd063ecc596c0932b837031db3eaf4e801f4",
+    "operation": "Fitted vented steel rims, projected the sliding and split cargo door seams and hinges onto the Ducato and separated front and rear lamp lenses.",
+    "previous": {
+      "id": "CAR225",
+      "sourceUrl": "https://sketchfab.com/3d-models/2014-fiat-ducato-8a651ad182414bb0a8b6c6d8d5bd7c01",
+      "inputSha256": "4a45c558d7806c08f4fb4e3722af8ebb6ed2d457a2f432d8c991ba11f4c762d3",
+      "outputSha256": "a56bf05ed7d2db8ff520aa9273d174efe7bb55dd7f52bf786df68b413f77f02f",
+      "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR228",
@@ -1143,9 +1157,16 @@
   {
     "id": "CAR231",
     "sourceUrl": "https://sketchfab.com/3d-models/2003-chevrolet-express-gmc-savana-2500-cargo-van-ed2a0b37a01e4e51ba5b82c35d4a9dae",
-    "inputSha256": "124a221a311bca312f545b5cbcd20fa31f5397f07e7acc4a9f843dcaa03b3e6f",
-    "outputSha256": "42c5547fb4a926bc0772eb3ae6e9bfc3f9c73d0bf9cda7ba17226208e20568fb",
-    "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "42c5547fb4a926bc0772eb3ae6e9bfc3f9c73d0bf9cda7ba17226208e20568fb",
+    "outputSha256": "2e505bb6b4fb29a90ad32ede67d9432e77f3bd2c07af21015dfd136600ea6d25",
+    "operation": "Matched the Express rear roof cap to the body, fitted six-spoke wheels and rebuilt the door seams, hinges and light covers.",
+    "previous": {
+      "id": "CAR231",
+      "sourceUrl": "https://sketchfab.com/3d-models/2003-chevrolet-express-gmc-savana-2500-cargo-van-ed2a0b37a01e4e51ba5b82c35d4a9dae",
+      "inputSha256": "124a221a311bca312f545b5cbcd20fa31f5397f07e7acc4a9f843dcaa03b3e6f",
+      "outputSha256": "42c5547fb4a926bc0772eb3ae6e9bfc3f9c73d0bf9cda7ba17226208e20568fb",
+      "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR232",
@@ -1290,9 +1311,16 @@
   {
     "id": "CAR245",
     "sourceUrl": "https://sketchfab.com/3d-models/dodge-ram-3500-6cd63c21d1bc46dc84ab09bb67483b8e",
-    "inputSha256": "340cc8cdf2a245e8ad0a6efdf8b38542dd460d17f1b47f0335a5bed7f9b8a3ef",
-    "outputSha256": "66fcc29c283669aefa452d1a21830aee105bac0c98efbb4daf7a1a9bd6face82",
-    "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "66fcc29c283669aefa452d1a21830aee105bac0c98efbb4daf7a1a9bd6face82",
+    "outputSha256": "2225be2732e55ff7741dcb17192b96a5f4bc916aaba63c7006c2c45c8fe4ace7",
+    "operation": "Fitted dual rear tires, eight-spoke heavy-duty rims, an inset slatted grille and tailgate seams to the Ram. Separated the headlight lenses.",
+    "previous": {
+      "id": "CAR245",
+      "sourceUrl": "https://sketchfab.com/3d-models/dodge-ram-3500-6cd63c21d1bc46dc84ab09bb67483b8e",
+      "inputSha256": "340cc8cdf2a245e8ad0a6efdf8b38542dd460d17f1b47f0335a5bed7f9b8a3ef",
+      "outputSha256": "66fcc29c283669aefa452d1a21830aee105bac0c98efbb4daf7a1a9bd6face82",
+      "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR246",
@@ -1381,9 +1409,16 @@
   {
     "id": "CAR257",
     "sourceUrl": "https://sketchfab.com/3d-models/mercedes-benz-sprinter-152f62800be34652af0545487129ca2e",
-    "inputSha256": "76b14c1b6427584d9dcbf92f55602a35ed622a4afb9d453af39fb1967c7dcd24",
-    "outputSha256": "ddbfbca606a763026eae31a2a65c53c7f423bd1a4dfd31cb64dcb221103b5e8e",
-    "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "ddbfbca606a763026eae31a2a65c53c7f423bd1a4dfd31cb64dcb221103b5e8e",
+    "outputSha256": "a431cc4fdbfcb0957b3e7b5c8a33aa7842cd137f58cb4b475a8c68a0e1beb68e",
+    "operation": "Added paired Sprinter cargo doors, a sliding door outline and glazing divider. Restored the headlight housings and fitted vented wheels.",
+    "previous": {
+      "id": "CAR257",
+      "sourceUrl": "https://sketchfab.com/3d-models/mercedes-benz-sprinter-152f62800be34652af0545487129ca2e",
+      "inputSha256": "76b14c1b6427584d9dcbf92f55602a35ed622a4afb9d453af39fb1967c7dcd24",
+      "outputSha256": "ddbfbca606a763026eae31a2a65c53c7f423bd1a4dfd31cb64dcb221103b5e8e",
+      "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR261",
@@ -1402,9 +1437,16 @@
   {
     "id": "CAR264",
     "sourceUrl": "https://sketchfab.com/3d-models/2011-dacia-renault-duster-30bc2e09de66426bb67be72c95fa2476",
-    "inputSha256": "db5fb7553e452e3048ddbd0191f8899fc35977613127f5ea3d2c43fc40b76a72",
-    "outputSha256": "b86452e6ec42da0efe2f006cce6af750367300aeba41931fa5e11d4c76ca85bd",
-    "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "b86452e6ec42da0efe2f006cce6af750367300aeba41931fa5e11d4c76ca85bd",
+    "outputSha256": "9a257fb61aff7501396fb21bf4ec5faa1f705a18eb792ab41186043262d8a40c",
+    "operation": "Separated Duster light covers, grille, rails and sills, softened the side reflections and fitted twin-spoke wheels.",
+    "previous": {
+      "id": "CAR264",
+      "sourceUrl": "https://sketchfab.com/3d-models/2011-dacia-renault-duster-30bc2e09de66426bb67be72c95fa2476",
+      "inputSha256": "db5fb7553e452e3048ddbd0191f8899fc35977613127f5ea3d2c43fc40b76a72",
+      "outputSha256": "b86452e6ec42da0efe2f006cce6af750367300aeba41931fa5e11d4c76ca85bd",
+      "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR265",
@@ -1612,9 +1654,16 @@
   {
     "id": "CAR310",
     "sourceUrl": "https://sketchfab.com/3d-models/chevrolet-damas-70f8556e4b3840e7b975f0e000b54757",
-    "inputSha256": "40433d570da784c2f5845c624326645bd552491edf96c7c4fada3af698565d29",
-    "outputSha256": "fe5fdfe3996dff0004f068282824ccdff507e42515019c5ea48e2d87db82eb7f",
-    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+    "inputSha256": "fe5fdfe3996dff0004f068282824ccdff507e42515019c5ea48e2d87db82eb7f",
+    "outputSha256": "65e75cf14e409dcb00091c0505d13d0310777d057633f888f7440f9b77ade212",
+    "operation": "Exposed the Damas headlight reflectors behind separate clear lenses, framed the sliding doors and rear hatch and fitted small steel wheels.",
+    "previous": {
+      "id": "CAR310",
+      "sourceUrl": "https://sketchfab.com/3d-models/chevrolet-damas-70f8556e4b3840e7b975f0e000b54757",
+      "inputSha256": "40433d570da784c2f5845c624326645bd552491edf96c7c4fada3af698565d29",
+      "outputSha256": "fe5fdfe3996dff0004f068282824ccdff507e42515019c5ea48e2d87db82eb7f",
+      "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+    }
   },
   {
     "id": "CAR311",
@@ -1752,9 +1801,16 @@
   {
     "id": "CAR329",
     "sourceUrl": "https://sketchfab.com/3d-models/jeep-kj-renegade-painted-13c4d0fbbfb542c0b0614459d2f12324",
-    "inputSha256": "da8137fc7a8dbe82db4a652f3ed9dfc2fcf92fccf08254c83de841eeca54bece",
-    "outputSha256": "133f00ee380615d2e15ec0e020e9392f29484770b2ad06e034295f6c20bcc32b",
-    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+    "inputSha256": "133f00ee380615d2e15ec0e020e9392f29484770b2ad06e034295f6c20bcc32b",
+    "outputSha256": "ab170909ba5d3b6aaf56279722b83a04b6188189144ff02f09ba85546f9062b3",
+    "operation": "Recessed the Liberty headlamps into reflector rings, restored the satin grille and glazing, and fitted dark five-spoke wheels.",
+    "previous": {
+      "id": "CAR329",
+      "sourceUrl": "https://sketchfab.com/3d-models/jeep-kj-renegade-painted-13c4d0fbbfb542c0b0614459d2f12324",
+      "inputSha256": "da8137fc7a8dbe82db4a652f3ed9dfc2fcf92fccf08254c83de841eeca54bece",
+      "outputSha256": "133f00ee380615d2e15ec0e020e9392f29484770b2ad06e034295f6c20bcc32b",
+      "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+    }
   },
   {
     "id": "CAR330",
@@ -1766,9 +1822,16 @@
   {
     "id": "CAR331",
     "sourceUrl": "https://sketchfab.com/3d-models/land-rover-defender-110-5773ec04488b46148816b5f7a9f3f44f",
-    "inputSha256": "3e90ec557c2248c1d84e20ba625a3e440009ebb4e86d251285351aa112185caf",
-    "outputSha256": "f4e64e5a5713509e9760111a6c432037012b9c5d09bedbaade262bb2fa034515",
-    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+    "inputSha256": "f4e64e5a5713509e9760111a6c432037012b9c5d09bedbaade262bb2fa034515",
+    "outputSha256": "a79d7734aab3514f9857da886bdca033040d012ae7353b8a8fbe892b8d55562f",
+    "operation": "Separated the Defender tail and turn lamps, framed the side windows and doors, reduced windshield glare and fitted five-vent pressed steel rims.",
+    "previous": {
+      "id": "CAR331",
+      "sourceUrl": "https://sketchfab.com/3d-models/land-rover-defender-110-5773ec04488b46148816b5f7a9f3f44f",
+      "inputSha256": "3e90ec557c2248c1d84e20ba625a3e440009ebb4e86d251285351aa112185caf",
+      "outputSha256": "f4e64e5a5713509e9760111a6c432037012b9c5d09bedbaade262bb2fa034515",
+      "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+    }
   },
   {
     "id": "CAR332",
@@ -1815,9 +1878,16 @@
   {
     "id": "CAR337",
     "sourceUrl": "https://sketchfab.com/3d-models/mitsubishi-pajero-1998-4x4-335c7377813a4ff682a3e5d7a676852a",
-    "inputSha256": "d0548814e1ae46e2d8cb9fd892c4fa6b7f0bb2c8dfe0590b93e0ba7da2daf2ec",
-    "outputSha256": "7e7d2b124b72fe4a5e3e566e9b4c282a072d31c4c7f4df0f9244656c02caa6c3",
-    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+    "inputSha256": "7e7d2b124b72fe4a5e3e566e9b4c282a072d31c4c7f4df0f9244656c02caa6c3",
+    "outputSha256": "db1885fd86ad2d18da8f1efc5c9626baa1c1165b0532a9946838e3af5f7f97d3",
+    "operation": "Added curved turn and reversing strips to the Pajero rear lamps, separated the headlight lenses and fitted six-spoke wheels.",
+    "previous": {
+      "id": "CAR337",
+      "sourceUrl": "https://sketchfab.com/3d-models/mitsubishi-pajero-1998-4x4-335c7377813a4ff682a3e5d7a676852a",
+      "inputSha256": "d0548814e1ae46e2d8cb9fd892c4fa6b7f0bb2c8dfe0590b93e0ba7da2daf2ec",
+      "outputSha256": "7e7d2b124b72fe4a5e3e566e9b4c282a072d31c4c7f4df0f9244656c02caa6c3",
+      "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+    }
   },
   {
     "id": "CAR338",
