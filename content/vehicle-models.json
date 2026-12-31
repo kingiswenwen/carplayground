@@ -94,8 +94,8 @@
   {
     "id": "CAR06",
     "file": "media/models/car06.glb",
-    "bytes": 1925168,
-    "sha256": "6a08de1e14ca20d0f0377b2f4daf3cd9f17cc3321e70577461f71be44e46c099",
+    "bytes": 1918100,
+    "sha256": "9ba56010a8071ba72e840b11e40a3dbe2670f67d02b30d85ddd0a264ffc812bf",
     "color": "#b78455",
     "rotationY": 0,
     "paintMaterials": [
@@ -112,13 +112,13 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/2d18dfd9db96bbf0d9cffa949deaf7f571388cbf/assets/pagani-huayra.glb",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views. Removed the fixed upper wing and supports from the Huayra while retaining the original rear flaps. Separated the six taillight lenses and front lamp glass."
     },
     "preservePaint": true,
     "catalogKey": "pagani/huayra",
     "playFile": "media/models/play/car06.glb",
-    "playBytes": 665364,
-    "playSha256": "0bf5869c04e5047ba0635821022bf2f5e58dc570c853288003fb0ef1a6a07b96"
+    "playBytes": 727620,
+    "playSha256": "1c750bad8bcc150e38ab76578152dfd29338e095cfde1df65ff2b9dba0ed09b8"
   },
   {
     "id": "CAR10",
@@ -154,8 +154,8 @@
   {
     "id": "CAR11",
     "file": "media/models/car11.glb",
-    "bytes": 4776156,
-    "sha256": "ad0f6a15eef46a8ae9a7579c61a0321a43f86b410c7557172c399dbf4fa206db",
+    "bytes": 4843796,
+    "sha256": "49e49e33fd6a1b8f3d78cb3ab87bbe142ddddb70228dd1c6b1ee80617b63bfc7",
     "color": "#1673c3",
     "rotationY": 1.5707963267948966,
     "paintMaterials": [
@@ -172,13 +172,13 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/2d18dfd9db96bbf0d9cffa949deaf7f571388cbf/assets/audi-r8.glb",
-      "modifications": "Mirror optimized mesh topology and meshopt compression. App uniformly scales, positions and recolors specified paint materials; original proportions retained. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Mirror optimized mesh topology and meshopt compression. App uniformly scales, positions and recolors specified paint materials; original proportions retained. Calibrated PBR finishes and light response for the studio and road views. Straightened the R8 wheel, brake and tire assemblies, centered them under the arches and separated the lamp lenses from the glazing."
     },
     "excludedNodes": [],
     "recalculateNormals": false,
     "playFile": "media/models/play/car11.glb",
-    "playBytes": 459372,
-    "playSha256": "1cef08ee46a0d1fc30fa5f0b68e7ceeb6a1718e6e95256c7a017c9d49b12f8cd",
+    "playBytes": 492516,
+    "playSha256": "45d21167be957b7c730a63f9f60d06e33458b29f2a8bf69291ab24d77c45fa1f",
     "catalogKey": "audi/r8",
     "preservePaint": true
   },
@@ -215,8 +215,8 @@
   {
     "id": "CAR29",
     "file": "media/models/car29.glb",
-    "bytes": 821996,
-    "sha256": "2ac31677e7403a82b1af05e9f284b51bfdfacb257c6341da8e0914c752e13dc4",
+    "bytes": 774720,
+    "sha256": "3eba4681aad0ce34ff13b3fe6323e0578baa4d15d5b37c551a366f1f833c4520",
     "color": "#ae1125",
     "rotationY": 0,
     "paintMaterials": [
@@ -233,19 +233,19 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/2d18dfd9db96bbf0d9cffa949deaf7f571388cbf/assets/dodge-viper.glb",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views. Kept the lower Viper GTS lip and splitter, removed the second wing, canards and overlapping splitter, and separated the headlamp covers."
     },
     "preservePaint": true,
     "catalogKey": "dodge/viper",
     "playFile": "media/models/play/car29.glb",
-    "playBytes": 473056,
-    "playSha256": "723dd60650aa1746a6aa88f4c1ca577dbfff355a21eb3567bf358f6ed8c90fd4"
+    "playBytes": 532292,
+    "playSha256": "f32e7ac1125f2b585ac555df8c0457e7c993d2a16948451def585c7519d4b532"
   },
   {
     "id": "CAR30",
     "file": "media/models/car30.glb",
-    "bytes": 546160,
-    "sha256": "8ecaa0613b37f3a4eae7f0dc7a7d9bfab1488c473c32801379c01ccaf3401c0d",
+    "bytes": 467024,
+    "sha256": "cf0a7c456f0553035bd92e5cbde80acf1527ccbfad384a6d99cc7bd2310b9c8b",
     "preservePaint": true,
     "color": "#b1c5d7",
     "rotationY": 0,
@@ -263,18 +263,18 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://mirror.traines.eu/sketchfab-backup/dc/dc99c215b2b147ed920101bce39287ca.zip",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Smoothed the i8 body normals and restored dark glazing in place of opaque white glazing. Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Smoothed the i8 body normals and restored dark glazing in place of opaque white glazing. Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views. Separated clear i8 lenses, dark reflector housings and blue projectors, refined the window seams and fitted two-tone turbine spokes."
     },
     "catalogKey": "bmw/i8",
     "playFile": "media/models/play/car30.glb",
-    "playBytes": 448300,
-    "playSha256": "aba02b5c463ff6ed0c3cf9b112932ebe844f5614e9e8c474a34727096841a762"
+    "playBytes": 424232,
+    "playSha256": "d935ca5f1d81ae93d11babab4d2a83028772ce91145a27f01c39249535a44c28"
   },
   {
     "id": "CAR31",
     "file": "media/models/car31.glb",
-    "bytes": 662888,
-    "sha256": "08d9723304efbab6fa86cddb5742fc3f88e1f886a7228667d60a42884baa5178",
+    "bytes": 846988,
+    "sha256": "a536f1a1491e3941f62eca1c6ab4248fc17738d22408fb16913dab131b003e68",
     "color": "#f59a0c",
     "rotationY": 3.141592653589793,
     "paintMaterials": [
@@ -291,13 +291,13 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/2d18dfd9db96bbf0d9cffa949deaf7f571388cbf/assets/lamborghini-countach-lp500s.glb",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views. Built a recessed two-seat cabin, dashboard and steering wheel behind the Countach glazing. Darkened the seals and refined the popup lamps."
     },
     "preservePaint": true,
     "catalogKey": "lamborghini/countach",
     "playFile": "media/models/play/car31.glb",
-    "playBytes": 463328,
-    "playSha256": "b36ac03c8bbaca37e77505d4e17ed50e1bc013ce5ce96055f5cf406a3578ebff"
+    "playBytes": 477264,
+    "playSha256": "0d5d6767853c630895930b88f57b2664084ee61c5864ee953d5c94e7b886e599"
   },
   {
     "id": "CAR32",
@@ -331,8 +331,8 @@
   {
     "id": "CAR39",
     "file": "media/models/car39.glb",
-    "bytes": 2106356,
-    "sha256": "ce2590a4e324ca45ccc4c1cfedd9555ac4bf6a2743eb4adee5d6fc1827ef4d4f",
+    "bytes": 2398296,
+    "sha256": "d4867ef047212083750298c98920bbde8a58985686985dd9f76469fc017829f5",
     "color": "#222731",
     "rotationY": 0,
     "paintMaterials": [
@@ -349,13 +349,13 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/2d18dfd9db96bbf0d9cffa949deaf7f571388cbf/assets/lamborghini-centenario-lp-770.glb",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views. Aligned both steered Centenario wheels, fitted brake calipers, levelled the axles, softened the hood normals and separated the lamp lenses."
     },
     "preservePaint": true,
     "catalogKey": "lamborghini/centenario",
     "playFile": "media/models/play/car39.glb",
-    "playBytes": 849328,
-    "playSha256": "c95e7d9ee083e2f7b4caa65dbb510a7efa566550a38ab28ac3fea149a7c78fa1"
+    "playBytes": 992096,
+    "playSha256": "c6d9af9b56ec0ce06b43609afb55e57441286ab1e65b3a1219e4205b7dadef01"
   },
   {
     "id": "CAR43",
@@ -389,8 +389,8 @@
   {
     "id": "CAR45",
     "file": "media/models/car45.glb",
-    "bytes": 4806296,
-    "sha256": "b28b1accf7902a807143f9b4c2614fcce4cfc74e326212a209d02fd12ff947c0",
+    "bytes": 4780132,
+    "sha256": "14b98012dd8adbb82e4966ff454cb3813450de69acab9cfaa491ba0d8d9923f4",
     "color": "#e8a91e",
     "rotationY": 0,
     "paintMaterials": [
@@ -407,13 +407,13 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/2d18dfd9db96bbf0d9cffa949deaf7f571388cbf/assets/ferrari-599-gto.glb",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views. Removed the separate high wing from the 599 trunk, restored the red lamp clusters and differentiated the wheels from the carbon trim."
     },
     "preservePaint": true,
     "catalogKey": "ferrari/599-gto",
     "playFile": "media/models/play/car45.glb",
-    "playBytes": 1566448,
-    "playSha256": "775175fa4f775913ea7071cb37a1ec91e8f87a0895a81e78d5ad5fda90c195f9"
+    "playBytes": 1561388,
+    "playSha256": "ce2f3a229a6a4ceaf575804ca9dcadb5bd4cd40802d2b3fbd3f5726b93d4a3a9"
   },
   {
     "id": "CAR48",
@@ -506,8 +506,8 @@
   {
     "id": "CAR62",
     "file": "media/models/car62.glb",
-    "bytes": 3709072,
-    "sha256": "7dff305406e2150f73d8506dc132b2577f4ef600c0757c720758e7f163ad7cf6",
+    "bytes": 3719296,
+    "sha256": "c399d0166ba84b1c0da7e0a4388f12940658b5d6fd1117752f1c793e1a733e12",
     "color": "#d4b6a2",
     "rotationY": 0,
     "paintMaterials": [
@@ -524,13 +524,13 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/2d18dfd9db96bbf0d9cffa949deaf7f571388cbf/assets/pagani-utopia.glb",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views. Separated the Utopia tail and headlamps, exposed the four exhaust tips and fitted recessed slats behind the lower bumper."
     },
     "preservePaint": true,
     "catalogKey": "pagani/utopia",
     "playFile": "media/models/play/car62.glb",
-    "playBytes": 1372532,
-    "playSha256": "ca51dbcbd683bb88177b5a0c98da32c4882bfe3f76c05385b951559cf0f2ecc4"
+    "playBytes": 1541064,
+    "playSha256": "bf118a7734e39ad95604c23213cc4382dd7eee5c73c3a48f4ffd3eb4b8b203af"
   },
   {
     "id": "CAR65",
@@ -1643,8 +1643,8 @@
   {
     "id": "CAR08",
     "file": "media/models/car08.glb",
-    "bytes": 1084448,
-    "sha256": "85fd673a2df15c0db10fbd7a49cd53da842596625811256ed4adf3c1b2a3ca34",
+    "bytes": 1080728,
+    "sha256": "7356600caf9eda20d7d27bebc0c4f7a72ede8ac015c54dac3434f50085b1704d",
     "preservePaint": true,
     "color": "#277e72",
     "rotationY": 0,
@@ -1662,12 +1662,12 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/2d18dfd9db96bbf0d9cffa949deaf7f571388cbf/assets/aston-martin-vantage.glb",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views. Separated the Vantage lamp covers from the cabin and removed the separate high blade, stays and mounting hardware above the trunk."
     },
     "catalogKey": "aston-martin/vantage",
     "playFile": "media/models/play/car08.glb",
-    "playBytes": 824128,
-    "playSha256": "7655e547dc8f5020b9ef80eb26bd0d77acefcc7b2df4e4ce1088d6a1ae40cc44"
+    "playBytes": 962692,
+    "playSha256": "0165d4067b824f84731adbac4b11c10a3fb5ae0c07ef40d1e5ca3a5118ac2d57"
   },
   {
     "id": "CAR09",
@@ -1820,8 +1820,8 @@
   {
     "id": "CAR194",
     "file": "media/models/car194.glb",
-    "bytes": 1371244,
-    "sha256": "6de3564550593a7014c7e54f3a1c2c0e105519b2ab903867abb7133b2a19a11a",
+    "bytes": 1347468,
+    "sha256": "f9c4478dbf1861aed91ea38c079e6afe1f631c921c42bd9a45501081c64153b5",
     "preservePaint": true,
     "color": "#697888",
     "rotationY": 0,
@@ -1839,12 +1839,12 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/2d18dfd9db96bbf0d9cffa949deaf7f571388cbf/assets/mercedes-benz-190e-evo.glb",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views. Removed the bolt-on tall wing, separated amber indicators, red stop lights and clear headlamps, and matched the windshield to the side glazing."
     },
     "catalogKey": "mercedes-benz/190-e",
     "playFile": "media/models/play/car194.glb",
-    "playBytes": 633768,
-    "playSha256": "db56dfb3e80f9832928f48d9529fbeff2fc122d95e5b3c86ff6548f22769a77c"
+    "playBytes": 654108,
+    "playSha256": "e411e20d7827afab88cd65cc190514b466e279b0370b09e9280765ce38b93131"
   },
   {
     "id": "CAR14",

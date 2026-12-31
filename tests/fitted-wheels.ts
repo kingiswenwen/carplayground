@@ -1,6 +1,6 @@
 // Tires with an unobstructed view of the road between disc and rim.
 export const backedWheels = new Set([
-  'CAR120', 'CAR149', 'CAR160', 'CAR165', 'CAR222', 'CAR267', 'CAR305', 'CAR306', 'CAR333',
+  'CAR30', 'CAR120', 'CAR149', 'CAR160', 'CAR165', 'CAR222', 'CAR267', 'CAR305', 'CAR306', 'CAR333',
 ]);
 
 // Check the same catalog cars for both simplification and axle attachment.

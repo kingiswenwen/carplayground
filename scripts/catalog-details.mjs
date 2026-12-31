@@ -4,7 +4,7 @@ import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 // Measurements use the source axes and thousandths of the car's overall length.
-function detailFrame(doc,scene){
+export function detailFrame(doc,scene){
  const {min,max}=getBounds(scene),center=new T.Vector3(...min).lerp(new T.Vector3(...max),.5);
  const unit=Math.max(max[0]-min[0],max[2]-min[2])/1000;
  const buffer=doc.getRoot().listBuffers()[0];

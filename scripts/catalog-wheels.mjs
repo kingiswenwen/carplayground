@@ -6,6 +6,8 @@ import * as T from 'three';
 // Radial dimensions are fractions of the rim radius, depth uses tire radius.
 const graphite=[.095,.115,.145],silver=[.39,.44,.5],satin=[.24,.27,.31];
 const designs={
+ CAR30:{backplate:true,count:5,metal:[.036,.051,.076],machined:true,cap:[.012,.138,.31],lip:.06,
+  blade:[[.2,.102,0,.243],[.44,.147,.106,.266],[.74,.166,.222,.308],[.953,.216,.286,.292]]},
  CAR60:{count:10,metal:satin,lip:.099,cap:[.4,.017,.014],
   blade:[[.205,.052,0,.24],[.47,.041,0,.277],[.915,.055,0,.288]]},
  CAR120:{backplate:true,count:5,metal:graphite,fork:.245,lip:.094,

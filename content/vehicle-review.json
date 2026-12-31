@@ -29,8 +29,8 @@
   {
     "id": "CAR06",
     "catalogKey": "pagani/huayra",
-    "playSha256": "0bf5869c04e5047ba0635821022bf2f5e58dc570c853288003fb0ef1a6a07b96",
-    "sha256": "6a08de1e14ca20d0f0377b2f4daf3cd9f17cc3321e70577461f71be44e46c099",
+    "playSha256": "1c750bad8bcc150e38ab76578152dfd29338e095cfde1df65ff2b9dba0ed09b8",
+    "sha256": "9ba56010a8071ba72e840b11e40a3dbe2670f67d02b30d85ddd0a264ffc812bf",
     "display": false,
     "photoPage": "https://www.autogespot.com/pagani-huayra-bc/2020/12/19",
     "note": "固定大尾翼和分流器更接近BC等特殊版本，车库只标Huayra，版本未核准"
@@ -47,8 +47,8 @@
   {
     "id": "CAR08",
     "catalogKey": "aston-martin/vantage",
-    "playSha256": "7655e547dc8f5020b9ef80eb26bd0d77acefcc7b2df4e4ce1088d6a1ae40cc44",
-    "sha256": "85fd673a2df15c0db10fbd7a49cd53da842596625811256ed4adf3c1b2a3ca34",
+    "playSha256": "0165d4067b824f84731adbac4b11c10a3fb5ae0c07ef40d1e5ca3a5118ac2d57",
+    "sha256": "7356600caf9eda20d7d27bebc0c4f7a72ede8ac015c54dac3434f50085b1704d",
     "display": false,
     "photoPage": "https://www.motortrend.com/news/2021-aston-martin-vantage-roadster-first-drive-review-photos/",
     "note": "与普通Roadster相比多出高尾翼和改装包围，车型卡片未说明版本"
@@ -74,8 +74,8 @@
   {
     "id": "CAR11",
     "catalogKey": "audi/r8",
-    "playSha256": "1cef08ee46a0d1fc30fa5f0b68e7ceeb6a1718e6e95256c7a017c9d49b12f8cd",
-    "sha256": "ad0f6a15eef46a8ae9a7579c61a0321a43f86b410c7557172c399dbf4fa206db",
+    "playSha256": "45d21167be957b7c730a63f9f60d06e33458b29f2a8bf69291ab24d77c45fa1f",
+    "sha256": "49e49e33fd6a1b8f3d78cb3ab87bbe142ddddb70228dd1c6b1ee80617b63bfc7",
     "display": false,
     "photoPage": "https://www.businessinsider.com/audi-r8-v10-quattro-review-2016-5",
     "note": "前轮处于转向状态，宽体轮眉、机盖双开孔与外伸前铲和原厂R8不同"
@@ -146,8 +146,8 @@
   {
     "id": "CAR29",
     "catalogKey": "dodge/viper",
-    "playSha256": "723dd60650aa1746a6aa88f4c1ca577dbfff355a21eb3567bf358f6ed8c90fd4",
-    "sha256": "2ac31677e7403a82b1af05e9f284b51bfdfacb257c6341da8e0914c752e13dc4",
+    "playSha256": "f32e7ac1125f2b585ac555df8c0457e7c993d2a16948451def585c7519d4b532",
+    "sha256": "3eba4681aad0ce34ff13b3fe6323e0578baa4d15d5b37c551a366f1f833c4520",
     "display": false,
     "photoPage": "https://commons.wikimedia.org/wiki/File%3A2016_Dodge_Viper_ACR_with_Extreme_Aero_package%2C_front_left%2C_06-16-2024.jpg",
     "note": "大尾翼和前铲指向ACR套件，机盖通风口及前翼子板细节未能确认"
@@ -155,8 +155,8 @@
   {
     "id": "CAR30",
     "catalogKey": "bmw/i8",
-    "playSha256": "aba02b5c463ff6ed0c3cf9b112932ebe844f5614e9e8c474a34727096841a762",
-    "sha256": "8ecaa0613b37f3a4eae7f0dc7a7d9bfab1488c473c32801379c01ccaf3401c0d",
+    "playSha256": "d935ca5f1d81ae93d11babab4d2a83028772ce91145a27f01c39249535a44c28",
+    "sha256": "cf0a7c456f0553035bd92e5cbde80acf1527ccbfad384a6d99cc7bd2310b9c8b",
     "display": false,
     "photoPage": "https://commons.wikimedia.org/wiki/File%3ABMW_i8_in_Berlin_trimmed.jpg",
     "note": "双肾和悬浮顶可辨，但灯体近乎消失，车窗与轮毂缺少实车层次"
@@ -164,8 +164,8 @@
   {
     "id": "CAR31",
     "catalogKey": "lamborghini/countach",
-    "playSha256": "b36ac03c8bbaca37e77505d4e17ed50e1bc013ce5ce96055f5cf406a3578ebff",
-    "sha256": "08d9723304efbab6fa86cddb5742fc3f88e1f886a7228667d60a42884baa5178",
+    "playSha256": "0d5d6767853c630895930b88f57b2664084ee61c5864ee953d5c94e7b886e599",
+    "sha256": "a536f1a1491e3941f62eca1c6ab4248fc17738d22408fb16913dab131b003e68",
     "display": false,
     "photoPage": "https://autos.yahoo.com/classic-and-collector/articles/us-college-student-finds-rare-123117679.html",
     "note": "整片不透明黑窗、轮拱和车头块面过度简化"
@@ -182,8 +182,8 @@
   {
     "id": "CAR39",
     "catalogKey": "lamborghini/centenario",
-    "playSha256": "c95e7d9ee083e2f7b4caa65dbb510a7efa566550a38ab28ac3fea149a7c78fa1",
-    "sha256": "ce2590a4e324ca45ccc4c1cfedd9555ac4bf6a2743eb4adee5d6fc1827ef4d4f",
+    "playSha256": "c6d9af9b56ec0ce06b43609afb55e57441286ab1e65b3a1219e4205b7dadef01",
+    "sha256": "d4867ef047212083750298c98920bbde8a58985686985dd9f76469fc017829f5",
     "display": false,
     "photoPage": "https://www.autogespot.nl/lamborghini-centenario-lp770-4/2025/03/08",
     "note": "楔形车鼻、门侧凹口及车尾竖向扩散片符合Centenario。本轮复核发现前灯罩像平面色块，机盖中部反光呈锐利折线，轮内结构过于简略"
@@ -200,8 +200,8 @@
   {
     "id": "CAR45",
     "catalogKey": "ferrari/599-gto",
-    "playSha256": "775175fa4f775913ea7071cb37a1ec91e8f87a0895a81e78d5ad5fda90c195f9",
-    "sha256": "b28b1accf7902a807143f9b4c2614fcce4cfc74e326212a209d02fd12ff947c0",
+    "playSha256": "ce2f3a229a6a4ceaf575804ca9dcadb5bd4cd40802d2b3fbd3f5726b93d4a3a9",
+    "sha256": "14b98012dd8adbb82e4966ff454cb3813450de69acab9cfaa491ba0d8d9923f4",
     "display": false,
     "photoPage": "https://www.autogespot.com/ferrari-599-gto/2026/02/23",
     "note": "加了高支架尾翼和下包围，实拍599 GTO为无高翼的原厂车尾"
@@ -236,8 +236,8 @@
   {
     "id": "CAR62",
     "catalogKey": "pagani/utopia",
-    "playSha256": "ca51dbcbd683bb88177b5a0c98da32c4882bfe3f76c05385b951559cf0f2ecc4",
-    "sha256": "7dff305406e2150f73d8506dc132b2577f4ef600c0757c720758e7f163ad7cf6",
+    "playSha256": "bf118a7734e39ad95604c23213cc4382dd7eee5c73c3a48f4ffd3eb4b8b203af",
+    "sha256": "c399d0166ba84b1c0da7e0a4388f12940658b5d6fd1117752f1c793e1a733e12",
     "display": false,
     "photoPage": "https://topgear.nl/autonieuws/pagani-utopia-op-nederlands-kenteken-dit-kost-ie/",
     "note": "后扩散器和排气区过于平整，灯腔、散热口层次不足"
@@ -605,8 +605,8 @@
   {
     "id": "CAR194",
     "catalogKey": "mercedes-benz/190-e",
-    "playSha256": "db56dfb3e80f9832928f48d9529fbeff2fc122d95e5b3c86ff6548f22769a77c",
-    "sha256": "6de3564550593a7014c7e54f3a1c2c0e105519b2ab903867abb7133b2a19a11a",
+    "playSha256": "e411e20d7827afab88cd65cc190514b466e279b0370b09e9280765ce38b93131",
+    "sha256": "f9c4478dbf1861aed91ea38c079e6afe1f631c921c42bd9a45501081c64153b5",
     "display": false,
     "photoPage": "https://www.classic.com/m/mercedes-benz/190/190-e-25-16-evolution-i/year-1989/",
     "note": "大尾翼和宽包围是赛车化外观，前后灯缺少分色，不能代表普通190 E"

@@ -58,6 +58,16 @@ function collapseBackfaces(part) {
 // Preserve thin, layered surfaces and small window panes as authored. These
 // names are scoped to the reviewed cars; other cars retain their existing LOD.
 const protectedParts = {
+ CAR06: /^(pag_glass|pag_runninglight|CarTown_(Red|Clear)Lens)$/,
+ CAR08: /^(GlassMtl|GlassRed|CarTown_(Red|Clear)Lens)$/,
+ CAR31: /^(GLASS|Material\.00[678]|CarTown_(Cockpit|Seats|Upholstery))$/,
+ CAR39: /^(Glass|LIGT_(RED|BLC)|material_31|CarTown_(ClearLens|Hub|Caliper))$/,
+ CAR62: /^(GlassClear|CSR2_Light|CarTown_(RedLens|Exhaust|Grille|Duct))$/,
+ CAR11: /^(glass|CarTown_(Clear|Red)Lens|white_lights|red_lights)$/,
+ CAR30: /^(Material\.(011|012|017|003)|CarTown_(ClearLens|Barrel))$/,
+ CAR194: /^(Car_backlight_glass(_red)?|Car_Windows_All|CarTown_(ClearLens|Indicator)|head_light)$/,
+ CAR29: /^(pickup_glass|CarTown_ClearLens|gavril_taillight_lowhighbeam_L)$/,
+ CAR45: /^(Glass(_2|_overlay|_rearlight)?\.002|Headlights_lights\.002)$/,
  CAR03: /^TwiXeR_992_(carPaint\.003|carbon_roof\.001|glass\.004|blackGlass\.001)$/,
  CAR05: /^(Rin1Mtl|CarTown_(Rotor|Hub|Caliper))$/,
  CAR07: /^jeskoVehicle_Exterior_mm_(ext|windows|wheel|tyre)1$/,
@@ -148,6 +158,16 @@ const protectedParts = {
 // Tighten the error limit on dense rims, trim and body panels that visibly
 // deform at the default tolerance. These meshes can still shed triangles.
 const detailedParts = {
+ CAR06: /^(PAG_HUAYRA_PAINT|pag_wheels_b)$/,
+ CAR08: /^(OEMPaint|Wheel[12]A)$/,
+ CAR31: /^CARO$/,
+ CAR39: /^(Carbon_R|CRBN_JANTE)$/,
+ CAR62: /^(CSR2_CarPaint|CSR2_Wheel1A_Rim)$/,
+ CAR11: /^(material|body)$/,
+ CAR30: /^Material\.002$/,
+ CAR194: /^(Car_body_color|material_43)$/,
+ CAR29: /^(CSR2_Wheel1A_Rim|pickup)$/,
+ CAR45: /^(CarTown_Graphite|Body\.002)$/,
  CAR03: /^TwiXeR_992_wheels_chrome_1$/,
  CAR09: /^CarTown_Graphite$/,
  CAR10: /^Material\.009$/,
