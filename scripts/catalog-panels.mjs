@@ -89,3 +89,27 @@ export function cargoDoors(doc,scene,{paint,half,bottom,top,hinges,divider=0,gla
  add('CarTown_Hinge',plates,[.097,.114,.134],.54,.37);
  add('CarTown_HingePin',pins,[.31,.345,.386],.71,.35);
 }
+
+// Follow a slanted rectangular lens. Each reflector has a central bulb
+// and a ring set behind the prismatic stripes of the clear cover.
+export function rectangularLights(doc,scene,{material,center,y,r,span,min}){
+ const {add}=detailFrame(doc,scene);
+ const face=panelSurface(doc,scene,'x',1,[material],min);
+ const lines=[],rings=[],bulbs=[];
+ for(const side of [-1,1]){
+  const z=side*center;
+  const loop=Array.from({length:27},(_,i)=>{
+   const a=Math.PI*i/13;
+   return [z+1.18*r*Math.cos(a),y+r*Math.sin(a)];
+  });
+  rings.push(face.line(loop,2.7,1.06));
+  for(let i=-4;i<=4;i++){
+   const u=z+i*span/4;
+   lines.push(face.line([[u,y-r-1],[u,y+r+1]],.92,1.98));
+  }
+  bulbs.push(new T.SphereGeometry(r*.43,16,8).scale(.67,1,1).translate(...face.point(z,y,1.38)));
+ }
+ add('CarTown_LensRibs',lines,[.379,.477,.567],.4,.22);
+ add('CarTown_Reflector',rings,[.111,.146,.197],.6,.26);
+ add('CarTown_Bulb',bulbs,[.567,.648,.732],.54,.21);
+}

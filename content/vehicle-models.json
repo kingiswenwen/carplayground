@@ -2144,8 +2144,8 @@
   {
     "id": "CAR208",
     "file": "media/models/car208.glb",
-    "bytes": 637900,
-    "sha256": "73e163a7feeee07798ccf1c5698fbb2aa2eacaa291bc4a42918d8f18222754c3",
+    "bytes": 565296,
+    "sha256": "7acb26198a735139cabdb41abbea3b71581285749c2bd5dbcb85c9ce0862fc04",
     "preservePaint": true,
     "color": "#3789b2",
     "rotationY": 0,
@@ -2163,13 +2163,13 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/hyundai-tucson.glb",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views.",
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views. Separated Tucson lamp covers from the glazing, detailed the indicator lenses and fitted five split spokes.",
       "mirrorSha256": "4011dfd49efe2735387b66d131975488b936a4f241c1bbfb621a685ec8fa16f7"
     },
     "catalogKey": "hyundai/tucson",
     "playFile": "media/models/play/car208.glb",
-    "playBytes": 422568,
-    "playSha256": "72a7e435b85b7d472b1b5d87e109dd83a90a1364ac67bf061f4a4da34a3b7a66"
+    "playBytes": 423344,
+    "playSha256": "db59bc46fcd43a00fa1b428e5f1ccf71adfd66080fc4b0550bded99b6cb0c4ce"
   },
   {
     "id": "CAR209",
@@ -2294,8 +2294,8 @@
   {
     "id": "CAR214",
     "file": "media/models/car214.glb",
-    "bytes": 1185576,
-    "sha256": "11673de3c4cfa09c8bee050defa4abcaaee8088e24cff5d17350bec97aab69be",
+    "bytes": 1131740,
+    "sha256": "a5047165d7b7a41a71fd4b2464bbbe22c0bc00d75ca843ae247ee4fb30617429",
     "preservePaint": true,
     "color": "#376297",
     "rotationY": 0,
@@ -2313,13 +2313,13 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/subaru-forester.glb",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Added fitted game glazing to the open Forester window frames and toned the silver wheels. Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views.",
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Added fitted game glazing to the open Forester window frames and toned the silver wheels. Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views. Retained the fitted Forester glazing, separated the headlamp lenses, detailed the rear lamps and fitted split five-spoke wheels.",
       "mirrorSha256": "cd2a4af01223070afab9eedb732dd3221e02888e5233aa0236503fe049b9b976"
     },
     "catalogKey": "subaru/forester",
     "playFile": "media/models/play/car214.glb",
-    "playBytes": 480180,
-    "playSha256": "4b5804403ce1d1f992a18eef1cbe55eea12ab30535da161838a90dbecbdb5357"
+    "playBytes": 511692,
+    "playSha256": "87881286a6461b52809545ebeaae25ae1fe0974c5216988e93987164319bc113"
   },
   {
     "id": "CAR215",
@@ -3616,8 +3616,8 @@
   {
     "id": "CAR270",
     "file": "media/models/car270.glb",
-    "bytes": 1178660,
-    "sha256": "baad3dcaea67b3aeceb219091eb4ee2d764821a4706c28ff27b03b1bfb1e0eef",
+    "bytes": 1123484,
+    "sha256": "0b57c89e32c5586f7d174641b312e86793f91cb2ab3ef50d4a5381c6e1bdf807",
     "preservePaint": true,
     "color": "#455969",
     "rotationY": 0,
@@ -3636,12 +3636,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/toyota-sw4.glb",
       "mirrorSha256": "eb0d9aec762b2edc4405f06c949617d0c52dda90a9e552756f67480ca6810f8f",
-      "modifications": "Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Restored the dedicated tire material to dark rubber. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Restored the dedicated tire material to dark rubber. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views. Softened the Fortuner door reflections, restored the headlight surrounds and rear lamps and fitted six two-tone spokes."
     },
     "catalogKey": "toyota/fortuner",
     "playFile": "media/models/play/car270.glb",
-    "playBytes": 501640,
-    "playSha256": "39e89132273d1951e07ca8e8775b027c7b3d399f6abdfe358cb17a2660bbf57b"
+    "playBytes": 578804,
+    "playSha256": "244417b8f0237fa6f0001fe677c0a0e677e0bc6d7707c1f3e8a7663a5d6ba61d"
   },
   {
     "id": "CAR272",
@@ -4726,8 +4726,8 @@
   {
     "id": "CAR307",
     "file": "media/models/car307.glb",
-    "bytes": 1397928,
-    "sha256": "d6f27b8b7220b8fbd80d1b067a9d98dcaf3ea3bb5ba6945d7fde7c47274521be",
+    "bytes": 1562300,
+    "sha256": "3d49c8a17102e3d03c3cc59c4ff146e6712e618e6da3732220acb4966cb10633",
     "preservePaint": true,
     "color": "#6257a8",
     "rotationY": 0,
@@ -4748,12 +4748,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/chery-tiggo.glb",
       "mirrorSha256": "7fd9cc472f244f2e907223d6e4ea66d2f7a660fe188e8ab9225bb9f3bf3f94d4",
-      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies. Separated vertex colours into bodywork, trim and glazing."
+      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies. Separated vertex colours into bodywork, trim and glazing. Smoothed the Tiggo wheel arches and side panels, fitted optics and rear lamps, a cabin and ten-spoke alloys."
     },
     "catalogKey": "chery/tiggo-8",
     "playFile": "media/models/play/car307.glb",
-    "playBytes": 536528,
-    "playSha256": "60529b4f7b9809cad534dc5ce7a5964f8d6be19c0a86821eca4cabcb50d56774"
+    "playBytes": 590804,
+    "playSha256": "2685d5e886e1da351dec2c1c7ce2203077ce65e82077f4dd12dd9cab1974c9b2"
   },
   {
     "id": "CAR308",
@@ -4790,8 +4790,8 @@
   {
     "id": "CAR309",
     "file": "media/models/car309.glb",
-    "bytes": 1073912,
-    "sha256": "75654c0caa3846d459b7160a2878f4ddef8cd815114114a9a1d0399ae830e5cd",
+    "bytes": 999324,
+    "sha256": "1ef8a294ce84a36f5a3533886ef91d870a8f1cbcf131f6b601a4c94683a9286b",
     "preservePaint": true,
     "color": "#91804e",
     "rotationY": 0,
@@ -4812,12 +4812,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/chevrolet-caprice-sw.glb",
       "mirrorSha256": "8f8b55a6b93aa4f1048e6184d2909dcbb6c55ca11dd7a80dbbe6addc5ccac9bc",
-      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies. Removed the luggage from the Caprice roof, retained the rack and detailed the lamps, glass and wheel covers."
     },
     "catalogKey": "chevrolet/caprice",
     "playFile": "media/models/play/car309.glb",
-    "playBytes": 634944,
-    "playSha256": "6d8a85611bfac5db781789278a909ae776363fa9925690c800991c94b10abbe3"
+    "playBytes": 639440,
+    "playSha256": "36886342d1e06fe2721a1c8166402d88c3e818b6b45f627fde724c82fb4cc49a"
   },
   {
     "id": "CAR310",
@@ -4884,8 +4884,8 @@
   {
     "id": "CAR312",
     "file": "media/models/car312.glb",
-    "bytes": 1752284,
-    "sha256": "40043802335e730740448fa2ff642d200386a8a7a56f65c861db48069b67fde7",
+    "bytes": 1695620,
+    "sha256": "e04512b08cf7ea636bc5395837c3ba882010629373a617b6e3e3cde9ef7d7c42",
     "preservePaint": true,
     "color": "#b33731",
     "rotationY": 0,
@@ -4906,18 +4906,18 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/chevrolet-onix.glb",
       "mirrorSha256": "8faed44393614842117e5bbab1b2510252a86dd8fb756066e97e4d550a001086",
-      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies. Stitched eight Onix panes, smoothed the hood, roof and doors, separated the glazing and front and rear lenses and fitted five two-tone spokes."
     },
     "catalogKey": "chevrolet/onix",
     "playFile": "media/models/play/car312.glb",
-    "playBytes": 1184324,
-    "playSha256": "f15d69b21e0b7d0e564fed3cb99d471077c730063f072d5289ad9e78df53948d"
+    "playBytes": 1170580,
+    "playSha256": "dffd20dfc31050bd18220e504cb885683e678e0be38a583a448ea08438317f97"
   },
   {
     "id": "CAR313",
     "file": "media/models/car313.glb",
-    "bytes": 942740,
-    "sha256": "5e980ffeeb07c32340ae93523eba819d1d4586e7a5d9fadbd80ccea6eb03b20e",
+    "bytes": 1101616,
+    "sha256": "7daaac188009a9f5664805626de0c2a6d407a3986603d1f2d00c06916e4b3074",
     "preservePaint": true,
     "color": "#1e89a5",
     "rotationY": 0,
@@ -4936,12 +4936,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/citroen-picasso.glb",
       "mirrorSha256": "a6d51afc250d812c06ce336c87d3644e287f3e410857bf68c42a70a3bc1de1ec",
-      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies. Fitted the C3 Picasso cabin, refined the doors, windows and rear clusters and fitted four split spokes."
     },
     "catalogKey": "citroen/c3-picasso",
     "playFile": "media/models/play/car313.glb",
-    "playBytes": 555212,
-    "playSha256": "0eb8ea052e3da8a437fb577a544e7617b9ff052b23191ecce732a1bfbfb38121"
+    "playBytes": 580652,
+    "playSha256": "e096b21c7ae6bcaf9fa33032d5be632b80717793c7bde7be08e842cc1f7ec605"
   },
   {
     "id": "CAR314",
@@ -4978,8 +4978,8 @@
   {
     "id": "CAR315",
     "file": "media/models/car315.glb",
-    "bytes": 1831852,
-    "sha256": "8942bc25225f4b8c71a53596c0faffaaa54b2b46b529c9abc7efc895415f5163",
+    "bytes": 1771704,
+    "sha256": "7c460b7ab1ef5b759c8c477793c45d82f6eed82c745845854ee43c5eea6eb5bb",
     "preservePaint": true,
     "color": "#994660",
     "rotationY": 0,
@@ -5001,18 +5001,18 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/dodge-journey.glb",
       "mirrorSha256": "401e263c6dfbfaf8a32fd3c26cc2f3cea7e663bab69a83f8c680a52e749c57a5",
-      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies. Reworked the Journey window tint and lamp chambers, smoothed the body and fitted broad five-spoke wheels."
     },
     "catalogKey": "dodge/journey",
     "playFile": "media/models/play/car315.glb",
-    "playBytes": 558392,
-    "playSha256": "b2f3e832d8f25150f063ed063b19df8227b425a714509cae08dfb8243cae9654"
+    "playBytes": 622044,
+    "playSha256": "66ce013254bbd5879dab284dbd0a229008c2f93bc3cb5db1d48012e6ef83bb7d"
   },
   {
     "id": "CAR316",
     "file": "media/models/car316.glb",
-    "bytes": 539120,
-    "sha256": "0456ba5a6af471713e019a364c70ab7e438c20df253e5ba12e8f24a38946e397",
+    "bytes": 709400,
+    "sha256": "c0596dd8f83ed73a80bf96de504df7917b3f15b45140f3c98b42cd49fc331e5e",
     "preservePaint": true,
     "color": "#9b1f32",
     "rotationY": 0,
@@ -5033,12 +5033,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/fiat-linea.glb",
       "mirrorSha256": "c19bb2e4b510a8918283a5142e90ba5ba32fc88cebe37b68dcc635956f22c5d1",
-      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies. Separated the Linea headlight optics, improved the doors, glazing and rear trim and fitted seven spokes."
     },
     "catalogKey": "fiat/linea",
     "playFile": "media/models/play/car316.glb",
-    "playBytes": 401896,
-    "playSha256": "9585d19eb4e37577c91151319fd1430757fed5cc81d5c40784cb496d556ed772"
+    "playBytes": 411812,
+    "playSha256": "57e256a533d1fe76d08152f7c9d7d1ffff6a7c53ab96168d2a72296061f8fc27"
   },
   {
     "id": "CAR317",
@@ -5073,8 +5073,8 @@
   {
     "id": "CAR318",
     "file": "media/models/car318.glb",
-    "bytes": 993916,
-    "sha256": "54e9dbb39086cf3501713a2e6bd32159e6ecf4348b36defd4f2b3c2e3dcaa3b9",
+    "bytes": 923908,
+    "sha256": "2cb1b8fd89c2cb13c710a6f9930fbbd5c12e1e2be55638f126cfd944af498d5e",
     "preservePaint": true,
     "color": "#8a273a",
     "rotationY": 0,
@@ -5095,12 +5095,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/fiat-tipo.glb",
       "mirrorSha256": "4c97b6a31b636e78c7cdcb2fb9e6d6200ac0f097b4d3d77086d3bc450fcabcf6",
-      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies. Restored the Tipo headlamp chambers and tail lenses, toned the grille and fitted five pairs of two-tone spokes."
     },
     "catalogKey": "fiat/tipo",
     "playFile": "media/models/play/car318.glb",
-    "playBytes": 402148,
-    "playSha256": "a7d6b862f03241e952fa2ff64c691c0c476248f9ff33bd6a97d17ac1db137ee6"
+    "playBytes": 432156,
+    "playSha256": "fa68d034e7abf86cb759bb59bd94876ba07b1a0858736a492cb1097303d8bf39"
   },
   {
     "id": "CAR319",

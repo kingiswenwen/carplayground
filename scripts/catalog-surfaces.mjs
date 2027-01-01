@@ -179,7 +179,7 @@ export function removeAccessory(root,match,expected){
 
 // When the exporter batches parts, find complete connected components
 // within a measured region. Never cut through a triangle or a panel.
-export function removeComponents(root,nodeName,within,expectedVertices){
+export function removeComponents(root,nodeName,within,expectedVertices,{anyVertex=false}={}){
  const node=root.listNodes().find(n=>n.getName()===nodeName);
  const parts=node?.getMesh()?.listPrimitives();
  if(parts?.length!==1)throw Error('Unexpected accessory mesh '+nodeName);
@@ -190,10 +190,15 @@ export function removeComponents(root,nodeName,within,expectedVertices){
  const center=new T.Vector3(...min).lerp(new T.Vector3(...max),.5);
  const selected=Array.from({length:pos.getCount()},(_,i)=>
   within(new T.Vector3(...pos.getElement(i,[])).applyMatrix4(world).sub(center).divideScalar(unit)));
- keepCompleteComponents(selected,tri);
+ if(anyVertex){
+  // Keep the components lying entirely outside the region.
+  const outside=selected.map(value=>!value);
+  keepCompleteComponents(outside,tri);
+  outside.forEach((value,i)=>{selected[i]=!value;});
+ }else keepCompleteComponents(selected,tri);
  const remaining=tri.filter(i=>!selected[i]);
- if(!remaining.length || new Set(tri.filter(i=>selected[i])).size!==expectedVertices)
-  throw Error('Unexpected components on '+nodeName);
+ const removed=new Set(tri.filter(i=>selected[i])).size;
+ if(!remaining.length || removed!==expectedVertices)throw Error('Unexpected components on '+nodeName+': '+removed);
  part.setIndices(idx.clone().setArray(remaining));
  compactPrimitive(part);
  if(idx.listParents().length===1)idx.dispose();

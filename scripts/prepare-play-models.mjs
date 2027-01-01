@@ -23,6 +23,16 @@ const maxRelativeError=0.003;
 // Preserve thin, layered surfaces and small window panes as authored. These
 // names are scoped to the reviewed cars; other cars retain their existing LOD.
 const protectedParts = {
+ CAR208: /^(glass|CarTown_(ClearLens|RedLens|LensRibs|Reflector|Bulb))$/,
+ CAR214: /^(Forester_window_glass|CarTown_(ClearLens|RedLens|LensRibs|Reflector|Bulb|Indicator|ReversingLamp))$/,
+ CAR270: /^(2021_Toyota_Fortuner_GV_and_Q_(Windows|DRLs|HeadLightsGlass|TailightsGlass)|CarTown_(LensRibs|Reflector|Bulb|Handle))$/,
+ CAR307: /^CarTown_(Daylight|Window|Cockpit|Seats|Upholstery|LensRibs|Reflector|Bulb|TailRibs|Indicator)$/,
+ CAR309: /^(Windows1Mtl|RoofRackB1Mtl|CarTown_(LensRibs|Reflector|Bulb))$/,
+ CAR312: /^(CarTown_(Window|ClearLens|RedLens))$/,
+ CAR313: /^(glass|CarTown_(Cockpit|Seats|Upholstery|TailRibs|RedLens|Indicator|ReversingLamp))$/,
+ CAR315: /^(ttntraffic_(darkglass|windowglass\.001)|CarTown_(Grille|LensRibs|Reflector|Bulb))$/,
+ CAR316: /^(Vidros|CarTown_(Indicator|ReversingLamp|Cockpit|Seats|Upholstery|Bulb|LensRibs|Reflector|BumperTrim))$/,
+ CAR318: /^(glass|CarTown_(TailRibs|ReversingLamp|LensRibs|Reflector|Bulb))$/,
  CAR242: /^(HeadlightGlass1Mtl\.001|Windows1Mtl\.002|CarTown_(Grille|RedLens|ClearLens))$/,
  CAR248: /^(Material_(2|1[367])|CarTown_(ClearLens|Bulb|Reflector|Indicator|LensRibs))$/,
  CAR250: /^(GLASS_.*|CarTown_(ClearLens|TailRibs))$/,

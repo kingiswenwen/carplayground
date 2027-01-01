@@ -1,3 +1,4 @@
+import {familyRepairs,repairFamily} from './catalog-family.mjs';
 import {compactRepairs,repairCompact} from './catalog-compacts.mjs';
 import {classicRepairs,repairClassic} from './catalog-classics.mjs';
 import {utilityRepairs,repairUtility} from './catalog-utility.mjs';
@@ -14,6 +15,7 @@ export const refinements = {
  ...sportsRepairs,
  ...classicRepairs,
  ...compactRepairs,
+ ...familyRepairs,
  ...utilityRepairs,
  CAR60: 'Fitted ten satin Veyron spokes and softened the body reflections and glass tint.',
  CAR120: 'Fitted five pairs of graphite Challenger spokes and separated the circular lamp reflectors from the black trim.',
@@ -106,7 +108,6 @@ export const refinements = {
 
 export const repairs = {
  ...refinements,
- CAR214: 'Added fitted game glazing to the open Forester window frames and toned the silver wheels.',
 };
 
 // CAR214 has a sunroof but lacks the glass between its window pillars. The
@@ -509,6 +510,10 @@ function smoothXC60Windows(doc,scene){
 export function repairSurfaces(id,doc,scene){
  const root=doc.getRoot();
  if(catalogWheelIds.includes(id))fitCatalogWheels(id,doc);
+ if(Object.hasOwn(familyRepairs,id)){
+  if(id==='CAR214'&&!root.listMaterials().some(m=>m.getName()==='Forester_window_glass'))fitForesterGlass(doc,scene);
+  return repairFamily(id,doc,scene);
+ }
  if(Object.hasOwn(compactRepairs,id))return repairCompact(id,doc,scene);
  if(Object.hasOwn(classicRepairs,id))return repairClassic(id,doc,scene);
  if(Object.hasOwn(utilityRepairs,id))return repairUtility(id,doc,scene);
@@ -996,10 +1001,6 @@ export function repairSurfaces(id,doc,scene){
    break;
   case 'CAR217':
    finish(root,'CarTown_Honey',[.52,.013,.007],.28,.32);
-   break;
-  case 'CAR214':
-   fitForesterGlass(doc,scene);
-   finish(root,'0131_Silver',[.29,.32,.35],.3,.65);
    break;
  }
 }
