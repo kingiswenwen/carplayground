@@ -3044,8 +3044,8 @@
   {
     "id": "CAR242",
     "file": "media/models/car242.glb",
-    "bytes": 699776,
-    "sha256": "39f22e4fc70812a73f226fc7c33c9608f97953ae50fad025cfb56ab8e5014d94",
+    "bytes": 625720,
+    "sha256": "bc697d8a35db19d764dc1d3a39c2b626f023adafb61a4bc5ae44be614b8f908f",
     "preservePaint": true,
     "color": "#744271",
     "rotationY": 0,
@@ -3064,12 +3064,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/chrysler-pt-cruiser.glb",
       "mirrorSha256": "86057d697fe54127b964971761d2bb0e96933202e8da721e912a225e06c380ec",
-      "modifications": "Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views. Separated the PT Cruiser twin grille from the body, restored clear front and red rear lamps and fitted five sweeping bright spokes."
     },
     "catalogKey": "chrysler/pt-cruiser",
     "playFile": "media/models/play/car242.glb",
-    "playBytes": 509876,
-    "playSha256": "316fcd75a243810c0350c3a5e4462e0c1d593c40af9ed32bdbce214404790275"
+    "playBytes": 482392,
+    "playSha256": "94285af4b6c47180f7004d5e492c0104f24c1eae0997aea7dbc251c0ce25564e"
   },
   {
     "id": "CAR244",
@@ -3194,8 +3194,8 @@
   {
     "id": "CAR248",
     "file": "media/models/car248.glb",
-    "bytes": 736220,
-    "sha256": "7c7f8676ae004a7b641a12e662cfcbde721821e08096fd7719f1d27ef5b60c70",
+    "bytes": 675000,
+    "sha256": "d750fc5c35ed6feee28d09b43a497676d441d0ad578967e7288c8eaf9446d2b5",
     "preservePaint": true,
     "color": "#66a3be",
     "rotationY": 0,
@@ -3214,18 +3214,18 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/fiat-idea.glb",
       "mirrorSha256": "c03080ec974ebac0fbd39945a6f5205745e72422e727a7666d83a21e82fa63dc",
-      "modifications": "Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views. Separated the Idea headlight covers and reflectors from the windscreen, added rear indicator bands and fitted seven curved spokes."
     },
     "catalogKey": "fiat/idea",
     "playFile": "media/models/play/car248.glb",
-    "playBytes": 440248,
-    "playSha256": "2e3348d6d12ba33ff87a903864e5576d6cdd4540b7ebdc36cd3328b7fb4688a1"
+    "playBytes": 460404,
+    "playSha256": "f8bc7471fddb41a49050a42181e7596a029f0028490e906e4d3ae5ebe43ca39f"
   },
   {
     "id": "CAR250",
     "file": "media/models/car250.glb",
-    "bytes": 587936,
-    "sha256": "ff0cff95b78b45c3e92994b3df6e4bd5a74f684228b2137184b56fcdcf849edb",
+    "bytes": 511360,
+    "sha256": "cb3b2f3ff465570e305e14f6d9b66e1a3113939286019a87ed8579b2e1c0b8df",
     "preservePaint": true,
     "color": "#dc4931",
     "rotationY": 0,
@@ -3242,12 +3242,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/ford-escort.glb",
       "mirrorSha256": "d73de07e86990d029fde31d7d509e8527a726674be423fe0d0138c6faa97caf1",
-      "modifications": "Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Retained masked paint atlas; calibrated surfaces outside shared UV regions."
+      "modifications": "Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Retained masked paint atlas; calibrated surfaces outside shared UV regions. Separated the Escort rally lamps, restored the rear lenses and trim and fitted four wide, machined spokes."
     },
     "catalogKey": "ford/escort",
     "playFile": "media/models/play/car250.glb",
-    "playBytes": 471780,
-    "playSha256": "e56e498f25e800daa611562062abb5d9853acdc39e6afaa33cb885f053b3272a"
+    "playBytes": 459788,
+    "playSha256": "7435fd6fc7a89a5092db82616fb887d24abfcca2ef9229815e12888956484a5b"
   },
   {
     "id": "CAR251",
@@ -3586,8 +3586,8 @@
   {
     "id": "CAR269",
     "file": "media/models/car269.glb",
-    "bytes": 810352,
-    "sha256": "ac89f05933e5b7ced2aa38c019ac9c29704ecf29a796fb06c1a58c62ac9a0b32",
+    "bytes": 740472,
+    "sha256": "90c5d0a15d6ce88d6695ccc9abf0f0d52c0bdcfa5dab5b9e7a48c4ddd00fa6de",
     "preservePaint": true,
     "color": "#d99228",
     "rotationY": 0,
@@ -3606,12 +3606,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/vw-up.glb",
       "mirrorSha256": "11c34373a13b8c9e1ff1c675967b2859f2a98008092b5a0c82e853f937190031",
-      "modifications": "Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views. Rounded the Up body reflections, fitted curved optics and separated the vertical tail lamps. Fitted five swept two-tone spokes."
     },
     "catalogKey": "volkswagen/up",
     "playFile": "media/models/play/car269.glb",
-    "playBytes": 467108,
-    "playSha256": "d7f80cf8d6ad18fc5785ac747820c5574dc676535b26a4e94b98cc67a4b913bc"
+    "playBytes": 489544,
+    "playSha256": "4f5aa6e2a57d3205a6c0c8950e98d13b6e9747aacab06572b64894b71097f2e8"
   },
   {
     "id": "CAR270",
@@ -3646,8 +3646,8 @@
   {
     "id": "CAR272",
     "file": "media/models/car272.glb",
-    "bytes": 544840,
-    "sha256": "e945b53a3729496c74d6b3af8c6f62f7fafe395a1e4838b0419ba26a6f55dc02",
+    "bytes": 460972,
+    "sha256": "dfcf1795ae35881813f2906e76e20d46d3b4703393ad1c7b4a5e6a7fa99586c1",
     "preservePaint": true,
     "color": "#ab693e",
     "rotationY": 0,
@@ -3666,12 +3666,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/ford-corcel.glb",
       "mirrorSha256": "d8345b0b82c0993b1082a7f5ae3d78f838fb51a0f9355b509b027f6c66a532cb",
-      "modifications": "Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views. Raised both Corcel side panes, fitted fluted headlamp bowls, grille and turn lamps, and replaced the generic wheels with stamped rims and domed hubcaps."
     },
     "catalogKey": "ford/corcel",
     "playFile": "media/models/play/car272.glb",
-    "playBytes": 417844,
-    "playSha256": "f994a4787623db1c53389070b3da951c43866ca4e2eda694e76e86fd2843dd82"
+    "playBytes": 412496,
+    "playSha256": "22ecc7547129016f386de3f02950267df36ef18051d947c130960d5eee48f588"
   },
   {
     "id": "CAR273",
@@ -3802,8 +3802,8 @@
   {
     "id": "CAR278",
     "file": "media/models/car278.glb",
-    "bytes": 645396,
-    "sha256": "66cd655f4899e1468341b0f8f871bbdf85082aaec184f24a32ab71063a659822",
+    "bytes": 784276,
+    "sha256": "df4c5c8b43d41901ef5ee71edf44a5d99ed862c06bb1ed7573f656795bf5a4c6",
     "preservePaint": true,
     "color": "#296487",
     "rotationY": 0,
@@ -3822,12 +3822,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/honda-city.glb",
       "mirrorSha256": "d6c72cf628f4d3853802f300dab5e3983211d0e32410e21d948d04ba65e7c48d",
-      "modifications": "Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views. Replaced the opaque City window atlas regions with clear glazing and fitted a cabin. Separated the handles from the grille and built five twin spokes."
     },
     "catalogKey": "honda/city",
     "playFile": "media/models/play/car278.glb",
-    "playBytes": 450180,
-    "playSha256": "a47f53860a0e7068634b57729b94f84f60dce45f53bb2dfb526e7ac05c25d53f"
+    "playBytes": 458764,
+    "playSha256": "5954d3c17b0bc051255edc0e516678887468fe933b80dc332633e78a58a7e579"
   },
   {
     "id": "CAR279",
@@ -4852,8 +4852,8 @@
   {
     "id": "CAR311",
     "file": "media/models/car311.glb",
-    "bytes": 943864,
-    "sha256": "7b49971ff37d61a28291f1b53fb66027fc30c08d138fe2f6f1b80124dd923a9b",
+    "bytes": 1091824,
+    "sha256": "0fbb4e42b7ea4ef150a78b65a28bf1b0ed603ffd1de17ade33f3c999ca5c3dd7",
     "preservePaint": true,
     "color": "#274979",
     "rotationY": 0,
@@ -4874,12 +4874,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/chevrolet-monza.glb",
       "mirrorSha256": "c915e107f45c35c947c2f5e1a527d2462c67b02403e233f760bd239b452ab175",
-      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies. Built the Monza interior, door trim and lamp chambers, fitted a backing inside the grille and replaced the generic wheels with six-spoke alloys."
     },
     "catalogKey": "chevrolet/monza",
     "playFile": "media/models/play/car311.glb",
-    "playBytes": 342508,
-    "playSha256": "0f55fdcdeab7ab5ee2ea148073b32ee767a36cf238326849e5244e6dce067edc"
+    "playBytes": 405032,
+    "playSha256": "1129af0103c403b726f3e77de82771358ada56143c4ba9cb63b4b1d80ceabf7a"
   },
   {
     "id": "CAR312",
@@ -4946,8 +4946,8 @@
   {
     "id": "CAR314",
     "file": "media/models/car314.glb",
-    "bytes": 654724,
-    "sha256": "2f5a6523610c89bf2c6c2202448a11c89754fe3bc0cb80694dcf57b42f24b5d8",
+    "bytes": 823160,
+    "sha256": "98620dd6f0bd9c519dcea4db4d0243b7fb225b2e44dbceb618f225fe87e1555d",
     "preservePaint": true,
     "color": "#7aa9bc",
     "rotationY": 0,
@@ -4968,12 +4968,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/citroen-xsara.glb",
       "mirrorSha256": "4b3524b9af28e7e04523eb9197af49bc68964b78a071f63d7af8c4cc925180c7",
-      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies. Separated vertex colours into bodywork, trim and glazing."
+      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies. Separated vertex colours into bodywork, trim and glazing. Smoothed the Picasso shell and windows, built seats, headlamps and rear indicators, and fitted model-specific wheels."
     },
     "catalogKey": "citroen/xsara-picasso",
     "playFile": "media/models/play/car314.glb",
-    "playBytes": 512680,
-    "playSha256": "7790995baff880b2c9c4e7d920e0d0f5b6fbb0bb18e95cc94624b5b60d1fb09e"
+    "playBytes": 457476,
+    "playSha256": "93a03d3c1f66b6675095facee27d919505349d9c73067b07c6096f43b6e438da"
   },
   {
     "id": "CAR315",
@@ -5043,8 +5043,8 @@
   {
     "id": "CAR317",
     "file": "media/models/car317.glb",
-    "bytes": 694668,
-    "sha256": "afd832993451848dbf6634781e7412a6ab8eba50781db7bf1215d563cf9954eb",
+    "bytes": 869472,
+    "sha256": "0b3d04d1ac3cbeee26df9cd6865fc7c622fcf71211259caffb6ac66a4ae05982",
     "preservePaint": true,
     "color": "#73b5ad",
     "rotationY": 0,
@@ -5063,12 +5063,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/fiat-punto.glb",
       "mirrorSha256": "9299b0100e0130b133b9a5738b0b5415fd1ebc9e119b200f8e132d031bf6de03",
-      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies. Rebuilt the Punto lamp clusters and cabin, traced the long doors and fitted new rims."
     },
     "catalogKey": "fiat/punto",
     "playFile": "media/models/play/car317.glb",
-    "playBytes": 397496,
-    "playSha256": "295e1a2393933877b3a406cb9d6fca3cb0813b54f6307915d7c065a950866758"
+    "playBytes": 433428,
+    "playSha256": "4be2f6afd3e26bd5a1aebe96f51ccdac0da2e131a0ad44ca9a485bf17f79d621"
   },
   {
     "id": "CAR318",
@@ -5105,8 +5105,8 @@
   {
     "id": "CAR319",
     "file": "media/models/car319.glb",
-    "bytes": 693268,
-    "sha256": "e635fb5cc67e9c7afbaa548dc7fbec7b69b6805a5f8706c802915d5ad6083054",
+    "bytes": 802904,
+    "sha256": "a773350aba4f0757122792c2b545128c41a23883e5d50037f4a27ab809a10b2e",
     "preservePaint": true,
     "color": "#275fba",
     "rotationY": 0,
@@ -5125,12 +5125,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/ford-fiesta.glb",
       "mirrorSha256": "c2bf5f20ad7a0437dcc0fa42be6b8b408a32b7f1716fd76f9dbdca9a3af41d36",
-      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies. Smoothed the Fiesta body and glass, separated the lamp lenses and fitted a cabin around the original steering wheel and new alloys."
     },
     "catalogKey": "ford/fiesta",
     "playFile": "media/models/play/car319.glb",
-    "playBytes": 481504,
-    "playSha256": "68757267e15e60afbc7c803ae67cef7ac1de88988605e435d748b5f32b56227a"
+    "playBytes": 480428,
+    "playSha256": "942548ba0fd2e1c9391ee22658ae6c4dbb561966e81681190d1c6a47745b7be0"
   },
   {
     "id": "CAR320",
@@ -5165,8 +5165,8 @@
   {
     "id": "CAR321",
     "file": "media/models/car321.glb",
-    "bytes": 463444,
-    "sha256": "f63b72c9df44dcc1cb72d68475258183bcb1c793c908f3f1b63e48284310bde1",
+    "bytes": 662980,
+    "sha256": "768a6625cf514d5030c6a9c325c612ca4874195d8e8604bed14e11f1a769ad3f",
     "preservePaint": true,
     "color": "#4f796c",
     "rotationY": 0,
@@ -5188,12 +5188,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/ford-landau.glb",
       "mirrorSha256": "c04286117392f1286214a3469e356d793bdc486d8fabf55ce27f67e0160d4e51",
-      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies. Fitted the Landau with a ribbed grille, paired lamps, a cabin and thin whitewall wheels with full hubcaps."
     },
     "catalogKey": "ford/landau",
     "playFile": "media/models/play/car321.glb",
-    "playBytes": 397140,
-    "playSha256": "26ba5e6305b3ac247ec66f6097391e764563e8656b4704dea8f5edaaaee434fe"
+    "playBytes": 402948,
+    "playSha256": "ea6235d17bbe75bb5e599a666339f96527d6a84b3b89cc6b3ea43ad63c0303ca"
   },
   {
     "id": "CAR322",
@@ -5393,8 +5393,8 @@
   {
     "id": "CAR328",
     "file": "media/models/car328.glb",
-    "bytes": 680308,
-    "sha256": "ca7764281f6501f35f1b4c89ecc6d69ca6b49079aad96498b5f0f4cd6652319e",
+    "bytes": 885268,
+    "sha256": "6644d87b297e11d9b146aebd4cc06ab79d241dc5aa72fca4b7f0634e256ecd5d",
     "preservePaint": true,
     "color": "#104e45",
     "rotationY": 0,
@@ -5413,12 +5413,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/jaguar-xj-sport.glb",
       "mirrorSha256": "95d7036f410d1fdbce790c73504d3c0082a3e8728e9455ee69ebaea8c079bbde",
-      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies. Rebuilt the XJ cabin, chrome sills and twin pairs of headlamps and fitted ten-spoke alloys."
     },
     "catalogKey": "jaguar/xj",
     "playFile": "media/models/play/car328.glb",
-    "playBytes": 471592,
-    "playSha256": "fe7a8071ff471540b4592f54ea1497a53b8cff5ae51a27492abd42cdc4b3db9c"
+    "playBytes": 491392,
+    "playSha256": "73c06adcfb9749d64ba1681e81a85939cf393e6f68cbeccb0ee5051c5ab5eb32"
   },
   {
     "id": "CAR329",
@@ -5453,8 +5453,8 @@
   {
     "id": "CAR330",
     "file": "media/models/car330.glb",
-    "bytes": 783052,
-    "sha256": "9b1f22cfb0f7644e5f260bfec6d044da2ea05c30fa831e2f42f34e1ab9aaada4",
+    "bytes": 696944,
+    "sha256": "ad3b84c7ed8545478ece884d8ae2475c8aa4f05ccf4892c1de512e5abd5c2503",
     "preservePaint": true,
     "color": "#244b79",
     "rotationY": 0,
@@ -5473,12 +5473,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/lada-2107.glb",
       "mirrorSha256": "598fc7dc8f9d26cf9eab6c1dd72695bd5458a9cbcc1eed1fd87d3d0ad6178484",
-      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies. Separated the 2107 windows from the lamps and dashboard, rebuilt the clusters and fitted dark sidewalls and six-slot rims."
     },
     "catalogKey": "lada/2107",
     "playFile": "media/models/play/car330.glb",
-    "playBytes": 453392,
-    "playSha256": "11df208b9c6e4c32d579cd3521cad8b29623f7b79633700a04a1cc329e8413c8"
+    "playBytes": 489372,
+    "playSha256": "d236fb18405639b85f105b64efc8d280a4c483665b8cdf5ce097b1151ff50ca9"
   },
   {
     "id": "CAR331",
@@ -5784,8 +5784,8 @@
   {
     "id": "CAR341",
     "file": "media/models/car341.glb",
-    "bytes": 1417244,
-    "sha256": "4e39989bd841e00e8707c60c8bb838f051c6c7218148e82837b5d0cdbb8e4fff",
+    "bytes": 1378424,
+    "sha256": "e1864cf9c94c05573aadfddfba37cc5be1d3e70c2fee7ad1437f26bfd8792789",
     "preservePaint": true,
     "color": "#3b756b",
     "rotationY": 0,
@@ -5804,12 +5804,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/renault-broadway.glb",
       "mirrorSha256": "6b72046c51cd18d89a04aeb05992b778be20d8e59098f29b4a8815aaf05f0971",
-      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies. Removed the cloudy Renault 9 window texture, restored seat fabrics and detailed the headlamps, rear clusters and steel wheels."
     },
     "catalogKey": "renault/9",
     "playFile": "media/models/play/car341.glb",
-    "playBytes": 779892,
-    "playSha256": "1204c4fe0a24b65639eeb64d57868f034b52828f67836e734dcdabe6553a7f54"
+    "playBytes": 723148,
+    "playSha256": "d0e133f023f1d38906f45c3a6ab95e8ef08eb0d3dd6213ef8dbce4ca3e7f97cd"
   },
   {
     "id": "CAR342",

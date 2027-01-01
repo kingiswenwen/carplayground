@@ -1,5 +1,6 @@
 import {collapseBackfaces} from './catalog-surfaces.mjs';
 import {catalogWheelIds} from './catalog-wheels.mjs';
+import {designs} from './catalog-wheel-designs.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
@@ -22,6 +23,20 @@ const maxRelativeError=0.003;
 // Preserve thin, layered surfaces and small window panes as authored. These
 // names are scoped to the reviewed cars; other cars retain their existing LOD.
 const protectedParts = {
+ CAR242: /^(HeadlightGlass1Mtl\.001|Windows1Mtl\.002|CarTown_(Grille|RedLens|ClearLens))$/,
+ CAR248: /^(Material_(2|1[367])|CarTown_(ClearLens|Bulb|Reflector|Indicator|LensRibs))$/,
+ CAR250: /^(GLASS_.*|CarTown_(ClearLens|TailRibs))$/,
+ CAR269: /^(Window|CarTown_(ClearLens|RedLens|Bulb|Reflector|LensRibs))$/,
+ CAR272: /^(material_22|CarTown_(Window|LensRibs|Reflector|Bulb|TailRibs))$/,
+ CAR278: /^(TransLampu|CarTown_(Window|Handle|Cockpit|Seats|Upholstery))$/,
+ CAR311: /^(vidros|CarTown_(DoorGap|Handle|HandlePocket|Cockpit|Seats|Upholstery|LensRibs|Reflector|Bulb|TailRibs|Indicator|ReversingLamp|GrilleLiner))$/,
+ CAR314: /^(BlackGlass|CarTown_(Cockpit|Seats|Upholstery|LensRibs|Reflector|Bulb|TailRibs|Indicator))$/,
+ CAR317: /^(Windows|CarTown_(Cockpit|Seats|Upholstery|LensRibs|Reflector|Bulb|DoorGap|RedLens|Indicator|ReversingLamp))$/,
+ CAR319: /^(glass|CarTown_(Cockpit|Seats|Upholstery|LensRibs|Reflector|Bulb|ClearLens))$/,
+ CAR321: /^(glass|CarTown_(Cockpit|Seats|Upholstery|Grille|Bezel|Reflector|LampRing))$/,
+ CAR328: /^(Window|CarTown_(Cockpit|Seats|Upholstery|Antenna|Sill|Bezel|Reflector|LampRing))$/,
+ CAR330: /^(CarTown_(Window|RedLens|ClearLens|Reflector|Bulb|LensRibs|Indicator|ReversingLamp|TailRibs))$/,
+ CAR341: /^(Window|CarTown_(ClearLens|Reflector|Bulb|LensRibs|Indicator|TailRibs))$/,
  CAR113: /^(Material(\.004)?|CarTown_(Louvers|Reflector|LampBezel|Bulb|LensRibs))$/,
  CAR119: /^CarTown_(LampBezel|LampBowl|Bulb)$/,
  CAR152: /^(windows|disk|CarTown_(ClearLens|RedLens|Grille|GrilleSupport))$/,
@@ -192,6 +207,7 @@ function simplifyRoadMesh(document, ratio, id) {
  for (const mesh of document.getRoot().listMeshes()) for (const part of mesh.listPrimitives()) {
   const name = part.getMaterial()?.getName() ?? '';
   if (catalogWheelIds.includes(id) && /^CarTown_(Spokes|Rim|Cap)$/.test(name)) continue;
+  if (name==='CarTown_Barrel' && designs[id]?.backplate) continue;
   if (protectedParts[id]?.test(name)) continue;
   // If the source is already close to target, preserve small parts like aerials intact.
   if ((part.getIndices()?.getCount() ?? 0) < (ratio > 0.5 ? 1800 : 180)) continue;

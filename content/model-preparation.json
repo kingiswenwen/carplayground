@@ -1360,9 +1360,16 @@
   {
     "id": "CAR242",
     "sourceUrl": "https://sketchfab.com/3d-models/chrysler-pt-cruiser-2003-c1852ad519a84f638665e4b535db643e",
-    "inputSha256": "a046fd49c08d4b3d94d7ce2f0dc0add610495be95720c279973fc8adec973dc7",
-    "outputSha256": "39f22e4fc70812a73f226fc7c33c9608f97953ae50fad025cfb56ab8e5014d94",
-    "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "39f22e4fc70812a73f226fc7c33c9608f97953ae50fad025cfb56ab8e5014d94",
+    "outputSha256": "bc697d8a35db19d764dc1d3a39c2b626f023adafb61a4bc5ae44be614b8f908f",
+    "operation": "Separated the PT Cruiser twin grille from the body, restored clear front and red rear lamps and fitted five sweeping bright spokes.",
+    "previous": {
+      "id": "CAR242",
+      "sourceUrl": "https://sketchfab.com/3d-models/chrysler-pt-cruiser-2003-c1852ad519a84f638665e4b535db643e",
+      "inputSha256": "a046fd49c08d4b3d94d7ce2f0dc0add610495be95720c279973fc8adec973dc7",
+      "outputSha256": "39f22e4fc70812a73f226fc7c33c9608f97953ae50fad025cfb56ab8e5014d94",
+      "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR244",
@@ -1416,16 +1423,30 @@
   {
     "id": "CAR248",
     "sourceUrl": "https://sketchfab.com/3d-models/fiat-idea-2005-f93281a96ac44583822d011a31bf8884",
-    "inputSha256": "78b22b48417fcdc7d7269068636027427497a0f1352bbaf1e3726802e36da138",
-    "outputSha256": "7c7f8676ae004a7b641a12e662cfcbde721821e08096fd7719f1d27ef5b60c70",
-    "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "7c7f8676ae004a7b641a12e662cfcbde721821e08096fd7719f1d27ef5b60c70",
+    "outputSha256": "d750fc5c35ed6feee28d09b43a497676d441d0ad578967e7288c8eaf9446d2b5",
+    "operation": "Separated the Idea headlight covers and reflectors from the windscreen, added rear indicator bands and fitted seven curved spokes.",
+    "previous": {
+      "id": "CAR248",
+      "sourceUrl": "https://sketchfab.com/3d-models/fiat-idea-2005-f93281a96ac44583822d011a31bf8884",
+      "inputSha256": "78b22b48417fcdc7d7269068636027427497a0f1352bbaf1e3726802e36da138",
+      "outputSha256": "7c7f8676ae004a7b641a12e662cfcbde721821e08096fd7719f1d27ef5b60c70",
+      "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR250",
     "sourceUrl": "https://sketchfab.com/3d-models/1986-ford-escort-xr3-69eb711566834234b5dfbde3c6d4ee0a",
-    "inputSha256": "5dae424320dca84ae74929b78589f1b3a02fd6764a3f6efe1a89fbb084eba5cf",
-    "outputSha256": "ff0cff95b78b45c3e92994b3df6e4bd5a74f684228b2137184b56fcdcf849edb",
-    "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Retained masked paint atlas; calibrated surfaces outside shared UV regions."
+    "inputSha256": "ff0cff95b78b45c3e92994b3df6e4bd5a74f684228b2137184b56fcdcf849edb",
+    "outputSha256": "cb3b2f3ff465570e305e14f6d9b66e1a3113939286019a87ed8579b2e1c0b8df",
+    "operation": "Separated the Escort rally lamps, restored the rear lenses and trim and fitted four wide, machined spokes.",
+    "previous": {
+      "id": "CAR250",
+      "sourceUrl": "https://sketchfab.com/3d-models/1986-ford-escort-xr3-69eb711566834234b5dfbde3c6d4ee0a",
+      "inputSha256": "5dae424320dca84ae74929b78589f1b3a02fd6764a3f6efe1a89fbb084eba5cf",
+      "outputSha256": "ff0cff95b78b45c3e92994b3df6e4bd5a74f684228b2137184b56fcdcf849edb",
+      "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Retained masked paint atlas; calibrated surfaces outside shared UV regions."
+    }
   },
   {
     "id": "CAR251",
@@ -1563,9 +1584,16 @@
   {
     "id": "CAR269",
     "sourceUrl": "https://sketchfab.com/3d-models/volkswagen-up-65d0be2f60fe49e6bb7a016efc8e5cb3",
-    "inputSha256": "3b2c8de551f64d1b4dddd7440b8dd54872809298d3d42d116f669ca9d3b17c8b",
-    "outputSha256": "ac89f05933e5b7ced2aa38c019ac9c29704ecf29a796fb06c1a58c62ac9a0b32",
-    "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "ac89f05933e5b7ced2aa38c019ac9c29704ecf29a796fb06c1a58c62ac9a0b32",
+    "outputSha256": "90c5d0a15d6ce88d6695ccc9abf0f0d52c0bdcfa5dab5b9e7a48c4ddd00fa6de",
+    "operation": "Rounded the Up body reflections, fitted curved optics and separated the vertical tail lamps. Fitted five swept two-tone spokes.",
+    "previous": {
+      "id": "CAR269",
+      "sourceUrl": "https://sketchfab.com/3d-models/volkswagen-up-65d0be2f60fe49e6bb7a016efc8e5cb3",
+      "inputSha256": "3b2c8de551f64d1b4dddd7440b8dd54872809298d3d42d116f669ca9d3b17c8b",
+      "outputSha256": "ac89f05933e5b7ced2aa38c019ac9c29704ecf29a796fb06c1a58c62ac9a0b32",
+      "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR270",
@@ -1577,9 +1605,16 @@
   {
     "id": "CAR272",
     "sourceUrl": "https://sketchfab.com/3d-models/ford-corcel-ii-68ebd70c5c8b4d0bb4f613343a926361",
-    "inputSha256": "17920f2716791e5a4af0a2ff42a62d17b2592817fda7c72f898ca8004087d59a",
-    "outputSha256": "e945b53a3729496c74d6b3af8c6f62f7fafe395a1e4838b0419ba26a6f55dc02",
-    "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "e945b53a3729496c74d6b3af8c6f62f7fafe395a1e4838b0419ba26a6f55dc02",
+    "outputSha256": "dfcf1795ae35881813f2906e76e20d46d3b4703393ad1c7b4a5e6a7fa99586c1",
+    "operation": "Raised both Corcel side panes, fitted fluted headlamp bowls, grille and turn lamps, and replaced the generic wheels with stamped rims and domed hubcaps.",
+    "previous": {
+      "id": "CAR272",
+      "sourceUrl": "https://sketchfab.com/3d-models/ford-corcel-ii-68ebd70c5c8b4d0bb4f613343a926361",
+      "inputSha256": "17920f2716791e5a4af0a2ff42a62d17b2592817fda7c72f898ca8004087d59a",
+      "outputSha256": "e945b53a3729496c74d6b3af8c6f62f7fafe395a1e4838b0419ba26a6f55dc02",
+      "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR273",
@@ -1626,9 +1661,16 @@
   {
     "id": "CAR278",
     "sourceUrl": "https://sketchfab.com/3d-models/honda-city-2017-75671276d4da476294202a5dc050a99e",
-    "inputSha256": "5f0ff91d1bde4e80beec3d70113fb99eb5abf88919268a9a5a68a117fc5cf051",
-    "outputSha256": "66cd655f4899e1468341b0f8f871bbdf85082aaec184f24a32ab71063a659822",
-    "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "66cd655f4899e1468341b0f8f871bbdf85082aaec184f24a32ab71063a659822",
+    "outputSha256": "df4c5c8b43d41901ef5ee71edf44a5d99ed862c06bb1ed7573f656795bf5a4c6",
+    "operation": "Replaced the opaque City window atlas regions with clear glazing and fitted a cabin. Separated the handles from the grille and built five twin spokes.",
+    "previous": {
+      "id": "CAR278",
+      "sourceUrl": "https://sketchfab.com/3d-models/honda-city-2017-75671276d4da476294202a5dc050a99e",
+      "inputSha256": "5f0ff91d1bde4e80beec3d70113fb99eb5abf88919268a9a5a68a117fc5cf051",
+      "outputSha256": "66cd655f4899e1468341b0f8f871bbdf85082aaec184f24a32ab71063a659822",
+      "operation": "Refined the body mesh with tangent-guided subdivision and seam-aware surface normals. Replaced wheel assemblies with Sculta tyres, rims, discs and hubs fitted to the original wheelbase. Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR279",
@@ -1738,9 +1780,16 @@
   {
     "id": "CAR311",
     "sourceUrl": "https://sketchfab.com/3d-models/monza-sle-20-77d99ee2ecaf46738f79a747f6a68d04",
-    "inputSha256": "c915e107f45c35c947c2f5e1a527d2462c67b02403e233f760bd239b452ab175",
-    "outputSha256": "7b49971ff37d61a28291f1b53fb66027fc30c08d138fe2f6f1b80124dd923a9b",
-    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+    "inputSha256": "7b49971ff37d61a28291f1b53fb66027fc30c08d138fe2f6f1b80124dd923a9b",
+    "outputSha256": "0fbb4e42b7ea4ef150a78b65a28bf1b0ed603ffd1de17ade33f3c999ca5c3dd7",
+    "operation": "Built the Monza interior, door trim and lamp chambers, fitted a backing inside the grille and replaced the generic wheels with six-spoke alloys.",
+    "previous": {
+      "id": "CAR311",
+      "sourceUrl": "https://sketchfab.com/3d-models/monza-sle-20-77d99ee2ecaf46738f79a747f6a68d04",
+      "inputSha256": "c915e107f45c35c947c2f5e1a527d2462c67b02403e233f760bd239b452ab175",
+      "outputSha256": "7b49971ff37d61a28291f1b53fb66027fc30c08d138fe2f6f1b80124dd923a9b",
+      "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+    }
   },
   {
     "id": "CAR312",
@@ -1759,9 +1808,16 @@
   {
     "id": "CAR314",
     "sourceUrl": "https://sketchfab.com/3d-models/1999-citroen-xsara-picasso-5d5d0e7172d94a43ab43be4139f98f14",
-    "inputSha256": "4b3524b9af28e7e04523eb9197af49bc68964b78a071f63d7af8c4cc925180c7",
-    "outputSha256": "2f5a6523610c89bf2c6c2202448a11c89754fe3bc0cb80694dcf57b42f24b5d8",
-    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies. Separated vertex colours into bodywork, trim and glazing."
+    "inputSha256": "2f5a6523610c89bf2c6c2202448a11c89754fe3bc0cb80694dcf57b42f24b5d8",
+    "outputSha256": "98620dd6f0bd9c519dcea4db4d0243b7fb225b2e44dbceb618f225fe87e1555d",
+    "operation": "Smoothed the Picasso shell and windows, built seats, headlamps and rear indicators, and fitted model-specific wheels.",
+    "previous": {
+      "id": "CAR314",
+      "sourceUrl": "https://sketchfab.com/3d-models/1999-citroen-xsara-picasso-5d5d0e7172d94a43ab43be4139f98f14",
+      "inputSha256": "4b3524b9af28e7e04523eb9197af49bc68964b78a071f63d7af8c4cc925180c7",
+      "outputSha256": "2f5a6523610c89bf2c6c2202448a11c89754fe3bc0cb80694dcf57b42f24b5d8",
+      "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies. Separated vertex colours into bodywork, trim and glazing."
+    }
   },
   {
     "id": "CAR315",
@@ -1780,9 +1836,16 @@
   {
     "id": "CAR317",
     "sourceUrl": "https://sketchfab.com/3d-models/1993-fiat-punto-a2b575c5ce5c428a8b19490f6c1c7332",
-    "inputSha256": "9299b0100e0130b133b9a5738b0b5415fd1ebc9e119b200f8e132d031bf6de03",
-    "outputSha256": "afd832993451848dbf6634781e7412a6ab8eba50781db7bf1215d563cf9954eb",
-    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+    "inputSha256": "afd832993451848dbf6634781e7412a6ab8eba50781db7bf1215d563cf9954eb",
+    "outputSha256": "0b3d04d1ac3cbeee26df9cd6865fc7c622fcf71211259caffb6ac66a4ae05982",
+    "operation": "Rebuilt the Punto lamp clusters and cabin, traced the long doors and fitted new rims.",
+    "previous": {
+      "id": "CAR317",
+      "sourceUrl": "https://sketchfab.com/3d-models/1993-fiat-punto-a2b575c5ce5c428a8b19490f6c1c7332",
+      "inputSha256": "9299b0100e0130b133b9a5738b0b5415fd1ebc9e119b200f8e132d031bf6de03",
+      "outputSha256": "afd832993451848dbf6634781e7412a6ab8eba50781db7bf1215d563cf9954eb",
+      "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+    }
   },
   {
     "id": "CAR318",
@@ -1794,9 +1857,16 @@
   {
     "id": "CAR319",
     "sourceUrl": "https://sketchfab.com/3d-models/ford-fiesta-mk5-f3a9d5d1fc9142d297f8d3c4d9b91431",
-    "inputSha256": "c2bf5f20ad7a0437dcc0fa42be6b8b408a32b7f1716fd76f9dbdca9a3af41d36",
-    "outputSha256": "e635fb5cc67e9c7afbaa548dc7fbec7b69b6805a5f8706c802915d5ad6083054",
-    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+    "inputSha256": "e635fb5cc67e9c7afbaa548dc7fbec7b69b6805a5f8706c802915d5ad6083054",
+    "outputSha256": "a773350aba4f0757122792c2b545128c41a23883e5d50037f4a27ab809a10b2e",
+    "operation": "Smoothed the Fiesta body and glass, separated the lamp lenses and fitted a cabin around the original steering wheel and new alloys.",
+    "previous": {
+      "id": "CAR319",
+      "sourceUrl": "https://sketchfab.com/3d-models/ford-fiesta-mk5-f3a9d5d1fc9142d297f8d3c4d9b91431",
+      "inputSha256": "c2bf5f20ad7a0437dcc0fa42be6b8b408a32b7f1716fd76f9dbdca9a3af41d36",
+      "outputSha256": "e635fb5cc67e9c7afbaa548dc7fbec7b69b6805a5f8706c802915d5ad6083054",
+      "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+    }
   },
   {
     "id": "CAR320",
@@ -1815,9 +1885,16 @@
   {
     "id": "CAR321",
     "sourceUrl": "https://sketchfab.com/3d-models/ford-landau-ltd-1980-7eead8610ebc4f3eb0d37d78a1eb2013",
-    "inputSha256": "c04286117392f1286214a3469e356d793bdc486d8fabf55ce27f67e0160d4e51",
-    "outputSha256": "f63b72c9df44dcc1cb72d68475258183bcb1c793c908f3f1b63e48284310bde1",
-    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+    "inputSha256": "f63b72c9df44dcc1cb72d68475258183bcb1c793c908f3f1b63e48284310bde1",
+    "outputSha256": "768a6625cf514d5030c6a9c325c612ca4874195d8e8604bed14e11f1a769ad3f",
+    "operation": "Fitted the Landau with a ribbed grille, paired lamps, a cabin and thin whitewall wheels with full hubcaps.",
+    "previous": {
+      "id": "CAR321",
+      "sourceUrl": "https://sketchfab.com/3d-models/ford-landau-ltd-1980-7eead8610ebc4f3eb0d37d78a1eb2013",
+      "inputSha256": "c04286117392f1286214a3469e356d793bdc486d8fabf55ce27f67e0160d4e51",
+      "outputSha256": "f63b72c9df44dcc1cb72d68475258183bcb1c793c908f3f1b63e48284310bde1",
+      "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+    }
   },
   {
     "id": "CAR322",
@@ -1864,9 +1941,16 @@
   {
     "id": "CAR328",
     "sourceUrl": "https://sketchfab.com/3d-models/2000-jaguar-xj-sport-x308-xj8-192011ef37994e8ca2f09cd1d73ca166",
-    "inputSha256": "95d7036f410d1fdbce790c73504d3c0082a3e8728e9455ee69ebaea8c079bbde",
-    "outputSha256": "ca7764281f6501f35f1b4c89ecc6d69ca6b49079aad96498b5f0f4cd6652319e",
-    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+    "inputSha256": "ca7764281f6501f35f1b4c89ecc6d69ca6b49079aad96498b5f0f4cd6652319e",
+    "outputSha256": "6644d87b297e11d9b146aebd4cc06ab79d241dc5aa72fca4b7f0634e256ecd5d",
+    "operation": "Rebuilt the XJ cabin, chrome sills and twin pairs of headlamps and fitted ten-spoke alloys.",
+    "previous": {
+      "id": "CAR328",
+      "sourceUrl": "https://sketchfab.com/3d-models/2000-jaguar-xj-sport-x308-xj8-192011ef37994e8ca2f09cd1d73ca166",
+      "inputSha256": "95d7036f410d1fdbce790c73504d3c0082a3e8728e9455ee69ebaea8c079bbde",
+      "outputSha256": "ca7764281f6501f35f1b4c89ecc6d69ca6b49079aad96498b5f0f4cd6652319e",
+      "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+    }
   },
   {
     "id": "CAR329",
@@ -1885,9 +1969,16 @@
   {
     "id": "CAR330",
     "sourceUrl": "https://sketchfab.com/3d-models/lada-2107-31201f80892b404a8e49c272490a664c",
-    "inputSha256": "598fc7dc8f9d26cf9eab6c1dd72695bd5458a9cbcc1eed1fd87d3d0ad6178484",
-    "outputSha256": "9b1f22cfb0f7644e5f260bfec6d044da2ea05c30fa831e2f42f34e1ab9aaada4",
-    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+    "inputSha256": "9b1f22cfb0f7644e5f260bfec6d044da2ea05c30fa831e2f42f34e1ab9aaada4",
+    "outputSha256": "ad3b84c7ed8545478ece884d8ae2475c8aa4f05ccf4892c1de512e5abd5c2503",
+    "operation": "Separated the 2107 windows from the lamps and dashboard, rebuilt the clusters and fitted dark sidewalls and six-slot rims.",
+    "previous": {
+      "id": "CAR330",
+      "sourceUrl": "https://sketchfab.com/3d-models/lada-2107-31201f80892b404a8e49c272490a664c",
+      "inputSha256": "598fc7dc8f9d26cf9eab6c1dd72695bd5458a9cbcc1eed1fd87d3d0ad6178484",
+      "outputSha256": "9b1f22cfb0f7644e5f260bfec6d044da2ea05c30fa831e2f42f34e1ab9aaada4",
+      "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+    }
   },
   {
     "id": "CAR331",
@@ -1997,9 +2088,16 @@
   {
     "id": "CAR341",
     "sourceUrl": "https://sketchfab.com/3d-models/renault-broadway-6cb18fbc481742328e71a59ed5303e62",
-    "inputSha256": "6b72046c51cd18d89a04aeb05992b778be20d8e59098f29b4a8815aaf05f0971",
-    "outputSha256": "4e39989bd841e00e8707c60c8bb838f051c6c7218148e82837b5d0cdbb8e4fff",
-    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+    "inputSha256": "4e39989bd841e00e8707c60c8bb838f051c6c7218148e82837b5d0cdbb8e4fff",
+    "outputSha256": "e1864cf9c94c05573aadfddfba37cc5be1d3e70c2fee7ad1437f26bfd8792789",
+    "operation": "Removed the cloudy Renault 9 window texture, restored seat fabrics and detailed the headlamps, rear clusters and steel wheels.",
+    "previous": {
+      "id": "CAR341",
+      "sourceUrl": "https://sketchfab.com/3d-models/renault-broadway-6cb18fbc481742328e71a59ed5303e62",
+      "inputSha256": "6b72046c51cd18d89a04aeb05992b778be20d8e59098f29b4a8815aaf05f0971",
+      "outputSha256": "4e39989bd841e00e8707c60c8bb838f051c6c7218148e82837b5d0cdbb8e4fff",
+      "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+    }
   },
   {
     "id": "CAR342",

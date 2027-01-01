@@ -2,74 +2,7 @@ import {Accessor} from '@gltf-transform/core';
 import {compactPrimitive} from '@gltf-transform/functions';
 import {keepCompleteComponents} from './catalog-surfaces.mjs';
 import * as T from 'three';
-
-// Original game wheel designs, fitted to the installed tires. Each section
-// gives distance from the hub, half-width, sweep angle and face depth.
-// Radial dimensions are fractions of the rim radius, depth uses tire radius.
-const graphite=[.095,.115,.145],silver=[.39,.44,.5],satin=[.24,.27,.31];
-// Tall commercial tires have a smaller bead and separate tread blocks.
-// The pressed steel dishes use a raised center and a ring of vent slots.
-const utilityDesigns={
- CAR225:{dish:true,count:10,metal:[.305,.336,.377],lip:.106,
-  blade:[[.44,.109,0,.263],[.575,.092,0,.247],[.694,.097,0,.23],[.805,.161,0,.259]]},
- CAR231:{count:6,bolts:6,metal:silver,lip:.126,
-  blade:[[.19,.121,0,.263],[.41,.117,0,.284],[.74,.142,0,.301],[.92,.185,0,.276]]},
- CAR245:{dually:true,count:8,bolts:8,metal:satin,machined:true,lip:.145,
-  blade:[[.2,.063,0,.26],[.52,.104,0,.292],[.72,.092,0,.264],[.9,.138,0,.28]]},
- CAR257:{dish:true,count:12,bolts:6,metal:[.204,.231,.268],lip:.102,
-  blade:[[.44,.095,0,.265],[.57,.084,0,.243],[.722,.078,0,.239],[.806,.122,0,.255]]},
- CAR264:{count:5,metal:graphite,machined:true,fork:.247,cap:[.16,.186,.209],
-  blade:[[.19,.067,0,.254],[.45,.067,.036,.271],[.71,.074,.05,.296],[.95,.101,.041,.291]]},
- CAR277:{count:6,bolts:6,metal:satin,fork:.156,lip:.091,
-  blade:[[.2,.063,0,.254],[.565,.076,-.056,.299],[.925,.081,-.094,.278]]},
- CAR310:{dish:true,count:8,bolts:4,metal:[.515,.526,.488],lip:.087,
-  blade:[[.44,.118,0,.274],[.58,.096,0,.244],[.706,.108,0,.229],[.803,.175,0,.266]]},
- CAR329:{count:5,metal:[.054,.06,.071],lip:.118,machined:true,
-  blade:[[.214,.096,0,.26],[.45,.135,0,.29],[.665,.167,0,.275],[.916,.189,0,.302]]},
- CAR331:{dish:true,count:5,metal:[.594,.572,.494],paint:true,lip:.115,
-  blade:[[.432,.206,0,.257],[.607,.214,0,.245],[.695,.202,0,.232],[.829,.282,0,.256]]},
- CAR337:{count:6,bolts:6,metal:[.278,.306,.34],lip:.146,cap:[.17,.021,.022],
-  blade:[[.195,.109,0,.265],[.472,.146,0,.292],[.701,.121,0,.27],[.89,.149,0,.283]]},
-};
-const designs={
- ...Object.fromEntries(Object.entries(utilityDesigns).map(([id,d])=>[id,{...d,tread:true,backplate:true}])),
- CAR30:{backplate:true,count:5,metal:[.036,.051,.076],machined:true,cap:[.012,.138,.31],lip:.06,
-  blade:[[.2,.102,0,.243],[.44,.147,.106,.266],[.74,.166,.222,.308],[.953,.216,.286,.292]]},
- CAR60:{count:10,metal:satin,lip:.099,cap:[.4,.017,.014],
-  blade:[[.205,.052,0,.24],[.47,.041,0,.277],[.915,.055,0,.288]]},
- CAR120:{backplate:true,count:5,metal:graphite,fork:.245,lip:.094,
-  blade:[[.2,.061,0,.252],[.52,.071,0,.282],[.92,.072,0,.29]]},
- CAR149:{backplate:true,count:5,metal:[.038,.048,.062],machined:true,cap:[.32,.075,.019],lip:.062,
-  blade:[[.2,.089,0,.255],[.47,.122,.08,.285],[.74,.21,.165,.302],[.938,.24,.19,.296]]},
- CAR160:{backplate:true,count:5,metal:graphite,machined:true,fork:.285,
-  blade:[[.2,.055,0,.24],[.53,.057,-.095,.282],[.92,.085,-.16,.293]]},
- CAR165:{backplate:true,count:8,metal:satin,bolts:4,lip:.112,
-  blade:[[.19,.071,0,.252],[.57,.051,.07,.29],[.914,.062,.17,.288]]},
- CAR222:{backplate:true,count:7,metal:silver,lip:.085,
-  blade:[[.195,.078,0,.253],[.51,.074,0,.301],[.93,.128,0,.289]]},
- CAR267:{backplate:true,count:5,metal:[.05,.065,.09],machined:true,cap:[.012,.057,.13],
-  blade:[[.2,.108,0,.255],[.45,.12,-.04,.284],[.78,.095,-.023,.295],[.935,.143,.012,.29]]},
- CAR305:{backplate:true,count:5,metal:satin,lip:.105,
-  blade:[[.204,.11,0,.247],[.55,.155,0,.268],[.925,.17,0,.302]]},
- CAR306:{backplate:true,count:10,metal:graphite,machined:true,fork:.132,
-  blade:[[.204,.027,0,.244],[.565,.024,0,.277],[.937,.044,0,.293]]},
- CAR333:{backplate:true,count:7,metal:[.18,.211,.26],fork:.19,cap:[.018,.08,.049],
-  blade:[[.201,.04,0,.251],[.54,.036,.038,.292],[.94,.062,.095,.29]]},
- CAR85:{count:5,metal:satin,blade:[[.19,.12,0,.25],[.54,.105,.08,.29],[.95,.15,.12,.285]]},
- CAR98:{count:10,metal:[.76,.73,.63],paint:true,bolts:4,
-  blade:[[.23,.064,0,.264],[.6,.048,0,.295],[.96,.056,0,.288]]},
- CAR99:{count:5,metal:silver,blade:[[.22,.154,0,.26],[.53,.122,0,.302],[.93,.082,0,.28]]},
- CAR65:{count:9,metal:graphite,bolts:0,cap:[.66,.32,.04],
-  blade:[[.18,.075,0,.255],[.58,.041,.055,.287],[.96,.057,.16,.298]]},
- CAR26:{count:5,metal:satin,backplate:true,fork:.21,blade:[[.18,.071,0,.235],[.54,.042,.09,.277],[.96,.047,.12,.301]]},
- CAR140:{count:5,metal:silver,cap:[.93,.53,.018],lip:.15,
-  blade:[[.19,.163,0,.24],[.48,.104,0,.267],[.91,.093,0,.249]]},
- CAR216:{count:5,metal:[.48,.53,.57],paint:true,
-  blade:[[.2,.129,0,.281],[.62,.214,.12,.303],[.95,.277,.19,.295]]},
- CAR217:{count:10,metal:graphite,blade:[[.21,.051,0,.237],[.47,.039,0,.271],[.97,.065,0,.294]]},
- CAR219:{count:6,metal:[.19,.23,.29],fork:.127,cap:[.02,.077,.15],
-  blade:[[.19,.095,0,.247],[.56,.069,-.07,.284],[.95,.05,-.11,.293]]},
-};
+import {designs,graphite,silver,satin} from './catalog-wheel-designs.mjs';
 
 export const catalogWheelIds=Object.keys(designs);
 
@@ -77,7 +10,7 @@ export const catalogWheelIds=Object.keys(designs);
 // separately, including staggered front/rear diameters and widths.
 function corner(v){return (v.x>0?2:0)+(v.z>0?1:0);}
 
-function tireSeats(rubber,tread){
+function tireSeats(rubber,{tread,tall}){
  const pos=rubber.getAttribute('POSITION');
  const corners=Array.from({length:4},()=>[]);
  for(let i=0;i<pos.getCount();i++){
@@ -88,7 +21,7 @@ function tireSeats(rubber,tread){
   const box=new T.Box3().setFromPoints(points),center=box.getCenter(new T.Vector3());
   const size=box.getSize(new T.Vector3()),radius=size.y/2;
   const opening=Math.min(...points.map(p=>Math.hypot(p.x-center.x,p.y-center.y)));
-  const tolerance=tread ? .08 : .01,bead=tread ? .54 : .6;
+  const tolerance=tread ? .08 : .01,bead=tread ? .54 : tall ? .56 : .6;
   if(!radius || Math.abs(size.x-size.y)>tolerance*radius || opening<bead*radius || opening>.75*radius)
    throw Error('Unexpected catalog tire profile');
   return {center,rim:opening+.045*radius,depth:size.z/.608};
@@ -183,6 +116,12 @@ function buildFace({center,rim,depth},design,{spokes,barrel,trim,cap}){
   ring(spokes,[[.217,.276],[.299,.291],[.414,.295],[.486,.271],[.515,.23],[.505,.189]]);
   ring(spokes,[[.735,.205],[.756,.244],[.823,.272],[inner,.278],[inner+.012,.244]]);
  }
+ if(design.hubcap){
+  // A shallow stamped dome hides the wheel studs. Keep a narrow recess
+  // between the central medallion and the bright outer ring.
+  ring(trim,[[.105,.325],[.22,.332],[.345,.315],[.402,.293],[.419,.273],[.425,.248]]);
+  ring(barrel,[[.11,.326],[.126,.331],[.134,.317]]);
+ }
  const bolts=design.bolts??5;
  for(let i=0;i<bolts;i++){
   const a=(i+.5)*2*Math.PI/bolts,x=.172*Math.cos(a),y=.172*Math.sin(a);
@@ -214,7 +153,7 @@ export function fitCatalogWheels(id,doc){
  if(!design || !rubber)throw Error('Missing inspected wheel set '+id);
  if(design.dually)fitDualTires(mesh,rubber);
  const surfaces={spokes:surface(),barrel:surface(),trim:surface(),cap:surface()};
- const seats=tireSeats(rubber,design.tread);
+ const seats=tireSeats(rubber,design);
  for(const seat of seats)buildFace(seat,design,surfaces);
  // Keep the rubber, sidewalls, disc, caliper and liner in their source positions.
  for(const p of mesh.listPrimitives()){

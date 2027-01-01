@@ -929,8 +929,8 @@
   {
     "id": "CAR242",
     "catalogKey": "chrysler/pt-cruiser",
-    "playSha256": "316fcd75a243810c0350c3a5e4462e0c1d593c40af9ed32bdbce214404790275",
-    "sha256": "39f22e4fc70812a73f226fc7c33c9608f97953ae50fad025cfb56ab8e5014d94",
+    "playSha256": "94285af4b6c47180f7004d5e492c0104f24c1eae0997aea7dbc251c0ce25564e",
+    "sha256": "bc697d8a35db19d764dc1d3a39c2b626f023adafb61a4bc5ae44be614b8f908f",
     "display": false,
     "photoPage": "https://www.cars.bg/offer/6794e0fdc1a845b20904a414",
     "note": "车头格栅与车漆混色、前灯发灰，窗框和轮拱的曲面不够连贯"
@@ -974,8 +974,8 @@
   {
     "id": "CAR248",
     "catalogKey": "fiat/idea",
-    "playSha256": "2e3348d6d12ba33ff87a903864e5576d6cdd4540b7ebdc36cd3328b7fb4688a1",
-    "sha256": "7c7f8676ae004a7b641a12e662cfcbde721821e08096fd7719f1d27ef5b60c70",
+    "playSha256": "f8bc7471fddb41a49050a42181e7596a029f0028490e906e4d3ae5ebe43ca39f",
+    "sha256": "d750fc5c35ed6feee28d09b43a497676d441d0ad578967e7288c8eaf9446d2b5",
     "display": false,
     "photoPage": "https://autopapo.com.br/noticia/minivan-10-opcoes-mercado-usados/",
     "note": "高顶比例接近，但灯具像平面贴图，前挡与侧窗框过厚，车轮与实拍差异大"
@@ -983,8 +983,8 @@
   {
     "id": "CAR250",
     "catalogKey": "ford/escort",
-    "playSha256": "e56e498f25e800daa611562062abb5d9853acdc39e6afaa33cb885f053b3272a",
-    "sha256": "ff0cff95b78b45c3e92994b3df6e4bd5a74f684228b2137184b56fcdcf849edb",
+    "playSha256": "7435fd6fc7a89a5092db82616fb887d24abfcca2ef9229815e12888956484a5b",
+    "sha256": "cb3b2f3ff465570e305e14f6d9b66e1a3113939286019a87ed8579b2e1c0b8df",
     "display": false,
     "photoPage": "https://www.brazilianclassiccars.com/store/p/classic-ford-xr3-for-sale",
     "note": "车身折角明显，窗框和部分尾灯简化，车轮近似贴片"
@@ -1091,8 +1091,8 @@
   {
     "id": "CAR269",
     "catalogKey": "volkswagen/up",
-    "playSha256": "d7f80cf8d6ad18fc5785ac747820c5574dc676535b26a4e94b98cc67a4b913bc",
-    "sha256": "ac89f05933e5b7ced2aa38c019ac9c29704ecf29a796fb06c1a58c62ac9a0b32",
+    "playSha256": "4f5aa6e2a57d3205a6c0c8950e98d13b6e9747aacab06572b64894b71097f2e8",
+    "sha256": "90c5d0a15d6ce88d6695ccc9abf0f0d52c0bdcfa5dab5b9e7a48c4ddd00fa6de",
     "display": false,
     "photoPage": "https://autopapo.com.br/curta/vw-up-adeus-carro-eletrico/",
     "note": "小车高顶、笑脸前杠、黑色玻璃尾门和竖灯吻合。本轮复核发现车顶和轮眉棱角明显，前灯细节简略，替换轮圈与普锐斯等车雷同"
@@ -1109,8 +1109,8 @@
   {
     "id": "CAR272",
     "catalogKey": "ford/corcel",
-    "playSha256": "f994a4787623db1c53389070b3da951c43866ca4e2eda694e76e86fd2843dd82",
-    "sha256": "e945b53a3729496c74d6b3af8c6f62f7fafe395a1e4838b0419ba26a6f55dc02",
+    "playSha256": "22ecc7547129016f386de3f02950267df36ef18051d947c130960d5eee48f588",
+    "sha256": "dfcf1795ae35881813f2906e76e20d46d3b4703393ad1c7b4a5e6a7fa99586c1",
     "display": false,
     "photoPage": "https://www.curbsideclassic.com/cars-of-a-lifetime/coal-1981-ford-corcel-ii-l-a-renord-a-forault-a-car-to-remember/",
     "note": "双门斜背基本相符，窗框、头灯及前格栅缺少实物层次"
@@ -1154,8 +1154,8 @@
   {
     "id": "CAR278",
     "catalogKey": "honda/city",
-    "playSha256": "a47f53860a0e7068634b57729b94f84f60dce45f53bb2dfb526e7ac05c25d53f",
-    "sha256": "66cd655f4899e1468341b0f8f871bbdf85082aaec184f24a32ab71063a659822",
+    "playSha256": "5954d3c17b0bc051255edc0e516678887468fe933b80dc332633e78a58a7e579",
+    "sha256": "df4c5c8b43d41901ef5ee71edf44a5d99ed862c06bb1ed7573f656795bf5a4c6",
     "display": false,
     "photoPage": "https://www.carousell.com.my/p/honda-city-e-spec-222786946/",
     "note": "黑色整片玻璃、轮圈和灯具近乎平面，车门把手缺少细节"
@@ -1451,8 +1451,8 @@
   {
     "id": "CAR311",
     "catalogKey": "chevrolet/monza",
-    "playSha256": "0f55fdcdeab7ab5ee2ea148073b32ee767a36cf238326849e5244e6dce067edc",
-    "sha256": "7b49971ff37d61a28291f1b53fb66027fc30c08d138fe2f6f1b80124dd923a9b",
+    "playSha256": "1129af0103c403b726f3e77de82771358ada56143c4ba9cb63b4b1d80ceabf7a",
+    "sha256": "0fbb4e42b7ea4ef150a78b65a28bf1b0ed603ffd1de17ade33f3c999ca5c3dd7",
     "display": false,
     "photoPage": "https://acervodeutilidades.blogspot.com/2018/05/monza-sle-20-efi-199192.html",
     "note": "车窗实心，灯组和保险杠接近方块，侧面细节不足"
@@ -1478,8 +1478,8 @@
   {
     "id": "CAR314",
     "catalogKey": "citroen/xsara-picasso",
-    "playSha256": "7790995baff880b2c9c4e7d920e0d0f5b6fbb0bb18e95cc94624b5b60d1fb09e",
-    "sha256": "2f5a6523610c89bf2c6c2202448a11c89754fe3bc0cb80694dcf57b42f24b5d8",
+    "playSha256": "93a03d3c1f66b6675095facee27d919505349d9c73067b07c6096f43b6e438da",
+    "sha256": "98620dd6f0bd9c519dcea4db4d0243b7fb225b2e44dbceb618f225fe87e1555d",
     "display": false,
     "photoPage": "https://commons.wikimedia.org/wiki/File%3ACitro%C3%ABn_Xsara_Picasso_in_China.jpg",
     "note": "蛋形座舱能识别，但车窗、前后灯和轮圈为低细节色块"
@@ -1505,8 +1505,8 @@
   {
     "id": "CAR317",
     "catalogKey": "fiat/punto",
-    "playSha256": "295e1a2393933877b3a406cb9d6fca3cb0813b54f6307915d7c065a950866758",
-    "sha256": "afd832993451848dbf6634781e7412a6ab8eba50781db7bf1215d563cf9954eb",
+    "playSha256": "4be2f6afd3e26bd5a1aebe96f51ccdac0da2e131a0ad44ca9a485bf17f79d621",
+    "sha256": "0b3d04d1ac3cbeee26df9cd6865fc7c622fcf71211259caffb6ac66a4ae05982",
     "display": false,
     "photoPage": "https://auta5p.eu/lang/en/katalog/auto.php?idf=Fiat-Punto-55-S-4880",
     "note": "黑窗、方形尾灯和通用轮组没有对应实车灯腔与车门细节"
@@ -1523,8 +1523,8 @@
   {
     "id": "CAR319",
     "catalogKey": "ford/fiesta",
-    "playSha256": "68757267e15e60afbc7c803ae67cef7ac1de88988605e435d748b5f32b56227a",
-    "sha256": "e635fb5cc67e9c7afbaa548dc7fbec7b69b6805a5f8706c802915d5ad6083054",
+    "playSha256": "942548ba0fd2e1c9391ee22658ae6c4dbb561966e81681190d1c6a47745b7be0",
+    "sha256": "a773350aba4f0757122792c2b545128c41a23883e5d50037f4a27ab809a10b2e",
     "display": false,
     "photoPage": "https://www.autouncle.de/de/d/213562313-gebraucht-2005-ford-fiesta-60-ps",
     "note": "立柱和玻璃分区简化，侧面反光不连贯，前后灯没有灯腔层次"
@@ -1541,8 +1541,8 @@
   {
     "id": "CAR321",
     "catalogKey": "ford/landau",
-    "playSha256": "26ba5e6305b3ac247ec66f6097391e764563e8656b4704dea8f5edaaaee434fe",
-    "sha256": "f63b72c9df44dcc1cb72d68475258183bcb1c793c908f3f1b63e48284310bde1",
+    "playSha256": "ea6235d17bbe75bb5e599a666339f96527d6a84b3b89cc6b3ea43ad63c0303ca",
+    "sha256": "768a6625cf514d5030c6a9c325c612ca4874195d8e8604bed14e11f1a769ad3f",
     "display": false,
     "photoPage": "https://www.olx.com.br/anuncios/landau-galaxie-ltd",
     "note": "车头灯体、前围和车身腰线简化成直条，窗框分割不足"
@@ -1604,8 +1604,8 @@
   {
     "id": "CAR328",
     "catalogKey": "jaguar/xj",
-    "playSha256": "fe7a8071ff471540b4592f54ea1497a53b8cff5ae51a27492abd42cdc4b3db9c",
-    "sha256": "ca7764281f6501f35f1b4c89ecc6d69ca6b49079aad96498b5f0f4cd6652319e",
+    "playSha256": "73c06adcfb9749d64ba1681e81a85939cf393e6f68cbeccb0ee5051c5ab5eb32",
+    "sha256": "6644d87b297e11d9b146aebd4cc06ab79d241dc5aa72fca4b7f0634e256ecd5d",
     "display": false,
     "photoPage": "https://commons.wikimedia.org/wiki/File%3AJaguar_X308_front_20080325.jpg",
     "note": "车窗近纯色，镀铬窗框、圆灯与前保险杠细节不足"
@@ -1622,8 +1622,8 @@
   {
     "id": "CAR330",
     "catalogKey": "lada/2107",
-    "playSha256": "11df208b9c6e4c32d579cd3521cad8b29623f7b79633700a04a1cc329e8413c8",
-    "sha256": "9b1f22cfb0f7644e5f260bfec6d044da2ea05c30fa831e2f42f34e1ab9aaada4",
+    "playSha256": "d236fb18405639b85f105b64efc8d280a4c483665b8cdf5ce097b1151ff50ca9",
+    "sha256": "ad3b84c7ed8545478ece884d8ae2475c8aa4f05ccf4892c1de512e5abd5c2503",
     "display": false,
     "photoPage": "https://commons.wikimedia.org/wiki/File%3ALada_VAZ_2107.jpg",
     "note": "侧窗有不自然遮挡，车头和尾灯分区不足，前后保险杠过度简化"
@@ -1721,8 +1721,8 @@
   {
     "id": "CAR341",
     "catalogKey": "renault/9",
-    "playSha256": "1204c4fe0a24b65639eeb64d57868f034b52828f67836e734dcdabe6553a7f54",
-    "sha256": "4e39989bd841e00e8707c60c8bb838f051c6c7218148e82837b5d0cdbb8e4fff",
+    "playSha256": "d0e133f023f1d38906f45c3a6ab95e8ef08eb0d3dd6213ef8dbce4ca3e7f97cd",
+    "sha256": "e1864cf9c94c05573aadfddfba37cc5be1d3e70c2fee7ad1437f26bfd8792789",
     "display": false,
     "photoPage": "https://commons.wikimedia.org/wiki/File%3ARenault_9_Broadway_rear.jpg",
     "note": "车窗、灯罩和细条保险杠简化成大色块，车轮像通用占位件"

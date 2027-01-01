@@ -236,3 +236,27 @@ export function collapseBackfaces(part) {
  if (indices.listParents().length === 1) indices.dispose();
  part.getMaterial().setDoubleSided(true);
 }
+
+// Some low-poly exports split every quad into an isolated island. Average
+// the authored directions only at coincident positions and on the same side
+// of a crease. This preserves UV splits and leaves the actual profile alone.
+export function smoothIslands(root,name,limit=.82){
+ for(const mesh of root.listMeshes())for(const part of mesh.listPrimitives()){
+  if(part.getMode()!==4 || part.getMaterial()?.getName()!==name)continue;
+  const pos=part.getAttribute('POSITION'),normal=part.getAttribute('NORMAL');
+  const groups=new Map();
+  for(let i=0;i<pos.getCount();i++){
+   const key=pos.getElement(i,[]).join(',');
+   if(!groups.has(key))groups.set(key,[]);
+   groups.get(key).push([i,new T.Vector3(...normal.getElement(i,[])).normalize()]);
+  }
+  for(const group of groups.values()){
+   if(group.length<2)continue;
+   for(const [i,n] of group){
+    const sum=new T.Vector3();
+    for(const [,other] of group)if(n.dot(other)>limit)sum.add(other);
+    if(sum.lengthSq())normal.setElement(i,sum.normalize().toArray());
+   }
+  }
+ }
+}

@@ -88,6 +88,7 @@ it.each([...fittedWheels])('keeps the fitted wheel faces on %s intact in the dri
 // Four wheels, two bevel edges on each blade, one vertex per profile row.
 it.each([
   ['CAR30', 5, 4], ['CAR149', 5, 4], ['CAR160', 10, 3], ['CAR245', 8, 4],
+  ['CAR250', 4, 4], ['CAR269', 5, 4], ['CAR278', 10, 4],
   ['CAR264', 10, 4], ['CAR267', 5, 4], ['CAR306', 20, 3], ['CAR329', 5, 4],
 ] as const)('joins both edges of each machined face on %s after quantization', async (id, blades, rows) => {
   const model = vehicleModel(id)!;

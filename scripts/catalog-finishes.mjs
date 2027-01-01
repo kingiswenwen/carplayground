@@ -1,3 +1,4 @@
+import {compactRepairs,repairCompact} from './catalog-compacts.mjs';
 import {classicRepairs,repairClassic} from './catalog-classics.mjs';
 import {utilityRepairs,repairUtility} from './catalog-utility.mjs';
 import {finish,softenPanels,weightNormals,splitFinish,separateWindows,lampCover} from './catalog-surfaces.mjs';
@@ -12,6 +13,7 @@ import {fitCatalogWheels,catalogWheelIds} from './catalog-wheels.mjs';
 export const refinements = {
  ...sportsRepairs,
  ...classicRepairs,
+ ...compactRepairs,
  ...utilityRepairs,
  CAR60: 'Fitted ten satin Veyron spokes and softened the body reflections and glass tint.',
  CAR120: 'Fitted five pairs of graphite Challenger spokes and separated the circular lamp reflectors from the black trim.',
@@ -507,6 +509,7 @@ function smoothXC60Windows(doc,scene){
 export function repairSurfaces(id,doc,scene){
  const root=doc.getRoot();
  if(catalogWheelIds.includes(id))fitCatalogWheels(id,doc);
+ if(Object.hasOwn(compactRepairs,id))return repairCompact(id,doc,scene);
  if(Object.hasOwn(classicRepairs,id))return repairClassic(id,doc,scene);
  if(Object.hasOwn(utilityRepairs,id))return repairUtility(id,doc,scene);
  if(Object.hasOwn(sportsRepairs,id))return repairSports(id,doc,scene);
