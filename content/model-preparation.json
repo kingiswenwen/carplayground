@@ -1780,9 +1780,16 @@
   {
     "id": "CAR308",
     "sourceUrl": "https://sketchfab.com/3d-models/65-chevy-malibu-170df9c498a84dcea040985871ee4e67",
-    "inputSha256": "ec88b4379506d4529d3dd06b0d3ede5532bfed65a3e600091c13099c87f74c69",
-    "outputSha256": "201f17d2026ddc03d8b5b845434a3572d9e81ee31ed8383d3054ef9dace570a0",
-    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering."
+    "inputSha256": "201f17d2026ddc03d8b5b845434a3572d9e81ee31ed8383d3054ef9dace570a0",
+    "outputSha256": "9233a65db2b8d2d2ec16eebc54a57ae2d4d5f5c6871cf0102e57f8ad23a3ee86",
+    "operation": "Traced the Malibu coupe doors, refined the chrome grille and glazing, and detailed the four headlamps.",
+    "previous": {
+      "id": "CAR308",
+      "sourceUrl": "https://sketchfab.com/3d-models/65-chevy-malibu-170df9c498a84dcea040985871ee4e67",
+      "inputSha256": "ec88b4379506d4529d3dd06b0d3ede5532bfed65a3e600091c13099c87f74c69",
+      "outputSha256": "201f17d2026ddc03d8b5b845434a3572d9e81ee31ed8383d3054ef9dace570a0",
+      "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering."
+    }
   },
   {
     "id": "CAR309",
@@ -1969,9 +1976,16 @@
   {
     "id": "CAR322",
     "sourceUrl": "https://sketchfab.com/3d-models/ford-model-t-v2-downloadable-028ff3c03a284216801eb05623c5b2a3",
-    "inputSha256": "9e6a205790650fdcac124ca4024ee43601b491bb47c0ce16f5581433858c7457",
-    "outputSha256": "2a4eddf3bff8a2e5d26e089529593b82a322125c2c480d6719f7d6986b8d6c2b",
-    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering."
+    "inputSha256": "2a4eddf3bff8a2e5d26e089529593b82a322125c2c480d6719f7d6986b8d6c2b",
+    "outputSha256": "c7c61538c71275552f8a2b7561efba022794607dfc3abf7125f8076a5ad9379b",
+    "operation": "Detailed the Fordor radiator, round headlights, door reveals and external hinge pins.",
+    "previous": {
+      "id": "CAR322",
+      "sourceUrl": "https://sketchfab.com/3d-models/ford-model-t-v2-downloadable-028ff3c03a284216801eb05623c5b2a3",
+      "inputSha256": "9e6a205790650fdcac124ca4024ee43601b491bb47c0ce16f5581433858c7457",
+      "outputSha256": "2a4eddf3bff8a2e5d26e089529593b82a322125c2c480d6719f7d6986b8d6c2b",
+      "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering."
+    }
   },
   {
     "id": "CAR323",
@@ -2123,9 +2137,16 @@
   {
     "id": "CAR334",
     "sourceUrl": "https://sketchfab.com/3d-models/lincoln-continental-mark-v-09587fee473d4b07ac7f10d2a65b47c4",
-    "inputSha256": "2bc311db87676a4202a6db8c05af4b3bf3f95ea65a33cbe5dc6438ee8806df1f",
-    "outputSha256": "d944a5a3f668e6ee32191ee5b4165cd5c23500b25f8d8ca097a3c96268a478d5",
-    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering."
+    "inputSha256": "d944a5a3f668e6ee32191ee5b4165cd5c23500b25f8d8ca097a3c96268a478d5",
+    "outputSha256": "ad1065e78aa76770574d636ed6a4e8847654baab15d47ba00909cf746fe56a19",
+    "operation": "Separated the Mark V windows from its corner lenses, restored red rear lamps and fitted lens ribs.",
+    "previous": {
+      "id": "CAR334",
+      "sourceUrl": "https://sketchfab.com/3d-models/lincoln-continental-mark-v-09587fee473d4b07ac7f10d2a65b47c4",
+      "inputSha256": "2bc311db87676a4202a6db8c05af4b3bf3f95ea65a33cbe5dc6438ee8806df1f",
+      "outputSha256": "d944a5a3f668e6ee32191ee5b4165cd5c23500b25f8d8ca097a3c96268a478d5",
+      "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering."
+    }
   },
   {
     "id": "CAR335",
@@ -2298,9 +2319,16 @@
   {
     "id": "CAR347",
     "sourceUrl": "https://sketchfab.com/3d-models/volvo-pv654-sedan-free-v2-65f8f21ef0824e62b9fe36d17ebd8b99",
-    "inputSha256": "6d079b297c1521c6fd314eeb07722c060635cccf75b728f012f8d7d50690182c",
-    "outputSha256": "7f20add3b6c62d945abc9aec959042c64c8e54368154108664bca1227af40f3e",
-    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering."
+    "inputSha256": "7f20add3b6c62d945abc9aec959042c64c8e54368154108664bca1227af40f3e",
+    "outputSha256": "70cd11822a7f4532dc35df787feccbdff376ebf851edcee8d4c3194986bf466d",
+    "operation": "Detailed the PV654 radiator, headlamps and door hinges and softened the fender reflections.",
+    "previous": {
+      "id": "CAR347",
+      "sourceUrl": "https://sketchfab.com/3d-models/volvo-pv654-sedan-free-v2-65f8f21ef0824e62b9fe36d17ebd8b99",
+      "inputSha256": "6d079b297c1521c6fd314eeb07722c060635cccf75b728f012f8d7d50690182c",
+      "outputSha256": "7f20add3b6c62d945abc9aec959042c64c8e54368154108664bca1227af40f3e",
+      "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering."
+    }
   },
   {
     "id": "CAR348",

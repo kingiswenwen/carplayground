@@ -4758,8 +4758,8 @@
   {
     "id": "CAR308",
     "file": "media/models/car308.glb",
-    "bytes": 907928,
-    "sha256": "201f17d2026ddc03d8b5b845434a3572d9e81ee31ed8383d3054ef9dace570a0",
+    "bytes": 960460,
+    "sha256": "9233a65db2b8d2d2ec16eebc54a57ae2d4d5f5c6871cf0102e57f8ad23a3ee86",
     "preservePaint": true,
     "color": "#39a299",
     "rotationY": 0,
@@ -4780,12 +4780,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/chevrolet-65-malibu.glb",
       "mirrorSha256": "ec88b4379506d4529d3dd06b0d3ede5532bfed65a3e600091c13099c87f74c69",
-      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering."
+      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Traced the Malibu coupe doors, refined the chrome grille and glazing, and detailed the four headlamps."
     },
     "catalogKey": "chevrolet/malibu",
     "playFile": "media/models/play/car308.glb",
-    "playBytes": 398316,
-    "playSha256": "2b5ff87257667f31c1d60d8e7ef26348c0e258f451481858dea853d2e557d89e"
+    "playBytes": 462980,
+    "playSha256": "a60bd9dafa1910fce8f78850bcc6899dcb1ca8d3bbb51bafe57bcd0d2f7cffaf"
   },
   {
     "id": "CAR309",
@@ -5198,8 +5198,8 @@
   {
     "id": "CAR322",
     "file": "media/models/car322.glb",
-    "bytes": 363904,
-    "sha256": "2a4eddf3bff8a2e5d26e089529593b82a322125c2c480d6719f7d6986b8d6c2b",
+    "bytes": 456088,
+    "sha256": "c7c61538c71275552f8a2b7561efba022794607dfc3abf7125f8076a5ad9379b",
     "preservePaint": true,
     "color": "#60352d",
     "rotationY": 0,
@@ -5218,12 +5218,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/ford-model-v2.glb",
       "mirrorSha256": "9e6a205790650fdcac124ca4024ee43601b491bb47c0ce16f5581433858c7457",
-      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering."
+      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Detailed the Fordor radiator, round headlights, door reveals and external hinge pins."
     },
     "catalogKey": "ford/model-t",
     "playFile": "media/models/play/car322.glb",
-    "playBytes": 302008,
-    "playSha256": "6d61144250db5e9bb7d2d085fecb96547e3647609adef5589dfac0c80e8e4417"
+    "playBytes": 340448,
+    "playSha256": "b64b9c4e528f2fbac42785adefc1bb9952a5183e783e3db7dfb02d28381e60c7"
   },
   {
     "id": "CAR323",
@@ -5573,8 +5573,8 @@
   {
     "id": "CAR334",
     "file": "media/models/car334.glb",
-    "bytes": 1448504,
-    "sha256": "d944a5a3f668e6ee32191ee5b4165cd5c23500b25f8d8ca097a3c96268a478d5",
+    "bytes": 1454196,
+    "sha256": "ad1065e78aa76770574d636ed6a4e8847654baab15d47ba00909cf746fe56a19",
     "preservePaint": true,
     "color": "#8b6e42",
     "rotationY": 0,
@@ -5593,12 +5593,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/lincoln-continental-mark.glb",
       "mirrorSha256": "2bc311db87676a4202a6db8c05af4b3bf3f95ea65a33cbe5dc6438ee8806df1f",
-      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering."
+      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Separated the Mark V windows from its corner lenses, restored red rear lamps and fitted lens ribs."
     },
     "catalogKey": "lincoln/continental-mark-v",
     "playFile": "media/models/play/car334.glb",
-    "playBytes": 915472,
-    "playSha256": "e54e5fadbe3b415c0c3dc64b10a2f8ad827f2fb44ec24a94fa12527d1d92ced2"
+    "playBytes": 915700,
+    "playSha256": "6bb63a8fd35fd0c9d8dd92f3e841acdb06759c5e2cb74f0595378f0f2ea636f8"
   },
   {
     "id": "CAR335",
@@ -5966,8 +5966,8 @@
   {
     "id": "CAR347",
     "file": "media/models/car347.glb",
-    "bytes": 540012,
-    "sha256": "7f20add3b6c62d945abc9aec959042c64c8e54368154108664bca1227af40f3e",
+    "bytes": 634184,
+    "sha256": "70cd11822a7f4532dc35df787feccbdff376ebf851edcee8d4c3194986bf466d",
     "preservePaint": true,
     "color": "#75392c",
     "rotationY": 0,
@@ -5986,12 +5986,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/volvo-pv654-sedan.glb",
       "mirrorSha256": "6d079b297c1521c6fd314eeb07722c060635cccf75b728f012f8d7d50690182c",
-      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering."
+      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Detailed the PV654 radiator, headlamps and door hinges and softened the fender reflections."
     },
     "catalogKey": "volvo/pv654",
     "playFile": "media/models/play/car347.glb",
-    "playBytes": 422016,
-    "playSha256": "c5d574c557ea47ca40599f508cac2cc9f76768e76c542108ef6f65f65c895677"
+    "playBytes": 431296,
+    "playSha256": "c8876c0dc12d0e1aab6fe0fee4ab23bc0111f8e212cd231cb4addf0766c19e10"
   },
   {
     "id": "CAR348",

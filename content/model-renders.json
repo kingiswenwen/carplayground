@@ -13382,7 +13382,7 @@
         "id": "render-CAR308-side",
         "kind": "image",
         "path": "media/rendered-cars/car308-side.webp",
-        "sha256": "1b17952211f92451410e43fd264b51e481e54a32a13933f69406dbc9fc4f5a82",
+        "sha256": "4b74716f81076c1b654e3f92b0441b15571f2a370b30b8b92609bfda8fab39cb",
         "status": "approved",
         "width": 1000,
         "height": 450,
@@ -13392,7 +13392,7 @@
         "id": "render-CAR308-top",
         "kind": "image",
         "path": "media/rendered-cars/car308-top.webp",
-        "sha256": "71749411766cf06beba302bc9bbaa4aba354fe1c48a94704bc87158046b088ab",
+        "sha256": "e1ce0d37e7f56b0447ed6c16ca4ee0c577d3998789747a9acb0f8789a173942f",
         "status": "approved",
         "width": 1000,
         "height": 450,
@@ -13402,7 +13402,7 @@
         "id": "render-CAR308-front-left",
         "kind": "image",
         "path": "media/rendered-cars/car308-front-left.webp",
-        "sha256": "1f7b266ae1408e28e95c9d29515731cdb910e6ada5bb170f8655366f9b22c503",
+        "sha256": "d9be4eaa66cb0e8db1929cf1849f6161256aa4e0647f13989ab4e181fc8daba6",
         "status": "approved",
         "width": 800,
         "height": 480,
@@ -13440,20 +13440,20 @@
       1.264096,
       1.767786
     ],
-    "triangles": 111900,
-    "sourceModelSha256": "201f17d2026ddc03d8b5b845434a3572d9e81ee31ed8383d3054ef9dace570a0",
+    "triangles": 117828,
+    "sourceModelSha256": "9233a65db2b8d2d2ec16eebc54a57ae2d4d5f5c6871cf0102e57f8ad23a3ee86",
     "origins": [
       {
         "path": "media/rendered-cars/car308-side.webp.json",
-        "sha256": "29508ae6cbcd5c15c2304ae4a7b3054136b36948af7e6a5ffc14367d04c0bc80"
+        "sha256": "7d4a0f59d18bef7162cc3711d0b8758da5c21915cc10445997d9eef20a64443a"
       },
       {
         "path": "media/rendered-cars/car308-top.webp.json",
-        "sha256": "74978b7044dda3578570124737713bfbe30dc209cdbec59b51ee7ab8b07e44bf"
+        "sha256": "20c61dbcc3e25173b5c91892058645b02b964ec3f10dc8cd0aa03ff3138d84e6"
       },
       {
         "path": "media/rendered-cars/car308-front-left.webp.json",
-        "sha256": "c35c476dbc8d929787335a298bad59e410b54baa2b6c5677f6c617d62b1fe13d"
+        "sha256": "e5f8198e36f139037a19fe466ef405412cbd6fdfa9ba59c3bd11bee57e762bad"
       }
     ]
   },
@@ -14530,7 +14530,7 @@
         "id": "render-CAR322-side",
         "kind": "image",
         "path": "media/rendered-cars/car322-side.webp",
-        "sha256": "aeef8524e8cf7d8e43f1c593210636c55af4c370b0ba8c8c7b31ce401395b2c4",
+        "sha256": "a6aae937198eeb1f104e43a50b8db4f01b199f6d877c86217fae0aa08ff89579",
         "status": "approved",
         "width": 1000,
         "height": 450,
@@ -14540,7 +14540,7 @@
         "id": "render-CAR322-top",
         "kind": "image",
         "path": "media/rendered-cars/car322-top.webp",
-        "sha256": "122375ef3fc18e3913a7239e09ada272a4c271abfd65d206d641b158686db5cb",
+        "sha256": "1d1104e87eb88980e004c6de0df03e4212ec5bbcdd599bb069ddece25d0042fd",
         "status": "approved",
         "width": 1000,
         "height": 450,
@@ -14550,7 +14550,7 @@
         "id": "render-CAR322-front-left",
         "kind": "image",
         "path": "media/rendered-cars/car322-front-left.webp",
-        "sha256": "4b7beaf7ad8b84c0cbeab69f0e40a25bf7739dc46dc79cb359f24b8639bbefc9",
+        "sha256": "ed143c072f53dc2758cb27e0bfbe1efdf8069f6966a42e12537adfe344749dec",
         "status": "approved",
         "width": 800,
         "height": 480,
@@ -14588,20 +14588,20 @@
       2.528618,
       2.203547
     ],
-    "triangles": 27111,
-    "sourceModelSha256": "2a4eddf3bff8a2e5d26e089529593b82a322125c2c480d6719f7d6986b8d6c2b",
+    "triangles": 31003,
+    "sourceModelSha256": "c7c61538c71275552f8a2b7561efba022794607dfc3abf7125f8076a5ad9379b",
     "origins": [
       {
         "path": "media/rendered-cars/car322-side.webp.json",
-        "sha256": "6f7de3c3365ca706f792afde9c39d558bb2faee37aad9fef6e1a2f51ab6f0a9e"
+        "sha256": "a8df5dbd77e766f685b2ce15773372f707f07811ccc46121b1deec548fe953b8"
       },
       {
         "path": "media/rendered-cars/car322-top.webp.json",
-        "sha256": "724d0a594be3c3bd679c4b19eef68ec732717b7856824c759351e4c68bc8ae51"
+        "sha256": "84874f9a1cd55df62d72e65b274fcd316aa4fc7d23923d87920390713476f1de"
       },
       {
         "path": "media/rendered-cars/car322-front-left.webp.json",
-        "sha256": "78921196c566dd8e299470c4369d3c1ffd05c7188e4d0c5961384f43c8987dcc"
+        "sha256": "1db9f97d4e3080fe82178d6a509a59ae45affcd3dc5d82cbe8e89d6176446b56"
       }
     ]
   },
@@ -15514,7 +15514,7 @@
         "id": "render-CAR334-side",
         "kind": "image",
         "path": "media/rendered-cars/car334-side.webp",
-        "sha256": "fbfdfdc9a9f12a4578252c0392f738ac6ad5d6e15090d247866cdc3f13a4a820",
+        "sha256": "e35fb43668efd5bf0532864078abc2fd01661e400dc9cd4455ce17caa58838c8",
         "status": "approved",
         "width": 1000,
         "height": 450,
@@ -15524,7 +15524,7 @@
         "id": "render-CAR334-top",
         "kind": "image",
         "path": "media/rendered-cars/car334-top.webp",
-        "sha256": "037127da3242476c49a1080bf3d5cc628e9effda837d1cbe33a6d79d7f934068",
+        "sha256": "d83040bc0844de4047306c7a443d995cf18a006c62ee9689a48f998d5ece143b",
         "status": "approved",
         "width": 1000,
         "height": 450,
@@ -15534,7 +15534,7 @@
         "id": "render-CAR334-front-left",
         "kind": "image",
         "path": "media/rendered-cars/car334-front-left.webp",
-        "sha256": "e496877c87709fc31b61abb81a069da866ac6e579da64932e44513480dfc0e61",
+        "sha256": "cac6cd50fbb0697e985260a4624d29c81b22b03e0869d2a1df96c7ddf9975354",
         "status": "approved",
         "width": 800,
         "height": 480,
@@ -15572,20 +15572,20 @@
       1.344272,
       1.63666
     ],
-    "triangles": 29292,
-    "sourceModelSha256": "d944a5a3f668e6ee32191ee5b4165cd5c23500b25f8d8ca097a3c96268a478d5",
+    "triangles": 29465,
+    "sourceModelSha256": "ad1065e78aa76770574d636ed6a4e8847654baab15d47ba00909cf746fe56a19",
     "origins": [
       {
         "path": "media/rendered-cars/car334-side.webp.json",
-        "sha256": "e5b4983dcee4f64747514748dcf15eeb3395176d2dd686f5682ad8ae288bafce"
+        "sha256": "ef9ac9e560a6b52df0f06b2720438bad7a9e6a8252b4421edaf7afb06d05495e"
       },
       {
         "path": "media/rendered-cars/car334-top.webp.json",
-        "sha256": "eb5de139f76d08458025fd45e87d77f007bc8999277489bd77a20763ad80fbd6"
+        "sha256": "387118589da7db5d248e7673d65f8937c4fbf592e1437201f727a2b58a62d4d4"
       },
       {
         "path": "media/rendered-cars/car334-front-left.webp.json",
-        "sha256": "d455f4bae5f4cc88a4edca7f507cb210f86ff48c173154da3df1c31f3d9c1035"
+        "sha256": "6390ca1462085108d06f39668a69009dacb90dcaccf5357e17774f3df66156f2"
       }
     ]
   },
@@ -16580,7 +16580,7 @@
         "id": "render-CAR347-side",
         "kind": "image",
         "path": "media/rendered-cars/car347-side.webp",
-        "sha256": "df314d3211f16124b273b697418bf7f0d87343ad5d498382ebdbcb046aa5a532",
+        "sha256": "6ece929804f74772fe9ad1b39a6cf3984da2452d779448d3f468cc08e71285b0",
         "status": "approved",
         "width": 1000,
         "height": 450,
@@ -16590,7 +16590,7 @@
         "id": "render-CAR347-top",
         "kind": "image",
         "path": "media/rendered-cars/car347-top.webp",
-        "sha256": "e531c23401a988631c917d894850d93b646cc8255d0eeba886f1c675252cdbef",
+        "sha256": "ee101ab805e4d76377cb88fbf68411a1eade5734bb2559e399a39dba94e06b0a",
         "status": "approved",
         "width": 1000,
         "height": 450,
@@ -16600,7 +16600,7 @@
         "id": "render-CAR347-front-left",
         "kind": "image",
         "path": "media/rendered-cars/car347-front-left.webp",
-        "sha256": "e005270abc3fd84cca634d47ce34efe26140950c662df5e274107bc759261806",
+        "sha256": "bb7cf5b40308fc2ffcb782814ed896a4df404660a63b549222a9463cbbba30c7",
         "status": "approved",
         "width": 800,
         "height": 480,
@@ -16638,20 +16638,20 @@
       1.997557,
       1.890503
     ],
-    "triangles": 44883,
-    "sourceModelSha256": "7f20add3b6c62d945abc9aec959042c64c8e54368154108664bca1227af40f3e",
+    "triangles": 48543,
+    "sourceModelSha256": "70cd11822a7f4532dc35df787feccbdff376ebf851edcee8d4c3194986bf466d",
     "origins": [
       {
         "path": "media/rendered-cars/car347-side.webp.json",
-        "sha256": "6f3ed006548d9535faec8ac5ef1a061290cb0d63647a50023027994e52a5b063"
+        "sha256": "6f6d07be690b3bee7ce79ec2714e51a5e0c7c584438c7b5a4f0f39569c690c7e"
       },
       {
         "path": "media/rendered-cars/car347-top.webp.json",
-        "sha256": "810dc5f8592001c77c7a349c218b57b820d1b4a5b0346047fc8cb969cdcc0b5b"
+        "sha256": "e5901e45c99b6d6a3af931926f4ed1540167d03522fb4c8027af3c4355f02111"
       },
       {
         "path": "media/rendered-cars/car347-front-left.webp.json",
-        "sha256": "71379b39722eb056e7602d1de1d2e0f971f304db844129a1413ca190ae8856ea"
+        "sha256": "087a5e01711990fb7067c8f6969fc51bf5fe34f08537c1b6db06867524bf7057"
       }
     ]
   },

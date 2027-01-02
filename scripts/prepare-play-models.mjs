@@ -23,6 +23,10 @@ const maxRelativeError=0.003;
 // Preserve thin, layered surfaces and small window panes as authored. These
 // names are scoped to the reviewed cars; other cars retain their existing LOD.
 const protectedParts = {
+ CAR308: /^(Window_Glass_Clear|Headlights|CarTown_(Bezel|Fluting|Bulb|DoorGap|Grille))$/,
+ CAR322: /^(glass|Headlight_glass|CarTown_(Bezel|Fluting|Bulb|DoorGap|Hinge|HingePin|Radiator|Surround))$/,
+ CAR334: /^(Glass_IOR|CarTown_(Window|StopLamp|TailRibs|Indicator))$/,
+ CAR347: /^(glass|light|CarTown_(Bezel|Fluting|Bulb|DoorGap|Hinge|HingePin|Radiator|Surround))$/,
  CAR323: /^(window(\.001)?|CarTown_(LensRibs|Reflector|Bulb|ClearLens|RedLens|Handle|HandlePocket|Cockpit|Seats|Upholstery|Indicator))$/,
  CAR325: /^(radiator|Shape03|tail_ligh|trunk_[12]|CarTown_(Indicator|ReversingLamp|TailRibs))$/,
  CAR326: /^(00_-_HB20_-_2015_-_Vidros.*|CarTown_(LensRibs|Reflector|Bulb|ClearLens|ReflectorStrip))$/,

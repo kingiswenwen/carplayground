@@ -1,3 +1,4 @@
+import {coachworkRepairs,repairCoachwork} from './catalog-coachwork.mjs';
 import {trimRepairs,repairTrim} from './catalog-trim.mjs';
 import {familyRepairs,repairFamily} from './catalog-family.mjs';
 import {compactRepairs,repairCompact} from './catalog-compacts.mjs';
@@ -18,6 +19,7 @@ export const refinements = {
  ...compactRepairs,
  ...familyRepairs,
  ...trimRepairs,
+ ...coachworkRepairs,
  ...utilityRepairs,
  CAR60: 'Fitted ten satin Veyron spokes and softened the body reflections and glass tint.',
  CAR120: 'Fitted five pairs of graphite Challenger spokes and separated the circular lamp reflectors from the black trim.',
@@ -512,6 +514,7 @@ function smoothXC60Windows(doc,scene){
 export function repairSurfaces(id,doc,scene){
  const root=doc.getRoot();
  if(catalogWheelIds.includes(id))fitCatalogWheels(id,doc);
+ if(Object.hasOwn(coachworkRepairs,id))return repairCoachwork(id,doc,scene);
  if(Object.hasOwn(trimRepairs,id))return repairTrim(id,doc,scene);
  if(Object.hasOwn(familyRepairs,id)){
   if(id==='CAR214'&&!root.listMaterials().some(m=>m.getName()==='Forester_window_glass'))fitForesterGlass(doc,scene);

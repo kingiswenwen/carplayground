@@ -1424,8 +1424,8 @@
   {
     "id": "CAR308",
     "catalogKey": "chevrolet/malibu",
-    "playSha256": "2b5ff87257667f31c1d60d8e7ef26348c0e258f451481858dea853d2e557d89e",
-    "sha256": "201f17d2026ddc03d8b5b845434a3572d9e81ee31ed8383d3054ef9dace570a0",
+    "playSha256": "a60bd9dafa1910fce8f78850bcc6899dcb1ca8d3bbb51bafe57bcd0d2f7cffaf",
+    "sha256": "9233a65db2b8d2d2ec16eebc54a57ae2d4d5f5c6871cf0102e57f8ad23a3ee86",
     "display": false,
     "photoPage": "https://www.mecum.com/lots/253907/",
     "note": "保险杠、格栅和车窗缺少结构，车身侧面没有完整门缝"
@@ -1550,8 +1550,8 @@
   {
     "id": "CAR322",
     "catalogKey": "ford/model-t",
-    "playSha256": "6d61144250db5e9bb7d2d085fecb96547e3647609adef5589dfac0c80e8e4417",
-    "sha256": "2a4eddf3bff8a2e5d26e089529593b82a322125c2c480d6719f7d6986b8d6c2b",
+    "playSha256": "b64b9c4e528f2fbac42785adefc1bb9952a5183e783e3db7dfb02d28381e60c7",
+    "sha256": "c7c61538c71275552f8a2b7561efba022794607dfc3abf7125f8076a5ad9379b",
     "display": false,
     "photoPage": "https://bilwebauctions.se/juliauktion-1-2023/ford-model-t-fordor-sedan-4-cyl-52055",
     "note": "已找到同为封闭式Fordor的实车，模型车门铰链、翼子板、散热器和轮辐细节仍过于简化"
@@ -1658,8 +1658,8 @@
   {
     "id": "CAR334",
     "catalogKey": "lincoln/continental-mark-v",
-    "playSha256": "e54e5fadbe3b415c0c3dc64b10a2f8ad827f2fb44ec24a94fa12527d1d92ced2",
-    "sha256": "d944a5a3f668e6ee32191ee5b4165cd5c23500b25f8d8ca097a3c96268a478d5",
+    "playSha256": "6bb63a8fd35fd0c9d8dd92f3e841acdb06759c5e2cb74f0595378f0f2ea636f8",
+    "sha256": "ad1065e78aa76770574d636ed6a4e8847654baab15d47ba00909cf746fe56a19",
     "display": false,
     "photoPage": "https://www.mecum.com/lots/1087922/1977-lincoln-continental-mark-v/",
     "note": "双门长车身与小圆窗可识别，但车窗近乎空洞，灯组和车尾过简"
@@ -1775,8 +1775,8 @@
   {
     "id": "CAR347",
     "catalogKey": "volvo/pv654",
-    "playSha256": "c5d574c557ea47ca40599f508cac2cc9f76768e76c542108ef6f65f65c895677",
-    "sha256": "7f20add3b6c62d945abc9aec959042c64c8e54368154108664bca1227af40f3e",
+    "playSha256": "c8876c0dc12d0e1aab6fe0fee4ab23bc0111f8e212cd231cb4addf0766c19e10",
+    "sha256": "70cd11822a7f4532dc35df787feccbdff376ebf851edcee8d4c3194986bf466d",
     "display": false,
     "photoPage": "https://rezbach.de/4images/details.php?image_id=1621",
     "note": "车身与前围被切成大块面，轮拱、窗框和备胎细节不足"
