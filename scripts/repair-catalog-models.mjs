@@ -52,6 +52,12 @@ for(const model of models){
  }
  if(repairs[model.id])repairSurfaces(model.id,doc,scene);
  else await doc.transform(prune(),meshopt({encoder:MeshoptEncoder,level:'medium'}));
+ // The added optics sit in front of some of the studio light emitters.
+ // Keep them in the existing showroom and road headlight controls.
+ if(model.source.origin==='studio'){
+  const optics=root.listMaterials().map(m=>m.getName()).filter(name=>/^CarTown_(Lens|Daylight|Projector|CornerLamp)$/.test(name));
+  model.lampMaterials=[...new Set([...model.lampMaterials,...optics])];
+ }
  await io.write(filename,doc);
  const bytes=await fs.readFile(filename);model.bytes=bytes.length;model.sha256=hash(bytes);
  model.source.modifications+=' '+operations[model.id];

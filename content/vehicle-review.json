@@ -1163,8 +1163,8 @@
   {
     "id": "CAR279",
     "catalogKey": "wuling/hongguang-mini-ev",
-    "playSha256": "46d899c33b4a050e33599d6064ef64fa57044b9497feeee26dfa2b610fb26964",
-    "sha256": "538b0a05926265b6542a5b8508b4ae1051a5e4be836e488a7072432123359d1d",
+    "playSha256": "4742268e300246c734393e9562a7bc174a67d33a292837d10f8f090e8190bb3f",
+    "sha256": "a6550c93d43d8b23084cc0c439d60148ee2846f6124737ae5a4b1ce84255a775",
     "display": false,
     "photoPage": "https://commons.wikimedia.org/wiki/File%3AWuling_Hongguang_Mini_EV_Sanming_01_2022-08-22.jpg",
     "note": "对照图为矩形灯和横向黑色饰板，模型用圆形灯芯与白色前围，车身、车轮过于玩具化"
@@ -1172,8 +1172,8 @@
   {
     "id": "CAR280",
     "catalogKey": "baojun/yep",
-    "playSha256": "4fa1e6469ac50728b17519785620494b5342831ffc6eefc1e1946f4798c422db",
-    "sha256": "9e088d03d0f58f5ac6e825cbbec829ce8a62d9206918c1b8e7bb0276d93acef2",
+    "playSha256": "a19151211d9544f2811594eeb1c9340810a6d07f49599b9a196b1674f58cec05",
+    "sha256": "641de2dc863755d6aea06153a772c300f629910b525c7b92fdc756d711649eaf",
     "display": false,
     "photoPage": "https://en.wikipedia.org/wiki/List_of_SAIC_vehicles",
     "note": "每侧一扇车门，侧窗多出竖分隔，车身较方直，格栅灯组和尾门细节不足"
@@ -1181,8 +1181,8 @@
   {
     "id": "CAR281",
     "catalogKey": "byd/seagull",
-    "playSha256": "2b0f1277f6cf99449fdaa5de23a91c02200576146587dc72ddb8d9cb584f85ba",
-    "sha256": "59ad995b41e0c5905a88ea75d483a4b728e6f4dc619e6ce0150e8eb24395ccc2",
+    "playSha256": "00af6f6fc09739713d069050a264102724f91e58b6e33ac2028ebfdd5069f3be",
+    "sha256": "b3a08b9322d2f5327bd13569c74eca11cbd308a7c17d8fc775d439540b29171f",
     "display": false,
     "photoPage": "https://bbnhaber.com.tr/otomotiv/byd-en-ucuz-elektrikli-otomobilini-15-ulkede-satisa-sundu-seagull-ne-zaman-turkiye039ye-gelecek/173989",
     "note": "三角灯和黑饰带有模仿，但窗柱、肩线、前杠折面和轮圈过于粗糙"
@@ -1190,8 +1190,8 @@
   {
     "id": "CAR282",
     "catalogKey": "xiaomi/su7",
-    "playSha256": "a56572baa20f9aa1468c3ff5f5f936cf267573afa7adc36d082702bc5e5d3a84",
-    "sha256": "e227cdca9b2e3dd479ce83bb1f0b78f5446742f4abc997ef6f8b40c3953e4c69",
+    "playSha256": "fc235e3a0eeea38eab101fcd90a4030bb96a586fad3deb5002e31f4b34598dcd",
+    "sha256": "4cee14c7e21ac454bc3d73835cb2f367a38c65670cc52812a8ddffedded11916",
     "display": false,
     "photoPage": "https://en.wikipedia.org/wiki/Xiaomi_Auto",
     "note": "车顶和腰线曲面失真，灯组变成平面条纹，车头与实车水滴大灯不符"
@@ -1199,8 +1199,8 @@
   {
     "id": "CAR283",
     "catalogKey": "li-auto/mega",
-    "playSha256": "fcdfd9798c2ab9fad1d143d15a15a3efeb9ef3d4b00f60d7ba06a9b8a0252101",
-    "sha256": "7a1bddea26234d25244bbb1b8847297e448481bf41aef89d9564289f31eb7ad3",
+    "playSha256": "cf8eaa91266fd7125812911fbbe5f999df2ed12cadfcd2643d78b494a0995773",
+    "sha256": "9495e382e14a64efd7e44829f5316e80f2fc400f55545d4ad18db04f0a63a281",
     "display": false,
     "photoPage": "https://en.wikipedia.org/wiki/Li_Auto",
     "note": "实车车顶到前风挡平滑过渡，模型车厢、窗角及尾部被切成硬折面"
@@ -1208,8 +1208,8 @@
   {
     "id": "CAR284",
     "catalogKey": "yangwang/u8",
-    "playSha256": "96a4d7987b2e007bcf030e69c6f27785adc9bd182dfb68f072cfaedadde896d0",
-    "sha256": "2ecc617acd3806165973b161f8d96d74c78f4e431414585064da6d9dfb73c948",
+    "playSha256": "9dcad9a088cd984f96c38c3ec21a3a9acbab23acd9844e082a4f0e34ae532732",
+    "sha256": "2a2f1063d3be0bc5d2cc3e568e8328fd6544c202b80d3375e9cf23ec86d86e6e",
     "display": false,
     "photoPage": "https://www.autohome.com.cn/cars/imgs-7003-60268-1-x/9460420.html",
     "note": "前灯带与格栅的衔接及车头细节不足，备胎罩和D柱过于几何化"
@@ -1217,8 +1217,8 @@
   {
     "id": "CAR285",
     "catalogKey": "tank/300",
-    "playSha256": "ed35a36673df54fb78ec9e01ca396e36517071646ff5d421a1d2d40cad9034e7",
-    "sha256": "754499ba808bbca1c01aa6745395da247c795683c68780a7f7862ab89d95273c",
+    "playSha256": "d4ee016198a30ffe2bb71d1072d3dd2e01bdc8fe6aae9617bd2bf237e5c160ac",
+    "sha256": "aa21829d6038b099f2fe5f4d8aef20be6169482c12c4ad86b2ad0faec18005d4",
     "display": false,
     "photoPage": "https://en.wikipedia.org/wiki/List_of_Great_Wall_Motor_vehicles",
     "note": "实车突出式轮拱及格栅横条不足，车门、翼子板和轮组明显积木化"
@@ -1226,8 +1226,8 @@
   {
     "id": "CAR286",
     "catalogKey": "ora/good-cat",
-    "playSha256": "051f4a3fd1b6cd268993ecfb4109d18958661e395877c55c26304471037cbf77",
-    "sha256": "6a28a88b33a05c2b909e2a850c8441d5dedf551e9f79bb9f891f6a52135b373a",
+    "playSha256": "523bf67e7a5651b9237ae8709cb3969a26827edfaff93bf6ae819466a312e6c7",
+    "sha256": "851e07484e78a0abacedcd28805e3cf6c2370dad9dfdd4c867c08f72c52a2c8d",
     "display": false,
     "photoPage": "https://www.gwm.com.my/en/news-list/2023/34-release",
     "note": "实车前灯嵌入圆润翼子板，模型灯体外凸、车头扁平、车尾切面过硬"
@@ -1235,8 +1235,8 @@
   {
     "id": "CAR287",
     "catalogKey": "hongqi/h9",
-    "playSha256": "5ab14a53b8089f9138b3c30e519e2a3808f2c7680d42bf1c08ab0a8f1f1358e3",
-    "sha256": "73472e174ece6d0934b14a0f64b1178f6fd236be7edb86803c081abc93cab0fb",
+    "playSha256": "8eb32d7555b1d6c91f03dc3be6d475a6497122518f144a051780ff4675d0d24a",
+    "sha256": "a37a5bb0dfa86f7cac85ea06703a7948cd3b868e872e70aa86a4c4d10f2ceb2e",
     "display": false,
     "photoPage": "https://commons.wikimedia.org/wiki/File%3A2020_Hongqi_H9_%28rear%29.jpg",
     "note": "双色外观近似，但前格栅近似平板，后灯及镀铬分区缺失"
@@ -1244,8 +1244,8 @@
   {
     "id": "CAR288",
     "catalogKey": "nio/et5",
-    "playSha256": "9765d8dce147798827a052c7c8d4f868f14912cdb9ee1f94ac695f2f96c350a2",
-    "sha256": "ac23f89f89fde04bec81db5cdc3be3cbe3378779cc154a6bb62b8f896d0e781b",
+    "playSha256": "c434da4cee87278deb54c34b174fc3237fe01d8c6a559847c689c35f1d2c0a51",
+    "sha256": "c442b2306822e9204ec19db9dd109c24b26a548e1128fca9cb62ba8578e67694",
     "display": false,
     "photoPage": "https://www.autoweek.nl/autotests/artikel/test-nio-et5-touring-elektrisch-lastdier/",
     "note": "车顶、后柱和灯组比例偏差明显，侧窗缺少真实弧面"
@@ -1253,8 +1253,8 @@
   {
     "id": "CAR289",
     "catalogKey": "xpeng/p7",
-    "playSha256": "f4e7be578aaebb0056dcd17d47d00951c56afcd924c832f575bd015fb472f340",
-    "sha256": "449602fa3f76c26b42d973d2c49fb1253fbfcdfeff355a1336636c66357892d8",
+    "playSha256": "4ca9837146a4451fa5b9c097d856805e04f3b213901d38dfaf27e84f8a9b8ea8",
+    "sha256": "d765c2012668d41ea7f3c21a695c119791a62e71aa83dc3a397654749c60231b",
     "display": false,
     "photoPage": "https://commons.wikimedia.org/wiki/File%3A2021_XPeng_P7_%28rear%29.jpg",
     "note": "贯穿前灯、下方分体大灯和车尾型面被简化为直线和色块"
@@ -1262,8 +1262,8 @@
   {
     "id": "CAR290",
     "catalogKey": "zeekr/001",
-    "playSha256": "64790cdb8c1e41a4a315734449721424a6fd4bf59f556960c6389d2d527bbccb",
-    "sha256": "a5bf29e867d8af92b4b6533dad845bb4fbc03da18e0b926cdb17a5a08349d4a8",
+    "playSha256": "c8f266dcbf94128cddb6be008f03580bfced670349c1ed4e3d9af46ed6067358",
+    "sha256": "0f35b3f61116a08d7b423c931b458d7463b2c4426e4c95038d89731339be8525",
     "display": false,
     "photoPage": "https://commons.wikimedia.org/wiki/File%3A2023_Zeekr_001.jpg",
     "note": "前轮拱与车头过平，缺失实车纵向分体灯与厚实前肩"
@@ -1271,8 +1271,8 @@
   {
     "id": "CAR291",
     "catalogKey": "mg/cyberster",
-    "playSha256": "d69d0737325f1f10dae4b6137fec4286f5d9489cdd3febe7e5f229e11c5c773f",
-    "sha256": "9a5309ee138e9a4480096d7eeb96677f1b2ec6e9b331b09f8a8b76a7cae547f1",
+    "playSha256": "c7f709dc53c07e6a9a708485f83326119c83b4f25c44c6129e95b61b74c7c138",
+    "sha256": "13a04bcca019131b89a85fd10ad4bfbb9df0ceb3035c0f0f9ae06e2568df142f",
     "display": false,
     "photoPage": "https://www.autoblog.com/reviews/i-spent-a-week-with-the-mg-cyberster-heres-what-living-with-the-worlds-only-electric-roadster-is-really-like",
     "note": "敞篷结构、座舱及尾部箭形灯细节不足，轮组模板化"
@@ -1280,8 +1280,8 @@
   {
     "id": "CAR292",
     "catalogKey": "smart/fortwo",
-    "playSha256": "8e243bd086e447cf43e42b00be0afdd4bfcfcd661172871bfdda9eb6a2d6ad0b",
-    "sha256": "f295d07527f73912fc8735b1114752860a2afb4e59f5a35029a07dee5a4581fc",
+    "playSha256": "acc7a133c773de1dd9bfb137356cb0f1783c3a5d5be25e81e7ff0536c1aee93d",
+    "sha256": "1fa06d9da6b187534b6d2afb2207ceffd65a26d3465648d4172d41ac337c5f8a",
     "display": false,
     "photoPage": "https://commons.wikimedia.org/wiki/File%3AA_Sky_blue_mini_car_in_the_street.jpg",
     "note": "黑色车顶像浮板，门框和后柱直角化，与实车弧形安全框不符"
@@ -1289,8 +1289,8 @@
   {
     "id": "CAR293",
     "catalogKey": "tesla/cybertruck",
-    "playSha256": "871d2918b578048b46c52e6e9fe03ed1744e8c834c2113a50229d44b43c0302e",
-    "sha256": "14bf67a019ae373d14734fee39bad07da1ef9459f95dec4a0bd1817f7d8e10a3",
+    "playSha256": "06813c92fb1ad5e10b6d4b1ad884c8d1158c66c1513538b1f71ce5c9d374ffff",
+    "sha256": "745b0d27c81ff08fdbe2456a1683de3fb5125dd352f5846ff08a87d74a7d6fc8",
     "display": false,
     "photoPage": "https://www.autoblog.com/news/tesla-cybertruck-nearly-flew-off-overpass-on-fsd-driver-sues-for-1m",
     "note": "大致三角侧形保留，但车门、灯带、轮拱细节及不锈钢质感缺失"
@@ -1298,8 +1298,8 @@
   {
     "id": "CAR294",
     "catalogKey": "volkswagen/id-buzz",
-    "playSha256": "f1183b96d309bfb976b20ff14827453193ea3f01f866009351a92766c48a8a5d",
-    "sha256": "a753be78ae244acf69a91f615c82a8a146e39175775845516c966d27faf6e2fe",
+    "playSha256": "2b110b9586a73c9fb024447965cf9f5edb35e1232c5616b18797ddc0816007a8",
+    "sha256": "80662c00be513c8815439d6ebb1783d731262821a7c1c092ddd79bf646c5e512",
     "display": false,
     "photoPage": "https://www.caranddriver.com/reviews/a41059351/2023-volkswagen-id-buzz-euro-spec-drive/",
     "note": "车头和侧窗过直，前后灯与标志区域变成细条和圆片"
@@ -1307,8 +1307,8 @@
   {
     "id": "CAR295",
     "catalogKey": "jeep/wrangler",
-    "playSha256": "1bce2fbf8b22872db2ee4ce01b97cafe39718b96eb4602102355b2b636f76772",
-    "sha256": "1e74acf06d170566101aaf0ab33c6cb68a65da92d660e5627a5d1de2fca2f869",
+    "playSha256": "f6824d0baf2b9c721050de7bbae96b4be6269765248b86292495e6edc5d8f7f9",
+    "sha256": "c4cb21e79f4ae4acf6ddd9082bf841dc8a0dedfc21639baaf93a5a145b49c8d3",
     "display": false,
     "photoPage": "https://www.gaisha-oh.com/soken/jeep-resale-value/",
     "note": "轮拱、前桥、格栅和门铰被简化，车顶和挡风框像积木"
@@ -1316,8 +1316,8 @@
   {
     "id": "CAR296",
     "catalogKey": "ford/f-150",
-    "playSha256": "ee40e3cc148225a5b2222ade0add97e4736a535c450f64a3dd9ddfb54b3bfee2",
-    "sha256": "e587219bdccd975c374d5e0310659311a0e6b687927c7e953af5dbd4f4ad0f35",
+    "playSha256": "852d6b9731dc08b59e614bf384c7f81c5bca5acd1cf2481de0183ea3a7b0eb2e",
+    "sha256": "ff8887803f55a9d0b710e569ef0dff8b6fd8f9b34e3028b43d2baeee8889df09",
     "display": false,
     "photoPage": "https://www.groovecar.com/inventory/2021-ford-f-150-xl-7e95343.html",
     "note": "对照同为单排的F-150，前灯、机盖和轮拱被压成方块，货箱和轮毂缺少细节"
@@ -1325,8 +1325,8 @@
   {
     "id": "CAR297",
     "catalogKey": "toyota/land-cruiser",
-    "playSha256": "a1ec0a8b39de31c268033baab0ef9362152db1866e4201304bb6e3c59d5cc307",
-    "sha256": "1a1be5418f9938d8ffcaae94f5e886b0733639a40de8e927a34a163c32e42474",
+    "playSha256": "e60b5208b9707a63bdcb89ae3e39153c13efba4d486229bb157238184068aa66",
+    "sha256": "f1a9346f4ddcb288e7c7cff7c329b656e262dc4e2cedead9e2d43919d211e298",
     "display": false,
     "photoPage": "https://commons.wikimedia.org/wiki/File%3AToyota_Land_Cruiser_70_004.JPG",
     "note": "D柱和车门角度偏差大，格栅、翼子板、后备胎细节不足"
@@ -1334,8 +1334,8 @@
   {
     "id": "CAR298",
     "catalogKey": "delorean/dmc-12",
-    "playSha256": "172592ea22e2af7b6f87862e08cb47c0997f68e5619b7837f4ae0b8022efc5e8",
-    "sha256": "c60861ead6adcb491b3349b2c6c4fa08ace82a965e154fcba3e720b2024b4637",
+    "playSha256": "e966783564e92fe3fe348f7f3ea09086b7856f31d6bd24ab5790bf8a720962b0",
+    "sha256": "aa4b001bd91f1b3d833444402e2af3d7ba1dcc0355042c14eeff5e90610b39d1",
     "display": false,
     "photoPage": "https://www.motortrend.com/features/1981-1983-de-lorean-collectible-classic",
     "note": "灯组、保险杠和车门框缺少结构，轮毂及材质平面化"
@@ -1343,8 +1343,8 @@
   {
     "id": "CAR299",
     "catalogKey": "mazda/mazda3",
-    "playSha256": "c40aa760417481fa7163d5009296b04f1636b86fbba599af515e969fad62d9b3",
-    "sha256": "89fabc39ef8aa4d206dc9d1bd18b5fe1e64e4b867cd37942ddd9ec9d79933674",
+    "playSha256": "edee14a88dc51eb7d5dc3e0deced1dc540ceb785e4c06926954f8185eeac5957",
+    "sha256": "5f652bc106ebb77007a47d8eaa3af34535bcf38df291c9dae49d15162dae92fa",
     "display": false,
     "photoPage": "https://www.lacar.com/archives/review-2020-mazda-3-hatchback",
     "note": "对照同代两厢车尾，模型尾门和灯组被简化，牌照位置及后杠层次不符"
@@ -1352,8 +1352,8 @@
   {
     "id": "CAR300",
     "catalogKey": "volkswagen/beetle",
-    "playSha256": "113bd3ef927ea2b53a2f6969a6deb7dfa8c78cfdf812a225400718df1aba742e",
-    "sha256": "5c42a7b74952c943b75f8ee8264000e4b30ebe4ee2916b3955d1e5026fda428a",
+    "playSha256": "a234b1cc5faaf921bb0b477e0d63ac47dbe2358496a28d5e041be10c581996d1",
+    "sha256": "99a54eecfc9815cd47699fcf3741076543c52a3f84656e5abbdab3f9980db377",
     "display": false,
     "photoPage": "https://commons.wikimedia.org/wiki/File%3AVw_kaefer_ovali_v_sst.jpg",
     "note": "经典拱顶及前后轮拱能辨认，但车窗、灯圈和门框轮廓生硬，保险杠过度简化"
@@ -1361,8 +1361,8 @@
   {
     "id": "CAR301",
     "catalogKey": "citroen/2cv",
-    "playSha256": "6e2775ae7aae59d07fd29072156014558af8d4e3d2072a66bd5f0e04824e710a",
-    "sha256": "7acdc9e4070212365c67dc8f5ca5176193edda8c3160ebd3833b89eb6df862e7",
+    "playSha256": "add3c8a30e7d7cc6343fa7f232d824f4cb9260f2abb3b48852e19c8b564b8172",
+    "sha256": "5d7bc82c671c25ea2bffcd426c69893660560cd03ff9c6e423227b13328a4671",
     "display": false,
     "photoPage": "https://www.curbsideclassic.com/blog/road-trip/cc-road-trip-reliving-the-90s-on-a-paris-weekend-part-1/",
     "note": "车门、机舱盖和车顶折面突出，前翼子板与实车曲面不符"
@@ -1370,8 +1370,8 @@
   {
     "id": "CAR302",
     "catalogKey": "bmw/i3",
-    "playSha256": "8d4ce1cf01dad651ad4290ceb32d37142d23e9253a99e4f8560307a02c39af29",
-    "sha256": "829b95b22e69f2dee797de89781a90b004ed190e0ec8eb257d7e5bc8c7fa0e16",
+    "playSha256": "126681ee64484a7065f606bb86dea144b7acafc4ff500242fd2bf23d2fd828b6",
+    "sha256": "642b45b4b6049ef7126521088c6586973e29a7066e0f091303960dd5633a1a14",
     "display": false,
     "photoPage": "https://www.press.bmwgroup.com/deutschland/photo/detail/P90136135/bmw-i3-exterieur-10-2013",
     "note": "实车双肾和异形前灯被换成圆形小灯，侧窗下沿及尾部失真"
@@ -1379,8 +1379,8 @@
   {
     "id": "CAR303",
     "catalogKey": "rolls-royce/spectre",
-    "playSha256": "879a34ece3b07d40e64e92fa0bc9efe48eb65dcf7b5318459d12368e138fa63e",
-    "sha256": "1a8dcdbb7c0e218b3ef491efec04197f27dbcacf2f6b55cccb118c0fdc08c7de",
+    "playSha256": "540c6ac858965a13ecba82f2f98163169d7ca2b96d445ef381fa6ffdf9c2c1b7",
+    "sha256": "4eaaec6c15b6cb987700d246ad89bf5227252755ba9ec671ab0b6dd3b392dea5",
     "display": false,
     "photoPage": "https://www.autogespot.com/rolls-royce-spectre/2026/02/18",
     "note": "格栅简化为平板，矩形尾灯和机盖分区不足，侧面曲线失真"
@@ -1388,8 +1388,8 @@
   {
     "id": "CAR304",
     "catalogKey": "toyota/alphard",
-    "playSha256": "f61cd9f9195fb93b99b6744acb9a20c48090c71870409c5c52dd49468afe4761",
-    "sha256": "0474e8d502517c2144657850c0f4128a29eb1cb6335a070da4a6f0717ffd20f5",
+    "playSha256": "43e5d6543ea91892cd9b10a08365bc7771caf2c930b7c2d1cdbf8fdaccb1722f",
+    "sha256": "32055b31263d03c60c3a9aeabcb06121920b7a8a849930b972566ef746bb4846",
     "display": false,
     "photoPage": "https://commons.wikimedia.org/wiki/File%3ATOYOTA_ALPHARD_%28AH30%29_MACAU.jpg",
     "note": "A柱、侧窗及中门分割僵硬，盾形格栅和前灯组合不符"

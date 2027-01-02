@@ -1,6 +1,6 @@
 {
   "prompt": "Origin: programmatic Three.js model render. Rendered from the independently credited model CAR297. 汽车小镇; 项目自制. https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car297.glb",
-  "createdAt": "2026-12-26T12:35:05.516Z",
-  "renderer": "CarTown frameMiniature",
-  "modelSha256": "1a1be5418f9938d8ffcaae94f5e886b0733639a40de8e927a34a163c32e42474"
+  "createdAt": "2027-01-02T01:18:54.476Z",
+  "renderer": "CarTown Three.js / front-left",
+  "modelSha256": "f1a9346f4ddcb288e7c7cff7c329b656e262dc4e2cedead9e2d43919d211e298"
 }

@@ -1752,44 +1752,86 @@
   {
     "id": "CAR279",
     "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car279.glb",
-    "inputSha256": "1b47c820ff14dad1ceeda293a4f5bb61213d857ad7ec79b6e8240cdd4c44539c",
-    "outputSha256": "538b0a05926265b6542a5b8508b4ae1051a5e4be836e488a7072432123359d1d",
-    "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+    "inputSha256": "538b0a05926265b6542a5b8508b4ae1051a5e4be836e488a7072432123359d1d",
+    "outputSha256": "a6550c93d43d8b23084cc0c439d60148ee2846f6124737ae5a4b1ce84255a775",
+    "operation": "Changed the front apron to graphite and fitted rectangular lamps with ribbed optics.",
+    "previous": {
+      "id": "CAR279",
+      "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car279.glb",
+      "inputSha256": "1b47c820ff14dad1ceeda293a4f5bb61213d857ad7ec79b6e8240cdd4c44539c",
+      "outputSha256": "538b0a05926265b6542a5b8508b4ae1051a5e4be836e488a7072432123359d1d",
+      "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+    }
   },
   {
     "id": "CAR280",
     "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car280.glb",
-    "inputSha256": "bfeac70d8f8531b253b7b1b1d399a98b3605741cc288821822c29504c05f22a2",
-    "outputSha256": "9e088d03d0f58f5ac6e825cbbec829ce8a62d9206918c1b8e7bb0276d93acef2",
-    "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+    "inputSha256": "9e088d03d0f58f5ac6e825cbbec829ce8a62d9206918c1b8e7bb0276d93acef2",
+    "outputSha256": "641de2dc863755d6aea06153a772c300f629910b525c7b92fdc756d711649eaf",
+    "operation": "Removed the redundant pane dividers and fitted a slatted grille and side reflectors.",
+    "previous": {
+      "id": "CAR280",
+      "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car280.glb",
+      "inputSha256": "bfeac70d8f8531b253b7b1b1d399a98b3605741cc288821822c29504c05f22a2",
+      "outputSha256": "9e088d03d0f58f5ac6e825cbbec829ce8a62d9206918c1b8e7bb0276d93acef2",
+      "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+    }
   },
   {
     "id": "CAR281",
     "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car281.glb",
-    "inputSha256": "039d99dac4b4917a6670660dd69e91c2cd7337143bcecf4c60e9d561bb0b4fcd",
-    "outputSha256": "59ad995b41e0c5905a88ea75d483a4b728e6f4dc619e6ce0150e8eb24395ccc2",
-    "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+    "inputSha256": "59ad995b41e0c5905a88ea75d483a4b728e6f4dc619e6ce0150e8eb24395ccc2",
+    "outputSha256": "b3a08b9322d2f5327bd13569c74eca11cbd308a7c17d8fc775d439540b29171f",
+    "operation": "Blended the fenders, detailed the triangular lamp optics and fitted intake vanes.",
+    "previous": {
+      "id": "CAR281",
+      "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car281.glb",
+      "inputSha256": "039d99dac4b4917a6670660dd69e91c2cd7337143bcecf4c60e9d561bb0b4fcd",
+      "outputSha256": "59ad995b41e0c5905a88ea75d483a4b728e6f4dc619e6ce0150e8eb24395ccc2",
+      "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+    }
   },
   {
     "id": "CAR282",
     "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car282.glb",
-    "inputSha256": "6f98b4643aecdfd2765cb98330f62797fc01b86cebc9437dd8f978dd96774e17",
-    "outputSha256": "e227cdca9b2e3dd479ce83bb1f0b78f5446742f4abc997ef6f8b40c3953e4c69",
-    "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+    "inputSha256": "e227cdca9b2e3dd479ce83bb1f0b78f5446742f4abc997ef6f8b40c3953e4c69",
+    "outputSha256": "4cee14c7e21ac454bc3d73835cb2f367a38c65670cc52812a8ddffedded11916",
+    "operation": "Shaped teardrop lamp pockets on the hood, fitted twin projectors and softened the roof reflections.",
+    "previous": {
+      "id": "CAR282",
+      "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car282.glb",
+      "inputSha256": "6f98b4643aecdfd2765cb98330f62797fc01b86cebc9437dd8f978dd96774e17",
+      "outputSha256": "e227cdca9b2e3dd479ce83bb1f0b78f5446742f4abc997ef6f8b40c3953e4c69",
+      "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+    }
   },
   {
     "id": "CAR283",
     "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car283.glb",
-    "inputSha256": "8fe9b04362de717643ceb4ece4ea3a7bb999c849f0823768a91431eeadfa8f3d",
-    "outputSha256": "7a1bddea26234d25244bbb1b8847297e448481bf41aef89d9564289f31eb7ad3",
-    "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+    "inputSha256": "7a1bddea26234d25244bbb1b8847297e448481bf41aef89d9564289f31eb7ad3",
+    "outputSha256": "9495e382e14a64efd7e44829f5316e80f2fc400f55545d4ad18db04f0a63a281",
+    "operation": "Smoothed the roof and glass transitions and detailed the low-mounted lamps.",
+    "previous": {
+      "id": "CAR283",
+      "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car283.glb",
+      "inputSha256": "8fe9b04362de717643ceb4ece4ea3a7bb999c849f0823768a91431eeadfa8f3d",
+      "outputSha256": "7a1bddea26234d25244bbb1b8847297e448481bf41aef89d9564289f31eb7ad3",
+      "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+    }
   },
   {
     "id": "CAR284",
     "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car284.glb",
-    "inputSha256": "ef6b033136c00ed81fdc6e28b336de5d4184f9f6bf0cd194f4bc51377a94d62d",
-    "outputSha256": "2ecc617acd3806165973b161f8d96d74c78f4e431414585064da6d9dfb73c948",
-    "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+    "inputSha256": "2ecc617acd3806165973b161f8d96d74c78f4e431414585064da6d9dfb73c948",
+    "outputSha256": "2a2f1063d3be0bc5d2cc3e568e8328fd6544c202b80d3375e9cf23ec86d86e6e",
+    "operation": "Fitted paired grille elements at the edges of the upper light bars and reworked the corner lamps.",
+    "previous": {
+      "id": "CAR284",
+      "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car284.glb",
+      "inputSha256": "ef6b033136c00ed81fdc6e28b336de5d4184f9f6bf0cd194f4bc51377a94d62d",
+      "outputSha256": "2ecc617acd3806165973b161f8d96d74c78f4e431414585064da6d9dfb73c948",
+      "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+    }
   },
   {
     "id": "CAR305",
@@ -2424,141 +2466,281 @@
   {
     "id": "CAR285",
     "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car285.glb",
-    "inputSha256": "c9e3ef61695c3e62efe2e8eb5a1ef5e0f1aade0333638cc6ae2179f0ddf43e1a",
-    "outputSha256": "754499ba808bbca1c01aa6745395da247c795683c68780a7f7862ab89d95273c",
-    "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+    "inputSha256": "754499ba808bbca1c01aa6745395da247c795683c68780a7f7862ab89d95273c",
+    "outputSha256": "aa21829d6038b099f2fe5f4d8aef20be6169482c12c4ad86b2ad0faec18005d4",
+    "operation": "Fitted three grille bars and concentric headlight trim.",
+    "previous": {
+      "id": "CAR285",
+      "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car285.glb",
+      "inputSha256": "c9e3ef61695c3e62efe2e8eb5a1ef5e0f1aade0333638cc6ae2179f0ddf43e1a",
+      "outputSha256": "754499ba808bbca1c01aa6745395da247c795683c68780a7f7862ab89d95273c",
+      "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+    }
   },
   {
     "id": "CAR286",
     "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car286.glb",
-    "inputSha256": "2d87cd9150731b60f1e66348c90095919d04dff5bfca8780cd46d95424e42ada",
-    "outputSha256": "6a28a88b33a05c2b909e2a850c8441d5dedf551e9f79bb9f891f6a52135b373a",
-    "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+    "inputSha256": "6a28a88b33a05c2b909e2a850c8441d5dedf551e9f79bb9f891f6a52135b373a",
+    "outputSha256": "851e07484e78a0abacedcd28805e3cf6c2370dad9dfdd4c867c08f72c52a2c8d",
+    "operation": "Recessed the projecting headlights, fitted inner optics and softened the curved fenders.",
+    "previous": {
+      "id": "CAR286",
+      "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car286.glb",
+      "inputSha256": "2d87cd9150731b60f1e66348c90095919d04dff5bfca8780cd46d95424e42ada",
+      "outputSha256": "6a28a88b33a05c2b909e2a850c8441d5dedf551e9f79bb9f891f6a52135b373a",
+      "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+    }
   },
   {
     "id": "CAR287",
     "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car287.glb",
-    "inputSha256": "bfa1a23867854ce9cbccd4f6dc07d214559e65ef50a02c3097b503c891c93f30",
-    "outputSha256": "73472e174ece6d0934b14a0f64b1178f6fd236be7edb86803c081abc93cab0fb",
-    "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+    "inputSha256": "73472e174ece6d0934b14a0f64b1178f6fd236be7edb86803c081abc93cab0fb",
+    "outputSha256": "a37a5bb0dfa86f7cac85ea06703a7948cd3b868e872e70aa86a4c4d10f2ceb2e",
+    "operation": "Fitted the two-tone hood, grille surround and center stripe and added segmented rear lamps.",
+    "previous": {
+      "id": "CAR287",
+      "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car287.glb",
+      "inputSha256": "bfa1a23867854ce9cbccd4f6dc07d214559e65ef50a02c3097b503c891c93f30",
+      "outputSha256": "73472e174ece6d0934b14a0f64b1178f6fd236be7edb86803c081abc93cab0fb",
+      "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+    }
   },
   {
     "id": "CAR288",
     "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car288.glb",
-    "inputSha256": "a7cad95e26ad31fd82b2834622a469c9432e89885a5e4954e2bcf368fcb7e5ff",
-    "outputSha256": "ac23f89f89fde04bec81db5cdc3be3cbe3378779cc154a6bb62b8f896d0e781b",
-    "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+    "inputSha256": "ac23f89f89fde04bec81db5cdc3be3cbe3378779cc154a6bb62b8f896d0e781b",
+    "outputSha256": "c442b2306822e9204ec19db9dd109c24b26a548e1128fca9cb62ba8578e67694",
+    "operation": "Smoothed the roof and rear quarters, framed the lower lamps and detailed the rear light bar.",
+    "previous": {
+      "id": "CAR288",
+      "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car288.glb",
+      "inputSha256": "a7cad95e26ad31fd82b2834622a469c9432e89885a5e4954e2bcf368fcb7e5ff",
+      "outputSha256": "ac23f89f89fde04bec81db5cdc3be3cbe3378779cc154a6bb62b8f896d0e781b",
+      "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+    }
   },
   {
     "id": "CAR289",
     "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car289.glb",
-    "inputSha256": "847418513fba9e0736749a9f47bade5ea5fc58babdb30e5261b9897d75b29b6a",
-    "outputSha256": "449602fa3f76c26b42d973d2c49fb1253fbfcdfeff355a1336636c66357892d8",
-    "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+    "inputSha256": "449602fa3f76c26b42d973d2c49fb1253fbfcdfeff355a1336636c66357892d8",
+    "outputSha256": "d765c2012668d41ea7f3c21a695c119791a62e71aa83dc3a397654749c60231b",
+    "operation": "Fitted paired lower projector lenses and divided the running lights from the main beams.",
+    "previous": {
+      "id": "CAR289",
+      "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car289.glb",
+      "inputSha256": "847418513fba9e0736749a9f47bade5ea5fc58babdb30e5261b9897d75b29b6a",
+      "outputSha256": "449602fa3f76c26b42d973d2c49fb1253fbfcdfeff355a1336636c66357892d8",
+      "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+    }
   },
   {
     "id": "CAR290",
     "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car290.glb",
-    "inputSha256": "2bbdcf8f7ef236d0667a2f383ec2928db693fcb82556218eb8afbb865134fcbb",
-    "outputSha256": "a5bf29e867d8af92b4b6533dad845bb4fbc03da18e0b926cdb17a5a08349d4a8",
-    "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+    "inputSha256": "a5bf29e867d8af92b4b6533dad845bb4fbc03da18e0b926cdb17a5a08349d4a8",
+    "outputSha256": "0f35b3f61116a08d7b423c931b458d7463b2c4426e4c95038d89731339be8525",
+    "operation": "Detailed the split lamps and vertical hood lights and refined the front shoulders.",
+    "previous": {
+      "id": "CAR290",
+      "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car290.glb",
+      "inputSha256": "2bbdcf8f7ef236d0667a2f383ec2928db693fcb82556218eb8afbb865134fcbb",
+      "outputSha256": "a5bf29e867d8af92b4b6533dad845bb4fbc03da18e0b926cdb17a5a08349d4a8",
+      "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+    }
   },
   {
     "id": "CAR291",
     "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car291.glb",
-    "inputSha256": "df9a4695e719ca3e9916dfdccbb0622069ff1155f76bd68b1ab6a22779b8bffa",
-    "outputSha256": "9a5309ee138e9a4480096d7eeb96677f1b2ec6e9b331b09f8a8b76a7cae547f1",
-    "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+    "inputSha256": "9a5309ee138e9a4480096d7eeb96677f1b2ec6e9b331b09f8a8b76a7cae547f1",
+    "outputSha256": "13a04bcca019131b89a85fd10ad4bfbb9df0ceb3035c0f0f9ae06e2568df142f",
+    "operation": "Outlined both directional rear lights and fitted a pair of cabin wind deflectors.",
+    "previous": {
+      "id": "CAR291",
+      "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car291.glb",
+      "inputSha256": "df9a4695e719ca3e9916dfdccbb0622069ff1155f76bd68b1ab6a22779b8bffa",
+      "outputSha256": "9a5309ee138e9a4480096d7eeb96677f1b2ec6e9b331b09f8a8b76a7cae547f1",
+      "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+    }
   },
   {
     "id": "CAR292",
     "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car292.glb",
-    "inputSha256": "18abe090c4adb6372e9e3d7c9385eb8a2d447f35682762b1e161b99d6335a6d1",
-    "outputSha256": "f295d07527f73912fc8735b1114752860a2afb4e59f5a35029a07dee5a4581fc",
-    "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+    "inputSha256": "f295d07527f73912fc8735b1114752860a2afb4e59f5a35029a07dee5a4581fc",
+    "outputSha256": "1fa06d9da6b187534b6d2afb2207ceffd65a26d3465648d4172d41ac337c5f8a",
+    "operation": "Fitted curved roof rails and pillar caps and detailed both headlamps.",
+    "previous": {
+      "id": "CAR292",
+      "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car292.glb",
+      "inputSha256": "18abe090c4adb6372e9e3d7c9385eb8a2d447f35682762b1e161b99d6335a6d1",
+      "outputSha256": "f295d07527f73912fc8735b1114752860a2afb4e59f5a35029a07dee5a4581fc",
+      "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+    }
   },
   {
     "id": "CAR293",
     "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car293.glb",
-    "inputSha256": "665cea495131d53f46e2764f784c225a9a4b589fe418c007211f04d10fbd0164",
-    "outputSha256": "14bf67a019ae373d14734fee39bad07da1ef9459f95dec4a0bd1817f7d8e10a3",
-    "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+    "inputSha256": "14bf67a019ae373d14734fee39bad07da1ef9459f95dec4a0bd1817f7d8e10a3",
+    "outputSha256": "745b0d27c81ff08fdbe2456a1683de3fb5125dd352f5846ff08a87d74a7d6fc8",
+    "operation": "Detailed the stainless door reveals and lower light optics without rounding the angular body.",
+    "previous": {
+      "id": "CAR293",
+      "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car293.glb",
+      "inputSha256": "665cea495131d53f46e2764f784c225a9a4b589fe418c007211f04d10fbd0164",
+      "outputSha256": "14bf67a019ae373d14734fee39bad07da1ef9459f95dec4a0bd1817f7d8e10a3",
+      "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+    }
   },
   {
     "id": "CAR294",
     "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car294.glb",
-    "inputSha256": "ecdc347c48b842ec33ea05d178b7797f88e3bd77e2a1d57eb98621e4c1fae8c4",
-    "outputSha256": "a753be78ae244acf69a91f615c82a8a146e39175775845516c966d27faf6e2fe",
-    "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+    "inputSha256": "a753be78ae244acf69a91f615c82a8a146e39175775845516c966d27faf6e2fe",
+    "outputSha256": "80662c00be513c8815439d6ebb1783d731262821a7c1c092ddd79bf646c5e512",
+    "operation": "Restored the two-level headlamp optics and added side guides at the cargo doors.",
+    "previous": {
+      "id": "CAR294",
+      "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car294.glb",
+      "inputSha256": "ecdc347c48b842ec33ea05d178b7797f88e3bd77e2a1d57eb98621e4c1fae8c4",
+      "outputSha256": "a753be78ae244acf69a91f615c82a8a146e39175775845516c966d27faf6e2fe",
+      "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+    }
   },
   {
     "id": "CAR295",
     "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car295.glb",
-    "inputSha256": "38d2370fb467d30da50c568665e62db31b4abdc9a0efe859b04c9d8491e8eeae",
-    "outputSha256": "1e74acf06d170566101aaf0ab33c6cb68a65da92d660e5627a5d1de2fca2f869",
-    "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+    "inputSha256": "1e74acf06d170566101aaf0ab33c6cb68a65da92d660e5627a5d1de2fca2f869",
+    "outputSha256": "c4cb21e79f4ae4acf6ddd9082bf841dc8a0dedfc21639baaf93a5a145b49c8d3",
+    "operation": "Fitted external hinge hardware and concentric headlamp trim and accented the grille slots.",
+    "previous": {
+      "id": "CAR295",
+      "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car295.glb",
+      "inputSha256": "38d2370fb467d30da50c568665e62db31b4abdc9a0efe859b04c9d8491e8eeae",
+      "outputSha256": "1e74acf06d170566101aaf0ab33c6cb68a65da92d660e5627a5d1de2fca2f869",
+      "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+    }
   },
   {
     "id": "CAR296",
     "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car296.glb",
-    "inputSha256": "5d26d406310d431e910da844eee72454ecfe4649c5ce7dbe99e6aa548d557c0f",
-    "outputSha256": "e587219bdccd975c374d5e0310659311a0e6b687927c7e953af5dbd4f4ad0f35",
-    "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+    "inputSha256": "e587219bdccd975c374d5e0310659311a0e6b687927c7e953af5dbd4f4ad0f35",
+    "outputSha256": "ff8887803f55a9d0b710e569ef0dff8b6fd8f9b34e3028b43d2baeee8889df09",
+    "operation": "Added raised bed cleats, framed the stacked lamps and detailed the front grille.",
+    "previous": {
+      "id": "CAR296",
+      "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car296.glb",
+      "inputSha256": "5d26d406310d431e910da844eee72454ecfe4649c5ce7dbe99e6aa548d557c0f",
+      "outputSha256": "e587219bdccd975c374d5e0310659311a0e6b687927c7e953af5dbd4f4ad0f35",
+      "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+    }
   },
   {
     "id": "CAR297",
     "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car297.glb",
-    "inputSha256": "f84e2c3c50ef185f4d50e37954fc602816abcced6adf844e4424cbae36135c0b",
-    "outputSha256": "1a1be5418f9938d8ffcaae94f5e886b0733639a40de8e927a34a163c32e42474",
-    "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+    "inputSha256": "1a1be5418f9938d8ffcaae94f5e886b0733639a40de8e927a34a163c32e42474",
+    "outputSha256": "f1a9346f4ddcb288e7c7cff7c329b656e262dc4e2cedead9e2d43919d211e298",
+    "operation": "Reworked the spare wheel cover, headlamp optics and front grille.",
+    "previous": {
+      "id": "CAR297",
+      "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car297.glb",
+      "inputSha256": "f84e2c3c50ef185f4d50e37954fc602816abcced6adf844e4424cbae36135c0b",
+      "outputSha256": "1a1be5418f9938d8ffcaae94f5e886b0733639a40de8e927a34a163c32e42474",
+      "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+    }
   },
   {
     "id": "CAR298",
     "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car298.glb",
-    "inputSha256": "1470e52db19553dc03f7d179018e57737435d124d0a0818f11a440de1aab6189",
-    "outputSha256": "c60861ead6adcb491b3349b2c6c4fa08ace82a965e154fcba3e720b2024b4637",
-    "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+    "inputSha256": "c60861ead6adcb491b3349b2c6c4fa08ace82a965e154fcba3e720b2024b4637",
+    "outputSha256": "aa4b001bd91f1b3d833444402e2af3d7ba1dcc0355042c14eeff5e90610b39d1",
+    "operation": "Detailed the four lamps, grille and brushed door panels.",
+    "previous": {
+      "id": "CAR298",
+      "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car298.glb",
+      "inputSha256": "1470e52db19553dc03f7d179018e57737435d124d0a0818f11a440de1aab6189",
+      "outputSha256": "c60861ead6adcb491b3349b2c6c4fa08ace82a965e154fcba3e720b2024b4637",
+      "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+    }
   },
   {
     "id": "CAR299",
     "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car299.glb",
-    "inputSha256": "b7f5fce47d48f1ea59caa236e7c1f9017403d9e332f3c37531a548f5e5409760",
-    "outputSha256": "89fabc39ef8aa4d206dc9d1bd18b5fe1e64e4b867cd37942ddd9ec9d79933674",
-    "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+    "inputSha256": "89fabc39ef8aa4d206dc9d1bd18b5fe1e64e4b867cd37942ddd9ec9d79933674",
+    "outputSha256": "5f652bc106ebb77007a47d8eaa3af34535bcf38df291c9dae49d15162dae92fa",
+    "operation": "Fitted projector optics and concentric rear light rings, and softened the hatch shoulders.",
+    "previous": {
+      "id": "CAR299",
+      "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car299.glb",
+      "inputSha256": "b7f5fce47d48f1ea59caa236e7c1f9017403d9e332f3c37531a548f5e5409760",
+      "outputSha256": "89fabc39ef8aa4d206dc9d1bd18b5fe1e64e4b867cd37942ddd9ec9d79933674",
+      "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+    }
   },
   {
     "id": "CAR300",
     "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car300.glb",
-    "inputSha256": "51141f43b4ab844789bfdd2fa51d16f83e28665173c3c7ff1f347aab24be6ee4",
-    "outputSha256": "5c42a7b74952c943b75f8ee8264000e4b30ebe4ee2916b3955d1e5026fda428a",
-    "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+    "inputSha256": "5c42a7b74952c943b75f8ee8264000e4b30ebe4ee2916b3955d1e5026fda428a",
+    "outputSha256": "99a54eecfc9815cd47699fcf3741076543c52a3f84656e5abbdab3f9980db377",
+    "operation": "Refined the curved fenders, headlight bezels and bumper guards.",
+    "previous": {
+      "id": "CAR300",
+      "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car300.glb",
+      "inputSha256": "51141f43b4ab844789bfdd2fa51d16f83e28665173c3c7ff1f347aab24be6ee4",
+      "outputSha256": "5c42a7b74952c943b75f8ee8264000e4b30ebe4ee2916b3955d1e5026fda428a",
+      "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+    }
   },
   {
     "id": "CAR301",
     "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car301.glb",
-    "inputSha256": "474acb31211880bc7560f09833c4083091716673e27c9167282753945c8e5400",
-    "outputSha256": "7acdc9e4070212365c67dc8f5ca5176193edda8c3160ebd3833b89eb6df862e7",
-    "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+    "inputSha256": "7acdc9e4070212365c67dc8f5ca5176193edda8c3160ebd3833b89eb6df862e7",
+    "outputSha256": "5d7bc82c671c25ea2bffcd426c69893660560cd03ff9c6e423227b13328a4671",
+    "operation": "Fitted hood ribs following the crown, detailed the free-standing lamps and softened the fenders.",
+    "previous": {
+      "id": "CAR301",
+      "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car301.glb",
+      "inputSha256": "474acb31211880bc7560f09833c4083091716673e27c9167282753945c8e5400",
+      "outputSha256": "7acdc9e4070212365c67dc8f5ca5176193edda8c3160ebd3833b89eb6df862e7",
+      "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+    }
   },
   {
     "id": "CAR302",
     "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car302.glb",
-    "inputSha256": "0b4f558434efa3b62ebccec065519c15b430635f0e60ee761c4119457a280aa1",
-    "outputSha256": "829b95b22e69f2dee797de89781a90b004ed190e0ec8eb257d7e5bc8c7fa0e16",
-    "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+    "inputSha256": "829b95b22e69f2dee797de89781a90b004ed190e0ec8eb257d7e5bc8c7fa0e16",
+    "outputSha256": "642b45b4b6049ef7126521088c6586973e29a7066e0f091303960dd5633a1a14",
+    "operation": "Fitted twin grille surrounds and angular running lights, and detailed the headlamp lenses.",
+    "previous": {
+      "id": "CAR302",
+      "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car302.glb",
+      "inputSha256": "0b4f558434efa3b62ebccec065519c15b430635f0e60ee761c4119457a280aa1",
+      "outputSha256": "829b95b22e69f2dee797de89781a90b004ed190e0ec8eb257d7e5bc8c7fa0e16",
+      "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+    }
   },
   {
     "id": "CAR303",
     "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car303.glb",
-    "inputSha256": "66eca6c864ee82cab64a6738493bfa320bc8fc867f82cf883f36a1bb87f35651",
-    "outputSha256": "1a8dcdbb7c0e218b3ef491efec04197f27dbcacf2f6b55cccb118c0fdc08c7de",
-    "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+    "inputSha256": "1a8dcdbb7c0e218b3ef491efec04197f27dbcacf2f6b55cccb118c0fdc08c7de",
+    "outputSha256": "4eaaec6c15b6cb987700d246ad89bf5227252755ba9ec671ab0b6dd3b392dea5",
+    "operation": "Fitted vertical grille blades, divided the tail lamps and smoothed the door reflections.",
+    "previous": {
+      "id": "CAR303",
+      "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car303.glb",
+      "inputSha256": "66eca6c864ee82cab64a6738493bfa320bc8fc867f82cf883f36a1bb87f35651",
+      "outputSha256": "1a8dcdbb7c0e218b3ef491efec04197f27dbcacf2f6b55cccb118c0fdc08c7de",
+      "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+    }
   },
   {
     "id": "CAR304",
     "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car304.glb",
-    "inputSha256": "ca131ebc0631a5234d8b35943be93f1082567a618fbb3fa6be3cad045c5e6f22",
-    "outputSha256": "0474e8d502517c2144657850c0f4128a29eb1cb6335a070da4a6f0717ffd20f5",
-    "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+    "inputSha256": "0474e8d502517c2144657850c0f4128a29eb1cb6335a070da4a6f0717ffd20f5",
+    "outputSha256": "32055b31263d03c60c3a9aeabcb06121920b7a8a849930b972566ef746bb4846",
+    "operation": "Detailed the shield grille, corner lamps and sliding door guides.",
+    "previous": {
+      "id": "CAR304",
+      "sourceUrl": "https://github.com/kingiswenwen/carplayground/blob/dev/public/media/models/car304.glb",
+      "inputSha256": "ca131ebc0631a5234d8b35943be93f1082567a618fbb3fa6be3cad045c5e6f22",
+      "outputSha256": "0474e8d502517c2144657850c0f4128a29eb1cb6335a070da4a6f0717ffd20f5",
+      "operation": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+    }
   }
 ]

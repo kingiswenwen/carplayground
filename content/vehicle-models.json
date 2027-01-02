@@ -3832,8 +3832,8 @@
   {
     "id": "CAR279",
     "file": "media/models/car279.glb",
-    "bytes": 516860,
-    "sha256": "538b0a05926265b6542a5b8508b4ae1051a5e4be836e488a7072432123359d1d",
+    "bytes": 592908,
+    "sha256": "a6550c93d43d8b23084cc0c439d60148ee2846f6124737ae5a4b1ce84255a775",
     "preservePaint": true,
     "color": "#83d7b6",
     "rotationY": 0,
@@ -3841,7 +3841,8 @@
       "Paint"
     ],
     "lampMaterials": [
-      "Headlight"
+      "Headlight",
+      "CarTown_Lens"
     ],
     "excludedNodes": [],
     "recalculateNormals": false,
@@ -3854,18 +3855,18 @@
       "license": "项目自制",
       "licenseUrl": "https://github.com/kingiswenwen/carplayground",
       "designSha256": "1b47c820ff14dad1ceeda293a4f5bb61213d857ad7ec79b6e8240cdd4c44539c",
-      "modifications": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+      "modifications": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions. Changed the front apron to graphite and fitted rectangular lamps with ribbed optics."
     },
     "catalogKey": "wuling/hongguang-mini-ev",
     "playFile": "media/models/play/car279.glb",
-    "playBytes": 418372,
-    "playSha256": "46d899c33b4a050e33599d6064ef64fa57044b9497feeee26dfa2b610fb26964"
+    "playBytes": 437148,
+    "playSha256": "4742268e300246c734393e9562a7bc174a67d33a292837d10f8f090e8190bb3f"
   },
   {
     "id": "CAR280",
     "file": "media/models/car280.glb",
-    "bytes": 468820,
-    "sha256": "9e088d03d0f58f5ac6e825cbbec829ce8a62d9206918c1b8e7bb0276d93acef2",
+    "bytes": 532188,
+    "sha256": "641de2dc863755d6aea06153a772c300f629910b525c7b92fdc756d711649eaf",
     "preservePaint": true,
     "color": "#f09818",
     "rotationY": 0,
@@ -3886,18 +3887,18 @@
       "license": "项目自制",
       "licenseUrl": "https://github.com/kingiswenwen/carplayground",
       "designSha256": "bfeac70d8f8531b253b7b1b1d399a98b3605741cc288821822c29504c05f22a2",
-      "modifications": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+      "modifications": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions. Removed the redundant pane dividers and fitted a slatted grille and side reflectors."
     },
     "catalogKey": "baojun/yep",
     "playFile": "media/models/play/car280.glb",
-    "playBytes": 463236,
-    "playSha256": "4fa1e6469ac50728b17519785620494b5342831ffc6eefc1e1946f4798c422db"
+    "playBytes": 472372,
+    "playSha256": "a19151211d9544f2811594eeb1c9340810a6d07f49599b9a196b1674f58cec05"
   },
   {
     "id": "CAR281",
     "file": "media/models/car281.glb",
-    "bytes": 458368,
-    "sha256": "59ad995b41e0c5905a88ea75d483a4b728e6f4dc619e6ce0150e8eb24395ccc2",
+    "bytes": 522144,
+    "sha256": "b3a08b9322d2f5327bd13569c74eca11cbd308a7c17d8fc775d439540b29171f",
     "preservePaint": true,
     "color": "#c1d943",
     "rotationY": 0,
@@ -3905,7 +3906,8 @@
       "Paint"
     ],
     "lampMaterials": [
-      "Headlight"
+      "Headlight",
+      "CarTown_Projector"
     ],
     "excludedNodes": [],
     "recalculateNormals": false,
@@ -3918,18 +3920,18 @@
       "license": "项目自制",
       "licenseUrl": "https://github.com/kingiswenwen/carplayground",
       "designSha256": "039d99dac4b4917a6670660dd69e91c2cd7337143bcecf4c60e9d561bb0b4fcd",
-      "modifications": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+      "modifications": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions. Blended the fenders, detailed the triangular lamp optics and fitted intake vanes."
     },
     "catalogKey": "byd/seagull",
     "playFile": "media/models/play/car281.glb",
-    "playBytes": 419064,
-    "playSha256": "2b0f1277f6cf99449fdaa5de23a91c02200576146587dc72ddb8d9cb584f85ba"
+    "playBytes": 437124,
+    "playSha256": "00af6f6fc09739713d069050a264102724f91e58b6e33ac2028ebfdd5069f3be"
   },
   {
     "id": "CAR282",
     "file": "media/models/car282.glb",
-    "bytes": 534444,
-    "sha256": "e227cdca9b2e3dd479ce83bb1f0b78f5446742f4abc997ef6f8b40c3953e4c69",
+    "bytes": 559616,
+    "sha256": "4cee14c7e21ac454bc3d73835cb2f367a38c65670cc52812a8ddffedded11916",
     "preservePaint": true,
     "color": "#1f94c5",
     "rotationY": 0,
@@ -3937,7 +3939,9 @@
       "Paint"
     ],
     "lampMaterials": [
-      "Headlight"
+      "Headlight",
+      "CarTown_Daylight",
+      "CarTown_Projector"
     ],
     "excludedNodes": [],
     "recalculateNormals": false,
@@ -3950,18 +3954,18 @@
       "license": "项目自制",
       "licenseUrl": "https://github.com/kingiswenwen/carplayground",
       "designSha256": "6f98b4643aecdfd2765cb98330f62797fc01b86cebc9437dd8f978dd96774e17",
-      "modifications": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+      "modifications": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions. Shaped teardrop lamp pockets on the hood, fitted twin projectors and softened the roof reflections."
     },
     "catalogKey": "xiaomi/su7",
     "playFile": "media/models/play/car282.glb",
-    "playBytes": 411940,
-    "playSha256": "a56572baa20f9aa1468c3ff5f5f936cf267573afa7adc36d082702bc5e5d3a84"
+    "playBytes": 432984,
+    "playSha256": "fc235e3a0eeea38eab101fcd90a4030bb96a586fad3deb5002e31f4b34598dcd"
   },
   {
     "id": "CAR283",
     "file": "media/models/car283.glb",
-    "bytes": 530856,
-    "sha256": "7a1bddea26234d25244bbb1b8847297e448481bf41aef89d9564289f31eb7ad3",
+    "bytes": 584440,
+    "sha256": "9495e382e14a64efd7e44829f5316e80f2fc400f55545d4ad18db04f0a63a281",
     "preservePaint": true,
     "color": "#d3dce1",
     "rotationY": 0,
@@ -3969,7 +3973,8 @@
       "Paint"
     ],
     "lampMaterials": [
-      "Headlight"
+      "Headlight",
+      "CarTown_Projector"
     ],
     "excludedNodes": [],
     "recalculateNormals": false,
@@ -3982,18 +3987,18 @@
       "license": "项目自制",
       "licenseUrl": "https://github.com/kingiswenwen/carplayground",
       "designSha256": "8fe9b04362de717643ceb4ece4ea3a7bb999c849f0823768a91431eeadfa8f3d",
-      "modifications": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+      "modifications": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions. Smoothed the roof and glass transitions and detailed the low-mounted lamps."
     },
     "catalogKey": "li-auto/mega",
     "playFile": "media/models/play/car283.glb",
-    "playBytes": 408652,
-    "playSha256": "fcdfd9798c2ab9fad1d143d15a15a3efeb9ef3d4b00f60d7ba06a9b8a0252101"
+    "playBytes": 434808,
+    "playSha256": "cf8eaa91266fd7125812911fbbe5f999df2ed12cadfcd2643d78b494a0995773"
   },
   {
     "id": "CAR284",
     "file": "media/models/car284.glb",
-    "bytes": 706792,
-    "sha256": "2ecc617acd3806165973b161f8d96d74c78f4e431414585064da6d9dfb73c948",
+    "bytes": 847224,
+    "sha256": "2a2f1063d3be0bc5d2cc3e568e8328fd6544c202b80d3375e9cf23ec86d86e6e",
     "preservePaint": true,
     "color": "#356562",
     "rotationY": 0,
@@ -4001,7 +4006,8 @@
       "Paint"
     ],
     "lampMaterials": [
-      "Headlight"
+      "Headlight",
+      "CarTown_CornerLamp"
     ],
     "excludedNodes": [],
     "recalculateNormals": false,
@@ -4014,18 +4020,18 @@
       "license": "项目自制",
       "licenseUrl": "https://github.com/kingiswenwen/carplayground",
       "designSha256": "ef6b033136c00ed81fdc6e28b336de5d4184f9f6bf0cd194f4bc51377a94d62d",
-      "modifications": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+      "modifications": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions. Fitted paired grille elements at the edges of the upper light bars and reworked the corner lamps."
     },
     "catalogKey": "yangwang/u8",
     "playFile": "media/models/play/car284.glb",
-    "playBytes": 498612,
-    "playSha256": "96a4d7987b2e007bcf030e69c6f27785adc9bd182dfb68f072cfaedadde896d0"
+    "playBytes": 516508,
+    "playSha256": "9dcad9a088cd984f96c38c3ec21a3a9acbab23acd9844e082a4f0e34ae532732"
   },
   {
     "id": "CAR285",
     "file": "media/models/car285.glb",
-    "bytes": 602576,
-    "sha256": "754499ba808bbca1c01aa6745395da247c795683c68780a7f7862ab89d95273c",
+    "bytes": 646780,
+    "sha256": "aa21829d6038b099f2fe5f4d8aef20be6169482c12c4ad86b2ad0faec18005d4",
     "preservePaint": true,
     "color": "#df6d27",
     "rotationY": 0,
@@ -4046,18 +4052,18 @@
       "license": "项目自制",
       "licenseUrl": "https://github.com/kingiswenwen/carplayground",
       "designSha256": "c9e3ef61695c3e62efe2e8eb5a1ef5e0f1aade0333638cc6ae2179f0ddf43e1a",
-      "modifications": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+      "modifications": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions. Fitted three grille bars and concentric headlight trim."
     },
     "catalogKey": "tank/300",
     "playFile": "media/models/play/car285.glb",
-    "playBytes": 489040,
-    "playSha256": "ed35a36673df54fb78ec9e01ca396e36517071646ff5d421a1d2d40cad9034e7"
+    "playBytes": 502392,
+    "playSha256": "d4ee016198a30ffe2bb71d1072d3dd2e01bdc8fe6aae9617bd2bf237e5c160ac"
   },
   {
     "id": "CAR286",
     "file": "media/models/car286.glb",
-    "bytes": 559256,
-    "sha256": "6a28a88b33a05c2b909e2a850c8441d5dedf551e9f79bb9f891f6a52135b373a",
+    "bytes": 575916,
+    "sha256": "851e07484e78a0abacedcd28805e3cf6c2370dad9dfdd4c867c08f72c52a2c8d",
     "preservePaint": true,
     "color": "#87c5b2",
     "rotationY": 0,
@@ -4065,7 +4071,8 @@
       "Paint"
     ],
     "lampMaterials": [
-      "Headlight"
+      "Headlight",
+      "CarTown_Projector"
     ],
     "excludedNodes": [],
     "recalculateNormals": false,
@@ -4078,18 +4085,18 @@
       "license": "项目自制",
       "licenseUrl": "https://github.com/kingiswenwen/carplayground",
       "designSha256": "2d87cd9150731b60f1e66348c90095919d04dff5bfca8780cd46d95424e42ada",
-      "modifications": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+      "modifications": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions. Recessed the projecting headlights, fitted inner optics and softened the curved fenders."
     },
     "catalogKey": "ora/good-cat",
     "playFile": "media/models/play/car286.glb",
-    "playBytes": 411028,
-    "playSha256": "051f4a3fd1b6cd268993ecfb4109d18958661e395877c55c26304471037cbf77"
+    "playBytes": 429168,
+    "playSha256": "523bf67e7a5651b9237ae8709cb3969a26827edfaff93bf6ae819466a312e6c7"
   },
   {
     "id": "CAR287",
     "file": "media/models/car287.glb",
-    "bytes": 587908,
-    "sha256": "73472e174ece6d0934b14a0f64b1178f6fd236be7edb86803c081abc93cab0fb",
+    "bytes": 675944,
+    "sha256": "a37a5bb0dfa86f7cac85ea06703a7948cd3b868e872e70aa86a4c4d10f2ceb2e",
     "preservePaint": true,
     "color": "#682834",
     "rotationY": 0,
@@ -4110,18 +4117,18 @@
       "license": "项目自制",
       "licenseUrl": "https://github.com/kingiswenwen/carplayground",
       "designSha256": "bfa1a23867854ce9cbccd4f6dc07d214559e65ef50a02c3097b503c891c93f30",
-      "modifications": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+      "modifications": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions. Fitted the two-tone hood, grille surround and center stripe and added segmented rear lamps."
     },
     "catalogKey": "hongqi/h9",
     "playFile": "media/models/play/car287.glb",
-    "playBytes": 432860,
-    "playSha256": "5ab14a53b8089f9138b3c30e519e2a3808f2c7680d42bf1c08ab0a8f1f1358e3"
+    "playBytes": 451672,
+    "playSha256": "8eb32d7555b1d6c91f03dc3be6d475a6497122518f144a051780ff4675d0d24a"
   },
   {
     "id": "CAR288",
     "file": "media/models/car288.glb",
-    "bytes": 535628,
-    "sha256": "ac23f89f89fde04bec81db5cdc3be3cbe3378779cc154a6bb62b8f896d0e781b",
+    "bytes": 593788,
+    "sha256": "c442b2306822e9204ec19db9dd109c24b26a548e1128fca9cb62ba8578e67694",
     "preservePaint": true,
     "color": "#76a388",
     "rotationY": 0,
@@ -4129,7 +4136,8 @@
       "Paint"
     ],
     "lampMaterials": [
-      "Headlight"
+      "Headlight",
+      "CarTown_Projector"
     ],
     "excludedNodes": [],
     "recalculateNormals": false,
@@ -4142,18 +4150,18 @@
       "license": "项目自制",
       "licenseUrl": "https://github.com/kingiswenwen/carplayground",
       "designSha256": "a7cad95e26ad31fd82b2834622a469c9432e89885a5e4954e2bcf368fcb7e5ff",
-      "modifications": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+      "modifications": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions. Smoothed the roof and rear quarters, framed the lower lamps and detailed the rear light bar."
     },
     "catalogKey": "nio/et5",
     "playFile": "media/models/play/car288.glb",
-    "playBytes": 412764,
-    "playSha256": "9765d8dce147798827a052c7c8d4f868f14912cdb9ee1f94ac695f2f96c350a2"
+    "playBytes": 431148,
+    "playSha256": "c434da4cee87278deb54c34b174fc3237fe01d8c6a559847c689c35f1d2c0a51"
   },
   {
     "id": "CAR289",
     "file": "media/models/car289.glb",
-    "bytes": 526256,
-    "sha256": "449602fa3f76c26b42d973d2c49fb1253fbfcdfeff355a1336636c66357892d8",
+    "bytes": 578752,
+    "sha256": "d765c2012668d41ea7f3c21a695c119791a62e71aa83dc3a397654749c60231b",
     "preservePaint": true,
     "color": "#8794ab",
     "rotationY": 0,
@@ -4161,7 +4169,8 @@
       "Paint"
     ],
     "lampMaterials": [
-      "Headlight"
+      "Headlight",
+      "CarTown_Projector"
     ],
     "excludedNodes": [],
     "recalculateNormals": false,
@@ -4174,18 +4183,18 @@
       "license": "项目自制",
       "licenseUrl": "https://github.com/kingiswenwen/carplayground",
       "designSha256": "847418513fba9e0736749a9f47bade5ea5fc58babdb30e5261b9897d75b29b6a",
-      "modifications": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+      "modifications": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions. Fitted paired lower projector lenses and divided the running lights from the main beams."
     },
     "catalogKey": "xpeng/p7",
     "playFile": "media/models/play/car289.glb",
-    "playBytes": 414140,
-    "playSha256": "f4e7be578aaebb0056dcd17d47d00951c56afcd924c832f575bd015fb472f340"
+    "playBytes": 435836,
+    "playSha256": "4ca9837146a4451fa5b9c097d856805e04f3b213901d38dfaf27e84f8a9b8ea8"
   },
   {
     "id": "CAR290",
     "file": "media/models/car290.glb",
-    "bytes": 522564,
-    "sha256": "a5bf29e867d8af92b4b6533dad845bb4fbc03da18e0b926cdb17a5a08349d4a8",
+    "bytes": 555700,
+    "sha256": "0f35b3f61116a08d7b423c931b458d7463b2c4426e4c95038d89731339be8525",
     "preservePaint": true,
     "color": "#69748d",
     "rotationY": 0,
@@ -4193,7 +4202,9 @@
       "Paint"
     ],
     "lampMaterials": [
-      "Headlight"
+      "Headlight",
+      "CarTown_Projector",
+      "CarTown_Daylight"
     ],
     "excludedNodes": [],
     "recalculateNormals": false,
@@ -4206,18 +4217,18 @@
       "license": "项目自制",
       "licenseUrl": "https://github.com/kingiswenwen/carplayground",
       "designSha256": "2bbdcf8f7ef236d0667a2f383ec2928db693fcb82556218eb8afbb865134fcbb",
-      "modifications": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+      "modifications": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions. Detailed the split lamps and vertical hood lights and refined the front shoulders."
     },
     "catalogKey": "zeekr/001",
     "playFile": "media/models/play/car290.glb",
-    "playBytes": 411680,
-    "playSha256": "64790cdb8c1e41a4a315734449721424a6fd4bf59f556960c6389d2d527bbccb"
+    "playBytes": 433972,
+    "playSha256": "c8f266dcbf94128cddb6be008f03580bfced670349c1ed4e3d9af46ed6067358"
   },
   {
     "id": "CAR291",
     "file": "media/models/car291.glb",
-    "bytes": 449148,
-    "sha256": "9a5309ee138e9a4480096d7eeb96677f1b2ec6e9b331b09f8a8b76a7cae547f1",
+    "bytes": 481924,
+    "sha256": "13a04bcca019131b89a85fd10ad4bfbb9df0ceb3035c0f0f9ae06e2568df142f",
     "preservePaint": true,
     "color": "#b91e34",
     "rotationY": 0,
@@ -4238,18 +4249,18 @@
       "license": "项目自制",
       "licenseUrl": "https://github.com/kingiswenwen/carplayground",
       "designSha256": "df9a4695e719ca3e9916dfdccbb0622069ff1155f76bd68b1ab6a22779b8bffa",
-      "modifications": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+      "modifications": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions. Outlined both directional rear lights and fitted a pair of cabin wind deflectors."
     },
     "catalogKey": "mg/cyberster",
     "playFile": "media/models/play/car291.glb",
-    "playBytes": 409264,
-    "playSha256": "d69d0737325f1f10dae4b6137fec4286f5d9489cdd3febe7e5f229e11c5c773f"
+    "playBytes": 414580,
+    "playSha256": "c7f709dc53c07e6a9a708485f83326119c83b4f25c44c6129e95b61b74c7c138"
   },
   {
     "id": "CAR292",
     "file": "media/models/car292.glb",
-    "bytes": 451696,
-    "sha256": "f295d07527f73912fc8735b1114752860a2afb4e59f5a35029a07dee5a4581fc",
+    "bytes": 479508,
+    "sha256": "1fa06d9da6b187534b6d2afb2207ceffd65a26d3465648d4172d41ac337c5f8a",
     "preservePaint": true,
     "color": "#f5b934",
     "rotationY": 0,
@@ -4257,7 +4268,8 @@
       "Paint"
     ],
     "lampMaterials": [
-      "Headlight"
+      "Headlight",
+      "CarTown_Projector"
     ],
     "excludedNodes": [],
     "recalculateNormals": false,
@@ -4270,18 +4282,18 @@
       "license": "项目自制",
       "licenseUrl": "https://github.com/kingiswenwen/carplayground",
       "designSha256": "18abe090c4adb6372e9e3d7c9385eb8a2d447f35682762b1e161b99d6335a6d1",
-      "modifications": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+      "modifications": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions. Fitted curved roof rails and pillar caps and detailed both headlamps."
     },
     "catalogKey": "smart/fortwo",
     "playFile": "media/models/play/car292.glb",
-    "playBytes": 428876,
-    "playSha256": "8e243bd086e447cf43e42b00be0afdd4bfcfcd661172871bfdda9eb6a2d6ad0b"
+    "playBytes": 442372,
+    "playSha256": "acc7a133c773de1dd9bfb137356cb0f1783c3a5d5be25e81e7ff0536c1aee93d"
   },
   {
     "id": "CAR293",
     "file": "media/models/car293.glb",
-    "bytes": 392584,
-    "sha256": "14bf67a019ae373d14734fee39bad07da1ef9459f95dec4a0bd1817f7d8e10a3",
+    "bytes": 430020,
+    "sha256": "745b0d27c81ff08fdbe2456a1683de3fb5125dd352f5846ff08a87d74a7d6fc8",
     "preservePaint": true,
     "color": "#99a2a6",
     "rotationY": 0,
@@ -4289,7 +4301,8 @@
       "Paint"
     ],
     "lampMaterials": [
-      "Headlight"
+      "Headlight",
+      "CarTown_Lens"
     ],
     "excludedNodes": [],
     "recalculateNormals": false,
@@ -4302,18 +4315,18 @@
       "license": "项目自制",
       "licenseUrl": "https://github.com/kingiswenwen/carplayground",
       "designSha256": "665cea495131d53f46e2764f784c225a9a4b589fe418c007211f04d10fbd0164",
-      "modifications": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+      "modifications": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions. Detailed the stainless door reveals and lower light optics without rounding the angular body."
     },
     "catalogKey": "tesla/cybertruck",
     "playFile": "media/models/play/car293.glb",
-    "playBytes": 499684,
-    "playSha256": "871d2918b578048b46c52e6e9fe03ed1744e8c834c2113a50229d44b43c0302e"
+    "playBytes": 502560,
+    "playSha256": "06813c92fb1ad5e10b6d4b1ad884c8d1158c66c1513538b1f71ce5c9d374ffff"
   },
   {
     "id": "CAR294",
     "file": "media/models/car294.glb",
-    "bytes": 423764,
-    "sha256": "a753be78ae244acf69a91f615c82a8a146e39175775845516c966d27faf6e2fe",
+    "bytes": 459192,
+    "sha256": "80662c00be513c8815439d6ebb1783d731262821a7c1c092ddd79bf646c5e512",
     "preservePaint": true,
     "color": "#d99814",
     "rotationY": 0,
@@ -4321,7 +4334,8 @@
       "Paint"
     ],
     "lampMaterials": [
-      "Headlight"
+      "Headlight",
+      "CarTown_Projector"
     ],
     "excludedNodes": [],
     "recalculateNormals": false,
@@ -4334,18 +4348,18 @@
       "license": "项目自制",
       "licenseUrl": "https://github.com/kingiswenwen/carplayground",
       "designSha256": "ecdc347c48b842ec33ea05d178b7797f88e3bd77e2a1d57eb98621e4c1fae8c4",
-      "modifications": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+      "modifications": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions. Restored the two-level headlamp optics and added side guides at the cargo doors."
     },
     "catalogKey": "volkswagen/id-buzz",
     "playFile": "media/models/play/car294.glb",
-    "playBytes": 435460,
-    "playSha256": "f1183b96d309bfb976b20ff14827453193ea3f01f866009351a92766c48a8a5d"
+    "playBytes": 448124,
+    "playSha256": "2b110b9586a73c9fb024447965cf9f5edb35e1232c5616b18797ddc0816007a8"
   },
   {
     "id": "CAR295",
     "file": "media/models/car295.glb",
-    "bytes": 641876,
-    "sha256": "1e74acf06d170566101aaf0ab33c6cb68a65da92d660e5627a5d1de2fca2f869",
+    "bytes": 702832,
+    "sha256": "c4cb21e79f4ae4acf6ddd9082bf841dc8a0dedfc21639baaf93a5a145b49c8d3",
     "preservePaint": true,
     "color": "#5d794a",
     "rotationY": 0,
@@ -4353,7 +4367,8 @@
       "Paint"
     ],
     "lampMaterials": [
-      "Headlight"
+      "Headlight",
+      "CarTown_Projector"
     ],
     "excludedNodes": [],
     "recalculateNormals": false,
@@ -4366,18 +4381,18 @@
       "license": "项目自制",
       "licenseUrl": "https://github.com/kingiswenwen/carplayground",
       "designSha256": "38d2370fb467d30da50c568665e62db31b4abdc9a0efe859b04c9d8491e8eeae",
-      "modifications": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+      "modifications": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions. Fitted external hinge hardware and concentric headlamp trim and accented the grille slots."
     },
     "catalogKey": "jeep/wrangler",
     "playFile": "media/models/play/car295.glb",
-    "playBytes": 483676,
-    "playSha256": "1bce2fbf8b22872db2ee4ce01b97cafe39718b96eb4602102355b2b636f76772"
+    "playBytes": 505096,
+    "playSha256": "f6824d0baf2b9c721050de7bbae96b4be6269765248b86292495e6edc5d8f7f9"
   },
   {
     "id": "CAR296",
     "file": "media/models/car296.glb",
-    "bytes": 502672,
-    "sha256": "e587219bdccd975c374d5e0310659311a0e6b687927c7e953af5dbd4f4ad0f35",
+    "bytes": 608848,
+    "sha256": "ff8887803f55a9d0b710e569ef0dff8b6fd8f9b34e3028b43d2baeee8889df09",
     "preservePaint": true,
     "color": "#29547c",
     "rotationY": 0,
@@ -4385,7 +4400,8 @@
       "Paint"
     ],
     "lampMaterials": [
-      "Headlight"
+      "Headlight",
+      "CarTown_Projector"
     ],
     "excludedNodes": [],
     "recalculateNormals": false,
@@ -4398,18 +4414,18 @@
       "license": "项目自制",
       "licenseUrl": "https://github.com/kingiswenwen/carplayground",
       "designSha256": "5d26d406310d431e910da844eee72454ecfe4649c5ce7dbe99e6aa548d557c0f",
-      "modifications": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+      "modifications": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions. Added raised bed cleats, framed the stacked lamps and detailed the front grille."
     },
     "catalogKey": "ford/f-150",
     "playFile": "media/models/play/car296.glb",
-    "playBytes": 487384,
-    "playSha256": "ee40e3cc148225a5b2222ade0add97e4736a535c450f64a3dd9ddfb54b3bfee2"
+    "playBytes": 504756,
+    "playSha256": "852d6b9731dc08b59e614bf384c7f81c5bca5acd1cf2481de0183ea3a7b0eb2e"
   },
   {
     "id": "CAR297",
     "file": "media/models/car297.glb",
-    "bytes": 586676,
-    "sha256": "1a1be5418f9938d8ffcaae94f5e886b0733639a40de8e927a34a163c32e42474",
+    "bytes": 666332,
+    "sha256": "f1a9346f4ddcb288e7c7cff7c329b656e262dc4e2cedead9e2d43919d211e298",
     "preservePaint": true,
     "color": "#b79b67",
     "rotationY": 0,
@@ -4417,7 +4433,8 @@
       "Paint"
     ],
     "lampMaterials": [
-      "Headlight"
+      "Headlight",
+      "CarTown_Projector"
     ],
     "excludedNodes": [],
     "recalculateNormals": false,
@@ -4430,18 +4447,18 @@
       "license": "项目自制",
       "licenseUrl": "https://github.com/kingiswenwen/carplayground",
       "designSha256": "f84e2c3c50ef185f4d50e37954fc602816abcced6adf844e4424cbae36135c0b",
-      "modifications": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+      "modifications": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions. Reworked the spare wheel cover, headlamp optics and front grille."
     },
     "catalogKey": "toyota/land-cruiser",
     "playFile": "media/models/play/car297.glb",
-    "playBytes": 488840,
-    "playSha256": "a1ec0a8b39de31c268033baab0ef9362152db1866e4201304bb6e3c59d5cc307"
+    "playBytes": 506076,
+    "playSha256": "e60b5208b9707a63bdcb89ae3e39153c13efba4d486229bb157238184068aa66"
   },
   {
     "id": "CAR298",
     "file": "media/models/car298.glb",
-    "bytes": 395360,
-    "sha256": "c60861ead6adcb491b3349b2c6c4fa08ace82a965e154fcba3e720b2024b4637",
+    "bytes": 521600,
+    "sha256": "aa4b001bd91f1b3d833444402e2af3d7ba1dcc0355042c14eeff5e90610b39d1",
     "preservePaint": true,
     "color": "#b2b7b9",
     "rotationY": 0,
@@ -4462,18 +4479,18 @@
       "license": "项目自制",
       "licenseUrl": "https://github.com/kingiswenwen/carplayground",
       "designSha256": "1470e52db19553dc03f7d179018e57737435d124d0a0818f11a440de1aab6189",
-      "modifications": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+      "modifications": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions. Detailed the four lamps, grille and brushed door panels."
     },
     "catalogKey": "delorean/dmc-12",
     "playFile": "media/models/play/car298.glb",
-    "playBytes": 442628,
-    "playSha256": "172592ea22e2af7b6f87862e08cb47c0997f68e5619b7837f4ae0b8022efc5e8"
+    "playBytes": 460248,
+    "playSha256": "e966783564e92fe3fe348f7f3ea09086b7856f31d6bd24ab5790bf8a720962b0"
   },
   {
     "id": "CAR299",
     "file": "media/models/car299.glb",
-    "bytes": 592728,
-    "sha256": "89fabc39ef8aa4d206dc9d1bd18b5fe1e64e4b867cd37942ddd9ec9d79933674",
+    "bytes": 640036,
+    "sha256": "5f652bc106ebb77007a47d8eaa3af34535bcf38df291c9dae49d15162dae92fa",
     "preservePaint": true,
     "color": "#ac1525",
     "rotationY": 0,
@@ -4481,7 +4498,8 @@
       "Paint"
     ],
     "lampMaterials": [
-      "Headlight"
+      "Headlight",
+      "CarTown_Projector"
     ],
     "excludedNodes": [],
     "recalculateNormals": false,
@@ -4494,18 +4512,18 @@
       "license": "项目自制",
       "licenseUrl": "https://github.com/kingiswenwen/carplayground",
       "designSha256": "b7f5fce47d48f1ea59caa236e7c1f9017403d9e332f3c37531a548f5e5409760",
-      "modifications": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+      "modifications": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions. Fitted projector optics and concentric rear light rings, and softened the hatch shoulders."
     },
     "catalogKey": "mazda/mazda3",
     "playFile": "media/models/play/car299.glb",
-    "playBytes": 416192,
-    "playSha256": "c40aa760417481fa7163d5009296b04f1636b86fbba599af515e969fad62d9b3"
+    "playBytes": 441180,
+    "playSha256": "edee14a88dc51eb7d5dc3e0deced1dc540ceb785e4c06926954f8185eeac5957"
   },
   {
     "id": "CAR300",
     "file": "media/models/car300.glb",
-    "bytes": 523452,
-    "sha256": "5c42a7b74952c943b75f8ee8264000e4b30ebe4ee2916b3955d1e5026fda428a",
+    "bytes": 562464,
+    "sha256": "99a54eecfc9815cd47699fcf3741076543c52a3f84656e5abbdab3f9980db377",
     "preservePaint": true,
     "color": "#69acd2",
     "rotationY": 0,
@@ -4513,7 +4531,8 @@
       "Paint"
     ],
     "lampMaterials": [
-      "Headlight"
+      "Headlight",
+      "CarTown_Projector"
     ],
     "excludedNodes": [],
     "recalculateNormals": false,
@@ -4526,18 +4545,18 @@
       "license": "项目自制",
       "licenseUrl": "https://github.com/kingiswenwen/carplayground",
       "designSha256": "51141f43b4ab844789bfdd2fa51d16f83e28665173c3c7ff1f347aab24be6ee4",
-      "modifications": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+      "modifications": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions. Refined the curved fenders, headlight bezels and bumper guards."
     },
     "catalogKey": "volkswagen/beetle",
     "playFile": "media/models/play/car300.glb",
-    "playBytes": 402712,
-    "playSha256": "113bd3ef927ea2b53a2f6969a6deb7dfa8c78cfdf812a225400718df1aba742e"
+    "playBytes": 418964,
+    "playSha256": "a234b1cc5faaf921bb0b477e0d63ac47dbe2358496a28d5e041be10c581996d1"
   },
   {
     "id": "CAR301",
     "file": "media/models/car301.glb",
-    "bytes": 474656,
-    "sha256": "7acdc9e4070212365c67dc8f5ca5176193edda8c3160ebd3833b89eb6df862e7",
+    "bytes": 499760,
+    "sha256": "5d7bc82c671c25ea2bffcd426c69893660560cd03ff9c6e423227b13328a4671",
     "preservePaint": true,
     "color": "#b44338",
     "rotationY": 0,
@@ -4545,7 +4564,8 @@
       "Paint"
     ],
     "lampMaterials": [
-      "Headlight"
+      "Headlight",
+      "CarTown_Projector"
     ],
     "excludedNodes": [],
     "recalculateNormals": false,
@@ -4558,18 +4578,18 @@
       "license": "项目自制",
       "licenseUrl": "https://github.com/kingiswenwen/carplayground",
       "designSha256": "474acb31211880bc7560f09833c4083091716673e27c9167282753945c8e5400",
-      "modifications": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+      "modifications": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions. Fitted hood ribs following the crown, detailed the free-standing lamps and softened the fenders."
     },
     "catalogKey": "citroen/2cv",
     "playFile": "media/models/play/car301.glb",
-    "playBytes": 410824,
-    "playSha256": "6e2775ae7aae59d07fd29072156014558af8d4e3d2072a66bd5f0e04824e710a"
+    "playBytes": 425744,
+    "playSha256": "add3c8a30e7d7cc6343fa7f232d824f4cb9260f2abb3b48852e19c8b564b8172"
   },
   {
     "id": "CAR302",
     "file": "media/models/car302.glb",
-    "bytes": 557088,
-    "sha256": "829b95b22e69f2dee797de89781a90b004ed190e0ec8eb257d7e5bc8c7fa0e16",
+    "bytes": 596188,
+    "sha256": "642b45b4b6049ef7126521088c6586973e29a7066e0f091303960dd5633a1a14",
     "preservePaint": true,
     "color": "#ef7433",
     "rotationY": 0,
@@ -4577,7 +4597,9 @@
       "Paint"
     ],
     "lampMaterials": [
-      "Headlight"
+      "Headlight",
+      "CarTown_Daylight",
+      "CarTown_Projector"
     ],
     "excludedNodes": [],
     "recalculateNormals": false,
@@ -4590,18 +4612,18 @@
       "license": "项目自制",
       "licenseUrl": "https://github.com/kingiswenwen/carplayground",
       "designSha256": "0b4f558434efa3b62ebccec065519c15b430635f0e60ee761c4119457a280aa1",
-      "modifications": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+      "modifications": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions. Fitted twin grille surrounds and angular running lights, and detailed the headlamp lenses."
     },
     "catalogKey": "bmw/i3",
     "playFile": "media/models/play/car302.glb",
-    "playBytes": 407736,
-    "playSha256": "8d4ce1cf01dad651ad4290ceb32d37142d23e9253a99e4f8560307a02c39af29"
+    "playBytes": 433544,
+    "playSha256": "126681ee64484a7065f606bb86dea144b7acafc4ff500242fd2bf23d2fd828b6"
   },
   {
     "id": "CAR303",
     "file": "media/models/car303.glb",
-    "bytes": 566588,
-    "sha256": "1a8dcdbb7c0e218b3ef491efec04197f27dbcacf2f6b55cccb118c0fdc08c7de",
+    "bytes": 792384,
+    "sha256": "4eaaec6c15b6cb987700d246ad89bf5227252755ba9ec671ab0b6dd3b392dea5",
     "preservePaint": true,
     "color": "#3f5364",
     "rotationY": 0,
@@ -4622,18 +4644,18 @@
       "license": "项目自制",
       "licenseUrl": "https://github.com/kingiswenwen/carplayground",
       "designSha256": "66eca6c864ee82cab64a6738493bfa320bc8fc867f82cf883f36a1bb87f35651",
-      "modifications": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+      "modifications": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions. Fitted vertical grille blades, divided the tail lamps and smoothed the door reflections."
     },
     "catalogKey": "rolls-royce/spectre",
     "playFile": "media/models/play/car303.glb",
-    "playBytes": 415980,
-    "playSha256": "879a34ece3b07d40e64e92fa0bc9efe48eb65dcf7b5318459d12368e138fa63e"
+    "playBytes": 436492,
+    "playSha256": "540c6ac858965a13ecba82f2f98163169d7ca2b96d445ef381fa6ffdf9c2c1b7"
   },
   {
     "id": "CAR304",
     "file": "media/models/car304.glb",
-    "bytes": 641608,
-    "sha256": "0474e8d502517c2144657850c0f4128a29eb1cb6335a070da4a6f0717ffd20f5",
+    "bytes": 699460,
+    "sha256": "32055b31263d03c60c3a9aeabcb06121920b7a8a849930b972566ef746bb4846",
     "preservePaint": true,
     "color": "#d2d0be",
     "rotationY": 0,
@@ -4641,7 +4663,8 @@
       "Paint"
     ],
     "lampMaterials": [
-      "Headlight"
+      "Headlight",
+      "CarTown_Projector"
     ],
     "excludedNodes": [],
     "recalculateNormals": false,
@@ -4654,12 +4677,12 @@
       "license": "项目自制",
       "licenseUrl": "https://github.com/kingiswenwen/carplayground",
       "designSha256": "ca131ebc0631a5234d8b35943be93f1082567a618fbb3fa6be3cad045c5e6f22",
-      "modifications": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions."
+      "modifications": "Independently built for CarTown in Sculta. Custom body, cabin, lights and running gear, with four independently posed wheels. Stylised interpretation based on published proportions. Detailed the shield grille, corner lamps and sliding door guides."
     },
     "catalogKey": "toyota/alphard",
     "playFile": "media/models/play/car304.glb",
-    "playBytes": 496528,
-    "playSha256": "f61cd9f9195fb93b99b6744acb9a20c48090c71870409c5c52dd49468afe4761"
+    "playBytes": 521732,
+    "playSha256": "43e5d6543ea91892cd9b10a08365bc7771caf2c930b7c2d1cdbf8fdaccb1722f"
   },
   {
     "id": "CAR305",

@@ -1,3 +1,4 @@
+import {studioRepairs} from './catalog-studio.mjs';
 import {collapseBackfaces} from './catalog-surfaces.mjs';
 import {catalogWheelIds} from './catalog-wheels.mjs';
 import {designs} from './catalog-wheel-designs.mjs';
@@ -242,6 +243,7 @@ function simplifyRoadMesh(document, ratio, id) {
   const name = part.getMaterial()?.getName() ?? '';
   if (catalogWheelIds.includes(id) && /^CarTown_(Spokes|Rim|Cap)$/.test(name)) continue;
   if (name==='CarTown_Barrel' && designs[id]?.backplate) continue;
+  if (Object.hasOwn(studioRepairs,id) && /^(CarTown_|Glass$|Headlight$)/.test(name)) continue;
   if (protectedParts[id]?.test(name)) continue;
   // If the source is already close to target, preserve small parts like aerials intact.
   if ((part.getIndices()?.getCount() ?? 0) < (ratio > 0.5 ? 1800 : 180)) continue;
