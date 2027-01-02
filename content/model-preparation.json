@@ -1045,9 +1045,16 @@
   {
     "id": "CAR210",
     "sourceUrl": "https://sketchfab.com/3d-models/212016fe1b8b47fda3d0c30e1a22af2f",
-    "inputSha256": "85fb891dd436f20cdf8765c261ccbdf29867e638bac2b364685e8b223ace5228",
-    "outputSha256": "c79265669e763539fcaeb97015b45625e80a048da0ec82ba51c148cd677d7dc7",
-    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "c79265669e763539fcaeb97015b45625e80a048da0ec82ba51c148cd677d7dc7",
+    "outputSha256": "99ec1db909dff621863284b57c847947c1d1bee391ea9e72c1371ffd12eac0cf",
+    "operation": "Reworked Sportage quarter-panel shading, separated the optical covers and fitted projector details.",
+    "previous": {
+      "id": "CAR210",
+      "sourceUrl": "https://sketchfab.com/3d-models/212016fe1b8b47fda3d0c30e1a22af2f",
+      "inputSha256": "85fb891dd436f20cdf8765c261ccbdf29867e638bac2b364685e8b223ace5228",
+      "outputSha256": "c79265669e763539fcaeb97015b45625e80a048da0ec82ba51c148cd677d7dc7",
+      "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR212",
@@ -1080,9 +1087,16 @@
   {
     "id": "CAR215",
     "sourceUrl": "https://sketchfab.com/3d-models/none-e1654a399b9d448a9a7ce200410ac91d",
-    "inputSha256": "05305f56e9287648cf60fe5c87d2925669dee46f268a4e90b4048f55498e6bab",
-    "outputSha256": "e22e6b9ba10faea9e19fa2afa5dec3fd46f2a31f947be8b06cfcdfc90c38cea8",
-    "operation": "New Sculta body, glazing, lights, cabin, bumpers, mirrors and four wheel assemblies, built from scratch with the earlier model as a visual reference. Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "e22e6b9ba10faea9e19fa2afa5dec3fd46f2a31f947be8b06cfcdfc90c38cea8",
+    "outputSha256": "42b235c7d7cc0e25f97212b3adaa9d492e532825d67c574bb0c916a7efdf82a8",
+    "operation": "Detailed the Carry cab doors, bed fasteners and headlamps and adjusted the window tint.",
+    "previous": {
+      "id": "CAR215",
+      "sourceUrl": "https://sketchfab.com/3d-models/none-e1654a399b9d448a9a7ce200410ac91d",
+      "inputSha256": "05305f56e9287648cf60fe5c87d2925669dee46f268a4e90b4048f55498e6bab",
+      "outputSha256": "e22e6b9ba10faea9e19fa2afa5dec3fd46f2a31f947be8b06cfcdfc90c38cea8",
+      "operation": "New Sculta body, glazing, lights, cabin, bumpers, mirrors and four wheel assemblies, built from scratch with the earlier model as a visual reference. Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR216",
@@ -1143,9 +1157,16 @@
   {
     "id": "CAR220",
     "sourceUrl": "https://sketchfab.com/3d-models/882d41cabe7644a6b53d6760282bf2eb",
-    "inputSha256": "e4230d45db6bfa906ea0c35b7359d7dc9dcd3e9b6f1b6d317e05926acca113c5",
-    "outputSha256": "75b8c16a461e37eb61730d45614c47d1dd494657b8f9621456e7fc92e0503707",
-    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "75b8c16a461e37eb61730d45614c47d1dd494657b8f9621456e7fc92e0503707",
+    "outputSha256": "25f3ce8dbfe892770c3c44f8053a576e3aca7aea486fc8db3dd569ec418281c2",
+    "operation": "Smoothed the panel van flanks and roof, fitted ribbed headlights and delineated the load doors.",
+    "previous": {
+      "id": "CAR220",
+      "sourceUrl": "https://sketchfab.com/3d-models/882d41cabe7644a6b53d6760282bf2eb",
+      "inputSha256": "e4230d45db6bfa906ea0c35b7359d7dc9dcd3e9b6f1b6d317e05926acca113c5",
+      "outputSha256": "75b8c16a461e37eb61730d45614c47d1dd494657b8f9621456e7fc92e0503707",
+      "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR221",
@@ -1234,9 +1255,16 @@
   {
     "id": "CAR230",
     "sourceUrl": "https://sketchfab.com/3d-models/kia-soul-2023-a29232f2dcba4424a8d62e5bf1474bc1",
-    "inputSha256": "f0ccdfcb61d8710950cfeb60fc60937875166a1385a8a2ed50fe1996acf084ed",
-    "outputSha256": "1f739de1906a7f672c10b5f9d4ea13c12f13847b04c72819a8d8d1fd9fc03bca",
-    "operation": "New Sculta body, glazing, lights, cabin, bumpers, mirrors and four wheel assemblies, built from scratch with the earlier model as a visual reference. Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "1f739de1906a7f672c10b5f9d4ea13c12f13847b04c72819a8d8d1fd9fc03bca",
+    "outputSha256": "f25dda60ac925c629834c3ea71a83912b0e2484e3d437ae068342479ce8b3601",
+    "operation": "Fitted the Soul lower grille bars, adjusted the optics and softened the roof and door reflections.",
+    "previous": {
+      "id": "CAR230",
+      "sourceUrl": "https://sketchfab.com/3d-models/kia-soul-2023-a29232f2dcba4424a8d62e5bf1474bc1",
+      "inputSha256": "f0ccdfcb61d8710950cfeb60fc60937875166a1385a8a2ed50fe1996acf084ed",
+      "outputSha256": "1f739de1906a7f672c10b5f9d4ea13c12f13847b04c72819a8d8d1fd9fc03bca",
+      "operation": "New Sculta body, glazing, lights, cabin, bumpers, mirrors and four wheel assemblies, built from scratch with the earlier model as a visual reference. Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR231",
@@ -1367,9 +1395,16 @@
   {
     "id": "CAR241",
     "sourceUrl": "https://sketchfab.com/3d-models/chevrolet-impala-1967-bce35ef0c10d41fdb3f7d8c4225144d2",
-    "inputSha256": "e29f0d0ec0887e82f44efd5549c7167dc13d36e9fedb362233229ad8f41e5c66",
-    "outputSha256": "e65499c4f412bcf7ea5feaebaa9386a2194d0f3a249f02d71f7da6e2d9833e90",
-    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "e65499c4f412bcf7ea5feaebaa9386a2194d0f3a249f02d71f7da6e2d9833e90",
+    "outputSha256": "125c99417b9db9fedc1ad745c372f34629155c8f095b785d87cbea51a2b450ff",
+    "operation": "Glazed the open Impala side windows, separated the four headlights and restored the windshield tint.",
+    "previous": {
+      "id": "CAR241",
+      "sourceUrl": "https://sketchfab.com/3d-models/chevrolet-impala-1967-bce35ef0c10d41fdb3f7d8c4225144d2",
+      "inputSha256": "e29f0d0ec0887e82f44efd5549c7167dc13d36e9fedb362233229ad8f41e5c66",
+      "outputSha256": "e65499c4f412bcf7ea5feaebaa9386a2194d0f3a249f02d71f7da6e2d9833e90",
+      "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR242",
@@ -1416,9 +1451,16 @@
   {
     "id": "CAR246",
     "sourceUrl": "https://sketchfab.com/3d-models/fiat-147-6c643d284d144dcb8db46ab11285ec0b",
-    "inputSha256": "89a5f40b7684e7cee19722cf9b0e3b82642af9baa76e4812a611fc50350952fe",
-    "outputSha256": "2b41c3ff162579c046524539559890499e1e6781e321e4b678bf580872fa6da3",
-    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "2b41c3ff162579c046524539559890499e1e6781e321e4b678bf580872fa6da3",
+    "outputSha256": "05ae5022d3760a388efaa390337eacde0e880bc629d1c0dcf3ccaf8d467790a1",
+    "operation": "Fitted Fiat 147 door reveals, grille slats and headlight optics and softened the rear quarters.",
+    "previous": {
+      "id": "CAR246",
+      "sourceUrl": "https://sketchfab.com/3d-models/fiat-147-6c643d284d144dcb8db46ab11285ec0b",
+      "inputSha256": "89a5f40b7684e7cee19722cf9b0e3b82642af9baa76e4812a611fc50350952fe",
+      "outputSha256": "2b41c3ff162579c046524539559890499e1e6781e321e4b678bf580872fa6da3",
+      "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR247",
@@ -1465,16 +1507,30 @@
   {
     "id": "CAR251",
     "sourceUrl": "https://sketchfab.com/3d-models/hyundai-creta-3204c8ebbc40450687a692c4c9c1de98",
-    "inputSha256": "931fe4d6d83d25b0b64ec93ab07f717ef09334a23022e24680be907e3df17e7d",
-    "outputSha256": "38a0b6b2618384693326688853f406b0469afbe2cb6e207702d16c46fa935ffa",
-    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "38a0b6b2618384693326688853f406b0469afbe2cb6e207702d16c46fa935ffa",
+    "outputSha256": "71a3f10bcc3f1237b01a4b34454f15f2122a9903bc10b63a78e6060bee27be25",
+    "operation": "Separated Creta cabin glazing and split headlamps from the dark trim, and smoothed both rear quarters.",
+    "previous": {
+      "id": "CAR251",
+      "sourceUrl": "https://sketchfab.com/3d-models/hyundai-creta-3204c8ebbc40450687a692c4c9c1de98",
+      "inputSha256": "931fe4d6d83d25b0b64ec93ab07f717ef09334a23022e24680be907e3df17e7d",
+      "outputSha256": "38a0b6b2618384693326688853f406b0469afbe2cb6e207702d16c46fa935ffa",
+      "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR253",
     "sourceUrl": "https://sketchfab.com/3d-models/kia-picanto-morning-gt-line-b4fd928f3e814ef29900c706bccc344d",
-    "inputSha256": "49bf3c9c942c72e6336017f359b78e6bd57498134573b2627f56f0e7f537e0bd",
-    "outputSha256": "37794d37c2df59814605d2c333be24f91afc59f0443d415a0bf1d0409a259437",
-    "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    "inputSha256": "37794d37c2df59814605d2c333be24f91afc59f0443d415a0bf1d0409a259437",
+    "outputSha256": "0a7053516c679784319a481eb7a8fa9b4e742cead257e028b013ff2c4534ca08",
+    "operation": "Restored the Picanto lamp covers and projectors, blended roof highlights and smoothed the flanks.",
+    "previous": {
+      "id": "CAR253",
+      "sourceUrl": "https://sketchfab.com/3d-models/kia-picanto-morning-gt-line-b4fd928f3e814ef29900c706bccc344d",
+      "inputSha256": "49bf3c9c942c72e6336017f359b78e6bd57498134573b2627f56f0e7f537e0bd",
+      "outputSha256": "37794d37c2df59814605d2c333be24f91afc59f0443d415a0bf1d0409a259437",
+      "operation": "Calibrated PBR finishes and light response for the studio and road views."
+    }
   },
   {
     "id": "CAR254",
@@ -2004,9 +2060,16 @@
   {
     "id": "CAR324",
     "sourceUrl": "https://sketchfab.com/3d-models/2023-honda-wr-vrs-7a93db5cac864d92b3656c677416be22",
-    "inputSha256": "b807782672f601a7ec12b5799836c0e276cb465ac552325a675f86ade9559635",
-    "outputSha256": "1a62a14b88702a7a3fbdce09cf555eb3ac83527a6b7e8736a5cf3511509f6f4d",
-    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering."
+    "inputSha256": "1a62a14b88702a7a3fbdce09cf555eb3ac83527a6b7e8736a5cf3511509f6f4d",
+    "outputSha256": "6e5aa00ac3dbf0bda2284ad05a3272445b4083bc191281389c2c5cf08275cdb3",
+    "operation": "Fitted a WR-V cabin and restored fog lamps, headlight lenses, gloss grille, glazing and side panel highlights.",
+    "previous": {
+      "id": "CAR324",
+      "sourceUrl": "https://sketchfab.com/3d-models/2023-honda-wr-vrs-7a93db5cac864d92b3656c677416be22",
+      "inputSha256": "b807782672f601a7ec12b5799836c0e276cb465ac552325a675f86ade9559635",
+      "outputSha256": "1a62a14b88702a7a3fbdce09cf555eb3ac83527a6b7e8736a5cf3511509f6f4d",
+      "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering."
+    }
   },
   {
     "id": "CAR325",

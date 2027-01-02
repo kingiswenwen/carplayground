@@ -2204,8 +2204,8 @@
   {
     "id": "CAR210",
     "file": "media/models/car210.glb",
-    "bytes": 885752,
-    "sha256": "c79265669e763539fcaeb97015b45625e80a048da0ec82ba51c148cd677d7dc7",
+    "bytes": 901136,
+    "sha256": "99ec1db909dff621863284b57c847947c1d1bee391ea9e72c1371ffd12eac0cf",
     "preservePaint": true,
     "color": "#738881",
     "rotationY": -3.141592653589793,
@@ -2223,13 +2223,13 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/kia-sportage.glb",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views.",
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views. Reworked Sportage quarter-panel shading, separated the optical covers and fitted projector details.",
       "mirrorSha256": "3aa6ad1fa25290df7acd24a6226bc5bbb847fe5c0b622371ae30683eb2e21b46"
     },
     "catalogKey": "kia/sportage",
     "playFile": "media/models/play/car210.glb",
-    "playBytes": 651940,
-    "playSha256": "a39e7d944ad8107c9c22b021f841b2a434fc38838098b7a1e5e15e00da5ad97e"
+    "playBytes": 666664,
+    "playSha256": "3a8ea343108d0e4e33568dcc06467e30c4af00341f9f2d8a07ec117a5409fdf6"
   },
   {
     "id": "CAR212",
@@ -2324,8 +2324,8 @@
   {
     "id": "CAR215",
     "file": "media/models/car215.glb",
-    "bytes": 569624,
-    "sha256": "e22e6b9ba10faea9e19fa2afa5dec3fd46f2a31f947be8b06cfcdfc90c38cea8",
+    "bytes": 661140,
+    "sha256": "42b235c7d7cc0e25f97212b3adaa9d492e532825d67c574bb0c916a7efdf82a8",
     "preservePaint": true,
     "color": "#6fbfb9",
     "rotationY": 0,
@@ -2345,13 +2345,13 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/suzuki-carry-pickup.glb",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. New Sculta body, glazing, lights, cabin, bumpers, mirrors and four wheel assemblies, built from scratch with the earlier model as a visual reference. Calibrated PBR finishes and light response for the studio and road views.",
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. New Sculta body, glazing, lights, cabin, bumpers, mirrors and four wheel assemblies, built from scratch with the earlier model as a visual reference. Calibrated PBR finishes and light response for the studio and road views. Detailed the Carry cab doors, bed fasteners and headlamps and adjusted the window tint.",
       "mirrorSha256": "b3abf79b2c2779e31d0e438c14f24589c17540e09d5cbf4ff320a5a54064d322"
     },
     "catalogKey": "suzuki/carry",
     "playFile": "media/models/play/car215.glb",
-    "playBytes": 452188,
-    "playSha256": "3995f92c68d4f9352837a479bb25cb8a17329658425c876ee132b70f55f96ea6"
+    "playBytes": 471408,
+    "playSha256": "2c511357eaf36354de6fd70b5bcd0c0a3597ab43978308e5b5cb0ca76b91f150"
   },
   {
     "id": "CAR216",
@@ -2474,8 +2474,8 @@
   {
     "id": "CAR220",
     "file": "media/models/car220.glb",
-    "bytes": 677400,
-    "sha256": "75b8c16a461e37eb61730d45614c47d1dd494657b8f9621456e7fc92e0503707",
+    "bytes": 699140,
+    "sha256": "25f3ce8dbfe892770c3c44f8053a576e3aca7aea486fc8db3dd569ec418281c2",
     "preservePaint": true,
     "color": "#409fa0",
     "rotationY": 1.5707963267948966,
@@ -2493,13 +2493,13 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/vw-transporter.glb",
-      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views.",
+      "modifications": "Authored proportions and textures retained; bounded-error mesh simplification, WebP texture resizing and meshopt compression. App uses uniform fitting and camera controls. Calibrated PBR finishes and light response for the studio and road views. Smoothed the panel van flanks and roof, fitted ribbed headlights and delineated the load doors.",
       "mirrorSha256": "b41bcc8b7898c7c9bb35880f135d215dfd6cf8dc9a84f75fb61aac17d4d62b18"
     },
     "catalogKey": "volkswagen/transporter",
     "playFile": "media/models/play/car220.glb",
-    "playBytes": 448004,
-    "playSha256": "b80934a53137a01f1f73d727a2f7fcdb9ee2ff8b24f19131ca323b5a26718653"
+    "playBytes": 458892,
+    "playSha256": "969cfe9e8fab2a662e91a107beaf6d4f9b38179eccf522cf1f7ef717c9c16e0f"
   },
   {
     "id": "CAR221",
@@ -2684,8 +2684,8 @@
   {
     "id": "CAR230",
     "file": "media/models/car230.glb",
-    "bytes": 539672,
-    "sha256": "1f739de1906a7f672c10b5f9d4ea13c12f13847b04c72819a8d8d1fd9fc03bca",
+    "bytes": 545432,
+    "sha256": "f25dda60ac925c629834c3ea71a83912b0e2484e3d437ae068342479ce8b3601",
     "preservePaint": true,
     "color": "#167cbe",
     "rotationY": 0,
@@ -2706,12 +2706,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/kia-soul.glb",
       "mirrorSha256": "0aa5f327488b61f42ceb25f7ca38999415a76e947dbfd059a15a0881e661b768",
-      "modifications": "Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. New Sculta body, glazing, lights, cabin, bumpers, mirrors and four wheel assemblies, built from scratch with the earlier model as a visual reference. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. New Sculta body, glazing, lights, cabin, bumpers, mirrors and four wheel assemblies, built from scratch with the earlier model as a visual reference. Calibrated PBR finishes and light response for the studio and road views. Fitted the Soul lower grille bars, adjusted the optics and softened the roof and door reflections."
     },
     "catalogKey": "kia/soul",
     "playFile": "media/models/play/car230.glb",
-    "playBytes": 437776,
-    "playSha256": "58472da6aeae3cb2eca232621a01fa50067b7960b66b94a2c631e9be47510025"
+    "playBytes": 441136,
+    "playSha256": "744116899e9f9c43c06f0c099d5779cb93cf11c801641f34055d179894100f0b"
   },
   {
     "id": "CAR231",
@@ -3014,8 +3014,8 @@
   {
     "id": "CAR241",
     "file": "media/models/car241.glb",
-    "bytes": 1307012,
-    "sha256": "e65499c4f412bcf7ea5feaebaa9386a2194d0f3a249f02d71f7da6e2d9833e90",
+    "bytes": 1333300,
+    "sha256": "125c99417b9db9fedc1ad745c372f34629155c8f095b785d87cbea51a2b450ff",
     "preservePaint": true,
     "color": "#1b222c",
     "rotationY": 1.5707963267948966,
@@ -3034,12 +3034,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/chevrolet-impala.glb",
       "mirrorSha256": "458786fef32656d16cd3fa424ac116e1be527520e9494c611570ee0f328d8d8d",
-      "modifications": "Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Calibrated PBR finishes and light response for the studio and road views. Glazed the open Impala side windows, separated the four headlights and restored the windshield tint."
     },
     "catalogKey": "chevrolet/impala",
     "playFile": "media/models/play/car241.glb",
-    "playBytes": 790388,
-    "playSha256": "71a6f6cf905df8e211d8c270e38281f08e0f0e6f33d3d8c0ecd583f8e58ffba4"
+    "playBytes": 783400,
+    "playSha256": "1ef45f09cb404a8e6ad168e28d01da3a093b9447e0b07293f6b7ab63bf8d11b1"
   },
   {
     "id": "CAR242",
@@ -3134,8 +3134,8 @@
   {
     "id": "CAR246",
     "file": "media/models/car246.glb",
-    "bytes": 506272,
-    "sha256": "2b41c3ff162579c046524539559890499e1e6781e321e4b678bf580872fa6da3",
+    "bytes": 530396,
+    "sha256": "05ae5022d3760a388efaa390337eacde0e880bc629d1c0dcf3ccaf8d467790a1",
     "preservePaint": true,
     "color": "#e5bb69",
     "rotationY": 4.71238898038469,
@@ -3154,12 +3154,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/fiat-147.glb",
       "mirrorSha256": "957429985b5e29fc3d4a84af72ade3f11f7b5db65c0cdb26a49fe982de1ecc95",
-      "modifications": "Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Calibrated PBR finishes and light response for the studio and road views. Fitted Fiat 147 door reveals, grille slats and headlight optics and softened the rear quarters."
     },
     "catalogKey": "fiat/147",
     "playFile": "media/models/play/car246.glb",
-    "playBytes": 416544,
-    "playSha256": "0c28bc467ad98f80338af4542114c04f82f36b18368f2f7e96d14a5fb9565573"
+    "playBytes": 422560,
+    "playSha256": "1bb42426d5d3154502e050ecf36beae6344c194890e7a19af1e1166f7981c71b"
   },
   {
     "id": "CAR247",
@@ -3252,8 +3252,8 @@
   {
     "id": "CAR251",
     "file": "media/models/car251.glb",
-    "bytes": 1517484,
-    "sha256": "38a0b6b2618384693326688853f406b0469afbe2cb6e207702d16c46fa935ffa",
+    "bytes": 1533164,
+    "sha256": "71a3f10bcc3f1237b01a4b34454f15f2122a9903bc10b63a78e6060bee27be25",
     "preservePaint": true,
     "color": "#23589b",
     "rotationY": 3.141592653589793,
@@ -3272,18 +3272,18 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/hyundai-creta.glb",
       "mirrorSha256": "d924ad67ab882c4d4a949976f9e47e6a56d58f9c4d879367829e2246e5d78b7a",
-      "modifications": "Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Calibrated PBR finishes and light response for the studio and road views. Separated Creta cabin glazing and split headlamps from the dark trim, and smoothed both rear quarters."
     },
     "catalogKey": "hyundai/creta",
     "playFile": "media/models/play/car251.glb",
-    "playBytes": 722436,
-    "playSha256": "f9d177464ec72e93fa7733074daa04165e956645b3d812230b88a797a27b7398"
+    "playBytes": 740344,
+    "playSha256": "294be22586c2fe67e154b54bb25457f0aea0d7973e9c90c83d877a802b35e1db"
   },
   {
     "id": "CAR253",
     "file": "media/models/car253.glb",
-    "bytes": 1061348,
-    "sha256": "37794d37c2df59814605d2c333be24f91afc59f0443d415a0bf1d0409a259437",
+    "bytes": 1078180,
+    "sha256": "0a7053516c679784319a481eb7a8fa9b4e742cead257e028b013ff2c4534ca08",
     "preservePaint": true,
     "color": "#8da549",
     "rotationY": 1.5707963267948966,
@@ -3302,12 +3302,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/kia-picanto.glb",
       "mirrorSha256": "ce36a31c0f875e4cb1faeb898a5d2028686b826bbe8b6ea8bf88cbf29793cc3a",
-      "modifications": "Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Restored dark rubber and glass contrast using separate surfaces already present in the source model. Calibrated PBR finishes and light response for the studio and road views."
+      "modifications": "Preserved body geometry and texture appearance. Removed non-triangle primitives and unused animation; visually checked fitted orientation, mesh simplification, resized WebP textures and Meshopt compression. Restored dark rubber and glass contrast using separate surfaces already present in the source model. Calibrated PBR finishes and light response for the studio and road views. Restored the Picanto lamp covers and projectors, blended roof highlights and smoothed the flanks."
     },
     "catalogKey": "kia/picanto",
     "playFile": "media/models/play/car253.glb",
-    "playBytes": 547896,
-    "playSha256": "d93c360182bf61547de1934b1f2399e4ec0072032966d22b53b0f94167b5f45b"
+    "playBytes": 558232,
+    "playSha256": "6aa213e249f0b7a009e42dbf10a33c408f437b0855555f1b52fd69bf7619b74f"
   },
   {
     "id": "CAR254",
@@ -5261,8 +5261,8 @@
   {
     "id": "CAR324",
     "file": "media/models/car324.glb",
-    "bytes": 967788,
-    "sha256": "1a62a14b88702a7a3fbdce09cf555eb3ac83527a6b7e8736a5cf3511509f6f4d",
+    "bytes": 1221468,
+    "sha256": "6e5aa00ac3dbf0bda2284ad05a3272445b4083bc191281389c2c5cf08275cdb3",
     "preservePaint": true,
     "color": "#aa1f2d",
     "rotationY": 0,
@@ -5281,12 +5281,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/honda-wr-v.glb",
       "mirrorSha256": "b807782672f601a7ec12b5799836c0e276cb465ac552325a675f86ade9559635",
-      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering."
+      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Fitted a WR-V cabin and restored fog lamps, headlight lenses, gloss grille, glazing and side panel highlights."
     },
     "catalogKey": "honda/wr-v",
     "playFile": "media/models/play/car324.glb",
-    "playBytes": 544400,
-    "playSha256": "85c0385b178cbdb56014f06863c833dd4047695ff48874940aa40b051a02c018"
+    "playBytes": 575252,
+    "playSha256": "f14b161bde96beb13a79f0ddaa5e94a809e844e8829c297796d531860da0cc33"
   },
   {
     "id": "CAR325",

@@ -23,6 +23,15 @@ const maxRelativeError=0.003;
 // Preserve thin, layered surfaces and small window panes as authored. These
 // names are scoped to the reviewed cars; other cars retain their existing LOD.
 const protectedParts = {
+ CAR210: /^(kia_sportage_mat_36__1\.002|CarTown_(ClearLens|RedLens|LensRibs|Bulb|Reflector))$/,
+ CAR215: /^(Glass|CarTown_(DoorGap|Hinge|HingePin|Bezel))$/,
+ CAR220: /^(Glass|Clear|CarTown_(DoorGap|LensRibs|Bulb|Reflector))$/,
+ CAR230: /^(Glass|CarTown_(Intake|IntakeRim))$/,
+ CAR241: /^(Window_M|CarTown_(Window|SideGlass|Pillar|Bezel))$/,
+ CAR246: /^(Glass|CarTown_(DoorGap|Grille|LensRibs|Bulb|Reflector))$/,
+ CAR251: /^CarTown_(Window|ClearLens|LensRibs|Bulb|Reflector)$/,
+ CAR253: /^(2021_Kia_Picanto_GT-Line_Windows|CarTown_(LensRibs|Bulb|Reflector))$/,
+ CAR324: /^(M_2023_Honda_WR_V_RS_(GlassLamp|Windows)|CarTown_(Cockpit|Seats|Upholstery|FogRim|LensRibs|Bulb|Reflector))$/,
  CAR308: /^(Window_Glass_Clear|Headlights|CarTown_(Bezel|Fluting|Bulb|DoorGap|Grille))$/,
  CAR322: /^(glass|Headlight_glass|CarTown_(Bezel|Fluting|Bulb|DoorGap|Hinge|HingePin|Radiator|Surround))$/,
  CAR334: /^(Glass_IOR|CarTown_(Window|StopLamp|TailRibs|Indicator))$/,
