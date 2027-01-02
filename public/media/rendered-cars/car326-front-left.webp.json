@@ -1,6 +1,6 @@
 {
   "prompt": "Origin: programmatic Three.js model render. Rendered from the independently credited model CAR326. Nieve5677; CC BY 4.0. https://sketchfab.com/3d-models/hyundai-hb20-30ae986eac7b4e7d8d4980d41c189735",
-  "createdAt": "2026-12-26T12:15:17.053Z",
-  "renderer": "CarTown frameMiniature",
-  "modelSha256": "1e0ca748965d46d0422ec6aa5c3115b25b12a8e239e82edc70d46b8f355227d6"
+  "createdAt": "2027-01-02T00:54:49.509Z",
+  "renderer": "CarTown Three.js / front-left",
+  "modelSha256": "49017f2eb950f1d6ddacc8d7377d5fae99b8095d93f3a48024ea8fe5bf90c912"
 }

@@ -1,5 +1,6 @@
 // Tires with an unobstructed view of the road between disc and rim.
 export const backedWheels = new Set([
+  'CAR323', 'CAR325', 'CAR326', 'CAR327', 'CAR332', 'CAR335', 'CAR336', 'CAR338', 'CAR346', 'CAR348', 'CAR349',
   'CAR208', 'CAR214', 'CAR270', 'CAR307', 'CAR309', 'CAR312', 'CAR313', 'CAR315', 'CAR316', 'CAR318',
   'CAR242', 'CAR248', 'CAR250', 'CAR269', 'CAR272', 'CAR278', 'CAR311',
   'CAR314', 'CAR317', 'CAR319', 'CAR321', 'CAR328', 'CAR330', 'CAR341',

@@ -5228,8 +5228,8 @@
   {
     "id": "CAR323",
     "file": "media/models/car323.glb",
-    "bytes": 1421596,
-    "sha256": "1bd0f0ef62ac2aea4ac85290889219ad44eeeb22feec51e9cc6638217ab1a8aa",
+    "bytes": 1579172,
+    "sha256": "30f67681e263cda5692e8c2ae2397e64fd18eb8b4631068fa78c4e43edb27e34",
     "preservePaint": true,
     "color": "#287983",
     "rotationY": 0,
@@ -5251,12 +5251,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/honda-hr-v.glb",
       "mirrorSha256": "de0b9bf53b7e8d699bfecfe4489aa0a6c2f9a0e8dae5a2e596747712e9acffd7",
-      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies. Separated HR-V glazing, front lamp covers and full-width rear lights, fitted a cabin and swept twin-finish rims."
     },
     "catalogKey": "honda/hr-v",
     "playFile": "media/models/play/car323.glb",
-    "playBytes": 498624,
-    "playSha256": "135de4fa0191de6e1f690e17abbe5d377cb240d740fe2856e09d2f342d4f61fc"
+    "playBytes": 563504,
+    "playSha256": "3762d4bec03a2d0c9a4210a113a37b419cdb3a1fe3131fab81327e3e3f14d776"
   },
   {
     "id": "CAR324",
@@ -5291,8 +5291,8 @@
   {
     "id": "CAR325",
     "file": "media/models/car325.glb",
-    "bytes": 1463428,
-    "sha256": "e13eab9c1e68f8a6999cf2b854ec8c752e658fb4ef7e8f43f2adf675708beb0b",
+    "bytes": 1378184,
+    "sha256": "a3c45318cbf7bdd47349e5e13f09edca4b882cec236094e9237fce87118156c6",
     "preservePaint": true,
     "color": "#5d82a5",
     "rotationY": 0,
@@ -5323,18 +5323,18 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/hyundai-azera.glb",
       "mirrorSha256": "d3155d48de8634a7bc149249794f225d107654b1177ae438eeaa1a521e19f3ca",
-      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies. Restored the Azera radiator, chrome strips and rear light clusters, opened the side glass and fitted ten spokes."
     },
     "catalogKey": "hyundai/azera",
     "playFile": "media/models/play/car325.glb",
-    "playBytes": 528152,
-    "playSha256": "c0467c0039032cc00e5665f903f0605888291c953d797e9c58d57686dbbf9283"
+    "playBytes": 564924,
+    "playSha256": "56b88c3b5126e07d9362f39f6d2afcc70b201f0da291d4793f688725d033335f"
   },
   {
     "id": "CAR326",
     "file": "media/models/car326.glb",
-    "bytes": 671540,
-    "sha256": "1e0ca748965d46d0422ec6aa5c3115b25b12a8e239e82edc70d46b8f355227d6",
+    "bytes": 615404,
+    "sha256": "49017f2eb950f1d6ddacc8d7377d5fae99b8095d93f3a48024ea8fe5bf90c912",
     "preservePaint": true,
     "color": "#226e98",
     "rotationY": 0,
@@ -5353,18 +5353,18 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/hyundai-hb20.glb",
       "mirrorSha256": "7e4218b46e6c7d9216325acfc70f3f42a34bf582baaa5a46008598fb72315c58",
-      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies. Separated the HB20 lenses from the glazing, restored rear reflectors, smoothed both flanks and fitted paired spokes."
     },
     "catalogKey": "hyundai/hb20",
     "playFile": "media/models/play/car326.glb",
-    "playBytes": 403652,
-    "playSha256": "1bb5660d669edca523d68c65fb6e1ee8b9784460bbc906148eb7883b6d920ef5"
+    "playBytes": 424836,
+    "playSha256": "96329cc0f8d8c5fa61ce2ef3fd222d05203cd662f7412e86de5769c1dfd2c552"
   },
   {
     "id": "CAR327",
     "file": "media/models/car327.glb",
-    "bytes": 562892,
-    "sha256": "39f11ef51dcce4a5a4d6ea077461c5221fc6a9c6e79013a1d5519b0a22fc8255",
+    "bytes": 508136,
+    "sha256": "43cb111f6ad3568d170bb91a54dfbe7960008996e34f6e9b7c38e1e116936068",
     "preservePaint": true,
     "color": "#ca5223",
     "rotationY": 0,
@@ -5383,12 +5383,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/jac-j3.glb",
       "mirrorSha256": "324ef12fb2a4dcbfdd21acdd617b93fd6b2a89af0a418f0fdb7944313d20def8",
-      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies. Fitted J3 headlamp optics, restored rear lighting, body creases and the six-spoke wheels."
     },
     "catalogKey": "jac/j3",
     "playFile": "media/models/play/car327.glb",
-    "playBytes": 441268,
-    "playSha256": "c6b794e66bb59bbf1026fdf50236ccfffda6671954e34fcfd915a104b29919cb"
+    "playBytes": 438408,
+    "playSha256": "dd7121a48f8bb8f73f4083c9416ae7b49062a2c946cced4f0b33d4a36d145969"
   },
   {
     "id": "CAR328",
@@ -5513,8 +5513,8 @@
   {
     "id": "CAR332",
     "file": "media/models/car332.glb",
-    "bytes": 1103072,
-    "sha256": "45603c89e6b79d742a344aa286d38fa3a16d298fd2a61328a19765cd8486009a",
+    "bytes": 1028220,
+    "sha256": "b76d74c7526f947fd08400c68e4a8cddb4a495bf37b65e0092b9e185002c5245",
     "preservePaint": true,
     "color": "#216399",
     "rotationY": 0,
@@ -5533,12 +5533,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/land-rover-range-rover-sport.glb",
       "mirrorSha256": "69f90ee46ad534f9876eb9a385691f13289e2f121e320111c76ea9cdef9fa933",
-      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies. Darkened the Range Rover Sport vent inserts, detailed the intake slats and tail lenses and fitted split five-spoke wheels."
     },
     "catalogKey": "land-rover/range-rover-sport",
     "playFile": "media/models/play/car332.glb",
-    "playBytes": 775316,
-    "playSha256": "6e4a9fbd11553ba32b43254e78843fbf6b97e642d137254e6192ddf89e881ff9"
+    "playBytes": 776552,
+    "playSha256": "fec1f21e51453ff478e9990e7f6c2171bf36f2966ea0064598c0b97d6b048f71"
   },
   {
     "id": "CAR333",
@@ -5603,8 +5603,8 @@
   {
     "id": "CAR335",
     "file": "media/models/car335.glb",
-    "bytes": 632964,
-    "sha256": "69475e9ec47058ae4ced578fa71c710598d2d2b68bb7587f9bde8f5a5dc0fee8",
+    "bytes": 596696,
+    "sha256": "586159c6695a43a06457e42a2576403b3a019a4e0d6a31b91b8d6b94de1fb6c6",
     "preservePaint": true,
     "color": "#7d9b4d",
     "rotationY": 0,
@@ -5623,18 +5623,18 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/mini-countryman.glb",
       "mirrorSha256": "4c023839ba9948707a9c294e48ba039ea488e02de8570ea8b4da2dcf127d6b5b",
-      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies. Separated Countryman front and rear lights, refined roof, glazing and grille trim and fitted eight swept spokes."
     },
     "catalogKey": "mini/countryman",
     "playFile": "media/models/play/car335.glb",
-    "playBytes": 414180,
-    "playSha256": "be6cc2fa24cc7ccb52dc722bc6b8049f22d76a88cc3450bf0a912a8891d31da4"
+    "playBytes": 439260,
+    "playSha256": "7b7ac6526358eb6e7e7d4fe923bb73263e4f2799101659f63e37231312f59d41"
   },
   {
     "id": "CAR336",
     "file": "media/models/car336.glb",
-    "bytes": 820844,
-    "sha256": "6b3a492e6214d8b7c3981ca654d1e0c0adf2d71a006803d1972b007a9f698245",
+    "bytes": 769160,
+    "sha256": "e579ca2a7feefc63c9ab8d0353e44b5e51f0614ba8ecb46d208372a632af95ca",
     "preservePaint": true,
     "color": "#2a565c",
     "rotationY": 0,
@@ -5653,12 +5653,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/mitsubishi-l200.glb",
       "mirrorSha256": "57758791514a4a5fc235b1f161db65d03fa6b36f799553be7106bdc49e7f54a1",
-      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies. Separated L200 headlamp and tail lamp chambers, restored the window tint and fitted six-lug alloys."
     },
     "catalogKey": "mitsubishi/l200",
     "playFile": "media/models/play/car336.glb",
-    "playBytes": 530692,
-    "playSha256": "a5d1f2db0d88c743949fb199020af5a60e413792dd3af9cfc7473cf3b8b191b3"
+    "playBytes": 525996,
+    "playSha256": "3ff8edb24610618b978caecf0150f9629056d4185813ea89cdab3c18929e68fd"
   },
   {
     "id": "CAR337",
@@ -5693,8 +5693,8 @@
   {
     "id": "CAR338",
     "file": "media/models/car338.glb",
-    "bytes": 930276,
-    "sha256": "e15be5e6315d00f988d366a2ce6e3fbc490db14f452e7202b9078dbf8c53c828",
+    "bytes": 850528,
+    "sha256": "c8ebe4fe16bbd665d690b813ae8c5be5bf95ed2259f9b0c5863c7ca927764fa8",
     "preservePaint": true,
     "color": "#376890",
     "rotationY": 0,
@@ -5713,12 +5713,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/nissan-sentra.glb",
       "mirrorSha256": "fce78f045356b597862464515c755e1245e20a1db7ffab5b3403eda06761cfff",
-      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies. Smoothed Sentra door and arch reflections, separated headlamp lenses from windows and fitted five split spokes."
     },
     "catalogKey": "nissan/sentra",
     "playFile": "media/models/play/car338.glb",
-    "playBytes": 389652,
-    "playSha256": "a63d47915bc5fb4cd8d27439e048bbcde24751a896387b6205ae5ac8de53a59d"
+    "playBytes": 415604,
+    "playSha256": "d71bf3d6c8dc1655ede1fd232e1def2b8fd76db727df18de05fe34f5f7045afc"
   },
   {
     "id": "CAR339",
@@ -5936,8 +5936,8 @@
   {
     "id": "CAR346",
     "file": "media/models/car346.glb",
-    "bytes": 1805396,
-    "sha256": "de20e1a7235625a1fb0994dca82c1c21fcc6615794586b735536af2f63a480e9",
+    "bytes": 1734488,
+    "sha256": "3e546332bf7e62bd114723cf934501e2a649d0960ce4d6329896e2c6a74acae6",
     "preservePaint": true,
     "color": "#a42031",
     "rotationY": 0,
@@ -5956,12 +5956,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/volkswagen-saveiro.glb",
       "mirrorSha256": "3ed5979b9fed7d016e9eaa38ef7555b5dc882dd1a68317ddbb8e32825c327e37",
-      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies. Refined the Saveiro headlamp lenses, chrome trim, rear lighting and glazing, retaining its stripes, roll bar and bed cover."
     },
     "catalogKey": "volkswagen/saveiro",
     "playFile": "media/models/play/car346.glb",
-    "playBytes": 612528,
-    "playSha256": "5532c0829eecb942b8e1bc2341d5ccb38782ccbe9874b57a0ad443e7a626e907"
+    "playBytes": 645044,
+    "playSha256": "617465730a52cd5c522b1091a03b19a2e75f9c3764ebb6b520f3be2a3d4650d2"
   },
   {
     "id": "CAR347",
@@ -5996,8 +5996,8 @@
   {
     "id": "CAR348",
     "file": "media/models/car348.glb",
-    "bytes": 1449280,
-    "sha256": "92877cba1ce3a10dde68961d179229ca341156a6e2fc508adec2e5c9bef220f7",
+    "bytes": 1383496,
+    "sha256": "a44344997d1d2276c0761389d1130a5965aaa040f068a9534ef1b4d10c10e6ce",
     "preservePaint": true,
     "color": "#2b5971",
     "rotationY": 0,
@@ -6016,18 +6016,18 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/volvo-s60.glb",
       "mirrorSha256": "e9ec0afc21d89737410c0be39fb601348c252d7018dc1e7600b1e7015177814c",
-      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies. Separated S60 headlight lenses, rear lights and glazing, smoothed the doors and fitted five curved spokes."
     },
     "catalogKey": "volvo/s60",
     "playFile": "media/models/play/car348.glb",
-    "playBytes": 727196,
-    "playSha256": "d1e042593277fab7ef267326d0c1ce4aa2c3de312164790fe4dc372f65c715e4"
+    "playBytes": 754248,
+    "playSha256": "4c86ae04f09894bfda34a189166308645cb6a62bcfcafccf6d6b5a213f75974d"
   },
   {
     "id": "CAR349",
     "file": "media/models/car349.glb",
-    "bytes": 1287812,
-    "sha256": "a5fe7f7c9dc01d37dde9f8a9c080323ed19c09b6e3fc05dd6724a04783c51749",
+    "bytes": 1496700,
+    "sha256": "a0a1c6533e2308836caab451fda8a007c1ccc072ab48c47377a19e20b69123c3",
     "preservePaint": true,
     "color": "#516778",
     "rotationY": 0,
@@ -6046,11 +6046,11 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "mirror": "https://github.com/pedrosoandre/carros/blob/e51f72746a6adf84836aef63aebc2a3c4968bf05/assets/volvo-v40.glb",
       "mirrorSha256": "819c085180fb7270060cbc54272f08c45f1ecece0d73fcb60449cbd109061a85",
-      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+      "modifications": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies. Fitted a V40 cabin, divided the tail lights, detailed the grille and headlights and fitted seven swept spokes."
     },
     "catalogKey": "volvo/v40",
     "playFile": "media/models/play/car349.glb",
-    "playBytes": 455132,
-    "playSha256": "b7674f1890bac74f62d2bd6d3dd1a87a34b5f7a30abe62bb6682b832b5f3a3fb"
+    "playBytes": 515780,
+    "playSha256": "9e9d75e0e06ebb2b14ffd1efc3b02f506e75b8cee1c48821a745e54a185bd073"
   }
 ]

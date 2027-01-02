@@ -1,6 +1,6 @@
 {
   "prompt": "Origin: programmatic Three.js model render. Rendered from the independently credited model CAR335. razor24; CC BY 4.0. https://sketchfab.com/3d-models/2017-mini-countryman-8d5fd459a54d4a529c2be4c7ac444b01",
-  "createdAt": "2026-12-26T12:15:19.941Z",
-  "renderer": "CarTown frameMiniature",
-  "modelSha256": "69475e9ec47058ae4ced578fa71c710598d2d2b68bb7587f9bde8f5a5dc0fee8"
+  "createdAt": "2027-01-02T00:54:51.184Z",
+  "renderer": "CarTown Three.js / front-left",
+  "modelSha256": "586159c6695a43a06457e42a2576403b3a019a4e0d6a31b91b8d6b94de1fb6c6"
 }

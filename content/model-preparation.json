@@ -1976,9 +1976,16 @@
   {
     "id": "CAR323",
     "sourceUrl": "https://sketchfab.com/3d-models/2023-honda-hr-v-74e6be24a94949868ea19df8c8b2e5b0",
-    "inputSha256": "de0b9bf53b7e8d699bfecfe4489aa0a6c2f9a0e8dae5a2e596747712e9acffd7",
-    "outputSha256": "1bd0f0ef62ac2aea4ac85290889219ad44eeeb22feec51e9cc6638217ab1a8aa",
-    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+    "inputSha256": "1bd0f0ef62ac2aea4ac85290889219ad44eeeb22feec51e9cc6638217ab1a8aa",
+    "outputSha256": "30f67681e263cda5692e8c2ae2397e64fd18eb8b4631068fa78c4e43edb27e34",
+    "operation": "Separated HR-V glazing, front lamp covers and full-width rear lights, fitted a cabin and swept twin-finish rims.",
+    "previous": {
+      "id": "CAR323",
+      "sourceUrl": "https://sketchfab.com/3d-models/2023-honda-hr-v-74e6be24a94949868ea19df8c8b2e5b0",
+      "inputSha256": "de0b9bf53b7e8d699bfecfe4489aa0a6c2f9a0e8dae5a2e596747712e9acffd7",
+      "outputSha256": "1bd0f0ef62ac2aea4ac85290889219ad44eeeb22feec51e9cc6638217ab1a8aa",
+      "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+    }
   },
   {
     "id": "CAR324",
@@ -1990,23 +1997,44 @@
   {
     "id": "CAR325",
     "sourceUrl": "https://sketchfab.com/3d-models/2009-hyundai-azera-711b67ea05f9441a863dce4badaca660",
-    "inputSha256": "d3155d48de8634a7bc149249794f225d107654b1177ae438eeaa1a521e19f3ca",
-    "outputSha256": "e13eab9c1e68f8a6999cf2b854ec8c752e658fb4ef7e8f43f2adf675708beb0b",
-    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+    "inputSha256": "e13eab9c1e68f8a6999cf2b854ec8c752e658fb4ef7e8f43f2adf675708beb0b",
+    "outputSha256": "a3c45318cbf7bdd47349e5e13f09edca4b882cec236094e9237fce87118156c6",
+    "operation": "Restored the Azera radiator, chrome strips and rear light clusters, opened the side glass and fitted ten spokes.",
+    "previous": {
+      "id": "CAR325",
+      "sourceUrl": "https://sketchfab.com/3d-models/2009-hyundai-azera-711b67ea05f9441a863dce4badaca660",
+      "inputSha256": "d3155d48de8634a7bc149249794f225d107654b1177ae438eeaa1a521e19f3ca",
+      "outputSha256": "e13eab9c1e68f8a6999cf2b854ec8c752e658fb4ef7e8f43f2adf675708beb0b",
+      "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+    }
   },
   {
     "id": "CAR326",
     "sourceUrl": "https://sketchfab.com/3d-models/hyundai-hb20-30ae986eac7b4e7d8d4980d41c189735",
-    "inputSha256": "7e4218b46e6c7d9216325acfc70f3f42a34bf582baaa5a46008598fb72315c58",
-    "outputSha256": "1e0ca748965d46d0422ec6aa5c3115b25b12a8e239e82edc70d46b8f355227d6",
-    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+    "inputSha256": "1e0ca748965d46d0422ec6aa5c3115b25b12a8e239e82edc70d46b8f355227d6",
+    "outputSha256": "49017f2eb950f1d6ddacc8d7377d5fae99b8095d93f3a48024ea8fe5bf90c912",
+    "operation": "Separated the HB20 lenses from the glazing, restored rear reflectors, smoothed both flanks and fitted paired spokes.",
+    "previous": {
+      "id": "CAR326",
+      "sourceUrl": "https://sketchfab.com/3d-models/hyundai-hb20-30ae986eac7b4e7d8d4980d41c189735",
+      "inputSha256": "7e4218b46e6c7d9216325acfc70f3f42a34bf582baaa5a46008598fb72315c58",
+      "outputSha256": "1e0ca748965d46d0422ec6aa5c3115b25b12a8e239e82edc70d46b8f355227d6",
+      "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+    }
   },
   {
     "id": "CAR327",
     "sourceUrl": "https://sketchfab.com/3d-models/jac-j3-all-black-car-a44f33e047b645c0a164e06f4ca4e24c",
-    "inputSha256": "324ef12fb2a4dcbfdd21acdd617b93fd6b2a89af0a418f0fdb7944313d20def8",
-    "outputSha256": "39f11ef51dcce4a5a4d6ea077461c5221fc6a9c6e79013a1d5519b0a22fc8255",
-    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+    "inputSha256": "39f11ef51dcce4a5a4d6ea077461c5221fc6a9c6e79013a1d5519b0a22fc8255",
+    "outputSha256": "43cb111f6ad3568d170bb91a54dfbe7960008996e34f6e9b7c38e1e116936068",
+    "operation": "Fitted J3 headlamp optics, restored rear lighting, body creases and the six-spoke wheels.",
+    "previous": {
+      "id": "CAR327",
+      "sourceUrl": "https://sketchfab.com/3d-models/jac-j3-all-black-car-a44f33e047b645c0a164e06f4ca4e24c",
+      "inputSha256": "324ef12fb2a4dcbfdd21acdd617b93fd6b2a89af0a418f0fdb7944313d20def8",
+      "outputSha256": "39f11ef51dcce4a5a4d6ea077461c5221fc6a9c6e79013a1d5519b0a22fc8255",
+      "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+    }
   },
   {
     "id": "CAR328",
@@ -2067,9 +2095,16 @@
   {
     "id": "CAR332",
     "sourceUrl": "https://sketchfab.com/3d-models/land-rover-range-rover-sport-svr-5462d65acb0e4dca8c20da82360261db",
-    "inputSha256": "69f90ee46ad534f9876eb9a385691f13289e2f121e320111c76ea9cdef9fa933",
-    "outputSha256": "45603c89e6b79d742a344aa286d38fa3a16d298fd2a61328a19765cd8486009a",
-    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+    "inputSha256": "45603c89e6b79d742a344aa286d38fa3a16d298fd2a61328a19765cd8486009a",
+    "outputSha256": "b76d74c7526f947fd08400c68e4a8cddb4a495bf37b65e0092b9e185002c5245",
+    "operation": "Darkened the Range Rover Sport vent inserts, detailed the intake slats and tail lenses and fitted split five-spoke wheels.",
+    "previous": {
+      "id": "CAR332",
+      "sourceUrl": "https://sketchfab.com/3d-models/land-rover-range-rover-sport-svr-5462d65acb0e4dca8c20da82360261db",
+      "inputSha256": "69f90ee46ad534f9876eb9a385691f13289e2f121e320111c76ea9cdef9fa933",
+      "outputSha256": "45603c89e6b79d742a344aa286d38fa3a16d298fd2a61328a19765cd8486009a",
+      "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+    }
   },
   {
     "id": "CAR333",
@@ -2095,16 +2130,30 @@
   {
     "id": "CAR335",
     "sourceUrl": "https://sketchfab.com/3d-models/2017-mini-countryman-8d5fd459a54d4a529c2be4c7ac444b01",
-    "inputSha256": "4c023839ba9948707a9c294e48ba039ea488e02de8570ea8b4da2dcf127d6b5b",
-    "outputSha256": "69475e9ec47058ae4ced578fa71c710598d2d2b68bb7587f9bde8f5a5dc0fee8",
-    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+    "inputSha256": "69475e9ec47058ae4ced578fa71c710598d2d2b68bb7587f9bde8f5a5dc0fee8",
+    "outputSha256": "586159c6695a43a06457e42a2576403b3a019a4e0d6a31b91b8d6b94de1fb6c6",
+    "operation": "Separated Countryman front and rear lights, refined roof, glazing and grille trim and fitted eight swept spokes.",
+    "previous": {
+      "id": "CAR335",
+      "sourceUrl": "https://sketchfab.com/3d-models/2017-mini-countryman-8d5fd459a54d4a529c2be4c7ac444b01",
+      "inputSha256": "4c023839ba9948707a9c294e48ba039ea488e02de8570ea8b4da2dcf127d6b5b",
+      "outputSha256": "69475e9ec47058ae4ced578fa71c710598d2d2b68bb7587f9bde8f5a5dc0fee8",
+      "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+    }
   },
   {
     "id": "CAR336",
     "sourceUrl": "https://sketchfab.com/3d-models/mitsubishi-l200-372e50454f3246239a5a1551f839f862",
-    "inputSha256": "57758791514a4a5fc235b1f161db65d03fa6b36f799553be7106bdc49e7f54a1",
-    "outputSha256": "6b3a492e6214d8b7c3981ca654d1e0c0adf2d71a006803d1972b007a9f698245",
-    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+    "inputSha256": "6b3a492e6214d8b7c3981ca654d1e0c0adf2d71a006803d1972b007a9f698245",
+    "outputSha256": "e579ca2a7feefc63c9ab8d0353e44b5e51f0614ba8ecb46d208372a632af95ca",
+    "operation": "Separated L200 headlamp and tail lamp chambers, restored the window tint and fitted six-lug alloys.",
+    "previous": {
+      "id": "CAR336",
+      "sourceUrl": "https://sketchfab.com/3d-models/mitsubishi-l200-372e50454f3246239a5a1551f839f862",
+      "inputSha256": "57758791514a4a5fc235b1f161db65d03fa6b36f799553be7106bdc49e7f54a1",
+      "outputSha256": "6b3a492e6214d8b7c3981ca654d1e0c0adf2d71a006803d1972b007a9f698245",
+      "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+    }
   },
   {
     "id": "CAR337",
@@ -2123,9 +2172,16 @@
   {
     "id": "CAR338",
     "sourceUrl": "https://sketchfab.com/3d-models/nissan-sentra-b17-4e261bd2d93a438ebdabf8cc6b41cf58",
-    "inputSha256": "fce78f045356b597862464515c755e1245e20a1db7ffab5b3403eda06761cfff",
-    "outputSha256": "e15be5e6315d00f988d366a2ce6e3fbc490db14f452e7202b9078dbf8c53c828",
-    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+    "inputSha256": "e15be5e6315d00f988d366a2ce6e3fbc490db14f452e7202b9078dbf8c53c828",
+    "outputSha256": "c8ebe4fe16bbd665d690b813ae8c5be5bf95ed2259f9b0c5863c7ca927764fa8",
+    "operation": "Smoothed Sentra door and arch reflections, separated headlamp lenses from windows and fitted five split spokes.",
+    "previous": {
+      "id": "CAR338",
+      "sourceUrl": "https://sketchfab.com/3d-models/nissan-sentra-b17-4e261bd2d93a438ebdabf8cc6b41cf58",
+      "inputSha256": "fce78f045356b597862464515c755e1245e20a1db7ffab5b3403eda06761cfff",
+      "outputSha256": "e15be5e6315d00f988d366a2ce6e3fbc490db14f452e7202b9078dbf8c53c828",
+      "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+    }
   },
   {
     "id": "CAR339",
@@ -2228,9 +2284,16 @@
   {
     "id": "CAR346",
     "sourceUrl": "https://sketchfab.com/3d-models/volkswagen-saveiro-2830cd9a0fab4d7db1102ca5b3d96580",
-    "inputSha256": "3ed5979b9fed7d016e9eaa38ef7555b5dc882dd1a68317ddbb8e32825c327e37",
-    "outputSha256": "de20e1a7235625a1fb0994dca82c1c21fcc6615794586b735536af2f63a480e9",
-    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+    "inputSha256": "de20e1a7235625a1fb0994dca82c1c21fcc6615794586b735536af2f63a480e9",
+    "outputSha256": "3e546332bf7e62bd114723cf934501e2a649d0960ce4d6329896e2c6a74acae6",
+    "operation": "Refined the Saveiro headlamp lenses, chrome trim, rear lighting and glazing, retaining its stripes, roll bar and bed cover.",
+    "previous": {
+      "id": "CAR346",
+      "sourceUrl": "https://sketchfab.com/3d-models/volkswagen-saveiro-2830cd9a0fab4d7db1102ca5b3d96580",
+      "inputSha256": "3ed5979b9fed7d016e9eaa38ef7555b5dc882dd1a68317ddbb8e32825c327e37",
+      "outputSha256": "de20e1a7235625a1fb0994dca82c1c21fcc6615794586b735536af2f63a480e9",
+      "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+    }
   },
   {
     "id": "CAR347",
@@ -2242,16 +2305,30 @@
   {
     "id": "CAR348",
     "sourceUrl": "https://sketchfab.com/3d-models/2003-volvo-s60-r-79fc4c851bb64c18a5adc92e9330b626",
-    "inputSha256": "e9ec0afc21d89737410c0be39fb601348c252d7018dc1e7600b1e7015177814c",
-    "outputSha256": "92877cba1ce3a10dde68961d179229ca341156a6e2fc508adec2e5c9bef220f7",
-    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+    "inputSha256": "92877cba1ce3a10dde68961d179229ca341156a6e2fc508adec2e5c9bef220f7",
+    "outputSha256": "a44344997d1d2276c0761389d1130a5965aaa040f068a9534ef1b4d10c10e6ce",
+    "operation": "Separated S60 headlight lenses, rear lights and glazing, smoothed the doors and fitted five curved spokes.",
+    "previous": {
+      "id": "CAR348",
+      "sourceUrl": "https://sketchfab.com/3d-models/2003-volvo-s60-r-79fc4c851bb64c18a5adc92e9330b626",
+      "inputSha256": "e9ec0afc21d89737410c0be39fb601348c252d7018dc1e7600b1e7015177814c",
+      "outputSha256": "92877cba1ce3a10dde68961d179229ca341156a6e2fc508adec2e5c9bef220f7",
+      "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+    }
   },
   {
     "id": "CAR349",
     "sourceUrl": "https://sketchfab.com/3d-models/1995-volvo-v40-touring-6e53093cad6b462ca3fd5366c8743c67",
-    "inputSha256": "819c085180fb7270060cbc54272f08c45f1ecece0d73fcb60449cbd109061a85",
-    "outputSha256": "a5fe7f7c9dc01d37dde9f8a9c080323ed19c09b6e3fc05dd6724a04783c51749",
-    "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+    "inputSha256": "a5fe7f7c9dc01d37dde9f8a9c080323ed19c09b6e3fc05dd6724a04783c51749",
+    "outputSha256": "a0a1c6533e2308836caab451fda8a007c1ccc072ab48c47377a19e20b69123c3",
+    "operation": "Fitted a V40 cabin, divided the tail lights, detailed the grille and headlights and fitted seven swept spokes.",
+    "previous": {
+      "id": "CAR349",
+      "sourceUrl": "https://sketchfab.com/3d-models/1995-volvo-v40-touring-6e53093cad6b462ca3fd5366c8743c67",
+      "inputSha256": "819c085180fb7270060cbc54272f08c45f1ecece0d73fcb60449cbd109061a85",
+      "outputSha256": "a5fe7f7c9dc01d37dde9f8a9c080323ed19c09b6e3fc05dd6724a04783c51749",
+      "operation": "Isolated a single vehicle, aligned the axles, recalibrated body and detail finishes, and repacked the static mesh for real-time rendering. Added four custom Sculta wheel assemblies."
+    }
   },
   {
     "id": "CAR285",

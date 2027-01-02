@@ -2,7 +2,7 @@ import * as T from 'three';
 import {compactPrimitive} from '@gltf-transform/functions';
 import {fitCabin} from './catalog-cabins.mjs';
 import {detailFrame} from './catalog-details.mjs';
-import {panelSurface,rectangularLights} from './catalog-panels.mjs';
+import {panelSurface,rectangularLights,sideProfile} from './catalog-panels.mjs';
 import {finish,lampCover,removeAccessory,removeComponents,separateWindows,smoothIslands,softenPanels,splitFinish} from './catalog-surfaces.mjs';
 
 export const familyRepairs={
@@ -30,37 +30,6 @@ function panels(root,name,cut=.8){
  smoothIslands(root,name,cut);
  softenPanels(root,name,n=>Math.abs(n.z)>.73 || n.y>.79);
  smoothIslands(root,name,cut);
-}
-
-// Some doors are a fan of long triangles from a small handle recess
-// to a distant sill. Use the slope of the measured side profile rather
-// than propagating the handle normals across the entire door. A point
-// on the shoulder gradually transitions to the original roof shading.
-function sideProfile(doc,scene,paint,{start,end,bottom,belt,half,peak,curve,arch=0,flare=0}){
- const {center,unit}=detailFrame(doc,scene),{smoothstep}=T.MathUtils;
- for(const node of doc.getRoot().listNodes())for(const p of node.getMesh()?.listPrimitives()??[]){
-  if(p.getMaterial()?.getName()!==paint)continue;
-  const world=new T.Matrix4().fromArray(node.getWorldMatrix());
-  const out=new T.Matrix3().getNormalMatrix(world),back=out.clone().invert();
-  const pos=p.getAttribute('POSITION'),normal=p.getAttribute('NORMAL');
-  for(let i=0;i<pos.getCount();i++){
-   const {x,y,z}=new T.Vector3(...pos.getElement(i,[])).applyMatrix4(world).sub(center).divideScalar(unit);
-   const side=Math.sign(z),n=new T.Vector3(...normal.getElement(i,[])).applyNormalMatrix(out);
-   // Reverse-wound triangles need the same shading after the renderer
-   // flips the normal when looking at their back face.
-   const sign=Math.sign(n.z*side);
-   const weight=smoothstep(x,start,start+55)*(1-smoothstep(x,end-55,end))
-    *smoothstep(y,bottom,bottom+20)*(1-smoothstep(y,belt,belt+16))
-    *smoothstep(Math.abs(z),half-25,half-10)*smoothstep(Math.abs(n.z),.53,.87);
-   if(!weight)continue;
-   const dx=Math.abs(x)-arch;
-   const u=flare*dx*Math.exp(-((dx/84)**2));
-   const v=(y-peak)*curve*(y<peak ? .47 : 1);
-   const target=new T.Vector3(Math.sign(x)*u+.000088*x,v,side).normalize();
-   n.lerp(target.multiplyScalar(sign),weight).applyNormalMatrix(back);
-   normal.setElement(i,n.toArray());
-  }
- }
 }
 
 function tucson(doc,scene){
